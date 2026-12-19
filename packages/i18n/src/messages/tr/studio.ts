@@ -49,6 +49,26 @@ export const studioTr: StudioMessages = {
     sites: "Siteleriniz",
     title: "Stüdyo",
   },
+  jobTracker: {
+    applied: "Başvuruldu",
+    dismissed: "Gizlendi",
+    empty: "Henüz ilan yok",
+    interview: "Görüşme",
+    markApplied: "Başvuruldu olarak işaretle",
+    markInterview: "Görüşme olarak işaretle",
+    note: "Başvuru sürecinizi buradan takip edin. Aşamayı değiştirmek başvuru göndermez.",
+    offer: "Teklif",
+    open: "Başvuru sitesini aç",
+    opened: "Açıldı",
+    original: "İlanı aç",
+    preparing: "Hazırlanıyor",
+    rejected: "Reddedildi",
+    saved: "Kaydedildi",
+    tab: "Takip",
+    title: "İş takibi",
+    unavailable: "Başvuru bağlantısı kullanılamıyor",
+    withdrawn: "Geri çekildi",
+  },
   languages: {
     archived: "Arşivlenmiş kaynak",
     choose: "Bir sayfa seçin",
@@ -67,6 +87,7 @@ export const studioTr: StudioMessages = {
     translated: "Çevrilmiş sayfa",
     unlink: "Bağlantıyı kaldır",
   },
+  lastBoardActivity: "Son etkinlik · {date}",
   menu: {
     applications: "Başvurular",
     calendar: "Takvimim",
@@ -171,6 +192,36 @@ export const studioTr: StudioMessages = {
     title: "Başlık",
     titleSource: "Başlık kaynağı",
     unavailable: "Bir kaynağa erişilemiyor. Yeniden bağlayana kadar kendi metniniz gösterilecek.",
+  },
+  sectionImport: {
+    add: "İçe aktarılan bölümü ekle",
+    back: "Kataloğa dön",
+    destinations: "Bölümü eklemeden önce bu bağlantıları kontrol edin.",
+    event:
+      "Etkinlik için title, date, location, description ve labels içinde about, audience, date, location ve speakers alanlarını ekleyin. Her biri benzersiz bir id, name ve isteğe bağlı description içeren en fazla 22 konuşmacı ekleyin.",
+    eventExample: "Etkinlik örneği",
+    examples:
+      "Bir bölüm yapıştırın veya bir örnekle başlayın. Örnek bağlantıları değiştirin ve yalnızca herkese açık bilgiler kullanın.",
+    facts:
+      "İsteğe bağlı alanlar arasında bölüm bağlantısı için id, eyebrow, introduction, ISO biçiminde dateTime, time, timeZone, venueAddress ve audience bulunur.",
+    images:
+      "Görsel için image.src alanına onaylanmış görsel kimliğini, image.alt alanına açıklamayı yazın. Harici görsel bağlantıları engellenir. Görselleri daha sonra bölüm düzenleyicisinden de ekleyebilirsiniz.",
+    invalid:
+      "JSON biçimini, desteklenen alanları, bağlantıları ve onaylı görsel kimliklerini kontrol edin. Tek seferde bir bölüm içe aktarın.",
+    linkHelp:
+      "Kimlik bilgisi içermeyen, herkese açık HTTPS bağlantıları kullanın. Ürün için #bolum veya origin alanında https://shop.example gibi bir mağaza adresiyle birlikte /lamba gibi bir yol da kullanabilirsiniz.",
+    open: "Mağaza veya etkinlik aktar",
+    preview: "İçe aktarımı önizle",
+    registration:
+      "Ziyaretçilere gösterilecek metni registration.status alanına yazın. İsteğe bağlı note ve kayıt sayfası için label ve href içeren bir action ekleyin. Kayıt kapalıysa action alanını kaldırın veya registration.open değerini false yapın.",
+    replace:
+      "Bu bölümü eklemek için örnek bağlantıları değiştirin veya kaldırın ve yeniden önizleyin.",
+    shop: "Mağaza için layout alanına filtered veya editorial yazın. Her biri benzersiz bir id ve title içeren en fazla 24 ürün ekleyin. Ürünlerde category, description, metin olarak price, href ve actionLabel da kullanılabilir. Ödeme satıcının sitesinde yapılır.",
+    shopExample: "Mağaza örneği",
+    shopFields:
+      "Bölüme title, description veya emptyMessage ekleyebilirsiniz. Kategorileri yeniden adlandırmak için her category değerini filters.options içindeki bir id ile eşleştirin. Filtre denetimleri sitenin dilini kullanır.",
+    source: "Bölüm JSON verisi",
+    supported: "Desteklenen alanlar ve görsel kimlikleri",
   },
   sectionLayouts: {
     accordion: "Akordeon",

@@ -13,20 +13,30 @@ const visibility = new Map([
   ["public", "Public"],
 ]);
 
+function localHref(href?: string) {
+  if (!href?.startsWith("/") || href.startsWith("//") || href.includes("\\")) return;
+  const parsed = URL.parse(href, "https://studio.invalid");
+  return parsed?.origin === "https://studio.invalid" ? href : undefined;
+}
+
 export function TrelloBoardDirectory({
   boards,
   createHref,
   boardHref,
+  formatActivity,
 }: {
   boards: TrelloBoard[];
-  createHref: string;
+  createHref?: string;
   boardHref?: (boardId: string) => string;
+  formatActivity?: (date: Date) => string;
 }) {
-  if (!boards.length) {
+  const open = boards.filter((board) => !board.closed);
+  if (!open.length) {
+    const create = localHref(createHref);
     return (
       <EmptyState
-        actions={<Button href={createHref}>Create board</Button>}
-        description="Create a board for your next project."
+        actions={create && <Button href={create}>Create board</Button>}
+        description={create ? "Create a board for your next project." : undefined}
         icon={<Inbox />}
         title="No open boards"
       />
@@ -35,8 +45,10 @@ export function TrelloBoardDirectory({
 
   return (
     <ul className="grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
-      {boards.map((board) => {
+      {open.map((board) => {
         const href = trelloBoardHref(board);
+        const workspaceHref = localHref(boardHref?.(board.id));
+        const lastActivity = Date.parse(board.dateLastActivity);
         const permission = board.prefs?.permissionLevel;
         const label = permission ? visibility.get(permission) : undefined;
 
@@ -58,16 +70,22 @@ export function TrelloBoardDirectory({
                   {board.name}
                 </h2>
               </CardHeader>
-              {board.desc && (
-                <CardBody className="px-5 pt-4 text-sm text-muted-foreground">
-                  <p className="line-clamp-3 wrap-anywhere">{board.desc}</p>
+              {(board.desc || Number.isFinite(lastActivity)) && (
+                <CardBody className="grid gap-sm px-5 pt-4 text-sm text-muted-foreground">
+                  {board.desc && <p className="line-clamp-3 wrap-anywhere">{board.desc}</p>}
+                  {Number.isFinite(lastActivity) && (
+                    <time className="font-mono text-xs" dateTime={board.dateLastActivity}>
+                      {formatActivity?.(new Date(lastActivity)) ??
+                        new Date(lastActivity).toISOString().slice(0, 10)}
+                    </time>
+                  )}
                 </CardBody>
               )}
               <CardFooter className="mt-auto flex flex-wrap justify-between gap-2 p-4">
-                {boardHref && (
+                {workspaceHref && (
                   <Button
                     aria-label={`Open board: ${board.name}`}
-                    href={boardHref(board.id)}
+                    href={workspaceHref}
                     size="sm"
                     variant="outline"
                   >
@@ -79,7 +97,7 @@ export function TrelloBoardDirectory({
                     aria-label={`Open ${board.name} in Trello`}
                     href={href}
                     size="sm"
-                    variant={boardHref ? "ghost" : "outline"}
+                    variant={workspaceHref ? "ghost" : "outline"}
                   >
                     Open in Trello <ExternalLink aria-hidden="true" />
                   </Button>

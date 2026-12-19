@@ -2,20 +2,23 @@
 
 import { type ReactNode, useState } from "react";
 
+import { useMessages } from "@shared/i18n/react";
 import { Button } from "@shared/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@shared/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@shared/ui/card";
 import { Input } from "@shared/ui/input";
 import { Label } from "@shared/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shared/ui/tabs";
 import { Textarea } from "@shared/ui/textarea";
 
 import { NativeSelect } from "../PortfolioFields";
+import { JobTracker } from "./JobTracker";
 import { LinkedInInbox } from "./LinkedInInbox";
+import { RoleOverview } from "./RoleOverview";
 import { SearchForm } from "./SearchForm";
 import type { Draft, JobsData, Match, RunJobAction } from "./types";
 
 type Props = {
-  initialTab?: "discover" | "saved" | "applications" | "settings" | "linkedin";
+  initialTab?: "discover" | "saved" | "tracker" | "applications" | "settings" | "linkedin";
   data: JobsData;
   busy: boolean;
   feedback: string;
@@ -42,11 +45,6 @@ function ResearchDetails({
     <>
       <p>{salary}</p>
       {importedAt ? <p>Imported {date(importedAt)}</p> : null}
-      {listing.url ? (
-        <a href={listing.url} rel="noopener noreferrer" target="_blank">
-          Original listing
-        </a>
-      ) : null}
     </>
   );
 }
@@ -74,17 +72,28 @@ function ListingSource({ source }: { source: string }) {
   );
 }
 
-function MatchCard({ job, busy, run }: { job: Match; busy: boolean; run: RunJobAction }) {
+function MatchCard({
+  job,
+  busy,
+  run,
+  status,
+}: {
+  job: Match;
+  busy: boolean;
+  run: RunJobAction;
+  status?: string;
+}) {
   const { id, importedAt, listing, explanation, score, state } = job;
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{listing.title}</CardTitle>
-        <CardDescription>
-          {[listing.company, listing.location, score === null ? "Unscored" : `${score}% match`]
-            .filter(Boolean)
-            .join(" · ")}
-        </CardDescription>
+        <RoleOverview
+          busy={busy}
+          listing={listing}
+          metadata={[score === null ? "Unscored" : `${score}% match`]}
+          onOpen={() => run({ action: "open", id })}
+          status={state === "dismissed" ? state : (status ?? state)}
+        />
       </CardHeader>
       <CardContent className="grid min-w-0 gap-4">
         <ListingSource source={listing.source} />
@@ -117,9 +126,6 @@ function MatchCard({ job, busy, run }: { job: Match; busy: boolean; run: RunJobA
           )}
         </details>
         <div className="flex flex-wrap items-center gap-2">
-          <Button disabled={busy} onClick={() => run({ action: "open", id })}>
-            Open application site
-          </Button>
           <Button disabled={busy} onClick={() => run({ action: "draft", id })} variant="outline">
             Prepare with CV
           </Button>
@@ -223,8 +229,12 @@ function ApplicationList({
   return data.applications.map(({ id, listing, status, draft }) => (
     <Card key={id}>
       <CardHeader>
-        <CardTitle>{listing.title}</CardTitle>
-        <CardDescription>{listing.company}</CardDescription>
+        <RoleOverview
+          busy={busy}
+          listing={listing}
+          onOpen={() => run({ action: "open", id })}
+          status={status}
+        />
       </CardHeader>
       <CardContent className="grid min-w-0 gap-4">
         <ListingSource source={listing.source} />
@@ -243,9 +253,6 @@ function ApplicationList({
           </NativeSelect>
         </Label>
         <div className="flex flex-wrap items-center gap-2">
-          <Button disabled={busy} onClick={() => run({ action: "open", id })}>
-            Open application site
-          </Button>
           {!draft && (
             <Button disabled={busy} onClick={() => run({ action: "draft", id })} variant="outline">
               Prepare with CV
@@ -287,6 +294,8 @@ export function JobsDashboard({
 }: Props) {
   const [query, setQuery] = useState("");
   const [view, setView] = useState("active");
+  const text = useMessages().studio.jobTracker;
+  const progress = new Map(data.applications.map(({ id, status }) => [id, status]));
   const active = data.jobs.filter((job) => job.state !== "dismissed");
   const saved = active.filter((job) => job.state === "saved");
   const alerts = active.filter((job) => job.notified_at);
@@ -324,6 +333,7 @@ export function JobsDashboard({
         <TabsList aria-label="Job Hunter">
           <TabsTrigger value="discover">Discover</TabsTrigger>
           <TabsTrigger value="saved">Saved</TabsTrigger>
+          <TabsTrigger value="tracker">{text.tab}</TabsTrigger>
           <TabsTrigger value="applications">Applications</TabsTrigger>
           {data.linkedInAlerts && <TabsTrigger value="linkedin">LinkedIn alerts</TabsTrigger>}
           <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -350,14 +360,17 @@ export function JobsDashboard({
             <p>No jobs to show. Create and enable a saved search in Settings to start discovery.</p>
           )}
           {discover.map((job) => (
-            <MatchCard busy={busy} job={job} key={job.id} run={run} />
+            <MatchCard busy={busy} job={job} key={job.id} run={run} status={progress.get(job.id)} />
           ))}
         </TabsContent>
         <TabsContent className="grid min-w-0 gap-4" value="saved">
           {!saved.length && <p>No saved jobs yet.</p>}
           {saved.map((job) => (
-            <MatchCard busy={busy} job={job} key={job.id} run={run} />
+            <MatchCard busy={busy} job={job} key={job.id} run={run} status={progress.get(job.id)} />
           ))}
+        </TabsContent>
+        <TabsContent className="min-w-0" value="tracker">
+          <JobTracker busy={busy} data={data} run={run} statuses={statuses} />
         </TabsContent>
         <TabsContent className="grid min-w-0 gap-4" value="applications">
           <Button href={baseCvUrl} variant="outline">

@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { test as ownerTest } from "../support/fixture-owners";
+
 test("Studio tasks can be created, completed, and deleted", async ({ page, context }, info) => {
   const mobile = info.project.name.startsWith("mobile");
   const id = `83838383-8383-4383-8383-83838383838${mobile ? 1 : 0}`;
@@ -94,4 +96,29 @@ test("Studio tasks can be created, completed, and deleted", async ({ page, conte
 test("My Calendar redirects signed-out visitors", async ({ page }) => {
   await page.goto("/studio/calendar");
   await expect(page).toHaveURL(/\/login(?:\?|$)/);
+});
+
+ownerTest("Quick edits stay in sync with the signed-in agenda", async ({ page, seedOwner }) => {
+  await seedOwner("publication");
+  await page.goto("/studio/calendar");
+  const toggle = page.getByText("Quick edits", { exact: true });
+  await toggle.click();
+  const quick = page.getByRole("region", { name: "Studio tasks" });
+  const input = quick.getByRole("textbox", { name: "Task name" });
+  await input.fill("Pack prints");
+  await quick.getByRole("button", { name: "Quick add" }).click();
+  await quick.getByRole("button", { name: "Rename Pack prints" }).click();
+  await input.fill("Collect prints");
+  await quick.getByRole("button", { name: "Save changes" }).click();
+  await quick.getByRole("checkbox", { name: "Toggle Collect prints" }).click();
+  await expect(
+    page.getByRole("region", { name: /^Agenda for/ }).getByText("Completed"),
+  ).toBeVisible();
+  await page.reload();
+  await toggle.click();
+  await expect(quick.getByRole("checkbox", { name: "Toggle Collect prints" })).toBeChecked();
+  await expect(page.getByRole("link", { name: "Fitness agenda" })).toHaveAttribute(
+    "href",
+    "/studio/fitness",
+  );
 });

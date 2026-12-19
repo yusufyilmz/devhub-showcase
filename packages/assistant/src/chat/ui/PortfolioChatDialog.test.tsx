@@ -15,6 +15,23 @@ describe("PortfolioChat", () => {
     };
   });
   afterEach(cleanup);
+  it("retries the last failed question and lets the visitor stop waiting for the answer", async () => {
+    const send = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("network"))
+      .mockReturnValueOnce(new Promise(() => {}));
+    render(<PortfolioChat identity="alpha" name="Alex" revision={1} send={send} />);
+    fireEvent.click(screen.getByRole("button", { name: "Ask about Alex" }));
+    fireEvent.change(screen.getByLabelText("Your question"), { target: { value: "Skills?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send question" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Try again" }));
+    expect(screen.getAllByText("Skills?")).toHaveLength(1);
+    expect(screen.getByRole("status").textContent).toContain("Assistant is typing");
+    fireEvent.click(screen.getByRole("button", { name: "Stop generating" }));
+    expect(send.mock.calls[1]?.[2].aborted).toBe(true);
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
   it("opens a labeled dialog, submits bounded questions and renders plain text answers", async () => {
     const send = vi.fn().mockResolvedValue("<script>inert text</script>");
     render(<PortfolioChat identity="alpha" name="Alex" revision={1} send={send} />);

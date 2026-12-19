@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
 import { JobsDashboard } from "./JobsDashboard";
+import { inProgress } from "./jobs.fixtures";
 
 const meta = {
   args: {
@@ -36,4 +37,16 @@ export const Empty: Story = {
 
 export const Saving: Story = {
   args: { busy: true, feedback: "Saving search…", initialTab: "settings" },
+};
+
+export const Tracking: Story = {
+  args: { data: inProgress, statuses: ["opened", "applied", "interview"] },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole("heading", { name: "Product Designer" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("tab", { name: "Tracker" }));
+    await expect(canvas.getByRole("heading", { name: "Job tracker" })).toBeVisible();
+    await expect(canvas.getByRole("region", { name: "Saved 1" })).toHaveTextContent(
+      "Product Designer",
+    );
+  },
 };

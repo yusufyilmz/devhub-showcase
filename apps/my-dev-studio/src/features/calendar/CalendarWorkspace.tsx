@@ -23,6 +23,7 @@ import { dateKey, dateLabel, shiftDate } from "@shared/utils/date";
 
 import type { CalendarData, StudioTask } from "@/features/calendar/contracts";
 
+import { DayTasks } from "./DayTasks";
 import { TaskForm } from "./TaskForm";
 
 type Mutation = z.infer<typeof taskMutation>;
@@ -144,6 +145,7 @@ export function CalendarWorkspace({
     () => "UTC",
   );
   const today = timeZone === "UTC" ? initialDate : dateKey(timeZone);
+  const { inlineTasks } = useMessages().calendar;
   const [selectedDate, setSelectedDate] = useState<string>();
   const date = selectedDate ?? today;
   const { connection, data, error, loading, refresh } = useCalendarData(accountId, date, timeZone);
@@ -188,7 +190,7 @@ export function CalendarWorkspace({
   }
 
   async function mutate(task: Mutation, success: string, targetDate?: string) {
-    if (saving.current) return;
+    if (saving.current) return false;
     saving.current = true;
     setBusy(true);
     setFailure("");
@@ -202,7 +204,7 @@ export function CalendarWorkspace({
       if (!response.ok) {
         const { error } = await response.json();
         setFailure(error ?? "Couldn’t save the task. Try again.");
-        return;
+        return false;
       }
       if (targetDate) setSelectedDate(targetDate);
       if (task.action === "create") setFilter("all");
@@ -211,8 +213,10 @@ export function CalendarWorkspace({
       setEditor(undefined);
       setMessage(success);
       refresh();
+      return true;
     } catch {
       setFailure("Couldn’t save the task. Try again.");
+      return false;
     } finally {
       saving.current = false;
       setBusy(false);
@@ -277,6 +281,9 @@ export function CalendarWorkspace({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Button href="/studio/fitness" size="sm" variant="outline">
+            {inlineTasks.fitness}
+          </Button>
           <GoogleConnection configured={googleConfigured} state={connection} />
           <Button disabled={busy} onClick={() => openEditor()} ref={addButton} type="button">
             Add task
@@ -343,16 +350,31 @@ export function CalendarWorkspace({
           today={today}
           view={view}
         />
-        <SelectedDay
-          busy={busy}
-          date={date}
-          error={error}
-          items={currentItems}
-          loading={loading}
-          onAdd={() => openEditor()}
-          onEdit={openEditor}
-          tasks={data?.tasks}
-        />
+        <div className="grid min-w-0 gap-md">
+          <SelectedDay
+            busy={busy}
+            date={date}
+            error={error}
+            items={currentItems}
+            loading={loading}
+            onAdd={() => openEditor()}
+            onEdit={openEditor}
+            tasks={data?.tasks}
+          />
+          {data && (filter === "all" || filter === "studio") && (
+            <details className="rounded-lg border border-border bg-card p-md">
+              <summary className="cursor-pointer font-semibold">{inlineTasks.toggle}</summary>
+              <fieldset className="mt-md min-w-0" disabled={busy || loading}>
+                <DayTasks
+                  date={date}
+                  key={date}
+                  mutate={(change) => mutate(change, "")}
+                  tasks={data.tasks}
+                />
+              </fieldset>
+            </details>
+          )}
+        </div>
       </div>
     </main>
   );

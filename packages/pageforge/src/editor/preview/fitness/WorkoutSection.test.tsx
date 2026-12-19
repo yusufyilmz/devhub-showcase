@@ -92,6 +92,19 @@ describe("WorkoutSection", () => {
       expect(invoke).not.toHaveBeenCalled();
     },
   );
+  it("lets a host reject a measurement while the user corrects it", () => {
+    const invoke = vi.fn();
+    const { getByRole, getByLabelText } = render(
+      <WorkoutSection
+        {...logger}
+        action={{ disabled: true, invoke, label: "Record" }}
+        inputs={{ ...logger.inputs, onChange: vi.fn(), reps: "201" }}
+      />,
+    );
+    expect(getByLabelText("Reps").matches(":disabled")).toBe(false);
+    fireEvent.click(getByRole("button", { name: "Record" }));
+    expect(invoke).not.toHaveBeenCalled();
+  });
   it.each([{ reps: "" }, { load: "-1" }, { reps: "1.2" }])(
     "does not submit invalid measurements %j",
     (update) => {

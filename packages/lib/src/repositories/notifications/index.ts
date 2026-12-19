@@ -14,8 +14,7 @@ import {
 
 import { database } from "../../db/client";
 
-const appId = "fitness-os";
-export async function saveDevice(owner: string, subscription: StoredSubscription) {
+export async function saveDevice(appId: string, owner: string, subscription: StoredSubscription) {
   const valid = validatePushSubscription(subscription);
   const result = await database().transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`${appId}:${owner}`},0))`);
@@ -31,12 +30,20 @@ export async function saveDevice(owner: string, subscription: StoredSubscription
   if (!result.length)
     throw new Error("Device limit reached or this subscription belongs to another account.");
 }
-export async function disableDevice(owner: string, endpoint: string) {
-  await database().execute(
-    sql`update public.notification_devices set enabled=false,updated_at=now() where user_id=${owner}::uuid and app_id=${appId} and endpoint_hash=${subscriptionFingerprint(endpoint)}`,
+export async function deviceEnabled(appId: string, owner: string, endpoint: string) {
+  const rows = await database().execute(
+    sql`select id from public.notification_devices where user_id=${owner}::uuid and app_id=${appId} and endpoint_hash=${subscriptionFingerprint(endpoint)} and enabled`,
   );
+  return rows.length > 0;
+}
+export async function disableDevice(appId: string, owner: string, endpoint: string) {
+  const rows = await database().execute(
+    sql`update public.notification_devices set enabled=false,updated_at=now() where user_id=${owner}::uuid and app_id=${appId} and endpoint_hash=${subscriptionFingerprint(endpoint)} returning id`,
+  );
+  return rows.length > 0;
 }
 export async function enqueueReminder(
+  appId: string,
   owner: string,
   key: string,
   message: NotificationMessage,
@@ -52,7 +59,11 @@ export async function enqueueReminder(
     select event.id,d.id,event.user_id,event.app_id from event join public.notification_devices d on d.user_id=event.user_id and d.app_id=event.app_id
     where d.enabled and (${endpoint === undefined} or d.endpoint_hash=${endpoint ? subscriptionFingerprint(endpoint) : ""}) on conflict do nothing`);
 }
-export function fitnessDeliveryQueue(owner: string, eventKey?: string): DeliveryQueue {
+export function fitnessDeliveryQueue(
+  appId: string,
+  owner: string,
+  eventKey?: string,
+): DeliveryQueue {
   return {
     async claim(limit) {
       const lease = randomUUID();
@@ -89,7 +100,7 @@ export function fitnessDeliveryQueue(owner: string, eventKey?: string): Delivery
     },
   };
 }
-export async function notificationAccountIds() {
+export async function notificationAccountIds(appId: string) {
   const rows = await database().execute(sql`
     select distinct user_id from public.notification_devices
     where app_id=${appId} and enabled
@@ -99,7 +110,7 @@ export async function notificationAccountIds() {
   return rows.map((row) => String(row.user_id));
 }
 
-export async function cleanNotifications(owner: string) {
+export async function cleanNotifications(appId: string, owner: string) {
   await database().execute(
     sql`update public.notification_deliveries set state='failed',lease=null,lease_until=null where user_id=${owner}::uuid and app_id=${appId} and state='leased' and lease_until<now() and attempts>=3`,
   );

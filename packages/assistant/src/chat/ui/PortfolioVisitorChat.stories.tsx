@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn } from "storybook/test";
+import { expect, fn, mocked } from "storybook/test";
 
 import { PortfolioVisitorChat } from "./PortfolioVisitorChat";
 
@@ -40,6 +40,21 @@ export const Unavailable: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole("textbox"), "What skills are listed?{Enter}");
     await expect(await canvas.findByRole("alert")).toHaveTextContent("unavailable");
+    await userEvent.click(canvas.getByRole("button", { name: "New chat" }));
+  },
+};
+export const Retry: Story = {
+  args: { identity: { ...meta.args.identity, revision: 4 } },
+  play: async ({ args, canvas, userEvent }) => {
+    mocked(args.answerPremiumChat).mockRejectedValueOnce(new Error("Fixture failure"));
+    await userEvent.type(canvas.getByRole("textbox"), "What has Alex built?{Enter}");
+    await expect(await canvas.findByRole("alert")).toHaveTextContent("unavailable");
+    await expect(canvas.queryByText("Private Studio")).not.toBeInTheDocument();
+    await expect(canvas.getByText("Answers come only from the published portfolio.")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }));
+    await expect(await canvas.findByText("Alex built a community calendar.")).toBeVisible();
+    await expect(canvas.getAllByText("What has Alex built?")).toHaveLength(1);
+    await expect(args.answerPremiumChat).toHaveBeenCalledTimes(2);
     await userEvent.click(canvas.getByRole("button", { name: "New chat" }));
   },
 };

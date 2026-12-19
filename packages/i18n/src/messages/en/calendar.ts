@@ -55,6 +55,16 @@ export const calendarEn = {
     noTime: "No time",
     skipped: "Skipped",
   },
+  inlineTasks: {
+    complete: "Toggle {title}",
+    edit: "Rename {title}",
+    field: "Task name",
+    fitness: "Fitness agenda",
+    quick: "Quick add",
+    retry: "Couldn’t save. Check the task and try again.",
+    title: "Studio tasks",
+    toggle: "Quick edits",
+  },
   scheduleFields: {
     date: "Date",
     time: "Time",

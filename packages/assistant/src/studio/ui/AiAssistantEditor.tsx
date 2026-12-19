@@ -133,7 +133,7 @@ function AssistantWorkspace({
     ticket: string;
     destructive: boolean;
   }>();
-  const [retry, setRetry] = useState<{ message: string; requestId: string }>();
+  const [retry, setRetry] = useState<{ message: string; requestId?: string }>();
   const [options, setOptions] = useState(false);
   const [applying, setApplying] = useState(false);
   const [availability, setAvailability] = useState<Availability>();
@@ -205,6 +205,21 @@ function AssistantWorkspace({
     setTurns((previous) => [...previous, { id: previous.length, role, text }]);
     if (role === "user") setMessage("");
   }
+  async function proposalFailed(signal: AbortSignal, reason: string, transient = false) {
+    // A provider failure may already have consumed this attempt. Never automatically replay it.
+    const latest = await assistant.status().catch(() => null);
+    if (signal.aborted) return;
+    const access = latest?.ok ? latest : null;
+    setAvailability(access);
+    const retryable =
+      chat && transient && message.trim() && access?.enabled && access.usage < access.limit;
+    if (chat) {
+      setTurns((previous) => previous.slice(0, -1));
+      if (retryable) setRetry({ message });
+    }
+    setMessage(message);
+    showError(retryable ? `${reason} ${copy.retryCost}` : reason);
+  }
   async function generate() {
     clarifications.current = 0;
     if (!canGenerate(profileId, message, task, busy)) return;
@@ -219,16 +234,21 @@ function AssistantWorkspace({
     setRetry(undefined);
     setPendingEdit(undefined);
     try {
-      const response = await assistant.propose({
-        draft: profile,
-        message: message.trim() || "Review the selected assistant task.",
-        profileId,
-        requestId: crypto.randomUUID(),
-        revision,
-        task,
-      });
+      const response = await assistant
+        .propose({
+          draft: profile,
+          message: message.trim() || "Review the selected assistant task.",
+          profileId,
+          requestId: crypto.randomUUID(),
+          revision,
+          task,
+        })
+        .catch(() => ({ error: copy.unavailable, ok: false as const, status: 503 }));
       if (request.signal.aborted) return;
-      if (!response.ok) throw new Error(response.error);
+      if (!response.ok) {
+        await proposalFailed(request.signal, response.error, response.status >= 500);
+        return;
+      }
       const proposal = proposalForRevision(response, revision);
       applyAiEdit(profile, proposal);
       setReview({ baseline, proposal, revision });
@@ -239,8 +259,10 @@ function AssistantWorkspace({
       );
     } catch (reason) {
       if (request.signal.aborted) return;
-      setMessage(message);
-      showError(reason instanceof Error ? reason.message : "Could not generate a proposal.");
+      await proposalFailed(
+        request.signal,
+        reason instanceof Error ? reason.message : "Could not generate a proposal.",
+      );
     } finally {
       if (controller.current === request) {
         controller.current = null;
@@ -312,7 +334,7 @@ function AssistantWorkspace({
       showError(copy.unavailable);
     }
   }
-  async function submitChat(replay?: { message: string; requestId: string }) {
+  async function submitChat(replay?: { message: string; requestId?: string }) {
     const text = replay?.message ?? message.trim();
     if (busy || applying || !profileId || !text) return;
     const editing = isWorkspaceCommand(text);

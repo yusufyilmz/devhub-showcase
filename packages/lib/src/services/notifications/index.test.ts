@@ -4,6 +4,7 @@ const mocks = vi.hoisted(() => ({
   accounts: vi.fn(),
   claim: vi.fn(),
   cleanNotifications: vi.fn(),
+  deviceEnabled: vi.fn(),
   disableDevice: vi.fn(),
   due: vi.fn(),
   enqueueReminder: vi.fn(),
@@ -23,13 +24,14 @@ vi.mock("../../repositories/workspace/index", () => ({
 }));
 vi.mock("../../repositories/notifications/index", () => ({
   cleanNotifications: mocks.cleanNotifications,
+  deviceEnabled: mocks.deviceEnabled,
   disableDevice: mocks.disableDevice,
   enqueueReminder: mocks.enqueueReminder,
   fitnessDeliveryQueue: () => ({ claim: mocks.claim, finish: mocks.finish }),
   notificationAccountIds: mocks.accounts,
   saveDevice: mocks.saveDevice,
 }));
-vi.mock("@shared/lib/services/fitness-reminders", () => ({ dueFitnessReminders: mocks.due }));
+vi.mock("./reminders", () => ({ dueFitnessReminders: mocks.due }));
 vi.mock("web-push", () => ({ sendNotification: mocks.send }));
 
 import { createFitnessNotificationHandlers } from "./index";
@@ -64,9 +66,54 @@ describe("Fitness notification service", () => {
     mocks.origin.mockReturnValue(true);
     mocks.execute.mockResolvedValue([{ revision: 7 }]);
     mocks.claim.mockResolvedValue([]);
+    mocks.deviceEnabled.mockResolvedValue(true);
     mocks.find.mockResolvedValue(null);
     mocks.accounts.mockResolvedValue([owner, second]);
     mocks.due.mockReturnValue([]);
+  });
+  it("isolates Studio subscriptions and uses a fixed private destination for tests and reminders", async () => {
+    const app = "studio-fitness";
+    const url = "/studio/fitness";
+    const endpoint = "https://fcm.googleapis.com/device";
+    const studio = createFitnessNotificationHandlers({
+      application: { id: app, url },
+      configuration: () => configuration,
+      identify: mocks.identity,
+      sameOrigin: mocks.origin,
+    });
+    const status = await studio.notificationRequest(
+      request("POST", { action: "status", endpoint }),
+    );
+    expect(await status.json()).toEqual({ enabled: true });
+    expect(mocks.deviceEnabled).toHaveBeenCalledWith(app, owner, endpoint);
+    await studio.testNotification(request("POST", { endpoint }));
+    expect(mocks.enqueueReminder).toHaveBeenCalledWith(
+      app,
+      owner,
+      expect.any(String),
+      expect.objectContaining({ url }),
+      endpoint,
+    );
+    mocks.find.mockResolvedValue({ revision: 3, state: {} });
+    mocks.due.mockReturnValue([{ key: "one", url: "/?task=private" }]);
+    const dispatched = await studio.dispatchReminders(
+      new Request("https://app.test/dispatch", { headers: { authorization: `Bearer ${secret}` } }),
+    );
+    expect(dispatched.status).toBe(200);
+    expect(mocks.accounts).toHaveBeenCalledWith(app);
+    expect(mocks.enqueueReminder).toHaveBeenCalledWith(
+      app,
+      second,
+      expect.any(String),
+      expect.objectContaining({ url }),
+      undefined,
+      3,
+    );
+    expect(JSON.stringify(mocks.enqueueReminder.mock.calls)).not.toContain("private");
+    mocks.deviceEnabled.mockResolvedValue(false);
+    mocks.enqueueReminder.mockClear();
+    expect((await studio.testNotification(request("POST", { endpoint }))).ok).toBe(false);
+    expect(mocks.enqueueReminder).not.toHaveBeenCalled();
   });
   it("exposes only the public key and current revision to a confirmed account", async () => {
     const result = await notificationRequest(request("GET"));
@@ -114,6 +161,7 @@ describe("Fitness notification service", () => {
     );
     expect(result.status).toBe(503); // No subscribed delivery: never claim success.
     expect(mocks.enqueueReminder).toHaveBeenCalledWith(
+      "fitness-os",
       owner,
       expect.any(String),
       expect.objectContaining({ title: "My Fitness Studio" }),
@@ -141,6 +189,7 @@ describe("Fitness notification service", () => {
     expect(mocks.find).toHaveBeenCalledWith(owner);
     expect(mocks.find).toHaveBeenCalledWith(second);
     expect(mocks.enqueueReminder).toHaveBeenCalledWith(
+      "fitness-os",
       owner,
       expect.any(String),
       expect.objectContaining({
@@ -151,6 +200,7 @@ describe("Fitness notification service", () => {
       9,
     );
     expect(mocks.enqueueReminder).toHaveBeenCalledWith(
+      "fitness-os",
       second,
       expect.any(String),
       expect.anything(),

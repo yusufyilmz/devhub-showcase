@@ -169,5 +169,6 @@ create policy task_workspaces_owner on public.task_workspaces
   as permissive for all to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 
-revoke all on public.task_workspaces, public.fitness_tasks, public.task_meal_ingredients, public.task_schedules, public.task_diet_rotation, public.task_day_overrides, public.task_meal_choices, public.task_weight_entries from public, anon;
+-- Clear inherited table-wide privileges before granting owner-scoped operations.
+revoke all on public.task_workspaces, public.fitness_tasks, public.task_meal_ingredients, public.task_schedules, public.task_diet_rotation, public.task_day_overrides, public.task_meal_choices, public.task_weight_entries from public, anon, authenticated;
 grant select, insert, update, delete on public.task_workspaces, public.fitness_tasks, public.task_meal_ingredients, public.task_schedules, public.task_diet_rotation, public.task_day_overrides, public.task_meal_choices, public.task_weight_entries to authenticated;

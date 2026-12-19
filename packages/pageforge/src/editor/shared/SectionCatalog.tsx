@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { useMessages } from "@shared/i18n/react";
 import type { PageForgeAsset } from "@shared/types/page";
@@ -14,6 +14,7 @@ import { applySectionCommands } from "../../sections/commands";
 import { ComposedSection } from "../preview/ComposedSection";
 import { ServiceLayoutFields } from "../section-builder/ServiceLayoutFields";
 import { VisualPicker } from "./DesignFields";
+import { SectionImport } from "./SectionImport";
 
 const pageSize = 10;
 
@@ -33,8 +34,10 @@ export function SectionCatalog({
   assetUrl: (id: string) => string;
 }) {
   const [entries] = useState(() => createSectionCatalog(assets, !!destination));
+  const subtitle = useId();
   const [limit, setLimit] = useState(pageSize);
-  const labels = useMessages().studio.sectionLayouts;
+  const { sectionImport, sectionLayouts: labels } = useMessages().studio;
+  const [importing, setImporting] = useState(false);
   const [query, filter] = useState("");
   const [selected, select] = useState<(typeof entries)[number]>();
   const back = useRef<HTMLButtonElement>(null);
@@ -58,11 +61,28 @@ export function SectionCatalog({
       </div>
     );
   }
+  const canImport = !destination && !below;
+  if (canImport && importing)
+    return (
+      <SectionImport
+        assets={assets}
+        onAdd={onAdd}
+        onCancel={() => setImporting(false)}
+        preview={preview}
+      />
+    );
   if (!selected)
     return (
       <CatalogPicker
         className="border-0 bg-transparent p-0"
         filterLabel="Find a section"
+        heading={
+          canImport && (
+            <Button onClick={() => setImporting(true)} type="button" variant="outline">
+              {sectionImport.open}
+            </Button>
+          )
+        }
         onQueryChange={(value) => {
           filter(value);
           setLimit(pageSize);
@@ -72,15 +92,25 @@ export function SectionCatalog({
         state={matches.length ? "results" : "empty"}
         viewport="compact"
       >
-        {matches.slice(0, limit).map((item) => (
+        {matches.slice(0, limit).map((item, index) => (
           <div data-catalog-row="" key={item.kind}>
             <div aria-hidden="true" data-thumbnail="">
               {item.draft ? preview(item.draft) : <Images />}
             </div>
-            <Button aria-label={item.kind} onClick={() => select(item)} variant="outline">
+            <Button
+              aria-describedby={`${subtitle}-${index}`}
+              onClick={() => select(item)}
+              variant="outline"
+            >
               <span className="grid min-w-0 text-left">
                 <strong className="truncate">{item.kind}</strong>
-                <span className="truncate text-xs text-muted-foreground">{item.subtitle}</span>
+                <span
+                  aria-hidden="true"
+                  className="truncate text-xs text-muted-foreground"
+                  id={`${subtitle}-${index}`}
+                >
+                  {item.subtitle}
+                </span>
               </span>
               <ChevronRight />
             </Button>

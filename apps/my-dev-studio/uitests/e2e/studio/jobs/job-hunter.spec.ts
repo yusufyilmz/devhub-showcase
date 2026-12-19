@@ -74,6 +74,10 @@ test("matches can be saved and an external application tracked", async ({
   await page.getByLabel("Listing view").selectOption("alerts");
   await expect(page.getByText("Relevant TypeScript experience.")).toBeVisible();
   await page.getByRole("button", { name: "Save job" }).click();
+  await page.getByRole("tab", { name: "Tracker" }).click();
+  await expect(page.getByRole("region", { name: "Saved 1" })).toContainText(
+    "Fixture Software Engineer",
+  );
   await page.getByRole("tab", { name: "Saved" }).click();
   await expect(page.getByText("Fixture Software Engineer")).toBeVisible();
   await page.getByRole("button", { name: "Open application site" }).click();
@@ -86,6 +90,15 @@ test("matches can be saved and an external application tracked", async ({
   await page.reload();
   await page.getByRole("tab", { name: "Applications" }).click();
   await expect(page.getByLabel("Application status")).toHaveValue("applied");
+  await page.goto("/studio/jobs?tab=tracker");
+  await expect(page.getByRole("region", { name: "Saved 0" })).toContainText("No jobs yet");
+  const applied = page.getByRole("region", { name: "Applied 1" });
+  await expect(applied).toContainText("Fixture Software Engineer");
+  await applied.getByRole("button", { name: "Mark interview" }).click();
+  const interviews = page.getByRole("region", { name: "Interview 1" });
+  await expect(interviews).toContainText("Fixture Software Engineer");
+  await page.reload();
+  await expect(interviews).toContainText("Fixture Software Engineer");
 });
 
 test("the profile menu opens job settings and other account pages", async ({

@@ -47,6 +47,26 @@ export const studioEn = {
     sites: "Your sites",
     title: "Studio",
   },
+  jobTracker: {
+    applied: "Applied",
+    dismissed: "Dismissed",
+    empty: "No jobs yet",
+    interview: "Interview",
+    markApplied: "Mark as applied",
+    markInterview: "Mark interview",
+    note: "Track your own progress here. Marking a stage never submits an application.",
+    offer: "Offer",
+    open: "Open application site",
+    opened: "Opened",
+    original: "Original listing",
+    preparing: "Preparing",
+    rejected: "Rejected",
+    saved: "Saved",
+    tab: "Tracker",
+    title: "Job tracker",
+    unavailable: "Application link unavailable",
+    withdrawn: "Withdrawn",
+  },
   languages: {
     archived: "Archived source",
     choose: "Choose a page",
@@ -65,6 +85,7 @@ export const studioEn = {
     translated: "Translated page",
     unlink: "Unlink",
   },
+  lastBoardActivity: "Last activity · {date}",
   menu: {
     applications: "Applications",
     calendar: "My Calendar",
@@ -168,6 +189,35 @@ export const studioEn = {
     title: "Title",
     titleSource: "Title source",
     unavailable: "A source is unavailable. Your text will be shown until you reconnect it.",
+  },
+  sectionImport: {
+    add: "Add imported section",
+    back: "Back to catalog",
+    destinations: "Check these links before adding the section.",
+    event:
+      "For an event, include title, date, location, description and labels for about, audience, date, location and speakers. Add up to 22 speakers with a unique id, name and optional description.",
+    eventExample: "Event example",
+    examples:
+      "Paste one section or start with an example. Replace example links and include only public information.",
+    facts:
+      "Optional fields include an id for the anchor, eyebrow, introduction, dateTime in ISO format, time, timeZone, venueAddress and audience.",
+    images:
+      "For an image, enter its approved ID in image.src and a description in image.alt. External image URLs are blocked. You can also add images later in the section editor.",
+    invalid:
+      "Check the JSON, supported fields, links and approved image IDs. Use one section per import.",
+    linkHelp:
+      "Use public HTTPS links without credentials. For product links you can also use #section or a path like /lamp with a store origin such as https://shop.example.",
+    open: "Import shop or event",
+    preview: "Preview import",
+    registration:
+      "Set registration.status to the text visitors should see. Add an optional note and an action with label and href for the organizer’s booking page. For closed registration, omit action or set registration.open to false.",
+    replace: "Replace or remove the example links and preview again to add this section.",
+    shop: "For a shop, set layout to filtered or editorial. Add up to 24 items with a unique id and title. Each item can include category, description, price as text, href and actionLabel. Checkout takes place on the seller’s site.",
+    shopExample: "Shop example",
+    shopFields:
+      "Add a title, description or emptyMessage to the section. To rename categories, match each category to an id in filters.options. The filter controls use the site language.",
+    source: "Section JSON",
+    supported: "Supported fields and image IDs",
   },
   sectionLayouts: {
     accordion: "Accordion",

@@ -24,6 +24,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const ImportSection: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Import shop or event" }));
+    const back = canvas.getByRole("button", { name: "Back to catalog" });
+    await expect(back).toHaveFocus();
+    await expect(canvas.getByRole("textbox", { name: "Section JSON" })).toBeVisible();
+    await userEvent.click(back);
+    await expect(canvas.getByRole("searchbox", { name: "Find a section" })).toBeVisible();
+  },
+};
+
 export const BrowseServices: Story = {
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Show more sections" }));
@@ -67,6 +78,7 @@ export const InsertFeatureBlocks: Story = {
     },
   },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
+    await expect(canvas.queryByRole("button", { name: "Import shop or event" })).toBeNull();
     await userEvent.type(canvas.getByRole("searchbox", { name: "Find a section" }), "Atlas");
     await userEvent.click(canvas.getByRole("button", { name: "Features · Product Bento" }));
     await userEvent.click(canvas.getByRole("combobox", { name: "Feature layout" }));

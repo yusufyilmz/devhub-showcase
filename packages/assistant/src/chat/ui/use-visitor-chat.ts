@@ -14,7 +14,7 @@ export function useVisitorChat(
 ) {
   const [messages, setMessages] = useState<VisitorMessage[]>([]);
   const [partial, setPartial] = useState("");
-  const [question, setQuestion] = useState("");
+  const [question, setDraft] = useState("");
   const [session, setSession] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -34,16 +34,22 @@ export function useVisitorChat(
     if (session) chatStorage.writeVisitor(key, messages);
   }, [key, messages, session]);
 
-  async function submit() {
-    const text = question.trim();
+  function setQuestion(value: string) {
+    setError("");
+    setDraft(value);
+  }
+
+  async function submit(retryText?: string) {
+    const text = retryText ?? question.trim();
     if (request.current || !session || !text) return;
     const controller = new AbortController();
     request.current = controller;
-    setError("");
     setQuestion("");
     setPending(true);
-    const outgoing = { id: crypto.randomUUID(), role: "user", text } as const;
-    setMessages((previous) => [...previous.slice(-19), outgoing]);
+    if (!retryText) {
+      const outgoing = { id: crypto.randomUUID(), role: "user", text } as const;
+      setMessages((previous) => [...previous.slice(-19), outgoing]);
+    }
     try {
       const answer = await send(text, session, controller.signal, (delta) => {
         if (!controller.signal.aborted) setPartial((current) => current + delta);
@@ -73,8 +79,8 @@ export function useVisitorChat(
     stop();
     setMessages([]);
     setQuestion("");
-    setError("");
   }
+  const last = messages.at(-1);
   return {
     error,
     messages: partial
@@ -84,8 +90,9 @@ export function useVisitorChat(
     question,
     ready: Boolean(session),
     reset,
+    retry: error && last?.role === "user" ? () => submit(last.text) : undefined,
     setQuestion,
     stop,
-    submit,
+    submit: () => submit(),
   };
 }

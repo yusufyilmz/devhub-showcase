@@ -42,7 +42,12 @@ export class TaskService {
         ? "skipped"
         : "pending";
   }
-  complete(workspace: Workspace, id: string, status: Task["status"]) {
+  complete(
+    workspace: Workspace,
+    id: string,
+    status: Task["status"],
+    options?: { preserveSkippedSets?: boolean },
+  ) {
     const next = structuredClone(workspace);
     const task = next.tasks.find((t) => t.id === id);
     if (!task || task.archived) throw new Error("Task not found.");
@@ -50,6 +55,8 @@ export class TaskService {
       throw new Error("Complete a scheduled task, not a reusable template.");
     const nodes = [task, ...this.descendants(next.tasks, id)];
     for (const node of nodes) {
+      if (options?.preserveSkippedSets && node.kind === "set" && node.status === "skipped")
+        continue;
       if (
         status === "done" &&
         node.kind === "set" &&

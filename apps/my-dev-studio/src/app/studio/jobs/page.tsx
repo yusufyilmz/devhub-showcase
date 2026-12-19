@@ -25,6 +25,7 @@ export default async function JobsPage({
     const { tab } = await searchParams;
     const initialTab =
       tab === "saved" ||
+      tab === "tracker" ||
       tab === "applications" ||
       tab === "settings" ||
       (tab === "linkedin" && data.linkedInAlerts)

@@ -74,6 +74,8 @@ function ChatDialog({
         notice="Answers use published portfolio information. AI can make mistakes. Questions are sent to OpenAI. Avoid sharing sensitive information."
         onClear={chat.reset}
         onClose={close}
+        onRetry={chat.retry}
+        onStop={chat.stop}
         onSubmit={chat.submit}
         onValueChange={chat.setQuestion}
         sendLabel="Send question"

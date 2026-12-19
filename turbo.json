@@ -166,6 +166,20 @@
       "cache": false,
       "description": "Lint a package and write safe fixes."
     },
+    "my-dev-studio#start": {
+      "cache": false,
+      "description": "Serve Studio with its runtime feature settings.",
+      "interruptible": true,
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "PAGEFORGE_BUILDER",
+        "SUPABASE_DB_URL",
+        "WEB_PUSH_PRIVATE_KEY",
+        "WEB_PUSH_PUBLIC_KEY",
+        "WEB_PUSH_SUBJECT"
+      ],
+      "persistent": true
+    },
     "start": {
       "cache": false,
       "description": "Serve a production build.",

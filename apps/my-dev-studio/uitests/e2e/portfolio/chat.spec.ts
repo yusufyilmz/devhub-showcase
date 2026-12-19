@@ -1,5 +1,51 @@
 import { expect, test } from "@playwright/test";
 
+test("visitors can retry an interrupted stream without duplicate messages or Studio context", async ({
+  page,
+}) => {
+  const question = "Which projects are featured?";
+  const answer = "A community calendar.";
+  const sessions: string[] = [];
+  const pending = Promise.withResolvers<void>();
+  await page.route("**/api/chat/stream", async (route) => {
+    const body = route.request().postDataJSON();
+    expect(body).toEqual({
+      message: question,
+      sessionId: expect.any(String),
+      username: "yusufyilmz",
+    });
+    sessions.push(body.sessionId);
+    if (sessions.length === 1) return route.fulfill({ status: 503 });
+    await pending.promise;
+    return route.fulfill({
+      body: `${JSON.stringify({ answer, type: "done" })}\n`,
+      contentType: "application/x-ndjson",
+    });
+  });
+  await page.goto("/yusufyilmz/chat");
+  const chat = page.getByRole("region", { name: "Portfolio assistant conversation" });
+  await expect(chat.getByText("Answers come only from the published portfolio.")).toBeVisible();
+  await expect(chat.getByText("Private Studio")).toHaveCount(0);
+  await expect(chat.getByText(/review every change/)).toHaveCount(0);
+  const composer = chat.getByRole("textbox");
+  await expect(composer).toBeEnabled();
+  await composer.fill(question);
+  await composer.press("Enter");
+  await expect(chat.getByRole("alert")).toContainText("unavailable");
+  expect(sessions).toHaveLength(1);
+  await chat.getByRole("button", { name: "Try again" }).click();
+  try {
+    await expect(chat.getByRole("status")).toContainText("Assistant is typing");
+    await expect(chat.getByRole("button", { name: "Stop generating" })).toBeEnabled();
+  } finally {
+    pending.resolve();
+  }
+  await expect(chat.getByRole("log")).toContainText(answer);
+  await expect(chat.getByRole("log").getByText(question)).toHaveCount(1);
+  await expect(chat.getByRole("alert")).toHaveCount(0);
+  expect(sessions).toEqual([sessions[0], sessions[0]]);
+});
+
 test("public portfolio chat opens a full page and keeps history in the tab", async ({ page }) => {
   const question = "What projects are featured?";
   const answer = "The portfolio lists the featured projects in Selected work.";

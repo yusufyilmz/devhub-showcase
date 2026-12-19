@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { LocaleProvider } from "@shared/i18n/react";
 import type { AssistantActions } from "@shared/runtime/studio";
 import { profile, validateProfile } from "@shared/types";
 
@@ -35,6 +36,114 @@ describe("Studio companion chat", () => {
   afterEach(() => {
     cleanup();
     vi.useRealTimers();
+  });
+  it("announces work outside the busy log, keeps the review note and lets the owner stop", async () => {
+    const result = Promise.withResolvers<Awaited<ReturnType<AssistantActions["propose"]>>>();
+    open({ propose: () => result.promise });
+    await send("Make the summary shorter");
+    const log = screen.getByRole("log");
+    expect(log.getAttribute("aria-busy")).toBe("true");
+    const typing = screen.getByRole("status");
+    expect(typing.textContent).toContain("Assistant is typing");
+    expect(typing.querySelector('[data-slot="chat-typing"]')).toBeTruthy();
+    expect(log.contains(typing)).toBe(false);
+    expect(screen.getByText("Private Studio")).toBeTruthy();
+    expect(screen.getByText("You review every change before it is saved.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Stop generating" }));
+    await act(async () => result.resolve({ error: "Stopped", ok: false, status: 503 }));
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("Make the summary shorter");
+  });
+  it("retries a transient proposal failure without leaking technical details or repeating the prompt", async () => {
+    const propose = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("network internals"))
+      .mockResolvedValueOnce({
+        ok: true,
+        proposal: {
+          changes: [{ field: "title", reason: "Shorten", value: JSON.stringify("Engineer") }],
+          summary: "A shorter role",
+        },
+        revision: 1,
+      });
+    open({ propose });
+    await send("Shorten my title");
+    const error = await screen.findByRole("alert");
+    expect(error.textContent).not.toContain("network internals");
+    expect(error.textContent).toContain("uses another attempt");
+    expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("Shorten my title");
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await screen.findByRole("heading", { name: "Review proposed changes" });
+    expect(screen.getAllByText("Shorten my title")).toHaveLength(1);
+    expect(propose).toHaveBeenCalledTimes(2);
+    expect(propose.mock.calls[0]?.[0].requestId).not.toBe(propose.mock.calls[1]?.[0].requestId);
+  });
+  it.each([
+    { enabled: false, limit: 10, ok: true, usage: 10 },
+    { enabled: false, limit: 10, ok: true, usage: 3 },
+    { error: "unavailable", ok: false, status: 503 },
+  ])("rechecks allowance and suppresses retry if paid access is unavailable %#", async (latest) => {
+    const status = vi
+      .fn()
+      .mockResolvedValueOnce({ enabled: true, limit: 10, ok: true, usage: 2 })
+      .mockResolvedValueOnce(latest);
+    const propose = vi.fn().mockResolvedValue({ error: "Attempt failed", ok: false, status: 503 });
+    open({ propose, status });
+    await send("Shorten my title");
+    await screen.findByRole("alert");
+    expect(status).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    if (latest.ok) {
+      fireEvent.click(screen.getByRole("button", { name: "More about this assistant" }));
+      expect(screen.getByText(new RegExp(`${latest.usage} / 10 attempts used`))).toBeTruthy();
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    expect(propose).toHaveBeenCalledOnce();
+  });
+  it("reuses a failed free question reservation without sending the private draft", async () => {
+    const question = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, reason: "unavailable" })
+      .mockResolvedValueOnce({ ok: true, remaining: 0, text: "Choose Sites." });
+    open({
+      question,
+      status: async () => ({ enabled: false, freeRemaining: 1, limit: 0, ok: true, usage: 0 }),
+    });
+    await send("Where can I create a site?");
+    fireEvent.click(await screen.findByRole("button", { name: "Try again" }));
+    await screen.findByText("Choose Sites.");
+    expect(screen.getAllByText("Where can I create a site?")).toHaveLength(1);
+    expect(question.mock.calls[1]?.[0]).toEqual(question.mock.calls[0]?.[0]);
+    expect(question.mock.calls[1]?.[0]).not.toHaveProperty("draft");
+  });
+  it("discards private turns and pending replies when another profile opens", async () => {
+    const pending = Promise.withResolvers<Awaited<ReturnType<AssistantActions["propose"]>>>();
+    const assistantActions: AssistantActions = {
+      interviewPrep: vi.fn(),
+      propose: () => pending.promise,
+      status: async () => ({ enabled: true, limit: 10, ok: true, usage: 0 }),
+    };
+    const room = (id: string) => (
+      <LocaleProvider locale="tr">
+        <StudioChat
+          assistantActions={assistantActions}
+          initial={{ ...initial, id }}
+          saveProfile={vi.fn()}
+        />
+      </LocaleProvider>
+    );
+    const view = render(room("first-owner"));
+    const input = screen.getByRole<HTMLTextAreaElement>("textbox");
+    await waitFor(() => expect(input.disabled).toBe(false));
+    fireEvent.change(input, { target: { value: "Only the first owner sees this" } });
+    fireEvent.click(screen.getByRole("button", { name: "Mesaj gönder" }));
+    expect(screen.getByText("Asistan yazıyor…")).toBeTruthy();
+    view.rerender(room("other-owner"));
+    await act(async () => pending.resolve({ error: "Previous owner", ok: false, status: 403 }));
+    expect(screen.queryByRole("log")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("");
   });
   it.each([
     { ok: true, remaining: 0, text: "Open Sites." },

@@ -22,3 +22,14 @@ export const Ask: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Clear conversation" }));
   },
 };
+export const Stop: Story = {
+  args: { revision: 2, send: fn(() => new Promise<never>(() => {})) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Ask about Alex" }));
+    await userEvent.type(canvas.getByRole("textbox", { name: "Your question" }), "Skills?{Enter}");
+    await expect(await canvas.findByRole("status")).toHaveTextContent("Assistant is typing");
+    await userEvent.click(canvas.getByRole("button", { name: "Stop generating" }));
+    await expect(canvas.queryByRole("status")).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Clear conversation" }));
+  },
+};

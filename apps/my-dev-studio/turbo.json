@@ -9,6 +9,7 @@
         "CI",
         "GOOGLE_PROFILE_CLIENT_ID",
         "NODE_ENV",
+        "PAGEFORGE_BUILDER",
         "REDIS_TOKEN",
         "REDIS_URL",
         "NEXT_PUBLIC_*",
@@ -32,6 +33,7 @@
       "passThroughEnv": [
         "APPLICATION_NAME",
         "CV_IMPORT_DAILY_LIMIT",
+        "DATABASE_URL",
         "LOG_LEVEL",
         "OPENAI_API_KEY",
         "OPENAI_CHAT_MODEL",
@@ -43,7 +45,11 @@
         "STRIPE_PRO_PRICE_ID",
         "STRIPE_SECRET_KEY",
         "STRIPE_WEBHOOK_SECRET",
-        "SUPABASE_SERVICE_ROLE_KEY"
+        "SUPABASE_DB_URL",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "WEB_PUSH_PRIVATE_KEY",
+        "WEB_PUSH_PUBLIC_KEY",
+        "WEB_PUSH_SUBJECT"
       ]
     }
   }
