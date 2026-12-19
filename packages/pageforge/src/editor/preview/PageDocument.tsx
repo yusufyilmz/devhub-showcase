@@ -4,7 +4,6 @@ import type {
   PageForgeCollectionProjection,
   PageForgeDevice,
   PageForgePageDraft,
-  PageForgeSectionNode,
   PageForgeSectionTheme,
 } from "@shared/types/page";
 import { Button } from "@shared/ui/button";
@@ -20,6 +19,7 @@ import {
 } from "../original";
 import { ComposedSection, scopeProps } from "./ComposedSection";
 import { type CanvasTools, splitStyle } from "./canvas-layout";
+import { sectionLandmarks } from "./landmarks";
 import { rowVisibility, visibilityClasses } from "./visibility";
 
 type Props = Omit<PageForgePageCompositionProps, "content" | "assetUrl"> & {
@@ -60,30 +60,16 @@ export function PageDocument({ ownerPreview, allowEmailDraft, ...props }: Props)
 
 // Number repeated landmarks in reading order without changing a copied heading or its links.
 function landmarkNumbers(content: Props["content"]) {
-  const numbers = new Map<string, number>();
-  if (content.document.schemaVersion !== 2) return numbers;
-  const counts = new Map<string, number>();
-  function visit(key: string, id: string) {
-    const occurrence = (counts.get(key) ?? 0) + 1;
-    counts.set(key, occurrence);
-    if (occurrence > 1) numbers.set(id, occurrence);
-  }
-  function block(node: PageForgeSectionNode) {
-    if (node.enabled === false) return;
-    if (node.kind === "group") node.children.forEach(block);
-    else if (node.kind === "gallery" || node.kind === "faq") visit(node.kind, node.id);
-  }
+  if (content.document.schemaVersion !== 2) return;
+  const sections: PageForgePageDraft["sections"] = [];
   for (const row of content.document.groups)
     for (const slot of row.slots)
       for (const placement of slot.placements) {
         if (!placement.visible) continue;
-        const doc = content.sections.find((item) => item.id === placement.sectionId)?.document;
-        if (doc?.kind !== "composition") continue;
-        const title = doc.header?.title;
-        if (title && doc.header?.enabled !== false) visit(`title:${title}`, placement.sectionId);
-        doc.content.forEach(block);
+        const section = content.sections.find((item) => item.id === placement.sectionId);
+        if (section) sections.push(section);
       }
-  return numbers;
+  return sectionLandmarks(sections);
 }
 
 function renderDocument({

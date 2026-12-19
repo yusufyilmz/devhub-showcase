@@ -106,6 +106,29 @@ function isStale(snapshot: PageBuilderProps["snapshot"], revision: number, confi
   return snapshot !== null && snapshot.base !== revision && !confirmed;
 }
 
+// Undo restores immutable snapshots, but the history limit can evict the original.
+function hasSectionEdits(selection?: Edit, original?: Edit) {
+  return selection?.section !== original?.section || selection?.theme !== original?.theme;
+}
+
+function useUnsavedWarning(
+  page: Page,
+  saved: Page | undefined,
+  revision: number,
+  sectionChanged: boolean,
+) {
+  const [initialPage] = useState(page);
+  // An untouched first design has no saved snapshot. A conflict can also clear it.
+  const pageChanged = saved ? saved !== page : !!revision || page !== initialPage;
+  const unsaved = sectionChanged || pageChanged;
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsaved]);
+}
+
 export function PageBuilder({
   sectionAssistant,
   initial,
@@ -137,7 +160,7 @@ export function PageBuilder({
   const [conflict, setConflict] = useState<SavedDesign>();
   const [revision, setRevision] = useState(snapshot?.revision ?? 0);
   const [session, setSession] = useState<DraftHistory<Edit>>();
-  const originalEdit = useRef<Edit | undefined>(undefined);
+  const [originalEdit, setOriginalEdit] = useState<Edit>();
   const selection = session?.present;
   const textGesture = useRef<string | undefined>(undefined);
   const canvas = useRef<HTMLElement>(null);
@@ -177,6 +200,8 @@ export function PageBuilder({
   const [confirmed, setConfirmed] = useState(false);
   const [beforeAdd, setBeforeAdd] = useState<typeof history>();
   const stale = isStale(snapshot, initial.revision, confirmed);
+  const sectionChanged = hasSectionEdits(selection, originalEdit);
+  useUnsavedWarning(page, saved, revision, sectionChanged);
 
   function selectSection(key: string) {
     if (editing?.id === key) {
@@ -195,7 +220,7 @@ export function PageBuilder({
       section,
       theme: placementFor(page, section.id)?.presentation.theme,
     };
-    originalEdit.current = original;
+    setOriginalEdit(original);
     setSession(original && createHistory(original));
   }
   function change(update: (draft: Page) => void, origin = history, source = page) {
@@ -215,11 +240,8 @@ export function PageBuilder({
   function finishSection(apply: boolean, returnFocus = false) {
     if (!editing) return false;
     if (!apply && beforeAdd) setHistory(beforeAdd);
-    // Undo restores immutable snapshots, but the history limit can evict the original.
-    const changed =
-      editing !== originalEdit.current?.section || selection?.theme !== originalEdit.current?.theme;
     const next =
-      apply && changed
+      apply && sectionChanged
         ? change((d) => updateSection(d, editing, selection?.theme), beforeAdd ?? history)
         : history;
     if (!next) {
@@ -227,7 +249,7 @@ export function PageBuilder({
       return false;
     }
     setLive(undefined);
-    originalEdit.current = undefined;
+    setOriginalEdit(undefined);
     setSession(undefined);
     setBeforeAdd(undefined);
     setMessage("");

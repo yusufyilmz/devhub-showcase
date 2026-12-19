@@ -4,6 +4,7 @@ import { expect, waitFor } from "storybook/test";
 import { createSectionCatalog } from "../../sections/catalog";
 import { readSection, serializeSection } from "../../sections/documents";
 import { ComposedSection } from "./ComposedSection";
+import { sectionLandmarks } from "./landmarks";
 
 const files = new Map<string, string>();
 function illustrated(...artwork: [string, string][]) {
@@ -68,11 +69,12 @@ type Story = StoryObj<typeof meta>;
 
 function gallery(...names: string[]): Story {
   const sections = names.map(saved);
+  const landmarks = sectionLandmarks(sections);
   return {
     render: (args) => (
       <div className="grid grid-cols-1 gap-xl">
         {sections.map((section) => (
-          <ComposedSection {...args} key={section.id} section={section} />
+          <ComposedSection {...args} key={section.id} landmarks={landmarks} section={section} />
         ))}
       </div>
     ),
@@ -94,6 +96,9 @@ export const HeroLayouts: Story = {
 export const Showcase: Story = {
   ...gallery("Showcase hero", "Portfolio summary"),
   play: async ({ canvas }) => {
+    await expect(
+      canvas.getAllByRole("heading", { level: 2, name: "The Atlas archive" }),
+    ).toHaveLength(2);
     await expect(canvas.getByRole("link", { name: "Explore my work" })).toHaveAttribute(
       "href",
       "https://example.com/projects",
@@ -184,6 +189,8 @@ export const Chronology: Story = {
   ...gallery("Publications", "Releases"),
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole("link", { name: /PDF/ })).toHaveLength(3);
+    const groups = canvas.getAllByRole("navigation", { name: /PDF/ });
+    await expect(new Set(groups.map((group) => group.getAttribute("aria-label"))).size).toBe(3);
     await expect(canvas.getByText("v0.4.0")).toBeVisible();
   },
 };

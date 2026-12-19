@@ -9,13 +9,7 @@ import { cn } from "@shared/theme/cn";
 import { Button } from "../../actions/button";
 import { RevealCard } from "../../cards/reveal-card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsible";
-import {
-  disclosureFrame,
-  disclosureIndicator,
-  disclosureTitle,
-  numberedAnswer,
-  numberedQuestion,
-} from "./styles";
+import { disclosureFrame, disclosureIndicator, disclosureStyles } from "./styles";
 import { useDisclosureState } from "./useDisclosureState";
 
 export type DisclosureItemPresentation =
@@ -89,7 +83,7 @@ export function DisclosureItem({
         <CollapsibleContent>{children}</CollapsibleContent>
       </Collapsible>
     );
-  const numbered = presentation === "numbered" || presentation === "chapter";
+  const styles = disclosureStyles(presentation);
 
   return (
     <div
@@ -98,31 +92,24 @@ export function DisclosureItem({
       data-state={isOpen ? "open" : "closed"}
     >
       {/* The card's padding and chevron shrink with the card, not the screen. */}
-      <div className={cn(numbered && "p-md @sm:p-xl")}>
+      <div className={styles.row}>
         <Button
           aria-controls={`${id}-panel`}
           aria-expanded={isOpen}
           className={cn(
             "group flex w-full cursor-pointer items-center text-left outline-none",
-            numbered
-              ? numberedQuestion
-              : "justify-between gap-md py-md text-sm leading-5 font-medium text-foreground",
-            disclosureTitle(presentation),
+            styles.trigger,
           )}
           id={`${id}-trigger`}
           onClick={toggle}
           type="button"
           unstyled
         >
-          {numbered && number ? (
-            <span className="shrink-0 font-mono text-xs leading-[17px] font-medium text-primary">
-              {number}
-            </span>
-          ) : null}
+          {styles.number && number ? <span className={styles.number}>{number}</span> : null}
           <span className="min-w-0 flex-1 wrap-anywhere">{title}</span>
           <ChevronDown
             aria-hidden="true"
-            className={disclosureIndicator}
+            className={cn(disclosureIndicator, styles.indicator)}
             data-slot="disclosure-indicator"
           />
         </Button>
@@ -131,7 +118,8 @@ export function DisclosureItem({
             aria-labelledby={`${id}-trigger`}
             className={cn(
               "motion-expand text-sm leading-5",
-              numbered ? cn(numberedAnswer, "pt-md") : "pb-md text-foreground",
+              styles.answer,
+              number && styles.indent,
             )}
             id={`${id}-panel`}
           >

@@ -21,15 +21,66 @@ const homes = [
   ["Low house on the water", "For sale", "€620,000 · 4 bed · 2 bath · 190 m² · 2014"],
 ] as const;
 
+const listings = {
+  description: "Browse curated roles and see which ones are accepting applications.",
+  title: "Published listings",
+};
+
+export const samplePostingLabel = "View sample posting";
+
+// The draft requires a destination even for a disabled button. Keep this local
+// until the owner supplies a posting URL and explicitly enables the action.
+function publicRoles(layout: "cards" | "index"): Card[] {
+  const compact = layout === "index";
+  const surface = (): Card["card"] => ({
+    interaction: "static",
+    presentation: { kind: "content", size: compact ? "sm" : "md", treatment: "minimal" },
+  });
+  return [
+    {
+      actions: [
+        {
+          destination: { anchor: "posting", type: "anchor" },
+          disabled: true,
+          id: id(),
+          kind: "studio-button",
+          label: samplePostingLabel,
+          style: "primary",
+        },
+      ],
+      body: compact
+        ? "Sample studio · Remote"
+        : "Sample studio · Remote\nFull time · English and Turkish editorial work.",
+      card: surface(),
+      description: "Open roles",
+      id: id(),
+      kind: "card",
+      title: "Content designer",
+    },
+    {
+      body: compact
+        ? "Sample team · Hybrid\nApplications are closed."
+        : "Sample team · Hybrid\nFront-end systems and documentation.\nApplications are closed.",
+      card: surface(),
+      description: "Closed",
+      id: id(),
+      kind: "card",
+      title: "Design systems engineer",
+    },
+  ];
+}
+
 export function searchLayouts(assets: PageForgeAsset[]) {
   const approved = assets.filter((asset) => asset.status === "approved");
   function preset(
     kind: string,
     collection: SearchLayout,
     header: Header,
-    items: readonly RecordFields[],
+    items: readonly (RecordFields | Card)[],
   ) {
-    const children = items.map(([title, description, body], index): Card => {
+    const children = items.map((item, index): Card => {
+      if ("kind" in item) return item;
+      const [title, description, body] = item;
       const asset = approved[index];
       const media: Card["media"] = asset
         ? {
@@ -97,5 +148,7 @@ export function searchLayouts(assets: PageForgeAsset[]) {
       homes,
     ),
     preset("Searchable listings", "search-listings", { title: "Available homes" }, homes),
+    preset("Public role cards", "filtered-index", listings, publicRoles("cards")),
+    preset("Public role index", "filtered-index", listings, publicRoles("index")),
   ];
 }

@@ -242,12 +242,32 @@ fixtureTest(
     before[0].document.header.title = "Unpublished changes";
     expect(changed).toEqual(before);
     expect(await read(journal)).toEqual(saved);
+
+    await page.goto(site);
+    await button("Page options for Journal").click();
+    await page.getByText("Rename", { exact: true }).click();
+    const rename = page.getByRole("form", { name: "Rename page" });
+    await rename.getByRole("textbox", { name: "Page name" }).fill("Field notes");
+    await rename.getByRole("textbox", { name: "Page slug" }).fill("field-notes");
+    await button("Save name and slug").click();
+    await page.getByRole("link", { exact: true, name: "Field notes" }).click();
+    await expect(page).toHaveURL(journal);
+    await expect(heading("Page design · Field notes")).toBeVisible();
+    await button("Edit section").last().click();
+    await expect(field("Heading")).toHaveValue("From the kitchen");
+    await expect(field("Footer")).toHaveValue("Come by on Friday.");
+    await button("Done").click();
+    await expect(button("Edit section").last()).toBeFocused();
+    expect(await read(journal)).toEqual(saved);
+    expect(await read(home)).toEqual(changed);
+
     const live = await request.get(`/${handle}`);
     await expect(live).toBeOK();
     const html = await live.text();
     expect(html).toContain("Dinner at the orchard");
     expect(html).toContain("Can we sit outside?");
     expect(html).not.toContain("Unpublished changes");
+    expect((await request.get(`/${handle}/field-notes`)).status()).toBe(404);
     await page.goto(`/${handle}/journal`);
     await expect(heading("From the kitchen")).toBeVisible();
     await expect(page.getByText("Orchard gate", { exact: true })).toBeVisible();

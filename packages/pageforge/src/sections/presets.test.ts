@@ -46,20 +46,46 @@ describe("Editable section presets", () => {
     expect(copy.document.header).toEqual(source.document.header);
     expect(createSectionPreset({ kind: "services" }, allocate())).toEqual(source);
   });
-  it("uses explicit assets for Gallery and mixed content and keeps FAQ items on layout switch", () => {
-    const image = { alt: "Events", assetId: id(90) };
-    for (const kind of ["gallery", "mixed"] as const) {
-      const result = createSectionPreset({ images: [image], kind }, allocate());
-      expect(sectionReferences(result).assetId).toContain(id(90));
-      expect(readSection(serializeSection(result))).toEqual(result);
-    }
-    const faq = createSectionPreset({ kind: "faq" }, allocate());
+  it.each(["gallery", "mixed"] as const)(
+    "keeps %s artwork and order through every gallery layout",
+    (kind) => {
+      const images = [
+        { alt: "Events", assetId: id(90), caption: "Private dining" },
+        { alt: "Garden", assetId: id(91), caption: "Outdoor tables" },
+      ];
+      let result = createSectionPreset({ images, kind }, allocate());
+      const block = result.document.content.find((node) => node.kind === "gallery");
+      if (!block) throw new Error("Missing gallery");
+      expect(block.images).toMatchObject(images);
+      const original = sectionReferences(result);
+      for (const layout of ["masonry", "carousel", "featured", "cards", "grid"] as const) {
+        const edited = applySectionCommands(result, [
+          { changes: { kind: "gallery", layout }, id: block.id, type: "update" },
+        ]);
+        result = readSection(serializeSection(edited));
+        expect(sectionReferences(result)).toEqual(original);
+        expect(result.document.content.find((node) => node.id === block.id)).toEqual({
+          ...block,
+          layout,
+        });
+      }
+    },
+  );
+
+  it("keeps rich and plain FAQ items together across layout changes", () => {
+    let faq = createSectionPreset({ kind: "faq" }, allocate());
     const block = faq.document.content[0];
-    if (block?.kind !== "faq") throw new Error("Missing FAQ");
-    expect(
-      applySectionCommands(faq, [
-        { changes: { kind: "faq", layout: "tabs" }, id: block.id, type: "update" },
-      ]).document.content[0],
-    ).toMatchObject({ items: block.items, layout: "tabs" });
+    if (block?.kind !== "faq" || !block.items[0]) throw new Error("Missing FAQ");
+    block.items[0].media = { alt: "Room plan", assetId: id(90) };
+    block.items[0].links = [
+      { destination: { anchor: "menu", type: "anchor" }, id: id(91), label: "Dinner menu" },
+    ];
+    for (const layout of ["tabs", "carousel", "accordion"] as const) {
+      const edited = applySectionCommands(faq, [
+        { changes: { kind: "faq", layout }, id: block.id, type: "update" },
+      ]);
+      faq = readSection(serializeSection(edited));
+      expect(faq.document.content).toEqual([{ ...block, layout }]);
+    }
   });
 });

@@ -74,7 +74,11 @@ function profileDefaults(
       </a>
     ),
     brand: (
-      <a aria-label={profile.name} className="no-underline! hover:opacity-80" href="#main-content">
+      <a
+        aria-label={`${getNameInitials(profile.name)} · ${profile.name}`}
+        className="no-underline! hover:opacity-80"
+        href="#main-content"
+      >
         <Wordmark className="leading-none" initials={getNameInitials(profile.name)} size="lg" />
       </a>
     ),

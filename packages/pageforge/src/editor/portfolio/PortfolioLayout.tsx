@@ -57,7 +57,7 @@ export function PortfolioLayout({
           >
             <span
               aria-hidden="true"
-              className="folio-monogram inline-flex size-9 shrink-0 items-center justify-center rounded-[0.65rem] border border-current text-[0.85rem] text-accent"
+              className="folio-monogram inline-flex size-9 shrink-0 items-center justify-center rounded-[0.65rem] border border-current text-[0.85rem] text-primary"
             >
               {getNameInitials(profile.name)}
             </span>
@@ -99,7 +99,7 @@ export function PortfolioLayout({
             <div className="folio-actions mt-6 flex flex-wrap items-center gap-6 text-[13px] [&_a]:py-2.5">
               {projects.length > 0 && (
                 <Button
-                  className="folio-primary rounded-[3px] border border-primary bg-primary px-5 py-3.5 font-[650] text-background no-underline"
+                  className="folio-primary rounded-[3px] border border-primary bg-primary px-5 py-3.5 font-[650] text-primary-foreground! no-underline"
                   href="#work"
                   variant="default"
                 >

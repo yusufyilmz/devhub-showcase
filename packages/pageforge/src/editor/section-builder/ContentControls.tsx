@@ -14,6 +14,7 @@ import { Switch } from "@shared/ui/switch";
 
 import type { SectionCommand } from "../../sections/command-schema";
 import { sectionReferences } from "../../sections/identity";
+import { samplePostingLabel } from "../../sections/search-layouts";
 import { Field } from "../shared/DesignFields";
 
 export type Dispatch = (commands: SectionCommand[], focus?: string) => boolean;
@@ -218,9 +219,20 @@ const buttonShape = pageForgeSectionFieldsSchema.shape.header.unwrap().shape.act
   .element.options[0].shape;
 type ButtonEntry = Extract<Action, { destination: unknown }>;
 
-function LinkFields({ item, refresh }: Props & { item: ButtonEntry | Link }) {
-  const { sectionTools: t, sectionAuthoring: a } = useMessages().studio;
+function LinkFields({ item, refresh, card }: Props & { item: ButtonEntry | Link; card?: boolean }) {
+  const { sectionTools: t, sectionAuthoring: a, sectionLayouts } = useMessages().studio;
   const dest = item.destination;
+  const editableTarget = dest.type === "external" || dest.type === "anchor";
+  const configurable = card && editableTarget && "kind" in item && item.disabled !== undefined;
+  const samplePosting =
+    configurable && item.kind === "studio-button" && item.label === samplePostingLabel;
+  function canEnable(target: Link["destination"]) {
+    return (
+      (!samplePosting || target.type === "external") &&
+      buttonShape.destination.safeParse(target).success
+    );
+  }
+  const validTarget = configurable && canEnable(dest);
   return (
     <>
       <Field
@@ -267,7 +279,7 @@ function LinkFields({ item, refresh }: Props & { item: ButtonEntry | Link }) {
           </div>
         </details>
       )}
-      {(dest.type === "external" || dest.type === "anchor") && (
+      {editableTarget && (
         <Field
           label={t.target}
           value={dest.type === "anchor" ? `#${dest.anchor}` : dest.url}
@@ -275,9 +287,24 @@ function LinkFields({ item, refresh }: Props & { item: ButtonEntry | Link }) {
             item.destination = value.startsWith("#")
               ? { anchor: value.slice(1), type: "anchor" }
               : { type: "external", url: value };
+            // Ordinary actions retain the owner's choice while typing an incomplete anchor or URL.
+            if (samplePosting && !canEnable(item.destination)) item.disabled = true;
             refresh();
           }}
         />
+      )}
+      {configurable && (
+        <Label className="flex items-center justify-between">
+          {sectionLayouts.enableAction} · {item.label}
+          <Switch
+            checked={!item.disabled && validTarget}
+            disabled={!validTarget}
+            onCheckedChange={(enabled) => {
+              item.disabled = !enabled;
+              refresh();
+            }}
+          />
+        </Label>
       )}
       <Label className="flex items-center justify-between">
         {t.newTab}
@@ -294,6 +321,7 @@ function LinkFields({ item, refresh }: Props & { item: ButtonEntry | Link }) {
 }
 
 export function ActionFields({
+  card,
   items = [],
   ownerId,
   slot = "actions",
@@ -302,6 +330,7 @@ export function ActionFields({
   createOwner = false,
   nestedButtons = false,
 }: Props & {
+  card?: boolean;
   createOwner?: boolean;
   nestedButtons?: boolean;
   items?: (Action | Link)[];
@@ -347,7 +376,7 @@ export function ActionFields({
               />
             </fieldset>
           ) : (
-            <LinkFields item={item} refresh={refresh} />
+            <LinkFields card={card} item={item} refresh={refresh} />
           )}
           <ItemControls count={items.length} index={index} item={item} limit={limit} run={run} />
         </div>
