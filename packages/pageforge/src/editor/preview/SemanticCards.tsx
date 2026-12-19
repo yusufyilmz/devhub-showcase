@@ -98,6 +98,8 @@ type OrderedProps = {
 
 // Keep the full editable card under its own list marker. CSS numbering skips hidden entries.
 export function OrderedCards({ children, device, label, layout, nodes }: OrderedProps) {
+  // A copied card can carry the original flag. Expose one current step at most.
+  const current = nodes.find((node) => node.kind === "card" && node.current);
   return (
     <Timeline
       aria-label={label}
@@ -111,7 +113,7 @@ export function OrderedCards({ children, device, label, layout, nodes }: Ordered
       {nodes.map(({ id, visibility }, index) => {
         const className = visibilityClasses(device, visibility);
         return layout === "timeline" ? (
-          <TimelineItem className={className} key={id}>
+          <TimelineItem className={className} current={current?.id === id} key={id}>
             {children[index]}
           </TimelineItem>
         ) : (

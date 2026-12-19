@@ -8,7 +8,12 @@ import { Button } from "@shared/ui/button";
 import { Label } from "@shared/ui/label";
 import { Switch } from "@shared/ui/switch";
 
-import { acceptsKind, groupNeighbor, type locate } from "../../sections/block-layout";
+import {
+  acceptsKind,
+  groupNeighbor,
+  isSearchCollection,
+  type locate,
+} from "../../sections/block-layout";
 import { Choice, type Dispatch } from "./ContentControls";
 import { ServiceLayoutFields } from "./ServiceLayoutFields";
 
@@ -16,7 +21,7 @@ type Group = Extract<Node, { kind: "group" }>;
 const options = pageForgeGroupSettingsSchema.shape;
 
 export function GroupFields({ group, refresh }: { group: Group; refresh: () => void }) {
-  const { sectionAuthoring: a, sectionTools: t } = useMessages().studio;
+  const { sectionAuthoring: a, sectionTools: t, sectionLayouts } = useMessages().studio;
   return (
     <div className="grid min-w-0 gap-sm">
       <ServiceLayoutFields
@@ -26,6 +31,9 @@ export function GroupFields({ group, refresh }: { group: Group; refresh: () => v
           refresh();
         }}
       />
+      {isSearchCollection(group.collection) && (
+        <p className="text-sm text-muted-foreground">{sectionLayouts.searchHelp}</p>
+      )}
       {!group.collection && (
         <>
           <Choice

@@ -90,8 +90,9 @@ export const InsertFeatureBlocks: Story = {
 export const FictionalConversation: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole("searchbox", { name: "Find a section" }), "conversation");
-    await expect(canvas.getByText(/^Sample · Assistant conversation/)).toBeVisible();
-    await userEvent.click(canvas.getByRole("button", { name: "Assistant conversation" }));
+    const conversation = canvas.getByRole("button", { name: "Assistant conversation" });
+    await expect(within(conversation).getByText(/^Sample · Assistant conversation/)).toBeVisible();
+    await userEvent.click(conversation);
     await expect(canvas.getByText(/Sample exchange between a fictional visitor/)).toBeVisible();
     await userEvent.click(
       canvas.getByRole("button", { name: "Add Assistant conversation section" }),

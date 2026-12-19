@@ -17,6 +17,8 @@ The [composition renderer](../../packages/pageforge/src/editor/preview/ComposedS
 | Spotlight mask | Pick fixed or cursor tracking, or set `cursor`, `x`, `y` and `radius`. The mask reveals decorative artwork only. |
 | Motion | `animation`, `reveal` and `parallax` use the shared motion settings and reduced motion behavior. |
 
+[Motion backgrounds](../../packages/pageforge/src/editor/preview/MotionBackground.tsx) use `motionMedia.kind` to select the bundled video or GIF. Set `motionMedia.assetId` for an optional site-owned poster. The visitor starts playback explicitly. Leaving the tab or reducing motion stops playback. A missing poster falls back to the bundled still. The player accepts no external animation URL.
+
 **Show background** off retains the draft configuration while hiding all decoration. **Show gradient** off hides only the custom gradient. **Reset** removes the selected override. The editor keeps presets editable as values. Scroll progress, back-to-top and next-section navigation belong to the page host.
 
 ## Card

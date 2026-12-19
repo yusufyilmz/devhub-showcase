@@ -155,6 +155,7 @@ export const pageForgeSectionBlocks = {
     ...block,
     binding: pageForgeBindingSchema.optional(),
     body: body.optional(),
+    current: z.boolean().optional(),
     description: description.optional(),
     kind: z.literal("card"),
     title,
@@ -194,6 +195,26 @@ export const pageForgeSectionBlocks = {
     ...block,
     binding: pageForgeBindingSchema.optional(),
     body,
+    countdown: z
+      .strictObject({
+        completion: title,
+        target: z.iso
+          .datetime({ precision: 0 })
+          .refine((value) => !value.startsWith("0000-"), "Invalid year"),
+        timeZone: z
+          .string()
+          .max(100)
+          .regex(/^(UTC|[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+)+)$/)
+          .refine((timeZone) => {
+            try {
+              new Intl.DateTimeFormat("en", { timeZone });
+              return true;
+            } catch {
+              return false;
+            }
+          }, "Unknown time zone"),
+      })
+      .optional(),
     format: z.literal("markdown").optional(),
     heading: title.optional(),
     // No implicit account address. An empty inquiry stays a disabled preview.
@@ -209,6 +230,20 @@ export const pageForgeSectionBlocks = {
   }),
   widget: z.strictObject({ ...block, collectionId: id, kind: z.literal("widget") }),
 };
+const cardCollections = [
+  "bento",
+  "walkthrough",
+  "quotes",
+  "facts",
+  "metrics",
+  "steps",
+  "timeline",
+  "filtered-index",
+  "filtered-grid",
+  "search-hero",
+  "search-listings",
+  "basket",
+] as const;
 export const pageForgeGroupSettingsSchema = z.strictObject({
   alignment: alignment.optional(),
   collection: z
@@ -222,13 +257,7 @@ export const pageForgeGroupSettingsSchema = z.strictObject({
       "packages",
       "comparison",
       "index",
-      "bento",
-      "walkthrough",
-      "quotes",
-      "facts",
-      "metrics",
-      "steps",
-      "timeline",
+      ...cardCollections,
     ])
     .optional(),
   gap: z.union([z.literal(8), z.literal(16), z.literal(24), z.literal(32)]).optional(),
@@ -318,15 +347,7 @@ export const pageForgeSectionDraftSchema = draft.superRefine((section, ctx) => {
     targets.add(node.id);
     if (node.kind === "group") {
       if (node.collection) {
-        const cardCollection = [
-          "bento",
-          "walkthrough",
-          "quotes",
-          "facts",
-          "metrics",
-          "steps",
-          "timeline",
-        ].includes(node.collection);
+        const cardCollection = cardCollections.some((kind) => kind === node.collection);
         const expected = cardCollection ? "card" : "service";
         if (node.children.some((child) => child.kind !== expected))
           ctx.addIssue({

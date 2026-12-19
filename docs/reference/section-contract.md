@@ -81,7 +81,13 @@ Every node has a UUID and a registered `kind`. Optional `enabled`, `visibility`,
 | `group` | Generic layouts accept mixed children. A collection constrains every child to the same permitted kind. | [ServiceCollection](../../packages/pageforge/src/editor/preview/ServiceCollection.tsx) and [SemanticCards](../../packages/pageforge/src/editor/preview/SemanticCards.tsx) reuse the ordered children and their labels. |
 | `widget` | Only a collectionId and common node fields. Connected insertion requires host eligibility. | Reserved. The generic renderer returns no widget output. |
 
-Service collections allow list, gallery, carousel, accordion, tabs, numbered, packages, comparison and index. Card collections allow bento, walkthrough, quotes, facts, metrics, steps and timeline. [BindingFields](../../packages/pageforge/src/editor/section-builder/BindingFields.tsx) can bind text or card body to a collection kind, collection slug, entry slug and title/summary/body field. Card `titleSource.binding` accepts title only. The [page adapter](../../packages/pageforge/src/pages/index.ts) resolves only supplied projections.
+Service collections allow list, gallery, carousel, accordion, tabs, numbered, packages, comparison and index. Card collections allow bento, walkthrough, quotes, facts, metrics, steps, timeline, basket, filtered-index, filtered-grid, search-hero and search-listings. [BindingFields](../../packages/pageforge/src/editor/section-builder/BindingFields.tsx) can bind text or card body to a collection kind, collection slug, entry slug and title/summary/body field. Card `titleSource.binding` accepts title only. The [page adapter](../../packages/pageforge/src/pages/index.ts) resolves only supplied projections.
+
+### Time, filters and checkout
+
+- [Countdowns](../../packages/pageforge/src/editor/preview/SectionCountdown.tsx) live on text blocks. Store a UTC target with seconds, a named display zone or UTC, and a completion message of 1–120 characters. Pausing freezes the digits while the deadline stays fixed. The initial render shows a dated fallback. A timeline may mark one card `current`. The first visible marked step wins if an import contains duplicates.
+- [Filters](../../packages/pageforge/src/editor/preview/SearchCollection.tsx) derive categories from visible card descriptions. Keywords search the rendered title, description and body after access and visibility checks. Search hero initially waits for a submission. Queries and selections stay in the browser. Cards can use existing entry bindings. No new listing service or customer records are required.
+- [Basket and payment](../../packages/pageforge/src/editor/preview/BasketCollection.tsx) renders authored order examples with payment disabled. A separate application may pass an authorized checkout to `BasketCollection` from `@shared/pageforge/preview`. That host owns the actual summary, fields, amount, pending state and payment callback. Published pages never provide the adapter or submit card data.
 
 ## Responsive layout and inheritance
 
@@ -98,7 +104,7 @@ The reader rejects unknown kinds, versions and fields, nested sections, a third 
 
 [Commands](../../packages/pageforge/src/sections/command-schema.ts) accept 1–48 operations per batch. [Proposals](../../packages/pageforge/src/sections/proposals.ts) add a request ID, both versions and the owner, site, page, placement, section, selection and expected revision. The host supplies allowed operations, eligible assets, pages and collections. Review and acceptance replay the same reducer. Invalid or stale changes fail before replacement. Callbacks, credentials, raw styles and private records stay outside the document.
 
-PFG-108 owns placement, PFG-123 personal copies and PFG-134 persistence. The [builder trigger](../../apps/my-dev-studio/supabase/migrations/20261218090000_pageforge_section_contract.sql) checks new v2 writes for duplicate IDs across the page, missing section-local targets and invalid presentation or text options. Existing records and releases stay unchanged. Coordinate new fields across readers, SQL validation, writes, transfer and [release projection](../../apps/my-dev-studio/supabase/migrations/20261217120000_pageforge_release_privacy.sql). Include each new asset reference in `private.pageforge_section_asset_ids`. Device visibility alone provides no access control. Only approved, unrevoked assets in the active release may reach visitors.
+PFG-108 owns placement, PFG-123 personal copies and PFG-134 persistence. The [builder trigger](../../apps/my-dev-studio/supabase/migrations/20261218090000_pageforge_section_contract.sql) checks new v2 writes for duplicate IDs across the page, missing section-local targets and invalid presentation or text options. The [layout migration](../../apps/my-dev-studio/supabase/migrations/20261219122702_pageforge_section_layouts.sql) checks collections, milestones, countdowns and background media. It also reapplies visibility before resolving old image grants. Neither migration rewrites existing records or releases. Coordinate new fields across readers, SQL validation, writes, transfer and [release projection](../../apps/my-dev-studio/supabase/migrations/20261217120000_pageforge_release_privacy.sql). Include each new asset reference in `private.pageforge_section_asset_ids`. Device visibility alone provides no access control. Only approved, unrevoked assets in the active release may reach visitors.
 
 ## Category boundaries
 
@@ -108,19 +114,21 @@ The [inventory](section-builder-inventory.md#family-evidence) records family sou
 | --- | --- | --- |
 | 03.00 Structure | Headings, text, mixed groups, tabs and disclosures | Registered children only |
 | 03.01 Services and pricing | Services, features, plan cards and comparisons | No checkout or subscription |
-| 03.02 Identity | Hero, about, profile and team compositions | No account lookup or countdown |
+| 03.02 Identity | Hero, about, profile and team compositions | Optional local countdown and bundled motion. No account lookup |
 | 03.03 Portfolio | Projects, skills, roles, timelines and resource metadata | Explicit HTTPS resources only. The destination checks file access. |
 | 03.04 Editorial | Galleries, articles, posts and video | Site images and YouTube IDs only, no live social feed |
 | 03.05 Contact | Links, calls to action and email drafts | No hosted submission or mailing list |
 | 03.06 Education | Programs, research and teaching | No enrollment |
 | 03.07 Help | FAQ, steps, legal copy and contents links | Anchor targets need review |
 | 03.08 Productivity | Sample schedules, boards and reminders | No private workspace sync |
-| 03.09 Commerce | Catalogs, menus and example orders | No cart mutation or payment |
+| 03.09 Commerce | Filterable catalogs, menus and example orders | No cart mutation or payment |
 | 03.10 Events | Schedules and booking links | No reservation |
 | 03.11 Trust | Quotes, credentials and metrics | No review or referral processing |
 | 03.12 Fitness | Sample workouts, meals and metrics | No personal health data feed |
 | 03.13 Career | Role descriptions and sample trackers | No application submission |
 | 03.14 Assistant | Sample conversation and prompts | No visitor model call |
+
+[Planner controls](../../packages/pageforge/src/editor/preview/planning/index.ts) accept the host’s authorized task list or reminder schedule. Missing handlers disable edits. Rejected saves retain the input for retry. [Fitness views](../../packages/pageforge/src/editor/preview/fitness/index.ts) accept a host-supplied agenda, workout or meal with explicit access. No access renders nothing. Pending and read-only views disable writes. These props never enter a builder record. The application remains responsible for authorization, scheduling, persistence and delivery.
 
 ## Verify the contract
 

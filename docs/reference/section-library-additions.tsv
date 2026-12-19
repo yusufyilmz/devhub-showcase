@@ -1,0 +1,118 @@
+Master	Name	Component	Variant
+2540:1413	Section	2537:1599	Layout=Contained
+2540:1413	Section	2540:1414	Layout=Compact
+2540:1413	Section	2540:1421	Layout=Reading
+2540:1413	Section	2540:1428	Layout=Bleed
+2537:1494	SectionBackground	2537:1494	MyDevStudio / SectionBackground
+3199:5556	SectionBackground / Presets	3199:5438	Preset=Transparent
+3199:5556	SectionBackground / Presets	3199:5454	Preset=Editorial
+3199:5556	SectionBackground / Presets	3199:5470	Preset=Aurora
+3199:5556	SectionBackground / Presets	3199:5495	Preset=Grid
+3199:5556	SectionBackground / Presets	3199:5512	Preset=Spotlight
+3199:5556	SectionBackground / Presets	3199:5531	Preset=Mesh
+117:332	SectionHeading	117:317	level=2, type=standard, textEffect=none
+117:332	SectionHeading	117:322	level=1, type=standard, textEffect=none
+117:332	SectionHeading	117:327	level=3, type=standard, textEffect=none
+117:332	SectionHeading	415:4922	level=2, type=display-sm, textEffect=none
+117:332	SectionHeading	415:4927	level=1, type=display-sm, textEffect=none
+117:332	SectionHeading	415:4932	level=3, type=display-sm, textEffect=none
+117:332	SectionHeading	415:4937	level=2, type=display, textEffect=none
+117:332	SectionHeading	415:4942	level=1, type=display, textEffect=none
+117:332	SectionHeading	415:4947	level=3, type=display, textEffect=none
+117:332	SectionHeading	415:4952	level=2, type=display-lg, textEffect=none
+117:332	SectionHeading	415:4957	level=1, type=display-lg, textEffect=none
+117:332	SectionHeading	415:4962	level=3, type=display-lg, textEffect=none
+117:332	SectionHeading	1248:3859	level=2, type=library-mobile, textEffect=none
+117:332	SectionHeading	1248:3876	level=2, type=library-desktop, textEffect=none
+117:332	SectionHeading	1248:3893	level=2, type=library-wide, textEffect=none
+117:332	SectionHeading	1258:3932	level=2, type=standard-mobile, textEffect=none
+117:332	SectionHeading	1258:3948	level=2, type=standard-desktop, textEffect=none
+117:332	SectionHeading	1258:3964	level=2, type=standard-wide, textEffect=none
+117:332	SectionHeading	1258:3980	level=2, type=theme-accent-mobile, textEffect=none
+117:332	SectionHeading	1258:3997	level=2, type=theme-accent-desktop, textEffect=none
+117:332	SectionHeading	1258:4014	level=2, type=theme-accent-wide, textEffect=none
+117:332	SectionHeading	1258:4031	level=2, type=display-sm-mobile, textEffect=none
+117:332	SectionHeading	1258:4047	level=2, type=display-sm-desktop, textEffect=none
+117:332	SectionHeading	1258:4063	level=2, type=display-sm-wide, textEffect=none
+117:332	SectionHeading	1258:4079	level=2, type=display-mobile, textEffect=none
+117:332	SectionHeading	1258:4095	level=2, type=display-desktop, textEffect=none
+117:332	SectionHeading	1258:4111	level=2, type=display-wide, textEffect=none
+117:332	SectionHeading	1258:4127	level=2, type=display-lg-mobile, textEffect=none
+117:332	SectionHeading	1258:4143	level=2, type=display-lg-desktop, textEffect=none
+117:332	SectionHeading	1258:4159	level=2, type=display-lg-wide, textEffect=none
+117:332	SectionHeading	1291:1210	level=2, type=library-stat-mobile, textEffect=none
+117:332	SectionHeading	1291:1235	level=2, type=library-stat-desktop, textEffect=none
+117:332	SectionHeading	1291:1260	level=2, type=library-stat-wide, textEffect=none
+117:332	SectionHeading	3936:125819	level=2, type=standard, textEffect=gradient
+117:332	SectionHeading	3936:125824	level=1, type=standard, textEffect=gradient
+117:332	SectionHeading	3936:125829	level=3, type=standard, textEffect=gradient
+117:332	SectionHeading	3936:125834	level=2, type=display-sm, textEffect=gradient
+117:332	SectionHeading	3936:125839	level=1, type=display-sm, textEffect=gradient
+117:332	SectionHeading	3936:125844	level=3, type=display-sm, textEffect=gradient
+117:332	SectionHeading	3936:125849	level=2, type=display, textEffect=gradient
+117:332	SectionHeading	3936:125854	level=1, type=display, textEffect=gradient
+117:332	SectionHeading	3936:125859	level=3, type=display, textEffect=gradient
+117:332	SectionHeading	3936:125864	level=2, type=display-lg, textEffect=gradient
+117:332	SectionHeading	3936:125869	level=1, type=display-lg, textEffect=gradient
+117:332	SectionHeading	3936:125874	level=3, type=display-lg, textEffect=gradient
+117:332	SectionHeading	3936:125879	level=2, type=library-mobile, textEffect=gradient
+117:332	SectionHeading	3936:125889	level=2, type=library-desktop, textEffect=gradient
+117:332	SectionHeading	3936:125899	level=2, type=library-wide, textEffect=gradient
+117:332	SectionHeading	3936:125909	level=2, type=standard-mobile, textEffect=gradient
+117:332	SectionHeading	3936:125919	level=2, type=standard-desktop, textEffect=gradient
+117:332	SectionHeading	3936:125929	level=2, type=standard-wide, textEffect=gradient
+117:332	SectionHeading	3936:125939	level=2, type=theme-accent-mobile, textEffect=gradient
+117:332	SectionHeading	3936:125950	level=2, type=theme-accent-desktop, textEffect=gradient
+117:332	SectionHeading	3936:125961	level=2, type=theme-accent-wide, textEffect=gradient
+117:332	SectionHeading	3936:125972	level=2, type=display-sm-mobile, textEffect=gradient
+117:332	SectionHeading	3936:125982	level=2, type=display-sm-desktop, textEffect=gradient
+117:332	SectionHeading	3936:125992	level=2, type=display-sm-wide, textEffect=gradient
+117:332	SectionHeading	3936:126002	level=2, type=display-mobile, textEffect=gradient
+117:332	SectionHeading	3936:126012	level=2, type=display-desktop, textEffect=gradient
+117:332	SectionHeading	3936:126022	level=2, type=display-wide, textEffect=gradient
+117:332	SectionHeading	3936:126032	level=2, type=display-lg-mobile, textEffect=gradient
+117:332	SectionHeading	3936:126042	level=2, type=display-lg-desktop, textEffect=gradient
+117:332	SectionHeading	3936:126052	level=2, type=display-lg-wide, textEffect=gradient
+117:332	SectionHeading	3936:126062	level=2, type=library-stat-mobile, textEffect=gradient
+117:332	SectionHeading	3936:126081	level=2, type=library-stat-desktop, textEffect=gradient
+117:332	SectionHeading	3936:126100	level=2, type=library-stat-wide, textEffect=gradient
+2571:3347	SectionFooter	2571:3348	Layout=Inline
+2571:3347	SectionFooter	2571:3362	Layout=Stacked
+2571:3421	SectionContent	2571:3421	MyDevStudio / SectionContent
+2571:3376	ContentGroup	2571:3377	Layout=Stack
+2571:3376	ContentGroup	2571:3388	Layout=Row
+2571:3376	ContentGroup	2571:3399	Layout=Grid
+2571:3376	ContentGroup	2571:3410	Layout=Split
+2571:3376	ContentGroup	3189:4914	Layout=Masonry
+2540:1385	CollectionGrid	2537:1558	Columns=3
+2540:1385	CollectionGrid	2540:1386	Columns=2
+2540:1385	CollectionGrid	2540:1395	Columns=1
+2540:1385	CollectionGrid	2540:1404	Columns=4
+2542:1390	SplitLayout	2542:1391	Layout=Aside-left
+2542:1390	SplitLayout	2542:1421	Layout=Aside-right
+2542:1390	SplitLayout	2542:1451	Layout=Stacked
+117:336	_Section content	117:336	MyDevStudio / _Section content
+117:410	SectionFrame	117:338	surface=plain, width=contained
+117:410	SectionFrame	117:346	surface=plain, width=reading
+117:410	SectionFrame	117:354	surface=plain, width=bleed
+117:410	SectionFrame	117:362	surface=muted, width=contained
+117:410	SectionFrame	117:370	surface=muted, width=reading
+117:410	SectionFrame	117:378	surface=muted, width=bleed
+117:410	SectionFrame	117:386	surface=card, width=contained
+117:410	SectionFrame	117:394	surface=card, width=reading
+117:410	SectionFrame	117:402	surface=card, width=bleed
+2540:1371	Compatibility / SectionHeader	2537:1512	Layout=Stacked
+2540:1371	Compatibility / SectionHeader	2540:1372	Layout=Inline
+2540:1371	Compatibility / SectionHeader	2540:1375	Layout=Compact
+3417:12617	Media / Team portrait cool	3417:12617	MyDevStudio / Media / Team portrait cool
+3417:12618	Media / Team portrait warm	3417:12618	MyDevStudio / Media / Team portrait warm
+3417:12619	Media / Speaker portrait cool	3417:12619	MyDevStudio / Media / Speaker portrait cool
+3417:12625	Media / Speaker portrait warm	3417:12625	MyDevStudio / Media / Speaker portrait warm
+3232:7782	Sections / Services / Numbered row / Wide	3232:7782	MyDevStudio / Sections / Services / Numbered row / Wide
+3232:7786	Sections / Services / Numbered row / Compact	3232:7786	MyDevStudio / Sections / Services / Numbered row / Compact
+3232:7790	Sections / Services / Index row / Wide	3232:7790	MyDevStudio / Sections / Services / Index row / Wide
+3232:7795	Sections / Services / Index row / Compact	3232:7795	MyDevStudio / Sections / Services / Index row / Compact
+3232:7800	Sections / Services / Package item	3232:7800	MyDevStudio / Sections / Services / Package item
+3250:8001	Media / Atlas product illustration	3250:8001	MyDevStudio / Media / Atlas product illustration
+2354:1596	Sections / Plans / Comparison row · Wide	2354:1596	MyDevStudio / Sections / Plans / Comparison row · Wide
+2354:1602	Sections / Plans / Comparison row · Compact	2354:1602	MyDevStudio / Sections / Plans / Comparison row · Compact

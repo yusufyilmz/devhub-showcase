@@ -5,6 +5,7 @@ import { expect, fn, waitFor, within } from "storybook/test";
 
 import type { PageForgeSectionDraft, PageForgeSectionNode } from "@shared/types/page";
 
+import { id } from "../../__mocks__/fixtures";
 import { SurfaceFields } from "./SurfaceFields";
 
 type Background = PageForgeSectionDraft["document"]["background"];
@@ -21,6 +22,7 @@ const meta = {
       <div className="w-full max-w-xs">
         {args.kind === "background" ? (
           <SurfaceFields
+            assets={args.assets}
             kind="background"
             value={paint}
             write={(v) => {
@@ -167,5 +169,42 @@ export const CardPresentation: Story = {
       type: "glass",
     });
     await expect(canvas.queryByRole("combobox", { name: "Overlay" })).toBeNull();
+  },
+};
+
+export const MotionPoster: Story = {
+  args: {
+    assets: [
+      { bytes: 42, id: id(1), label: "Dawn", status: "approved" },
+      { bytes: 42, id: id(2), label: "Withdrawn", status: "revoked" },
+    ],
+    kind: "background",
+  },
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
+    const menu = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByText("Section background"));
+    const choose = async (control: string, name: string) => {
+      await userEvent.click(canvas.getByRole("combobox", { name: control }));
+      await userEvent.click(await menu.findByRole("option", { name }));
+      await waitFor(() =>
+        expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+      );
+    };
+    await choose("Background media", "Video");
+    await userEvent.click(canvas.getByRole("combobox", { name: "Poster image" }));
+    await expect(menu.queryByRole("option", { name: "Withdrawn" })).toBeNull();
+    await userEvent.click(await menu.findByRole("option", { name: "Dawn" }));
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.body.style.pointerEvents).not.toBe("none"),
+    );
+    await choose("Background media", "GIF");
+    await expect(args.write).toHaveBeenLastCalledWith({
+      gradient: "ocean",
+      motionMedia: { assetId: id(1), kind: "gif" },
+      surface: "muted",
+    });
+    await choose("Background media", "None");
+    await expect(args.write).toHaveBeenLastCalledWith({ gradient: "ocean", surface: "muted" });
+    await expect(canvas.queryByRole("combobox", { name: "Poster image" })).toBeNull();
   },
 };

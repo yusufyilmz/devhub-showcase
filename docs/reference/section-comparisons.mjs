@@ -1,3 +1,5 @@
+import { appComparison } from "./section-app-comparisons.mjs";
+
 // One target per archived label, even where multiple artwork/viewport examples use the same
 // component. A catalog target proves that the owner can start an editable document only.
 const examples = {
@@ -16,6 +18,7 @@ const examples = {
     Visitor: "Visitor conversation",
   },
   BagCheckoutSection: {
+    "Basket and payment": "Basket and payment",
     "Inline bag": "Inline basket",
   },
   BlogPost: {
@@ -32,6 +35,7 @@ const examples = {
   },
   CollectionGridSection: {
     "Editorial collections": "Editorial collections",
+    "Filtered shop grid": "Filtered shop grid",
   },
   ContactFormSection: {
     "Inline inquiry": "Inline inquiry",
@@ -92,12 +96,14 @@ const examples = {
     "Photography mosaic": "Artwork mosaic",
   },
   HeroLayouts: {
+    Countdown: "Countdown hero",
     Editorial: "Editorial hero",
     Photography: "Photography hero",
     "Split image": "Split image hero",
   },
   HeroSection: {
     Default: "Showcase hero",
+    "Video or GIF": "Video hero",
   },
   JobListingsPublic: {
     "Compact index": "Compact job index",
@@ -112,6 +118,7 @@ const examples = {
   },
   Milestone: {
     Column: "Project timeline",
+    "Current (proposal)": "Current milestone",
     Row: "Project timeline",
   },
   OfferComparisonSection: {
@@ -124,6 +131,7 @@ const examples = {
   },
   PostsGridSection: {
     "Featured article": "Featured article",
+    "Filtered index": "Filtered index",
     "Issue index": "Issue index",
   },
   PriceTier: {
@@ -151,6 +159,10 @@ const examples = {
   ProjectsSection: {
     "Featured project": "Featured project",
     "Project index": "Project index",
+  },
+  PropertyLayouts: {
+    "Search hero": "Search hero",
+    "Searchable listings": "Searchable listings",
   },
   ResearchTeachingSection: {
     "Courses by term": "Courses by term",
@@ -212,6 +224,9 @@ const examples = {
     Publications: "Publications",
     "Release notes": "Releases",
   },
+  TimelineSection: {
+    "Current (proposal)": "Current milestone",
+  },
   WeeklyPlanner: {
     "Compact agenda": "Compact agenda",
     "Week overview": "Weekly planner",
@@ -222,56 +237,26 @@ const examples = {
   },
 };
 
-const deferred = new Map([
-  ["Countdown", "Configure a time zone, completion state and a live clock."],
-  ["Video or GIF", "Verify playback, pause, poster fallback and reduced motion."],
-  ["Filtered index", "Bind an approved post index and implement filtering."],
-  ["Filtered shop grid", "Bind an approved product index and implement filtering."],
-  ["Search hero", "Verify property search and public listing permissions."],
-  ["Searchable listings", "Verify listing filters, results and empty states."],
-  ["Basket and payment", "Use an authorized basket and payment adapter."],
-  ["Current (proposal)", "Reconcile the proposed timeline highlight with the approved design."],
-]);
-
-const appComponents = new Set([
-  "WeeklyCalendar",
-  "ConnectionState",
-  "TaskDialog",
-  "DailyTasks",
-  "TaskEntry",
-  "KanbanBoard",
-  "Reminders",
-  "NotificationBell",
-  "FitnessAgenda",
-  "Workout",
-  "SetDetail",
-  "Meal",
-  "AssistantConversation",
-  "ChatWelcome",
-]);
-
 function compare(component, property, label, entries) {
   const name = examples[component]?.[label];
   if (name) {
     if (!entries.has(name)) throw new Error(`Missing template ${name} for ${component}`);
+    if (name === "Video hero") {
+      if (!entries.has("GIF hero")) throw new Error("Missing GIF hero");
+      return { alternate: "GIF hero", check: "catalog", name };
+    }
     return { check: "catalog", name };
   }
-  if (deferred.has(label)) return { check: "deferred", reason: deferred.get(label) };
   if (
     ["Viewport", "Size", "Specimen", "Crop", "Illustration"].includes(property) ||
     (property === "Layout" && ["Narrow", "Wide"].includes(label))
   )
     return { check: "responsive or artwork" };
-  if (appComponents.has(component))
-    return {
-      check: "app state",
-      reason: "Verify with the owning app. Do not copy private state into a public template.",
-    };
   if (component === "FAQItem" || component === "GalleryArtwork" || component === "RoleRow")
     return { check: "interaction" };
   if (component === "TimelineSection" || component === "Milestone")
     return { check: "heading or emphasis" };
-  throw new Error(`Unassigned historical choice ${component} / ${property} / ${label}`);
+  return appComparison(component, property, label);
 }
 
 export function assignComparisons(families, mappings, entries) {
@@ -288,6 +273,7 @@ export function assignComparisons(families, mappings, entries) {
         totals[comparison.check] = (totals[comparison.check] ?? 0) + 1;
         if (comparison.name) {
           candidates.add(comparison.name);
+          if (comparison.alternate) candidates.add(comparison.alternate);
           used.add(`${master.component}/${choice.label}`);
         }
       }

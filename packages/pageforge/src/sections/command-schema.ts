@@ -59,6 +59,8 @@ export const sectionCommandSchema = z.discriminatedUnion("type", [
       "enabled",
       "card",
       "collection",
+      "countdown",
+      "current",
       "details",
       "item",
       "media",

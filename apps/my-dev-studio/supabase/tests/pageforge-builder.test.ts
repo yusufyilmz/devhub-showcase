@@ -521,6 +521,32 @@ describe("Private builder storage", () => {
         { schemaVersion: 3 },
         { content: [leaf, leaf] },
         { content: [{ ...leaf, inquiry: { recipient: "a..b@example.test" } }] },
+        {
+          content: [
+            {
+              ...leaf,
+              countdown: { completion: "Starts", target: "2027-02-30T12:00:00Z", timeZone: "UTC" },
+            },
+          ],
+        },
+        {
+          content: [
+            {
+              ...leaf,
+              countdown: {
+                completion: "Starts",
+                target: "2027-02-10T12:00:00Z",
+                timeZone: "Mars/Olympus",
+              },
+            },
+          ],
+        },
+        { content: [{ ...leaf, countdown: { target: "2027-02-10T12:00:00Z", timeZone: "UTC" } }] },
+        { content: [{ ...leaf, current: true }] },
+        { content: [{ ...group, collection: "basket" }] },
+        { content: [{ ...group, collection: "filtered-index" }] },
+        { background: { motionMedia: { kind: "gif", url: "https://example.test/clip.gif" } } },
+        { background: { motionMedia: { kind: "unsafe" } } },
         { content: [{ ...leaf, format: "markdown" }] },
         {
           content: [
@@ -926,6 +952,7 @@ describe("Reviewed grouped releases", () => {
               background: {
                 customGradient: { opacity: 0.5, type: "radial", width: 75 },
                 enabled: false,
+                motionMedia: { assetId: id(51), kind: "gif" },
               },
               content: [{ ...group, children }],
             },
@@ -939,6 +966,7 @@ describe("Reviewed grouped releases", () => {
         const snapshot = await guest();
         if (!snapshot) throw new Error("Missing public release");
         expect(JSON.stringify(snapshot)).not.toMatch(/hidden|binding/i);
+        expect(JSON.stringify(snapshot)).not.toContain("motionMedia");
         expect(snapshot.assets).toEqual([id(52)]);
         expect(renderPresets(snapshot)).toContain('data-slot="card-content-scrim"');
         expect(renderPresets(snapshot)).not.toContain('data-layer="custom-gradient"');
@@ -966,6 +994,24 @@ describe("Reviewed grouped releases", () => {
         [release, id(51)],
       );
       await checkPublic();
+      // The old image must also stay private on pages with no card.showBody flag.
+      const posterOnly = structuredClone(design);
+      const hidden = posterOnly.sections[0]?.document.content[0]?.children;
+      if (!hidden) throw new Error("Missing test group");
+      hidden.splice(0, 2);
+      await db.exec("reset role");
+      await db.query("update private.pageforge_release_pages set content=$1 where release_id=$2", [
+        JSON.stringify(posterOnly),
+        release,
+      ]);
+      const snapshot = await guest();
+      expect(snapshot?.assets).toEqual([id(52)]);
+      expect(JSON.stringify(snapshot)).not.toContain("motionMedia");
+      const oldPoster = await db.query(
+        "select public.pageforge_read_public_asset('olive-example',$1) as image",
+        [id(51)],
+      );
+      expect(oldPoster.rows).toEqual([{ image: null }]);
     } finally {
       await db.close();
     }
@@ -1075,7 +1121,7 @@ describe("Reviewed grouped releases", () => {
         from unnest(array['${id(51)}','${id(52)}']) key;
         set role authenticated`);
       const entries = createSectionCatalog(images);
-      expect(entries.length).toBeGreaterThanOrEqual(178);
+      expect(entries.length).toBeGreaterThanOrEqual(187);
       let revision = 0;
       // Use bounded pages so expanded templates stay within the real document limits.
       for (let offset = 0; offset < entries.length; offset += 12) {

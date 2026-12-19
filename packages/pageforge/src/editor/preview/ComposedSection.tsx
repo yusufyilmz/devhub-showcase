@@ -21,10 +21,15 @@ import { ContentTabs } from "@shared/ui/tabs";
 import { ThemeScope } from "@shared/ui/theme-scope";
 
 import { resolveBoundText } from "../../pages";
+import { isSearchCollection } from "../../sections/block-layout";
 import { renderSectionBody } from "../../sections/render";
+import { BasketCollection } from "./BasketCollection";
 import { type BlockTools, splitStyle } from "./canvas-layout";
 import { FormattedText } from "./FormattedText";
+import { MotionBackground } from "./MotionBackground";
+import { SearchCollection } from "./SearchCollection";
 import { actions, heading, link, orderedLinks, sectionFooter } from "./SectionActions";
+import { SectionCountdown } from "./SectionCountdown";
 import { SectionInquiry } from "./SectionInquiry";
 import { OrderedCards, semanticCopy } from "./SemanticCards";
 import { ServiceCollection } from "./ServiceCollection";
@@ -158,6 +163,13 @@ function leaf(node: Leaf, host: Host, collection: Collection): ReactNode {
           ) : (
             <p className="whitespace-pre-wrap">{boundBody(node, host)}</p>
           )}
+          {node.countdown && (
+            <SectionCountdown
+              config={node.countdown}
+              key={node.countdown.target}
+              language={host.language}
+            />
+          )}
           {node.inquiry && (
             <SectionInquiry
               enabled={host.allowEmailDraft}
@@ -257,7 +269,13 @@ const gaps = {
 
 function decoration(background: Body["background"]) {
   if (!background || background.enabled === false) return null;
-  const { gradient, customGradient, enabled: _enabled, ...layers } = background;
+  const {
+    gradient,
+    customGradient,
+    enabled: _enabled,
+    motionMedia: _motion,
+    ...layers
+  } = background;
   return customGradient ? (
     <SectionBackground {...layers} className="h-full" customGradient={customGradient} />
   ) : (
@@ -291,14 +309,49 @@ function groupClass({ collection, layout, smallScreens }: Group, split: boolean,
   return undefined;
 }
 
+function splitEligible({ collection, layout }: Group, count: number) {
+  return (
+    !collection && (layout === "grid" || layout === "split" || (layout === "row" && count === 2))
+  );
+}
+
+function cardEntries(visible: readonly PageForgeSectionNode[], children: ReactNode[], host: Host) {
+  // Match exactly the projected copy shown by card(). Never pass the binding,
+  // private collection, hidden fields or the whole draft to interactive filters.
+  return visible.flatMap((node, index) =>
+    node.kind === "card"
+      ? [
+          {
+            body: node.card?.showBody === false ? undefined : boundBody(node, host),
+            content: children[index],
+            description: node.card?.showDescription === false ? undefined : node.description,
+            id: node.id,
+            title: resolveBoundText(node.titleSource?.binding, node.title, host.collections ?? []),
+            visibility: host.device ? undefined : node.visibility,
+          },
+        ]
+      : [],
+  );
+}
+
 function collectionBody(
   collection: Collection,
   children: ReactNode[],
   visible: readonly PageForgeSectionNode[],
   host: Host,
   header: Body["header"],
+  editing: boolean,
 ) {
   const title = header?.enabled !== false && header?.title;
+  if (collection === "basket" || isSearchCollection(collection)) {
+    const props = {
+      entries: cardEntries(visible, children, host),
+      label: title || collectionLabels(host)[collection],
+      language: host.language,
+    };
+    if (collection === "basket") return <BasketCollection {...props} />;
+    return <SearchCollection {...props} editing={editing} key={collection} layout={collection} />;
+  }
   if (collection === "steps" || collection === "timeline")
     return (
       <OrderedCards
@@ -351,6 +404,7 @@ export function ComposedSection({
   tools?: BlockTools;
 }) {
   const { header, cover, content, footer, theme, background, anchor, alignment } = section.document;
+  const motion = background?.enabled === false ? undefined : background?.motionMedia;
   const headingId = `heading-${section.id}`;
   const body = renderSectionBody<ReactNode>(content, {
     block: (node, parent) => (
@@ -369,13 +423,9 @@ export function ComposedSection({
     ),
     device: host.device,
     group: (node, children, visible) => {
-      if (!children.length) return null;
+      if (!children.length && !isSearchCollection(node.collection)) return null;
       const { collection } = node;
-      const pair =
-        !collection &&
-        (node.layout === "grid" ||
-          node.layout === "split" ||
-          (node.layout === "row" && children.length === 2));
+      const pair = splitEligible(node, children.length);
       const split = pair && children.length > 1;
       const percent = node.leftPercent ?? (node.layout === "split" ? 33 : 50);
       const gap = gaps[node.gap ?? 24];
@@ -393,7 +443,7 @@ export function ComposedSection({
             textAlign: node.alignment,
           }}
         >
-          {collectionBody(collection, children, visible, host, header)}
+          {collectionBody(collection, children, visible, host, header, !!tools)}
           {split ? tools?.split(node, percent) : null}
         </ContentGroup>
       );
@@ -412,8 +462,9 @@ export function ComposedSection({
       <Section
         {...sectionLabel(host, section, headingId)}
         background={decoration(background)}
-        className="wrap-anywhere @max-[24rem]/placement:px-md"
+        className="wrap-anywhere @max-[24rem]/placement:px-md data-[motion-alignment=center]:[&>[data-heading-layout]_p]:justify-self-center"
         cover={cover?.enabled && photo(cover, host)}
+        data-motion-alignment={motion && alignment}
         footer={sectionFooter(footer, host)}
         header={heading(header, headingId, host)}
         id={anchor}
@@ -421,6 +472,14 @@ export function ComposedSection({
         style={{ padding, textAlign: alignment }}
       >
         {body.length > 0 && <SectionContent>{body}</SectionContent>}
+        {motion && (
+          <MotionBackground
+            key={`${motion.kind}:${motion.assetId ?? ""}`}
+            kind={motion.kind}
+            language={host.language}
+            poster={motion.assetId && host.assetUrl(motion.assetId)}
+          />
+        )}
       </Section>
     </ThemeScope>
   );

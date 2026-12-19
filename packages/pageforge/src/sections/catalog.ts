@@ -8,7 +8,10 @@ import { catalogRecipes } from "./catalog-recipes";
 import { catalogVariations } from "./catalog-variations";
 import { createSection, readSection, serializeSection } from "./documents";
 import { editorialLayouts } from "./editorial-layouts";
+import { motionLayouts } from "./motion-layouts";
 import { createSectionPreset } from "./presets";
+import { searchLayouts } from "./search-layouts";
+import { timeLayouts } from "./time-layouts";
 
 const copy = {
   Contact: ["Let’s work together.", "hello@mira.example"],
@@ -116,6 +119,9 @@ export function createSectionCatalog(assets: PageForgeAsset[], asContent = false
     ...catalogRecipes(eligible),
     ...catalogVariations(eligible),
     ...editorialLayouts(eligible),
+    ...searchLayouts(eligible),
+    ...timeLayouts(eligible),
+    ...motionLayouts(eligible),
   ].map(({ draft, ...entry }) => ({
     ...entry,
     draft: draft && asContent ? asBlocks(draft) : draft,

@@ -123,6 +123,11 @@ export const pageForgeSectionBackgroundSchema = z
       z.enum(["fixed-spotlight", "cursor-spotlight"]),
       z.strictObject({ cursor: z.boolean(), radius: percent, x: percent, y: percent }).partial(),
     ]),
+    // The animation is bundled artwork. Only the optional still is a site asset.
+    motionMedia: z.strictObject({
+      assetId: z.uuid().toLowerCase().optional(),
+      kind: z.enum(["video", "gif"]),
+    }),
     overlay: z.enum(["gradient", "subtle", "medium", "strong", "primary", "accent"]),
     parallax: z.boolean(),
     pattern: z.enum(["noise", "dots", "grid", "diagonal", "stripes", "waves"]),

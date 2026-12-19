@@ -7,17 +7,10 @@ import { SelectField, SelectItem } from "@shared/ui/select";
 import { Switch } from "@shared/ui/switch";
 import { Textarea } from "@shared/ui/textarea";
 
+import { cardCollections } from "../../sections/block-layout";
+
 type Group = Extract<PageForgeSectionNode, { kind: "group" }>;
-const cards = [
-  "cards",
-  "bento",
-  "walkthrough",
-  "quotes",
-  "facts",
-  "metrics",
-  "steps",
-  "timeline",
-] as const;
+const cards = ["cards", ...cardCollections] as const;
 const services = [
   "cards",
   "list",

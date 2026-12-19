@@ -212,9 +212,11 @@ for (const row of mappings) {
       values,
     };
   });
-  row.switches = [...code.matchAll(/(\w+)\.getBoolean\(([^)]+)\)/g)].map(([, instance, name]) => ({
-    instance,
-    name,
+  // Read the complete string, including labels like "Show copy (proposal)".
+  row.switches = [...code.matchAll(/(\w+)\.getBoolean\(("[^"]+"|`[^`]+`)\)/g)].map((match) => ({
+    instance: match[1],
+    line: code.slice(0, match.index).split("\n").length,
+    name: match[2],
     variantReview: "Not verified",
   }));
   strictEqual(row.switches.length, code.split(".getBoolean(").length - 1, row.path);
@@ -350,9 +352,9 @@ const variationFamilies = {
   "Article intro · Reading layout": ["Reading layout"],
   "Assistant Conversation": ["Visitor conversation"],
   "Booking Link": ["Availability and booking"],
-  "Cart & Checkout": ["Inline basket"],
+  "Cart & Checkout": ["Inline basket", "Basket and payment"],
   "Chat Welcome": ["Visitor welcome"],
-  "Collection Grid": ["Editorial collections"],
+  "Collection Grid": ["Editorial collections", "Filtered shop grid"],
   "Contact Form": ["Project inquiry", "Inline inquiry"],
   "Contact Information": ["Opening hours", "Visit details"],
   "Credentials & Recognition": ["Credentials"],
@@ -368,23 +370,33 @@ const variationFamilies = {
     "Artwork cards",
     "Artwork carousel",
   ],
+  Hero: ["Video hero", "GIF hero", "Countdown hero"],
   "Job Listings": ["Compact job index"],
   Menu: ["Featured menu", "Menu by course"],
-  "Posts Grid": ["Featured article", "Issue index"],
+  "Posts Grid": ["Featured article", "Issue index", "Filtered index"],
   "Project facts · Case study": ["Project facts row", "Project facts stack"],
+  "Property Listings": ["Search hero", "Searchable listings"],
   "Research & Teaching": ["Course curriculum"],
   "Rich Text": ["Pull quote essay"],
   "Social Links": ["Business links", "Creator links", "Musician links"],
   Stats: ["Metric index"],
   "Task Planner": ["Task grid", "Focus session", "Compact agenda"],
+  Timeline: ["Current milestone"],
   Workout: ["Workout focus", "Working set"],
 };
-const variations = ["catalog-variations.ts", "editorial-layouts.ts"].flatMap((file) =>
+const layoutFiles = {
+  "catalog-variations.ts": "catalogVariations",
+  "editorial-layouts.ts": "editorialLayouts",
+  "motion-layouts.ts": "motionLayouts",
+  "search-layouts.ts": "searchLayouts",
+  "time-layouts.ts": "timeLayouts",
+};
+const variations = Object.keys(layoutFiles).flatMap((file) =>
   [...read(`packages/pageforge/src/sections/${file}`).matchAll(/\bpreset\(\s*"([^"]+)"/g)].map(
     ([, name]) => name,
   ),
 );
-ok(starters.includes("catalogVariations(") && starters.includes("editorialLayouts("));
+for (const name of Object.values(layoutFiles)) ok(starters.includes(`${name}(`), name);
 deepStrictEqual(variations.toSorted(), Object.values(variationFamilies).flat().toSorted());
 strictEqual(new Set(variations).size, variations.length);
 for (const name of Object.keys(variationFamilies))
@@ -504,11 +516,122 @@ const names = [
 ];
 strictEqual(new Set(names).size, names.length);
 const comparisons = assignComparisons(families, catalogMappings, new Set(names));
+// A component set can move into a library or be consolidated without preserving
+// the old parent ID. Keep each child and property string in the evidence trail.
+const observations = read("docs/reference/section-native-variants.tsv")
+  .trimEnd()
+  .split("\n")
+  .slice(1);
+const byMaster = new Map(masters.map((master) => [master.id.replace("-", ":"), master]));
+const owners = new Map(
+  [
+    ...read("docs/reference/section-builder-inventory.md").matchAll(
+      /^\| \[(03\.\d+ · [^\]]+)\]\((https:\/\/app\.notion\.com\/p\/[a-f0-9]{32})\)/gm,
+    ),
+  ].map(([, category, url]) => [category, url]),
+);
+strictEqual(owners.size, 15);
+const observedIds = new Set();
+const relocated = { ChapterRow: "chapter", FAQItem: "numbered" };
+for (const line of observations) {
+  const [original, current, page, id, label] = line.split("\t");
+  const master = byMaster.get(original);
+  ok(master && page && label && /^\d+:\d+$/.test(id), line);
+  ok(!observedIds.has(id), id);
+  observedIds.add(id);
+  const presentation = relocated[master.component];
+  if (presentation) ok(label.includes(`Presentation=${presentation}`), line);
+  strictEqual(current, presentation ? "220:2800" : original, line);
+  master.native ??= { current, page, variants: [] };
+  strictEqual(master.native.page, page);
+  master.native.variants.push({ id, label });
+}
+for (const family of families) {
+  family.ownerUrl = owners.get(family.owner);
+  ok(family.ownerUrl, family.owner);
+  const catalog = [
+    ...family.starters,
+    ...family.recipes.map((r) => r.name),
+    ...family.samples.map((r) => r.name),
+    ...family.variations,
+  ];
+  ok(catalog.length, family.name);
+  for (const master of family.masters) {
+    strictEqual(master.native?.variants.length, master.historicalSnippets, master.component);
+    // Family examples are fallback review candidates, never a parity verdict.
+    master.reviewCandidates = master.comparisonTemplates.length
+      ? master.comparisonTemplates
+      : catalog;
+  }
+}
+// Record additional current library components without treating structural
+// helpers and artwork as new authored kinds or changing the historical counts.
+const additional = [];
+const extraIds = new Set();
+const structure = {
+  CollectionGrid: "collection-grid",
+  "Compatibility / SectionHeader": "section-header",
+  ContentGroup: "content-group",
+  Section: "section",
+  SectionBackground: "section-background",
+  "SectionBackground / Presets": "section-background",
+  SectionContent: "section-content",
+  SectionFooter: "section-footer",
+  SectionHeading: "section-heading",
+  SplitLayout: "split-layout",
+};
+const examples = [
+  ["Media / Speaker", "Speaker grid"],
+  ["Media / Team", "Team"],
+  ["Media / Atlas", "Features · Product Bento"],
+  ["Sections / Plans", "Plan comparison"],
+  ["Sections / Services / Numbered", "Numbered services"],
+  ["Sections / Services / Index", "Service index"],
+  ["Sections / Services / Package", "Service packages"],
+];
+const manifest = JSON.parse(read("packages/ui/package.json"));
+for (const line of read("docs/reference/section-library-additions.tsv")
+  .trimEnd()
+  .split("\n")
+  .slice(1)) {
+  const [master, name, id, label] = line.split("\t");
+  ok(label && !byMaster.has(master) && !observedIds.has(id) && !extraIds.has(id), line);
+  extraIds.add(id);
+  const example = examples.find(([prefix]) => name.startsWith(prefix))?.[1];
+  const subpath = structure[name];
+  const source = subpath
+    ? `packages/ui/${manifest.exports[`./${subpath}`]}`
+    : ["_Section content", "SectionFrame"].includes(name)
+      ? support["section-content-frame.tsx"]
+      : undefined;
+  const owner = example
+    ? families.find((f) => f.recipes.some((r) => r.name === example))?.owner
+    : "03.00 · Structure & Composition";
+  ok(owners.has(owner) && (example ? names.includes(example) : source && existsSync(source)), line);
+  additional.push({
+    example,
+    id,
+    label,
+    master,
+    name,
+    ownerUrl: owners.get(owner),
+    source,
+    variantReview: "Not verified",
+  });
+}
+strictEqual(new Set(additional.map((row) => row.master)).size, 24);
+strictEqual(additional.length, 117);
 strictEqual(
   Object.values(comparisons).reduce((a, b) => a + b, 0),
   variants.enumChoices,
 );
 const summary = {
+  appStates: tally(
+    properties
+      .flatMap((p) => p.values.map((v) => v.comparison))
+      .filter((c) => c.check === "app state"),
+    "coverage",
+  ),
   catalog: originalNames.length + recipes.length + samples.length + variations.length,
   checkout: git("rev-parse", "HEAD")[0],
   comparisons,
@@ -519,6 +642,13 @@ const summary = {
   mappings: tally(mappings, "disposition"),
   masters: masters.length,
   merged: merged.size,
+  native: {
+    additionalRows: additional.length,
+    archived: masters.filter((m) => m.native.page.startsWith("Archive")).length,
+    consolidated: masters.filter((m) => relocated[m.component]).length,
+    observations: observedIds.size,
+    observedOn: "2026-12-19",
+  },
   recipes: recipes.length + samples.length,
   removed: removed.length,
   reviewedSections: reviewed.length,
@@ -536,6 +666,6 @@ const summary = {
   variations: variations.length,
 };
 const report = process.argv.includes("--json")
-  ? { base, families, final, merge, paths, review, summary }
+  ? { additional, base, families, final, merge, paths, review, summary }
   : summary;
 process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);

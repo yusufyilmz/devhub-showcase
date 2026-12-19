@@ -34,11 +34,34 @@ export function groupNeighbor({ node, siblings, parent, depth }: Location) {
     : undefined;
 }
 
+export const searchCollections = [
+  "filtered-index",
+  "filtered-grid",
+  "search-hero",
+  "search-listings",
+] as const satisfies readonly Group["collection"][];
+export type SearchLayout = (typeof searchCollections)[number];
+export function isSearchCollection(collection: Group["collection"]): collection is SearchLayout {
+  return searchCollections.some((layout) => layout === collection);
+}
+export const cardCollections = [
+  "bento",
+  "walkthrough",
+  "quotes",
+  "facts",
+  "metrics",
+  "steps",
+  "timeline",
+  ...searchCollections,
+  "basket",
+] as const satisfies readonly Group["collection"][];
+
 export function acceptsKind(group: Group, kind: Block["kind"]) {
   if (group.children.length >= pageForgeSectionLimits.children) return false;
   if (!group.collection) return true;
-  const cards = ["bento", "walkthrough", "quotes", "facts", "metrics", "steps", "timeline"];
-  return kind === (cards.includes(group.collection) ? "card" : "service");
+  return (
+    kind === (cardCollections.some((layout) => layout === group.collection) ? "card" : "service")
+  );
 }
 
 /** Match the finite document depth and collection child rules before offering a move. */

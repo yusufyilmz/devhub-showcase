@@ -4,16 +4,19 @@ import { useMessages } from "@shared/i18n/react";
 import {
   pageForgeSectionBackgroundSchema as background,
   pageForgeSectionCardSchema as card,
+  type PageForgeAsset,
 } from "@shared/types/page";
 import { Button } from "@shared/ui/button";
 import { Input } from "@shared/ui/input";
+import { Label } from "@shared/ui/label";
+import { SelectField, SelectItem } from "@shared/ui/select";
 
 import { Choice } from "./ContentControls";
 
 type Values = Record<string, unknown>;
 type Options<S extends z.ZodObject> = { value?: z.output<S>; write: (value?: z.output<S>) => void };
 type Props =
-  | ({ kind: "background" } & Options<typeof background>)
+  | ({ assets?: PageForgeAsset[]; kind: "background" } & Options<typeof background>)
   | ({ kind: "card" } & Options<typeof card>);
 
 function fields(value: unknown): Values {
@@ -155,13 +158,65 @@ function Nested({ shape, label, change, current }: ControlProps & { shape: z.Zod
   );
 }
 
+function MotionFields({
+  assets,
+  value,
+  change,
+}: {
+  assets: PageForgeAsset[];
+  value: z.output<typeof background.shape.motionMedia>;
+  change: (next: unknown) => void;
+}) {
+  const { sectionAuthoring: a, sectionProperties: labels, sectionTools: t } = useMessages().studio;
+  const approved = assets.filter((asset) => asset.status === "approved");
+  return (
+    <>
+      <Choice
+        choices={["Video", "GIF"]}
+        empty={t.none}
+        label={labels.motionMedia}
+        value={value && (value.kind === "gif" ? "GIF" : "Video")}
+        write={(next) =>
+          change(next ? { ...value, kind: next === "GIF" ? "gif" : "video" } : undefined)
+        }
+      />
+      {value && (approved.length > 0 || value.assetId) && (
+        <Label className="grid gap-xs text-sm">
+          {a.poster}
+          <SelectField
+            aria-label={a.poster}
+            className="w-full"
+            onValueChange={(id) => {
+              const poster = approved.find((asset) => asset.id === id);
+              change(poster ? { ...value, assetId: poster.id } : { kind: value.kind });
+            }}
+            value={value.assetId ?? "default"}
+          >
+            <SelectItem value="default">{t.default}</SelectItem>
+            {approved.map(({ id, label }) => (
+              <SelectItem key={id} value={id}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectField>
+          {value.assetId && !approved.some(({ id }) => id === value.assetId) && (
+            <span role="status">{a.mediaMissing}</span>
+          )}
+        </Label>
+      )}
+    </>
+  );
+}
+
 // Enumerate only the closed presentation schemas. Each reset removes a local override.
 function Controls({
+  assets,
   names,
   shape,
   value,
   write,
 }: {
+  assets?: PageForgeAsset[];
   names?: Record<string, string>;
   shape: z.ZodRawShape;
   value: Values;
@@ -184,6 +239,15 @@ function Controls({
           }
           write(updated);
         }
+        if (key === "motionMedia")
+          return (
+            <MotionFields
+              assets={assets ?? []}
+              change={change}
+              key={key}
+              value={background.shape.motionMedia.safeParse(current).data}
+            />
+          );
         return (
           <Control
             change={change}
@@ -206,6 +270,7 @@ export function SurfaceFields(props: Props) {
     <details>
       <summary>{t[props.kind]}</summary>
       <Controls
+        assets={props.kind === "background" ? props.assets : undefined}
         shape={schema.shape}
         value={fields(props.value)}
         write={(next) => {

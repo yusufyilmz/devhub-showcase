@@ -1,8 +1,8 @@
 # Section Builder migration register
 
-[PFG-140](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728) · 18 December 2026 · [Section Builder plan](../../.agents/plans/2026-12-13-pageforge-section-builder.md)
+[PFG-140](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728) · 19 December 2026 · [Section Builder plan](../../.agents/plans/2026-12-13-pageforge-section-builder.md)
 
-**All 79 families have an editable example in the 178-entry catalog.** Of those families, 48 use starters, renderer examples, archived stories or the inquiry form. The other 31 use fictional public content. Full variant compatibility, provider integration, design review and publication remain open.
+**All 79 families have an editable example in the 187-entry catalog.** Of those families, 48 use starters, renderer examples, archived stories or the inquiry form. The other 31 use fictional public content. All nine previously deferred choices now have editable examples. Full visual equivalence and live app integrations need separate evidence.
 
 ## Reproduce the register
 
@@ -15,13 +15,29 @@ node docs/reference/section-builder-inventory.mjs --json > /tmp/section-builder-
 
 The check compares sorted path lists with SHA-256 digests from GitHub and the [Notion source inventory](https://app.notion.com/p/43131f7bdb5681f280efcb44f02ab5db). It reads each [pinned category](https://github.com/yusufyilmz/devhub-showcase/tree/d940422f0ab7485ef046df422ce9f1a57ee58cb9/.agents/plans/figma-section-catalog), joins the master ID to its local mapping and uses the mapping's explicit source. Look up a family's `sources` or a master's `file` in `paths`. Each mapping's historical blob contains the original variant and property definitions. A path retained by Git can still have changed behavior.
 
+### Check the native designs
+
+The [19 December observation](section-native-variants.tsv) lists 534 distinct Figma child IDs and their exact variant labels. Join `Pinned master` to the 142 historical parents. The inventory validates unique child IDs, per-master counts and the two changes of parent. Each master has explicit comparison templates or its family's catalog candidates.
+
+- 140 original parents still resolve. Of the original 142, 122 sit on archive pages with 411 child rows. Archive location gives provenance only.
+- Accordion chapters and numbered FAQ items now use [DisclosureItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=220-2800). The Accordion and FAQ families both reference that shared set. All 12 chapter and eight numbered variants are retained in the observation. Compare [chapter](http://localhost:6006/?path=/story/ui-collections-disclosure-item--chapter) and [numbered](http://localhost:6006/?path=/story/ui-collections-disclosure-item--numbered) in the shared stories.
+- Local Code Connect parsing returned 226 mappings. The authenticated dry run passed for the configured library. GalleryItem and DisclosureItem match current IDs in this snapshot. No mappings were published. The snapshot records existence and labels, leaving visual approval and runtime parity separate.
+
+### Current library additions
+
+The [active Sections page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=2135-843) contains 24 sets with 186 children and 16 standalone components. Sixteen pinned parents account for 85 of these 202 rows. The [additional 24 parents](section-library-additions.tsv) account for the other 117. The two lists have disjoint component IDs. This is a separate count from the [December 12 snapshot](../../.agents/plans/2026-12-12-ui-sections.md).
+
+- Twelve structural or compatibility parents cover the shell, background and presets, heading, content, footer, group, grid, split, legacy header and two SectionFrame identities. Keep `_Section content` separate from `SectionFrame`.
+- Five artwork parents support team, speakers and Atlas. The remaining seven are numbered service rows, index rows, a package item and plan comparison rows. Check them against the named family preset at each width. They do not create new saved block kinds.
+- The report lists each current source or comparison candidate. Local Code Connect validation covers configured files only. A matching source, archive location or successful test leaves visual approval to the category owner.
+
 ### Compare historical options and stories
 
 After building Storybook with `pnpm verify`, run `node docs/reference/section-builder-inventory.mjs --json --storybook > /tmp/section-builder-inventory.json`. Without `--storybook` the report skips comparison to the local build.
 
 - Use each family's `masters[].file` to find the corresponding mapping in `paths`. The catalog recorded 133 variant sets, nine single components and 534 historical snippets. The final mappings contain 90 enum reads with 237 choices and 85 boolean reads across those masters. The two additional mappings stay outside these totals.
 - Inspect `properties` for the receiving instance, line, property name and each choice's exact source literal. For example, Services maps Renderer to Accordion, Cards, Carousel, Gallery, List or Tabs. A separate Specimen property controls width and language examples. Nested controls and repeated boolean reads can belong to children. Combining every choice would invent unsupported variants.
-- Follow `storyFiles` to the story names and source lines. The final PR changed 131 surviving story files with 417 named exports. Of these, 369 belong to catalog families and 48 to shared or consumer files. The check looks for the same export in the traced file or a same-name candidate in the built Storybook index. Four matched in this build, one under Section and three under Review Section. The two current suites passed all 12 tests. Renamed or consolidated stories need manual matching.
+- Follow `storyFiles` to the story names and source lines. The final PR changed 131 surviving story files with 417 named exports. Of these, 369 belong to catalog families and 48 to shared or consumer files. The check looks for the same export in the traced file or a same-name candidate in the built Storybook index. Twelve matched in this build. Section and Review Section account for four. Fitness Agenda, Workout and Meal account for eight. All 12 passed as part of the 273 focused browser stories. Renamed or consolidated stories need manual matching.
 - `variantReview` records full historical equivalence. **Not verified** remains on each unresolved record. Names, file lineage, a successful local story or an older published snippet cannot establish visual or behavioral equivalence on their own.
 
 ### Review the 237 historical choices
@@ -30,12 +46,15 @@ The [comparison list](section-comparisons.mjs) gives every enum choice a review 
 
 | Compare | Choices | Next check |
 | --- | --: | --- |
-| Specific catalog entry | 119 | Load the named example, compare the authored fields, edit and reorder it, reopen it and inspect the released page. |
+| Specific catalog entry | 128 | Load the named example, compare the authored fields, edit and reorder it, reopen it and inspect the released page. |
 | Responsive layout or artwork | 36 | Compare width, long copy, language, image proportions and crop with the pinned specimen. |
 | Interaction | 9 | Exercise focus, disclosure and pointer behavior with keyboard and touch. |
 | Heading or emphasis | 4 | Compare the timeline heading and emphasis against the original. |
 | App state | 60 | Verify the owning app with fictional signed-in fixtures. A public example must never inherit these records. |
-| Deferred behavior | 9 | Playback, countdown, filtering, search, payment and proposed timeline highlights still need explicit behavior or design evidence. The report gives a reason per choice. |
+
+The two hero formats share one historical choice. The current marker appears in two separate timeline mappings. The other new comparisons cover countdown, post and product filters, property search and listings, and the basket. Use the [new checks](../testing/manual-testing.md#pageforge-section-authoring) to verify each one. The two marker mappings still describe a design proposal.
+
+The [app comparisons](section-app-comparisons.mjs) preserve all 60 reads, including both instances of the six bell states. Sixteen rows point to Studio, 15 to shared components and 29 to private host adapters. Each row points to its owner or closest surviving consumer and explains which states need a private fixture. The inventory fails if a referenced source or test disappears.
 
 The 85 boolean reads, named stories and non-variant components are tracked separately. They do not inflate the enum total. Follow the [manual checks](../testing/manual-testing.md#pageforge-section-authoring) and attach evidence to the owning ticket before approving a match.
 
@@ -54,29 +73,29 @@ Starting at merge `a14674ad`, the check follows first-parent renames through `ui
 
 ## Family evidence
 
-The first column corresponds to SEC-CC-00 through SEC-CC-14. **Traced** counts current Git-linked TSX paths out of each category's original family files. The six cross-category files are listed separately. Every family occurs once.
+The first column links to SEC-CC-00 through SEC-CC-14. The next column links to the Section Builder implementation owner. **Traced** counts current Git-linked TSX paths out of each category's original family files. The six cross-category files are listed separately. Every family occurs once.
 
 - **Starter** means a matching [catalog entry](../../packages/pageforge/src/sections/catalog.ts) or a [recipe](../../packages/pageforge/src/sections/catalog-recipes.ts) using a [registered example](../../packages/pageforge/src/editor/portfolio/sections/RenderSection.tsx) or [archived story](../../packages/pageforge/src/sections/catalog-examples.ts). The ten original choices are joined by 48 recipes using renderer keys, 40 based on historical stories, three additional authored plans and one independent Trainer programs recipe. The Pricing and Plan comparison entries correspond to the earlier PlanComparison stories, and Workshop comparison to TwoOffers. Subscription plans, Tickets and Programme are new examples.
 - **Public example** means an editable illustration made with [19 editorial recipes](../../packages/pageforge/src/sections/public-examples.ts) or [15 app examples](../../packages/pageforge/src/sections/sample-content.ts). Weekly planner also belongs to Task Planner, so these 34 entries represent 33 families. Summary and Contact Form now also have starters. Each uses authored data. None grants access to a private workspace or connects a live provider.
-- The [32 layout variations](../../packages/pageforge/src/sections/catalog-variations.ts) and [ten editorial layouts](../../packages/pageforge/src/sections/editorial-layouts.ts) are listed under each family’s `variations` in the report. The inventory rejects an unassigned layout, duplicate name or unknown family. See the [section contract](section-contract.md) for controls, storage, unsupported actions and a round-trip example. The [surface contract](section-surfaces.md) separates shared appearance controls from app-specific behavior.
+- The [33 layout variations](../../packages/pageforge/src/sections/catalog-variations.ts), [ten editorial layouts](../../packages/pageforge/src/sections/editorial-layouts.ts), [four search layouts](../../packages/pageforge/src/sections/search-layouts.ts), [two motion backgrounds](../../packages/pageforge/src/sections/motion-layouts.ts) and [two time layouts](../../packages/pageforge/src/sections/time-layouts.ts) are listed under each family’s `variations` in the report. The inventory rejects an unassigned layout, duplicate name or unknown family. See the [section contract](section-contract.md) for controls, storage, unsupported actions and a round-trip example. The [surface contract](section-surfaces.md) separates shared appearance controls from app-specific behavior.
 
 | Category | Task | Masters | Traced | Starter | Public example |
 | --- | --- | --: | --: | --- | --- |
-| 03.00 · Structure & Composition | [PFG-155](https://app.notion.com/p/43631f7bdb5681678746e145d5ffb7c5) | 8 | 8/13 | Heading, Rich Text, Accordion Section, Tabbed Section, Custom Content | — |
-| 03.01 · Services & Pricing | [PFG-145](https://app.notion.com/p/43431f7bdb5681449653da28ac475409), [PFG-146](https://app.notion.com/p/43431f7bdb568134a879ed437476d017), [PFG-147](https://app.notion.com/p/43431f7bdb56816f9cbeddf47a379ff5) | 9 | 6/16 | Services, Features, Pricing & Plans | — |
-| 03.02 · Introduction & Identity | [PFG-148](https://app.notion.com/p/43431f7bdb5681dfa41cf656f24893cc) | 10 | 11/18 | Hero, About, Profile, Team, Summary | — |
-| 03.03 · Portfolio & Resume | [PFG-149](https://app.notion.com/p/43431f7bdb568197a5e3c979d5ef10de) | 23 | 15/37 | Projects, Case Study, Experience, Education, Skills & Expertise, Languages, Timeline | Downloads, Project facts · Case study |
-| 03.04 · Media & Editorial | [PFG-156](https://app.notion.com/p/43631f7bdb5681cb8414e44532cfa6c3) | 15 | 16/32 | Showcase, Gallery, Video, Posts Grid, Blog Post | Social Feed, Article Content, Article intro · Reading layout |
-| 03.05 · Contact & Conversion | [PFG-157](https://app.notion.com/p/43631f7bdb5681c5b80dcfccde4a5481) | 10 | 8/17 | Contact Information, Contact Form, CTA, Social Links | Newsletter, Announcement |
-| 03.06 · Education & Learning | [PFG-150](https://app.notion.com/p/43431f7bdb56817eac2cc31deebfea57) | 4 | 0/4 | Programs, Research & Teaching | — |
-| 03.07 · Help & Reference | [PFG-158](https://app.notion.com/p/43631f7bdb56811dbc20c60b642529b5) | 9 | 12/18 | FAQ, How To, Quickstart, Legal Text, Table of Contents | — |
-| 03.08 · Tasks & Productivity | [PFG-159](https://app.notion.com/p/43631f7bdb56813aaac0cbc8bbfcb47d) | 13 | 3/15 | Dashboard Summary | Calendar, Task Planner, Board Collection, Kanban Board, Reminders, Notifications |
-| 03.09 · Commerce & Catalogs | [PFG-160](https://app.notion.com/p/43631f7bdb56814e9cccff970f80d4cb) | 12 | 2/14 | Product Grid, Menu, Property Listings | Product Detail, Collection Grid, Cart & Checkout, Order Summary |
-| 03.10 · Events & Booking | [PFG-161](https://app.notion.com/p/43631f7bdb568135a9aacabfd9ebcbb7) | 6 | 1/6 | Event Listings, Event Schedule, Booking Link | Event Detail |
-| 03.11 · Trust & Social Proof | [PFG-162](https://app.notion.com/p/43631f7bdb568134982efff02d276c06) | 7 | 11/15 | Testimonials, Clients, Credentials & Recognition, Stats | Reviews, Referrals |
-| 03.12 · Fitness & Nutrition | [PFG-163](https://app.notion.com/p/43631f7bdb56814382b6d36ecb2da689) | 7 | 0/10 | — | Fitness Metrics, Fitness Agenda, Fitness Week, Workout, Meal |
-| 03.13 · Jobs & Career | [PFG-164](https://app.notion.com/p/43631f7bdb5681c88c43ecd29d7f759d) | 6 | 3/8 | Job Listings | Job Tracker, Role overview, Job Detail |
-| 03.14 · Assistant & Chat | [PFG-165](https://app.notion.com/p/43631f7bdb56816fbf42f41d2126d6aa) | 3 | 0/3 | — | Assistant Conversation, Chat Welcome, AI Prompt Starter |
+| [03.00 · Structure & Composition](https://app.notion.com/p/43131f7bdb5681b085bfd22ec59fabeb) | [PFG-155](https://app.notion.com/p/43631f7bdb5681678746e145d5ffb7c5) | 8 | 8/13 | Heading, Rich Text, Accordion Section, Tabbed Section, Custom Content | — |
+| [03.01 · Services & Pricing](https://app.notion.com/p/43131f7bdb56812bba1dc44a8173f1d8) | [PFG-145](https://app.notion.com/p/43431f7bdb5681449653da28ac475409), [PFG-146](https://app.notion.com/p/43431f7bdb568134a879ed437476d017), [PFG-147](https://app.notion.com/p/43431f7bdb56816f9cbeddf47a379ff5) | 9 | 6/16 | Services, Features, Pricing & Plans | — |
+| [03.02 · Introduction & Identity](https://app.notion.com/p/43131f7bdb568167a462c42aae955f02) | [PFG-148](https://app.notion.com/p/43431f7bdb5681dfa41cf656f24893cc) | 10 | 11/18 | Hero, About, Profile, Team, Summary | — |
+| [03.03 · Portfolio & Resume](https://app.notion.com/p/43131f7bdb56818cb886ccce4c49be00) | [PFG-149](https://app.notion.com/p/43431f7bdb568197a5e3c979d5ef10de) | 23 | 15/37 | Projects, Case Study, Experience, Education, Skills & Expertise, Languages, Timeline | Downloads, Project facts · Case study |
+| [03.04 · Media & Editorial](https://app.notion.com/p/43131f7bdb5681b9bc38f2d330f4dfbb) | [PFG-156](https://app.notion.com/p/43631f7bdb5681cb8414e44532cfa6c3) | 15 | 16/32 | Showcase, Gallery, Video, Posts Grid, Blog Post | Social Feed, Article Content, Article intro · Reading layout |
+| [03.05 · Contact & Conversion](https://app.notion.com/p/43131f7bdb5681c8844df02809bff302) | [PFG-157](https://app.notion.com/p/43631f7bdb5681c5b80dcfccde4a5481) | 10 | 8/17 | Contact Information, Contact Form, CTA, Social Links | Newsletter, Announcement |
+| [03.06 · Education & Learning](https://app.notion.com/p/43131f7bdb568125b8b2ca8502d790c5) | [PFG-150](https://app.notion.com/p/43431f7bdb56817eac2cc31deebfea57) | 4 | 0/4 | Programs, Research & Teaching | — |
+| [03.07 · Help & Reference](https://app.notion.com/p/43131f7bdb568105bc2eddbffdf8e0ac) | [PFG-158](https://app.notion.com/p/43631f7bdb56811dbc20c60b642529b5) | 9 | 12/18 | FAQ, How To, Quickstart, Legal Text, Table of Contents | — |
+| [03.08 · Tasks & Productivity](https://app.notion.com/p/43131f7bdb56818da439d5e5faf49b88) | [PFG-159](https://app.notion.com/p/43631f7bdb56813aaac0cbc8bbfcb47d) | 13 | 3/15 | Dashboard Summary | Calendar, Task Planner, Board Collection, Kanban Board, Reminders, Notifications |
+| [03.09 · Commerce & Catalogs](https://app.notion.com/p/43131f7bdb5681078af9c31830cb5176) | [PFG-160](https://app.notion.com/p/43631f7bdb56814e9cccff970f80d4cb) | 12 | 2/14 | Product Grid, Menu, Property Listings | Product Detail, Collection Grid, Cart & Checkout, Order Summary |
+| [03.10 · Events & Booking](https://app.notion.com/p/43131f7bdb5681d3a58bcd87247e7cee) | [PFG-161](https://app.notion.com/p/43631f7bdb568135a9aacabfd9ebcbb7) | 6 | 1/6 | Event Listings, Event Schedule, Booking Link | Event Detail |
+| [03.11 · Trust & Social Proof](https://app.notion.com/p/43131f7bdb56813c9528d8be3f9e794f) | [PFG-162](https://app.notion.com/p/43631f7bdb568134982efff02d276c06) | 7 | 11/15 | Testimonials, Clients, Credentials & Recognition, Stats | Reviews, Referrals |
+| [03.12 · Fitness & Nutrition](https://app.notion.com/p/43131f7bdb568198944ecec80781d103) | [PFG-163](https://app.notion.com/p/43631f7bdb56814382b6d36ecb2da689) | 7 | 0/10 | — | Fitness Metrics, Fitness Agenda, Fitness Week, Workout, Meal |
+| [03.13 · Jobs & Career](https://app.notion.com/p/43131f7bdb568115a42ffb27fb723dcc) | [PFG-164](https://app.notion.com/p/43631f7bdb5681c88c43ecd29d7f759d) | 6 | 3/8 | Job Listings | Job Tracker, Role overview, Job Detail |
+| [03.14 · Assistant & Chat](https://app.notion.com/p/43131f7bdb56819cb59ec310dcc29fae) | [PFG-165](https://app.notion.com/p/43631f7bdb56816fbf42f41d2126d6aa) | 3 | 0/3 | — | Assistant Conversation, Chat Welcome, AI Prompt Starter |
 
 The current `map` renderer falls outside the changed family files. The Work, Contact and Mixed starters have no one-to-one name match. Keep these visible in the [catalog](../../packages/pageforge/src/sections/catalog.ts) without assigning them additional historical master IDs.
 
@@ -103,7 +122,7 @@ All 144 historical local mapping paths were later removed. The [Blog Page](../..
 
 ### Eight implementations removed in the PR
 
-The PR supplied same-name candidates for all eight paths. [StepList](../../packages/pageforge/src/editor/portfolio/sections/how-to/StepList.tsx) still serves the [steps renderer](../../packages/pageforge/src/editor/portfolio/sections/content/ItemCollections.tsx). [TeamSection](../../packages/pageforge/src/editor/portfolio/sections/team/TeamSection.tsx) serves `team`. The replacement paths for AssistantConversation, CollectionGridSection, EventDetailSection, JobTracker, BoardCollectionSection and RoleOverview were later deleted. All eight need explicit compatibility or retirement evidence. The report retains the original path and candidate for each.
+The PR supplied same-name candidates for all eight paths. [StepList](../../packages/pageforge/src/editor/portfolio/sections/how-to/StepList.tsx) still serves the [steps renderer](../../packages/pageforge/src/editor/portfolio/sections/content/ItemCollections.tsx). [TeamSection](../../packages/pageforge/src/editor/portfolio/sections/team/TeamSection.tsx) serves `team`. The replacement paths for AssistantConversation, CollectionGridSection, EventDetailSection, JobTracker, BoardCollectionSection and RoleOverview were later deleted. See [support and removed implementations](section-support.md) for per-path checks and retirement limits. The report retains the original path and candidate for each.
 
 ### Six shared outcomes
 
@@ -115,6 +134,10 @@ The PR supplied same-name candidates for all eight paths. [StepList](../../packa
 | `renderers/renderers.tsx` | [RenderSection](../../packages/pageforge/src/editor/portfolio/sections/RenderSection.tsx) | Compare saved renderer aliases and visibility. |
 | `section/section-content-frame.tsx` | [Portfolio SectionFrame](../../packages/pageforge/src/editor/portfolio/sections/frame/section-frame.tsx) and [composed sections](../../packages/pageforge/src/editor/preview/ComposedSection.tsx) | Compare heading variants, landmarks and optional backgrounds. |
 | `studio/configured-section.tsx` | [ConfiguredSection](../../packages/pageforge/src/editor/portfolio/sections/configured/configured-section.tsx) via `@shared/pageforge/portfolio/ui` | Recheck selection identity, filters and anchors across old documents. |
+
+## Private controls
+
+[Task and reminder controls](../../packages/pageforge/src/editor/preview/planning/index.ts) and [fitness views](../../packages/pageforge/src/editor/preview/fitness/index.ts) are available through `@shared/pageforge/preview`. Their stories supply fictional data and callbacks. The authenticated application must check the owner and permissions before passing data and verify every mutation on the server. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
 
 ## Verification boundary
 

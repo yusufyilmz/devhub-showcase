@@ -50,6 +50,7 @@ import { HeadingOptions, RegionOptions } from "./RegionOptions";
 import { type SectionAssistant, SectionProposalReview } from "./SectionProposalReview";
 import { ServiceDetailsField, ServiceLayoutFields } from "./ServiceLayoutFields";
 import { SurfaceFields } from "./SurfaceFields";
+import { CountdownFields, MilestoneField } from "./TimeFields";
 
 type Section = PageForgePageDraft["sections"][number];
 type EditorProps = {
@@ -68,6 +69,7 @@ function TextOptions({
   const { sectionBindings: inquiryLabels, sectionAuthoring: a } = useMessages().studio;
   return (
     <>
+      <CountdownFields key={node.id} node={node} refresh={refresh} />
       {node.inquiry && (
         <>
           <Field
@@ -644,6 +646,9 @@ function ContentFields({
           </div>
           <MoveBlock block={block} nodes={doc.content} parentId={location?.parent?.id} run={run} />
           {location && <GroupCommands location={location} openBlock={openBlock} run={run} />}
+          {block.kind === "card" && location?.parent?.collection === "timeline" && (
+            <MilestoneField node={block} refresh={refresh} siblings={location.siblings} />
+          )}
           <NodeFields
             assets={assets}
             collection={location?.parent?.collection}
@@ -806,6 +811,7 @@ function RegionFields({
         </div>
       </details>
       <SurfaceFields
+        assets={assets}
         kind="background"
         value={doc.background}
         write={(value) => {

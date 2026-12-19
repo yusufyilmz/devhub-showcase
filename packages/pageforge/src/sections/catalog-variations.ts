@@ -216,6 +216,17 @@ function publicLayouts() {
     preset("Compact agenda", week.title, week.description, [
       cards(week.items, "stack", "timeline"),
     ]),
+    preset("Basket and payment", "Check your order", "Sample basket · No payment is taken.", [
+      cards(
+        [
+          { body: "Tomato glaze · One cup", title: "Wobble cup", value: "€18" },
+          { body: "Studio pickup", title: "Delivery", value: "Free" },
+          { body: "Includes tax", title: "Total", value: "€18" },
+        ],
+        "stack",
+        "basket",
+      ),
+    ]),
     preset("Inline basket", "Shopping bag", "Sample basket · No payment is taken.", [
       cards(
         [

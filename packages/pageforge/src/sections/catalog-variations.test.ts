@@ -63,6 +63,7 @@ describe("Section layout variations", () => {
       "Visitor conversation",
       "Visitor welcome",
       "Inline basket",
+      "Basket and payment",
       "Availability and booking",
     ]) {
       const template = find(name);
