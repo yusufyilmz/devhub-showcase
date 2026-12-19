@@ -21,6 +21,8 @@ export type CardProjectMedia = "none" | "single" | "carousel";
 export type CardProjectProps = Omit<CardProps, "children" | "layout" | "title"> & {
   /** Figma `Title`. */
   title: ReactNode;
+  /** Follow the containing section heading without changing typography. */
+  headingLevel?: 2 | 3;
   /** Figma `Description`. */
   description?: ReactNode;
   /** Figma `Show description`. */
@@ -116,6 +118,7 @@ export function CardProject({
   children,
   className,
   description,
+  headingLevel = 3,
   images = [],
   media = "none",
   projectHref,
@@ -143,7 +146,7 @@ export function CardProject({
         <ProjectMedia images={images} media={media} />
         <div className="flex flex-col items-start gap-sm p-md wrap-anywhere">
           <Typography
-            as="h3"
+            as={headingLevel === 2 ? "h2" : "h3"}
             className="text-lg font-semibold leading-5 tracking-tight"
             variant="inherit"
           >

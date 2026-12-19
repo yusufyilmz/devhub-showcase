@@ -6,6 +6,7 @@ import { cn } from "@shared/theme/cn";
 
 import { DisclosureItem, type DisclosureItemPresentation } from "../disclosure-item";
 import {
+  chapter,
   disclosureFrame,
   disclosureTitle,
   numberedAnswer,
@@ -58,12 +59,13 @@ export function AccordionCollection({
   ...props
 }: AccordionCollectionProps) {
   if (!items.length) return null;
-  const numbered = presentation === "numbered" || presentation === "chapter";
+  const numbered = presentation === "numbered";
   const gap = numbered ? "grid gap-sm" : "grid gap-md";
   const rows = items.map((item, index) => (
     <AccordionItem
       className={cn(
         disclosureFrame(presentation),
+        presentation === "chapter" && "border-b-0",
         numbered && "last:border-b last:data-[state=open]:border-b-2",
       )}
       data-presentation={presentation}
@@ -71,25 +73,44 @@ export function AccordionCollection({
       key={item.id}
       value={item.id}
     >
-      <AccordionTrigger
-        className={cn(
-          numbered && numberedQuestion,
-          numbered && "p-md @sm:p-xl data-[state=open]:pb-md",
-          disclosureTitle(presentation),
-        )}
-      >
-        {numbered && (
-          <span className="shrink-0 font-mono text-xs font-medium text-primary">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        )}
-        <span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>
-      </AccordionTrigger>
-      <AccordionContent
-        className={cn("text-muted-foreground", numbered && "px-md @sm:px-xl @sm:pb-xl")}
-      >
-        {numbered ? <div className={numberedAnswer}>{item.content}</div> : item.content}
-      </AccordionContent>
+      {presentation === "chapter" ? (
+        <div className={chapter.row}>
+          <AccordionTrigger
+            className={cn(
+              chapter.trigger,
+              "py-0 focus-visible:outline-none [&_[data-slot=disclosure-indicator]]:size-5 [&_[data-slot=disclosure-indicator]]:text-primary @sm:[&_[data-slot=disclosure-indicator]]:size-6",
+            )}
+          >
+            <span className={chapter.number}>{String(index + 1).padStart(2, "0")}</span>
+            <span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>
+          </AccordionTrigger>
+          <AccordionContent className={cn("pb-0", chapter.answer, chapter.indent)}>
+            {item.content}
+          </AccordionContent>
+        </div>
+      ) : (
+        <>
+          <AccordionTrigger
+            className={cn(
+              numbered && numberedQuestion,
+              numbered && "p-md @sm:p-xl data-[state=open]:pb-md",
+              disclosureTitle(presentation),
+            )}
+          >
+            {numbered && (
+              <span className="shrink-0 font-mono text-xs font-medium text-primary">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            )}
+            <span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>
+          </AccordionTrigger>
+          <AccordionContent
+            className={cn("text-muted-foreground", numbered && "px-md @sm:px-xl @sm:pb-xl")}
+          >
+            {numbered ? <div className={numberedAnswer}>{item.content}</div> : item.content}
+          </AccordionContent>
+        </>
+      )}
     </AccordionItem>
   ));
   return (

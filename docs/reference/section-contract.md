@@ -108,6 +108,20 @@ PFG-108 owns placement, PFG-123 personal copies and PFG-134 persistence. The [bu
 
 The [historical target migration](../../apps/my-dev-studio/supabase/migrations/20261219124917_pageforge_historical_group_targets.sql) preserves groups stored empty in earlier public snapshots so existing links still resolve. A referenced empty group renders an invisible anchor. New releases still reject links to empty groups. Groups emptied by visibility filtering stay hidden.
 
+## Reusable content in saved sections
+
+The [section renderer](../../packages/pageforge/src/editor/preview/ComposedSection.tsx) supplies the selected item, resolved body, image and actions. [SemanticCards](../../packages/pageforge/src/editor/preview/SemanticCards.tsx) supplies the body or list structure. A collection switch changes presentation while each card keeps its ID, source fields and position. [Collection tests](../../packages/pageforge/src/editor/preview/SemanticCards.test.tsx) cover editing, copies and rendered semantics.
+
+| Body | Design and runtime owner | Example consumers and saved values |
+| --- | --- | --- |
+| Quote | [Testimonials](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=4217-5756) uses the card's media and action slots. The body uses a figure with a quotation and caption. | Testimonials and Project spotlight keep the quote in body, author in title and role in description. |
+| Facts | [KeyValue](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=2232-5581) from `@shared/ui/key-value` | Contact information and Property use a definition list. The label is the title, with optional description and body in the value. |
+| Metrics | [MetricCard](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=868-18931) from `@shared/ui/metric-card` | Project dashboard and Fitness metrics retain an authored label, displayed value, period and context. They fetch no account data. |
+| Steps | [CodeBlock](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=947-18426) from `@shared/ui/code-block` inside an ordered list | How to and Quickstart retain order, title and instructions. Only a final fenced sample in an unbound body enables code copy. |
+| Timeline | [Timeline](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=947-18532) and [TimelineItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=947-18527) from `@shared/ui/timeline` | Project timeline, Studies and Work experience preserve authored sequence and dates. If multiple copied items are current, only the first visible one is marked. |
+
+The [media specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=2787-7303) exercise narrow and wide body and video slots. The same [Media](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=950-18612) primitive displays approved foreground images and optional Cover. A video uses a validated provider ID. [Link actions](../../packages/pageforge/src/editor/preview/SectionActions.tsx) resolve destinations through the host before rendering. Text formatting is opt-in. The shared [ContentText](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=2571-3437) specimen covers plain typography while the [formatted body](../../packages/pageforge/src/editor/preview/FormattedText.tsx) owns supported Markdown.
+
 ## Category boundaries
 
 The [inventory](section-builder-inventory.md#family-evidence) records family sources. These classifications describe current behavior. Historical visual parity and design approval require separate review.

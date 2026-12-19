@@ -80,7 +80,7 @@ function button(item: Action, host: Host) {
   ) : null;
 }
 
-function action(item: Item, host: Host, stack: boolean) {
+function action(item: Item, host: Host, stack: boolean, context?: string) {
   if (item.kind === "quick-links") {
     const links = item.items.flatMap((entry) => {
       const target = destination(entry, host);
@@ -89,7 +89,7 @@ function action(item: Item, host: Host, stack: boolean) {
     if (!links.length) return null;
     return (
       <QuickLinks
-        aria-label={links.map((l) => l.title).join(" · ")}
+        aria-label={[context, ...links.map((l) => l.title)].filter(Boolean).join(" · ")}
         className="w-full"
         key={item.id}
         layout={stack ? "column" : "row"}
@@ -115,10 +115,11 @@ export function actions(
   items: Region["actions"],
   host: Host,
   region?: Pick<Region, "arrangement" | "wrap" | "showActions">,
+  context?: string,
 ) {
   if (!items?.length || region?.showActions === false) return null;
   const stack = region?.arrangement === "stack";
-  const children = items.map((item) => action(item, host, stack)).filter(Boolean);
+  const children = items.map((item) => action(item, host, stack, context)).filter(Boolean);
   if (!children.length) return null;
   return (
     <ActionGroup

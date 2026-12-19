@@ -239,7 +239,13 @@ function NodeFields({
           </details>
           <details>
             <summary>{t.linkSettings}</summary>
-            <ActionFields items={node.actions} ownerId={node.id} refresh={refresh} run={run} />
+            <ActionFields
+              card={node.kind === "card"}
+              items={node.actions}
+              ownerId={node.id}
+              refresh={refresh}
+              run={run}
+            />
           </details>
         </>
       )}

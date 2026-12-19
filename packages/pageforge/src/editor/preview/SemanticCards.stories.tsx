@@ -91,3 +91,25 @@ export const Milestones: Story = {
     await expect(events[2]).toHaveTextContent("Launch");
   },
 };
+
+function copiedMilestones() {
+  const section = structuredClone(sample("Project timeline"));
+  const group = section.document.content.find((node) => node.kind === "group");
+  if (group?.kind !== "group") throw new Error("Missing timeline");
+  const [first, second] = group.children;
+  if (first?.kind !== "card" || second?.kind !== "card") throw new Error("Missing milestones");
+  first.visibility = { phone: false };
+  first.current = true;
+  second.current = true;
+  return section;
+}
+
+export const FirstVisibleMilestone: Story = {
+  args: { section: copiedMilestones() },
+  play: async ({ canvas }) => {
+    const timeline = canvas.getByRole("list", { name: "Project milestones" });
+    const visible = within(timeline).getAllByRole("listitem");
+    const selected = await within(timeline).findByRole("listitem", { current: "step" });
+    await expect(selected).toBe(visible[0]);
+  },
+};

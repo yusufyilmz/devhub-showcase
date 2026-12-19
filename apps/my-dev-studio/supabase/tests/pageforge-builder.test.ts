@@ -1172,7 +1172,10 @@ describe("Reviewed grouped releases", () => {
         from unnest(array['${id(51)}','${id(52)}']) key;
         set role authenticated`);
       const entries = createSectionCatalog(images);
-      expect(entries.length).toBeGreaterThanOrEqual(187);
+      expect(entries.length).toBeGreaterThanOrEqual(189);
+      expect(entries.map(({ kind }) => kind)).toEqual(
+        expect.arrayContaining(["Public role cards", "Public role index"]),
+      );
       let revision = 0;
       // Use bounded pages so expanded templates stay within the real document limits.
       for (let offset = 0; offset < entries.length; offset += 12) {

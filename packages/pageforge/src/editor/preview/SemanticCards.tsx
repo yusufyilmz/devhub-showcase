@@ -6,6 +6,7 @@ import { KeyValue } from "@shared/ui/key-value";
 import { MetricCard } from "@shared/ui/metric-card";
 import { Timeline, TimelineItem } from "@shared/ui/timeline";
 
+import { ResponsiveMilestones } from "./ResponsiveMilestones";
 import { visibilityClasses } from "./visibility";
 
 type CardNode = Extract<PageForgeSectionNode, { kind: "card" }>;
@@ -99,7 +100,20 @@ type OrderedProps = {
 // Keep the full editable card under its own list marker. CSS numbering skips hidden entries.
 export function OrderedCards({ children, device, label, layout, nodes }: OrderedProps) {
   // A copied card can carry the original flag. Expose one current step at most.
-  const current = nodes.find((node) => node.kind === "card" && node.current);
+  const marked = nodes.filter((node) => node.kind === "card" && node.current);
+  const current = marked[0];
+  if (!device && layout === "timeline" && marked.length > 1 && current?.visibility) {
+    const milestones = nodes.map((node) => ({
+      current: node.kind === "card" && !!node.current,
+      id: node.id,
+      visibility: node.visibility,
+    }));
+    return (
+      <Timeline aria-label={label} data-renderer={layout}>
+        <ResponsiveMilestones milestones={milestones}>{children}</ResponsiveMilestones>
+      </Timeline>
+    );
+  }
   return (
     <Timeline
       aria-label={label}

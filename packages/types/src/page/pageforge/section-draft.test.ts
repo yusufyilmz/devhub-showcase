@@ -18,6 +18,33 @@ const draft = (content: unknown[], extra: object = {}) => ({
 const entries = (n: number, start = 10) => Array.from({ length: n }, (_, i) => text(i + start));
 
 describe("PageForge section draft boundary", () => {
+  it("allows nested cards to bind title and summary while rejecting expressions and foreign scope", () => {
+    const source = { collection: "journal", entry: "opening", kind: "post" };
+    const title = { ...source, field: "title" };
+    const summary = { ...source, field: "summary" };
+    const card = {
+      binding: summary,
+      body: "Read later",
+      id: id(3),
+      kind: "card",
+      title: "News",
+      titleSource: { binding: title },
+    };
+    const example = draft([group(2, [card])]);
+    expect(pageForgeSectionDraftSchema.parse(JSON.parse(JSON.stringify(example)))).toEqual(example);
+    for (const change of [
+      { titleSource: { binding: summary } },
+      { titleSource: { binding: { ...title, siteId: id(4) } } },
+      { binding: { ...summary, collection: "other-site/journal" } },
+      { binding: { ...summary, entry: "{{ currentUser }}" } },
+      { binding: { ...summary, field: "metadata.email" } },
+      { binding: { ...summary, kind: "unknown" } },
+    ]) {
+      const invalid = draft([group(2, [{ ...card, ...change }])]);
+      expect(pageForgeSectionDraftSchema.safeParse(invalid).success).toBe(false);
+    }
+  });
+
   it("only allows Markdown in authored text, including inside nested groups", () => {
     const binding = { collection: "news", entry: "spring", field: "summary", kind: "post" };
     const authored = { ...text(4), format: "markdown" };

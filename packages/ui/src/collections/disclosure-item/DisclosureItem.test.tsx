@@ -11,7 +11,7 @@ const question = "Can we start with a small project?";
 const answer = "Yes. Start with one clear goal.";
 
 describe("DisclosureItem", () => {
-  it("supports standalone and numbered chapter content", () => {
+  it("keeps a chapter's title and answer separate from the numbered FAQ card", () => {
     const view = render(
       <DisclosureItem presentation="standalone" title={question}>
         {answer}
@@ -23,7 +23,15 @@ describe("DisclosureItem", () => {
         {answer}
       </DisclosureItem>,
     );
-    expect(screen.getByText("04")).toBeTruthy();
+    const trigger = screen.getByRole("button", { name: /04.*Can we start/ });
+    expect(trigger.classList.contains("numbered-question")).toBe(false);
+    expect(trigger.closest('[data-presentation="chapter"]')?.classList.contains("bg-card")).toBe(
+      false,
+    );
+    fireEvent.click(trigger);
+    const panel = screen.getByRole("region", { name: /04.*Can we start/ });
+    expect(panel.id).toBe(trigger.getAttribute("aria-controls"));
+    expect(panel.textContent).toBe(answer);
   });
   it("starts closed and hides the answer", () => {
     render(<DisclosureItem title={question}>{answer}</DisclosureItem>);

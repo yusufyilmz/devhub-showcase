@@ -93,11 +93,36 @@ export const Chapter: DisclosureItemStory = {
   ...disclosureItemStory,
   args: {
     ...disclosureItemStory.args,
-    children: "Drag a section into place or use the move buttons.",
-    number: "02",
+    children: "We interviewed twelve readers about how they find reports.",
+    number: "01",
     presentation: "chapter",
-    title: "Arrange your sections",
+    title: "Research",
   },
+};
+
+export const ChapterOpen: DisclosureItemStory = {
+  ...Chapter,
+  args: { ...Chapter.args, defaultOpen: true },
+};
+
+export const ChapterNarrow: DisclosureItemStory = {
+  ...Chapter,
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: /Research/ });
+    await userEvent.tab();
+    await expect(trigger).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    const answer = canvas.getByRole("region", { name: /Research/ });
+    await expect(answer).toBeVisible();
+    await expect(trigger).toHaveAttribute("aria-controls", answer.id);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(trigger).not.toHaveClass("numbered-question");
+  },
+  render: (args) => (
+    <div className="max-w-[343px]">
+      <DisclosureItem {...args} />
+    </div>
+  ),
 };
 
 export const Editorial: DisclosureItemStory = {

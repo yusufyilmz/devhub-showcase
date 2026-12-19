@@ -179,6 +179,7 @@ export const MissingCollectionEntry: Story = {
 
 function narrowGroup(smallScreens: "stack" | "keep") {
   const section = structuredClone(sample("Heading"));
+  section.id = crypto.randomUUID();
   section.document.header = { title: smallScreens === "keep" ? "Side by side" : "Stacked" };
   section.document.content = [
     {

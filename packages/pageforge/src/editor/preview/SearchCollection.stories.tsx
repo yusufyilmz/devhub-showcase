@@ -92,6 +92,55 @@ export const SearchableListings: Story = {
   },
 };
 
+export const PublicRoleCards: Story = {
+  args: { section: sample("Public role cards") },
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=4217-16230",
+    },
+    layout: "fullscreen",
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByText(/English and Turkish editorial work/)).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "View sample posting" })).toBeDisabled();
+    await expect(canvas.queryByRole("link")).toBeNull();
+    const closed = canvas.getByRole("button", { name: "Closed" });
+    closed.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(closed).toHaveAttribute("aria-pressed", "true");
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(1);
+    await expect(canvas.getByText(/Applications are closed/)).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "View sample posting" })).toBeNull();
+    await expect(canvas.queryByRole("link")).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: "All" }));
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(2);
+  },
+};
+
+export const PublicRoleIndex: Story = {
+  args: { section: sample("Public role index") },
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=4217-16623",
+    },
+    layout: "fullscreen",
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.queryByText(/editorial work|systems and documentation/)).toBeNull();
+    await expect(canvas.getByText(/Applications are closed/)).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Open roles" }));
+    await expect(canvas.getByText("Content designer")).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "View sample posting" })).toBeDisabled();
+    await expect(canvas.queryByText("Design systems engineer")).toBeNull();
+    await userEvent.type(canvas.getByRole("searchbox"), "Hybrid");
+    await expect(canvas.getByRole("status")).toHaveTextContent("No matching results");
+    await userEvent.click(canvas.getByRole("button", { name: "Clear filters" }));
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(2);
+  },
+};
+
 function example(mode: "long" | "empty") {
   const section = sample("Filtered index");
   const group = section.document.content[0];

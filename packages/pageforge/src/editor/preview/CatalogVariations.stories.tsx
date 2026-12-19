@@ -4,6 +4,7 @@ import { expect, waitFor } from "storybook/test";
 import { catalogVariations } from "../../sections/catalog-variations";
 import { readSection, serializeSection } from "../../sections/documents";
 import { ComposedSection } from "./ComposedSection";
+import { sectionLandmarks } from "./landmarks";
 
 const artwork = ["art-pf-app", "art-pf-posters", "art-pf-dashboard", "art-pf-identity"];
 const assets = ["Wayfinder", "Night programme", "Ledger", "Corner Press"].map((label, index) => ({
@@ -34,11 +35,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 function gallery(...names: string[]): Story {
   const sections = names.map(saved);
+  const landmarks = sectionLandmarks(sections);
   return {
     render: (args) => (
       <div className="grid grid-cols-1 gap-xl">
         {sections.map((section) => (
-          <ComposedSection {...args} key={section.id} section={section} />
+          <ComposedSection {...args} key={section.id} landmarks={landmarks} section={section} />
         ))}
       </div>
     ),

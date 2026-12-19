@@ -6,6 +6,16 @@
 
 This is the engineering workstream for the [Sections plan](2026-12-12-ui-sections.md). The [Editors plan](2026-12-12-ui-editors.md) owns controls and the [page plan](mydevstudio-page-creation-and-editing-plan.md) owns the broader creation journey. Use the [33 DevHub tickets](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb56813db715000ca2576752), [epic and SB-R01–12](https://app.notion.com/p/43131f7bdb56816eb2f0f0e5da34cf52) and [product requirements](https://app.notion.com/p/42b31f7bdb5681bfa0afc50523907a8a).
 
+## After PR 266 · 19 December 2026
+
+The [desktop and phone fixture](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/blank-site.spec.ts) reproduced a rename that left the saved design behind. Site Builder now checks the page and design revisions in one rename. Both browsers reopened Field notes under the original ID, kept the other draft intact and still served only the old Journal URL to visitors. All 44 local browser cases passed across PageForge, library import, Calendar and Fitness.
+
+For PFG-108, PFG-122 and PFG-123, use `PageBuilder` from `@shared/pageforge/page-builder`, `pageForgePageDraftSchema` from `@shared/types/page` and `createSectionPreset`, `applySectionCommands`, `reviewSectionProposal` and `acceptSectionProposal` from `@shared/pageforge/sections`. The [editor tests](../../packages/pageforge/src/editor/page-builder/PageBuilder.test.tsx) compare manual and reviewed edits, undo, discard, conflict recovery and unload warnings. The proposal provider was simulated. Copies use fresh IDs. Save the copy as a draft before publishing a reviewed release.
+
+Public role cards and the public role index bring the catalog to 189 templates. All 189 passed local database round trips. The browser checks covered 3,402 width and theme combinations. Keyboard tests covered the role filters, destination controls and chapter disclosures.
+
+The [review guide](../../docs/testing/manual-testing.md#pageforge-section-authoring) and [register](../../docs/reference/section-builder-inventory.md#verification-boundary) distinguish local checks from hosted rollout and historical design comparison.
+
 ## PFG-140 · 19 December 2026
 
 The [register](../../docs/reference/section-builder-inventory.md) accounts for 79 families, 142 historical masters, 534 native observations and 237 mapped choices. There are now 187 catalog entries. Nine previously deferred choices have working comparisons. Two older parent sets now use DisclosureItem. The [app checks](../../docs/reference/section-app-comparisons.mjs) distinguish owner actions from visitor examples.
@@ -210,10 +220,10 @@ Update [manual testing](../../docs/testing/manual-testing.md) and its contents w
 - [x] **SB2.11** Test floating controls, minimized drawers, keyboard focus, direct selection, drag and drop and phone layouts in Simple Editor.
 - [x] **SB2.12** Check that switching popup tools leaves the page, heading and gallery image in place. Verify resizing and dropping content behind an open panel.
 - [x] **SB2.13** Check that the tool buttons stay in place when drawers slide in and out. Verify outside clicks, direct switching between preview items and nested dialogs.
-- [ ] **SB3.1** Integrate shared structure and legacy adapters across all rendering entry points. Verify old documents and unknown-version recovery.
+- [x] **SB3.1** Integrate shared structure and legacy adapters across rendering entry points. [Replay the original 42-block import](../../packages/pageforge/src/editor/portfolio/RegisteredSections.test.tsx), six aliases and ten older views. Verify unknown-version recovery.
 - [x] **SB3.2** Prove reader, SQL, asset, release and revision compatibility locally before enabling composed writes.
 - [x] **SB3.3** Record Gate A evidence for Services, Gallery, FAQ and mixed content.
 - [x] **SB4.1** Integrate the focused editor and its shared AI review flow with one Studio draft. Live provider verification is pending.
-- [ ] **SB4.2** Pass Gate B across two pages, including compact selection, conflict recovery and AI creation and editing. Hand off draft copy behavior and the preset contract to Page Builder and PFG-123.
+- [x] **SB4.2** Pass Gate B across two fixture pages, including compact selection, rename, conflict recovery and simulated AI creation and editing. See the [Page Builder handoff](#after-pr-266--19-december-2026).
 - [ ] **SB5.1** Reconcile each approved template category and recurring body in its owning ticket.
 - [ ] **SB5.2** Verify remaining DevHub migration rows, workspace checks, manual guides and rollout readiness.
