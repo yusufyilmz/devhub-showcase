@@ -44,7 +44,7 @@ test("owner creates a library section, saves a template, exports content, review
   await page.getByRole("button", { name: "Add to portfolio" }).click();
   await expect(page.getByLabel("Block layout")).toHaveValue("pricing-comparison");
   await page.getByRole("button", { name: "+ Add section items" }).click();
-  await page.getByLabel("Item title", { exact: true }).fill("Independent plan");
+  await page.getByRole("textbox", { exact: true, name: "Item title" }).fill("Independent plan");
   await page.getByLabel("Item details").fill("A focused engagement.");
   await page.getByLabel("Price or value").fill("€250");
   await selectEditorSection(page, "Templates");
@@ -123,5 +123,6 @@ test("owner creates a library section, saves a template, exports content, review
   await expect(page.getByRole("columnheader", { name: /Independent plan/ })).toBeVisible();
   await expect(page.getByRole("heading", { exact: true, name: "Imported art" })).toBeVisible();
   await page.getByRole("tab", { exact: true, name: "Create" }).click();
-  await expect(page.getByText("Build with care.", { exact: true })).toBeVisible();
+  const panel = page.getByRole("tabpanel", { exact: true, name: "Create" });
+  await expect(panel.getByText("Build with care.", { exact: true })).toBeVisible();
 });

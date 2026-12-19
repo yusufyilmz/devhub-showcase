@@ -38,7 +38,7 @@ export type SourcePickerProps<Id extends string = string> = {
 };
 
 const sourceChoice =
-  "flex min-h-12.5 min-w-0 cursor-pointer items-center justify-center gap-xs rounded-lg border border-border bg-background px-s py-xs text-center text-sm font-medium text-muted-foreground wrap-anywhere transition-colors motion-duration-fast hover:border-primary/50 has-[:checked]:border-[1.5px] has-[:checked]:border-primary has-[:checked]:bg-muted has-[:checked]:text-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring";
+  "relative flex min-h-12.5 min-w-0 cursor-pointer items-center justify-center gap-xs rounded-lg border border-border bg-background px-s py-xs text-center text-sm font-medium text-muted-foreground wrap-anywhere transition-colors motion-duration-fast hover:border-primary/50 has-[:checked]:border-[1.5px] has-[:checked]:border-primary has-[:checked]:bg-muted has-[:checked]:text-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring";
 
 export function SourcePicker<Id extends string>({
   className,
@@ -71,7 +71,7 @@ export function SourcePicker<Id extends string>({
           <Label className={sourceChoice} key={id === undefined ? "own" : `source-${id}`} unstyled>
             <Input
               checked={source === id}
-              className="sr-only"
+              className="sr-only start-0 top-0"
               name={name}
               onChange={() => onSourceChange(id)}
               type="radio"
