@@ -22,6 +22,7 @@ import { ThemeScope } from "@shared/ui/theme-scope";
 
 import { resolveBoundText } from "../../pages";
 import { isSearchCollection } from "../../sections/block-layout";
+import { sectionReferences } from "../../sections/identity";
 import { renderSectionBody } from "../../sections/render";
 import { BasketCollection } from "./BasketCollection";
 import { type BlockTools, splitStyle } from "./canvas-layout";
@@ -406,6 +407,20 @@ export function ComposedSection({
   const { header, cover, content, footer, theme, background, anchor, alignment } = section.document;
   const motion = background?.enabled === false ? undefined : background?.motionMedia;
   const headingId = `heading-${section.id}`;
+  let linkTargets: Set<string> | undefined;
+  function emptyGroupTarget(node: Group) {
+    // Older published documents could link to a group that was empty when saved.
+    if (node.children.length) return null;
+    linkTargets ??= new Set(sectionReferences(section).nodeId);
+    return linkTargets.has(node.id) ? (
+      <span
+        aria-hidden="true"
+        className={`absolute ${visibilityClasses(host.device, node.visibility)}`}
+        id={`node-${node.id}`}
+        key={node.id}
+      />
+    ) : null;
+  }
   const body = renderSectionBody<ReactNode>(content, {
     block: (node, parent) => (
       <ThemeScope
@@ -423,7 +438,9 @@ export function ComposedSection({
     ),
     device: host.device,
     group: (node, children, visible) => {
-      if (!children.length && !isSearchCollection(node.collection)) return null;
+      if (!children.length && !isSearchCollection(node.collection)) {
+        return emptyGroupTarget(node);
+      }
       const { collection } = node;
       const pair = splitEligible(node, children.length);
       const split = pair && children.length > 1;

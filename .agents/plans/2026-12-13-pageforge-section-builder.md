@@ -12,19 +12,20 @@ The [register](../../docs/reference/section-builder-inventory.md) accounts for 7
 
 All 187 entries passed copy, edit, save, reopen and publish in an isolated database. The new [shop fixture](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/section-layouts.spec.ts) passed on phone and desktop. Requests for payment require the owning app. Native design approval, third-party services and live publication remain separate.
 
-Hosted Supabase accepted the three PageForge changes below. The hosted ledger assigns its own timestamps. Check names and definitions before attempting a replay.
+Hosted Supabase accepted the four PageForge changes below. The hosted ledger assigns its own timestamps. Check names and definitions before attempting a replay.
 
-| Repository migration                        | Hosted version   |
-| ------------------------------------------- | ---------------- |
-| `20261217120000_pageforge_release_privacy`  | `20261219122542` |
-| `20261218090000_pageforge_section_contract` | `20261219122551` |
-| `20261219122702_pageforge_section_layouts`  | `20261219123203` |
+| Repository migration                                | Hosted version   |
+| --------------------------------------------------- | ---------------- |
+| `20261217120000_pageforge_release_privacy`          | `20261219122542` |
+| `20261218090000_pageforge_section_contract`         | `20261219122551` |
+| `20261219122702_pageforge_section_layouts`          | `20261219123203` |
+| `20261219124917_pageforge_historical_group_targets` | `20261219125217` |
 
-The linked database had no saved builder or release page rows during preflight. Existing functions matched the expected definitions. After application, the trigger was active, private functions had no guest or signed-in execution grants and a synthetic hidden poster returned zero images. The security advisor showed the same seven existing findings. No site was published.
+The linked database had no saved builder or release page rows during preflight. Existing functions matched the expected definitions. After application, the trigger was active, private functions had no guest or signed-in execution grants and a synthetic hidden poster returned zero images. The security advisor showed the same seven existing findings. A synthetic read retained an old empty link target while fresh publication and hidden children produced no target. No site was published.
 
 ## Catalog and compatibility · 18 December 2026
 
-[Draft PR 265](https://github.com/yusufyilmz/devhub-showcase/pull/265) adds 27 portfolio and education choices, [ten editorial layouts](../../packages/pageforge/src/sections/editorial-layouts.ts) and [32 other layouts](../../packages/pageforge/src/sections/catalog-variations.ts). The [register](../../docs/reference/section-builder-inventory.md) maps 178 entries across the same 79 families, including standalone examples. See the [contract](../../docs/reference/section-contract.md), [surface controls](../../docs/reference/section-surfaces.md) and [local checks](../../docs/testing/manual-testing.md#pageforge-section-authoring).
+[PR 265](https://github.com/yusufyilmz/devhub-showcase/pull/265) adds 27 portfolio and education choices, [ten editorial layouts](../../packages/pageforge/src/sections/editorial-layouts.ts) and [32 other layouts](../../packages/pageforge/src/sections/catalog-variations.ts). The [register](../../docs/reference/section-builder-inventory.md) maps 178 entries across the same 79 families, including standalone examples. See the [contract](../../docs/reference/section-contract.md), [surface controls](../../docs/reference/section-surfaces.md) and [local checks](../../docs/testing/manual-testing.md#pageforge-section-authoring).
 
 - The isolated database test copies and edits every entry with approved images, saves it, reads it back and compares preview with published output. Local validation rejects duplicate identities, invalid destinations and incompatible presentation options.
 - The focused editor supports button groups, link layout, video posters, ordered collections, optional Markdown and an explicit public inquiry address. Changing a text source to a collection clears Markdown. Tool and owner previews keep the form inactive.

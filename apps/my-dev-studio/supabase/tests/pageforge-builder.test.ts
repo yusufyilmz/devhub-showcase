@@ -884,6 +884,57 @@ function mixedDesign(title: string, terrace: string) {
 }
 
 describe("Reviewed grouped releases", () => {
+  it("keeps historical links to empty nested groups without granting new links to hidden content", async () => {
+    const db = new PGlite();
+    try {
+      const { save, review, change, guest } = await releaseActions(db);
+      const visible = {
+        ...row,
+        slots: [{ id: id(6), placements: [{ ...placement, visible: true }] }],
+      };
+      const empty = { ...group, children: [], id: id(33) };
+      const design = {
+        document: { ...draft.page.document, groups: [visible] },
+        sections: [
+          {
+            ...section,
+            document: {
+              ...section.document,
+              content: [
+                { ...group, children: [empty] },
+                { body: "Visit the orchard", id: id(35), kind: "text" },
+              ],
+              footer: {
+                links: [
+                  { destination: { nodeId: empty.id, type: "node" }, id: id(34), label: "Details" },
+                ],
+              },
+            },
+          },
+        ],
+      };
+      await save(0, pageForgeBuilderRecordSchema.parse({ ...draft, page: design }));
+      // Today's publisher prunes an empty destination and must still reject the link.
+      await expect(change(await review())).rejects.toMatchObject({ code: "22023" });
+      await save(1, { ...draft, page: { document: design.document, sections: [section] } });
+      const release = await change(await review());
+      // Reconstruct a snapshot published before the empty-group check.
+      await db.exec("reset role");
+      await db.query("update private.pageforge_release_pages set content=$1 where release_id=$2", [
+        JSON.stringify(design),
+        release,
+      ]);
+      const snapshot = await guest();
+      if (!snapshot) throw new Error("Missing historical release");
+      const html = renderPresets(snapshot);
+      expect(html).toContain("Visit the orchard");
+      expect(html).toContain(`href="#node-${empty.id}"`);
+      expect(html).toContain(`id="node-${empty.id}"`);
+      expect(snapshot.assets).toEqual([]);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
   it("redacts hidden card slots and their images from new and historical anonymous reads", async () => {
     const db = new PGlite();
     try {

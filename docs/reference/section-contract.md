@@ -106,6 +106,8 @@ The reader rejects unknown kinds, versions and fields, nested sections, a third 
 
 PFG-108 owns placement, PFG-123 personal copies and PFG-134 persistence. The [builder trigger](../../apps/my-dev-studio/supabase/migrations/20261218090000_pageforge_section_contract.sql) checks new v2 writes for duplicate IDs across the page, missing section-local targets and invalid presentation or text options. The [layout migration](../../apps/my-dev-studio/supabase/migrations/20261219122702_pageforge_section_layouts.sql) checks collections, milestones, countdowns and background media. It also reapplies visibility before resolving old image grants. Neither migration rewrites existing records or releases. Coordinate new fields across readers, SQL validation, writes, transfer and [release projection](../../apps/my-dev-studio/supabase/migrations/20261217120000_pageforge_release_privacy.sql). Include each new asset reference in `private.pageforge_section_asset_ids`. Device visibility alone provides no access control. Only approved, unrevoked assets in the active release may reach visitors.
 
+The [historical target migration](../../apps/my-dev-studio/supabase/migrations/20261219124917_pageforge_historical_group_targets.sql) preserves groups stored empty in earlier public snapshots so existing links still resolve. A referenced empty group renders an invisible anchor. New releases still reject links to empty groups. Groups emptied by visibility filtering stay hidden.
+
 ## Category boundaries
 
 The [inventory](section-builder-inventory.md#family-evidence) records family sources. These classifications describe current behavior. Historical visual parity and design approval require separate review.

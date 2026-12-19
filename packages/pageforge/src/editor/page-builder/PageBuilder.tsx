@@ -137,6 +137,7 @@ export function PageBuilder({
   const [conflict, setConflict] = useState<SavedDesign>();
   const [revision, setRevision] = useState(snapshot?.revision ?? 0);
   const [session, setSession] = useState<DraftHistory<Edit>>();
+  const originalEdit = useRef<Edit | undefined>(undefined);
   const selection = session?.present;
   const textGesture = useRef<string | undefined>(undefined);
   const canvas = useRef<HTMLElement>(null);
@@ -190,13 +191,12 @@ export function PageBuilder({
     setTarget(undefined);
     openBlock();
     setMessage("");
-    setSession(
-      section &&
-        createHistory({
-          section,
-          theme: placementFor(page, section.id)?.presentation.theme,
-        }),
-    );
+    const original = section && {
+      section,
+      theme: placementFor(page, section.id)?.presentation.theme,
+    };
+    originalEdit.current = original;
+    setSession(original && createHistory(original));
   }
   function change(update: (draft: Page) => void, origin = history, source = page) {
     const draft = structuredClone(source);
@@ -215,8 +215,11 @@ export function PageBuilder({
   function finishSection(apply: boolean, returnFocus = false) {
     if (!editing) return false;
     if (!apply && beforeAdd) setHistory(beforeAdd);
+    // Undo restores immutable snapshots, but the history limit can evict the original.
+    const changed =
+      editing !== originalEdit.current?.section || selection?.theme !== originalEdit.current?.theme;
     const next =
-      apply && session?.past.length
+      apply && changed
         ? change((d) => updateSection(d, editing, selection?.theme), beforeAdd ?? history)
         : history;
     if (!next) {
@@ -224,6 +227,7 @@ export function PageBuilder({
       return false;
     }
     setLive(undefined);
+    originalEdit.current = undefined;
     setSession(undefined);
     setBeforeAdd(undefined);
     setMessage("");

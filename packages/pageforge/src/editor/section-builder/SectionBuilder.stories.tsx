@@ -82,7 +82,7 @@ export const HeadingAndLinks: Story = {
     await userEvent.click(canvas.getByText("Heading options"));
     await userEvent.click(canvas.getByRole("combobox", { name: "Heading variant" }));
     await userEvent.click(await menu.findByRole("option", { name: "library-stat" }));
-    await userEvent.type(canvas.getByRole("textbox", { name: "Accent line" }), "Print lab");
+    await userEvent.type(await canvas.findByRole("textbox", { name: "Accent line" }), "Print lab");
     await userEvent.click(canvas.getByText("Links and actions"));
     const actions = within(canvas.getByRole("group", { name: "Header actions" }));
     await userEvent.click(actions.getByRole("button", { name: "Add quick links" }));

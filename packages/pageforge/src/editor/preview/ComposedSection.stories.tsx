@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
+import { id } from "../../__mocks__/fixtures";
 import { createSectionCatalog } from "../../sections/catalog";
 import { ComposedSection } from "./ComposedSection";
 
@@ -29,6 +30,31 @@ const meta = {
 } satisfies Meta<typeof ComposedSection>;
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const LegacyGroupLink: Story = {
+  args: {
+    section: {
+      document: {
+        content: [
+          { children: [], id: id(2), kind: "group", layout: "stack" },
+          { body: "Visit the orchard", id: id(3), kind: "text" },
+        ],
+        footer: {
+          links: [{ destination: { nodeId: id(2), type: "node" }, id: id(4), label: "Details" }],
+        },
+        kind: "composition",
+        schemaVersion: 2,
+      },
+      id: id(1),
+    },
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const target = `#node-${id(2)}`;
+    await expect(canvas.getByRole("link", { name: "Details" })).toHaveAttribute("href", target);
+    await expect(canvasElement.querySelector(target)).toBeInTheDocument();
+    await expect(canvas.getByText("Visit the orchard")).toBeVisible();
+  },
+};
 
 export const ServiceTabs: Story = {
   play: async ({ canvas, userEvent }) => {

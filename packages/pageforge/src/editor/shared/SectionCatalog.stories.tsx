@@ -33,7 +33,9 @@ export const BrowseServices: Story = {
     await userEvent.click(
       await within(canvasElement.ownerDocument.body).findByRole("option", { name: "Tabs" }),
     );
-    await userEvent.click(canvas.getByRole("button", { name: "Add Service carousel section" }));
+    await userEvent.click(
+      await canvas.findByRole("button", { name: "Add Service carousel section" }),
+    );
     await expect(args.onAdd).toHaveBeenCalledWith(
       expect.objectContaining({
         document: expect.objectContaining({
@@ -72,7 +74,7 @@ export const InsertFeatureBlocks: Story = {
       await within(canvasElement.ownerDocument.body).findByRole("option", { name: "Walkthrough" }),
     );
     await userEvent.click(
-      canvas.getByRole("button", { name: "Add Features · Product Bento blocks" }),
+      await canvas.findByRole("button", { name: "Add Features · Product Bento blocks" }),
     );
     await expect(args.onAdd).toHaveBeenCalledWith(
       expect.objectContaining({

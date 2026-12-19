@@ -155,6 +155,49 @@ export const CancelSection: StoryObj<typeof meta> = {
   },
 };
 
+export const SectionUndoLimit: StoryObj<typeof meta> = {
+  play: async ({ args, canvas, userEvent }) => {
+    const button = (name: string) => canvas.getByRole("button", { name });
+    await userEvent.click(button("Add"));
+    await userEvent.click(button("Add FAQ"));
+    await userEvent.click(canvas.getByText("Structure"));
+    const header = canvas.getByRole("switch", { name: "Show header" });
+    const undo = button("Undo");
+    // The first edit survives when the 50 most recent edits are undone.
+    for (let i = 0; i < 51; i++) await userEvent.click(header);
+    for (let i = 0; i < 50; i++) await userEvent.click(undo);
+    await expect(undo).toBeDisabled();
+    await expect(canvas.queryByText("Before your visit")).not.toBeInTheDocument();
+    await userEvent.click(button("Done"));
+    await userEvent.click(button("Save design"));
+    await canvas.findByText("All changes saved");
+    const saved = (args.save as typeof meta.args.save).mock.calls.at(-1)?.[2];
+    await expect(JSON.parse(saved ?? "null").sections[0].document.header).toMatchObject({
+      enabled: false,
+      title: "Before your visit",
+    });
+  },
+};
+
+export const UndoAllSectionEdits: StoryObj<typeof meta> = {
+  play: async ({ args, canvas, userEvent }) => {
+    const click = (name: string) => userEvent.click(canvas.getByRole("button", { name }));
+    await click("Add");
+    await click("Add FAQ");
+    await click("Done");
+    await click("Edit section");
+    await click("1 · faq");
+    await click("Add question");
+    await click("Undo");
+    await click("Done");
+    // With no section edits left, page undo still reverses the insertion.
+    await click("Undo");
+    await expect(canvas.queryByText("Before your visit")).not.toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "Undo" })).toBeDisabled();
+    await expect(args.save).not.toHaveBeenCalled();
+  },
+};
+
 export const GalleryLayouts: StoryObj<typeof meta> = {
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     const menu = within(canvasElement.ownerDocument.body);
