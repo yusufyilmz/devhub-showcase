@@ -8,7 +8,7 @@ For an image behind several sections, set the [row background in Page Builder](.
 
 The [composition renderer](../src/editor/preview/ComposedSection.tsx) sends decoration to SectionBackground. A section without decoration stays transparent and static. The foreground Cover has its own image, crop, alternative text and visibility. Hiding decoration leaves the Cover and readable content in place.
 
-| [Shared Background](../../../shared/ui/src/layout/background/types.ts) | Saved under `document.background` |
+| [Shared Background](../../../public-packages/ui/src/layout/background/types.ts) | Saved under `document.background` |
 | --- | --- |
 | Fill and edges | `surface`, `radius`, `shadow`, `blur` |
 | Surface effects | `composition`, `material`, `effect`, `lighting`, `borderEffect` |
@@ -25,7 +25,7 @@ The [composition renderer](../src/editor/preview/ComposedSection.tsx) sends deco
 
 ## Card
 
-Cards and service items keep their original node IDs, text, bindings, media and actions. The [card adapter](../src/editor/preview/SurfaceCard.tsx) uses the [shared Card](../../../shared/ui/src/cards/card/types.ts) inside the existing group. It adds no section wrapper. A card can override brand, mode, font and font style locally.
+Cards and service items keep their original node IDs, text, bindings, media and actions. The [card adapter](../src/editor/preview/SurfaceCard.tsx) uses the [shared Card](../../../public-packages/ui/src/cards/card/types.ts) inside the existing group. It adds no section wrapper. A card can override brand, mode, font and font style locally.
 
 | Card setting | Saved under `node.card` |
 | --- | --- |

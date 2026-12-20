@@ -1,0 +1,20 @@
+// url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=947-18527
+// source=public-packages/ui/src/collections/timeline/TimelineItem.tsx
+// component=TimelineItem
+
+import figma from "figma";
+
+const instance = figma.selectedInstance;
+const title = instance.getString("Title");
+const body = instance.getString("Body");
+
+export default {
+  example: figma.code`<TimelineItem>
+  <TimelineHeader>{${JSON.stringify(title)}}</TimelineHeader>
+  <TimelineBody>{${JSON.stringify(body)}}</TimelineBody>
+</TimelineItem>`,
+  id: "mydevstudio-v2-timeline-item",
+  imports: [
+    'import { TimelineBody, TimelineHeader, TimelineItem } from "@mydevstudio/ui/timeline-item";',
+  ],
+};

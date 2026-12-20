@@ -12,7 +12,7 @@ vi.mock("@internal/lib/services/managed-portfolios", () => ({
   requirePortfolioAdmin: mocks.admin,
 }));
 vi.mock("@/features/boards/get-config", () => ({ trelloConfig: mocks.config }));
-vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: mocks.locale }));
+vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: mocks.locale }));
 vi.mock("@internal/trello/service", () => ({
   TrelloService: class {
     boardService = { getBoards: mocks.list };

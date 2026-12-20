@@ -1,5 +1,0 @@
-{
-  "boundaries": { "implicitDependencies": ["figma"] },
-  "extends": ["//"],
-  "tags": ["shared"]
-}

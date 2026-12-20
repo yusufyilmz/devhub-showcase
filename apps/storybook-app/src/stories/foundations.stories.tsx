@@ -18,7 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const tokenGrid = "grid grid-cols-2 gap-md sm:grid-cols-3 lg:grid-cols-4";
-const foundationSource = `${repository}/tree/main/shared/ui/src/styles/tokens`;
+const foundationSource = `${repository}/tree/main/public-packages/ui/src/styles/tokens`;
 
 export const Overview: Story = {
   render: () => (

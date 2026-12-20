@@ -5,7 +5,7 @@ import { PlatformLayout } from "@mydevstudio/ui/platform-layout";
 import { Section } from "@mydevstudio/ui/section";
 import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
-import { platformLayoutLabels } from "@/lib/i18n/layout-labels";
+import { platformLayoutLabels } from "@/i18n/layout-labels";
 
 export function LegalPage({
   policy,

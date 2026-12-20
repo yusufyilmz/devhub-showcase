@@ -9,7 +9,7 @@ Use this guide for placement, dependencies, imports, localization or validation.
 For Studio, choose the first matching owner:
 
 1. URL, metadata, handler or Server Action → `apps/my-dev-studio/src/app`.
-2. Studio-only screens, server bindings and tests → `src/features/<domain>`. Code shared across Studio features → `src/components` or `src/lib`.
+2. Studio-only screens, server bindings and tests → `src/features/<domain>`. Code shared across Studio features → `src/layout`, `src/i18n` or `src/lib`.
 3. PageForge builder, renderer or document operation → [PageForge](#pageforge).
 4. Chat screens, guide workflows and proposal review → [Assistant](../packages/assistant/README.md#integration-boundaries).
 5. Generic presentation → `@mydevstudio/ui`. Reusable server operations → `@internal/lib`. Shared contracts → `@internal/types`.
@@ -28,7 +28,7 @@ Load initial page data directly in Server Components. Where practical, return th
 
 ### `src/features` — Studio features
 
-Colocate screens, app-specific server bindings, contracts, tests and stories for each domain. Pass loaded data, links and route-bound actions into screens. Use `src/components` for UI shared by multiple features and `src/lib` for app-wide infrastructure.
+Colocate screens, app-specific server bindings, contracts, tests and stories for each domain. Pass loaded data, links and route-bound actions into screens. Use `src/layout` for page shells and menus shared by multiple features, `src/i18n` for locale helpers, `src/styles` for global CSS and `src/lib` for app-wide infrastructure.
 
 ### PageForge
 
@@ -53,20 +53,20 @@ Colocate screens, app-specific server bindings, contracts, tests and stories for
 - Group Studio services by the same screen areas. Keep image processing shared by editors and visitors in `media`. Share builder access and sign-in return paths in `src/features/pageforge/access` and URL helpers in `src/features/pageforge/routes.ts`.
 - Portfolio is a PageForge feature. Put starters and conversions in [`src/portfolio`](../packages/pageforge/src/portfolio), and portable portfolio components in [`src/editor/portfolio`](../packages/pageforge/src/editor/portfolio). The package owns both public layout families and the preview uses the same components. Studio supplies the renderer for saved registered section types. Studio keeps request-bound portfolio code in [`src/features/pageforge/portfolios/public`](../apps/my-dev-studio/src/features/pageforge/portfolios/public) and [loads an authorized source](../apps/my-dev-studio/src/features/pageforge/site-builder/transfer-source.ts) before conversion. Put portfolio server operations and private data access under `pageforge/portfolio` in the [lib service](../packages/lib/src/services/pageforge/portfolio) and [repository](../packages/lib/src/repositories/pageforge/portfolio) layers.
 - In lib, use the same domain name for related services and repositories, such as `drafts.ts`, `collections.ts`, `domains.ts` or `releases.ts`. Studio imports `@internal/lib/services/pageforge-drafts`. Only lib imports the private repository.
-- Inside PageForge, keep React in `editor`. Pass data and callbacks into the builders. Put shared document schemas in [`@internal/types/page`](../packages/types/src/page/pageforge) and generic controls in [`@mydevstudio/ui`](../shared/ui/src). Use the [declared PageForge exports](../packages/pageforge/package.json) from other workspaces.
+- Inside PageForge, keep React in `editor`. Pass data and callbacks into the builders. Put shared document schemas in [`@internal/types/page`](../packages/types/src/page/pageforge) and generic controls in [`@mydevstudio/ui`](../public-packages/ui/src). Use the [declared PageForge exports](../packages/pageforge/package.json) from other workspaces.
 
 **Choosing a route.** Use [`src/app/studio/sites`](../apps/my-dev-studio/src/app/studio/sites) for owner pages and their Server Actions. For HTTP endpoints, choose by audience. [`src/app/api/studio/sites`](../apps/my-dev-studio/src/app/api/studio/sites) serves signed-in owners, including draft assets and exports. [`src/app/api/pageforge`](../apps/my-dev-studio/src/app/api/pageforge) serves visitors, including published media and reports. Keep [URL helpers](../apps/my-dev-studio/src/features/pageforge/routes.ts) in Studio. Verify access on the server for every entry point. Public reads use the published snapshot even when a newer draft exists.
 
 See the [PageForge folder map and save example](../packages/pageforge/README.md#where-to-make-changes).
 
-### `shared/ui` — reusable interface
+### `public-packages/ui` — reusable interface
 
-Find the closest exported composition in the [UI catalog](../shared/ui/CATALOG.md). UI owns portable controls, sections, theme and chat primitives. Assistant screens, model workflows and PDF rendering live in `@internal/assistant`.
+Find the closest exported composition in the [UI catalog](../public-packages/ui/CATALOG.md). UI owns portable controls, sections, theme and chat primitives. Assistant screens, model workflows and PDF rendering live in `@internal/assistant`.
 
-Organize `@mydevstudio/ui` by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041). Use one kebab-case folder per component or component family. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `shared/ui/src/styles`.
+Organize `@mydevstudio/ui` by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041). Use one kebab-case folder per component or component family. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `public-packages/ui/src/styles`.
 
 ```text
-shared/ui/
+public-packages/ui/
   package.json
   catalog.guide.md
   CATALOG.md
@@ -91,9 +91,9 @@ shared/ui/
       foundation.css
 ```
 
-Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../shared/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog guide](../shared/ui/catalog.guide.md#component-index) and Code Connect metadata. Keep the source tree in the [Code Connect configuration](../figma.config.json).
+Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../public-packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog guide](../public-packages/ui/catalog.guide.md#component-index) and Code Connect metadata. Keep the source tree in the [Code Connect configuration](../figma.config.json).
 
-Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../shared/devtools/mydevstudio/configs/ui-effects/component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../shared/devtools/mydevstudio/configs/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../shared/devtools/mydevstudio/configs/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
+Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../public-packages/devtools/mydevstudio/configs/ui-effects/component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../public-packages/devtools/mydevstudio/configs/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../public-packages/devtools/mydevstudio/configs/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
 
 #### Public component imports
 
@@ -107,21 +107,21 @@ Declare one explicit `./<component-name>` entry in `package.json` for each publi
 }
 ```
 
-Consumers use `import { Button } from "@mydevstudio/ui/button"`. Update the component's row in the [catalog guide](../shared/ui/catalog.guide.md#component-index) in the same change as its export, description or design reference. Run `pnpm generate:catalogs --package @mydevstudio/ui` to refresh the [component guide](../shared/ui/CATALOG.md). Run `pnpm --silent lookup Button --package @mydevstudio/ui` to check the current export and its usage.
+Consumers use `import { Button } from "@mydevstudio/ui/button"`. Update the component's row in the [catalog guide](../public-packages/ui/catalog.guide.md#component-index) in the same change as its export, description or design reference. Run `pnpm generate:catalogs --package @mydevstudio/ui` to refresh the [component guide](../public-packages/ui/CATALOG.md). Run `pnpm --silent lookup Button --package @mydevstudio/ui` to check the current export and its usage.
 
 #### Categories and boundaries
 
 Create a category folder with its first component. The Design Library categories map to `typography`, `icons`, `actions`, `forms`, `cards`, `overlays`, `feedback`, `layout`, `navigation`, `displays` and `collections`. Product families also use `planning`, `socials`, `chat` and `editors`. Keep shared artwork in `assets` and shared behavior in `theme`, `effects`, `motion` and `hooks`.
 
-Keep SVG files in `shared/ui/src/assets`. Group reusable illustrations under `artwork/<family>` and profile examples under `examples`. Studio and Storybook serve these at `/artwork/…` and `/examples/…`. App-specific icons and fixtures live in `studio` or `storybook`. Keep public links relative so existing URLs survive checkout moves. Only put public files in these directories.
+Keep SVG files in `public-packages/ui/src/assets`. Group reusable illustrations under `artwork/<family>` and profile examples under `examples`. Studio and Storybook serve these at `/artwork/…` and `/examples/…`. App-specific icons and fixtures live in `studio` or `storybook`. Keep public links relative so existing URLs survive checkout moves. Only put public files in these directories.
 
-Hosts pass URLs and translated labels as props. Shared UI has no workspace dependencies. Hosts supply preferences, storage and notification state through [the public UI contracts](reference/shared-packages.md#components-in-another-app). Keep application configuration, translation providers and domain packages outside UI. [`boundaries.test.ts`](../shared/ui/src/boundaries.test.ts) enforces this. `pnpm check:architecture` does not read TypeScript sources with TypeScript 7.0.
+Hosts pass URLs and translated labels as props. Shared UI has no workspace dependencies. Hosts supply preferences, storage and notification state through [the public UI contracts](reference/shared-packages.md#components-in-another-app). Keep application configuration, translation providers and domain packages outside UI. [`boundaries.test.ts`](../public-packages/ui/src/boundaries.test.ts) enforces this. `pnpm check:architecture` does not read TypeScript sources with TypeScript 7.0.
 
 Entries are server-safe unless their module starts with `"use client"`. Put hooks, context and Framer Motion behind a client entry, and keep tokens, types and pure helpers in a server-safe one.
 
 #### Loading shared UI
 
-Load `@mydevstudio/ui/foundation.css` once per document. Studio loads [its global stylesheet](../apps/my-dev-studio/src/app/globals.css). Use the [standalone package guide](../shared/ui/README.md) for host responsibilities and the [styling guide](../shared/ui/docs/styling.md) for source discovery and optional styles. Keep feature editors in their owning package.
+Load `@mydevstudio/ui/foundation.css` once per document. Studio loads [its global stylesheet](../apps/my-dev-studio/src/styles/globals.css). Use the [standalone package guide](../public-packages/ui/README.md) for host responsibilities and the [styling guide](../public-packages/ui/docs/styling.md) for source discovery and optional styles. Keep feature editors in their owning package.
 
 #### Scoped themes
 
@@ -218,7 +218,7 @@ For a single-domain package such as Trello, put role folders (components, servic
 
 ### Package entry points
 
-Use one flat folder per service under `shared/services/src`. Colocate named implementations, their tests and types. Keep `index.ts` files in `shared/services` limited to exports. Define implementations in named files and list supported subpaths in the [services manifest](../shared/services/package.json). Use shallow imports such as `@mydevstudio/services/auth/oauth`. Keep browser, server and middleware entries separate.
+Use one flat folder per service under `public-packages/services/src`. Colocate named implementations, their tests and types. Keep `index.ts` files in `public-packages/services` limited to exports. Define implementations in named files and list supported subpaths in the [services manifest](../public-packages/services/package.json). Use shallow imports such as `@mydevstudio/services/auth/oauth`. Keep browser, server and middleware entries separate.
 
 ### `packages/lib` — reusable services
 
@@ -258,7 +258,7 @@ For a jobs feature, the route is `src/app/studio/jobs/page.tsx`, the colocated a
 
 Colocate package-specific test and Storybook helpers with the code they exercise. Put data used in multiple workspaces in `packages/test/fixtures` and import it from `@internal/test/fixtures/*`. Use `@internal/test` for harness setup and mocks too. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
 
-Library packages import `defineLibraryConfig` from `@mydevstudio/devtools/tsdown`. Use the [shared TypeScript and Biome presets](../shared/devtools/README.md#shared-presets) where appropriate. Keep development commands in [`shared/devtools`](../shared/devtools/README.md) (`@mydevstudio/devtools`) with no workspace dependencies. Give each check a `checks/check-<name>.ts` entry. Keep reusable defaults in `shared/devtools/checks/configs/`, [Studio tools and overrides](../shared/devtools/README.md#studio-tools) in `shared/devtools/mydevstudio/` and design snapshots in `shared/devtools/mydevstudio/configs/ui-effects/`. Configure groups in `turbo.json` and host integrations in `repo-cli.json`. The [Code Connect configuration](../figma.config.json) discovers `.figma.ts` and `.figma.batch.json` files under `shared/ui/src`. Keep templates next to their UI source and run `pnpm figma:parse` to validate them locally.
+Library packages import `defineLibraryConfig` from `@mydevstudio/devtools/tsdown`. Use the [shared TypeScript and Biome presets](../public-packages/devtools/README.md#shared-presets) where appropriate. Keep development commands in [`public-packages/devtools`](../public-packages/devtools/README.md) (`@mydevstudio/devtools`) with no workspace dependencies. Give each check a `checks/check-<name>.ts` entry. Keep reusable defaults in `public-packages/devtools/checks/configs/`, [Studio tools and overrides](../public-packages/devtools/README.md#studio-tools) in `public-packages/devtools/mydevstudio/` and design snapshots in `public-packages/devtools/mydevstudio/configs/ui-effects/`. Configure groups in `turbo.json` and host integrations in `repo-cli.json`. The [Code Connect configuration](../figma.config.json) discovers `.figma.ts` and `.figma.batch.json` files under `public-packages/ui/src`. Keep templates next to their UI source and run `pnpm figma:parse` to validate them locally.
 
 Run `pnpm check:boundaries` and `pnpm check:imports` when you change an export, move a file across workspaces, or change a package dependency. See [what each check enforces](architecture.md#enforced-workspace-boundaries).
 
@@ -314,6 +314,6 @@ Include a changeset in the same PR as any change that ships to users of `@mydevs
 
 1. Run `pnpm changeset` from the repository root and select each affected package.
 2. Choose `patch` for compatible fixes, `minor` for compatible additions or `major` for breaking changes. Describe the effect on package users and any steps they need to take.
-3. Include the generated `.changeset/*.md` file in the PR. Run `pnpm changeset:status` and confirm the packages and version bumps match the change.
+3. Include the generated `.changeset/*.md` file in the PR. Run `pnpm verify:changeset` to check coverage and `pnpm changeset:status` to confirm the version bumps.
 
 The [release workflow](deployments.md#npm-package-checks) updates versions and changelogs in a separate release PR. Leave those edits to the workflow.

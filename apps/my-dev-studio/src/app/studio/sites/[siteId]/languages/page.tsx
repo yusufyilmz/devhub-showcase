@@ -4,7 +4,7 @@ import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { SiteLanguages } from "@/features/pageforge/site-builder/SiteLanguages";
-import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 import { saveSiteTranslations } from "../../actions";
 

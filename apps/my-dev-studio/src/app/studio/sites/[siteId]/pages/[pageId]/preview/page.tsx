@@ -5,7 +5,7 @@ import { PageDocument } from "@internal/pageforge/preview";
 import { DraftUnavailable } from "@/features/pageforge/page-builder/DraftUnavailable";
 import { readPageForgePreview } from "@/features/pageforge/page-builder/read-builder-page";
 import { draftAssetPath, previewPath } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },

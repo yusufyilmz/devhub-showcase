@@ -14,7 +14,7 @@ For design planning, visual review or Figma changes, use [Design Director](../de
 1. Read [the product model](references/product-model.md) to place the work: which surface, which route, which audience.
 2. Read [the visual direction](references/visual-direction.md) before writing any markup or CSS. It defines the quality bar and the mistakes to avoid.
 3. Read [theming](references/theming.md) to see how tokens, palette tokens, portfolio themes and the appearance customizers fit together.
-4. Start with `@mydevstudio/ui` and [the shared theme](../../../shared/ui/src/styles/tokens). Check [the component map](references/component-map.md) for the card props, section renderers and controls to reuse.
+4. Start with `@mydevstudio/ui` and [the shared theme](../../../public-packages/ui/src/styles/tokens). Check [the component map](references/component-map.md) for the card props, section renderers and controls to reuse.
 5. For a Notion task, follow [the ticket workflow](workflows/notion-ticket.md) to go from a Notion ticket to verified, evidenced work.
 
 Hard rules:

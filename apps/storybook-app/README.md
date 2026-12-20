@@ -14,10 +14,10 @@ STORYBOOK_SCOPE=combined pnpm test:storybook \
   apps/storybook-app/src/stories/welcome.stories.tsx \
   apps/storybook-app/src/stories/foundations.stories.tsx \
   apps/storybook-app/src/stories/migration-qa.stories.tsx \
-  shared/ui/src/sections/section-heading/SectionHeading.stories.tsx
+  public-packages/ui/src/sections/section-heading/SectionHeading.stories.tsx
 ```
 
-Run browser tests after installing Chromium with `pnpm exec playwright install chromium`. The [UI QA guide](../../shared/ui/docs/storybook.md) covers category checks, visual baselines, and Code Connect.
+Run browser tests after installing Chromium with `pnpm exec playwright install chromium`. The [UI QA guide](../../public-packages/ui/docs/storybook.md) covers category checks, visual baselines, and Code Connect.
 
 All scopes use `@mydevstudio/ui/foundation.css`. The CLI defaults to `current` for focused previews. Use `combined` for deployment, Studio views and browser tests, and `ui` for Chromatic snapshots.
 

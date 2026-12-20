@@ -29,6 +29,8 @@ function exportAliases(folder: string, { cssOnly = false } = {}) {
 export function getMonorepoAliases() {
   return [
     ...exportAliases("packages/config").sort((a, b) => b.find.length - a.find.length),
-    ...exportAliases("shared/ui", { cssOnly: true }).sort((a, b) => b.find.length - a.find.length),
+    ...exportAliases("public-packages/ui", { cssOnly: true }).sort(
+      (a, b) => b.find.length - a.find.length,
+    ),
   ];
 }

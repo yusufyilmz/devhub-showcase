@@ -1,6 +1,6 @@
 {
   "extends": ["//"],
-  "tags": ["app"],
+  "tags": ["app", "private"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -10,7 +10,7 @@
         "$TURBO_DEFAULT$",
         "!**/*.md",
         "!**/*.mdx",
-        "$TURBO_ROOT$/shared/ui/src/assets/storybook/**",
+        "$TURBO_ROOT$/public-packages/ui/src/assets/storybook/**",
         ".env",
         ".env.*"
       ],
@@ -26,8 +26,8 @@
         "$TURBO_ROOT$/apps/my-dev-studio/src/**",
         "$TURBO_ROOT$/packages/*/package.json",
         "$TURBO_ROOT$/packages/*/src/**",
-        "$TURBO_ROOT$/shared/ui/package.json",
-        "$TURBO_ROOT$/shared/ui/src/**",
+        "$TURBO_ROOT$/public-packages/ui/package.json",
+        "$TURBO_ROOT$/public-packages/ui/src/**",
         "$TURBO_ROOT$/packages/test/fixtures/**"
       ]
     }

@@ -7,6 +7,6 @@
   "format": false,
   "ignore": ["@internal/*", "my-dev-studio", "storybook-app"],
   "linked": [],
-  "privatePackages": { "tag": false, "version": true },
+  "privatePackages": { "tag": false, "version": false },
   "updateInternalDependencies": "patch"
 }

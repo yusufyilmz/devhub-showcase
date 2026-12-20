@@ -6,7 +6,7 @@ import {
 } from "@/features/pageforge/access/builder-access";
 import { getHomeAction } from "@/features/platform/home/get-home-links";
 import { StudioHome } from "@/features/studio/StudioHome";
-import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 export default async function AdminPage() {
   const action = await getHomeAction();

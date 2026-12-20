@@ -8,7 +8,7 @@ Check the file against the [story globs](../../../../apps/storybook-app/.storybo
 | --- | --- |
 | `combined` | `pnpm storybook` selects this scope. It includes Studio views, package stories and the [theme and notification providers](../../../../apps/storybook-app/.storybook/providers.tsx). |
 | `current` or unset | Direct Storybook commands discover UI and selected package, host and Studio stories. Even a listed Studio story can lack the combined providers. |
-| `ui` | Only `shared/ui/src` stories. The [Chromatic transform](../../../../apps/storybook-app/.storybook/tooling/chromatic-default-stories.ts) keeps `Default` for snapshots, falling back to the first `export const` in each story file. |
+| `ui` | Only `public-packages/ui/src` stories. The [Chromatic transform](../../../../apps/storybook-app/.storybook/tooling/chromatic-default-stories.ts) keeps `Default` for snapshots, falling back to the first `export const` in each story file. |
 
 For PageForge, open [Start here](../../../../apps/storybook-app/README.md) and use **Live builders** for current behavior. **Trials** contains mockups with separate local drafts.
 
@@ -20,7 +20,7 @@ For PageForge, open [Start here](../../../../apps/storybook-app/README.md) and u
 
 ## Verify catalog links
 
-Use the default index for the [UI catalog and register](../../../../shared/ui/docs/storybook.md#register-and-id-verification). Check that the target story appears under its owning file even when the overall check passes.
+Use the default index for the [UI catalog and register](../../../../public-packages/ui/docs/storybook.md#register-and-id-verification). Check that the target story appears under its owning file even when the overall check passes.
 
 ```sh
 index="$(mktemp -d)/index.json"

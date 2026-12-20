@@ -27,7 +27,7 @@ Studio supplies authorized data and actions. [Saving a design](#follow-a-design-
 | Replace an old section or check a consumer | [Support and replacements](docs/section-support.md) separates editable examples from live integrations. |
 | Check access or publish a page | [Release boundaries](../../docs/reference/pageforge-release-boundaries.md) covers the host routes, owner checks, revisions and public release. |
 
-Use [shared UI](../../shared/ui/README.md) for reusable controls.
+Use [shared UI](../../public-packages/ui/README.md) for reusable controls.
 
 ## How a page fits together
 
@@ -228,7 +228,7 @@ packages/pageforge/src/
 | Document rules, edits, history, presets and layout | [Pages](src/pages), [sections](src/sections) and [templates](src/templates) |
 | Portfolio and Editorial Portfolio starters, selected profile fields and section imports | [Portfolio](src/portfolio) |
 | Draft cloning and site file transfers | [Transfer](src/transfer) |
-| Generic controls such as Drawer, Select and Slider | [UI](../../shared/ui/src) |
+| Generic controls such as Drawer, Select and Slider | [UI](../../public-packages/ui/src) |
 
 The [page editor](src/pages/editor.ts) applies a batch of group edits to a copy and validates the whole draft before adding one history entry. Moves preserve placement and section IDs. Duplication assigns fresh IDs to the placement, section and nested content. An invalid target or a page limit violation leaves the original draft intact.
 

@@ -3,8 +3,8 @@ import { redirect } from "next/navigation";
 import { StudioChat } from "@internal/assistant/studio/ui";
 import { Background } from "@mydevstudio/ui/background";
 
-import { getAccountMenu } from "@/components/account-menu/GetAccountMenu";
 import { requireWorkspace } from "@/features/auth/get-auth";
+import { getAccountMenu } from "@/layout/account-menu/GetAccountMenu";
 
 import {
   chatAssistantProposeAction,

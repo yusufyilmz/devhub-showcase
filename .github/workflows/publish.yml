@@ -5,7 +5,7 @@ on:
     branches: [ main ]
     paths:
       - ".changeset/**"
-      - "shared/**"
+      - "public-packages/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -13,24 +13,38 @@ on:
       - ".github/workflows/publish.yml"
   push:
     branches: [ main ]
-    paths: [ ".changeset/**", "shared/*/package.json" ]
+    paths: [ ".changeset/**", "public-packages/*/package.json" ]
+  # A skip marker on the version commit can suppress a push workflow too.
+  # Handle only a completed merge on the default branch. Never check out a PR head here.
+  pull_request_target:
+    types: [ closed ]
+    branches: [ main ]
+    paths: [ "public-packages/*/CHANGELOG.md" ]
 
 permissions:
   contents: read
 
 concurrency:
-  group: npm-packages-${{ github.ref }}
+  group: npm-packages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   packages:
     name: Validate npm archives
+    if: >-
+      github.event_name != 'pull_request_target' ||
+      (github.repository == 'yusufyilmz/mydevstudio' && github.ref == 'refs/heads/main' &&
+       github.event.pull_request.merged == true &&
+       github.event.pull_request.user.login == 'github-actions[bot]' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.head.ref == 'changeset-release/main' &&
+       github.event.pull_request.merge_commit_sha == github.sha)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Changesets needs the base branch. A release can span multiple commits.
+          # Changesets needs the base branch and the merged commit's first parent.
           fetch-depth: 0
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -42,28 +56,32 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      # Pull request checkouts have origin/main but no local main branch.
-      - run: pnpm changeset:status ${{ github.event_name == 'pull_request' && '--since origin/main' || '' }}
       - name: Check for pending Changesets
         id: mode
         if: github.event_name == 'push'
         uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
-      - name: Select version increases from consumed changesets
+      - name: Select version increases from the merged release
         id: release
-        if: github.event_name == 'push'
-        env:
-          BEFORE: ${{ github.event.before }}
-        run: node "$GITHUB_WORKSPACE/shared/devtools/pack/release.mjs" --check-version "$BEFORE" >> "$GITHUB_OUTPUT"
+        if: github.event_name == 'pull_request_target'
+        run: |
+          before=$(git rev-parse HEAD^1)
+          node "$GITHUB_WORKSPACE/public-packages/devtools/pack/release.mjs" --check-version "$before" >> "$GITHUB_OUTPUT"
+      - name: Require changesets for changed public packages
+        if: github.event_name == 'pull_request'
+        run: pnpm verify:changeset --since origin/main
+      - run: pnpm changeset:status ${{ github.event_name == 'pull_request' && '--since origin/main' || '' }}
       - run: pnpm check:security
+      - run: pnpm check:boundaries
       - run: pnpm --filter '@mydevstudio/*' typecheck
       - run: pnpm exec vitest run --project @mydevstudio/devtools --project @mydevstudio/services --project @mydevstudio/ui --maxWorkers=3
-      - run: node --test shared/devtools/pack/release.node-test.mjs
+      - run: node --test public-packages/devtools/pack/release.node-test.mjs
       - name: Validate archives and run the npm publication dry run
         env:
           NPM_RELEASE_DIR: ${{ runner.temp }}/npm-release
         run: pnpm test:publish
       - name: Record archive checksums
         id: checksums
+        if: steps.release.outputs.releases != ''
         working-directory: ${{ runner.temp }}/npm-release
         run: |
           sha512sum devtools.tgz services.tgz ui.tgz > SHA512SUMS
@@ -109,13 +127,15 @@ jobs:
         with:
           script: pnpm changeset:version
           pr-title: "chore: release shared packages"
-          commit-message: "chore: release shared packages"
+          # The merge event above is independent of the skip marker.
+          commit-message: "chore: release shared packages [skip ci]"
 
   publish:
     name: Publish validated packages
     needs: packages
     if: >-
-      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'pull_request_target' && github.ref == 'refs/heads/main' &&
+      github.event.pull_request.merged == true && github.event.pull_request.merge_commit_sha == github.sha &&
       github.repository == 'yusufyilmz/mydevstudio' && github.event.repository.private == false &&
       needs.packages.outputs.releases != ''
     environment: npm
@@ -129,10 +149,10 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            shared/devtools/pack/release.mjs
-            shared/devtools/package.json
-            shared/services/package.json
-            shared/ui/package.json
+            public-packages/devtools/pack/release.mjs
+            public-packages/devtools/package.json
+            public-packages/services/package.json
+            public-packages/ui/package.json
             .nvmrc
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -156,4 +176,4 @@ jobs:
           NPM_RELEASE_DIR: ${{ runner.temp }}/npm-release
           NPM_RELEASE_PACKAGES: ${{ needs.packages.outputs.releases }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: node shared/devtools/pack/release.mjs
+        run: node public-packages/devtools/pack/release.mjs

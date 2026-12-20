@@ -6,7 +6,7 @@ import { DraftUnavailable } from "@/features/pageforge/page-builder/DraftUnavail
 import { PageBuilder } from "@/features/pageforge/page-builder/PageBuilder";
 import { readPageForgeBuilderPage } from "@/features/pageforge/page-builder/read-builder-page";
 import { pagePath } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 import { setEditorImageApproval } from "../../../actions";
 import { loadPageDraftAction, saveDesignAction, savePageDraftAction } from "./actions";

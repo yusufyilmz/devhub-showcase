@@ -3,7 +3,7 @@
 @import "./fonts.css";
 
 /* Vitest resolves imported CSS from the repo root. Scan the component sources explicitly. */
-@source "../../../shared/ui/src";
+@source "../../../public-packages/ui/src";
 @source "../../../packages/pageforge/src";
 @source "../../../packages/assistant/src";
 @source "../../../packages/trello/src";

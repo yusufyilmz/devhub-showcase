@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({ action: vi.fn() }));
 vi.mock("@/features/platform/home/get-home-links", () => ({
   getHomeAction: mocks.action,
 }));
-vi.mock("@/lib/i18n/get-interface-locale", () => ({
+vi.mock("@/i18n/get-interface-locale", () => ({
   getInterfaceLocale: async () => "en",
 }));
 vi.mock("@/features/pageforge/access/builder-access", () => ({

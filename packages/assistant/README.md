@@ -30,11 +30,11 @@ The PDF template is in [templates/cv.json.hbs](templates/cv.json.hbs). Shared re
 
 ## MyDevStudio chat ownership
 
-The [shared chat components](../../shared/ui/src/chat) provide the controls for these workflows.
+The [shared chat components](../../public-packages/ui/src/chat) provide the controls for these workflows.
 
 | Legacy folders | Current owner |
 | --- | --- |
 | `agent-companion` | `@internal/assistant/companion/ui` composes the avatar, tips and feature guide |
 | `chat-launcher`, `chat-section`, `assistant-chat` | `@internal/assistant/chat/ui` owns the launcher, referral flow and visitor dialogs |
 | `studio-chat-screen` | Studio and visitor chat share [ChatScreen](src/chat/ui/ChatScreen.tsx) |
-| `chat-window`, `chat-composer`, `chat-bubble` | [Current UI](../../shared/ui/src/chat) provides ChatWindow, ChatInput and ChatBubble |
+| `chat-window`, `chat-composer`, `chat-bubble` | [Current UI](../../public-packages/ui/src/chat) provides ChatWindow, ChatInput and ChatBubble |

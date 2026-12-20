@@ -1,6 +1,6 @@
 # Studio fitness reminders
 
-[Studio Fitness](http://localhost:3001/studio/fitness) uses [the shared notification service](../../shared/services/README.md#notifications-and-web-push) and the [shared notification tables](../../apps/my-dev-studio/supabase/migrations/20261105120000_reusable_notifications.sql) and scopes device registrations and deliveries to `studio-fitness`. See the [Studio server binding](../../apps/my-dev-studio/src/features/fitness/push-server.ts).
+[Studio Fitness](http://localhost:3001/studio/fitness) uses [the shared notification service](../../public-packages/services/README.md#notifications-and-web-push) and the [shared notification tables](../../apps/my-dev-studio/supabase/migrations/20261105120000_reusable_notifications.sql) and scopes device registrations and deliveries to `studio-fitness`. See the [Studio server binding](../../apps/my-dev-studio/src/features/fitness/push-server.ts).
 
 1. Apply the Studio migration history. Configure the Studio Supabase project and its server-only `SUPABASE_DB_URL` using the same project for authentication and storage. The app can fall back to a matching `DATABASE_URL` when `SUPABASE_DB_URL` is unset. See the [environment schema](../../packages/config/src/env/index.ts).
 2. Generate VAPID keys with `pnpm --filter @mydevstudio/services exec web-push generate-vapid-keys`. Set `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY` and `WEB_PUSH_SUBJECT` (a contact `mailto:` or HTTPS URL). Keep the private key server-side. If the key pair changes, re-enroll each device.

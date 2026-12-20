@@ -9,9 +9,9 @@ import {
 } from "@internal/test/component-styles";
 
 const root = resolve(import.meta.dirname, "..");
-const viewDirectories = [resolve(root, "src/features"), resolve(root, "src/components")];
+const viewDirectories = [resolve(root, "src/features"), resolve(root, "src/layout")];
 const rootLayout = resolve(root, "src/app/layout.tsx");
-const sharedUi = resolve(root, "../../shared/ui/src");
+const sharedUi = resolve(root, "../../public-packages/ui/src");
 const portfolioLayoutStyles = resolve(
   root,
   "../../packages/pageforge/src/editor/portfolio/engineer-page.css",
@@ -39,7 +39,7 @@ describe("MyDevStudio view styles", () => {
     `);
 
     expect(await findMissingStyles({ ...options, stdin })).toEqual([
-      "example-view.tsx uses .palette-tile without loading ../../shared/ui/src/theme/palette-picker/palette-picker.css",
+      "example-view.tsx uses .palette-tile without loading ../../public-packages/ui/src/theme/palette-picker/palette-picker.css",
     ]);
   });
 
@@ -68,7 +68,9 @@ describe("MyDevStudio view styles", () => {
   });
 
   it("counts styles imported by the app root layout", async () => {
-    const stylesheetFiles = [resolve(root, "../../shared/ui/src/styles/foundation/document.css")];
+    const stylesheetFiles = [
+      resolve(root, "../../public-packages/ui/src/styles/foundation/document.css"),
+    ];
     const stdin = fixture(
       'export const View = () => <div className="platform-page-background" />;',
     );

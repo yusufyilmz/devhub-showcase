@@ -9,6 +9,7 @@
     "build": "turbo run build",
     "build:affected": "turbo run build --affected",
     "build:packages": "turbo run build --filter='./packages/*' --filter='@mydevstudio/services'",
+    "build:public": "turbo run build --filter='./public-packages/*'",
     "build:storybook": "turbo run build-storybook --filter=storybook-app",
     "build:studio": "turbo run build --filter=my-dev-studio",
     "build:tools": "turbo run build --filter='@mydevstudio/devtools'",
@@ -87,9 +88,9 @@
     "clean:all": "devtools clean --all",
     "clean:artifacts": "devtools clean --artifacts",
     "clean:cache": "devtools clean --cache",
-    "create-component": "turbo gen create-component --config shared/devtools/generators/config.ts",
-    "create-package": "turbo gen create-package --config shared/devtools/generators/config.ts",
-    "cv:generate": "turbo gen cv --config shared/devtools/mydevstudio/generators/cv.ts",
+    "create-component": "turbo gen create-component --config public-packages/devtools/generators/config.ts",
+    "create-package": "turbo gen create-package --config public-packages/devtools/generators/config.ts",
+    "cv:generate": "turbo gen cv --config public-packages/devtools/mydevstudio/generators/cv.ts",
     "dev": "turbo run dev",
     "dev:setup": "devtools setup --development",
     "dev:studio": "turbo --filter my-dev-studio dev",
@@ -157,7 +158,7 @@
     "sync-ui-models": "devtools sync-ui-models",
     "test": "turbo run test",
     "test:affected": "turbo run test --affected",
-    "test:agent-authoring": "node --test .agents/skills/create-plan/scripts/mark-task.test.mjs .agents/skills/create-subagent/scripts/scaffold-agent.test.mjs shared/devtools/checks/check-skills.node-test.mjs",
+    "test:agent-authoring": "node --test .agents/skills/create-plan/scripts/mark-task.test.mjs .agents/skills/create-subagent/scripts/scaffold-agent.test.mjs public-packages/devtools/checks/check-skills.node-test.mjs",
     "test:all": "vitest run",
     "test:changed": "turbo run test --changed=main",
     "test:cli": "pnpm --filter @mydevstudio/devtools test",
@@ -171,11 +172,12 @@
     "test:watch": "vitest --project '!storybook'",
     "typecheck": "tsc --noEmit && turbo run typecheck",
     "typecheck:affected": "tsc --noEmit && turbo run typecheck --affected",
-    "ui:add": "pnpm dlx shadcn@4.23.0 add --cwd shared/ui",
+    "ui:add": "pnpm dlx shadcn@4.23.0 add --cwd public-packages/ui",
     "update:dependencies": "pnpm up --recursive",
     "verify": "devtools verify",
     "verify:affected": "pnpm check:quick && pnpm typecheck:affected && pnpm test:affected",
     "verify:builds": "devtools check-build --storybook",
+    "verify:changeset": "devtools verify:changeset",
     "verify:full": "devtools verify --full",
     "verify:full:tests": "devtools check-unit",
     "verify:full:types": "devtools check-types",
@@ -187,7 +189,7 @@
       "biome check --write --files-ignore-unknown=true --no-errors-on-unmatched"
     ],
     "*.{md,mdx}": [
-      "markdownlint-cli2 --config shared/devtools/checks/configs/.markdownlint-cli2.jsonc --fix --no-globs"
+      "markdownlint-cli2 --config public-packages/devtools/checks/configs/.markdownlint-cli2.jsonc --fix --no-globs"
     ]
   },
   "devDependencies": {
