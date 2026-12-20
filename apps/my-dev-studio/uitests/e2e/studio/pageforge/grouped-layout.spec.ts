@@ -152,12 +152,20 @@ async function checkProfileRail(page: Page) {
     );
   }
   const top = () => profile.evaluate((rail) => rail.getBoundingClientRect().top);
-  await rows.nth(1).evaluate((row) => row.scrollIntoView({ behavior: "instant" }));
-  const pinned = await top();
+  // scrollIntoView respects the document's scroll-padding and can stop before the rail pins.
+  const alignRow = (index: number) =>
+    rows.nth(index).evaluate((row) => {
+      window.scrollBy({ behavior: "instant", top: row.getBoundingClientRect().top });
+    });
+  await alignRow(1);
+  const pinned = await profile.evaluate((rail) => Number.parseFloat(getComputedStyle(rail).top));
   expect(pinned).toBeGreaterThan(0);
-  await page.evaluate(() => window.scrollBy({ behavior: "instant", top: 100 }));
   expect(await top()).toBeCloseTo(pinned, 0);
-  await rows.last().evaluate((row) => row.scrollIntoView({ behavior: "instant" }));
+  const start = await page.evaluate(() => window.scrollY);
+  await page.evaluate(() => window.scrollBy({ behavior: "instant", top: 100 }));
+  expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(start + 100, 0);
+  expect(await top()).toBeCloseTo(pinned, 0);
+  await alignRow(2);
   const contactTop = await rows.last().evaluate((row) => row.getBoundingClientRect().top);
   const bottom = await profile.evaluate((rail) => rail.getBoundingClientRect().bottom);
   expect(bottom).toBeLessThanOrEqual(contactTop);

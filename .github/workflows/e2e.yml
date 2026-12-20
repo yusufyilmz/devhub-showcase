@@ -62,19 +62,19 @@ jobs:
       # Not `build:studio`: the fixture `NEXT_PUBLIC_*` values must be inlined.
       - name: Build Studio with fixture environment
         run: pnpm --filter my-dev-studio build:e2e
+      # Keep Turbopack's relative links to native pnpm dependencies such as sharp.
+      # Uploading .next directly copies their contents without their dependency graph.
+      - name: Archive Studio build
+        run: tar -cf studio-build.tar --exclude=.next/cache -C apps/my-dev-studio .next
       - name: Upload Studio build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: studio-build
-          # `.next` is a hidden folder; the cache is restored separately.
-          include-hidden-files: true
-          path: |
-            apps/my-dev-studio/.next
-            !apps/my-dev-studio/.next/cache
+          path: studio-build.tar
           retention-days: 1
 
   e2e:
-    name: Studio e2e (shard ${{ matrix.shard }}/2)
+    name: Studio e2e (shard ${{ matrix.shard }}/${{ strategy.job-total }})
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -82,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [ 1, 2 ]
+        shard: [ 1, 2, 3, 4 ]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -116,13 +116,14 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: studio-build
-          path: apps/my-dev-studio/.next
+      - name: Restore Studio build
+        run: tar -xf studio-build.tar -C apps/my-dev-studio
       - name: Run Studio journeys
         working-directory: apps/my-dev-studio
         run: >-
           pnpm exec playwright test
           --project desktop-chromium --project mobile-chromium
-          --shard=${{ matrix.shard }}/2 --reporter=blob
+          --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=list,blob
       - name: Upload blob report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -214,7 +215,8 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: studio-build
-          path: apps/my-dev-studio/.next
+      - name: Restore Studio build
+        run: tar -xf studio-build.tar -C apps/my-dev-studio
       - name: Run screenshot tests
         working-directory: apps/my-dev-studio
         env:
