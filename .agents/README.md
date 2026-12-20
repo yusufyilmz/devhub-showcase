@@ -1,6 +1,6 @@
 # AI guide to repository lookup
 
-The [root instructions](../AGENTS.md) are generated. Edit [rules.yaml](rules.yaml) for project rules or [repo-cli.json](../repo-cli.json) for daily commands. Run `pnpm agents` to refresh the guide and `pnpm check:agents` to check it. See [agent instructions](../tools/dev-tools/README.md#agent-instructions) for all inputs.
+The [root instructions](../AGENTS.md) are generated. Edit [rules.yaml](/.agents/rules.yaml) for project rules or [repo-cli.json](../repo-cli.json) for daily commands. Run `pnpm agents` to refresh the guide and `pnpm check:agents` to check it. See [agent instructions](../tools/dev-tools/README.md#agent-instructions) for all inputs.
 
 Use lookup to select relevant context from catalogs, skills, documentation and design references before reading large files. It runs locally, does not call a model or use the network, and does not write indexes or change source files.
 
@@ -47,7 +47,7 @@ Run `pnpm generate:catalogs` for every workspace package, or add `--package @sha
 
 ## Repository skill names
 
-Use the `repo-` prefix for repository workflows and product rules. [repo-development](skills/repo-development/SKILL.md) covers Studio features and changes across packages. [repo-ui](skills/repo-ui/SKILL.md) covers shared UI and browser review. [repo-workflow](skills/repo-workflow/SKILL.md) covers setup, choosing checks and diagnosing build or CI failures. Keep the public name in sync with its folder and update [the routes](rules.yaml) before regenerating the root guide.
+Use the `repo-` prefix for repository workflows and product rules. [repo-development](skills/repo-development/SKILL.md) covers Studio features and changes across packages. [repo-ui](skills/repo-ui/SKILL.md) covers shared UI and browser review. [repo-workflow](skills/repo-workflow/SKILL.md) covers setup, choosing checks and diagnosing build or CI failures. Keep the public name in sync with its folder and update [the routes](/.agents/rules.yaml) before regenerating the root guide.
 
 ## Optional user-installed skills
 
