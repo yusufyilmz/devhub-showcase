@@ -43,7 +43,8 @@ For another feature, substitute its heading, such as `onboarding`, `job-hunter` 
 | --- | --- |
 | Install UI or customize a control | [UI guide](../packages/ui/README.md) · [Styles and themes](../packages/ui/docs/styling.md) · [Component index](../packages/ui/CATALOG.md#component-index) |
 | Design a screen or check an effect | [Design rules](../DESIGN.md) · [Figma library](../DESIGN.md#figma-library) · [Storybook and Code Connect](../packages/ui/docs/storybook.md) |
-| Build a page or change a section | [PageForge guide](../packages/pageforge/README.md#section-builder-reference) · [Section contract](../packages/pageforge/docs/section-contract.md) · [Family inventory](../packages/pageforge/docs/section-builder-inventory.md) |
+| Arrange a page | [Move sections and combine columns](../packages/pageforge/README.md#arrange-sections-in-page-builder) · [Full-width hero](../packages/pageforge/README.md#build-a-full-width-hero) · [Desktop and phone checks](testing/manual-testing.md#pageforge-grouped-layout) |
+| Change a section | [PageForge guide](../packages/pageforge/README.md#section-builder-reference) · [Section contract](../packages/pageforge/docs/section-contract.md) · [Family inventory](../packages/pageforge/docs/section-builder-inventory.md) |
 | Connect an app to shared services | [Shared packages in MyDevStudio](reference/shared-packages.md) |
 | Review server access and publishing | [PageForge release boundaries](reference/pageforge-release-boundaries.md) · [Historical portfolio RLS review](reference/portfolio-table-rls-review.md) |
 

@@ -12,6 +12,7 @@ export interface SkillSettings {
 interface RepositorySettings {
   checks?: Record<string, string>;
   exports?: Record<string, string[]>;
+  figma?: { fileUrl: string; pages: string[]; register: string };
   generators?: {
     scope?: string;
     configScope?: string;

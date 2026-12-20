@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { type PageForgePageDraft, pageForgePageDraftSchema } from "@shared/types/page";
 
 import { id, services } from "../../__mocks__/fixtures";
-import { insertPageSection, placementFor } from "../../pages/editor";
+import { insertPageSection, pageEditor, placementFor } from "../../pages/editor";
 import {
   acceptSectionProposal,
   createSection,
@@ -102,6 +102,24 @@ function click(name: string) {
   fireEvent.click(screen.getByRole("button", { name }));
 }
 
+function splitPage() {
+  const setupResult = setup();
+  const { page } = setupResult;
+  const row = page.document.groups[0]!;
+  const contact = createSection(id(50));
+  contact.document.header = { title: "Contact" };
+  page.sections.push(contact);
+  const services = row.slots[0]!.placements[0]!;
+  services.presentation.padding = "tight";
+  row.slots.push({
+    id: id(51),
+    placements: [{ ...services, id: id(52), sectionId: contact.id, visible: false }],
+  });
+  row.leftPercent = 40;
+  row.pinSlotId = id(51);
+  return { ...setupResult, row, services };
+}
+
 function fill(name: string, value: string) {
   fireEvent.change(screen.getByRole("textbox", { name }), { target: { value } });
 }
@@ -114,7 +132,100 @@ async function review(create = false) {
 }
 
 describe("Page Builder section handoff", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("uses the same placement command for dragging and drops an invalid move without history", () => {
+    const { props, services } = splitPage();
+    const commit = vi.spyOn(pageEditor, "applyGroupEdits").mockImplementationOnce(() => {
+      throw new RangeError("Stale target");
+    });
+    render(<PageBuilder {...props} />);
+    click("Outline");
+    const move = screen.getByRole("button", { name: "Move section · Services" });
+    const target = screen.getByRole("button", { name: "Edit Contact" });
+    const dataTransfer = { setData: vi.fn() };
+    fireEvent.dragStart(move, { dataTransfer });
+    fireEvent.dragOver(target, { dataTransfer });
+    fireEvent.drop(target, { dataTransfer });
+    expect(commit).toHaveBeenCalledWith(expect.anything(), [
+      expect.objectContaining({
+        beforeId: id(52),
+        placementId: services.id,
+        slotId: id(51),
+        type: "move",
+      }),
+    ]);
+    expect(screen.getByText(/This layout change could not be applied/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
+    fireEvent.dragStart(move, { dataTransfer });
+    fireEvent.drop(target, { dataTransfer });
+    click("Undo");
+    expect(screen.getByText("Saved draft")).toBeTruthy();
+  });
+
+  it("moves by placement ID across columns and within a column without losing overrides", async () => {
+    const { props, save, row, services } = splitPage();
+    render(<PageBuilder {...props} />);
+    click("Outline");
+    click("Move section · Services");
+    click("Row 1 · Right column · Before Contact");
+    click("Undo");
+    expect(screen.getByText("Saved draft")).toBeTruthy();
+    click("Redo");
+    click("Move section · Services");
+    click("Row 1 · Right column · At the end");
+    click("Save design");
+    await screen.findByText("All changes saved");
+    const saved = pageForgePageDraftSchema.parse(JSON.parse(save.mock.calls[0]![2]));
+    expect(saved.document.groups[0]).toEqual({
+      ...row,
+      slots: [
+        { id: row.slots[0]!.id, placements: [] },
+        { id: id(51), placements: [...row.slots[1]!.placements, services] },
+      ],
+    });
+  });
+
+  it("previews all placements including hidden sections and collapses once after confirmation", async () => {
+    const { props, save, row } = splitPage();
+    render(<PageBuilder {...props} />);
+    click("Outline");
+    fireEvent.click(screen.getByText("Row options"));
+    click("Combine columns");
+    const preview = screen.getByRole("dialog", { name: "Combine columns" });
+    expect(preview.textContent).toMatch(/Services.*Contact.*Hidden/);
+    click("Cancel");
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
+    click("Combine columns");
+    click("Apply layout");
+    click("Undo");
+    expect(screen.getByText("Saved draft")).toBeTruthy();
+    click("Redo");
+    click("Save design");
+    await screen.findByText("All changes saved");
+    const saved = pageForgePageDraftSchema.parse(JSON.parse(save.mock.calls[0]![2]));
+    expect(saved.document.groups).toEqual([
+      {
+        id: row.id,
+        slots: [{ id: row.slots[0]!.id, placements: row.slots.flatMap((s) => s.placements) }],
+      },
+    ]);
+  });
+
+  it("keeps local edits across path changes but never reuses a session for another page", () => {
+    const { props } = setup();
+    const { rerender } = render(<PageBuilder {...props} />);
+    click("Edit section");
+    fill("Heading", "Only on this page");
+    rerender(<PageBuilder {...props} initial={{ ...props.initial, slug: "new-path" }} />);
+    expect(screen.getByDisplayValue("Only on this page")).toBeTruthy();
+    rerender(<PageBuilder {...props} pageId={id(30)} snapshot={null} />);
+    expect(screen.queryByDisplayValue("Only on this page")).toBeNull();
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
+  });
 
   it("still warns when the first unsaved edit has fallen out of undo history", () => {
     const { props } = setup();

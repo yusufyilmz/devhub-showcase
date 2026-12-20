@@ -1,6 +1,6 @@
 ---
 name: design-director
-description: Use when planning, reviewing, organizing, polishing or designing UI components, sections, templates or flows, including Figma library audits, visual direction, accessibility, token and motion reviews, and design-to-code parity. Skip unrelated code, backend and test maintenance.
+description: Use when planning, reviewing, organizing, polishing or designing UI components, sections, templates or flows. Covers Figma library audits, comparing published Figma versions, syncing published changes into React, visual direction, accessibility, tokens, motion and design-to-code parity. Skip unrelated code, backend and test maintenance.
 ---
 
 # Design Director
@@ -32,6 +32,7 @@ Start with the repository’s `DESIGN.md`. Follow its links to the product guide
 Find reusable pieces by purpose, supported states, slots and consumers. Prefer an existing component or composition. Explain the missing capability before proposing a shared extension. Keep product data, permissions and transactions in the host.
 
 - For new pages, section composition or substantial visual critique, use [art direction](workflows/art-direction.md).
+- For “what changed in the last publish?” or “sync the latest Figma changes into code”, start with [published releases](workflows/figma.md#published-releases). Review stays read-only. A request to sync into code permits scoped implementation.
 - For native design inspection, edits or library moves, use the [Figma workflow](workflows/figma.md).
 - For a component audit, handoff or implementation comparison, use [parity checks](references/parity.md). A focused visual critique needs only the evidence relevant to the question.
 - For substantial changes, capture a recoverable baseline, inspect affected consumers and recheck the target before writing. Stop propagation if the pilot regresses. Protect excluded consumers and concurrent edits. Stop writes immediately if the user pauses. Require explicit permission for destructive changes, global restores, paid generation and publication.

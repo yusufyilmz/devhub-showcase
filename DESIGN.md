@@ -1145,6 +1145,10 @@ Use the [Design Director mode guide](.agents/skills/design-director/SKILL.md#cho
 
 ### Figma UI handoff
 
+For requests to compare or sync published Figma changes, run [`pnpm figma:diff`](tools/dev-tools/README.md#figma-release-comparison) first. Confirm the two version IDs and scope. Use `--from` and `--to` for a specific baseline and `--json` for layer changes. If history or a snapshot is unavailable, report the gap. Never substitute the live draft for a release.
+
+Treat the report as a review queue. Check each changed master against the approved release and current source. Resolve shared token changes before individual variants. Verify unmapped and removed IDs against the library and consumers before proposing additions or deletions. For review requests, stop at findings. For requested code updates, follow the [UI workflow](.agents/skills/repo-ui/SKILL.md) and verify one affected family in Storybook before expanding the change.
+
 Start with the [current Figma index](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1840-903). Reuse an earlier review only when its master, dependencies and reviewed states still match.
 
 1. Find the master ID in the [family register](#look-up-a-record) or the [owning plan](#active-ui-plans). Check the live variants and shared dependencies.

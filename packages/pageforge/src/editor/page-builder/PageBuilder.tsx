@@ -47,9 +47,8 @@ import { Slider } from "@shared/ui/slider";
 import { Switch } from "@shared/ui/switch";
 
 import { pageEditor as model } from "../../pages/editor";
-import type { Side } from "../../sections/block-layout";
+import type { GroupEdit, InsertTarget as Target } from "../../pages/group-edits";
 import type { DraftHistory } from "../../sections/history";
-import { copySection } from "../../sections/identity";
 import { useSystemPageForgeTheme } from "../original/page-theme/PageForgeTheme";
 import type { CanvasTools } from "../preview/canvas-layout";
 import { PageDocument } from "../preview/PageDocument";
@@ -69,12 +68,14 @@ import {
   StylePicker,
   sectionName,
   ThemeParents,
-  VisualPicker,
 } from "../shared/DesignFields";
 import { SectionCatalog } from "../shared/SectionCatalog";
+import { CombineColumns, MoveSection, usePlacementDrag } from "./GroupControls";
+import { PageDesign, RowDesign } from "./RowDesign";
 import { SaveConflict, type SavedDesign } from "./SaveConflict";
 
 type Page = PageForgePageDraft;
+type Update = GroupEdit | ((draft: Page) => void);
 type Section = Page["sections"][number];
 type Edit = { section: Section; theme?: PageForgeSectionTheme; blockId?: string };
 export type PageBuilderProps = {
@@ -129,7 +130,11 @@ function useUnsavedWarning(
   }, [unsaved]);
 }
 
-export function PageBuilder({
+export function PageBuilder(props: PageBuilderProps) {
+  return <PageSession key={JSON.stringify([props.links.site, props.pageId])} {...props} />;
+}
+
+function PageSession({
   sectionAssistant,
   initial,
   snapshot,
@@ -143,6 +148,7 @@ export function PageBuilder({
   save,
 }: PageBuilderProps) {
   const system = useSystemPageForgeTheme();
+  const t = useMessages().studio.sectionTools;
   const {
     createHistory,
     groupOriginal,
@@ -211,27 +217,38 @@ export function PageBuilder({
     if (editing && !finishSection(true)) return;
     openSection(page.sections.find((section) => section.id === key));
   }
-  function openSection(section: Section | undefined) {
+  function openSection(section: Section | undefined, source = page) {
     setPanel(null);
     setTarget(undefined);
     openBlock();
     setMessage("");
     const original = section && {
       section,
-      theme: placementFor(page, section.id)?.presentation.theme,
+      theme: placementFor(source, section.id)?.presentation.theme,
     };
     setOriginalEdit(original);
     setSession(original && createHistory(original));
   }
-  function change(update: (draft: Page) => void, origin = history, source = page) {
-    const draft = structuredClone(source);
-    update(draft);
-    const parsed = pageForgePageDraftSchema.safeParse(draft);
-    if (!parsed.success) {
-      setMessage(parsed.error.issues[0]?.message ?? "Check section fields");
+  function change(update: Update, origin = history, source = page) {
+    let draft: Page;
+    try {
+      if (typeof update === "function") {
+        draft = structuredClone(source);
+        update(draft);
+        const parsed = pageForgePageDraftSchema.safeParse(draft);
+        if (!parsed.success) {
+          setMessage(parsed.error.issues[0]?.message ?? "Check section fields");
+          return false;
+        }
+        draft = parsed.data;
+      } else {
+        draft = model.applyGroupEdits(source, [update]);
+      }
+    } catch {
+      setMessage(t.moveFailed);
       return false;
     }
-    const next = recordChange(origin, parsed.data);
+    const next = recordChange(origin, draft);
     setHistory(next);
     setTarget(undefined);
     setMessage("");
@@ -258,27 +275,29 @@ export function PageBuilder({
   }
   function insertBelow(section: PageForgeSectionDraft) {
     if (!editing) return;
-    const row = page.document.groups.findIndex((group) =>
+    const row = page.document.groups.find((group) =>
       group.slots.some((slot) =>
         slot.placements.some((placement) => placement.sectionId === editing.id),
       ),
     );
-    if (row < 0) return;
+    if (!row) return;
     const origin = finishSection(true);
-    if (origin) insertSection(section, { row, side: "below" }, origin);
+    if (origin) insertSection(section, { rowId: row.id, side: "below" }, origin);
   }
   function add(kind: "text" | "services" | "faq" | "gallery") {
     insertSection(model.createStarterSection(assets, kind));
   }
   function insertSection(section: PageForgeSectionDraft, position = target, origin = history) {
-    const added = change(
-      (d) => model.insertPageSection(d, section, position),
-      origin,
-      origin.present,
-    );
+    addAndEdit({ section, target: position, type: "insertSection" }, origin);
+  }
+  function addAndEdit(
+    op: Extract<GroupEdit, { type: "duplicate" | "insertSection" }>,
+    origin = history,
+  ) {
+    const added = change(op, origin, origin.present);
     if (added) {
       setBeforeAdd(origin);
-      openSection(section);
+      openSection(added.present.sections.at(-1), added.present);
     }
   }
   function showEdit({ section, theme }: Edit) {
@@ -388,16 +407,13 @@ export function PageBuilder({
     return {
       row: (row) => {
         const resize = (field: "minHeight" | "leftPercent", size: number) =>
-          change((d) => {
-            const group = d.document.groups.find((g) => g.id === row.id);
-            if (group) group[field] = size;
-          });
+          change({ changes: { [field]: size }, rowId: row.id, type: "layout" });
         return (
           <>
             <ResizeHandle
               commit={(size) => resize("minHeight", size)}
               label="Resize row height"
-              value={row.minHeight}
+              value={typeof row.minHeight === "number" ? row.minHeight : undefined}
             />
             {row.slots.length === 2 && (
               <ResizeHandle
@@ -411,10 +427,9 @@ export function PageBuilder({
         );
       },
       section: (key) => {
-        const index = rows.findIndex((row) =>
+        const row = rows.find((row) =>
           row.slots.some((slot) => slot.placements.some((p) => p.sectionId === key)),
         );
-        const row = rows[index];
         if (!row) return null;
         return (
           <CanvasActions
@@ -425,7 +440,7 @@ export function PageBuilder({
               })
             }
             insert={(side) => {
-              setTarget({ row: index, side });
+              setTarget({ rowId: row.id, side });
               setPanel("add");
             }}
             kind="section"
@@ -591,6 +606,7 @@ export function PageBuilder({
               assetUrl={assetUrl}
               busy={busy}
               change={change}
+              duplicate={(placementId) => addAndEdit({ placementId, type: "duplicate" })}
               insertSection={insertSection}
               openSection={openSection}
               page={page}
@@ -658,14 +674,15 @@ export function PageBuilder({
   );
 }
 
-type Target = { row: number; side: Side } | { row: number; side: "inside"; slot: number };
 type Panel = "catalog" | "add" | "outline" | "page" | Category | null;
-function pagePanelTitle(panel: Panel, target?: Target) {
+function pagePanelTitle(panel: Panel, page: Page, target?: Target) {
   switch (panel) {
     case "catalog":
       return "Section catalog";
     case "add":
-      return target ? `Add ${target.side} row ${target.row + 1}` : "Add section";
+      return target
+        ? `Add ${target.side} row ${page.document.groups.findIndex((g) => g.id === target.rowId) + 1}`
+        : "Add section";
     case "outline":
       return "Page layout";
     case "page":
@@ -677,12 +694,12 @@ function pagePanelTitle(panel: Panel, target?: Target) {
 
 function ColumnWidth({
   row,
-  index,
+  page,
   change,
 }: {
   row: Page["document"]["groups"][number];
-  index: number;
-  change: (update: (draft: Page) => void) => void;
+  page: Page;
+  change: (update: GroupEdit) => void;
 }) {
   const width = row.leftPercent ?? 50;
   return (
@@ -692,14 +709,13 @@ function ColumnWidth({
         aria-label="Left column width"
         max={75}
         min={25}
-        onValueChange={([value]) =>
-          change((d) => {
-            const target = d.document.groups[index];
-            if (target && value !== undefined) target.leftPercent = value;
-          })
-        }
+        onValueChange={([value]) => {
+          if (value !== undefined)
+            change({ changes: { leftPercent: value }, rowId: row.id, type: "layout" });
+        }}
         value={[width]}
       />
+      <CombineColumns change={change} page={page} row={row} />
     </div>
   );
 }
@@ -713,6 +729,7 @@ function PagePanels({
   assets,
   busy,
   change,
+  duplicate,
   openSection,
   page,
   panel,
@@ -727,7 +744,8 @@ function PagePanels({
   add: (kind: keyof typeof sectionIcons) => void;
   assets: PageBuilderProps["assets"];
   busy: boolean;
-  change: (update: (draft: Page) => void) => void;
+  change: (update: Update) => void;
+  duplicate: (placementId: string) => void;
   openSection: (section: Section) => void;
   page: Page;
   panel: Panel;
@@ -737,6 +755,7 @@ function PagePanels({
 }) {
   const { removeSection, placementFor } = model;
   const t = useMessages().studio.sectionTools;
+  const drag = usePlacementDrag(change);
   function changeTheme(theme: PageForgeSectionTheme) {
     change((d) => {
       d.document.theme = theme;
@@ -748,6 +767,7 @@ function PagePanels({
       <p className="text-sm text-muted-foreground">
         Rows and sections follow this spacing unless you override it.
       </p>
+      <PageDesign change={change} document={page.document} />
       {page.document.groups.length > 0 && <h3>Row layouts</h3>}
       {page.document.groups.map((row, index) => {
         const labels = row.slots.flatMap((slot) =>
@@ -772,23 +792,13 @@ function PagePanels({
               <ChevronDown size={16} />
             </summary>
             <div className="grid gap-sm pt-sm">
-              <VisualPicker
-                choose={(gap) =>
-                  change((d) => {
-                    const target = d.document.groups[index];
-                    if (target) target.gap = gap;
-                  })
-                }
-                name="Row spacing"
-                options={["tight", "normal", "roomy"] as const}
-                value={row.gap ?? "normal"}
-              />
+              <RowDesign apply={change} assets={assets} page={page} row={row} />
               {row.slots.length === 2 ? (
-                <ColumnWidth change={change} index={index} row={row} />
+                <ColumnWidth change={change} page={page} row={row} />
               ) : (
                 <Button
                   onClick={() => {
-                    setTarget({ row: index, side: "right" });
+                    setTarget({ rowId: row.id, side: "right" });
                     setPanel("add");
                   }}
                   variant="ghost"
@@ -824,7 +834,7 @@ function PagePanels({
         if (next !== "catalog") setTarget(undefined);
         setPanel(next);
       }}
-      title={pagePanelTitle(panel, target)}
+      title={pagePanelTitle(panel, page, target)}
     >
       {panel === "catalog" ? (
         <SectionCatalog assets={assets} assetUrl={assetUrl} onAdd={insertSection} />
@@ -883,17 +893,17 @@ function PagePanels({
                       index={i}
                       label={`row ${i + 1}`}
                       move={(step) =>
-                        change((d) => {
-                          const groups = d.document.groups;
-                          const [moving] = groups.splice(i, 1);
-                          if (moving) groups.splice(i + step, 0, moving);
+                        change({
+                          beforeId: page.document.groups[step < 0 ? i - 1 : i + 2]?.id,
+                          rowId: row.id,
+                          type: "moveRow",
                         })
                       }
                     />
                   </div>
                   {row.slots.map((slot, j) => (
                     <div className="grid gap-xs pl-sm" key={slot.id}>
-                      <div data-menu-row="">
+                      <div data-menu-row="" {...drag.target(row.id, slot)}>
                         <span className="flex-1">
                           {row.slots.length === 1
                             ? "Full width"
@@ -904,7 +914,7 @@ function PagePanels({
                         <Button
                           aria-label={`Add to row ${i + 1}, column ${j + 1}`}
                           onClick={() => {
-                            setTarget({ row: i, side: "inside", slot: j });
+                            setTarget({ rowId: row.id, side: "inside", slotId: slot.id });
                             setPanel("add");
                           }}
                           presentation="icon"
@@ -919,7 +929,12 @@ function PagePanels({
                         if (!section) return null;
                         const title = sectionName(section);
                         return (
-                          <div data-menu-row="" key={p.id}>
+                          <div
+                            data-menu-row=""
+                            data-placement={p.id}
+                            key={p.id}
+                            {...drag.target(row.id, slot, p.id)}
+                          >
                             <Button
                               aria-label={`Edit ${title}`}
                               data-item-label=""
@@ -929,27 +944,21 @@ function PagePanels({
                               <Layers />
                               <span className="truncate">{title}</span>
                             </Button>
-                            {section.document.kind === "composition" && (
-                              <Button
-                                aria-label={t.copySection}
-                                onClick={() => {
-                                  if (section.document.kind !== "composition") return;
-                                  const copy = copySection(
-                                    { document: section.document, id: section.id },
-                                    () => crypto.randomUUID(),
-                                  );
-                                  if (copy.document.anchor)
-                                    copy.document.anchor = `section-${copy.id}`;
-                                  insertSection(copy, { row: i, side: "below" });
-                                }}
-                                presentation="icon"
-                                size="sm"
-                                title={t.copySection}
-                                variant="ghost"
-                              >
-                                <Copy />
-                              </Button>
+                            {(page.document.groups.length > 1 ||
+                              row.slots.length > 1 ||
+                              slot.placements.length > 1) && (
+                              <MoveSection change={change} drag={drag} page={page} placement={p} />
                             )}
+                            <Button
+                              aria-label={t.copySection}
+                              onClick={() => duplicate(p.id)}
+                              presentation="icon"
+                              size="sm"
+                              title={t.copySection}
+                              variant="ghost"
+                            >
+                              <Copy />
+                            </Button>
                             <Button
                               aria-label="Delete section"
                               onClick={() => change((d) => removeSection(d, section.id))}
@@ -985,7 +994,7 @@ function PagePanels({
                           <Button
                             key={side}
                             onClick={() => {
-                              setTarget({ row: i, side });
+                              setTarget({ rowId: row.id, side });
                               setPanel("add");
                             }}
                             size="sm"
@@ -997,7 +1006,9 @@ function PagePanels({
                         ),
                       )}
                     </div>
-                    {row.slots.length === 2 && <ColumnWidth change={change} index={i} row={row} />}
+                    {row.slots.length === 2 && (
+                      <ColumnWidth change={change} page={page} row={row} />
+                    )}
                   </details>
                 </div>
               ))}

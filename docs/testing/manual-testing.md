@@ -59,6 +59,7 @@
 - [App deployment routing and free Actions — manual testing](#deployments)
 - [Design system consistency](#design-system-consistency)
 - [Design director product planning](#design-director-product-planning)
+- [Figma release comparison](#figma-release-comparison)
 - [Browser recovery, failed save and conflicts — task 08](#draft-recovery)
 - [Studio editor header, appearance, sections and footer](#editor-presentation)
 - [PageForge portfolio editor, layout and PDF settings](#editor-workspace)
@@ -122,6 +123,7 @@
 - [Reviewed scheduled publication — task 16](#scheduled-publication)
 - [Page section rail and hover previews](#section-navigation)
 - [Services Section Library pilot](#section-library-services)
+- [PageForge row moves, combining columns, full-width heroes, spacing, headings and release checks](#pageforge-grouped-layout)
 - [PageForge live builders, Home and About isolation, draft recovery, collection layouts and bindings, device visibility, site theme inheritance, per-setting resets, section catalog, Select menus, non-modal drawers, preview cards, resizing, canvas actions and publishing](#pageforge-page-builder)
 - [Section Builder, page renames, undo limits, card anchors, timelines, role filters, chapters, portfolio navigation and 189 templates](#pageforge-section-authoring)
 - [PageForge Section Builder, four saved presets, selection effects, local drafts and component customizers](#pageforge-services-composition)
@@ -256,6 +258,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Shared homepage and portfolio block styles, plus section editors | Local Storybook and fixture verification | [Open guide](#portfolio-blocks) |
 | Shared live section previews | Home, managed creation and portfolio editor | [Open guide](#live-section-preview) |
 | Services Section Library pilot | Local Stories and the shared section preview | [Open guide](#section-library-services) |
+| PageForge group edits and full-width heroes | Move sections, preview a merge, undo and compare the saved draft with its release | [Open guide](#pageforge-grouped-layout) |
 | PageForge Site Builder, Page Builder, Section Builder and publishing | Create a mixed page, refresh during section edits and check Done, Cancel, Undo, layout and themes on desktop and phone | [Open guide](#pageforge-page-builder) |
 | Connected Section Builder | Edit and copy sections, review suggestions, rename saved pages, check unsaved changes, card anchors, role links, chapter controls and portfolio navigation | [Open guide](#pageforge-section-authoring) |
 | PageForge Section Builder, selection effects, local drafts and component customizers | Compare editors, check fixed tool positions, dismiss drawers and switch directly between items, replace and crop photos, edit text, style cards, insert and resize sections | [Open guide](#pageforge-services-composition) |
@@ -288,6 +291,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Published branding, metadata and private/missing responses | Implemented | [Open guide](#seo) |
 | Fresh Next.js build and CI regression — task 04 support | Build fix shipped in PR #84; production verification is separate | [Open guide](#ci-build) |
 | Agent skill validation | Check canonical skill files, previews, JSON and staged changes | [Open guide](#skill-validation) |
+| Figma release comparison | Version selection, UI ownership, offline snapshots and failures | [Open guide](#figma-release-comparison) |
 | Generated agent instructions | Preview, refresh and check the root guide and verify preservation of local rules | [Open guide](#agent-instructions) |
 | Repository verification commands and CI | Staged checks, affected and full verification, CI and the advisory PR report. Hosted acceptance pending | [Open guide](#repository-verification) |
 | Reviewed scheduled snapshots — task 16 | Implemented checkpoint; migration, worker credentials and recurring scheduler required; production unverified | [Open guide](#scheduled-publication) |
@@ -903,6 +907,14 @@ Append to the existing ChatGPT `Birleşik Kariyer ve İş Fırsatları` task ins
 - [LinkedIn alert forwarding](#linkedin-job-alerts)
 
 ---
+
+## figma-release-comparison
+
+Run the [read-only comparison](../../tools/dev-tools/README.md#figma-release-comparison) from the repository root with the pinned toolchain and dependencies. Only online checks require a Figma token in the shell. Use `file_content:read` for pinned versions and add `file_versions:read` for history.
+
+1. In the [repository](https://github.com/yusufyilmz/devhub-showcase) at `/yusufyilmz/devhub-showcase`, run `pnpm --filter @shared/dev-tools exec vitest run figma-diff`. Expect the CLI to read the design ID from `figma.fileUrl`, reject unrelated hosts and links with query parameters in the configuration, map Button to its source, stories and tests, ignore canvas moves and reject partial input. **Result** — Passed locally with offline fixtures and mocked HTTP.
+2. In [MyDevStudio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio) at `/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio`, open **Show version history**. Run `pnpm figma:diff` and compare the reported version IDs with the newest two **Components published** links. Expect a scoped list of changed masters with no writes. **Result** — The CLI reported a network error and exited 1 without a partial report. Live history selection **Not run**.
+3. For [Button](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=118-1103) at `/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=118-1103`, run `pnpm figma:diff --from 2434742555191128593 --to 2434856679970465643 --node 118:1103`. Expect only the selected family, with zero changes if identical. **Result** — Blocked locally by network access to the Figma API. Live comparison **Not run**.
 
 ## design-director-product-planning
 
@@ -1886,6 +1898,19 @@ Run `pnpm storybook`. Check the Services examples in light and dark mode at desk
 Return to the [manual testing index](#index).
 
 ---
+
+## pageforge-grouped-layout
+
+**PFG-110 and PFG-111 · Local review.** Start with [Before you start](#before-you-start) and run `pnpm storybook`. The stories use fictional data. For the Studio journey, build the local fixtures with `pnpm --filter my-dev-studio build:e2e`, then run `pnpm --filter my-dev-studio exec playwright test studio/pageforge/grouped-layout.spec.ts --project=desktop-chromium --project=mobile-chromium`. Use the disposable PageForge owner, generated site and page IDs, and a unique handle. Never publish a real site for this check.
+
+1. In [Arrange columns](http://localhost:6006/?path=/story/studio-pageforge-page-builder--arrange-columns) at `/?path=/story/studio-pageforge-page-builder--arrange-columns`, open Outline → Row options → Combine columns. Check the order, including hidden sections. Cancel should leave Undo disabled. Move Services to the end of the right column with Enter. Apply the combined layout, undo and redo. The original two columns should return on undo and the saved order and local padding should survive redo. **Result** — Passed in local Chromium with a simulated save.
+2. In [Compare before retry](http://localhost:6006/?path=/story/studio-pageforge-page-builder--compare-before-retry) at `/?path=/story/studio-pageforge-page-builder--compare-before-retry`, save against an older revision. Compare the two versions and choose which one to keep. Keeping your edits should require an explicit second save. **Result** — Passed in local Chromium. The draft service tests also cover lost replies, stale undo and owner checks.
+3. In [Reading hero](http://localhost:6006/?path=/story/studio-pageforge-row-design--reading-hero) at `/?path=/story/studio-pageforge-row-design--reading-hero`, open Page and set Page heading to First section heading. Choose Compact. In Row 1 choose Full width, Gradient, Garden sketch, Half screen and Reading. Change Row spacing from Tight to Inherit and save. Expect the row to drop its local spacing and keep the separate content width and padding. **Result** — Passed in local Chromium. The gradient retained the selected image and used translucent stops.
+4. In [Inherited spacing](http://localhost:6006/?path=/story/studio-pageforge-page-document--inherited-spacing) at `/?path=/story/studio-pageforge-page-document--inherited-spacing`, compare compact and spacious settings. Only inherited gaps should change. Check [Narrow hero](http://localhost:6006/?path=/story/studio-pageforge-page-document--narrow-hero) at `/?path=/story/studio-pageforge-page-document--narrow-hero`. Long headings must wrap and controls must remain reachable. Check the dark section over a transparent surface and the inherited sibling. **Result** — Passed in local Chromium.
+5. From [Sites](http://localhost:3100/studio/sites) at `/studio/sites`, create a site and a Home page. At `/studio/sites/:siteId/pages/:pageId`, add Services, set the hero options from step 3, then use Add column to add FAQ. In Outline move FAQ, undo, combine the columns and save. Reload. The two sections should retain their IDs and original reading order in a single column. **Result** — Passed on desktop and phone in local Chromium. The desktop run also tested dragging.
+6. From [Sites](http://localhost:3100/studio/sites) at `/studio/sites`, open the saved page and visit `/studio/sites/:siteId/pages/:pageId/preview`. Confirm `/:handle` is unavailable before release. Use Review & publish → Publish reviewed draft on the fixture. Compare the preview and `/:handle` at 320, 390, 768 and 1440 px. Expect one main heading, a background touching both edges, readable text and no sideways scroll. **Result** — Passed at all four widths on both Chromium projects with fixture data.
+
+Hosted checks and manual testing against a production account are **Not run**.
 
 ## pageforge-page-builder
 

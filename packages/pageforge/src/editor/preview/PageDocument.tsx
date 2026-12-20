@@ -7,6 +7,7 @@ import type {
   PageForgeSectionTheme,
 } from "@shared/types/page";
 import { Button } from "@shared/ui/button";
+import { cn } from "@shared/ui/cn";
 import { Pencil } from "@shared/ui/icons";
 import { ThemeScope } from "@shared/ui/theme-scope";
 
@@ -17,6 +18,7 @@ import {
   PageForgePageFrame,
   PageForgeSectionView,
 } from "../original";
+import { shellWidth } from "../original/page-composition/PageComposition";
 import { ComposedSection, scopeProps } from "./ComposedSection";
 import { type CanvasTools, splitStyle } from "./canvas-layout";
 import { sectionLandmarks } from "./landmarks";
@@ -36,12 +38,41 @@ type Props = Omit<PageForgePageCompositionProps, "content" | "assetUrl"> & {
   editSection?: (key: string) => void;
   siteTheme?: PageForgeSectionTheme;
 };
-const gaps = {
+// An explicit choice stays fixed when the page density changes. A missing
+// choice follows the nearest ThemeScope, including a row-specific density.
+const spacing = {
   none: "0",
-  normal: "var(--spacing-lg)",
-  roomy: "var(--spacing-2xl)",
-  tight: "var(--spacing-s)",
+  normal: "calc(6 * var(--spacing))",
+  roomy: "calc(12 * var(--spacing))",
+  tight: "calc(2 * var(--spacing))",
 };
+type Group = PageForgePageDraft["document"]["groups"][number];
+const tint = "color-mix(in srgb, var(--primary) 10%, var(--background))";
+function rowBackground({ surface, backgroundAssetId }: Group, assetUrl: Props["assetUrl"]) {
+  const backgroundColor =
+    surface === "muted" ? "var(--muted)" : surface === "tinted" ? tint : undefined;
+  const layers: string[] = [];
+  // Keep the approved image visible through the authored surface.
+  const paint = (color: string) =>
+    backgroundAssetId ? `color-mix(in srgb, ${color} 76%, transparent)` : color;
+  if (surface === "gradient")
+    layers.push(
+      `linear-gradient(135deg, ${paint(tint)}, ${paint("var(--background)")} 58%, ${paint("var(--muted)")})`,
+    );
+  else if (backgroundAssetId && backgroundColor)
+    layers.push(`linear-gradient(${paint(backgroundColor)}, ${paint(backgroundColor)})`);
+  if (backgroundAssetId) layers.push(`url("${assetUrl(backgroundAssetId)}")`);
+  return { backgroundColor, backgroundImage: layers.join(", ") || undefined };
+}
+
+function rowStyle(group: Group, assetUrl: Props["assetUrl"]) {
+  const { gap, leftPercent, minHeight } = group;
+  return {
+    ...splitStyle(leftPercent ?? 50, gap ? spacing[gap] : "var(--spacing-lg)"),
+    ...rowBackground(group, assetUrl),
+    minHeight: minHeight === "half" ? "50svh" : minHeight === "full" ? "100svh" : minHeight,
+  };
+}
 
 /** Render only after resolving resources against the host's own page and image lists. */
 export function PageDocument({ ownerPreview, allowEmailDraft, ...props }: Props) {
@@ -58,18 +89,36 @@ export function PageDocument({ ownerPreview, allowEmailDraft, ...props }: Props)
   }
 }
 
-// Number repeated landmarks in reading order without changing a copied heading or its links.
-function landmarkNumbers(content: Props["content"]) {
-  if (content.document.schemaVersion !== 2) return;
+function hasTitle({ document }: PageForgePageDraft["sections"][number]) {
+  if (document.kind === "composition")
+    return document.header?.enabled !== false && !!document.header?.title;
+  return document.kind === "hero" && !!document.heading;
+}
+
+// Use placement order, not storage order. Only an always-visible hero can
+// replace the page title because a public page may resize without a reload.
+function pageOutline(content: Props["content"]) {
+  if (content.document.schemaVersion !== 2) return {};
+  let hero: string | undefined;
   const sections: PageForgePageDraft["sections"] = [];
-  for (const row of content.document.groups)
-    for (const slot of row.slots)
-      for (const placement of slot.placements) {
-        if (!placement.visible) continue;
-        const section = content.sections.find((item) => item.id === placement.sectionId);
-        if (section) sections.push(section);
-      }
-  return sectionLandmarks(sections);
+  const placements = content.document.groups.flatMap((row) =>
+    row.slots.flatMap((slot) => slot.placements),
+  );
+  const byId = new Map(content.sections.map((section) => [section.id, section]));
+  for (const placement of placements) {
+    if (!placement.visible) continue;
+    const section = byId.get(placement.sectionId);
+    if (!section) continue;
+    sections.push(section);
+    if (
+      !hero &&
+      content.document.heading === "hero" &&
+      !Object.values(placement.visibility ?? {}).includes(false) &&
+      hasTitle(section)
+    )
+      hero = section.id;
+  }
+  return { hero, landmarks: sectionLandmarks(sections) };
 }
 
 function renderDocument({
@@ -86,7 +135,7 @@ function renderDocument({
   tools,
   ...host
 }: Props) {
-  const landmarks = landmarkNumbers(content);
+  const { hero, landmarks } = pageOutline(content);
   return renderPage<ReactElement>(
     content,
     {
@@ -94,39 +143,41 @@ function renderDocument({
         const visibility = rowVisibility(group.slots.flatMap((slot) => slot.placements));
         if (device ? !visibility[device] : !Object.values(visibility).some(Boolean))
           return <Fragment key={group.id} />;
-        const percent = group.leftPercent ?? 50;
-        const style = {
-          ...splitStyle(percent, gaps[group.gap ?? "normal"]),
-          backgroundColor:
-            group.surface === "muted"
-              ? "var(--muted)"
-              : group.surface === "tinted"
-                ? "color-mix(in srgb, var(--primary) 10%, var(--background))"
-                : undefined,
-          backgroundImage: group.backgroundAssetId
-            ? `url("${assetUrl(group.backgroundAssetId)}")`
-            : undefined,
-          minHeight: group.minHeight,
-        };
         return (
-          <ThemeScope
-            {...scopeProps(group.theme)}
-            className={`grid min-w-0 bg-cover ${visibilityClasses(device, visibility)} ${slots.length === 2 ? "@min-[48rem]:grid-cols-(--columns)" : ""} ${group.width === "reading" ? "mx-auto w-full max-w-prose" : ""}`}
-            data-row={tools?.row ? group.id : undefined}
-            key={group.id}
-            style={style}
-          >
-            {slots.map((slot, i) =>
-              group.slots[i]?.id === group.pinSlotId ? (
-                <div className="min-w-0" key={slot.key}>
-                  <div className="@min-[48rem]:sticky @min-[48rem]:top-(--spacing-xl)">{slot}</div>
-                </div>
-              ) : (
-                slot
-              ),
+          <div
+            className={cn(
+              "min-w-0",
+              group.width !== "bleed" && shellWidth,
+              visibilityClasses(device, visibility),
             )}
-            {tools?.row?.(group)}
-          </ThemeScope>
+            key={group.id}
+          >
+            <ThemeScope
+              {...scopeProps(group.theme)}
+              className={cn(
+                "grid min-w-0 bg-cover bg-center",
+                slots.length === 2 && "@min-[48rem]:grid-cols-(--columns)",
+                group.width === "reading" && "mx-auto w-full max-w-prose",
+                group.minHeight && slots.length === 1 && "content-center",
+              )}
+              data-page-width={group.width ?? "contained"}
+              data-row={tools?.row ? group.id : undefined}
+              style={rowStyle(group, assetUrl)}
+            >
+              {slots.map((slot, i) =>
+                group.slots[i]?.id === group.pinSlotId ? (
+                  <div className="min-w-0" key={slot.key}>
+                    <div className="@min-[48rem]:sticky @min-[48rem]:top-(--spacing-xl)">
+                      {slot}
+                    </div>
+                  </div>
+                ) : (
+                  slot
+                ),
+              )}
+              {tools?.row?.(group)}
+            </ThemeScope>
+          </div>
         );
       },
       legacy: (section, placement) => {
@@ -155,8 +206,10 @@ function renderDocument({
             {tools?.section?.(section.id)}
             <PageForgeSectionView
               assetUrl={assetUrl}
+              heroHeading={!host.embedded && section.id === hero}
               hrefForPage={host.hrefForPage}
               language={host.settings.language}
+              padding={placement.presentation.padding && spacing[placement.presentation.padding]}
               placement={{
                 ...placement,
                 presentation: { ...placement.presentation, variant },
@@ -173,13 +226,22 @@ function renderDocument({
         </PageForgePageComposition>
       ),
       page: (document, groups) => (
-        <PageForgePageFrame {...host} title={document.title}>
-          <ThemeScope
-            {...scopeProps(resolveBuilderTheme(siteTheme, document.theme))}
-            className="grid gap-xl bg-background text-foreground"
-          >
-            {groups}
-          </ThemeScope>
+        <PageForgePageFrame
+          {...host}
+          grouped={{
+            body: (
+              <ThemeScope
+                {...scopeProps(resolveBuilderTheme(siteTheme, document.theme))}
+                className="grid min-w-0 gap-xl bg-background text-foreground"
+              >
+                {groups}
+              </ThemeScope>
+            ),
+            header: document.header,
+            heroHeading: !!hero,
+          }}
+          title={document.title}
+        >
           {children}
         </PageForgePageFrame>
       ),
@@ -209,10 +271,11 @@ function renderDocument({
             assetUrl={assetUrl}
             collections={collections}
             device={device}
+            heroHeading={!host.embedded && section.id === hero}
             hrefForPage={host.hrefForPage}
             landmarks={landmarks}
             language={host.settings.language}
-            padding={placement.presentation.padding && gaps[placement.presentation.padding]}
+            padding={placement.presentation.padding && spacing[placement.presentation.padding]}
             section={section}
             tools={editingId === section.id ? tools?.blocks : undefined}
             width={placement.presentation.width}
@@ -222,7 +285,7 @@ function renderDocument({
       slot: (slot, items) => (
         <ThemeScope
           {...scopeProps(slot.theme)}
-          className="grid min-w-0 content-start gap-lg"
+          className="grid min-w-0 content-start gap-(--track-gap)"
           key={slot.id}
         >
           {items}

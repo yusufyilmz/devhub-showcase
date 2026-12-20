@@ -1,7 +1,10 @@
+import { type ComponentProps, useState } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
 import type { PageForgePageDraft } from "@shared/types/page";
+import { Button } from "@shared/ui/button";
 
 import { readPage, serializePage } from "../../pages";
 import { createSectionPreset } from "../../sections";
@@ -62,6 +65,174 @@ export const GroupedPreview: StoryObj<typeof meta> = {
     await canvas.findByText("Private dining");
     await canvas.findByText("Can we book a private room?");
   },
+};
+
+function visitPage(
+  mode: "light" | "dark",
+  header: "standard" | "compact",
+  spacing: "compact" | "spacious",
+  overrides = true,
+): PageForgePageDraft {
+  const narrow = header === "compact";
+  const sections: PageForgePageDraft["sections"] = [
+    {
+      document: {
+        background: { surface: "transparent" },
+        content: [],
+        header: {
+          actions: [
+            {
+              destination: { type: "external", url: "https://example.test/visit" },
+              id: id(603),
+              kind: "button",
+              label: "Reserve a place at the table",
+            },
+          ],
+          description:
+            "Join the kitchen team for a walk through the olive grove and a shared lunch.",
+          eyebrow: "Open kitchen · Sunday at noon",
+          layout: "responsive",
+          title: narrow
+            ? "Zeytinlikte bir pazar günü, bahçeden sofraya birlikte hazırladığımız uzun bir öğle yemeği"
+            : "Lunch in the olive grove",
+          variant: "display",
+        },
+        kind: "composition",
+        schemaVersion: 2,
+        theme: overrides ? { font: "serif", mode: mode === "light" ? "dark" : "light" } : undefined,
+      },
+      id: id(600),
+    },
+    questions,
+  ];
+  return {
+    document: {
+      groups: sections.map((section, index) => ({
+        gap: index && overrides ? "tight" : undefined,
+        id: id(610 + index),
+        minHeight: index ? undefined : narrow ? "full" : "half",
+        slots: [
+          {
+            id: id(620 + index),
+            placements: [
+              {
+                id: id(630 + index),
+                presentation: { surface: "plain", variant: "composition", width: "reading" },
+                sectionId: section.id,
+                visible: true,
+              },
+            ],
+          },
+        ],
+        surface: index ? "muted" : "gradient",
+        width: index ? "contained" : "bleed",
+      })),
+      header,
+      heading: "hero",
+      schemaVersion: 2,
+      theme: { mode, spacing },
+      title: "Plan a visit",
+    },
+    sections,
+  };
+}
+
+export const FullWidthHero: StoryObj<typeof meta> = {
+  args: { content: visitPage("light", "standard", "compact") },
+  play: async ({ canvas }) => {
+    const main = canvas.getByRole("main");
+    const title = canvas.getByRole("heading", { level: 1 });
+    const row = title.closest<HTMLElement>('[data-page-width="bleed"]');
+    const section = title.closest<HTMLElement>("section");
+    if (!row || !section) throw new Error("Missing full-width hero");
+    await expect(title).toHaveTextContent("Lunch in the olive grove");
+    await expect(row.getBoundingClientRect().left).toBe(main.getBoundingClientRect().left);
+    await expect(row.getBoundingClientRect().right).toBe(main.getBoundingClientRect().right);
+    await expect(section.offsetWidth).toBeLessThanOrEqual(760);
+    await expect(getComputedStyle(title).color).toBe(getComputedStyle(row).color);
+    await expect(canvas.getByRole("link", { name: /Reserve a place/ })).toBeVisible();
+    await expect(canvas.getByText("Can we book a private room?")).toBeVisible();
+  },
+};
+
+export const NarrowHero: StoryObj<typeof meta> = {
+  args: { content: visitPage("dark", "compact", "spacious") },
+  globals: { theme: "bloom" },
+  play: async ({ canvas }) => {
+    const frame = canvas.getByTestId("narrow-hero");
+    await frame.ownerDocument.fonts.ready;
+    await expect(frame.scrollWidth).toBeLessThanOrEqual(frame.clientWidth);
+    const title = canvas.getByRole("heading", { level: 1 });
+    const row = title.closest<HTMLElement>('[data-page-width="bleed"]');
+    if (!row) throw new Error("Missing hero");
+    const action = canvas.getByRole("link", { name: /Reserve a place/ });
+    await expect(action).toBeVisible();
+    await expect(action.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      row.getBoundingClientRect().bottom,
+    );
+    await expect(getComputedStyle(title).color).toBe(getComputedStyle(row).color);
+  },
+  render: (args) => (
+    <div className="w-full max-w-[320px]" data-testid="narrow-hero">
+      <PageDocument {...args} />
+    </div>
+  ),
+};
+
+function DensityComparison(args: ComponentProps<typeof PageDocument>) {
+  const [spacious, setSpacious] = useState(false);
+  const [overrides, setOverrides] = useState(true);
+  const page = visitPage("light", "standard", spacious ? "spacious" : "compact", overrides);
+  return (
+    <div className="grid min-w-0 gap-md">
+      <div className="flex flex-wrap gap-sm">
+        <Button aria-pressed={spacious} onClick={() => setSpacious(!spacious)} variant="outline">
+          Spacious page
+        </Button>
+        <Button onClick={() => setOverrides(!overrides)} variant="outline">
+          {overrides ? "Clear local settings" : "Restore local settings"}
+        </Button>
+      </div>
+      <div className="min-w-0 overflow-auto">
+        <div data-testid="canvas-size">
+          <PageDocument {...args} content={page} embedded />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const InheritedSpacing: StoryObj<typeof meta> = {
+  play: async ({ canvas, userEvent }) => {
+    const frame = canvas.getByTestId("canvas-size");
+    const hero = frame.querySelector<HTMLElement>('[data-page-width="bleed"]');
+    const list = frame.querySelector<HTMLElement>('[data-page-width="contained"]');
+    if (!hero || !list) throw new Error("Missing page rows");
+    const heading = canvas.getByRole("heading", { name: "Lunch in the olive grove" });
+    const action = canvas.getByRole("link", { name: /Reserve a place/ });
+    await frame.ownerDocument.fonts.ready;
+    for (const width of [320, 390, 768, 1440]) {
+      frame.style.width = `${width}px`;
+      await expect(frame.scrollWidth).toBe(width);
+      await expect(hero.offsetWidth).toBe(width);
+      await expect(action.getBoundingClientRect().right).toBeLessThanOrEqual(
+        frame.getBoundingClientRect().right,
+      );
+    }
+    frame.style.removeProperty("width");
+    const compact = getComputedStyle(hero).gap;
+    const tight = getComputedStyle(list).gap;
+    await expect(heading.closest("[data-mode]")).toHaveAttribute("data-mode", "dark");
+    await expect(list).toHaveAttribute("data-mode", "light");
+    await userEvent.click(canvas.getByRole("button", { name: "Spacious page" }));
+    await expect(getComputedStyle(hero).gap).not.toBe(compact);
+    await expect(getComputedStyle(list).gap).toBe(tight);
+    await userEvent.click(canvas.getByRole("button", { name: "Clear local settings" }));
+    await expect(getComputedStyle(list).gap).toBe(getComputedStyle(hero).gap);
+    await expect(heading.closest("[data-mode]")).toHaveAttribute("data-mode", "light");
+    await expect(list).toHaveAttribute("data-mode", "light");
+  },
+  render: (args) => <DensityComparison {...args} />,
 };
 
 const journal = {

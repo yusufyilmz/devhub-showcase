@@ -115,6 +115,87 @@ function grouped(): PageForgePageDraft {
   };
 }
 describe("PageForge document preview", () => {
+  it("uses one visible hero heading, falling back to the page for a hidden or disabled hero", () => {
+    const content = grouped();
+    const header = content.sections[1]?.document;
+    const placement = content.document.groups[0]?.slots[0]?.placements[0];
+    if (header?.kind !== "composition" || !placement) throw new Error("Missing hero");
+    header.header = { level: 1, title: "Visit the orchard" };
+    const render = (embedded = false) =>
+      renderToStaticMarkup(
+        <PageDocument {...props} assets={[id(8)]} content={content} embedded={embedded} />,
+      );
+    expect(render().match(/<h1\b/g)).toHaveLength(1);
+    expect(render()).toMatch(/<h1[^>]*>Welcome<\/h1>/);
+    content.document.heading = "hero";
+    expect(render().match(/<h1\b/g)).toHaveLength(1);
+    expect(render()).toMatch(/<h1[^>]*>Visit the orchard<\/h1>/);
+    expect(render(true)).not.toContain("<h1");
+    header.header.enabled = false;
+    expect(render()).toMatch(/<h1[^>]*>Welcome<\/h1>/);
+    header.header.enabled = true;
+    placement.visibility = { phone: false };
+    expect(render()).toMatch(/<h1[^>]*>Welcome<\/h1>/);
+    placement.visible = false;
+    expect(render()).not.toContain("Visit the orchard");
+  });
+  it("promotes a legacy hero within a grouped page and keeps later headings subordinate", () => {
+    const content = grouped();
+    const hero = old("flow").sections[2];
+    const slot = content.document.groups[0]?.slots[0];
+    const other = content.sections[1]?.document;
+    if (!hero || !slot || other?.kind !== "composition") throw new Error("Missing fixture");
+    content.document.heading = "hero";
+    other.header = { level: 1, title: "The harvest" };
+    content.sections.push(hero);
+    slot.placements.unshift({
+      id: id(89),
+      presentation: { surface: "plain", variant: "centered", width: "reading" },
+      sectionId: hero.id,
+      visible: true,
+    });
+    const html = renderToStaticMarkup(
+      <PageDocument {...props} assets={[id(8)]} content={content} />,
+    );
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html).toMatch(/<h1[^>]*>Greeting<\/h1>/);
+    expect(html).toMatch(/<h2[^>]*>The harvest<\/h2>/);
+  });
+  it.each([
+    ["half", "50svh"],
+    ["full", "100svh"],
+  ] as const)(
+    "keeps %s height a minimum and separates full width artwork from reading width after save",
+    (minHeight, height) => {
+      const content = grouped();
+      const row = content.document.groups[0];
+      const placement = row?.slots[0]?.placements[0];
+      if (!row || !placement) throw new Error("Missing placement");
+      content.document.header = "compact";
+      row.minHeight = minHeight;
+      row.surface = "gradient";
+      row.backgroundAssetId = id(8);
+      row.width = "bleed";
+      row.gap = "tight";
+      placement.presentation.width = "reading";
+      placement.presentation.padding = "none";
+      const saved = readPage(serializePage(content));
+      const render = (ownerPreview: boolean) =>
+        renderToStaticMarkup(
+          <PageDocument {...props} assets={[id(8)]} content={saved} ownerPreview={ownerPreview} />,
+        );
+      const html = render(false);
+      expect(render(true)).toEqual(html);
+      expect(html).toContain(`min-height:${height}`);
+      expect(html).toMatch(/background-image:linear-gradient\([^;]+transparent\)\), url\(/);
+      expect(html).toContain(`/images/${id(8)}`);
+      expect(html).toMatch(
+        /data-layout="reading"[^>]*style="padding:0"|style="padding:0[^"]*"[^>]*data-layout="reading"/,
+      );
+      expect(html).toContain('data-page-header="compact"');
+      expect(html).not.toMatch(/<main[^>]*max-w-6xl/);
+    },
+  );
   it("rejects invalid inquiry recipients and never turns a preview into a submitting form", () => {
     const content = grouped();
     const section = content.sections[1]?.document;

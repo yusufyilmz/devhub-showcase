@@ -15,6 +15,7 @@ This is the current product overview. It describes repository behavior, not a gu
 | Public username pages and PDFs | Implemented | Owner explicitly publishes the saved profile |
 | Layouts, themes and languages | Implemented | Independent saved preferences |
 | Built-in and custom sections | Implemented | Validated profile document |
+| [PageForge page layouts](#pageforge-page-layouts) | Verified locally | `PAGEFORGE_BUILDER=true` and PageForge migrations. Hosted rollout pending. |
 | Private templates and import/export | Implemented | Separate account-private template table |
 | Managed portfolios and transfer | Implemented | Administrator membership and database policies |
 | CV upload extraction | Optional integration | OpenAI, Redis, consent and review |
@@ -41,6 +42,14 @@ Code: portfolio setup and the companion are shared Studio compositions in `@shar
 Use Quick edits on `/studio/calendar` for the selected day's tasks. Fitness agenda opens `/studio/fitness` for scheduled workouts, meal checklists and reminders. Fitness requires the Supabase database connection and task tables. [Device notifications](../packages/notifications/README.md#studio-fitness-reminders) also require explicit enrollment, push keys and a scheduler. The [Trello directory](testing/manual-testing.md#trello) uses the administrator's configured account.
 
 In Page Builder, Catalog → Import shop or event converts reviewed source data into editable cards, filters and links. Sellers and organizers handle checkout and registration. Private Studio data stays outside Site documents.
+
+## PageForge page layouts
+
+In [Page Builder](../packages/pageforge/README.md#arrange-sections-in-page-builder), owners can move sections between rows and columns by dragging or using the keyboard. They can duplicate a section, preview the order before combining columns, and undo or redo edits. Hidden sections keep their visibility.
+
+For a [full-width hero](../packages/pageforge/README.md#build-a-full-width-hero), the row controls the background and minimum height. Each section has its own content width and padding. Owners can use the page title or the first eligible section heading and choose a standard or compact site header for that page.
+
+**Save design** updates the private draft. Visitors continue to see the last published version. See the [desktop and phone checks](testing/manual-testing.md#pageforge-grouped-layout) for preview and release coverage.
 
 ## Job Hunter and LinkedIn alerts
 

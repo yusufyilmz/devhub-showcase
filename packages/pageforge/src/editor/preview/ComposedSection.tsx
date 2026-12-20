@@ -308,6 +308,21 @@ function decoration(background: Body["background"]) {
   );
 }
 
+// ThemeScope normally paints a matching backdrop when the palette changes.
+// Transparent sections instead need the text colors of the surface underneath.
+const transparentSurface = {
+  "--foreground": "inherit",
+  "--muted-foreground": "inherit",
+  backgroundColor: "transparent",
+  color: "inherit",
+};
+
+function documentHeader(header: Body["header"], heroHeading?: boolean): Body["header"] {
+  if (!header || heroHeading === undefined) return header;
+  if (heroHeading) return { ...header, level: 1 };
+  return header.level === 1 ? { ...header, level: 2 } : header;
+}
+
 function groupClass({ collection, layout, smallScreens }: Group, split: boolean, count: number) {
   const keep = smallScreens === "keep";
   if (split)
@@ -420,15 +435,21 @@ export function ComposedSection({
   section,
   width,
   padding,
+  heroHeading,
   tools,
   ...host
 }: Host & {
   section: PageForgeSectionDraft;
   width: PlacementWidth;
   padding?: string;
+  /** A page owns its heading hierarchy. Standalone previews keep the authored level. */
+  heroHeading?: boolean;
   tools?: BlockTools;
 }) {
-  const { header, cover, content, footer, theme, background, anchor, alignment } = section.document;
+  const { cover, content, footer, theme, background, anchor, alignment } = section.document;
+  const header = documentHeader(section.document.header, heroHeading);
+  const transparent =
+    background?.enabled === false || !background?.surface || background.surface === "transparent";
   const motion = background?.enabled === false ? undefined : background?.motionMedia;
   const headingId = `heading-${section.id}`;
   let linkTargets: Set<string> | undefined;
@@ -499,7 +520,7 @@ export function ComposedSection({
     },
   });
   return (
-    <ThemeScope {...scopeProps(theme)}>
+    <ThemeScope {...scopeProps(theme)} style={transparent ? transparentSurface : undefined}>
       <Section
         {...sectionLabel(host, section, headingId)}
         background={decoration(background)}
@@ -509,7 +530,13 @@ export function ComposedSection({
         footer={sectionFooter(footer, host)}
         header={heading(header, headingId, host)}
         id={anchor}
-        layout={section.document.width === "full" ? "bleed" : (section.document.width ?? width)}
+        layout={
+          width === "reading"
+            ? "reading"
+            : section.document.width === "full"
+              ? "bleed"
+              : (section.document.width ?? width)
+        }
         style={{ padding, textAlign: alignment }}
       >
         {body.length > 0 && <SectionContent>{body}</SectionContent>}

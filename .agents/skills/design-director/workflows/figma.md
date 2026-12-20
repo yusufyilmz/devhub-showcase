@@ -2,6 +2,13 @@
 
 Use the connected tool's current prerequisites for inspection, design, libraries or motion. Resolve the file and target from the request or the host's design guide. If only a screenshot is available, limit findings to what it shows.
 
+## Published releases
+
+1. Follow the [Figma UI handoff](../../../../DESIGN.md#figma-ui-handoff). Run `pnpm --silent figma:diff --json` from the root for the latest pair. For a requested range, supply `--from` and `--to` on the first run, older first. Check the returned file key, version pair and roots against the request and version history. Keep IDs as strings. Pin the same pair on follow-up reads.
+2. Limit `--node` to a page or master present in both versions. For a missing master, compare its parent page. If history fails, use known version links or [matching offline snapshots](../../../../tools/dev-tools/README.md#figma-release-comparison). Mark missing evidence **Not verified**. A failed read is never an empty diff.
+3. Group changes by master ID. Use `pnpm --silent lookup "<master-id>" --package @shared/ui --limit 3` to check the register. Check the linked release, affected variants, bindings, current exports, stories, tests and consumers. Snapshot differences can include unpublished work. Verify changed variable values separately. Resolve unmapped or removed IDs before proposing a new component or retiring an export.
+4. For review, report the version pair, scope, changed families, code owners and gaps, then stop. For a code sync, follow the [UI workflow](../../repo-ui/SKILL.md) and [Storybook prerequisites](../../../../AGENTS.md#storybook) before editing. Apply confirmed shared changes first, run [parity checks](../references/parity.md) on one family and a consumer, then expand within scope. Report applied, already matched and unverified items separately. Edit Figma, update tickets or publish only when separately requested.
+
 ## Inspect
 
 1. Confirm the live page, selected node, main component, set and owning library as applicable. Inspect the nearest meaningful parent and linked examples. Treat names, historical indexes, lookalikes and usage counts as leads. Exclude archives, moved pointers and QA specimens from active usage.

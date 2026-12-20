@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 
+import { id, services } from "../../__mocks__/fixtures";
+import { createSection } from "../../sections";
 import { PageBuilder, type PageBuilderProps } from "./PageBuilder";
 
 const pageId = "10000000-0000-4000-8000-000000000001";
@@ -48,6 +50,87 @@ const meta = {
   title: "PageForge/Original/Page Builder",
 } satisfies Meta<typeof PageBuilder>;
 export default meta;
+
+function splitSnapshot(): PageBuilderProps["snapshot"] {
+  const section = services();
+  const contact = createSection(id(50));
+  contact.document.header = { title: "Contact" };
+  const placement = {
+    id: id(6),
+    presentation: {
+      padding: "tight",
+      surface: "plain",
+      variant: "composition",
+      width: "contained",
+    },
+    sectionId: section.id,
+    visible: true,
+  } as const;
+  return {
+    base: 1,
+    page: {
+      document: {
+        groups: [
+          {
+            id: id(5),
+            slots: [
+              { id: id(8), placements: [placement] },
+              {
+                id: id(9),
+                placements: [{ ...placement, id: id(7), sectionId: contact.id, visible: false }],
+              },
+            ],
+          },
+        ],
+        schemaVersion: 2,
+        title: "Events",
+      },
+      sections: [section, contact],
+    },
+    revision: 1,
+  };
+}
+
+export const ArrangeColumns: StoryObj<typeof meta> = {
+  args: { snapshot: splitSnapshot() },
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const click = async (name: string) =>
+      userEvent.click(await canvas.findByRole("button", { name }));
+    await click("Outline");
+    await userEvent.click(canvas.getByText("Row options"));
+    await click("Combine columns");
+    const preview = within(await body.findByRole("dialog", { name: "Combine columns" }));
+    await waitFor(() => expect(preview.getByText("Hidden")).toBeVisible());
+    await userEvent.click(preview.getByRole("button", { name: "Cancel" }));
+    await expect(canvas.getByRole("button", { name: "Undo" })).toBeDisabled();
+    await click("Move section · Services");
+    const destination = await body.findByRole("button", {
+      name: "Row 1 · Right column · At the end",
+    });
+    destination.focus();
+    await userEvent.keyboard("{Enter}");
+    await click("Combine columns");
+    await userEvent.click(await body.findByRole("button", { name: "Apply layout" }));
+    await waitFor(() => expect(canvas.getByText("Full width")).toBeVisible());
+    await click("Undo");
+    await click("Outline");
+    await waitFor(() => expect(canvas.getByText("Right column")).toBeVisible());
+    await click("Redo");
+    await click("Save design");
+    await canvas.findByText("All changes saved");
+    const saved = (args.save as typeof meta.args.save).mock.calls.at(-1)?.[2];
+    await expect(JSON.parse(saved ?? "null").document.groups[0].slots).toMatchObject([
+      {
+        id: id(8),
+        placements: [
+          { id: id(7), visible: false },
+          { id: id(6), presentation: { padding: "tight" } },
+        ],
+      },
+    ]);
+  },
+};
 
 function conflictingSave() {
   return fn<PageBuilderProps["save"]>(async (_base, revision) =>

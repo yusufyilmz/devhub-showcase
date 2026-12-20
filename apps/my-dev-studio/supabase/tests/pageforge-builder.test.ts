@@ -884,6 +884,70 @@ function mixedDesign(title: string, terrace: string) {
 }
 
 describe("Reviewed grouped releases", () => {
+  it("keeps hero sizing, spacing and the single heading identical from saved preview to release", async () => {
+    const db = new PGlite();
+    try {
+      const { save, readDraft, reviewDraft, change, guest } = await releaseActions(db);
+      const hero = {
+        ...section,
+        document: {
+          ...section.document,
+          content: [{ body: "April to September", id: id(2), kind: "text" }],
+          header: { title: "Dining in the garden" },
+          theme: { mode: "dark" },
+        },
+      };
+      const visible = {
+        ...placement,
+        presentation: { ...placement.presentation, padding: "roomy", width: "reading" },
+        visible: true,
+      };
+      const banner = {
+        ...row,
+        gap: "tight",
+        minHeight: "half",
+        slots: [{ id: id(6), placements: [visible] }],
+        surface: "gradient",
+        width: "bleed",
+      };
+      const document = {
+        ...draft.page.document,
+        groups: [banner],
+        header: "compact",
+        heading: "hero",
+        theme: { spacing: "spacious" },
+      };
+      const record = pageForgeBuilderRecordSchema.parse({
+        ...draft,
+        page: { document, sections: [hero] },
+      });
+      await save(0, record);
+      const saved = await readDraft();
+      if (saved?.record.kind !== "page") throw new Error("Missing saved hero");
+      expect(saved.record).toEqual(record);
+      expect(await guest()).toBeNull();
+      const review = await reviewDraft();
+      const preview = renderPresets(
+        { assets: [], content: saved.record.page, settings: review.settings },
+        true,
+      );
+      await change(review.token);
+      const released = await guest();
+      if (!released) throw new Error("Missing published hero");
+      expect(released.content).toMatchObject({ document });
+      expect(renderPresets(released)).toEqual(preview);
+      expect(preview.match(/<h1\b/g)).toHaveLength(1);
+      expect(preview.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1]).toContain("Dining in the garden");
+      await save(1, {
+        ...draft,
+        page: { document: { ...document, heading: "page" }, sections: [hero] },
+      });
+      expect((await guest())?.content).toEqual(released.content);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
   it("keeps historical links to empty nested groups without granting new links to hidden content", async () => {
     const db = new PGlite();
     try {

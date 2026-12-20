@@ -29,6 +29,7 @@ describe("dev-tools executable", () => {
     "catalogs",
     "checks",
     "clean",
+    "figma-diff",
     "kebab-folders",
     "lookup",
     "pr",

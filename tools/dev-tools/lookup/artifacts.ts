@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { registerRows } from "../shared/register-rows.ts";
 import { repositoryRoot } from "../shared/repository.ts";
 import { SKILL_DISCOVERY_TARGETS } from "./artifact-paths.ts";
 import { importPath, parseCatalog, validPackageName } from "./catalog.ts";
@@ -408,21 +409,6 @@ function manifestInventory(raw: unknown) {
   }
   return { original, packages: Object.keys(raw), unresolved };
 }
-// Match one field and its delimiter at a time. Quoted cells can contain line breaks.
-function* registerRows(content: string) {
-  const field = /(?:"((?:[^"]|"")*)"|([^",\n]*))([,\n]|$)/y;
-  let row: string[] = [];
-  while (field.lastIndex < content.length) {
-    const match = field.exec(content);
-    if (!match) throw new SyntaxError("Invalid Figma register CSV");
-    row.push(match[1]?.replaceAll('""', '"') ?? match[2] ?? "");
-    if (match[3] !== ",") {
-      yield row;
-      row = [];
-    }
-  }
-}
-
 function familyRecords(artifact: string, content: string): LookupRecord[] {
   const rows = registerRows(content);
   const header = rows.next().value;

@@ -14,6 +14,7 @@ To find code or documentation, start with `pnpm --silent lookup "Button"`. To re
 | [ci/](ci/) | Turns Playwright results into Markdown summaries and HTML screenshot reports. | [CI reports](#ci-reports) |
 | [claude/](claude/) | Optional Claude Code hook that shortens long verification output and saves the full log. | [Claude Code hook](#claude-code-hook) |
 | [clean/](clean/) | Removes generated artifacts. | [Maintenance scripts](#maintenance-scripts) |
+| [figma-diff/](figma-diff/) | Compares versioned Figma masters and finds their React owners. | [Figma release comparison](#figma-release-comparison) |
 | [health/](health/) | Shared source scans and maintenance reports. | [Checks and verification](#checks-and-verification) |
 | [kebab-folders/](kebab-folders/) | Renames folders to kebab-case and updates references. | [Maintenance scripts](#maintenance-scripts) |
 | [generators/](generators/) | Defines Turbo generators for new packages and React components. | [Generators](#generators) |
@@ -82,6 +83,26 @@ The default page has up to 14 matches and 4000 tokens measured with `cl100k_base
 
 Exit codes are 0 for matches, 1 for command syntax, 2 for invalid inputs or artifacts, 3 for no match and 4 for insufficient budget. A tiny budget can leave stdout empty.
 
+## Figma release comparison
+
+Run `pnpm figma:diff` to review changes before a [Figma UI handoff](../../DESIGN.md#figma-ui-handoff). The [family register](../../packages/ui/docs/figma/ui-migration-register.csv) still maps master IDs to source files, stories, tests and Code Connect templates after migration. The comparison ignores migration status. It writes only to the terminal. A completed comparison exits 0 even when it finds changes. Errors exit nonzero without a partial report.
+
+Use a personal access token in the shell variable `FIGMA_ACCESS_TOKEN` with `file_content:read`. Automatic version selection also requires `file_versions:read`. Keep credentials and exported designs outside Git. The CLI never loads application environment files.
+
+```sh
+pnpm figma:diff
+pnpm figma:diff --node 118:1103
+pnpm --silent figma:diff --from 2434742555191128593 --to 2434856679970465643 --node 118:1103 --json
+pnpm figma:diff --from /tmp/before.json --to /tmp/after.json
+```
+
+- **Select versions.** By default the command looks through up to five [history pages](https://developers.figma.com/docs/rest-api/version-history-endpoints/) for two distinct versions labeled `Components published`. Check the reported pair in version history. For custom labels, a different baseline or unavailable history, pass both IDs or quoted Figma version links, older first. An ordinary file link lacks a version ID.
+- **Select scope.** The [project settings](../../repo-cli.json) specify the design URL in `figma.fileUrl`, six component page IDs in `figma.pages` and the CSV path in `figma.register`. Use the base design link without query parameters or a fragment. Each page needs one [file nodes request](https://developers.figma.com/docs/rest-api/file-endpoints/#get-file-nodes) per version. Use `--node` for one page or master present in both versions. Compare its parent page for an added or removed master.
+- **Work offline.** Supply two full-depth REST file nodes responses as local `.json` files with string `version` and matching `nodes` keys. Use the same file and geometry settings for both. The online command uses `geometry=paths`. Offline mode compares the roots in the responses unless you specify `--node`. It needs no credentials.
+- **Read the report.** Each changed family links to its master and lists registered source files, stories, tests, CSS and Code Connect templates when available. `--json` adds layer IDs, field names and small before/after values for measurements, paints, effects and bindings. Inspect the linked version for text, prototype destinations and large values. Missing mappings require an ownership check.
+
+The comparison ignores movement on the canvas, order within a component set and frames outside masters. It detects differences between file snapshots, which can include unpublished work. It cannot certify which assets shipped, historical variable values, runtime behavior or visual parity. Confirm those separately using the [design library checks](../../packages/ui/tools/design-library.md).
+
 ## Use in another repository
 
 From the target project, run `node /path/to/tools/dev-tools/cli.ts agents --dry-run` or `node /path/to/tools/dev-tools/cli.ts lookup Button` with dependencies installed at the tool location. To use an archive, run `pnpm pack` inside the CLI directory. Install the resulting tarball as a development dependency in the target project and add the scripts you need to its package manifest.
@@ -104,6 +125,7 @@ Use `pnpm exec dev-tools --help` to see which commands are installed. Host proje
 | Task | Executable | Root shortcut |
 | --- | --- | --- |
 | Search the repository | `dev-tools lookup Button` | `pnpm lookup Button` |
+| Compare Figma components | `dev-tools figma-diff` | `pnpm figma:diff` |
 | Preview the agent guide | `dev-tools agents --dry-run` | `pnpm agents --dry-run` |
 | Generate catalogs | `dev-tools catalogs` or `dev-tools catalogs --ui` | `pnpm generate:catalogs` or `pnpm generate:ui-catalog` |
 | Manage skills or stories | `dev-tools skills` or `dev-tools storybook` | `pnpm skills` or `pnpm storybook:tools` |

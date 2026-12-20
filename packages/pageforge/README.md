@@ -4,7 +4,7 @@
 
 [PageForge → Start here](http://127.0.0.1:6006/?path=/story/pageforge-start-here--start-here) · [Site Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--pages) · [Page Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--page-editor) · [Section Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--section-editor) · [Earlier mockups](../../apps/storybook-app/src/stories/pageforge-mockups/README.md) · [Package API](CATALOG.md)
 
-[Where to make changes](#where-to-make-changes) · [File placement and naming](../../docs/conventions.md#pageforge)
+[Arrange sections](#arrange-sections-in-page-builder) · [Build a full-width hero](#build-a-full-width-hero) · [Where to make changes](#where-to-make-changes) · [File placement and naming](../../docs/conventions.md#pageforge)
 
 ## Section Builder reference
 
@@ -67,7 +67,7 @@ Use the plus signs on a section in Page Builder to add a row above or below, or 
 
 Drag the bottom edge to set a minimum height. Content can still grow. Drag the divider between two columns to adjust their widths, from 25% to 75%. Narrow previews stack the columns. With a divider focused, use the arrow keys or hold Shift for smaller steps. Escape cancels a drag.
 
-The eye hides an item. Use Outline to restore it. The bin removes it. Choose **Done** to apply section changes together or **Cancel** to discard them. Use **Undo** in Page Builder, then **Save design** in Studio to keep the draft. The preview tools stay private.
+The eye hides an item. Use Outline to restore it. The bin removes it. Choose **Done** to apply section changes together or **Cancel** to discard them. Choose **Save design** in Studio to keep the draft. The preview tools stay private.
 
 In **Site Builder**, open any of the eight design categories to set defaults. The page cards preview your choices. **Save site settings** saves the draft. Pages, sections and blocks inherit each setting until they override it. Each setting shows its source. **Changed here** means the editor has a local choice. Use the reset arrow beside that setting to inherit it again while keeping other changes. Reset the whole theme to clear all local choices. Review and publish when you want visitors to see the changes.
 
@@ -76,6 +76,34 @@ In **Site Builder**, open any of the eight design categories to set defaults. Th
 **Settings** edits the page or section. Open **Design** for the searchable theme picker, palette, font samples, spacing, surfaces, motion, effects and layout diagrams. The toolbar shortcuts open the same tabs. On phones, swipe the bottom toolbar for more options. Select a block and expand **Appearance** to override its defaults.
 
 In **Site Builder**, use **Settings** for the site address, default color mode, homepage and navigation. The switches choose which pages appear in navigation. The arrows change their order. Choose **Save site settings** to apply those changes. **Pages** opens the selected page’s rename, duplicate and archive actions.
+
+## Arrange sections in Page Builder
+
+Open **Outline** to see the reading order. For example, to put FAQ below Services in the left column, open **Move section** beside FAQ and choose **Row 1 → Left column → At the end**. You can use Enter to open the menu and confirm a destination.
+
+| To… | In Outline |
+| --- | --- |
+| Move a whole row | Use the row arrows. Both columns move together. |
+| Place a section before another | Drag the move handle onto the other section, or choose **Before** and the section name in the move menu. Drop on a column label to append instead. |
+| Make an independent copy | Choose **Duplicate section**. The copy appears immediately after the original. |
+| Stack two columns | Open **Row options → Combine columns**. Choose which column's settings to keep, review the order, then choose **Apply layout** or **Cancel**. |
+
+Combining always lists the left column first, then the right. Choosing **Right column** keeps its theme without changing that order. Hidden sections stay hidden. **Undo** restores both columns, including their widths and any pinned column. **Redo** reapplies the change.
+
+Try [Arrange columns](http://localhost:6006/?path=/story/studio-pageforge-page-builder--arrange-columns) in Storybook. If someone else saves while you edit in Studio, compare the two drafts. **Use saved version** loads their draft. **Keep my changes for review** lets you check yours before you choose **Save design** again.
+
+## Build a full-width hero
+
+To stretch a background across the page while keeping the text easy to read, open **Page → Row layouts** and expand the first row.
+
+1. Set **Row width** to **Full width**. Under the section name, set **Content width** to **Reading**.
+2. Choose **Gradient** for **Row surface**. To show a photo through the gradient, select a **Background image** from the site library. Upload images in Site Builder first.
+3. Set **Minimum height** to **Half screen** or **Full screen**. Longer content can still grow. Choose **Auto** to let the content set the height.
+4. Adjust **Row spacing** between items and **Inner padding** inside each section. Choose **Inherit** on either setting to remove just that override. **None** sets the space to zero.
+
+Under **Page**, choose **First section heading** for **Page heading** to use the first eligible title as the main heading. Page Builder skips sections hidden on any device and falls back to **Page title** if no title qualifies. **Site header** controls the space around the site name and navigation on this page. **Compact** uses less vertical space than **Standard**.
+
+Try [Reading hero](http://localhost:6006/?path=/story/studio-pageforge-row-design--reading-hero) in Storybook. In Studio, check the phone preview, then choose **Save design**. Visitors see the change only after [publication](#editing-flow).
 
 ## Earlier canvas trials
 
@@ -180,6 +208,8 @@ packages/pageforge/src/
 | --- | --- |
 | Site settings, page cards, navigation, images, imports and release forms | [Site Builder](src/editor/site-builder) |
 | Page canvas, history controls and the preview toolbar | [Page Builder](src/editor/page-builder) |
+| Move, copy or combine sections | [Outline controls](src/editor/page-builder/GroupControls.tsx) and [group edits](src/pages/group-edits.ts) |
+| Row backgrounds, spacing, widths and page headings | [Page and row controls](src/editor/page-builder/RowDesign.tsx), [draft schema](../types/src/page/pageforge/page-draft.ts) and [page renderer](src/editor/preview/PageDocument.tsx) |
 | Section and block inspectors | [Section Builder](src/editor/section-builder) |
 | Drawer tools, section catalog, theme fields and resize handles | [Shared editor controls](src/editor/shared) |
 | Page rendering for owners and visitors | [Preview](src/editor/preview) |
@@ -189,6 +219,8 @@ packages/pageforge/src/
 | Portfolio and Editorial Portfolio starters, selected profile fields and section imports | [Portfolio](src/portfolio) |
 | Draft cloning and site file transfers | [Transfer](src/transfer) |
 | Generic controls such as Drawer, Select and Slider | [UI](../ui/src) |
+
+The [page editor](src/pages/editor.ts) applies a batch of group edits to a copy and validates the whole draft before adding one history entry. Moves preserve placement and section IDs. Duplication assigns fresh IDs to the placement, section and nested content. An invalid target or a page limit violation leaves the original draft intact.
 
 The [edit route](../../apps/my-dev-studio/src/app/studio/sites/%5BsiteId%5D/pages/%5BpageId%5D/page.tsx) opens Page Builder for saved designs. Before the first grouped save, it can open the original editor with `?builder=original`. Both editors receive links and save actions from Studio. Only the modules under `src/editor` import React components.
 
@@ -235,6 +267,7 @@ The [Page Builder board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07f
 | Work | Tickets |
 | --- | --- |
 | Page structure and compatibility | [PFG-108](https://app.notion.com/p/43031f7bdb5681918c44e8d134e28871), [PFG-109](https://app.notion.com/p/43031f7bdb5681eea3d5d70da0b7b524) |
+| Section moves and column merges, row design and page headings | [PFG-110](https://app.notion.com/p/43031f7bdb5681cd9b56d4707997bd67), [PFG-111](https://app.notion.com/p/43031f7bdb5681c78257e042de45ac7c) |
 | Section structure, rendering and shared edits | [PFG-129](https://app.notion.com/p/43131f7bdb5681c78a73f301218117ed), [PFG-133](https://app.notion.com/p/43131f7bdb56813b8ca4c7200086d870), [PFG-134](https://app.notion.com/p/43131f7bdb5681499af1ca0d35fca995), [PFG-135](https://app.notion.com/p/43131f7bdb56816ba281e311a8e63d3c) |
 | Page and section canvas actions | [PFG-113](https://app.notion.com/p/43031f7bdb5681ecbe01ee02b4033c7e), [PFG-137](https://app.notion.com/p/43131f7bdb56816a8467ea9cdb855ee5) |
 | Custom types and reusable copies | [PFG-151](https://app.notion.com/p/43631f7bdb5681d292e0d8cfb37a9056), [PFG-123](https://app.notion.com/p/43031f7bdb568126a737e96d9841096f) |
@@ -256,7 +289,7 @@ All 17 template families have implementation tickets. Start with one complete Se
 
 ## Verify locally
 
-Follow the [page](../../docs/testing/manual-testing.md#pageforge-page-builder) and [section](../../docs/testing/manual-testing.md#pageforge-services-composition) checklists. Start `pnpm storybook` for the [Studio reader fixture](http://localhost:6006/?path=/story/studio-pageforge-page-document--bound-text). The database test uses disposable PostgreSQL with fictional accounts.
+Follow the [page](../../docs/testing/manual-testing.md#pageforge-page-builder), [column and hero](../../docs/testing/manual-testing.md#pageforge-grouped-layout) and [section](../../docs/testing/manual-testing.md#pageforge-services-composition) checklists. Start `pnpm storybook` for the [Studio reader fixture](http://localhost:6006/?path=/story/studio-pageforge-page-document--bound-text). The database test uses disposable PostgreSQL with fictional accounts.
 
 ```sh
 pnpm exec vitest run --project @shared/pageforge --project @shared/types packages/pageforge/src packages/types/src/page/pageforge

@@ -8,6 +8,7 @@ import type {
   PageForgeSettings,
 } from "@shared/types";
 import { getPortfolioCopy, type PageRegionId } from "@shared/types";
+import type { PageForgePageDraft } from "@shared/types/page";
 import { Button } from "@shared/ui/button";
 import { cn } from "@shared/ui/cn";
 import { Footer } from "@shared/ui/footer";
@@ -36,7 +37,7 @@ export type PageForgePageCompositionProps = {
   children?: ReactNode;
 };
 
-const shellWidth = "mx-auto w-full max-w-6xl px-md @min-[40rem]:px-xl";
+export const shellWidth = "mx-auto w-full max-w-6xl px-md @min-[40rem]:px-xl";
 const focusLink =
   "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 const bodyText = "whitespace-pre-wrap wrap-break-word leading-relaxed";
@@ -148,8 +149,12 @@ export function PageForgeSectionView({
   section,
   placement,
   hrefForPage,
+  heroHeading,
+  padding,
 }: {
   assetUrl?: ResolvePage;
+  heroHeading?: boolean;
+  padding?: string;
   mediaPlaceholders?: boolean;
   photos?: GalleryPhotos;
   language?: string;
@@ -158,6 +163,7 @@ export function PageForgeSectionView({
   hrefForPage: ResolvePage;
 }) {
   const headingId = useId();
+  const Heading = heroHeading ? "h1" : "h2";
   const { variant, width, surface } = placement.presentation;
   const body = sectionBody(section, {
     assetUrl,
@@ -189,15 +195,16 @@ export function PageForgeSectionView({
       data-section-width={width}
       header={
         section.heading && (
-          <h2
+          <Heading
             className="wrap-break-word text-2xl font-semibold tracking-tight @min-[40rem]:text-3xl"
             id={headingId}
           >
             {section.heading}
-          </h2>
+          </Heading>
         )
       }
       layout={width}
+      style={{ padding }}
     >
       {body}
     </Section>
@@ -312,9 +319,15 @@ export function PageForgePageFrame({
   hrefForPage,
   embedded,
   title,
+  grouped,
   children,
 }: Omit<PageForgePageCompositionProps, "content" | "assetUrl" | "mediaPlaceholders"> & {
   title: string;
+  grouped?: {
+    body: ReactNode;
+    header: PageForgePageDraft["document"]["header"];
+    heroHeading: boolean;
+  };
 }) {
   const mainId = useId();
   const Content = embedded ? "section" : "main";
@@ -344,11 +357,15 @@ export function PageForgePageFrame({
       >
         Skip to content
       </a>
-      <header className="border-b border-border print:hidden">
+      <header
+        className="min-w-0 border-b border-border print:hidden"
+        data-page-header={grouped && (grouped.header ?? "standard")}
+      >
         <div
           className={cn(
             shellWidth,
-            "flex flex-wrap items-center gap-sm py-md @min-[40rem]:justify-between",
+            "flex flex-wrap items-center gap-sm @min-[40rem]:justify-between",
+            grouped?.header === "compact" ? "py-s" : "py-md",
           )}
         >
           {home ? (
@@ -356,18 +373,18 @@ export function PageForgePageFrame({
               {settings.title}
             </a>
           ) : (
-            <span className="wrap-break-word font-semibold">{settings.title}</span>
+            <span className="min-w-0 wrap-anywhere font-semibold">{settings.title}</span>
           )}
           {navigation.length > 0 && (
-            <nav aria-label="Site">
+            <nav aria-label="Site" className="min-w-0 max-w-full">
               <ul className="flex flex-wrap gap-x-(--spacing-lg) gap-y-(--spacing-sm)">
                 {navigation.map(({ id, href, label }) => (
-                  <li key={id}>
+                  <li className="min-w-0 wrap-anywhere" key={id}>
                     <a
                       aria-current={id === pageId ? "page" : undefined}
                       className={cn(
                         focusLink,
-                        "wrap-break-word underline-offset-4 hover:underline aria-[current=page]:underline",
+                        "wrap-anywhere underline-offset-4 hover:underline aria-[current=page]:underline",
                       )}
                       href={href}
                     >
@@ -382,14 +399,30 @@ export function PageForgePageFrame({
       </header>
       <Content
         aria-label={embedded ? title : undefined}
-        className={cn(shellWidth, "grid gap-xl py-xl @min-[40rem]:py-(--spacing-2xl)")}
+        className={cn(
+          !grouped && shellWidth,
+          "grid min-w-0 gap-xl",
+          !grouped?.heroHeading && "py-xl @min-[40rem]:py-(--spacing-2xl)",
+        )}
         id={mainId}
         tabIndex={-1}
       >
-        <PageHeading className="wrap-break-word text-3xl font-semibold tracking-tight @min-[40rem]:text-4xl">
-          {title}
-        </PageHeading>
-        {children}
+        {!grouped?.heroHeading && (
+          <PageHeading
+            className={cn(
+              grouped && shellWidth,
+              "wrap-anywhere text-3xl font-semibold tracking-tight @min-[40rem]:text-4xl",
+            )}
+          >
+            {title}
+          </PageHeading>
+        )}
+        {grouped?.body}
+        {grouped && children ? (
+          <div className={cn(shellWidth, "grid gap-xl")}>{children}</div>
+        ) : (
+          children
+        )}
       </Content>
       {settings.footer && (
         <Footer

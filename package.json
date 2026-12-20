@@ -90,6 +90,7 @@
     "dev:setup": "dev-tools setup --development",
     "dev:studio": "turbo --filter my-dev-studio dev",
     "figma:check": "figma connect publish --dry-run --config figma.config.json --skip-update-check --exit-on-unreadable-files",
+    "figma:diff": "dev-tools figma-diff",
     "figma:parse": "figma connect parse --config figma.config.json --skip-update-check --exit-on-unreadable-files",
     "figma:preview": "figma connect preview --config figma.config.json --skip-update-check --exit-on-unreadable-files",
     "figma:publish": "figma connect publish --config figma.config.json --skip-update-check --exit-on-unreadable-files",

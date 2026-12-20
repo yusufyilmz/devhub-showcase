@@ -42,6 +42,7 @@ register("agents", "agents/cli", "Generate the repository agent guide");
 register("catalogs", "catalog/cli", "Generate workspace catalogs");
 register("checks", "checks/cli", "List and run the host's check scripts");
 register("clean", "clean/cli", "Remove build output, test artifacts or caches");
+register("figma-diff", "figma-diff/cli", "Compare Figma versions and locate affected components");
 register(
   "kebab-folders",
   "kebab-folders/cli",

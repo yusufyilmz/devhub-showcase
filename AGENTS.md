@@ -64,6 +64,7 @@ For a first run, use `pnpm dev:setup` to create the app's local environment file
 - `pnpm check:agents` — Check AGENTS.md without writing
 - `pnpm check:quick` — Check lint, complexity and package exports
 - `pnpm dev:studio` — Start MyDevStudio on port 3001
+- `pnpm figma:diff` — For published Figma comparisons or syncs into code, use [Design Director](.agents/skills/design-director/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)
 - `pnpm generate:artifacts` — Regenerate package catalogs and this guide
 - `pnpm generate:catalogs` — Regenerate package catalogs
 - `pnpm health` — Run maintenance checks and save the report

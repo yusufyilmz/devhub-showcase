@@ -42,10 +42,10 @@ const group = z
     gap: spacing.optional(),
     id,
     leftPercent: z.number().min(1).max(99).optional(),
-    minHeight: canvasHeight,
+    minHeight: canvasHeight.or(z.enum(["half", "full"])),
     pinSlotId: id.optional(),
     slots: z.array(slot).min(1).max(2),
-    surface: z.enum(["plain", "tinted", "muted"]).optional(),
+    surface: z.enum(["plain", "tinted", "muted", "gradient"]).optional(),
     theme: theme.optional(),
     width: z.enum(placementWidths).optional(),
   })
@@ -67,6 +67,8 @@ const group = z
 const draft = z.strictObject({
   document: z.strictObject({
     groups: z.array(group).max(limit),
+    header: z.enum(["standard", "compact"]).optional(),
+    heading: z.enum(["page", "hero"]).optional(),
     pageType: pageForgeBuilderTypeSchema
       .refine(
         (tag) => tag.source === "custom" || pageKinds.some((kind) => kind === tag.key),

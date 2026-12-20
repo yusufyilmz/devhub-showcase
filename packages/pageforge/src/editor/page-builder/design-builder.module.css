@@ -53,6 +53,12 @@
   gap: 1rem;
   min-width: 0;
 }
+.workspace [data-outline] [data-drop="before"] {
+  box-shadow: 0 -2px var(--primary);
+}
+.workspace [data-outline] [data-drop="end"] {
+  outline: 2px solid var(--primary);
+}
 .workspace h2 {
   display: flex;
   gap: 0.55rem;

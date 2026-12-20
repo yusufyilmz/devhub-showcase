@@ -4,6 +4,8 @@
 
 ## Background
 
+For an image behind several sections, set the [row background in Page Builder](../README.md#build-a-full-width-hero). The row stores the site image in `backgroundAssetId`. Muted, tinted and gradient surfaces become translucent over that image. A transparent section inherits the text colors of the surface underneath. Its content can stay at reading width while the row fills the page.
+
 The [composition renderer](../src/editor/preview/ComposedSection.tsx) sends decoration to SectionBackground. A section without decoration stays transparent and static. The foreground Cover has its own image, crop, alternative text and visibility. Hiding decoration leaves the Cover and readable content in place.
 
 | [Shared Background](../../ui/src/layout/background/types.ts) | Saved under `document.background` |

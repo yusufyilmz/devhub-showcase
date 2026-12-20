@@ -7,21 +7,15 @@ import type {
   PageForgeSectionTheme,
 } from "@shared/types/page";
 
-import {
-  availableSides,
-  insertBlock,
-  locate,
-  removeBlock,
-  type Side,
-} from "../sections/block-layout";
+import { availableSides, insertBlock, locate, removeBlock } from "../sections/block-layout";
 import { createSection } from "../sections/documents";
 import { createHistory, recordChange, redo, undo } from "../sections/history";
 import { createSectionPreset } from "../sections/presets";
+import { applyGroupEdits, type InsertTarget, previewCollapse } from "./group-edits";
 import { themeInheritance } from "./theme-inheritance";
 
 type Page = PageForgePageDraft;
 type Section = Page["sections"][number];
-type Target = { row: number; side: Side } | { row: number; side: "inside"; slot: number };
 const id = () => crypto.randomUUID();
 
 export function groupOriginal({ document, sections }: PageForgeDraft): Page {
@@ -50,6 +44,7 @@ export function groupOriginal({ document, sections }: PageForgeDraft): Page {
 }
 
 export function removeSection(page: Page, key: string) {
+  if (!placementFor(page, key)) throw new RangeError("The section is no longer on this page");
   page.sections = page.sections.filter((s) => s.id !== key);
   for (const row of page.document.groups) {
     const slot = row.slots.find((col) => col.placements.some((p) => p.sectionId === key));
@@ -72,7 +67,9 @@ export function placementFor(page: Page, sectionId: string) {
 }
 
 export function updateSection(page: Page, section: Section, theme?: PageForgeSectionTheme) {
-  page.sections[page.sections.findIndex((item) => item.id === section.id)] = section;
+  const index = page.sections.findIndex((item) => item.id === section.id);
+  if (index < 0) throw new RangeError("The section is no longer on this page");
+  page.sections[index] = section;
   const placement = placementFor(page, section.id);
   if (placement && section.document.kind !== "composition") placement.presentation.theme = theme;
 }
@@ -94,37 +91,17 @@ export function createStarterSection(
   return section;
 }
 
-export function insertPageSection(d: Page, section: PageForgeSectionDraft, position?: Target) {
-  d.sections.push(section);
-  const slot = {
-    id: id(),
-    placements: [
-      {
-        id: id(),
-        presentation: {
-          surface: "plain",
-          variant: "composition",
-          width: "contained",
-        } as const,
-        sectionId: section.id,
-        visible: true,
-      },
-    ],
-  };
-  const rows = d.document.groups;
-  if (position?.side === "inside") {
-    rows[position.row]?.slots[position.slot]?.placements.push(...slot.placements);
-  } else if (position && (position.side === "left" || position.side === "right")) {
-    rows[position.row]?.slots.splice(position.side === "left" ? 0 : 1, 0, slot);
-  } else
-    rows.splice(position ? position.row + Number(position.side === "below") : rows.length, 0, {
-      id: id(),
-      slots: [slot],
-    });
+export function insertPageSection(
+  page: Page,
+  section: PageForgeSectionDraft,
+  target?: InsertTarget,
+) {
+  Object.assign(page, applyGroupEdits(page, [{ section, target, type: "insertSection" }]));
 }
 
 /** Default draft operations for a Page Builder host. No navigation or persistence. */
 export const pageEditor = {
+  applyGroupEdits,
   blocks: {
     insertBlock,
     locate,
@@ -139,6 +116,7 @@ export const pageEditor = {
   groupOriginal,
   insertPageSection,
   placementFor,
+  previewCollapse,
   recordChange,
   redo,
   removeSection,

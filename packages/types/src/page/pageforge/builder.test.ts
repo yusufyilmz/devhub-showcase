@@ -39,6 +39,50 @@ const page = {
 };
 
 describe("PageForge builder records", () => {
+  it("round-trips optional hero layouts without allowing arbitrary CSS or changing older pages", () => {
+    const record = (
+      height: unknown,
+      surface = "gradient",
+      heading = "hero",
+      header = "compact",
+    ) => ({
+      kind: "page",
+      page: {
+        ...page,
+        document: {
+          ...page.document,
+          groups: [
+            {
+              id,
+              minHeight: height,
+              slots: [{ id: group.id, placements: [] }],
+              surface,
+              width: "bleed",
+            },
+          ],
+          header,
+          heading,
+        },
+      },
+      schemaVersion: 1,
+    });
+    const older = { kind: "page", page, schemaVersion: 1 };
+    for (const value of [
+      older,
+      record("half"),
+      record("full"),
+      record(480, "plain", "page", "standard"),
+    ])
+      expect(pageForgeBuilderRecordSchema.parse(JSON.parse(JSON.stringify(value)))).toEqual(value);
+    for (const invalid of [
+      record("75vh"),
+      record(500, "url(x)"),
+      record(500, "plain", "none"),
+      record("full", "muted", "hero", "fixed"),
+    ])
+      expect(pageForgeBuilderRecordSchema.safeParse(invalid).success).toBe(false);
+  });
+
   it("binds a card title independently and only to a collection title", () => {
     const record = (source: unknown) => ({
       kind: "section-template",

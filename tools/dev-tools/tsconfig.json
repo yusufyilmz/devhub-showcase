@@ -29,6 +29,7 @@
   "include": [
     "./cli*.ts",
     "./agents/**/*.ts",
+    "./figma-diff/**/*.ts",
     "./lookup/**/*.ts",
     "./generators/**/*.ts",
     "./catalog/**/*.ts",
