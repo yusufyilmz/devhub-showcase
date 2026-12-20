@@ -20,7 +20,7 @@ Import `@mydevstudio/ui/foundation.css` once for Tailwind, tokens, shared styles
 
 ## Component index
 
-Add one row to [catalog.guide.md](catalog.guide.md) per public component in the same change as its export. Group rows by category and sort by component name within each category. Use the same display names in the catalog and Storybook. See the [UI conventions](../../docs/conventions.md#packagesui--reusable-interface) for folder layout, exports, and stories.
+Add one row to [catalog.guide.md](catalog.guide.md) per public component in the same change as its export. Group rows by category and sort by component name within each category. Use the same display names in the catalog and Storybook. See the [UI conventions](../../docs/conventions.md#sharedui--reusable-interface) for folder layout, exports, and stories.
 
 See the [Figma family register](docs/figma/ui-migration-register.csv) for master IDs and review gaps. The catalog uses the [build index](docs/storybook.md#register-and-id-verification). To open those exact URLs locally, run `pnpm --filter storybook-app exec storybook dev -p 6006`. The combined library can assign different IDs to stories with automatic titles.
 
