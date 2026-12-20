@@ -19,3 +19,10 @@ targetRules = ["generic-api-key"]
 paths = [
   '''^public-packages/devtools/mydevstudio/configs/ui-effects/figma-snapshot\.json$''',
 ]
+
+# The linkedin-client-id rule reads any 14-character word after "linkedIn...:" as an ID.
+# LinkedInAlerts is a TypeScript type name, not a credential.
+[[allowlists]]
+description = "LinkedInAlerts type name"
+targetRules = ["linkedin-client-id"]
+regexes = ['''^LinkedInAlerts$''']
