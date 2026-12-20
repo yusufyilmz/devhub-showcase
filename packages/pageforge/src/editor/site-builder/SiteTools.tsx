@@ -69,8 +69,15 @@ export function SiteTools({
   images?: ReactNode;
   more: ReactNode;
 }) {
-  const [theme, write] = useState(initial);
-  const [savedTheme, setSavedTheme] = useState(initial);
+  const [draft, write] = useState<PageForgeSectionTheme>();
+  // A comparison saves without navigation. A refreshed settings response supplies
+  // the next comparison baseline, independently of any local changes in the dock.
+  const [applied, setApplied] = useState<{
+    source: PageForgeSectionTheme;
+    theme: PageForgeSectionTheme;
+  }>();
+  const savedTheme = applied?.source === initial ? applied.theme : initial;
+  const theme = draft ?? savedTheme;
   const [ready, setReady] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null);
   const [selected, setSelected] = useState<string>();
@@ -137,8 +144,8 @@ export function SiteTools({
               save={saveTheme}
               theme={theme}
               write={(next) => {
-                write(next);
-                setSavedTheme(next);
+                write(undefined);
+                setApplied({ source: initial, theme: next });
               }}
             />
           )}

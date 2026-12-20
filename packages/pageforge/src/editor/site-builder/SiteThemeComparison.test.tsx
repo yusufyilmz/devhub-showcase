@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SiteThemeComparison } from "./SiteThemeComparison";
+import { SiteTools } from "./SiteTools";
 
 const initial = { brand: "burgundy", mode: "system", theme: "winter" } as const;
 
@@ -12,6 +13,45 @@ function click(name: string) {
 
 describe("site theme comparison", () => {
   afterEach(cleanup);
+
+  it("uses refreshed settings for the next comparison and remembers successful applies", async () => {
+    const save = vi.fn().mockResolvedValue("saved");
+    const tools = (brand: "burgundy" | "copper") => (
+      <SiteTools
+        add={null}
+        archived={null}
+        initial={{ ...initial, brand }}
+        more={null}
+        pages={[]}
+        saveTheme={save}
+        settings={null}
+      >
+        <div />
+      </SiteTools>
+    );
+    const view = render(tools("burgundy"));
+    view.rerender(tools("copper"));
+    click("Theme");
+    click("Compare site themes");
+    click("Riviera");
+    click("Apply to draft");
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: "Compare site themes" })).toBeNull(),
+    );
+    expect(save).toHaveBeenLastCalledWith(
+      { brand: "copper", theme: "winter" },
+      { brand: "copper", theme: "riviera" },
+    );
+    click("Compare site themes");
+    click("Kiln");
+    click("Apply to draft");
+    await waitFor(() =>
+      expect(save).toHaveBeenLastCalledWith(
+        { brand: "copper", theme: "riviera" },
+        { brand: "copper", theme: "kiln" },
+      ),
+    );
+  });
 
   it("inspects one Forma fixture in different themes, modes and devices without leaking its selection", () => {
     const write = vi.fn();
