@@ -12,7 +12,9 @@ import {
   studioUrl,
   test,
 } from "../fixtures";
+import { ownerHandoff } from "./owner-handoff";
 
+const enabled = { enabled: true, origin: portfolioUrl };
 const snapshots = ["", "/cv.pdf", "/share.png", "/icon.svg"];
 const direct = { maxRedirects: 0 };
 const builderOff = "http://localhost:3103";
@@ -158,17 +160,24 @@ test.describe("Studio access and fallback", () => {
     const edit = page.getByRole("link", { name: "Edit my CV" });
     await expect(edit).toHaveAttribute("href", path);
 
-    // Rehearse the optional handoff in a second tab only. Do not alter the
-    // real Studio page or derive a destination from browser-supplied data.
+    // The test adapter reads only the Studio session. Leave the existing page intact.
+    const cookies = await context.cookies(studioUrl);
+    const fallback = { studio: studioUrl + path };
+    expect(await ownerHandoff(cookies)).toEqual(fallback);
+    expect(await ownerHandoff(cookies, { enabled: true })).toEqual(fallback);
+    const links = await ownerHandoff(cookies, enabled);
+    expect(links).toEqual({ ...fallback, portfolio: `${portfolioUrl}/start` });
+    if (!links?.portfolio) throw new Error("Missing optional fixture destination");
     const handoff = await context.newPage();
-    await handoff.goto(`${portfolioUrl}/start`);
+    await handoff.goto(links.portfolio);
     await expect(handoff).toHaveURL(/^http:\/\/127\.0\.0\.1:3102\/login(?:\?|$)/);
     await signInAs(context, owner);
-    await handoff.goto(`${portfolioUrl}/start`);
+    await handoff.goto(links.portfolio);
     await expect(handoff).toHaveURL(portfolioUrl + path);
     await handoff.close();
 
     await context.route(`${portfolioUrl}/**`, (route) => route.abort("connectionrefused"));
+    expect(await ownerHandoff(cookies, { ...enabled, enabled: false })).toEqual(fallback);
     await edit.click();
     await expect(page).toHaveURL(studioUrl + path);
     const editButton = page.getByRole("button", { exact: true, name: "Edit" });
@@ -195,6 +204,7 @@ test.describe("Studio access and fallback", () => {
     await signInAs(context, owner, studioUrl);
     expect((await context.request.get(management, direct)).status()).toBe(404);
     await signInAs(context, manager, studioUrl);
+    expect(await ownerHandoff(await context.cookies(studioUrl), enabled)).toBeNull();
     await expect(await context.request.get(management, direct)).toBeOK();
     const result = await context.request.get(`${management}/${owner.profileId}`, direct);
     expect(result.status()).toBe(404);

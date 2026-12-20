@@ -41,6 +41,7 @@ export default defineConfig({
   reporter: "list",
   testDir: "./uitests",
   testIgnore: together ? [] : ["**/compatibility/**", "**/integration/**"],
+  testMatch: "**/*.spec.ts",
   timeout: 60_000,
   use: { baseURL: fixtureEnv.MYDEVPORTFOLIO_ORIGIN, screenshot: "only-on-failure" },
   webServer: [

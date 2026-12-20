@@ -41,11 +41,16 @@ The [domain proxy](../../apps/my-dev-studio/src/proxy.ts) rewrites a verified ac
 
 ## Rehearsal and rollback
 
-Studio's editor link stays unchanged. The [compatibility suite](../../apps/mydevportfolio/uitests/compatibility/studio.spec.ts) rehearses an optional handoff in a separate tab at MyDevPortfolio's fixed `/start` URL. No production switch or Studio link is installed. If the editor is unavailable or unconfigured, use the original Studio link directly. Reopen the last saved revision, save privately and check that visitors still see the previous publication.
+Studio's editor link stays unchanged. The [handoff adapter](../../apps/mydevportfolio/uitests/compatibility/owner-handoff.ts) runs only in the test harness. No production switch or additional Studio link is installed.
+
+1. Run the unit test below without starting either app. The adapter verifies the Studio fixture session and reads only the confirmed user's primary profile. It returns the existing Studio editor URL by default. A management assignment alone grants no handoff.
+2. Run the [compatibility suite](../../apps/mydevportfolio/uitests/compatibility/studio.spec.ts). It opts in with `enabled: true` and the exact fixture origin. The anonymous probe must redirect from [Start](http://127.0.0.1:3102/start) to the same host's login. Missing configuration, an unexpected redirect or an outage leaves only Studio available. The adapter never forwards the Studio session or any profile data.
+3. Check that the second tab requires its own login, then opens the same owner's saved draft. The test disables the option again, blocks browser access to MyDevPortfolio and clicks Studio's original editor link. Saving privately should leave the published page unchanged.
 
 Build both fixture apps, then run the checks from the repository root.
 
 ```sh
+pnpm exec vitest run --project mydevportfolio apps/mydevportfolio/uitests/compatibility/owner-handoff.test.ts
 pnpm --filter my-dev-studio build:e2e
 pnpm --filter mydevportfolio build:e2e
 MYDEVPORTFOLIO_COMPAT=1 pnpm --filter mydevportfolio exec playwright test compatibility
