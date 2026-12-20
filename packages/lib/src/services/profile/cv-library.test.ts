@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createCvVariant, profile } from "@internal/types";
+import type { SupabaseDbClient } from "@internal/types/supabase";
 import { AuthAccessError } from "@mydevstudio/services/auth";
 
 const mocks = vi.hoisted(() => ({
@@ -17,14 +18,15 @@ vi.mock("@mydevstudio/services/auth", async (importOriginal) => ({
   requireConfirmedUser: mocks.requireConfirmedUser,
 }));
 
-import { loadCvLibrary, saveCvLibrary } from "./cv-library";
+import { loadCvLibrary, readCvVariant, saveCvLibrary } from "./cv-library";
+import { bindProfileWorkspace } from "./workspace-client";
 
 const owner = { id: "owner-1" };
 
 type Terminal = { data: unknown; error: unknown };
 
 // Records every builder call so tests can assert on the owner filter and revision guard.
-function storage(result: Terminal) {
+function storage(result: Terminal, client = mocks.client) {
   const calls: { method: string; args: unknown[] }[] = [];
   const builder: Record<string, unknown> = {};
   for (const method of ["select", "eq", "insert", "update"]) {
@@ -35,7 +37,7 @@ function storage(result: Terminal) {
   }
   builder.maybeSingle = async () => result;
   builder.single = async () => result;
-  mocks.client.from.mockReturnValue(builder);
+  client.from.mockReturnValue(builder);
   return calls;
 }
 
@@ -43,6 +45,41 @@ describe("CV version library service", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.requireConfirmedUser.mockResolvedValue(owner);
+  });
+
+  it("uses the supplied workspace session for every CV operation without consulting Studio", async () => {
+    const version = createCvVariant(profile, 1, "Saved version");
+    const stored = { revision: 3, variants: [version] };
+    const app = { from: vi.fn() };
+    const calls = storage({ data: stored, error: null }, app);
+    const client = app as unknown as SupabaseDbClient;
+    const workspace = bindProfileWorkspace({ readProfile: async () => null }, client);
+
+    await expect(loadCvLibrary(workspace)).resolves.toEqual({ ...stored, ok: true });
+    await expect(readCvVariant(version.id, workspace)).resolves.toEqual({
+      revision: 3,
+      variant: version,
+    });
+    await expect(saveCvLibrary({ ...stored, revision: 2 }, workspace)).resolves.toEqual({
+      ...stored,
+      ok: true,
+    });
+
+    expect(mocks.client.from).not.toHaveBeenCalled();
+    expect(mocks.requireConfirmedUser).toHaveBeenCalledWith(client);
+    expect(
+      calls.filter(({ method, args }) => method === "eq" && args[0] === "owner_id"),
+    ).toHaveLength(3);
+  });
+
+  it("never falls back to Studio for an unbound workspace", async () => {
+    const invalid = { readProfile: async () => null };
+    await expect(loadCvLibrary(invalid)).resolves.toMatchObject({ ok: false });
+    await expect(saveCvLibrary({ revision: 0, variants: [] }, invalid)).resolves.toMatchObject({
+      ok: false,
+    });
+    await expect(readCvVariant("missing", invalid)).rejects.toThrow();
+    expect(mocks.client.from).not.toHaveBeenCalled();
   });
 
   it("returns an empty library at revision 0 when nothing is saved", async () => {

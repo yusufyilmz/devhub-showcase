@@ -11,6 +11,9 @@ export type PublicationStatus = {
   } | null;
 };
 export type PublicationProps = {
+  /** Validated public origin for a separate authoring host. Defaults to same-origin links. */
+  publicOrigin?: string;
+  confirmWithdrawal?: () => boolean;
   profile: PortfolioProfile;
   revision: number;
   dirty: boolean;

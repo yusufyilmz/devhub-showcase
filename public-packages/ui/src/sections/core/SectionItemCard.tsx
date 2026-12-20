@@ -1,5 +1,7 @@
 "use client";
 
+import "./section-views.css";
+
 import { ChevronDown } from "lucide-react";
 
 import { Card } from "../../cards/card";
