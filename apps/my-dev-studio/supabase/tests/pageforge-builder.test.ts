@@ -6,11 +6,11 @@ import { describe, expect, it } from "vitest";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { createStartingLayout } from "@internal/pageforge/pages";
 import { PageDocument } from "@internal/pageforge/preview";
 import {
   acceptSectionProposal,
   applySectionCommands,
-  copySection,
   createHistory,
   createSectionCatalog,
   createSectionPreset,
@@ -35,6 +35,12 @@ import {
   pageForgeReviewSchema,
   pageForgeSettingsSchema,
 } from "@internal/types/page";
+
+import {
+  editCatalogCopy,
+  mediaPortfolio,
+  showroom,
+} from "../../uitests/e2e/support/pageforge-references";
 
 const owner = "10000000-0000-4000-8000-000000000001";
 const other = "10000000-0000-4000-8000-000000000002";
@@ -65,7 +71,9 @@ const draft = {
   schemaVersion: 1,
 };
 
-async function seed(db: PGlite) {
+const audienceMigration = "20261220210000_pageforge_page_audience.sql";
+
+async function seed(db: PGlite, beforeAudience = false) {
   await db.exec(`
     create schema auth; create schema private; create role anon; create role authenticated; create role service_role;
     grant usage on schema auth to authenticated;
@@ -85,7 +93,10 @@ async function seed(db: PGlite) {
         /_(reserved_handles|handle_claims|handle_path_integrity).sql$/.test(f),
     )
     .sort();
-  for (const file of files) await db.exec(await readFile(new URL(file, folder), "utf8"));
+  for (const file of files) {
+    if (beforeAudience && file >= audienceMigration) break;
+    await db.exec(await readFile(new URL(file, folder), "utf8"));
+  }
   await db.exec(`
    insert into auth.users values ('${owner}'), ('${other}');
    insert into public.sites (id,owner_id,settings) values ('${site}','${owner}','{"schemaVersion":1,"title":"Test","theme":"light","homePageId":null,"navigation":[]}');
@@ -98,6 +109,296 @@ async function seed(db: PGlite) {
 }
 
 describe("Private builder storage", () => {
+  it("versions site-owned definitions independently and excludes archived or stale records", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const initial = { kind: "section-template", name: "Case study", schemaVersion: 1, section };
+      const manage = async (
+        target: string,
+        version: number,
+        payload: unknown,
+        kind = initial.kind,
+      ) =>
+        (
+          await db.query<{ revision: number }>(
+            "select public.pageforge_manage_definition($1,$2,$3,$4,$5,$6) as revision",
+            [site, page, target, kind, version, payload],
+          )
+        ).rows[0]?.revision;
+      const list = async () =>
+        (
+          await db.query<{
+            presets: { id: string; definitionId: string; name: string; revision: number }[];
+          }>("select public.pageforge_list_presets($1) as presets", [site])
+        ).rows[0]!.presets;
+      const key = id(92);
+      await expect(manage(key, 0, { ...initial, name: "   " })).rejects.toMatchObject({
+        code: "22023",
+      });
+      await expect(manage(key, 0, initial)).resolves.toBe(1);
+      const first = (await list())[0]!;
+      expect(first.definitionId).not.toBe(key);
+      expect(first.definitionId).toBeTruthy();
+      await expect(manage(id(93), 0, { ...initial, name: " CASE   STUDY " })).rejects.toMatchObject(
+        { code: "23505" },
+      );
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      expect(await list()).toEqual([]);
+      await expect(manage(key, 1, initial)).rejects.toMatchObject({ code: "P0002" });
+      await expect(manage(key, 1, null)).rejects.toMatchObject({ code: "P0002" });
+      await db.exec(`set request.jwt.claim.sub='${owner}'`);
+      await expect(manage(key, 1, { ...initial, name: "Research" })).resolves.toBe(2);
+      expect((await list())[0]).toMatchObject({
+        definitionId: first.definitionId,
+        id: key,
+        name: "Research",
+        revision: 2,
+      });
+      await expect(manage(key, 1, initial)).rejects.toMatchObject({ code: "40001" });
+      await expect(manage(key, 1, null)).rejects.toMatchObject({ code: "40001" });
+      await expect(manage(key, 2, null)).resolves.toBe(3);
+      expect(await list()).toEqual([]);
+      await expect(manage(key, 3, initial)).rejects.toMatchObject({ code: "40001" });
+      await expect(
+        db.query("select public.pageforge_save_builder_record($1,$2,3,null,$3)", [
+          site,
+          key,
+          initial,
+        ]),
+      ).rejects.toMatchObject({ code: "40001" });
+      const template = { ...draft, kind: "page-template", name: "Research" };
+      await expect(manage(id(94), 0, template, "page-template")).resolves.toBe(1);
+      expect((await list())[0]).toMatchObject({ kind: "page-template", sourcePageId: page });
+      await expect(
+        manage(
+          id(94),
+          1,
+          {
+            ...template,
+            page: {
+              ...draft.page,
+              document: { ...draft.page.document, groups: [{ ...row, slots: [] }] },
+            },
+          },
+          "page-template",
+        ),
+      ).rejects.toMatchObject({ code: "22023" });
+    } finally {
+      await db.close();
+    }
+  });
+
+  it("lists only the owner’s private section and group preset metadata", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const record = { kind: "group-template", name: "Services", schemaVersion: 1, section };
+      await db.query("select public.pageforge_save_builder_record($1,$2,0,null,$3)", [
+        site,
+        id(91),
+        record,
+      ]);
+      const list = async () =>
+        (await db.query("select public.pageforge_list_presets($1) as presets", [site])).rows;
+      expect(await list()).toEqual([
+        { presets: [{ id: id(91), kind: "group-template", name: "Services", revision: 1 }] },
+      ]);
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      expect(await list()).toEqual([{ presets: [] }]);
+    } finally {
+      await db.close();
+    }
+  });
+
+  it("duplicates the latest grouped draft once with independent IDs, self-links and layout", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const original = {
+        ...draft,
+        page: {
+          document: {
+            ...draft.page.document,
+            groups: [
+              {
+                ...row,
+                leftPercent: 35,
+                pinSlotId: id(6),
+                slots: [...row.slots, { id: id(8), placements: [] }],
+              },
+            ],
+          },
+          sections: [
+            {
+              ...section,
+              document: {
+                ...section.document,
+                content: [{ ...group, children: [{ body: id(2), id: id(2), kind: "text" }] }],
+                header: {
+                  actions: [
+                    {
+                      destination: { pageId: page, type: "page" },
+                      id: id(9),
+                      kind: "button",
+                      label: "Self",
+                    },
+                    {
+                      destination: { nodeId: id(2), type: "node" },
+                      id: id(10),
+                      kind: "button",
+                      label: "Go",
+                    },
+                  ],
+                },
+              },
+            },
+          ],
+        },
+      };
+      const save = (record: unknown, revision: number) =>
+        db.query("select public.pageforge_save_builder_record($1,$2,$3,1,$4)", [
+          site,
+          page,
+          revision,
+          record,
+        ]);
+      await save(original, 0);
+      const duplicate = (key = id(71), title = "Independent", slug = "independent") =>
+        db.query<{ copy: string }>(
+          "select public.pageforge_allocate($1,'duplicate-page',$2) as copy",
+          [key, { page, site, slug, title }],
+        );
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      await expect(duplicate()).rejects.toMatchObject({ code: "P0002" });
+      await db.exec(`set request.jwt.claim.sub='${owner}'`);
+      const result = await duplicate();
+      const target = result.rows[0]!.copy;
+      await expect(duplicate(id(71), "Changed")).rejects.toMatchObject({ code: "23505" });
+      const readCopy = async () => {
+        const { rows } = await db.query<{ saved: unknown }>(
+          "select public.pageforge_read_builder_record($1,$2,'page') as saved",
+          [site, target],
+        );
+        const snapshot = pageForgeBuilderSnapshotSchema.parse(rows[0]?.saved);
+        if (snapshot.record.kind !== "page") throw new Error("Missing page");
+        return snapshot.record.page;
+      };
+      const copied = await readCopy();
+      const copiedRow = copied.document.groups[0]!;
+      const copiedSection = copied.sections[0]!;
+      const doc = copiedSection.document;
+      if (doc.kind !== "composition" || doc.content[0]?.kind !== "group")
+        throw new Error("Missing composition");
+      const child = doc.content[0].children[0]!;
+      expect(copied.document.title).toBe("Independent");
+      expect(copiedRow.leftPercent).toBe(35);
+      expect(copiedRow.pinSlotId).toBe(copiedRow.slots[0]?.id);
+      expect(copiedRow.slots[0]?.placements[0]).toMatchObject({
+        sectionId: copiedSection.id,
+        visible: false,
+      });
+      expect(doc.header?.actions).toMatchObject([
+        { destination: { pageId: target } },
+        { destination: { nodeId: child.id } },
+      ]);
+      expect(child).toMatchObject({ body: id(2) });
+      for (const identity of [1, 2, 3, 4, 5, 6, 8, 9, 10])
+        expect(JSON.stringify(copied)).not.toContain(`"id":"${id(identity)}"`);
+      await save(draft, 1);
+      expect(await readCopy()).toEqual(copied);
+      expect((await duplicate()).rows).toEqual(result.rows);
+      // The collection is authorized for the original page only. Failed copies must roll back.
+      await expect(duplicate(id(73), "Unavailable", "unavailable")).rejects.toMatchObject({
+        code: "22023",
+      });
+      expect((await db.query("select id from public.site_pages")).rows).toHaveLength(2);
+    } finally {
+      await db.close();
+    }
+  });
+
+  it("allocates a page and its layout atomically and replays only the same selection", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const { selection, design } = createStartingLayout("Work", {
+        layout: "split",
+        sections: ["Hero", "Service list", "Contact"],
+      });
+      const input = { selection, site, slug: "work", title: "Work" };
+      const allocate = (payload: unknown, params: unknown = input) =>
+        db.query<{ result: string }>(
+          "select public.pageforge_allocate($1, 'titled-design', $2, $3) as result",
+          [id(53), params, payload],
+        );
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      await expect(allocate(design)).rejects.toThrow();
+      await db.exec(`set request.jwt.claim.sub='${owner}'`);
+      await expect(allocate({})).rejects.toMatchObject({ code: "22023" });
+      expect((await db.query("select id from public.site_pages")).rows).toEqual([{ id: page }]);
+      await expect(
+        allocate(design, { ...input, exactSlug: true, slug: "about" }),
+      ).rejects.toMatchObject({ code: "PFG03" });
+      const custom = (slug: string) =>
+        db.query<{ result: string }>(
+          "select public.pageforge_allocate($1, 'titled-path', $2) as result",
+          [id(55), { site, slug, title: "Journal" }],
+        );
+      await expect(custom("about")).rejects.toMatchObject({ code: "PFG03" });
+      const blank = await custom("journal-entry");
+      expect((await custom("journal-entry")).rows).toEqual(blank.rows);
+      expect(
+        (await db.query("select slug from public.site_pages where id=$1", [blank.rows[0]?.result]))
+          .rows,
+      ).toEqual([{ slug: "journal-entry" }]);
+      const result = await allocate(design);
+      const savedId = result.rows[0]?.result;
+      expect((await allocate(design)).rows).toEqual(result.rows);
+      await expect(
+        allocate(design, { ...input, selection: { layout: "cover", sections: [] } }),
+      ).rejects.toMatchObject({ code: "23505" });
+      const saved = await db.query(
+        "select public.pageforge_read_builder_record($1,$2,'page') as saved",
+        [site, savedId],
+      );
+      expect(saved.rows[0]).toMatchObject({
+        saved: {
+          basePageRevision: 1,
+          record: { page: JSON.parse(JSON.stringify(design)) },
+          revision: 1,
+        },
+      });
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      const first = {
+        selection,
+        settings: {
+          homePageId: null,
+          language: "en",
+          navigation: [],
+          schemaVersion: 1,
+          theme: "system",
+          title: "Work",
+        },
+        slug: "work",
+        title: "Work",
+      };
+      const create = (payload: unknown) =>
+        db.query<{ result: string }>(
+          "select public.pageforge_allocate($1, 'first-design', $2, $3) as result",
+          [id(54), first, payload],
+        );
+      await expect(create({})).rejects.toMatchObject({ code: "22023" });
+      expect((await db.query("select id from public.sites")).rows).toEqual([]);
+      const homepage = (await create(design)).rows[0]?.result;
+      expect(
+        (await db.query("select handle,settings->>'homePageId' as home from public.sites")).rows,
+      ).toEqual([{ handle: null, home: homepage }]);
+    } finally {
+      await db.close();
+    }
+  });
+
   it("only lets the owner apply the reviewed page revision", async () => {
     const db = new PGlite();
     try {
@@ -644,8 +945,8 @@ describe("Private builder storage", () => {
   }, 30000);
 });
 
-async function releaseActions(db: PGlite) {
-  await seed(db);
+async function releaseActions(db: PGlite, beforeAudience = false) {
+  await seed(db, beforeAudience);
   await db.exec(
     `reset role; update public.sites set handle='olive-example',settings=jsonb_set(settings,'{homePageId}',to_jsonb('${page}'::text)); set role authenticated`,
   );
@@ -692,8 +993,416 @@ async function releaseActions(db: PGlite) {
     );
     return pageForgeBuilderSnapshotSchema.nullable().parse(saved.rows[0]?.snapshot);
   };
-  return { change, guest, readDraft, review, reviewDraft, save };
+  const setAudience = async (target: string, value: string, token?: string) =>
+    db.query("select public.pageforge_set_page_audience($1,$2,$3,$4)", [
+      site,
+      target,
+      value,
+      token ?? (await review()),
+    ]);
+  if (!beforeAudience) await setAudience(page, "public");
+  return { change, guest, readDraft, review, reviewDraft, save, setAudience };
 }
+
+const motionPng =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+// An ISO base media file header is sufficient for the storage boundary test.
+const motionVideo = Buffer.from("000000186674797069736f6d0000020069736f6d6d703432", "hex").toString(
+  "base64",
+);
+
+function motionAsset(db: PGlite) {
+  const upload = async (request: string, video = motionVideo, label = "Garden") =>
+    (
+      await db.query<{ asset: string }>(
+        "select public.pageforge_upload_motion($1,$2,$3,$4,$5) asset",
+        [site, label, motionPng, video, request],
+      )
+    ).rows[0]!.asset;
+  const readDraft = async (asset: string) =>
+    (
+      await db.query<{ video: string | null }>(
+        "select public.pageforge_read_draft_motion($1,$2) video",
+        [site, asset],
+      )
+    ).rows[0]?.video;
+  const readPublic = async (asset: string) => {
+    await db.exec("set role anon; set request.jwt.claim.sub=''");
+    try {
+      return (
+        await db.query(
+          "select public.pageforge_read_public_motion('olive-example',$1) video, public.pageforge_read_public_asset('olive-example',$1) poster",
+          [asset],
+        )
+      ).rows[0];
+    } finally {
+      await db.exec(`set role authenticated; set request.jwt.claim.sub='${owner}'`);
+    }
+  };
+  return { readDraft, readPublic, upload };
+}
+
+describe("Motion backgrounds", () => {
+  it("allocates a single owner-scoped pair and rejects replay conflicts, oversized clips and converting a still", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const { upload, readDraft } = motionAsset(db);
+      const request = id(801);
+      await expect(upload(request, motionPng)).rejects.toMatchObject({ code: "22023" });
+      const oversized = Buffer.alloc(2 * 1024 * 1024 + 1);
+      Buffer.from(motionVideo, "base64").copy(oversized);
+      await expect(upload(request, oversized.toString("base64"))).rejects.toMatchObject({
+        code: "22023",
+      });
+      const poster = await upload(request);
+      expect(await upload(request)).toBe(poster);
+      const changed = Buffer.from(motionVideo, "base64");
+      changed[14] = 3;
+      await expect(upload(request, changed.toString("base64"))).rejects.toMatchObject({
+        code: "23505",
+      });
+      await expect(upload(request, motionVideo, "Another")).rejects.toMatchObject({
+        code: "23505",
+      });
+      expect(await readDraft(poster)).toBe(motionVideo);
+      expect(
+        (await db.query("select public.pageforge_list_assets($1) assets", [site])).rows[0],
+      ).toMatchObject({
+        assets: [{ bytes: 92, id: poster, motion: true, status: "pending" }],
+      });
+      const still = (
+        await db.query<{ asset: string }>("select public.pageforge_allocate($1,'image',$2) asset", [
+          id(802),
+          { label: "Garden", motion: true, png: motionPng, site },
+        ])
+      ).rows[0]!.asset;
+      await expect(upload(id(802))).rejects.toMatchObject({ code: "23505" });
+      expect(await readDraft(still)).toBeNull();
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      expect(await readDraft(poster)).toBeNull();
+      await expect(upload(request)).rejects.toMatchObject({ code: "P0002" });
+      await db.exec("set role anon; set request.jwt.claim.sub=''");
+      await expect(readDraft(poster)).rejects.toMatchObject({ code: "42501" });
+      await expect(upload(request)).rejects.toMatchObject({ code: "42501" });
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
+  it("counts both renditions, rolls back the poster on quota failure and charges later still uploads", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const { upload } = motionAsset(db);
+      const quota = (bytes: number) =>
+        db.exec(
+          `reset role; update private.pageforge_capacity_policy set asset_bytes=${bytes} where plan='free'; set role authenticated`,
+        );
+      const usage = async () =>
+        (await db.query("select public.pageforge_usage($1) usage", [site])).rows[0];
+      await quota(90);
+      await expect(upload(id(803))).rejects.toMatchObject({ code: "PFG01" });
+      expect(await usage()).toMatchObject({ usage: { images: { used: 0 }, storage: { used: 0 } } });
+      await quota(150);
+      await upload(id(803));
+      await upload(id(803));
+      expect(await usage()).toMatchObject({
+        usage: { images: { used: 1 }, storage: { used: 92 } },
+      });
+      await expect(
+        db.query("select public.pageforge_upload_asset($1,'Other',$2)", [site, motionPng]),
+      ).rejects.toMatchObject({ code: "PFG01" });
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
+  it("requires a matching released background, checks approval and revocation, and withdraws both renditions", async () => {
+    const db = new PGlite();
+    try {
+      const { change, review, save } = await releaseActions(db);
+      const { upload, readPublic, readDraft } = motionAsset(db);
+      const poster = await upload(id(804));
+      const still = (
+        await db.query<{ asset: string }>(
+          "select public.pageforge_upload_asset($1,'Still',$2) asset",
+          [site, motionPng],
+        )
+      ).rows[0]!.asset;
+      const approve = (allowed: boolean) =>
+        db.query("select public.pageforge_set_asset_approval($1,$2,$3)", [site, poster, allowed]);
+      const shown = {
+        ...row,
+        slots: [{ ...row.slots[0], placements: [{ ...placement, visible: true }] }],
+      };
+      const design = (pageBackground: object, rowBackground: object = {}) => ({
+        ...draft,
+        page: {
+          document: {
+            ...draft.page.document,
+            ...pageBackground,
+            groups: [{ ...shown, ...rowBackground }],
+          },
+          sections: [
+            {
+              ...section,
+              document: { ...section.document, cover: { alt: "Garden", assetId: poster } },
+            },
+          ],
+        },
+      });
+      const animated = { backgroundAssetId: poster, backgroundMotion: true };
+      const hidden = { poster: null, video: null };
+      const released = { poster: expect.any(String), video: motionVideo };
+      await expect(save(0, design({ backgroundMotion: true }))).rejects.toMatchObject({
+        code: "22023",
+      });
+      await expect(
+        save(0, design({}, { backgroundAssetId: still, backgroundMotion: true })),
+      ).rejects.toMatchObject({ code: "22023" });
+      await save(0, design({ backgroundAssetId: poster }));
+      await expect(change(await review())).rejects.toMatchObject({ code: "22023" });
+      await approve(true);
+      expect(await readPublic(poster)).toEqual(hidden);
+      await change(await review());
+      expect(await readPublic(poster)).toEqual({ poster: expect.any(String), video: null });
+      await save(1, design({}, animated));
+      expect(await readPublic(poster)).toEqual({ poster: expect.any(String), video: null });
+      await change(await review());
+      expect(await readPublic(poster)).toEqual(released);
+      // A section poster or hidden row is not a request for the uploaded clip.
+      const hiddenRow = design({});
+      hiddenRow.page.document.groups.push({
+        ...shown,
+        ...animated,
+        id: id(805),
+        slots: [{ id: id(806), placements: [{ ...placement, id: id(807), sectionId: id(808) }] }],
+      });
+      hiddenRow.page.sections.push({
+        ...hiddenRow.page.sections[0]!,
+        document: { ...hiddenRow.page.sections[0]!.document, content: [] },
+        id: id(808),
+      });
+      await save(2, hiddenRow);
+      await change(await review());
+      expect(await readPublic(poster)).toEqual({ poster: expect.any(String), video: null });
+      await save(3, design(animated));
+      await change(await review());
+      expect(await readPublic(poster)).toEqual(released);
+      await approve(false);
+      expect(await readDraft(poster)).toBeNull();
+      expect(await readPublic(poster)).toEqual(hidden);
+      await approve(true);
+      expect(await readPublic(poster)).toEqual(released);
+      await db.query(
+        "select public.pageforge_change_release($1,'withdraw',$2,gen_random_uuid(),null)",
+        [site, await review()],
+      );
+      expect(await readPublic(poster)).toEqual(hidden);
+      expect(await readDraft(poster)).toBe(motionVideo);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+});
+
+describe("Page audience", () => {
+  it("limits earlier handles to the authenticated owner and the requested site", async () => {
+    const db = new PGlite();
+    try {
+      const { reviewDraft } = await releaseActions(db);
+      await db.exec("update public.sites set handle='olive-current'");
+      expect((await reviewDraft()).earlierHandles).toEqual(["olive-example"]);
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      const result = await db.query("select public.pageforge_release_review($1) as review", [site]);
+      expect(result.rows).toEqual([{ review: null }]);
+    } finally {
+      await db.close();
+    }
+  });
+
+  it("preserves the live release when upgrading, without granting access to unreleased drafts", async () => {
+    const db = new PGlite();
+    try {
+      const { save, change, guest, reviewDraft, review } = await releaseActions(db, true);
+      const home = structuredClone(draft);
+      const hero = home.page.document.groups[0]?.slots[0]?.placements[0];
+      if (!hero) throw new Error("Missing placement");
+      hero.visible = true;
+      await save(0, home);
+      const active = await change(await review());
+      const before = await guest();
+      await db.exec(`select public.manage_site_page('${site}','create',null,'New draft','draft');
+        reset role;update private.pageforge_rollout set writes_enabled=false`);
+      await db.exec(
+        await readFile(new URL(`../migrations/${audienceMigration}`, import.meta.url), "utf8"),
+      );
+      const protection = await db.query(
+        "select relrowsecurity from pg_class where oid='private.pageforge_page_audiences'::regclass",
+      );
+      expect(protection.rows[0]).toEqual({ relrowsecurity: true });
+      await db.exec("set role authenticated");
+      await expect(
+        db.query("select * from private.pageforge_page_audiences"),
+      ).rejects.toMatchObject({ code: "42501" });
+      const after = await reviewDraft();
+      expect(after.active).toBe(active);
+      expect(after.pages).toMatchObject([
+        { audience: "public", id: page, liveAudience: "public" },
+        { audience: "private", liveAudience: "private", slug: "draft" },
+      ]);
+      expect(await guest()).toEqual(before);
+      await expect(
+        db.query("select public.pageforge_set_page_audience($1,$2,'private',$3)", [
+          site,
+          page,
+          after.token,
+        ]),
+      ).rejects.toMatchObject({ code: "PFG02" });
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
+  it("releases only the reviewed public pages and never restores private paths or their media", async () => {
+    const db = new PGlite();
+    try {
+      const { change, review, reviewDraft, setAudience, guest, save } = await releaseActions(db);
+      const about = id(300);
+      const translated = id(301);
+      const asset = id(302);
+      const home = structuredClone(draft);
+      const hero = home.page.document.groups[0]?.slots[0]?.placements[0];
+      if (!hero) throw new Error("Missing placement");
+      hero.visible = true;
+      await save(0, home);
+      await db.exec(`reset role;
+        insert into public.site_pages (id,site_id,owner_id,slug,document) values
+          ('${about}','${site}','${owner}','team','{"schemaVersion":1,"layout":"flow","placements":[],"title":"Team"}'),
+          ('${translated}','${site}','${owner}','ekip','{"schemaVersion":1,"layout":"flow","placements":[],"title":"Ekip"}');
+        update public.sites set settings=settings || '{"translations":[{"locale":"tr","sourcePageId":"${about}","pageId":"${translated}"}]}'::jsonb;
+        update private.pageforge_collections set page_ids=array['${about}'::uuid];
+        insert into private.pageforge_assets (id,site_id,owner_id,label,rendition,approved_at)
+          values ('${asset}','${site}','${owner}','Team',decode('89504e470d0a1a0a'||repeat('00',40),'hex'),now());
+        set role authenticated`);
+      const team = {
+        ...home,
+        page: {
+          document: { ...home.page.document, title: "Team" },
+          sections: [
+            {
+              ...section,
+              document: {
+                ...section.document,
+                content: [{ id: id(303), kind: "media", media: { alt: "Team", assetId: asset } }],
+              },
+            },
+          ],
+        },
+      };
+      await db.query("select public.pageforge_save_builder_record($1,$2,0,1,$3)", [
+        site,
+        about,
+        JSON.stringify(team),
+      ]);
+      const read = async (path: string) =>
+        (
+          await db.query<{ snapshot: unknown }>(
+            "select public.pageforge_read_release('olive-example',$1) snapshot",
+            [path],
+          )
+        ).rows[0]?.snapshot;
+      const inspect = async () =>
+        (
+          await db.query(
+            `select public.pageforge_read_public_asset('olive-example','${asset}') media,
+         public.pageforge_read_collection('olive-example','journal') collection,
+         public.pageforge_public_paths() paths`,
+          )
+        ).rows[0];
+      const first = await reviewDraft();
+      expect(first.pages.find((p) => p.id === about)).toMatchObject({
+        audience: "private",
+        liveAudience: "private",
+      });
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      await expect(setAudience(about, "public", first.token)).rejects.toMatchObject({
+        code: "P0002",
+      });
+      await db.exec(`set request.jwt.claim.sub='${owner}'`);
+      await expect(setAudience(about, "everyone")).rejects.toMatchObject({ code: "22023" });
+      await setAudience(about, "public");
+      await expect(setAudience(about, "private", first.token)).rejects.toMatchObject({
+        code: "40001",
+      });
+      await expect(change(first.token)).rejects.toMatchObject({ code: "40001" });
+      await setAudience(translated, "public");
+      const original = await change(await review());
+      expect(await guest()).toMatchObject({ settings: { navigation: [] } });
+      expect(await read("team")).toMatchObject({ id: about });
+      expect(await read("tr/team")).toMatchObject({ id: translated });
+      expect(await inspect()).toMatchObject({
+        collection: expect.any(Object),
+        media: expect.any(String),
+      });
+      await db.exec(`select public.reviewed_builder_page_change('${site}','${about}','rename',1,1,'Team','people');
+        update public.sites set settings=jsonb_set(settings,'{navigation}','["${about}"]')`);
+      await setAudience(about, "private");
+      const pending = await reviewDraft();
+      expect(pending.pages.find((p) => p.id === about)).toMatchObject({
+        audience: "private",
+        liveAudience: "public",
+      });
+      expect(pending.collections).toEqual([]);
+      expect(pending.livePages).toContainEqual(
+        expect.objectContaining({ id: about, path: "team" }),
+      );
+      expect(pending.liveTranslations).toEqual([
+        { locale: "tr", pageId: translated, sourcePageId: about },
+      ]);
+      expect(await read("team")).toMatchObject({ id: about });
+      await change(pending.token);
+      await expect(change(await review(), original)).rejects.toMatchObject({ code: "22023" });
+      for (const actor of [
+        "set role anon; set request.jwt.claim.sub=''",
+        `set role authenticated; set request.jwt.claim.sub='${other}'`,
+      ]) {
+        await db.exec(actor);
+        for (const path of ["team", "people", "tr/team", "tr/people", "ekip"])
+          expect(await read(path)).toBeNull();
+        expect(await inspect()).toEqual({
+          collection: null,
+          media: null,
+          paths: [{ handle: "olive-example", path: "" }],
+        });
+        expect(await read("")).toMatchObject({
+          assets: [],
+          routes: [{ id: page }],
+          settings: { navigation: [], translations: [] },
+        });
+      }
+      await db.exec(`set request.jwt.claim.sub='${owner}'`);
+      expect(
+        (
+          await db.query("select public.pageforge_read_builder_record($1,$2,'page') draft", [
+            site,
+            about,
+          ])
+        ).rows[0],
+      ).toMatchObject({ draft: { record: team } });
+      await setAudience(page, "private");
+      await expect(change(await review())).rejects.toMatchObject({ code: "22023" });
+      await setAudience(page, "public");
+      await setAudience(about, "public");
+      expect(await read("team")).toBeNull();
+      await change(await review());
+      expect(await read("team")).toMatchObject({ id: about, path: "people" });
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+});
 
 function presetEdits({ document }: PageForgeSectionDraft): SectionCommand[] {
   const [first, second] = document.content;
@@ -778,24 +1487,6 @@ function presetFixtures() {
     const accepted = acceptSectionProposal(host, source, proposal);
     return { accepted, item, manual, source };
   });
-}
-
-function editCatalogCopy(source: PageForgeSectionDraft, title: string) {
-  const copy = copySection(source, () => crypto.randomUUID());
-  const commands: SectionCommand[] = [
-    { fields: { header: { enabled: true, title } }, type: "set" },
-  ];
-  const first = copy.document.content[0];
-  if (first?.kind === "group" && first.children[1])
-    commands.push({ id: first.children[1].id, index: 0, parentId: first.id, type: "move" });
-  else if (first && (first.kind === "links" || first.kind === "faq") && first.items[1])
-    commands.push({ id: first.items[1].id, index: 0, type: "move-item" });
-  else if (first?.kind === "gallery" && first.images[1])
-    commands.push({ id: first.images[1].id, index: 0, type: "move-item" });
-  else if (copy.document.content[1])
-    commands.push({ id: copy.document.content[1].id, index: 0, parentId: null, type: "move" });
-  const edited = applySectionCommands(copy, commands);
-  return readSection(serializeSection(edited));
 }
 
 function renderPresets(
@@ -883,7 +1574,117 @@ function mixedDesign(title: string, terrace: string) {
   };
 }
 
+function savedShowroom(db: PGlite) {
+  return showroom(async (preset) => {
+    await db.query("select public.pageforge_save_builder_record($1,$2,0,null,$3)", [
+      site,
+      id(94),
+      preset,
+    ]);
+    const { rows } = await db.query<{ saved: unknown }>(
+      "select public.pageforge_read_builder_record($1,$2,'section-template') as saved",
+      [site, id(94)],
+    );
+    return rows[0]?.saved;
+  });
+}
+
 describe("Reviewed grouped releases", () => {
+  it.each(["Media portfolio", "Showroom"])(
+    "saves and releases the editable %s with the same rendering as its private preview",
+    async (name) => {
+      const db = new PGlite();
+      try {
+        const { save, readDraft, reviewDraft, change, guest } = await releaseActions(db);
+        const design = name === "Showroom" ? await savedShowroom(db) : mediaPortfolio();
+        const record = pageForgeBuilderRecordSchema.parse({ ...draft, page: design });
+        await save(0, record);
+        const saved = await readDraft();
+        if (saved?.record.kind !== "page") throw new Error("Missing reference page");
+        expect(saved.record).toEqual(record);
+        const review = await reviewDraft();
+        const preview = renderPresets(
+          { assets: [], content: saved.record.page, settings: review.settings },
+          true,
+        );
+        await change(review.token);
+        const released = await guest();
+        if (!released) throw new Error("Missing published reference page");
+        expect(released.content).toEqual(saved.record.page);
+        expect(renderPresets(released)).toEqual(preview);
+        if (name === "Showroom") {
+          expect(preview.match(/data-renderer="filtered-grid"/g)).toHaveLength(2);
+          expect(preview.match(/<ul[^>]*style="gap:var\(--spacing-xl\)"/g)).toHaveLength(1);
+          expect(preview).toContain("Studio favourites");
+        } else {
+          expect(preview).toMatch(/New perspectives.*Selected work.*Let’s work together/s);
+          expect(preview).toContain("/artwork/motion/tides.png");
+          expect(preview).not.toMatch(/<video|<iframe|tides\.(gif|webm)/);
+        }
+      } finally {
+        await db.close();
+      }
+    },
+    30000,
+  );
+
+  it("preserves the cover, pinned profile, work and contact rows through review and a later private edit", async () => {
+    const db = new PGlite();
+    try {
+      const { save, readDraft, reviewDraft, change, guest } = await releaseActions(db);
+      const { design } = createStartingLayout("Portfolio", {
+        layout: "cover",
+        sections: ["Hero", "Profile", "Work", "Contact"],
+      });
+      const { document } = design;
+      const middle = document.groups[1]!;
+      const column = middle.slots[0]!;
+      const [profile, work, contact] = column.placements;
+      middle.slots = [
+        { ...column, placements: [profile!] },
+        { id: id(701), placements: [work!] },
+      ];
+      middle.pinSlotId = column.id;
+      middle.leftPercent = 35;
+      middle.gap = "tight";
+      document.heading = "hero";
+      document.theme = { spacing: "spacious" };
+      document.groups.push({
+        id: id(702),
+        slots: [{ id: id(703), placements: [contact!] }],
+        width: "bleed",
+      });
+      const record = pageForgeBuilderRecordSchema.parse({ ...draft, page: design });
+      await save(0, record);
+      const saved = await readDraft();
+      if (saved?.record.kind !== "page") throw new Error("Missing portfolio");
+      expect(saved.record).toEqual(record);
+      const review = await reviewDraft();
+      const preview = renderPresets(
+        { assets: [], content: saved.record.page, settings: review.settings },
+        true,
+      );
+      expect(await guest()).toBeNull();
+      await change(review.token);
+      const released = await guest();
+      if (!released) throw new Error("Missing published portfolio");
+      expect(released.content).toEqual(saved.record.page);
+      expect(renderPresets(released)).toEqual(preview);
+      expect(preview.match(/<h1\b/g)).toHaveLength(1);
+      expect(preview).toMatch(
+        /Identity, type &amp; digital design.*data-pinned-column.*Mira Sato.*Selected work.*Let’s work together/s,
+      );
+      middle.pinSlotId = middle.slots[1]!.id;
+      await save(1, { ...draft, page: design });
+      const edited = await readDraft();
+      if (edited?.record.kind !== "page") throw new Error("Missing edited portfolio");
+      expect(edited.record.page.document).toEqual(document);
+      expect((await guest())?.content).toEqual(released.content);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
   it("keeps hero sizing, spacing and the single heading identical from saved preview to release", async () => {
     const db = new PGlite();
     try {
@@ -1135,7 +1936,7 @@ describe("Reviewed grouped releases", () => {
   it("uses only approved release entries for a card title and summary", async () => {
     const db = new PGlite();
     try {
-      const { review, change, save, guest, readDraft } = await releaseActions(db);
+      const { review, change, save, guest, readDraft, reviewDraft } = await releaseActions(db);
       const slug = "withdrawn-secret-weekend";
       const record = (entry: string, kind = "post") => {
         const card = {
@@ -1185,18 +1986,26 @@ describe("Reviewed grouped releases", () => {
         return renderPresets(snapshot);
       };
       await write(0, "published", "June lunch", "Meet in the garden");
+      expect((await reviewDraft()).liveCollections).toEqual([]);
       await expect(save(0, record("unknown"))).rejects.toMatchObject({ code: "22023" });
       await expect(save(0, record(slug, "product"))).rejects.toMatchObject({ code: "22023" });
       await save(0, record(slug));
       const original = await change(await review());
       expect(JSON.stringify((await guest())?.content).split(slug)).toHaveLength(4);
       const first = await released();
+      expect((await reviewDraft()).liveCollections).toEqual([
+        { entries: [{ changed: false, slug }], slug: "journal" },
+      ]);
       expect(first).toMatch(/June lunch.*Meet in the garden/s);
       expect(first).not.toMatch(/Seasonal special|Fallback/);
       await write(1, "withdrawn", "Unpublished lunch", "Unpublished description");
+      expect((await reviewDraft()).liveCollections).toEqual([
+        { entries: [{ changed: true, slug }], slug: "journal" },
+      ]);
       expect(await released()).toEqual(first);
       await change(await review());
       const next = await released();
+      expect((await reviewDraft()).liveCollections).toEqual([{ entries: [], slug: "journal" }]);
       expect(next).toMatch(/Seasonal special.*Fallback/s);
       expect(next).toContain("Content unavailable.");
       expect(next).not.toMatch(/June lunch|Meet in the garden/);

@@ -14,6 +14,7 @@ import {
   type locate,
 } from "../../sections/block-layout";
 import { Choice } from "../shared/DesignFields";
+import { DeviceVisibility } from "../shared/DeviceVisibility";
 import { type Dispatch, SwitchField } from "./ContentControls";
 import { ServiceLayoutFields } from "./ServiceLayoutFields";
 
@@ -21,7 +22,12 @@ type Group = Extract<Node, { kind: "group" }>;
 const options = pageForgeGroupSettingsSchema.shape;
 
 export function GroupFields({ group, refresh }: { group: Group; refresh: () => void }) {
-  const { sectionAuthoring: a, sectionTools: t, sectionLayouts } = useMessages().studio;
+  const {
+    deviceVisibility,
+    sectionAuthoring: a,
+    sectionTools: t,
+    sectionLayouts,
+  } = useMessages().studio;
   return (
     <div className="grid min-w-0 gap-sm">
       <ServiceLayoutFields
@@ -50,13 +56,21 @@ export function GroupFields({ group, refresh }: { group: Group; refresh: () => v
               checked={group.smallScreens === "keep"}
               label={a.keep}
               onCheckedChange={(keep) => {
-                group.smallScreens = keep ? "keep" : "stack";
+                group.smallScreens = keep ? "keep" : undefined;
                 refresh();
               }}
             />
           )}
         </>
       )}
+      <DeviceVisibility
+        name={deviceVisibility.group}
+        value={group.visibility}
+        write={(visibility) => {
+          group.visibility = visibility;
+          refresh();
+        }}
+      />
       <Choice
         choices={["8", "16", "24", "32"]}
         empty={t.default}

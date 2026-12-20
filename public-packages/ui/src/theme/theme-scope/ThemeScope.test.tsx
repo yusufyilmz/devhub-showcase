@@ -43,6 +43,30 @@ describe("ThemeScope", () => {
     expect(root.dataset.effectGlowBlur).toBeUndefined();
   });
 
+  it("isolates a preview and its portals from host branding while respecting reduced motion", () => {
+    root.dataset.brand = "blue";
+    root.dataset.theme = "studio";
+    root.dataset.animation = "none";
+    render(
+      <ThemeScope appearance={{ font: "mono" }} brand="copper" theme="winter">
+        <ThemeScope isolated mode="light">
+          <ThemeScope mode="dark">
+            <Portal />
+          </ThemeScope>
+        </ThemeScope>
+      </ThemeScope>,
+    );
+    const { dataset } = screen.getByTestId("portal");
+    expect(dataset).toMatchObject({
+      animation: "none",
+      font: "sans",
+      mode: "dark",
+      theme: "platform",
+    });
+    expect(dataset.brand).toBeUndefined();
+    expect(root.dataset.brand).toBe("blue");
+  });
+
   it("renders two independent previews without writing the document root", () => {
     root.dataset.mode = "dark";
     root.dataset.theme = "platform";

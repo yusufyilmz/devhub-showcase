@@ -12,6 +12,7 @@ import {
 } from "@internal/types/page";
 
 import { id } from "../../__mocks__/fixtures";
+import { searchLayouts } from "../../sections/search-layouts";
 import { ComposedSection } from "./ComposedSection";
 
 type Card = Extract<PageForgeSectionNode, { kind: "card" }>;
@@ -63,6 +64,41 @@ describe("Public search", () => {
     cleanup();
     vi.unstubAllGlobals();
   });
+  it("applies a product gap only to the selected grid and keeps it when filtering", () => {
+    function shop(gap?: 8 | 32) {
+      const draft = searchLayouts([]).find((entry) => entry.kind === "Filtered shop grid")!.draft;
+      const group = draft.document.content[0];
+      if (group?.kind !== "group") throw new Error("Missing products");
+      group.gap = gap;
+      return (
+        <ComposedSection
+          assetUrl={() => ""}
+          hrefForPage={() => undefined}
+          section={draft}
+          width="contained"
+        />
+      );
+    }
+    const { rerender } = render(
+      <>
+        {shop(32)}
+        {shop()}
+      </>,
+    );
+    const gaps = () => screen.getAllByRole("list").map((list) => list.style.gap);
+    expect(gaps()).toEqual(["var(--spacing-xl)", ""]);
+    fireEvent.change(screen.getAllByRole("searchbox")[0]!, { target: { value: "lamp" } });
+    expect(screen.getAllByRole("listitem")).toHaveLength(5);
+    expect(gaps()).toEqual(["var(--spacing-xl)", ""]);
+    rerender(
+      <>
+        {shop()}
+        {shop(8)}
+      </>,
+    );
+    expect(gaps()).toEqual(["", "var(--spacing-s)"]);
+  });
+
   it("uses only rendered titles, details and visible categories", () => {
     const binding = { collection: "journal", entry: "spring", kind: "post" } as const;
     render(

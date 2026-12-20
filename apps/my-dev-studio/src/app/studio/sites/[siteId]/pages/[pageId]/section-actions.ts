@@ -4,6 +4,8 @@ import { headers } from "next/headers";
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
+import { StudioAttemptLimit } from "@/features/assistant/studio-operation";
+import { acceptPageLayout, proposePageLayout } from "@/features/pageforge/assistant/page-assistant";
 import {
   acceptSectionCopy,
   proposeSectionCopy,
@@ -11,7 +13,7 @@ import {
 
 type Scope = Parameters<typeof proposeSectionCopy>[0];
 
-async function runSectionAction<T>(run: () => Promise<T>) {
+async function runEditorAction<T>(run: () => Promise<T>) {
   try {
     // Next checks mismatching hosts. Also reject an absent Origin before metering.
     const request = await headers();
@@ -28,9 +30,30 @@ async function runSectionAction<T>(run: () => Promise<T>) {
 }
 
 export async function proposeSectionAction(scope: Scope, input: unknown) {
-  return runSectionAction(() => proposeSectionCopy(scope, input));
+  return runEditorAction(() => proposeSectionCopy(scope, input));
 }
 
 export async function acceptSectionAction(scope: Scope, ticket: string) {
-  return runSectionAction(async () => ({ section: await acceptSectionCopy(scope, ticket) }));
+  return runEditorAction(async () => ({ section: await acceptSectionCopy(scope, ticket) }));
+}
+
+export async function proposePageAction(scope: Scope, input: unknown) {
+  return runEditorAction(async () => {
+    try {
+      return await proposePageLayout(scope, input);
+    } catch (error) {
+      if (
+        error instanceof StudioAttemptLimit ||
+        (error instanceof Error &&
+          error.message === "Premium access unavailable or allowance exhausted.")
+      ) {
+        return { error: "quota" } as const;
+      }
+      throw error;
+    }
+  });
+}
+
+export async function acceptPageAction(scope: Scope, ticket: string) {
+  return runEditorAction(async () => ({ page: await acceptPageLayout(scope, ticket) }));
 }

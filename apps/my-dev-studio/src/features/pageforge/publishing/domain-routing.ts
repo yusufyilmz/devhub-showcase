@@ -48,7 +48,9 @@ export async function readPageForgeCustomHost(hostname: string) {
 export async function getPageForgeCustomOrigin(handle: string) {
   if (!customDomainsEnabled()) return undefined;
   const domain = await readPageForgeDomainRoute({ handle }).catch(() => null);
-  return domain?.active ? `https://${domain.hostname}` : undefined;
+  if (!domain?.active || domain.handle !== handle) return undefined;
+  const hostname = normalizePageForgeHostname(domain.hostname);
+  return hostname ? `https://${hostname}` : undefined;
 }
 
 export function pageForgePublicUrl(handle: string, path: string, origin?: string) {

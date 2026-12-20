@@ -6,6 +6,16 @@ import type {
 
 import { sectionLocation } from "./group-edits";
 
+export type ContainerParents = { row?: Theme; column?: Theme };
+type Source =
+  | "site"
+  | "page"
+  | "row"
+  | "column"
+  | "placement"
+  | "section"
+  | "group"
+  | "theme preset";
 type Section = PageForgePageDraft["sections"][number];
 export type ThemeContext = {
   site: Theme;
@@ -27,26 +37,26 @@ function groupPath(nodes: PageForgeSectionNode[], id: string): (Theme | undefine
 // Follow the same outer-to-inner scopes as PageDocument. Keep the sources
 // separate from saved choices, including overrides equal to their parent.
 export function themeInheritance(
-  { site, page, section, blockId }: ThemeContext,
+  context: ThemeContext | null,
   local: Theme,
   block: boolean,
   presetValues: (theme: Theme) => Theme,
+  parents?: ContainerParents,
 ) {
   const values: Theme = {};
-  const sources: Partial<Record<keyof Theme, string>> = {};
-  function apply(name: string, theme?: Theme) {
+  const sources: Partial<Record<keyof Theme, Source>> = {};
+  function apply(name: Source, theme?: Theme) {
     if (!theme) return;
     const layer = { ...presetValues(theme), ...theme };
     for (const key of Object.keys(layer) as (keyof Theme)[]) {
       const value = layer[key];
       if (value === undefined || (key === "mode" && value === "system")) continue;
+      if ((key === "animation" || key === "transition") && values[key] === "none") continue;
       Object.assign(values, { [key]: value });
       sources[key] = name;
     }
   }
-  apply("site", site);
-  if (section) {
-    apply("page", page.document.theme);
+  function applySection(page: PageForgePageDraft, section: Section, blockId?: string) {
     const location = sectionLocation(page, section.id);
     if (location) {
       apply("row", location.group.theme);
@@ -60,6 +70,14 @@ export function themeInheritance(
         for (const parent of groupPath(section.document.content, blockId) ?? [])
           apply("group", parent);
     }
+  }
+  apply("site", context?.site);
+  if (context && (parents || context.section)) apply("page", context.page.document.theme);
+  if (parents) {
+    apply("row", parents.row);
+    apply("column", parents.column);
+  } else if (context?.section) {
+    applySection(context.page, context.section, context.blockId);
   }
   apply("theme preset", presetValues(local));
   return { sources, values };

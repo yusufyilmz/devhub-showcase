@@ -62,7 +62,20 @@ test("only the enabled Studio server resolves published PageForge routes and ali
     target_page: home,
     target_site: site,
   });
-  await createPage("about", "Studio biography");
+  const about = await createPage("about", "Studio biography");
+  await createPage("notes", "Private notes");
+  for (const page of [home, about]) {
+    const review = await rpc("pageforge_release_review", { target_site: site });
+    expect(review.pages).toContainEqual(
+      expect.objectContaining({ audience: "private", id: page, included: false }),
+    );
+    await rpc("pageforge_set_page_audience", {
+      page_audience: "public",
+      review_token: review.token,
+      target_page: page,
+      target_site: site,
+    });
+  }
   const change = async (kind: "publish" | "withdraw") => {
     const review = await rpc("pageforge_release_review", { target_site: site });
     await rpc("pageforge_change_release", {
@@ -86,6 +99,7 @@ test("only the enabled Studio server resolves published PageForge routes and ali
     const disabled = await request.get(`http://localhost:3103/${handle}${suffix}`, direct);
     expect(disabled.status()).toBe(404);
   }
+  expect((await request.get(`${url}/notes`, direct)).status()).toBe(404);
   expect((await request.get(`${url}/missing`, direct)).status()).toBe(404);
   const old = await request.get(`${studioUrl}/s/${handle}/about`, direct);
   expect(old.status()).toBe(307);

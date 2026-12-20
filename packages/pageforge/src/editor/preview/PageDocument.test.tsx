@@ -115,6 +115,35 @@ function grouped(): PageForgePageDraft {
   };
 }
 describe("PageForge document preview", () => {
+  it.each(["page", "row"])("renders an owned %s poster before opt-in playback", (scope) => {
+    const content = grouped();
+    const target = scope === "page" ? content.document : content.document.groups[0];
+    if (!target) throw new Error("Missing row");
+    Object.assign(target, {
+      backgroundAssetId: id(90),
+      backgroundCrop: "cover",
+      backgroundMotion: true,
+      backgroundOverlay: "strong",
+      backgroundPosition: "left",
+    });
+    const saved = readPage(serializePage(content));
+    const render = (ownerPreview: boolean) =>
+      renderToStaticMarkup(
+        <PageDocument
+          {...props}
+          assets={[id(8), id(90)]}
+          content={saved}
+          ownerPreview={ownerPreview}
+        />,
+      );
+    const output = render(false);
+    expect(render(true)).toEqual(output);
+    expect(output).toContain('data-slot="motion-poster"');
+    expect(output).toContain(`/images/${id(90)}`);
+    expect(output).not.toContain("<video");
+    expect(output).not.toContain("/artwork/motion/");
+    expect(output).toContain("Details");
+  });
   it("uses one visible hero heading, falling back to the page for a hidden or disabled hero", () => {
     const content = grouped();
     const header = content.sections[1]?.document;
@@ -162,8 +191,8 @@ describe("PageForge document preview", () => {
     expect(html).toMatch(/<h2[^>]*>The harvest<\/h2>/);
   });
   it.each([
-    ["half", "50svh"],
-    ["full", "100svh"],
+    ["half", "50cqh"],
+    ["full", "100cqh"],
   ] as const)(
     "keeps %s height a minimum and separates full width artwork from reading width after save",
     (minHeight, height) => {
@@ -304,7 +333,12 @@ describe("PageForge document preview", () => {
     expect(html).toContain("max-md:hidden");
     expect(html).toContain("md:max-lg:hidden");
     expect(html).toContain("lg:hidden");
-    expect(render("phone")).not.toMatch(/Nested|Details|Cover/);
+    expect(render("phone")).not.toMatch(/Nested|Details|Cover|data-page-width/);
+    expect(() =>
+      renderToStaticMarkup(
+        <PageDocument {...props} assets={[]} content={content} device="phone" />,
+      ),
+    ).toThrow(/Ineligible/);
     expect(render("tablet")).toContain("Details");
     expect(render("tablet")).not.toContain("Nested");
     expect(render("desktop")).not.toMatch(/Nested|Details|max-md:hidden/);

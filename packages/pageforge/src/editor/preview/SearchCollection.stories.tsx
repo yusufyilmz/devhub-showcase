@@ -4,9 +4,11 @@ import { expect, waitFor, within } from "storybook/test";
 import { searchLayouts } from "../../sections/search-layouts";
 import { ComposedSection } from "./ComposedSection";
 
-function sample(kind: string) {
+function sample(kind: string, gap?: 8 | 16 | 24 | 32) {
   const section = searchLayouts([]).find((item) => item.kind === kind)?.draft;
   if (!section) throw new Error(`Missing ${kind}`);
+  const group = section.document.content[0];
+  if (group?.kind === "group" && gap) group.gap = gap;
   return section;
 }
 const meta = {
@@ -57,6 +59,17 @@ export const FilteredShopGrid: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Light" }));
     await expect(canvas.getByText("Sunny lamp")).toBeVisible();
     await expect(canvas.getAllByRole("listitem")).toHaveLength(1);
+  },
+};
+
+export const ShowroomSpacing: Story = {
+  args: { section: sample("Filtered shop grid", 32) },
+  play: async ({ canvas, userEvent }) => {
+    const products = canvas.getByRole("list");
+    await expect(products.style.gap).toBe("var(--spacing-xl)");
+    await userEvent.click(canvas.getByRole("button", { name: "Table" }));
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(2);
+    await expect(products.style.gap).toBe("var(--spacing-xl)");
   },
 };
 

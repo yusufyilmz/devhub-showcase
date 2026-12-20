@@ -70,6 +70,23 @@ describe("reviewed resource imports", () => {
       { id: result.requestId, selection: { digest: result.digest } },
     );
   });
+  it("copies a confirmed bundle privately without reserving an address", async () => {
+    const form = submission();
+    const result = await reviewSiteImport(null, form);
+    if ("error" in result) throw new Error(result.error);
+    form.set("digest", result.digest);
+    form.set("requestId", result.requestId);
+    form.set("confirmed", "yes");
+    form.set("handle", "");
+    await expect(applySiteImport(form)).rejects.toThrow("/sites/copy");
+    expect(drafts.applyTemplate).toHaveBeenCalledWith(
+      "site-import@3",
+      undefined,
+      expect.anything(),
+      undefined,
+      { id: result.requestId, selection: { digest: result.digest } },
+    );
+  });
   it("refuses a corrupt image even with a valid PNG signature", async () => {
     expect(await reviewSiteImport(null, submission(png.slice(0, 68)))).toHaveProperty("error");
     expect(drafts.applyTemplate).not.toHaveBeenCalled();

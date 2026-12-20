@@ -2,13 +2,23 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
-import { applyStarter, manageSitePage, saveSiteSettings } from "./actions";
+import {
+  addStarterPage,
+  applyStarter,
+  claimSiteHandle,
+  createPageFromTitle,
+  createSite,
+  manageSitePage,
+  saveSiteSettings,
+} from "./actions";
 
 const mocks = vi.hoisted(() => ({ applyTemplate: vi.fn(), requireBuilder: vi.fn() }));
 
 vi.mock("@/features/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: mocks.requireBuilder,
 }));
+
+vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 
 const requestId = "10000000-0000-4000-8000-000000000003";
 const key = "agency@1";
@@ -23,6 +33,26 @@ function starterForm() {
   form.set("home", "work");
   return form;
 }
+
+describe("Site Builder duplication", () => {
+  it.each(["40001", "22023"])(
+    "returns a recovery message when a design cannot be copied (%s)",
+    async (code) => {
+      const siteId = "10000000-0000-4000-8000-000000000001";
+      const pageId = "10000000-0000-4000-8000-000000000002";
+      const managePage = vi.fn().mockRejectedValue(new PageForgePersistenceError(code));
+      mocks.requireBuilder.mockResolvedValue({ managePage });
+      const form = new FormData();
+      form.set("requestId", "10000000-0000-4000-8000-000000000003");
+      form.set("title", "Field notes");
+      form.set("slug", "field-notes");
+      await expect(manageSitePage(siteId, "duplicate", pageId, form)).rejects.toMatchObject({
+        digest: expect.stringContaining(`/studio/sites/${siteId}?error=copyUnavailable;`),
+      });
+      expect(managePage).toHaveBeenCalledTimes(1);
+    },
+  );
+});
 
 describe("Site Builder rename", () => {
   it("returns to the current editor on a conflict without retrying an unguarded rename", async () => {
@@ -69,6 +99,81 @@ describe("Site Builder rename", () => {
       });
     },
   );
+});
+
+describe("Private destinations", () => {
+  const siteId = "10000000-0000-4000-8000-000000000001";
+  const pageId = "10000000-0000-4000-8000-000000000002";
+  beforeEach(() => {
+    vi.resetAllMocks();
+  });
+
+  it("creates a homepage without claiming a public handle", async () => {
+    const createFirstPage = vi.fn().mockResolvedValue({ pageId, siteId });
+    mocks.requireBuilder.mockResolvedValue({ createFirstPage });
+    const form = starterForm();
+    form.set("handle", "  ");
+    await expect(createSite(form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${siteId}/pages/${pageId};`),
+    });
+    expect(createFirstPage).toHaveBeenCalledWith(
+      "Fictional studio",
+      "home",
+      expect.any(String),
+      requestId,
+    );
+  });
+
+  it("accepts a template without a handle but rejects a non-empty reserved handle", async () => {
+    mocks.requireBuilder.mockResolvedValue({ applyTemplate: mocks.applyTemplate });
+    mocks.applyTemplate.mockResolvedValue(siteId);
+    const form = starterForm();
+    form.set("handle", "studio");
+    await expect(applyStarter(key, null, form)).resolves.toBe("handle");
+    expect(mocks.applyTemplate).not.toHaveBeenCalled();
+    form.delete("handle");
+    await expect(applyStarter(key, null, form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${siteId};`),
+    });
+    expect(mocks.applyTemplate).toHaveBeenCalledWith(
+      key,
+      undefined,
+      expect.any(Object),
+      undefined,
+      expect.objectContaining({ id: requestId }),
+    );
+  });
+
+  it("opens the page saved by the original template request on retry", async () => {
+    mocks.applyTemplate.mockResolvedValue(siteId);
+    const listPages = vi.fn().mockResolvedValue([
+      { id: pageId, slug: "our-team" },
+      { id: requestId, slug: "renamed" },
+    ]);
+    mocks.requireBuilder.mockResolvedValue({ applyTemplate: mocks.applyTemplate, listPages });
+    const form = starterForm();
+    form.set("page", "agency@1/intro");
+    form.set("slug", "our-team");
+    await expect(addStarterPage(siteId, form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${siteId}/pages/${requestId};`),
+    });
+    expect(listPages).toHaveBeenCalledWith(siteId);
+    expect(mocks.applyTemplate.mock.calls[0]?.[2].pages[0].id).toBe(requestId);
+  });
+
+  it.each([
+    ["STUDIO", "reserved"],
+    ["x", "invalidHandle"],
+  ])("explains an unusable address %s without writing", async (handle, code) => {
+    const claimHandle = vi.fn();
+    mocks.requireBuilder.mockResolvedValue({ claimHandle });
+    const form = starterForm();
+    form.set("handle", handle);
+    await expect(claimSiteHandle(siteId, form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${siteId}?error=${code}#public-handle`),
+    });
+    expect(claimHandle).not.toHaveBeenCalled();
+  });
 });
 
 describe("applyStarter", () => {
@@ -169,7 +274,9 @@ describe("Site appearance", () => {
       expect(saveSiteSettings(requestId, form)).rejects.toMatchObject({
         digest: expect.stringContaining("/studio/sites/"),
       });
-    await submit();
+    await expect(saveSiteSettings(requestId, form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${requestId}?settings=saved#settings`),
+    });
     expect(updateSiteSettings).toHaveBeenLastCalledWith(
       requestId,
       expect.objectContaining({ appearance: settings.appearance }),
@@ -191,5 +298,75 @@ describe("Site appearance", () => {
     form.set("appearance", "{}");
     await submit();
     expect(updateSiteSettings.mock.lastCall?.[1].appearance).toBeUndefined();
+  });
+});
+
+describe("createPageFromTitle", () => {
+  const siteId = "10000000-0000-4000-8000-000000000001";
+  const pageId = "10000000-0000-4000-8000-000000000002";
+
+  it("passes one validated design and the request ID to the owner allocation", async () => {
+    const createTitledPage = vi.fn().mockResolvedValue(pageId);
+    mocks.requireBuilder.mockResolvedValue({ createTitledPage });
+    const form = starterForm();
+    form.set("layout", "split");
+    form.append("section", "Hero");
+    await expect(createPageFromTitle(siteId, { title: "" }, form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${siteId}/pages/${pageId};`),
+    });
+    expect(mocks.requireBuilder).toHaveBeenCalledWith(`/studio/sites/${siteId}/pages/new`);
+    expect(createTitledPage).toHaveBeenCalledExactlyOnceWith(
+      siteId,
+      "Fictional studio",
+      "fictional-studio",
+      requestId,
+      expect.objectContaining({
+        selection: { layout: "split", sections: ["Hero"] },
+      }),
+      false,
+    );
+  });
+
+  it("returns a path-specific error when an explicitly chosen slug is already in use", async () => {
+    const createTitledPage = vi.fn().mockRejectedValue(new PageForgePersistenceError("PFG03"));
+    mocks.requireBuilder.mockResolvedValue({ createTitledPage });
+    const form = starterForm();
+    form.set("slug", "/about");
+    expect(await createPageFromTitle(siteId, { title: "" }, form)).toEqual({
+      error: "pathTaken",
+      title: "Fictional studio",
+    });
+    expect(createTitledPage).toHaveBeenCalledExactlyOnceWith(
+      siteId,
+      "Fictional studio",
+      "about",
+      requestId,
+      undefined,
+      true,
+    );
+  });
+
+  it("rejects a reserved path instead of quietly allocating a different address", async () => {
+    const createTitledPage = vi.fn();
+    mocks.requireBuilder.mockResolvedValue({ createTitledPage });
+    const form = starterForm();
+    form.set("slug", "/en");
+    expect(await createPageFromTitle(siteId, { title: "" }, form)).toEqual({
+      error: "invalidPath",
+      title: "Fictional studio",
+    });
+    expect(createTitledPage).not.toHaveBeenCalled();
+  });
+
+  it("rejects a tampered starting section before allocation and keeps the entered title", async () => {
+    const createTitledPage = vi.fn();
+    mocks.requireBuilder.mockResolvedValue({ createTitledPage });
+    const form = starterForm();
+    form.append("section", "unregistered");
+    expect(await createPageFromTitle(siteId, { title: "" }, form)).toEqual({
+      error: "layout",
+      title: "Fictional studio",
+    });
+    expect(createTitledPage).not.toHaveBeenCalled();
   });
 });

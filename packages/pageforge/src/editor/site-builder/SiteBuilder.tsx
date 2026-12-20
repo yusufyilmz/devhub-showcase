@@ -14,6 +14,7 @@ type Page = {
   slug: string;
   options: ReactNode;
   previewUrl: string;
+  releaseLabel?: string;
   href: string;
 };
 export type SiteBuilderProps = Omit<ComponentProps<typeof SiteTools>, "children" | "pages"> & {
@@ -102,6 +103,7 @@ function PageCard({ page, home }: { page: Page; home: boolean }) {
               {home && <small>Homepage</small>}
             </h3>
             <p className="text-sm text-muted-foreground">/{home ? "" : page.slug}</p>
+            {page.releaseLabel && <p className="text-sm font-medium">{page.releaseLabel}</p>}
           </div>
         </div>
         <div className="flex flex-wrap gap-xs" data-page-actions="">

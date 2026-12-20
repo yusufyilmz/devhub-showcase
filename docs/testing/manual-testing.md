@@ -96,6 +96,7 @@
 - [PageForge assistant requests and review](#pageforge-assistant)
 - [PageForge starter gallery, single-page and multi-page setup](#pageforge-block-templates)
 - [PageForge Editorial Portfolio starter](#pageforge-editorial-portfolio)
+- [PageForge site and page workflow, private drafts, layout, motion, languages, addresses and publication](#pageforge-site-page-builder)
 - [PageForge Site Builder, Page Builder, save retries, layout and section visibility](#pageforge-builder)
 - [Page Builder preview device and appearance](#ui-layout-review-checks)
 - [PageForge collections, preview bindings and filtered redirects](#pageforge-collections)
@@ -127,7 +128,7 @@
 - [Services Section Library pilot](#section-library-services)
 - [PageForge row moves, combining columns, full-width heroes, spacing, headings and release checks](#pageforge-grouped-layout)
 - [PageForge live builders, Home and About isolation, draft recovery, collection layouts and bindings, device visibility, site theme inheritance, per-setting resets, section catalog, Select menus, non-modal drawers, preview cards, resizing, canvas actions and publishing](#pageforge-page-builder)
-- [Section Builder, page renames, undo limits, card anchors, timelines, role filters, chapters, portfolio navigation and 189 templates](#pageforge-section-authoring)
+- [Section Builder, blank sections, page renames, undo limits, card anchors, timelines, role filters, chapters, portfolio navigation and 189 templates](#pageforge-section-authoring)
 - [PageForge Section Builder, four saved presets, selection effects, local drafts and component customizers](#pageforge-services-composition)
 - [Features Bento and Walkthrough](#section-library-features)
 - [Section Library and PageForge examples](#section-library-layouts)
@@ -236,6 +237,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Companion feature guides | Timed contextual tips, feature catalogs, and private completion progress | [Guide](#companion-feature-guide) |
 | Full-page compositions and Storybook previews | Implemented for MyDevStudio screen families | [Open guide](#page-compositions) |
 | PageForge draft contract and shared composition | Editor saves and conflict recovery through Server Actions | [Open guide](#pageforge-foundation) |
+| PageForge site and page workflow | Create, customize, recover and publish a private site. Check access, motion backgrounds, presets, translations, AI proposals, imports and withdrawal. | [Open guide](#pageforge-site-page-builder) |
 | PageForge private Site Builder and Page Builder | Optional configured workspace with saved owner previews | [Open guide](#pageforge-builder) |
 | PageForge Studio routing and published languages | Site switching, title-only drafts, claims, translated URLs and collections | [Open guide](#pageforge-studio-routing) |
 | PageForge releases, starter templates, and image approval | Optional configured private pilot with signed-out release routes | [Open guide](#pageforge-release) |
@@ -265,7 +267,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Services Section Library pilot | Local Stories and the shared section preview | [Open guide](#section-library-services) |
 | PageForge group edits and full-width heroes | Move sections, preview a merge, undo and compare the saved draft with its release | [Open guide](#pageforge-grouped-layout) |
 | PageForge Site Builder, Page Builder, Section Builder and publishing | Create a mixed page, refresh during section edits and check Done, Cancel, Undo, layout and themes on desktop and phone | [Open guide](#pageforge-page-builder) |
-| Connected Section Builder | Edit and copy sections, review suggestions, rename saved pages, check unsaved changes, card anchors, role links, chapter controls and portfolio navigation | [Open guide](#pageforge-section-authoring) |
+| Connected Section Builder | Start a blank section, edit and copy sections, review suggestions, rename saved pages, check unsaved changes, card anchors, role links, chapter controls and portfolio navigation | [Open guide](#pageforge-section-authoring) |
 | PageForge Section Builder, selection effects, local drafts and component customizers | Compare editors, check fixed tool positions, dismiss drawers and switch directly between items, replace and crop photos, edit text, style cards, insert and resize sections | [Open guide](#pageforge-services-composition) |
 | Features Bento and Walkthrough | Local Storybook and portfolio section editor | [Open guide](#section-library-features) |
 | Section Library and PageForge examples | Local Storybook and portfolio section options | [Open guide](#section-library-layouts) |
@@ -1934,6 +1936,8 @@ Return to the [manual testing index](#index).
 
 ## pageforge-grouped-layout
 
+For new drafts, use **Page access** → **Public · Visible to visitors** → **Save visibility change** on each page intended for release, including the homepage. See the [PageForge site and page workflow](#pageforge-site-page-builder) for the current review steps.
+
 **PFG-110 and PFG-111 · Local review.** Start with [Before you start](#before-you-start) and run `pnpm storybook`. The stories use fictional data. For the Studio journey, build the local fixtures with `pnpm --filter my-dev-studio build:e2e`, then run `pnpm --filter my-dev-studio exec playwright test studio/pageforge/grouped-layout.spec.ts --project=desktop-chromium --project=mobile-chromium`. Use the disposable PageForge owner, generated site and page IDs, and a unique handle. Never publish a real site for this check.
 
 1. In [Arrange columns](http://localhost:6006/?path=/story/studio-pageforge-page-builder--arrange-columns) at `/?path=/story/studio-pageforge-page-builder--arrange-columns`, open Outline → Row options → Combine columns. Check the order, including hidden sections. Cancel should leave Undo disabled. Move Services to the end of the right column with Enter. Apply the combined layout, undo and redo. The original two columns should return on undo and the saved order and local padding should survive redo. **Result** — Passed in local Chromium with a simulated save.
@@ -1946,6 +1950,8 @@ Return to the [manual testing index](#index).
 Hosted checks and manual testing against a production account are **Not run**.
 
 ## pageforge-page-builder
+
+For new drafts, use **Page access** → **Public · Visible to visitors** → **Save visibility change** on each page intended for release, including the homepage. See the [PageForge site and page workflow](#pageforge-site-page-builder) for the current review steps.
 
 **Section Builder compatibility · 16 December 2026.** Local checks on the working tree at `4297d90a`. Run `pnpm storybook` for the fictional stories. For the disposable owner fixtures run `pnpm --filter my-dev-studio build:e2e` and `pnpm test:e2e --workers=2 studio/pageforge`. The latter starts Studio on port 3100. Use the generated site and page IDs from the address bar. Hosted checks and full visual review are **Not run**.
 
@@ -2024,6 +2030,16 @@ Return to the [manual testing index](#index).
 ---
 
 ## pageforge-section-authoring
+
+**Blank sections · 20 December 2026**
+
+On the disposable [site and page fixture](#pageforge-site-page-builder), open a blank page. Keep one fixture without images. Substitute the current site and page IDs. Run `pnpm storybook` for the separate interaction example.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Blank section](http://localhost:6006/?path=/story/studio-pageforge-page-builder--blank-section) | `/?path=/story/studio-pageforge-page-builder--blank-section` | Reset the story. Choose **Add** → **Add blank section**. Check **Add media block**. Try **Add video** with a title and an unsupported URL. | The existing section tools open directly on the block picker. No image can be added without an available asset. Video needs a valid YouTube ID. | **Not run** |
+| 2 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Choose **Add** → **Add blank section** → **Add text block**. Enter Open daily in **Body**. **Duplicate block**, change the copy, **Move block up**, then **Delete block** and **Done**. | The original text remains. Focus returns to that section’s **Edit section** button on the same page. One page undo removes the insertion. | DOM checks passed for block operations and keyboard focus. Browser check **Not run**. |
+| 3 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Redo if needed. **Save design**, reload and press Enter on **Edit section**. Choose **1 · Text**. Return with **Cancel**, start a second blank section and cancel it. | The saved block reopens with its original body. Cancel removes the uncommitted addition and leaves the saved section untouched. | **Not run** |
 
 **Connected Section Builder · 19 December 2026**
 
@@ -2632,13 +2648,129 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 1. [Open the fixture](http://localhost:6006/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--preview-device-and-appearance) at `/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--preview-device-and-appearance`. After story playback selects Phone and Dark, select Desktop, then Light. **Expected:** Desktop changes the device and keeps Dark. Light changes only the preview appearance. **Automated result:** The Phone and Dark playback passed. **Manual result:** **Not run**.
 2. [Open the fixture](http://localhost:6006/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--layout-and-sections) at `/?path=/story/apps-my-dev-studio-views-pageforge-page-builder--layout-and-sections`. Observe the initial Light fixture, change the preview to Dark, then reset the story. In a disposable Studio draft repeat with stored System appearance and reopen the saved draft. Use [Studio](http://localhost:3001/studio) at `/studio` and open Page Builder for the disposable draft. **Expected:** The fixture resets to Light. A System draft initially follows the browser. The preview override leaves the stored site preference intact. **Manual result:** **Not run**.
 
+## pageforge-site-page-builder
+
+**Site and page workflow · 20 December 2026**
+
+**Scope and status.** Start with a private homepage, customize a saved design and publish a reviewed subset of pages. Check what a visitor can read at each change. These steps cover the current workflow. Older browser results below describe earlier revisions. Manual browser, hosted Supabase and live AI provider checks for this workflow are **Not run**.
+
+**Setup.** Follow [Before you start](#before-you-start). Run [local Studio](http://localhost:3001/studio) on port 3001 with `PAGEFORGE_BUILDER=true` and all current PageForge migrations on a disposable fixture. Use two confirmed owners in separate browser profiles, a signed-out window, fictional content, two distinct synthetic PNGs and an unused handle. For the optional AI steps use an enabled test assistant with a stubbed provider and available allowance. Use a separate fixture for quota and failure cases.
+
+The links use example IDs. Substitute the current site, page and image IDs and the chosen handle throughout. Use English as the default site language. Repeat controls with the keyboard, long titles, reduced motion and a narrow phone viewport. Run public checks in the signed-out window with caching disabled.
+
+### Create a private site and manage pages
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result and evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Studio](http://localhost:3001/studio) | `/studio` | Check **Your sites** with no sites and again after creating two. Follow **All sites**, **Account settings** and **Billing**. | The list belongs to the signed-in owner. Each site has its own actions and publication status. Account tools remain reachable. | **Not run** |
+| 2 | [New site](http://localhost:3001/studio/sites/new) | `/studio/sites/new` | Start signed out and finish sign-in. Enter Home in **Page title**. Pick **Split** → **Choose sections** → **Contact** → **Hero**. Press Enter on **Move Hero up**, then **Back to layout** and **Create page**. Retry the same submission. | The selection survives going back. One private site opens on its homepage without requiring a public address. Reload and open **Outline** to see Hero on the left and Contact on the right. | **Not run** |
+| 3 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites` | In **Create a blank site**, enter a **Site name**, leave **Site handle** empty and choose **Create site**. Return to the first site. | The second site is private and independent. The first site retains its saved homepage. | **Not run** |
+| 4 | [Studio starter](http://localhost:3001/studio/sites/templates?starter=studio-starter) | `/studio/sites/templates?starter=studio-starter` | Preview the starter and leave without applying. In a separate fixture select a subset, set its **Homepage** and create the site. Retry after a taken handle. | Preview creates nothing. A failed submission preserves the choices. A successful one creates editable private copies of only the selected pages. | **Not run** |
+| 5 | [New page](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/new) | `/studio/sites/:siteId/pages/new` | On the first site, try **Cover** and **Cancel**. Return, enter About in **Page title**, set **Page path** to `/about` and create a **Simple page** with visible content. Repeat with the same path for Hakkında, then correct it to `/hakkinda`. | Cancel leaves the site unchanged. A collision preserves the form. Both saved pages have distinct editor URLs and start private. | **Not run** |
+| 6 | [New page](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/new) | `/studio/sites/:siteId/pages/new` | Create Notes using **Split** → **Choose sections** → **Skip for now**. Create a separate **Blank page** for the optional assistant check. | The empty split retains two columns after reload. The blank page has no sample copy. | **Not run** |
+| 7 | [Site Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001) | `/studio/sites/:siteId` | Choose **Add** → **Add a page from a template**. Supply a **New page slug** and select **Apply page template**. | The new page opens in this site, with its own editable content and unchanged siblings. | **Not run** |
+| 8 | [Site Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001) | `/studio/sites/:siteId` | From Home’s **Page options**, choose **Duplicate** → **Duplicate page**. Rename the copy, edit one heading, save and reopen the original. Archive and restore the copy. | The copy retains its layout. Its changes stay isolated. Archiving and restoring it leaves the homepage in place. | **Not run** |
+| 9 | [Public address](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001#public-handle) | `/studio/sites/:siteId` | Try `studio` and another owner’s handle in **Site handle**. Enter `fixture-studio` and choose **Save handle**. | Invalid or unavailable addresses produce feedback. Saving the available handle leaves the editor URL stable and the public site unavailable. | **Not run** |
+
+### Customize a design and recover local work
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result and evidence |
+| --- | --- | --- | --- | --- | --- |
+| 10 | [Site Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001) | `/studio/sites/:siteId` | Open **Compare site themes**. Choose **Riviera**, **Dark** and **Phone**. Switch to **Canopy** using the same Luna table lamp sample. **Cancel**, reopen, then **Apply to draft** and reload. | Cancel preserves the original theme. Applying saves only the chosen site theme. Color mode, brand and local overrides remain intact. | **Not run** |
+| 11 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | On Home, open **Outline** and inspect the split. Change column widths with the keyboard and cancel a resize with Escape. Try **Pin left**, **Pin right** and **Unpin** under **Pinned column**. Save with the shorter column pinned. | A canceled resize restores the previous widths. Only the chosen column pins while scrolling its row on a wide screen. The default phone stack remains readable. | **Not run** |
+| 12 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Under **Page**, adjust **Row spacing**, **Inner padding** and **Content width**. Set one option back to **Inherit**, then **Save design** and reload. | The saved row reflects its explicit choices. An inherited setting follows the parent without clearing neighboring overrides. | **Not run** |
+| 13 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Toggle **Preview device** between **Desktop** and **Phone**. Change **Canvas zoom** between **Fit**, 75% and 100%. Change **Website appearance** between **Light** and **Dark**. | The canvas responds without creating content edits or undo steps. Controls remain reachable at small widths. | **Not run** |
+| 14 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Use **Show on** to hide a nonessential section on **Phone** and a content group on **Tablet**. Check the preview widths. Choose **Show on all devices**, save and reload. | The chosen breakpoints change independently and reset correctly. Hidden content can still appear in the page source. Only page access controls visitor authorization. | **Not run** |
+| 15 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Open **Sections from a template**. Choose a **Template**, pick nonadjacent sections and set **Add to** to a column. Check **Selected sections**, then **Add selected sections**. Undo once and redo. | Sections appear in template order and inherit the destination theme. Undo removes the batch together. Unavailable images or missing link targets prevent an invalid insertion. | **Not run** |
+| 16 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Open **My presets**. Pick a section or group under **Page, section, group or block**, enter a **Preset name**, select **Keep section theme** and **Save preset**. On About choose **Insert**, edit the new copy and save. | The reusable preset is available within the same site. The original stays unchanged. Connected content retains its references. Another site cannot list this preset. | **Not run** |
+| 17 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | On Home choose **Edit section**, change a heading and choose **Done**. Start another edit, refresh this tab before saving, then **Review recovered work** → **Resume editing**. Cancel the open section and **Save design**. | The first change remains on the page. Cancel removes only the unfinished edit. Reload after saving shows the accepted change without a recovery prompt. | **Not run** |
+| 18 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Refresh with a fresh unsaved change and choose **Discard recovery**. Repeat with a second tab saving a newer revision. Review the conflict and try **Keep my changes for review** before saving again. | Discard returns to saved data. The newer draft remains intact until an explicit save. Recovery is scoped to the owner, tab and page for up to 24 hours or until sign-out. | **Not run** |
+| 19 | [Saved preview](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002/preview) | `/studio/sites/:siteId/pages/:pageId/preview` | Use **Open saved preview** after saving. Make a further unsaved edit in the original tab and reload the preview. Use **Back to editor**. Try the preview URL as the second owner and signed out. | The preview identifies the saved revision, excludes unsaved edits and returns to the same page. Other viewers cannot read the draft. | **Not run** |
+
+### Review assistant proposals on disposable pages
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result and evidence |
+| --- | --- | --- | --- | --- | --- |
+| 20 | [Site assistant](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/assistant) | `/studio/sites/:siteId/assistant` | Open **Site assistant** from the site tools. Select Home, then **Open page editor**. Repeat with an empty site and with the assistant disabled. | Only owned pages in the selected site appear. An empty site offers page creation. Manual editing remains available when AI is unavailable. | **Not run** |
+| 21 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | On the blank page choose **Suggest layout**. Set **Change scope** to **Entire page** and request a split with Hero and Contact in **Describe the change**. Choose **Generate proposal**, **Show current**, **Show proposal** and **Discard proposal**. | The current and proposed layouts are distinguishable. Discarding leaves the saved draft and public site unchanged. | **Not run** |
+| 22 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Generate again and choose **Apply to draft**. Inspect the result, undo, redo and **Save design**. Request a spacing change scoped to one **Row**. Use **Edit prompt** before generating again. | Applying is a reviewable editor change. Only saving persists it. The row-specific edit leaves other rows and authored content intact. | **Not run** |
+| 23 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Change the saved revision in another tab before accepting a proposal. Repeat with an exhausted assistant allowance and an unavailable provider. | A stale proposal requires a new review. The failures give feedback and preserve manual edits without altering a live release. | **Not run** |
+
+### Review publication, languages and visitor access
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result and evidence |
+| --- | --- | --- | --- | --- | --- |
+| 24 | [Site settings](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001#settings) | `/studio/sites/:siteId` | Choose Home as **Homepage**. Leave About out of navigation and **Save site settings**. | The draft preserves the menu choice independently of page access. | **Not run** |
+| 25 | [Images](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001#images) | `/studio/sites/:siteId` | Upload two synthetic PNGs. Attach the first only to About and leave it pending. Approve the second and add it to Home. Save each page. | The owner can preview both attachments. A visitor cannot fetch the pending image. | **Not run** |
+| 26 | [Publication review](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/release) | `/studio/sites/:siteId/release` | Open **Review publication** before changing page access. Inspect **Pages in this release** and follow the access link for Home. | The homepage is private and publication is blocked. Other private pages are excluded. | **Not run** |
+| 27 | [Page access](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002/audience) | `/studio/sites/:siteId/pages/:pageId/audience` | Compare **Live now** with **After publishing**. Choose **Public · Visible to visitors** → **Save visibility change** for Home, About and Hakkında. Leave every other page private. | The draft settings change. About remains unlisted and the site remains unpublished. A second owner cannot change page access. | **Not run** |
+| 28 | [Site languages](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/languages) | `/studio/sites/:siteId/languages` | Select About as **Source page** and Hakkında as **Translated page**, then **Link translation**. Reload and try reusing the same page as both ends. | The valid pair is marked **Draft only**. Invalid pairings cannot replace it. | **Not run** |
+| 29 | [Publication review](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/release) | `/studio/sites/:siteId/release` | Inspect page paths, revisions, sample warnings and image blockers. Approve the fixture image in **Images**. Reopen review in two tabs, edit a page in one, then submit the earlier review. | The unapproved placement blocks publication. Stale review prompts another check without publishing the changed draft. | **Not run** |
+| 30 | [Publication review](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/release) | `/studio/sites/:siteId/release` | Check the latest revisions and select **Publish reviewed draft**. Copy the public links for About, its translation and the image. | Only the reviewed public pages are released. The current snapshot is identified as live and the translation is marked **Published**. | **Not run** |
+| 31 | [About](http://localhost:3001/fixture-studio/about) | `/:handle/about` | Open the direct About link even though it is absent from the menu. Follow the published language link and return. | The unlisted page remains reachable by address. Only available translations are linked. | **Not run** |
+| 32 | [Site languages](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/languages) | `/studio/sites/:siteId/languages` | Choose **Unlink** and reload. Check the live language link before linking the same pair again. | The draft identifies the pending removal while the live translation still works. Relinking restores the draft pair. | **Not run** |
+| 33 | [Page access](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002/audience) | `/studio/sites/:siteId/pages/:pageId/audience` | On About choose **Private · Owner preview only** → **Save visibility change**. Compare both statuses. Choose **Open page preview**, then revisit the live About link. | The owner retains saved preview access. Visitors still see the previous release until the next publication. | **Not run** |
+| 34 | [Publication review](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/release) | `/studio/sites/:siteId/release` | Save a button on Home linked to About. Check the blocker, then repair or remove the link, save and review again. Publish without About. | An excluded destination prevents publication. After repair, About and its translation are excluded together. The previous release is unchanged until publication succeeds. | **Not run** |
+| 35 | [Turkish page](http://localhost:3001/fixture-studio/tr/about) | `/:handle/tr/about` | Open the previously released Turkish link and the original About link. Check any previous slug after a rename. | Both pages and their former aliases are unavailable. The live menu and language links omit them. | **Not run** |
+| 36 | [Sitemap](http://localhost:3001/sitemap.xml) | `/sitemap.xml` | Reload the sitemap and search for the site handle. | Only active canonical public paths remain. No private page or excluded translation is advertised. | **Not run** |
+| 37 | [Public image](http://localhost:3001/api/pageforge/media/fixture-studio/10000000-0000-4000-8000-000000000003) | `/api/pageforge/media/:handle/:assetId` | Request the previously copied image URL. As a control, check a different approved image used on Home. | The image used only by the removed page is unavailable. The still-published image remains available. | **Not run** |
+| 38 | [Publication review](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/release) | `/studio/sites/:siteId/release` | In **Release history**, try **Restore release** for a version containing the newly private page. Change Home to private and return to review. | The older release cannot re-expose the private page. A private homepage blocks a new release until a public homepage is chosen. | **Not run** |
+| 39 | [Publication review](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/release) | `/studio/sites/:siteId/release` | Choose **Withdraw live site**. Reload review and open the saved preview again as the owner. | Withdrawal removes the active public release while keeping the owner’s private drafts and history. | **Not run** |
+| 40 | [Live homepage](http://localhost:3001/fixture-studio) | `/:handle` | Visit the homepage, previously published links and image URLs again signed out. | No withdrawn page or image can be read. Other owners’ sites remain unaffected. | **Not run** |
+
+### Upload a motion background and control playback
+
+Use a disposable local workspace with FFmpeg and ffprobe on the server path, including H.264 decoding and encoding. Use a short fictional H.264 MP4 and an animated GIF. Each source must fit 2 MiB, 10 seconds and 1920 × 1080 pixels per frame. For these steps, restore public access to Home in the draft and use a separate signed-out window. The database checks below use synthetic bytes. Browser playback and hosted conversion are **Not run**.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result and evidence |
+| --- | --- | --- | --- | --- | --- |
+| 41 | [Site media](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001#images) | `/studio/sites/:siteId` | In **Images** select **Video or GIF**. Enter a **Video name**, choose **Video or GIF file** and **Upload video or GIF**. Try a malformed or oversized file. Simulate a lost response and choose **Try upload again** with the original input. | Invalid files leave the list unchanged. A retry creates one private asset. The muted video and PNG poster count together toward storage. Missing conversion tools produce an unavailable message. | PGlite passed for quota rollback, invalid files and replay conflicts. Browser **Not run**. |
+| 42 | [Site media](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001#images) | `/studio/sites/:siteId` | Play the pending clip, choose **Inspect poster** and check access from a second account. Verify that pending media has no playback choice in Page Builder. Choose **Approve video and poster**. | Only the owner can inspect the pending pair. Approval applies to both. Public access still requires a release that uses the asset. | PGlite passed for owner access and approval. Browser **Not run**. |
+| 43 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | In **Page** select the pair under **Page background**. Try **Poster only**, then **Playback** → **Play on request**. Change **Crop**, **Focal point** and **Overlay**. Repeat in **Row 1** → **Background image**. **Save design**, reload and open the saved preview. | The page and row retain their separate settings. Playback starts only on request. Check both device widths and use reduced motion to verify the still poster. | **Not run** |
+| 44 | [Live homepage](http://localhost:3001/fixture-studio) | `/:handle` | Publish Home with **Publish reviewed draft**. Use **Play background** and **Pause background**. Republish with only the poster, then with playback enabled again. Choose **Revoke approval**, reload both media URLs, and withdraw the site. | Only an explicit visible motion background grants the video URL with `?motion=1`. A section cover, hidden row or poster alone cannot grant it. Revocation and withdrawal remove public access to both files. | PGlite passed for release permissions, revocation and withdrawal. Playback **Not run**. |
+
+For the next checks, use a separate published fixture with a public homepage, a two-column row and spare site capacity. Use a simulated verification result for domains. Leave real DNS records untouched.
+
+### Reuse designs, reset overrides and review site changes
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result and evidence |
+| --- | --- | --- | --- | --- | --- |
+| 45 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | In **Catalog** → **My presets** choose a composition under **Page, section, group or block**. Enable **Save as a custom section type**, supply a **Preset name**, then **Create custom type**. **Insert** a copy, edit the source, choose **Type to update** → **Save new version**, then confirm **Archive**. | The latest version is available for new inserts. Older copies retain their own content. Archive removes the type from this site’s picker. A second owner cannot use it. | **Not run** |
+| 46 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | In **Page** → **Row 1** → **Column theme**, change the first column’s color mode to dark. **Save design** and reopen. Choose **Reset Color mode to inherited value**, save and reload. | The source changes from **Column** to the inherited scope. A light site with no intermediate override shows **Light · Site**. The second column keeps its original settings. | **Not run** |
+| 47 | [Page Builder](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/pages/10000000-0000-4000-8000-000000000002) | `/studio/sites/:siteId/pages/:pageId` | Choose **Add** → **Add blank section** → **Add text block**. Change **Body**, **Duplicate block**, **Move block up**, **Delete block** and choose **Done**. Press Enter to reopen the section. | The same page keeps the section and focus. Reopening shows the surviving text. Follow the [blank section checks](#pageforge-section-authoring) for cancellation and rejected media. | DOM interaction passed. Browser **Not run**. |
+| 48 | [Addresses](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/domains) | `/studio/sites/:siteId/domains` | Under **Your addresses** use **Copy address** and **Open**. Rename the handle, then check **Earlier addresses**. On a domain fixture choose **Claim domain**, **Verify domain** and **Detach domain**. | The primary address follows the active site. Earlier addresses resolve to it. An unverified domain stays pending and a detached domain stops routing. A site without a release shows **Not published**. | Browser and live DNS **Not run**. |
+| 49 | [Collections](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/collections) | `/studio/sites/:siteId/collections` | Choose **New collection** → **Save collection**, then **New entry**. Set **Release status**, **Save entry** and publish the reviewed draft. Edit or withdraw the entry, save and use **Open live entry** before publishing again. | The list distinguishes draft changes and removals from the live version. Visitors see the earlier entry until publication. Excluded collections and unreleased entries have no public links. | **Not run** |
+| 50 | [Import a site](http://localhost:3001/studio/sites/import) | `/studio/sites/import` | Under **PageForge file**, supply a fictional export in **JSON file** and choose **Review file**. Expand **Review content and links**. Check the warnings. Select **Copy the reviewed content into a new private draft** → **Create reviewed draft**. Retry a malformed file and a stale review. | Review alone creates nothing. A valid import makes an independent private site. Its copied images require approval. Invalid or stale input leaves the source and destination unchanged. | **Not run** |
+
+### Reference pages and release evidence
+
+Use the [browser prerequisites](../testing.md#browser-environment). Run the [sticky profile](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/grouped-layout.spec.ts) and [media portfolio and showroom](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/reference-pages.spec.ts) together.
+
+```sh
+pnpm --filter my-dev-studio exec playwright test grouped-layout.spec.ts reference-pages.spec.ts --project=desktop-chromium --project=mobile-chromium
+```
+
+Open the HTML report and compare each saved preview with its anonymous release. **Published fixture** records the generated site and page IDs, handle, draft revisions and active release number for that run. Use the same page ID across save, reload and publication. Recreating the fixture generates new IDs.
+
+| Page | How the draft starts | What to compare |
+| --- | --- | --- |
+| About | Choose Cover, add Hero and Profile, then place Work beside Profile and add Contact below. | The profile sticks beside Work, releases before Contact and stacks on narrow screens. A later unpin stays private. Compare 320, 390, 768 and 1440 px. The 720 × 400 reflow check simulates the available space at 200% zoom. Actual browser zoom still needs a manual check. |
+| Media portfolio | Accept a deterministic proposal using the AI layout schema. Replace its hero through the section editor commands. | The revised heading remains visible. Reduced motion shows the still. After a failed video request the poster remains available. This fixture uses no live model. |
+| Showroom | Start with a cover and a catalog grid. Save a customized section as Lights, read it back and insert an independent copy. | Both grids keep their products. Only Studio favourites uses the larger gap. |
+
+The site owns navigation, the default theme, header and footer. A page may override its layout, theme and header presentation. Check the source and a sibling after changing a copy. Transfers create new destination IDs, remap internal links and require fresh media approval. They carry no publication permissions.
+
+For repeatable fixture coverage see [starting layouts](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/starting-layout.spec.ts), [recovery and owner access](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/blank-site.spec.ts), [address conflicts](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/handle-paths.spec.ts) and [database publication checks](../../apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts).
+
+---
+
 ## pageforge-builder
 
 **PageForge Site Builder and Page Builder manual testing**
 
 **Scope and status.** The private, flag-gated workspace creates blank sites and lets owners edit a saved draft. The editor uses Server Actions to save drafts and load the latest revision when reapplying local edits. The public release workflow is tracked separately.
 
-**Prerequisites.** Apply the three PageForge migrations to disposable Supabase data, set `PAGEFORGE_BUILDER=true` in the Studio app, and run Studio on port 3001. Use two confirmed test accounts. Replace the sample IDs in the URLs with the IDs from the browser after creating a site and page.
+**Prerequisites.** Apply all current PageForge migrations to disposable Supabase data, set `PAGEFORGE_BUILDER=true` in the Studio app, and run Studio on port 3001. Use two confirmed test accounts. Replace the sample IDs in the URLs with the IDs from the browser after creating a site and page.
 
 **Manual result.** Hosted browser checks were not run. PGlite and DOM tests use fictional data.
 
@@ -2668,9 +2800,11 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 ## pageforge-collections
 
+For new drafts, use **Page access** → **Public · Visible to visitors** → **Save visibility change** on each page intended for release, including the homepage. See the [PageForge site and page workflow](#pageforge-site-page-builder) for the current review steps.
+
 **PageForge collections**
 
-Run Studio on port 3001 with `PAGEFORGE_BUILDER=true`. Apply the PageForge migrations through `20261216100000` to disposable Supabase data.
+Run Studio on port 3001 with `PAGEFORGE_BUILDER=true`. Apply all current PageForge migrations to disposable Supabase data.
 
 1. Open [Sites](http://localhost:3001/studio/sites), create a site with Home and About, then open **Collections**. Save a Posts collection with the slug `journal` and bind both pages to it.
 2. Save a post with a title, summary, body, byline and tag. Set **Release status** to **Include in next release**. Add a second post with **Draft**. Before publication, the collection and both entry URLs return 404.
@@ -2841,13 +2975,15 @@ The template unit tests checked the remapped visitor links. The disposable PGlit
 
 ## pageforge-release
 
+For new drafts, use **Page access** → **Public · Visible to visitors** → **Save visibility change** on each page intended for release, including the homepage. See the [PageForge site and page workflow](#pageforge-site-page-builder) for the current review steps.
+
 **PageForge publication, templates and images**
 
 1. With the setup below, open [Sites](http://localhost:3001/studio/sites) at `/studio/sites`. Publish a grouped page. Link a button to a group, disable its last child and try publishing again. Publication must fail and the prior page must remain live. Restore the child or change the destination before retrying. The disposable database test rejected the missing destination and preserved the snapshot. Hosted check **Not run**.
 
-**Scope and prerequisites.** Apply the PageForge migrations through `20261216100000` to a disposable Supabase project. Enable `PAGEFORGE_BUILDER=true` in Studio. Use two confirmed test accounts and a separate signed-out browser context. Start with an unused site handle and fictional text and images.
+**Scope and prerequisites.** Apply all current PageForge migrations to a disposable Supabase project. Enable `PAGEFORGE_BUILDER=true` in Studio. Use two confirmed test accounts and a separate signed-out browser context. Start with an unused site handle and fictional text and images.
 
-**Observed locally.** The production build and a smoke run with the disposable PGlite transport passed. The run created a blank site and two pages through the Studio forms, saved and published both layouts, rejected stale edits and reviews, checked another owner's draft access, and exercised withdrawal and restoration. It also verified template subset application and sample warnings, image approval, the canonical redirect and sitemap, and both legacy portfolio and CV routes.
+**Earlier local results.** These checks predate private-by-default page access. The production build and a smoke run with the disposable PGlite transport passed. The run created a blank site and two pages through the Studio forms, saved and published both layouts, rejected stale edits and reviews, checked another owner's draft access, and exercised withdrawal and restoration. It also verified template subset application and sample warnings, image approval, the canonical redirect and sitemap, and both legacy portfolio and CV routes.
 
 A browser check at 320 and 1440 pixels confirmed no horizontal overflow at the smaller width, two Split Scroll columns at the larger width, and keyboard focus on Main after activating **Skip to content**. The browser also loaded the approved hero image. The Playwright projects reached Chromium startup, which the local sandbox blocked. Hosted Supabase and storage verification was not run. Before enabling public routes on a hosted deployment, check the exact legacy username claim in [release boundaries](../reference/pageforge-release-boundaries.md).
 
@@ -2872,6 +3008,8 @@ A browser check at 320 and 1440 pixels confirmed no horizontal overflow at the s
 ---
 
 ## pageforge-studio-routing
+
+For new drafts, use **Page access** → **Public · Visible to visitors** → **Save visibility change** on each page intended for release, including the homepage. See the [PageForge site and page workflow](#pageforge-site-page-builder) for the current review steps.
 
 **Studio routing and public site checks**
 

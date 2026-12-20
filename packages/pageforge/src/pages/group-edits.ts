@@ -40,6 +40,11 @@ const operation = z.discriminatedUnion("type", [
   }),
   z.strictObject({ placementId: id, type: z.literal("duplicate") }),
   z.strictObject({ ...destination, type: z.literal("collapse") }),
+  z.strictObject({
+    placementId: id,
+    type: z.literal("visibility"),
+    visibility: placement.shape.visibility,
+  }),
   z.strictObject({ changes: layout, rowId: id, type: z.literal("layout") }),
   z.strictObject({
     changes: placement.shape.presentation.partial(),
@@ -179,6 +184,9 @@ function edit(page: Page, op: GroupEdit) {
     }
     case "layout":
       Object.assign(find(groups, op.rowId), op.changes);
+      return;
+    case "visibility":
+      locate(page, op.placementId).placement.visibility = op.visibility;
       return;
     case "presentation":
       Object.assign(locate(page, op.placementId).placement.presentation, op.changes);

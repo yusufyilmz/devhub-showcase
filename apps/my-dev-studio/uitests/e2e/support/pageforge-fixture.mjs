@@ -30,6 +30,14 @@ const migrations = [
   "20261217090000_pageforge_active_designs",
   "20261217110000_pageforge_resource_import",
   "20261217120000_pageforge_release_privacy",
+  "20261218090000_pageforge_section_contract",
+  "20261219122702_pageforge_section_layouts",
+  "20261219124917_pageforge_historical_group_targets",
+  "20261220185500_pageforge_copy_design",
+  "20261220190000_pageforge_initial_design",
+  "20261220192000_pageforge_preset_list",
+  "20261220210000_pageforge_page_audience",
+  "20261220220000_pageforge_motion",
 ];
 let database;
 
@@ -91,6 +99,15 @@ const rpcArgs = {
   pageforge_domain_claim: ["target_site"],
   pageforge_domain_route: ["hostname", "target_handle"],
   pageforge_list_assets: ["target_site"],
+  pageforge_list_presets: ["target_site"],
+  pageforge_manage_definition: [
+    "target_site",
+    "target_page",
+    "target_id",
+    "record_kind",
+    "expected_revision",
+    "payload",
+  ],
   pageforge_public_paths: [],
   pageforge_read_builder_record: ["target_site", "target_id", "record_kind"],
   pageforge_read_collection: [
@@ -102,7 +119,9 @@ const rpcArgs = {
     "page_number",
   ],
   pageforge_read_draft_asset: ["target_site", "target_asset"],
+  pageforge_read_draft_motion: ["target_site", "target_asset"],
   pageforge_read_public_asset: ["target_handle", "target_asset"],
+  pageforge_read_public_motion: ["target_handle", "target_asset"],
   pageforge_read_release: ["target_handle", "target_path"],
   pageforge_release_review: ["target_site"],
   pageforge_report_release: ["target_handle", "report_reason"],
@@ -115,7 +134,9 @@ const rpcArgs = {
     "payload",
   ],
   pageforge_set_asset_approval: ["target_site", "target_asset", "approved"],
+  pageforge_set_page_audience: ["target_site", "target_page", "page_audience", "review_token"],
   pageforge_upload_asset: ["target_site", "asset_label", "png_base64"],
+  pageforge_upload_motion: ["target_site", "asset_label", "png_base64", "mp4_base64", "request_id"],
   pageforge_usage: ["target_site"],
   pageforge_write_collection: [
     "target_site",
@@ -184,13 +205,13 @@ async function queryTable(tx, relation, request, url, input) {
     if (request.method === "PATCH")
       return (
         await tx.query(
-          "update public.sites set settings=$1 where id=$2 and owner_id=$3 returning id",
-          [input.settings, id, owner],
+          "update public.sites set settings=$1 where id=$2 and owner_id=$3 and archived_at is null and ($4::jsonb is null or settings=$4::jsonb) returning id",
+          [input.settings, id, owner, equal(url, "settings")],
         )
       ).rows;
     return (
       await tx.query(
-        "select id,handle,settings from public.sites where archived_at is null and ($1::uuid is null or id=$1) and owner_id=$2 order by handle",
+        "select id,handle,settings,active_release_id from public.sites where archived_at is null and ($1::uuid is null or id=$1) and owner_id=$2 order by handle",
         [id, owner],
       )
     ).rows;

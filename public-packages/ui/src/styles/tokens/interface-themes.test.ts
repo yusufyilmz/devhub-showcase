@@ -64,6 +64,19 @@ describe("interface themes", () => {
     scope.dataset.mode = "light";
     expect(token("hero-scrim-strong")).toBe("#f6eddff7");
     expect(token("hero-scrim-clear")).toBe("#f6eddf00");
+    const palettes = new Set<string>();
+    for (const theme of ["amarena", "riviera", "canopy", "kiln"]) {
+      scope.dataset.theme = theme;
+      expect(isAppearanceValue("theme", theme)).toBe(true);
+      for (const mode of ["light", "dark"]) {
+        scope.dataset.mode = mode;
+        expect(token("bg-rgb")).toMatch(/^\d+ \d+ \d+$/);
+        expect(token("accent-rgb")).not.toBe(token("bg-rgb"));
+        expect(token("site-display-family")).toBeTruthy();
+        palettes.add(token("bg-rgb"));
+      }
+    }
+    expect(palettes.size).toBe(8);
     window.close();
   });
 });

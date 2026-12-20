@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
+import { createStartingLayout, draftPageSlug } from "@internal/pageforge/pages";
 import {
   instantiatePageForgeTemplate,
   pageForgeStarters,
@@ -16,6 +17,7 @@ import {
   pageForgeAuthoringSlugSchema,
   pageForgeHandleSchema,
   pageForgeIdSchema,
+  reservedUsernames,
 } from "@internal/types";
 import { pageForgeSiteAppearanceSchema } from "@internal/types/page";
 import { logger } from "@internal/utils/logger";
@@ -28,6 +30,7 @@ import {
   sitePath,
   sitesPath,
 } from "@/features/pageforge/routes";
+import { optionalSiteHandle } from "@/features/pageforge/site-builder/optional-site-handle";
 import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 function reason(error: unknown) {
@@ -48,24 +51,47 @@ function reason(error: unknown) {
 
 export async function createSite(form: FormData) {
   const drafts = await requirePageForgeBuilder();
-  let id: string;
+  let destination: string;
   try {
-    id = await drafts.createSite(
-      z.string().parse(form.get("handle")),
-      {
-        homePageId: null,
-        language: "en",
-        navigation: [],
-        schemaVersion: 1,
-        theme: "system",
-        title: z.string().parse(form.get("title")),
-      },
-      pageForgeIdSchema.parse(form.get("requestId")),
-    );
+    const handle = optionalSiteHandle.parse(form.get("handle"));
+    const title = z.string().trim().min(1).max(120).parse(form.get("title"));
+    const requestId = pageForgeIdSchema.parse(form.get("requestId"));
+    const language = await getInterfaceLocale(sitesPath);
+    if (!handle) {
+      const first = await drafts.createFirstPage(title, "home", language, requestId);
+      destination = pagePath(first.siteId, first.pageId);
+    } else {
+      const id = await drafts.createSite(
+        handle,
+        {
+          homePageId: null,
+          language,
+          navigation: [],
+          schemaVersion: 1,
+          theme: "system",
+          title,
+        },
+        requestId,
+      );
+      destination = sitePath(id);
+    }
   } catch (error) {
     redirect(`${sitesPath}?error=${reason(error)}`);
   }
-  redirect(sitePath(id));
+  redirect(destination);
+}
+
+function startingDesign(name: string, form: FormData) {
+  const layout = form.get("layout") ?? "single";
+  const sections = form.getAll("section");
+  // A title alone keeps the existing empty-page path, including pre-upgrade clients.
+  if (layout === "single" && !sections.length) return undefined;
+  try {
+    return createStartingLayout(name, { layout, sections });
+  } catch (error) {
+    if (error instanceof z.ZodError || error instanceof RangeError) return null;
+    throw error;
+  }
 }
 
 export async function createPageFromTitle(
@@ -81,27 +107,32 @@ export async function createPageFromTitle(
   try {
     const name = z.string().trim().min(1).max(120).parse(input);
     const requestId = pageForgeIdSchema.parse(form.get("requestId"));
-    const slug = name
-      .toLowerCase()
-      .replaceAll("ı", "i")
-      .normalize("NFKD")
-      .replace(/\p{Mark}/gu, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .slice(0, 52)
-      .replace(/^-|-$/g, "");
-    const draftSlug = pageForgeAuthoringSlugSchema.safeParse(slug).success
-      ? slug
-      : `page-${requestId.slice(0, 8)}`;
+    const start = startingDesign(name, form);
+    if (start === null) return { error: "layout", title };
+    const rawPath = form.get("slug");
+    const pathSlug = typeof rawPath === "string" ? rawPath.trim().replace(/^\//, "") : "";
+    const pathResult = pageForgeAuthoringSlugSchema.safeParse(pathSlug);
+    if (rawPath && !pathResult.success) return { error: "invalidPath", title };
+    const draftSlug = pathResult.data ?? draftPageSlug(name, requestId);
     if (siteId) {
       const id = pageForgeIdSchema.parse(siteId);
-      const page = await drafts.createTitledPage(id, name, draftSlug, requestId);
+      const page = await drafts.createTitledPage(
+        id,
+        name,
+        draftSlug,
+        requestId,
+        start,
+        pathResult.success,
+      );
       destination = pagePath(id, page);
     } else {
       const locale = await getInterfaceLocale(path);
-      const result = await drafts.createFirstPage(name, draftSlug, locale, requestId);
+      const result = await drafts.createFirstPage(name, draftSlug, locale, requestId, start);
       destination = pagePath(result.siteId, result.pageId);
     }
   } catch (error) {
+    if (error instanceof PageForgePersistenceError && error.code === "PFG03")
+      return { error: "pathTaken", title };
     if (!(error instanceof z.ZodError) && !(error instanceof PageForgePersistenceError))
       throw error;
     if (
@@ -119,8 +150,16 @@ export async function createPageFromTitle(
 export async function claimSiteHandle(siteId: string, form: FormData) {
   const drafts = await requirePageForgeBuilder();
   const id = pageForgeIdSchema.parse(siteId);
+  const input = form.get("handle");
+  const handle = pageForgeHandleSchema.safeParse(input);
+  if (!handle.success) {
+    const reserved =
+      typeof input === "string" &&
+      reservedUsernames.some((name) => name === input.trim().toLowerCase());
+    redirect(`${sitePath(id)}?error=${reserved ? "reserved" : "invalidHandle"}#public-handle`);
+  }
   try {
-    await drafts.claimHandle(id, z.string().parse(form.get("handle")));
+    await drafts.claimHandle(id, handle.data);
   } catch (error) {
     redirect(`${sitePath(id)}?error=${reason(error)}#public-handle`);
   }
@@ -167,7 +206,7 @@ export async function saveSiteSettings(siteId: string, form: FormData) {
   } catch (error) {
     redirect(`${sitePath(id)}?error=${reason(error)}`);
   }
-  redirect(sitePath(id));
+  redirect(`${sitePath(id)}?settings=saved#settings`);
 }
 
 export async function saveSiteTranslations(siteId: string, form: FormData) {
@@ -190,6 +229,31 @@ export async function saveSiteTranslations(siteId: string, form: FormData) {
     redirect(`${path}?error=${reason(error)}`);
   }
   redirect(`${path}?saved=1`);
+}
+
+function redirectPageError(
+  id: string,
+  operation: string,
+  pageId: string | undefined,
+  error: unknown,
+): never {
+  if (
+    operation === "duplicate" &&
+    error instanceof PageForgePersistenceError &&
+    ["22023", "40001"].includes(error.code)
+  )
+    redirect(`${sitePath(id)}?error=copyUnavailable`);
+  if (
+    operation === "rename" &&
+    pageId &&
+    error instanceof PageForgePersistenceError &&
+    error.code === "40001"
+  )
+    redirect(pagePath(id, pageId));
+  const issue = reason(error);
+  redirect(
+    `${sitePath(id)}?error=${operation === "archive" && issue === "invalid" ? "archive" : issue}`,
+  );
 }
 
 export async function manageSitePage(
@@ -236,17 +300,7 @@ export async function manageSitePage(
           }),
     });
   } catch (error) {
-    if (
-      operation === "rename" &&
-      pageId &&
-      error instanceof PageForgePersistenceError &&
-      error.code === "40001"
-    )
-      redirect(pagePath(id, pageId));
-    const issue = reason(error);
-    redirect(
-      `${sitePath(id)}?error=${operation === "archive" && issue === "invalid" ? "archive" : issue}`,
-    );
+    redirectPageError(id, operation, pageId, error);
   }
   redirect(
     operation === "create" || operation === "duplicate" ? pagePath(id, target) : sitePath(id),
@@ -269,7 +323,7 @@ export async function applyStarter(
 
   const title = z.string().trim().min(1).max(120).safeParse(form.get("title"));
   if (!title.success) return "title";
-  const handle = pageForgeHandleSchema.safeParse(form.get("handle"));
+  const handle = optionalSiteHandle.safeParse(form.get("handle"));
   if (!handle.success) return "handle";
   const pages = z
     .object({ choices: z.array(z.string()).min(1).max(50), home: z.string() })
@@ -278,7 +332,12 @@ export async function applyStarter(
   const id = pageForgeIdSchema.safeParse(form.get("requestId"));
   if (!id.success) return "save";
 
-  const selection = { ...pages.data, handle: handle.data, key, title: title.data };
+  const selection = {
+    ...pages.data,
+    ...(handle.data && { handle: handle.data }),
+    key,
+    title: title.data,
+  };
   let template: ReturnType<typeof instantiatePageForgeTemplate>;
   try {
     template = instantiatePageForgeTemplate(selection);
@@ -314,7 +373,9 @@ export async function applyStarter(
 export async function addStarterPage(siteId: string, form: FormData) {
   const drafts = await requirePageForgeBuilder();
   const id = pageForgeIdSchema.parse(siteId);
+  let pageId: string;
   try {
+    pageId = pageForgeIdSchema.parse(form.get("requestId"));
     const [key, source] = z
       .tuple([z.string().min(1), z.string().min(1)])
       .parse(z.string().parse(form.get("page")).split("/"));
@@ -322,18 +383,22 @@ export async function addStarterPage(siteId: string, form: FormData) {
       choices: [source],
       home: source,
       key,
+      singlePageId: pageId,
       slug: z.string().parse(form.get("slug")),
       title: "Page starter",
     });
     await drafts.applyTemplate(key, undefined, template, id, {
-      id: pageForgeIdSchema.parse(form.get("requestId")),
+      id: pageId,
       selection: { slug: form.get("slug") as string, source },
     });
   } catch (error) {
     const result = error instanceof PageForgePersistenceError ? reason(error) : "invalid";
     redirect(`${sitePath(id)}?error=${result}`);
   }
-  redirect(sitePath(id));
+  // Follow the original page even if its slug has since been reused by another page.
+  const pages = await drafts.listPages(id).catch(() => []);
+  const saved = pages.find((page) => page.id === pageId);
+  redirect(saved ? pagePath(id, saved.id) : sitePath(id));
 }
 
 export async function changeImageApproval(

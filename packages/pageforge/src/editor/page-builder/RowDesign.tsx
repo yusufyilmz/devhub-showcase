@@ -5,8 +5,9 @@ import type { PageForgePageDraft as Page, PageForgeAsset } from "@internal/types
 import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 import { sectionName } from "../../pages/editor";
-import type { GroupEdit } from "../../pages/group-edits";
-import { AssetField, Choice } from "../shared/DesignFields";
+import { AssetField, Choice, StylePicker } from "../shared/DesignFields";
+import { DeviceVisibility } from "../shared/DeviceVisibility";
+import type { Update } from "./PagePanels";
 
 type Row = Page["document"]["groups"][number];
 type Placement = Row["slots"][number]["placements"][number];
@@ -42,11 +43,93 @@ function Setting<T extends keyof Labels>({
   );
 }
 
+type Background = Pick<
+  Row,
+  | "backgroundAssetId"
+  | "backgroundMotion"
+  | "backgroundCrop"
+  | "backgroundPosition"
+  | "backgroundOverlay"
+>;
+
+function BackgroundFields({
+  assets,
+  current,
+  page,
+  set,
+}: {
+  assets: PageForgeAsset[];
+  current: Background;
+  page?: boolean;
+  set: (update: Background) => void;
+}) {
+  const t = useMessages().studio.rowDesign;
+  const eligible = assets.filter((asset) => asset.status !== "revoked");
+  const selected = eligible.find((asset) => asset.id === current.backgroundAssetId);
+  if (!eligible.length && !current.backgroundAssetId) return null;
+  return (
+    <>
+      <AssetField
+        assets={eligible}
+        empty={page ? t.none : t.inherit}
+        label={page ? t.pageBackground : t.backgroundImage}
+        size="sm"
+        unavailable={t.unavailable}
+        value={current.backgroundAssetId}
+        write={(asset) =>
+          set({
+            backgroundAssetId: asset?.id,
+            backgroundCrop: undefined,
+            backgroundMotion: undefined,
+            backgroundOverlay: undefined,
+            backgroundPosition: undefined,
+          })
+        }
+      />
+      {selected?.motion && selected.status === "pending" && (
+        <p className="text-sm text-muted-foreground">{t.pendingVideo}</p>
+      )}
+      {selected?.motion && selected.status === "approved" && (
+        <Setting
+          choose={(mode) => set({ backgroundMotion: mode === "motion" || undefined })}
+          label={t.playback}
+          options={["poster", "motion"]}
+          value={current.backgroundMotion ? "motion" : "poster"}
+        />
+      )}
+      {selected?.motion && current.backgroundMotion && (
+        <>
+          <Setting
+            choose={(backgroundCrop) => set({ backgroundCrop })}
+            label={t.crop}
+            options={["cover", "contain"]}
+            value={current.backgroundCrop ?? "cover"}
+          />
+          <Setting
+            choose={(backgroundPosition) => set({ backgroundPosition })}
+            label={t.focal}
+            options={["center", "top", "bottom", "left", "right"]}
+            value={current.backgroundPosition ?? "center"}
+          />
+          <Setting
+            choose={(backgroundOverlay) => set({ backgroundOverlay })}
+            label={t.overlay}
+            options={["soft", "strong"]}
+            value={current.backgroundOverlay ?? "strong"}
+          />
+        </>
+      )}
+    </>
+  );
+}
+
 export function PageDesign({
+  assets,
   document,
   change,
 }: {
   document: Page["document"];
+  assets: PageForgeAsset[];
   change: (update: (draft: Page) => void) => void;
 }) {
   const t = useMessages().studio.rowDesign;
@@ -71,6 +154,16 @@ export function PageDesign({
         label={t.header}
         options={["standard", "compact"]}
         value={document.header ?? "standard"}
+      />
+      <BackgroundFields
+        assets={assets}
+        current={document}
+        page
+        set={(fields) =>
+          change((draft) => {
+            Object.assign(draft.document, fields);
+          })
+        }
       />
     </>
   );
@@ -102,13 +195,17 @@ function MinimumHeight({
   );
 }
 
-type Apply = (operation: GroupEdit) => void;
+type Apply = (operation: Update) => void;
 function PlacementDesign({
+  row,
+  slot,
   page,
   placement,
   apply,
 }: {
   page: Page;
+  row: Row;
+  slot: Row["slots"][number];
   placement: Placement;
   apply: Apply;
 }) {
@@ -135,6 +232,17 @@ function PlacementDesign({
         options={["inherit", ...spacing]}
         value={placement.presentation.padding ?? "inherit"}
       />
+      <StylePicker
+        parents={{ column: slot.theme, row: row.theme }}
+        scope="placement"
+        theme={placement.presentation.theme}
+        write={(theme) => set({ theme })}
+      />
+      <DeviceVisibility
+        name={sectionName(section)}
+        value={placement.visibility}
+        write={(visibility) => apply({ placementId: placement.id, type: "visibility", visibility })}
+      />
     </fieldset>
   );
 }
@@ -151,7 +259,7 @@ export function RowDesign({
   page: Page;
 }) {
   const t = useMessages().studio.rowDesign;
-  const available = assets.filter((asset) => asset.status !== "revoked");
+  const columnLabel = useMessages().studio.themeSources.column;
   function set(changes: Partial<Omit<Row, "id" | "slots">>) {
     apply({ changes, rowId: row.id, type: "layout" });
   }
@@ -169,17 +277,7 @@ export function RowDesign({
         options={["plain", "muted", "tinted", "gradient"]}
         value={row.surface ?? "plain"}
       />
-      {(row.backgroundAssetId || available.length > 0) && (
-        <AssetField
-          assets={available}
-          empty={t.none}
-          label={t.backgroundImage}
-          size="sm"
-          unavailable={t.unavailable}
-          value={row.backgroundAssetId}
-          write={(asset) => set({ backgroundAssetId: asset?.id })}
-        />
-      )}
+      <BackgroundFields assets={assets} current={row} set={set} />
       <MinimumHeight height={row.minHeight} write={(minHeight) => set({ minHeight })} />
       <Setting
         choose={(gap) => set({ gap: gap === "inherit" ? undefined : gap })}
@@ -187,11 +285,37 @@ export function RowDesign({
         options={["inherit", ...spacing]}
         value={row.gap ?? "inherit"}
       />
-      {row.slots.flatMap((slot) =>
-        slot.placements.map((placement) => (
-          <PlacementDesign apply={apply} key={placement.id} page={page} placement={placement} />
-        )),
-      )}
+      <StylePicker parents={{}} scope="row" theme={row.theme} write={(theme) => set({ theme })} />
+      {row.slots.map((slot, index) => (
+        <fieldset className="grid gap-sm min-w-0" key={slot.id}>
+          <legend className="text-sm font-semibold">
+            {columnLabel} {index + 1}
+          </legend>
+          <StylePicker
+            parents={{ row: row.theme }}
+            scope="column"
+            theme={slot.theme}
+            write={(theme) =>
+              apply((draft) => {
+                const target = draft.document.groups
+                  .find((item) => item.id === row.id)
+                  ?.slots.find((item) => item.id === slot.id);
+                if (target) target.theme = theme;
+              })
+            }
+          />
+          {slot.placements.map((placement) => (
+            <PlacementDesign
+              apply={apply}
+              key={placement.id}
+              page={page}
+              placement={placement}
+              row={row}
+              slot={slot}
+            />
+          ))}
+        </fieldset>
+      ))}
     </>
   );
 }

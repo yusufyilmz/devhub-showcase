@@ -4,22 +4,32 @@ import { cn } from "../../styles/cn";
 
 export const previewDevices = ["desktop", "phone"] as const;
 export const previewAppearances = ["light", "dark"] as const;
+const zoomLevels = ["fit", "75", "100"] as const;
+export type PreviewZoom = (typeof zoomLevels)[number];
 export type PreviewDevice = (typeof previewDevices)[number];
 export type PreviewAppearance = (typeof previewAppearances)[number];
 
+type Choice = PreviewDevice | PreviewAppearance | PreviewZoom;
+type Label = Choice | "device" | "appearance" | "zoom";
 export type PreviewToolbarProps = {
   appearance: PreviewAppearance;
   className?: string;
   device: PreviewDevice;
   /** Visible labels, for translation. Defaults to English. */
-  labels?: Partial<Record<PreviewDevice | PreviewAppearance, string>>;
+  labels?: Partial<Record<Label, string>>;
+  /** Omit both zoom props for a host without a scalable canvas. */
+  zoom?: PreviewZoom;
+  onZoomChange?: (zoom: PreviewZoom) => void;
   onAppearanceChange: (appearance: PreviewAppearance) => void;
   onDeviceChange: (device: PreviewDevice) => void;
 };
 
-const defaultLabels: Record<PreviewDevice | PreviewAppearance, string> = {
+const defaultLabels: Record<Choice, string> = {
+  "75": "75%",
+  "100": "100%",
   dark: "Dark",
   desktop: "Desktop",
+  fit: "Fit",
   light: "Light",
   phone: "Phone",
 };
@@ -32,18 +42,29 @@ export function PreviewToolbar({
   labels,
   onAppearanceChange,
   onDeviceChange,
+  zoom,
+  onZoomChange,
 }: PreviewToolbarProps) {
   return (
     <Toolbar className={cn("justify-between p-s", className)} data-slot="preview-toolbar">
       <PreviewChoices
-        label="Preview device"
+        label={labels?.device ?? "Preview device"}
         labels={labels}
         onChange={onDeviceChange}
         options={previewDevices}
         selected={device}
       />
+      {zoom && onZoomChange && (
+        <PreviewChoices
+          label={labels?.zoom ?? "Canvas zoom"}
+          labels={labels}
+          onChange={onZoomChange}
+          options={zoomLevels}
+          selected={zoom}
+        />
+      )}
       <PreviewChoices
-        label="Website appearance"
+        label={labels?.appearance ?? "Website appearance"}
         labels={labels}
         onChange={onAppearanceChange}
         options={previewAppearances}
@@ -53,7 +74,7 @@ export function PreviewToolbar({
   );
 }
 
-function PreviewChoices<T extends PreviewDevice | PreviewAppearance>({
+function PreviewChoices<T extends Choice>({
   label,
   labels,
   onChange,

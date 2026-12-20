@@ -36,9 +36,27 @@ const slot = z.strictObject({
   placements: z.array(placement).max(limit),
   theme: theme.optional(),
 });
+const background = {
+  backgroundAssetId: id.optional(),
+  backgroundCrop: z.enum(["cover", "contain"]).optional(),
+  backgroundMotion: z.boolean().optional(),
+  backgroundOverlay: z.enum(["soft", "strong"]).optional(),
+  backgroundPosition: z.enum(["center", "top", "bottom", "left", "right"]).optional(),
+};
+function checkBackground(
+  value: { backgroundMotion?: boolean; backgroundAssetId?: string },
+  ctx: z.RefinementCtx,
+) {
+  if (value.backgroundMotion && !value.backgroundAssetId)
+    ctx.addIssue({
+      code: "custom",
+      message: "A motion background needs a poster",
+      path: ["backgroundAssetId"],
+    });
+}
 const group = z
   .strictObject({
-    backgroundAssetId: id.optional(),
+    ...background,
     gap: spacing.optional(),
     id,
     leftPercent: z.number().min(1).max(99).optional(),
@@ -50,6 +68,7 @@ const group = z
     width: z.enum(placementWidths).optional(),
   })
   .superRefine((value, ctx) => {
+    checkBackground(value, ctx);
     if (value.leftPercent !== undefined && value.slots.length !== 2)
       ctx.addIssue({
         code: "custom",
@@ -65,26 +84,29 @@ const group = z
 
 // The containing draft supplies siteId and pageId. Array order is the reading order.
 const draft = z.strictObject({
-  document: z.strictObject({
-    groups: z.array(group).max(limit),
-    header: z.enum(["standard", "compact"]).optional(),
-    heading: z.enum(["page", "hero"]).optional(),
-    pageType: pageForgeBuilderTypeSchema
-      .refine(
-        (tag) => tag.source === "custom" || pageKinds.some((kind) => kind === tag.key),
-        "Unknown built-in page type",
-      )
-      .optional(),
-    schemaVersion: z.literal(2),
-    seo: z
-      .strictObject({
-        description: z.string().max(300).optional(),
-        title: z.string().trim().min(1).max(120).optional(),
-      })
-      .optional(),
-    theme: theme.optional(),
-    title: z.string().trim().min(1).max(120),
-  }),
+  document: z
+    .strictObject({
+      ...background,
+      groups: z.array(group).max(limit),
+      header: z.enum(["standard", "compact"]).optional(),
+      heading: z.enum(["page", "hero"]).optional(),
+      pageType: pageForgeBuilderTypeSchema
+        .refine(
+          (tag) => tag.source === "custom" || pageKinds.some((kind) => kind === tag.key),
+          "Unknown built-in page type",
+        )
+        .optional(),
+      schemaVersion: z.literal(2),
+      seo: z
+        .strictObject({
+          description: z.string().max(300).optional(),
+          title: z.string().trim().min(1).max(120).optional(),
+        })
+        .optional(),
+      theme: theme.optional(),
+      title: z.string().trim().min(1).max(120),
+    })
+    .superRefine(checkBackground),
   sections: z
     .array(
       z.union([

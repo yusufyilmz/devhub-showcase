@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 
+import type { Locale } from "@internal/config/i18n";
 import { ReviewDraft } from "@internal/pageforge/site-builder";
 import { Button } from "@mydevstudio/ui/button";
 import { Input } from "@mydevstudio/ui/input";
@@ -27,11 +28,13 @@ const panel = "grid gap-md rounded-xl border border-border bg-card p-lg";
 
 export function SiteImportView({
   apply,
+  locale,
   error,
   review,
 }: {
   apply: (form: FormData) => Promise<void>;
   error?: string;
+  locale?: Locale;
   review: (previous: TransferReview | null, form: FormData) => Promise<TransferReview>;
 }) {
   // A second review must not send the previous file back alongside the new upload.
@@ -55,7 +58,9 @@ export function SiteImportView({
         <p role="alert">{errors[error as keyof typeof errors]}</p>
       )}
       {result && "error" in result && <p role="alert">{result.error}</p>}
-      {result && !("error" in result) && <ReviewDraft apply={apply} result={result} />}
+      {result && !("error" in result) && (
+        <ReviewDraft apply={apply} locale={locale} result={result} />
+      )}
       <div className="grid items-start gap-md sm:grid-cols-2">
         <section className={panel}>
           <h2 className="text-xl font-semibold">Your portfolio</h2>

@@ -6,11 +6,14 @@ import type {
   PageForgeSectionNode,
   PageForgeSectionTheme,
 } from "@internal/types/page";
+import { pageForgeSectionNodeSchema } from "@internal/types/page";
 
 import { availableSides, insertBlock, locate, removeBlock } from "../sections/block-layout";
 import { createSection } from "../sections/documents";
 import { createHistory, recordChange, redo, undo } from "../sections/history";
+import { copySection } from "../sections/identity";
 import { createSectionPreset } from "../sections/presets";
+import { transferDesign } from "../transfer/design";
 import {
   applyGroupEdits,
   type InsertTarget,
@@ -84,19 +87,36 @@ export function updateSection(page: Page, section: Section, theme?: PageForgeSec
 
 export function createStarterSection(
   assets: PageForgeAsset[],
-  kind: "text" | "services" | "faq" | "gallery",
+  kind: "blank" | "text" | "services" | "faq" | "gallery",
 ) {
+  if (kind === "blank") return createSection(id());
   const section =
     kind === "text"
       ? createSection(id(), "Text")
       : kind === "gallery"
         ? createSectionPreset(
-            { images: assets.slice(0, 4).map((a) => ({ alt: a.label, assetId: a.id })), kind },
+            {
+              images: assets
+                .filter((asset) => asset.status !== "revoked")
+                .slice(0, 4)
+                .map((a) => ({ alt: a.label, assetId: a.id })),
+              kind,
+            },
             id,
           )
         : createSectionPreset({ kind }, id);
   if (kind === "text") section.document.header = { title: "New section" };
   return section;
+}
+
+/** A page slot accepts a section placement, never a bare block or a nested section. */
+export function sectionFromBlock(input: unknown, theme?: PageForgeSectionTheme) {
+  const block = pageForgeSectionNodeSchema.parse(input);
+  if (block.kind === "group") throw new RangeError("Choose one block");
+  const section = createSection(id());
+  section.document.content = [block];
+  if (theme) section.document.theme = theme;
+  return copySection(section, id);
 }
 
 export function insertPageSection(
@@ -118,6 +138,9 @@ export const pageEditor = {
       const found = locate(nodes, id);
       return found ? availableSides(found) : [];
     },
+  },
+  copyTemplatePage(page: Page, links: Map<string, string>) {
+    return transferDesign(page, links, id, true, "same-site");
   },
   createHistory,
   createStarterSection,

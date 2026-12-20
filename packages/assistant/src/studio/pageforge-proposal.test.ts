@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { createStartingLayout } from "@internal/pageforge/pages";
+import {
+  pageForgeAssistantProposal,
+  pageForgeEditorProposal,
+  pageLayoutOutline,
+} from "@internal/pageforge/pages/assistant";
 import type { PageForgeSection } from "@internal/types";
 
 import type { AssistantService } from "../generation/provider";
@@ -18,6 +24,56 @@ const hero = {
 } satisfies PageForgeSection;
 
 describe("PageForge assistant proposals", () => {
+  it("bounds layout output to registered sections and rejects unrequested page data", async () => {
+    const generate = vi.fn();
+    const model = new PageForgeProposalModel({ generate } as unknown as AssistantService);
+    const create = {
+      kind: "page-create",
+      layout: "single",
+      missingFacts: [],
+      sections: ["Hero"],
+      summary: "Add intro",
+    };
+    const request = (value: unknown) => {
+      generate.mockResolvedValueOnce({ output_text: JSON.stringify(value), status: "completed" });
+      return model.pageLayout("Start simple", []);
+    };
+    await expect(request(create)).resolves.toEqual(create);
+    await expect(request({ ...create, sections: ["Unknown"] })).rejects.toThrow();
+    await expect(request({ ...create, style: "hostile" })).rejects.toThrow();
+    expect(generate.mock.calls[0]?.[1]).toMatchObject({ store: false });
+  });
+
+  it("restricts a populated page to edit operations in the registered proposal schema", async () => {
+    const generate = vi.fn();
+    const model = new PageForgeProposalModel({ generate } as unknown as AssistantService);
+    const { design } = createStartingLayout("Portfolio", {
+      layout: "split",
+      sections: ["Profile", "Work"],
+    });
+    const rows = pageLayoutOutline(design);
+    const plan = {
+      kind: "page-edit",
+      missingFacts: [],
+      operations: [{ rowId: rows[0]!.id, type: "gap", value: "tight" }],
+      summary: "Tighten the gap",
+    };
+    const request = (value: unknown) => {
+      generate.mockResolvedValueOnce({ output_text: JSON.stringify(value), status: "completed" });
+      return model.pageLayout("Make it more compact", rows);
+    };
+    await expect(request(plan)).resolves.toEqual(pageForgeEditorProposal.parse(plan));
+    expect(pageForgeAssistantProposal.safeParse(plan).success).toBe(false);
+    await expect(
+      request({ ...plan, operations: new Array(13).fill(plan.operations[0]) }),
+    ).rejects.toThrow();
+    await expect(request({ ...plan, operations: [{ type: "script" }] })).rejects.toThrow();
+    expect(generate.mock.calls[0]?.[1]).toMatchObject({
+      store: false,
+      text: { format: { schema: { additionalProperties: false }, strict: true } },
+    });
+  });
+
   it("limits composition suggestions to editable copy and restricts heading edits", async () => {
     const generate = vi.fn();
     const model = new PageForgeProposalModel({ generate } as unknown as AssistantService);

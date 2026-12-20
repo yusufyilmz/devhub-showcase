@@ -15,6 +15,7 @@ import {
   SpacingPicker,
   StylePicker,
 } from "../shared/DesignFields";
+import { type SaveSiteTheme, SiteThemeComparison } from "./SiteThemeComparison";
 
 const titles = {
   add: "Add a page",
@@ -49,6 +50,7 @@ export function PageOptionsButton({ id, title }: { id: string; title: string }) 
 
 export function SiteTools({
   initial,
+  saveTheme,
   children,
   add,
   pages,
@@ -58,6 +60,7 @@ export function SiteTools({
   more,
 }: {
   initial: PageForgeSectionTheme;
+  saveTheme?: SaveSiteTheme;
   children: ReactNode;
   add: ReactNode;
   pages: { id: string; title: string; options: ReactNode }[];
@@ -66,7 +69,15 @@ export function SiteTools({
   images?: ReactNode;
   more: ReactNode;
 }) {
-  const [theme, write] = useState(initial);
+  const [draft, write] = useState<PageForgeSectionTheme>();
+  // A comparison saves without navigation. A refreshed settings response supplies
+  // the next comparison baseline, independently of any local changes in the dock.
+  const [applied, setApplied] = useState<{
+    source: PageForgeSectionTheme;
+    theme: PageForgeSectionTheme;
+  }>();
+  const savedTheme = applied?.source === initial ? applied.theme : initial;
+  const theme = draft ?? savedTheme;
   const [ready, setReady] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null);
   const [selected, setSelected] = useState<string>();
@@ -127,11 +138,24 @@ export function SiteTools({
           select={select}
           title={isCategory(panel) ? `Site ${panel}` : titles[panel ?? "settings"]}
         >
+          {panel === "Theme" && saveTheme && (
+            <SiteThemeComparison
+              initial={savedTheme}
+              save={saveTheme}
+              theme={theme}
+              write={(next) => {
+                write(undefined);
+                setApplied({ source: initial, theme: next });
+              }}
+            />
+          )}
           {isCategory(panel) && (
             <StylePicker
               category={panel}
               key={panel}
-              layout={<SpacingPicker name="Site spacing" theme={theme} write={write} />}
+              layout={
+                <SpacingPicker name="Site spacing" scope="site" theme={theme} write={write} />
+              }
               scope="site"
               select={select}
               theme={theme}

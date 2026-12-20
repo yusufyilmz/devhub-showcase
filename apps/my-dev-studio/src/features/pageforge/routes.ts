@@ -1,6 +1,8 @@
 export const sitesPath = "/studio/sites";
 export const sitePath = (siteId: string) => `${sitesPath}/${siteId}`;
 export const pagePath = (siteId: string, pageId: string) => `${sitePath(siteId)}/pages/${pageId}`;
+export const audiencePath = (siteId: string, pageId: string) =>
+  `${pagePath(siteId, pageId)}/audience`;
 export const previewPath = (siteId: string, pageId: string) =>
   `${pagePath(siteId, pageId)}/preview`;
 export const newSitePath = `${sitesPath}/new`;
@@ -25,6 +27,11 @@ export function collectionsPath(
   if (entry) params.set("entry", entry);
   if (result) params.set("result", result);
   return `${sitePath(siteId)}/collections${params.size ? `?${params}` : ""}`;
+}
+
+export function siteAssistantPath(siteId: string, pageId?: string) {
+  const base = `${sitePath(siteId)}/assistant`;
+  return pageId ? `${base}?${new URLSearchParams({ pageId })}` : base;
 }
 
 export const pageForgeAssistantPath = `${sitesPath}/assistant`;

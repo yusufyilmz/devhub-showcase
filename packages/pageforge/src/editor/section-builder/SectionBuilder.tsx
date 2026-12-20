@@ -117,7 +117,7 @@ export function SectionBuilder({
   const theme = doc.kind === "composition" ? doc.theme : placementTheme;
   const layout = (
     <div className="grid gap-md">
-      <SpacingPicker name="Section spacing" theme={theme} write={changeTheme} />
+      <SpacingPicker name="Section spacing" scope="section" theme={theme} write={changeTheme} />
       <GroupLayouts doc={doc} refresh={refresh} />
     </div>
   );

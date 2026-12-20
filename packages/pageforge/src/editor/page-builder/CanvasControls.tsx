@@ -68,6 +68,7 @@ type Drag = {
   initial: number;
   previous: string;
   width: number;
+  scale: number;
   next: number;
 };
 
@@ -75,11 +76,13 @@ type Drag = {
 export function ResizeHandle({
   label,
   columns = false,
+  select,
   value,
   commit,
 }: {
   label: string;
   columns?: boolean;
+  select?: () => void;
   value?: number;
   commit: (size: number) => void;
 }) {
@@ -107,6 +110,7 @@ export function ResizeHandle({
       aria-valuenow={value ?? (columns ? 50 : min)}
       aria-valuetext={value ? `${value}${columns ? "%" : "px"}` : columns ? "50%" : "Auto"}
       data-resize={columns ? "columns" : "height"}
+      onFocus={select}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           finish(false);
@@ -132,7 +136,9 @@ export function ResizeHandle({
         e.currentTarget.focus({ preventScroll: true });
         e.currentTarget.setPointerCapture(e.pointerId);
         const rect = element.getBoundingClientRect();
-        const initial = columns ? (value ?? 50) : Math.round(rect.height);
+        // Pointer coordinates include canvas zoom. Persist lengths in unscaled page pixels.
+        const scale = element.offsetWidth ? rect.width / element.offsetWidth || 1 : 1;
+        const initial = columns ? (value ?? 50) : Math.round(rect.height / scale);
         drag.current = {
           element,
           initial,
@@ -140,9 +146,10 @@ export function ResizeHandle({
           origin: columns ? e.clientX : e.clientY,
           pointer: e.pointerId,
           previous: element.style.getPropertyValue(property),
+          scale,
           width: Math.max(
             1,
-            rect.width - (Number.parseFloat(getComputedStyle(element).columnGap) || 0),
+            rect.width - (Number.parseFloat(getComputedStyle(element).columnGap) || 0) * scale,
           ),
         };
       }}
@@ -151,7 +158,7 @@ export function ResizeHandle({
         if (!session || session.pointer !== e.pointerId) return;
         const delta = columns
           ? ((e.clientX - session.origin) * 100) / session.width
-          : e.clientY - session.origin;
+          : (e.clientY - session.origin) / session.scale;
         session.next = clamp(session.initial + delta);
         session.element.style.setProperty(
           property,

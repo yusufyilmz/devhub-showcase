@@ -155,6 +155,28 @@ export const FullWidthHero: StoryObj<typeof meta> = {
   },
 };
 
+const motionPage = visitPage("light", "standard", "compact");
+const heroRow = motionPage.document.groups[0];
+if (heroRow) {
+  heroRow.backgroundAssetId = id(99);
+  heroRow.backgroundMotion = true;
+  heroRow.backgroundOverlay = "strong";
+}
+
+export const MotionHero: StoryObj<typeof meta> = {
+  args: {
+    assets: [id(99)],
+    assetUrl: () => "/artwork/motion/tides.png",
+    content: motionPage,
+  },
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvasElement.querySelector('[data-slot="motion-poster"]')).toBeVisible();
+    await expect(canvasElement.querySelector("video")).toBeNull();
+    await expect(canvas.getByRole("link", { name: /Reserve a place/ })).toBeVisible();
+    await expect(canvas.getByText("Can we book a private room?")).toBeVisible();
+  },
+};
+
 export const NarrowHero: StoryObj<typeof meta> = {
   args: { content: visitPage("dark", "compact", "spacious") },
   globals: { theme: "bloom" },

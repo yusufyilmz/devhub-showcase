@@ -1,10 +1,17 @@
 import { notFound } from "next/navigation";
 
 import { getPageForgeCollections } from "@internal/lib/services/pageforge-collections";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
+import {
+  getPageForgeCustomOrigin,
+  pageForgePublicUrl,
+} from "@/features/pageforge/publishing/domain-routing";
+import { collectionsPath } from "@/features/pageforge/routes";
 import { CollectionsView } from "@/features/pageforge/site-builder/CollectionsView";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 import { saveCollection, saveCollectionEntry } from "./actions";
 
@@ -28,16 +35,35 @@ export default async function CollectionsPage({
   const collection = collections.find(({ slug }) => slug === query.collection);
   const entry = collection?.entries.find(({ slug }) => slug === query.entry);
   if ((query.collection && !collection) || (query.entry && !entry)) notFound();
+  const [locale, review] = await Promise.all([
+    getInterfaceLocale(collectionsPath(id, collection?.slug, entry?.slug)),
+    collection ? (await getPageForgeReleases()).review(id) : null,
+  ]);
+  const live = review?.active
+    ? review.liveCollections?.find((item) => item.slug === collection?.slug)
+    : undefined;
+  const publicUrl =
+    live && review?.handle
+      ? pageForgePublicUrl(review.handle, live.slug, await getPageForgeCustomOrigin(review.handle))
+      : undefined;
+  // Earlier review responses have no live entry metadata. Do not infer publication from a draft flag.
+  const staged = review?.liveCollections
+    ? review.collections.some((item) => item.slug === collection?.slug)
+    : undefined;
   return (
     <CollectionsView
       collection={collection}
       collections={collections}
       entry={entry}
+      live={live}
+      locale={locale}
       pages={pages}
+      publicUrl={publicUrl}
       result={query.result}
       save={saveCollection.bind(null, id, collection?.slug)}
       saveEntry={collection && saveCollectionEntry.bind(null, id, collection.slug, entry?.slug)}
       siteId={id}
+      staged={staged}
     />
   );
 }

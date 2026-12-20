@@ -2,9 +2,18 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
-import { acceptSectionAction, proposeSectionAction } from "./section-actions";
+import {
+  acceptPageAction,
+  acceptSectionAction,
+  proposePageAction,
+  proposeSectionAction,
+} from "./section-actions";
 
 const mocks = vi.hoisted(() => ({ accept: vi.fn(), headers: vi.fn(), propose: vi.fn() }));
+vi.mock("@/features/pageforge/assistant/page-assistant", () => ({
+  acceptPageLayout: mocks.accept,
+  proposePageLayout: mocks.propose,
+}));
 vi.mock("next/headers", () => ({ headers: mocks.headers }));
 vi.mock("@/features/pageforge/assistant/section-assistant", () => ({
   acceptSectionCopy: mocks.accept,
@@ -45,6 +54,19 @@ describe("Section assistant actions", () => {
     await expect(acceptSectionAction(scope, "review")).resolves.toEqual({ error: "unavailable" });
     expect(mocks.propose).not.toHaveBeenCalled();
     expect(mocks.accept).not.toHaveBeenCalled();
+  });
+
+  it("checks page request origin before metering and separates allowance failures from unexpected errors", async () => {
+    mocks.headers.mockResolvedValueOnce(new Headers({ host: "studio.test" }));
+    await expect(proposePageAction(scope, {})).resolves.toEqual({ error: "unavailable" });
+    expect(mocks.propose).not.toHaveBeenCalled();
+    mocks.propose.mockRejectedValueOnce(
+      new Error("Premium access unavailable or allowance exhausted."),
+    );
+    await expect(proposePageAction(scope, {})).resolves.toEqual({ error: "quota" });
+    mocks.accept.mockResolvedValueOnce({ sections: [] });
+    await expect(acceptPageAction(scope, "valid")).resolves.toEqual({ page: { sections: [] } });
+    expect(mocks.accept).toHaveBeenCalledWith(scope, "valid");
   });
 
   it("distinguishes stale suggestions and does not expose provider errors", async () => {

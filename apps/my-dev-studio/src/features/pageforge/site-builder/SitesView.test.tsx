@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { SiteBuilder } from "./SitesView";
+import { SiteBuilder, SitesView } from "./SitesView";
 
 const settings = {
   homePageId: "home",
@@ -18,6 +18,7 @@ function openSite() {
       addTemplate={action}
       archived={[]}
       claimHandle={action}
+      livePages={[{ changed: true, id: "home", path: "", title: "Welcome" }]}
       manage={action}
       pages={[
         { id: "home", slug: "home", title: "Welcome" },
@@ -25,6 +26,7 @@ function openSite() {
       ]}
       restore={action}
       save={action}
+      settingsSaved
       site={{ handle: null, id: "olive", settings }}
       usage={null}
     />,
@@ -32,6 +34,28 @@ function openSite() {
 }
 describe("Site Builder", () => {
   afterEach(cleanup);
+  it("supports private creation and differentiates two similarly named sites by release and ID", () => {
+    render(
+      <SitesView
+        createSite={action}
+        sites={[
+          { handle: "olive", id: "one", published: false, settings },
+          { handle: "olive-two", id: "two", published: true, settings },
+        ]}
+        usage={null}
+      />,
+    );
+    expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Site handle" }).required).toBe(
+      false,
+    );
+    const rows = screen.getAllByRole("link", { name: "Open site · Olive Kitchen" });
+    expect(rows.map((link) => link.getAttribute("href"))).toEqual([
+      "/studio/sites/one",
+      "/studio/sites/two",
+    ]);
+    expect(rows[0]?.closest("li")?.textContent).toContain("Private draft");
+    expect(rows[1]?.closest("li")?.textContent).toContain("Published");
+  });
   it("opens each page in its own builder and keeps site actions separate", () => {
     openSite();
     for (const [name, id] of [
@@ -51,6 +75,18 @@ describe("Site Builder", () => {
     expect(screen.getByRole("link", { name: "Review publication" }).getAttribute("href")).toBe(
       "/studio/sites/olive/release",
     );
+  });
+
+  it("shows page release state by ID and confirms the settings save", () => {
+    openSite();
+    expect(screen.getByRole("link", { name: "Welcome" }).closest("li")?.textContent).toContain(
+      "Live · Unpublished edits",
+    );
+    expect(screen.getByRole("link", { name: "Menu" }).closest("li")?.textContent).toContain(
+      "Draft only",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(screen.getByText("Site settings saved.")).toBeTruthy();
   });
 
   it("switches page options without navigating and preserves unsaved settings", () => {

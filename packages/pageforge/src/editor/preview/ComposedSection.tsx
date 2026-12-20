@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
 import { getMessages } from "@internal/config/i18n";
-import { getPortfolioCopy } from "@internal/types";
 import type {
   PageForgeCollectionProjection,
   PageForgeDevice,
@@ -36,6 +35,7 @@ import { isSearchCollection } from "../../sections/block-layout";
 import { sectionReferences } from "../../sections/identity";
 import { renderSectionBody } from "../../sections/render";
 import { scopeProps } from "../shared/theme";
+import { motionLabels } from "./background-media";
 import type { BlockTools } from "./canvas-layout";
 import { FormattedText } from "./FormattedText";
 import { actions, heading, link, orderedLinks, sectionFooter, toolLinks } from "./SectionActions";
@@ -139,13 +139,6 @@ function card(node: CardNode, host: Host, collection: Collection, headingLevel: 
 }
 function sectionLocale(host: Host) {
   return host.language?.split("-")[0] === "tr" ? "tr" : "en";
-}
-function motionLabels(host: Host) {
-  const language = host.language?.split("-")[0];
-  const { pauseBackgroundMotion, playBackgroundMotion } = getPortfolioCopy(
-    language === "tr" || language === "es" ? language : "en",
-  );
-  return { pauseBackgroundMotion, playBackgroundMotion };
 }
 function sectionMessages(host: Host) {
   return getMessages(sectionLocale(host)).studio;
@@ -347,7 +340,7 @@ function cardEntries(visible: readonly PageForgeSectionNode[], children: ReactNo
 }
 
 function collectionBody(
-  collection: Collection,
+  { collection, gap }: Group,
   children: ReactNode[],
   visible: readonly PageForgeSectionNode[],
   host: Host,
@@ -366,6 +359,7 @@ function collectionBody(
       <SearchCollection
         {...props}
         editing={editing}
+        gap={gap}
         key={collection}
         labels={collectionLabels(host)}
         layout={collection}
@@ -481,7 +475,7 @@ export function ComposedSection({
           id={`node-${node.id}`}
           key={node.id}
         >
-          {collectionBody(collection, children, visible, host, header, !!tools)}
+          {collectionBody(node, children, visible, host, header, !!tools)}
           {split ? tools?.split(node, percent) : null}
         </ContentGroup>
       );

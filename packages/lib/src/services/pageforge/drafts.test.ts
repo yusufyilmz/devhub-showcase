@@ -102,6 +102,94 @@ const designWrite = {
 const savedDesign = { basePageRevision: 2, record: groupedDesign(), revision: 5 };
 
 describe("PageForge draft service", () => {
+  it("checks custom template scope and sends exactly one revision-guarded write", async () => {
+    const drafts = await getPageForgeDrafts();
+    const key = {
+      expectedRevision: 2,
+      kind: "page-template" as const,
+      pageId: page.id,
+      recordId: edit.requestId,
+      siteId: designWrite.siteId,
+    };
+    const template = {
+      kind: key.kind,
+      name: "Article",
+      page: groupedDesign().page,
+      schemaVersion: 1 as const,
+    };
+    mocks.rpc.mockResolvedValueOnce({ data: 3, error: null });
+    expect(await drafts.manageDefinition(key, template)).toBe(3);
+    expect(mocks.rpc).toHaveBeenCalledWith("pageforge_manage_definition", {
+      expected_revision: 2,
+      payload: template,
+      record_kind: key.kind,
+      target_id: key.recordId,
+      target_page: key.pageId,
+      target_site: key.siteId,
+    });
+    await expect(
+      drafts.manageDefinition({ ...key, kind: "section-template" }, template),
+    ).rejects.toMatchObject({ code: "22023" });
+    expect(mocks.rpc).toHaveBeenCalledOnce();
+  });
+
+  it("guards a theme update with both the owner and the complete previously read settings", async () => {
+    const drafts = await getPageForgeDrafts();
+    const settings = {
+      homePageId: null,
+      navigation: [],
+      schemaVersion: 1 as const,
+      theme: "system" as const,
+      title: "Luna",
+    };
+    const update = { ...query(null), update: vi.fn().mockReturnThis() };
+    mocks.from.mockReturnValueOnce(update);
+    await expect(
+      drafts.updateSiteSettings(
+        "fixture-site",
+        { ...settings, appearance: { theme: "canopy" } },
+        settings,
+      ),
+    ).rejects.toMatchObject({ code: "40001" });
+    expect(update.eq).toHaveBeenCalledWith("owner_id", "owner");
+    expect(update.eq).toHaveBeenCalledWith("id", "fixture-site");
+    expect(update.eq).toHaveBeenCalledWith("settings", JSON.stringify(settings));
+    expect(update.is).toHaveBeenCalledWith("archived_at", null);
+  });
+
+  it("requires the exact-path operation for a custom slug even without a starting design", async () => {
+    const drafts = await getPageForgeDrafts();
+    mocks.rpc.mockResolvedValueOnce({ data: null, error: { code: "22023" } });
+    await expect(
+      drafts.createTitledPage(
+        designWrite.siteId,
+        "Book",
+        "my-book",
+        edit.requestId,
+        undefined,
+        true,
+      ),
+    ).rejects.toMatchObject({ code: "22023" });
+    expect(mocks.rpc).toHaveBeenCalledOnce();
+    expect(mocks.rpc).toHaveBeenCalledWith(
+      "pageforge_allocate",
+      expect.objectContaining({ operation: "titled-path" }),
+    );
+  });
+
+  it("binds the tab recovery namespace to the confirmed account and sign-in", async () => {
+    const owner = (await getPageForgeDrafts()).recoveryOwner;
+    expect(owner).toMatch(/^[a-f0-9]{64}$/);
+    expect((await getPageForgeDrafts()).recoveryOwner).toBe(owner);
+    for (const change of [{ id: "another" }, { last_sign_in_at: "2026-01-03T00:00:00Z" }]) {
+      mocks.getUser.mockResolvedValueOnce({
+        data: { user: { email_confirmed_at: "2026-01-01T00:00:00Z", id: "owner", ...change } },
+        error: null,
+      });
+      expect((await getPageForgeDrafts()).recoveryOwner).not.toBe(owner);
+    }
+  });
+
   it("validates private builder records on both sides of the owner RPC", async () => {
     const service = await getPageForgeDrafts();
     const key = { recordId: page.id, siteId: "10000000-0000-4000-8000-000000000022" };
@@ -264,6 +352,65 @@ describe("PageForge draft service", () => {
       data: { user: { email_confirmed_at: "2026-01-01T00:00:00Z", id: "owner" } },
       error: null,
     });
+  });
+
+  it("requires a design-aware allocation for page copies, retaining the retry receipt", async () => {
+    mocks.rpc.mockResolvedValueOnce({ data: "copy", error: null });
+    const service = await getPageForgeDrafts();
+    await expect(
+      service.managePage("site", "duplicate", {
+        pageId: "source",
+        requestId: edit.requestId,
+        slug: "project-copy",
+        title: "Copy",
+      }),
+    ).resolves.toBe("copy");
+    expect(mocks.rpc).toHaveBeenCalledWith(
+      "pageforge_allocate",
+      expect.objectContaining({
+        input: { page: "source", site: "site", slug: "project-copy", title: "Copy" },
+        operation: "duplicate-page",
+        request_id: edit.requestId,
+      }),
+    );
+  });
+
+  it("sends a null handle for a private template while preserving the allocation receipt", async () => {
+    mocks.rpc.mockResolvedValueOnce({ data: "site", error: null });
+    const service = await getPageForgeDrafts();
+    await service.applyTemplate("product-launch@1", undefined, template, undefined, {
+      id: edit.requestId,
+      selection: { title: "Synthetic site" },
+    });
+    expect(mocks.rpc).toHaveBeenCalledWith(
+      "pageforge_allocate",
+      expect.objectContaining({
+        input: expect.objectContaining({ handle: null }),
+        operation: "template",
+        request_id: edit.requestId,
+      }),
+    );
+  });
+
+  it("lists only the owner's active sites and distinguishes a claimed handle from a release", async () => {
+    const row = { handle: "fixture", id: "site", settings: template.settings };
+    const list = {
+      ...query(null),
+      order: vi.fn().mockResolvedValue({
+        data: [
+          { ...row, active_release_id: null },
+          { ...row, active_release_id: "release", id: "another" },
+        ],
+        error: null,
+      }),
+    };
+    mocks.from.mockReturnValueOnce(list);
+    const service = await getPageForgeDrafts();
+    const sites = await service.listSites();
+    expect(list.eq).toHaveBeenCalledWith("owner_id", "owner");
+    expect(list.is).toHaveBeenCalledWith("archived_at", null);
+    expect(list.select).toHaveBeenCalledWith(expect.stringContaining("active_release_id"));
+    expect(sites).toMatchObject([{ published: false }, { published: true }]);
   });
 
   it("rejects an unconfirmed session before reading or writing a draft", async () => {

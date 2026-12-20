@@ -72,10 +72,11 @@ function composed(record: Legacy | PageForgeSectionDraft): record is PageForgeSe
   return record.document.kind === "composition";
 }
 
-function checkResources(page: PageForgePageDraft, resources: Partial<SectionResources>) {
+export function checkPageResources(page: PageForgePageDraft, resources: Partial<SectionResources>) {
   function checkImage(assetId: string) {
     if (!resources.assets?.includes(assetId)) throw new RangeError("Ineligible page image");
   }
+  if (page.document.backgroundAssetId) checkImage(page.document.backgroundAssetId);
   for (const group of page.document.groups) {
     if (group.backgroundAssetId) checkImage(group.backgroundAssetId);
   }
@@ -108,7 +109,7 @@ export function renderPage<T>(
 ): T {
   const page = pageForgePageReaderSchema.parse(input);
   if (original(page)) return render.original(page);
-  checkResources(page, options.resources ?? {});
+  checkPageResources(page, options.resources ?? {});
   const records = new Map(page.sections.map((s) => [s.id, s]));
   function renderSlot(slot: Slot) {
     const items: T[] = [];
@@ -128,4 +129,5 @@ export function renderPage<T>(
 }
 
 export { pageEditor } from "./editor";
+export { createStartingLayout, draftPageSlug } from "./starting-layout";
 export { type ThemeContext, themeInheritance } from "./theme-inheritance";

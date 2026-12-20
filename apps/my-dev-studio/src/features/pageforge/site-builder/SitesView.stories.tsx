@@ -113,6 +113,25 @@ export const Create: Story = {
   name: "Choose or create a site",
   render: () => <SitesView createSite={action} sites={[site]} usage={null} />,
 };
+export const SiteStates: Story = {
+  play: async ({ canvas }) => {
+    await canvas.findByText(/Published · .olive-kitchen/);
+    await canvas.findByText(/Private draft · .olive-two/);
+  },
+  render: () => (
+    <SitesView
+      createSite={action}
+      sites={[
+        { ...site, published: true },
+        { ...site, handle: "olive-two", id: "other", published: false },
+      ]}
+      usage={null}
+    />
+  ),
+};
+export const NoSites: Story = {
+  render: () => <SitesView createSite={action} sites={[]} usage={null} />,
+};
 export const EmptySite: Story = { name: "Site Builder · Empty site" };
 function draft(index: number) {
   const page = drafts[index];

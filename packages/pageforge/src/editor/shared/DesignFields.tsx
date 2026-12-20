@@ -1,46 +1,77 @@
 "use client";
 import styles from "./inspector.module.css";
 
-import { createContext, type ReactNode, useContext } from "react";
+import { createContext, type ReactNode, useContext, useState } from "react";
 
+import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeAsset, PageForgeSectionTheme } from "@internal/types/page";
-import { updateAppearance } from "@mydevstudio/ui/appearance";
 import { Button } from "@mydevstudio/ui/button";
 import { ChevronDown, Palette, RotateCcw } from "@mydevstudio/ui/icons";
 import { LayoutPicker } from "@mydevstudio/ui/layout-picker";
 import { SelectField, type SelectFieldProps, SelectItem } from "@mydevstudio/ui/select";
 import { ThemeCustomizer } from "@mydevstudio/ui/theme-customizer";
 
-import { type ThemeContext, themeInheritance } from "../../pages/theme-inheritance";
+import {
+  type ContainerParents,
+  type ThemeContext,
+  themeInheritance,
+} from "../../pages/theme-inheritance";
+import { useSystemPageForgeTheme } from "../preview/PageForgeTheme";
 import { presetValues, resetThemeSetting } from "./theme";
 
 export const ThemeParents = createContext<ThemeContext | null>(null);
 
+type Scope = "site" | "page" | "row" | "column" | "placement" | "section" | "group" | "block";
+const defaults: PageForgeSectionTheme = {
+  theme: "platform",
+  ...presetValues({ theme: "platform" }),
+};
+
 function useThemeFields(
   theme: PageForgeSectionTheme,
   write: (value: PageForgeSectionTheme) => void,
-  block = false,
+  scope: Scope,
+  parents?: ContainerParents,
 ) {
+  const t = useMessages().studio.themeSources;
   const context = useContext(ThemeParents);
-  if (!context) return {};
-  const { values, sources } = themeInheritance(context, theme, block, presetValues);
+  const inheritance = themeInheritance(
+    context,
+    theme,
+    scope === "block" || scope === "group",
+    presetValues,
+    parents,
+  );
+  const values = { ...defaults, ...inheritance.values };
   function renderField(key: keyof PageForgeSectionTheme, label: string, control: ReactNode) {
     const changed = theme[key] !== undefined && !(key === "mode" && theme.mode === "system");
-    const parent = sources[key] ?? "site";
+    const inherited = inheritance.sources[key];
+    const parent = inherited === "theme preset" ? t.preset : t[inherited ?? "default"];
+    const reduced =
+      (key === "animation" || key === "transition") &&
+      values[key] === "none" &&
+      inherited !== "theme preset";
+    const source = changed && !reduced ? t[scope] : parent;
+    const fallback = key === "mode" ? t.system : t.default;
+    const value = (changed && !reduced ? theme[key] : values[key]) ?? fallback;
+    const reset = t.reset
+      .replace("{setting}", label)
+      .replace("{source}", parent)
+      .replace("{value}", values[key] ?? fallback);
     return (
       <div className={styles.setting} data-setting={key} key={key}>
         <div data-setting-header="">
-          <span aria-hidden="true">{label}</span>
-          <span data-changed={changed}>{changed ? "Changed here" : `From ${parent}`}</span>
+          <span>{label}</span>
+          <span data-changed={changed}>
+            {value.charAt(0).toUpperCase() + value.slice(1).replaceAll("-", " ")} · {source}
+          </span>
           <Button
-            aria-label={`Reset ${label} to inherited value`}
+            aria-label={t.resetLabel.replace("{setting}", label)}
             disabled={!changed}
             onClick={() => write(resetThemeSetting(theme, key))}
             presentation="icon"
             size="sm"
-            title={
-              changed ? `Reset ${label} to the value from ${parent}` : `Inherited from ${parent}`
-            }
+            title={reset}
             type="button"
             variant="ghost"
           >
@@ -148,7 +179,6 @@ export const appearanceTools = [
 ] as const;
 export type Category = (typeof appearanceTools)[number];
 
-type Scope = "site" | "page" | "section" | "block";
 export function StylePicker({
   theme = {},
   write,
@@ -156,6 +186,7 @@ export function StylePicker({
   select,
   layout,
   scope = "block",
+  parents,
 }: {
   theme?: PageForgeSectionTheme;
   write: (value: PageForgeSectionTheme) => void;
@@ -163,14 +194,13 @@ export function StylePicker({
   select?: (category: Category) => void;
   layout?: ReactNode;
   scope?: Scope;
+  parents?: ContainerParents;
 }) {
-  const { values, renderField } = useThemeFields(theme, write, scope === "block");
-  const title = {
-    block: "Block theme",
-    page: "Page theme",
-    section: "Section theme",
-    site: "Site theme",
-  }[scope];
+  const t = useMessages().studio.themeSources;
+  const system = useSystemPageForgeTheme();
+  const [open, setOpen] = useState(false);
+  const { values, renderField } = useThemeFields(theme, write, scope, parents);
+  const title = t.title.replace("{source}", t[scope]);
   const controls = (
     <div className={styles.theme}>
       <ThemeCustomizer
@@ -178,14 +208,19 @@ export function StylePicker({
         description={
           {
             block: "Only this block changes. Defaults follow the section.",
+            column: t.containerHelp,
+            group: t.containerHelp,
             page: "Applies to sections that follow this page.",
+            placement: t.containerHelp,
+            row: t.containerHelp,
             section: "Only this section changes. Defaults follow the page.",
             site: "Defaults for every page and section. Local overrides stay in place.",
           }[scope]
         }
+        inheritedMode={values.mode && values.mode !== "system" ? values.mode : system}
         inheritedValues={values}
         layoutControls={layout}
-        mode={theme.mode && theme.mode !== "system" ? theme.mode : values?.mode}
+        mode={theme.mode ?? "system"}
         navigation="builder"
         onCategoryChange={(next) => select?.(next === "Size" ? "Spacing" : next)}
         onModeChange={(mode) =>
@@ -193,9 +228,12 @@ export function StylePicker({
         }
         onValueChange={(key, value) =>
           write(
-            renderField && value === undefined
+            value === undefined
               ? resetThemeSetting(theme, key)
-              : updateAppearance(theme, key, value),
+              : {
+                  ...(key === "theme" ? resetThemeSetting(theme, "portfolio-theme") : theme),
+                  [key]: value,
+                },
           )
         }
         renderField={renderField}
@@ -216,13 +254,13 @@ export function StylePicker({
   return category ? (
     controls
   ) : (
-    <details>
+    <details onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary data-menu-row="">
         <Palette />
-        <span className="flex-1">Appearance</span>
+        <span className="flex-1">{parents ? title : "Appearance"}</span>
         <ChevronDown />
       </summary>
-      {controls}
+      {open && controls}
     </details>
   );
 }
@@ -297,15 +335,17 @@ export function VisualPicker<T extends Diagram>({
 }
 const spacing = { normal: "comfortable", roomy: "spacious", tight: "compact" } as const;
 export function SpacingPicker({
+  scope,
   name,
   theme,
   write,
 }: {
   name: string;
+  scope: Scope;
   theme?: PageForgeSectionTheme;
   write: (value: PageForgeSectionTheme) => void;
 }) {
-  const { values, renderField } = useThemeFields(theme ?? {}, write);
+  const { values, renderField } = useThemeFields(theme ?? {}, write, scope);
   const selected = theme?.spacing ?? values?.spacing;
   const control = (
     <VisualPicker
@@ -315,7 +355,7 @@ export function SpacingPicker({
       value={selected === "compact" ? "tight" : selected === "spacious" ? "roomy" : "normal"}
     />
   );
-  return renderField ? renderField("spacing", name, control) : control;
+  return renderField("spacing", name, control);
 }
 
 export function isCategory(value: string | null): value is Category {

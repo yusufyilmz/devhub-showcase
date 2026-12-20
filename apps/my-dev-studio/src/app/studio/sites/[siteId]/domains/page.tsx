@@ -1,11 +1,18 @@
 import { notFound } from "next/navigation";
 
 import { getPageForgeDomains } from "@internal/lib/services/pageforge-domains";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { DomainView } from "@/features/pageforge/publishing/DomainView";
-import { customDomainsEnabled } from "@/features/pageforge/publishing/domain-routing";
+import {
+  customDomainsEnabled,
+  getPageForgeCustomOrigin,
+  pageForgePublicUrl,
+} from "@/features/pageforge/publishing/domain-routing";
+import { sitePath } from "@/features/pageforge/routes";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 import { changeDomain } from "./actions";
 
@@ -27,14 +34,32 @@ export default async function SiteDomainPage({
     builder.usage(id),
   ]);
   if (!site?.handle) notFound();
-  const claim = await (await getPageForgeDomains()).read(id);
+  const [claim, review, locale] = await Promise.all([
+    (await getPageForgeDomains()).read(id),
+    (await getPageForgeReleases()).review(id),
+    getInterfaceLocale(`${sitePath(id)}/domains`),
+  ]);
+  if (!review?.handle) notFound();
+  const hosted = pageForgePublicUrl(review.handle, "");
+  const origin =
+    review.active && claim?.active && usage?.plan === "pro"
+      ? await getPageForgeCustomOrigin(review.handle)
+      : undefined;
+  const primary =
+    origin && origin === `https://${claim?.hostname}`
+      ? pageForgePublicUrl(review.handle, "", origin)
+      : hosted;
+
   return (
     <DomainView
+      aliases={(review.earlierHandles ?? []).map((handle) => pageForgePublicUrl(handle, ""))}
       attach={changeDomain.bind(null, id, "claim")}
       canClaim={usage?.plan === "pro"}
       claim={claim}
       detach={changeDomain.bind(null, id, "detach")}
-      handle={site.handle}
+      hosted={hosted}
+      locale={locale}
+      primary={review.active ? primary : undefined}
       result={result}
       siteId={id}
       verify={changeDomain.bind(null, id, "verify")}

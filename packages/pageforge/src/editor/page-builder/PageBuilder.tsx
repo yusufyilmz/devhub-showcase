@@ -20,6 +20,7 @@ import { Button } from "@mydevstudio/ui/button";
 import {
   ArrowLeft,
   Eye,
+  Lock,
   PanelRightClose,
   PanelsTopLeft,
   Redo2,
@@ -27,6 +28,7 @@ import {
 } from "@mydevstudio/ui/icons";
 import { PreviewToolbar } from "@mydevstudio/ui/preview-toolbar";
 
+import type { PageLayoutAssistant } from "../../pages/assistant-contract";
 import { pageEditor as model } from "../../pages/editor";
 import {
   type GroupEdit,
@@ -37,23 +39,31 @@ import {
 import type { DraftHistory } from "../../sections/history";
 import type { CanvasTools } from "../preview/canvas-layout";
 import { PageDocument } from "../preview/PageDocument";
+import { PreviewViewport } from "../preview/PreviewViewport";
 import { usePreviewControls } from "../preview/use-preview-controls";
 import { type BlockTarget, SectionBuilder, type SectionPanel } from "../section-builder";
 import type { SectionAssistant } from "../section-builder/SectionProposalReview";
 import { ThemeParents } from "../shared/DesignFields";
 import { CanvasActions, ResizeHandle } from "./CanvasControls";
+import { PageLayoutReview } from "./PageLayoutReview";
 import { PagePanels, type Panel, type Update } from "./PagePanels";
-import { SaveConflict, type SavedDesign } from "./SaveConflict";
+import type { Presets } from "./PrivatePresets";
+import { RecoveryReview, SaveConflict, type SavedDesign } from "./SaveConflict";
 import { useDraftGuard } from "./use-draft-guard";
+import { usePageRecovery } from "./use-page-recovery";
 
 type Page = PageForgePageDraft;
 type Section = Page["sections"][number];
 type Edit = { section: Section; theme?: PageForgeSectionTheme; blockId?: string };
 export type PageBuilderProps = {
+  /** Supplied only by an authorized editor host. */
+  recoveryOwner?: string;
+  presets?: Presets;
+  pageAssistant?: PageLayoutAssistant;
   sectionAssistant?: SectionAssistant;
   initial: PageForgeDraft;
   snapshot: { page: Page; base: number | null; revision: number } | null;
-  links: { site: string; original: string; preview: string; release: string };
+  links: { audience?: string; site: string; original: string; preview: string; release: string };
   navigationLabels: Record<string, string>;
   assetUrl: (id: string) => string;
   pageId: string;
@@ -68,6 +78,10 @@ export type PageBuilderProps = {
     body: string,
   ) => Promise<{ error: string } | { revision: number } | { conflict: SavedDesign }>;
 };
+function hasPageChanges(page: Page, initial: Page, saved: Page | undefined, revision: number) {
+  return saved ? saved !== page : revision > 0 || page !== initial;
+}
+
 function designStatus(editing: Section | undefined, saved: boolean) {
   if (editing) return "Finish this section to save the page.";
   return saved ? "Saved draft" : "Unsaved changes";
@@ -83,11 +97,19 @@ function hasSectionEdits(selection?: Edit, original?: Edit) {
 }
 
 export function PageBuilder(props: PageBuilderProps) {
-  return <PageSession key={JSON.stringify([props.links.site, props.pageId])} {...props} />;
+  return (
+    <PageSession
+      key={JSON.stringify([props.recoveryOwner, props.links.site, props.pageId])}
+      {...props}
+    />
+  );
 }
 
 function PageSession({
+  presets,
+  recoveryOwner,
   sectionAssistant,
+  pageAssistant,
   initial,
   snapshot,
   links,
@@ -130,7 +152,9 @@ function PageSession({
     );
     returnTo.current = undefined;
     (trigger ?? canvas.current)?.focus({ preventScroll: true });
+    trigger?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   }, [editing]);
+  const [selectedItem, setSelectedItem] = useState<string>();
   const [selectedBlock, setSelectedBlock] = useState<string>();
   const [blockTarget, setBlockTarget] = useState<BlockTarget>();
   function openBlock(id?: string) {
@@ -154,9 +178,24 @@ function PageSession({
   const sectionChanged = hasSectionEdits(selection, originalEdit);
   const [initialPage] = useState(page);
   // An untouched first design has no saved snapshot. A conflict can also clear it.
-  const pageChanged = saved ? saved !== page : !!revision || page !== initialPage;
-  const ready = useDraftGuard(sectionChanged || pageChanged);
-  const busy = !ready || saving;
+  const pageChanged = hasPageChanges(page, initialPage, saved, revision);
+  const dirty = sectionChanged || pageChanged;
+  const ready = useDraftGuard(dirty);
+  const recovery = usePageRecovery({
+    base: initial.revision,
+    beforeAdd: beforeAdd?.present,
+    blockId: selectedBlock,
+    dirty,
+    owner: recoveryOwner,
+    page,
+    pageId,
+    pending: live,
+    revision,
+    sectionChanged,
+    sectionId: editing?.id,
+    site: links.site,
+  });
+  const busy = !ready || saving || !!recovery.candidate;
   const pageLocked = busy || !!editing;
 
   function selectPanel(next: Panel, position?: Target) {
@@ -181,6 +220,7 @@ function PageSession({
       section,
       theme: placementFor(source, section.id)?.presentation.theme,
     };
+    setSelectedItem(section?.id);
     setOriginalEdit(original);
     setSession(original && createHistory(original));
   }
@@ -235,11 +275,12 @@ function PageSession({
     const origin = finishSection(true);
     if (origin) insertSection(section, { rowId: row.id, side: "below" }, origin);
   }
-  function add(kind: "text" | "services" | "faq" | "gallery") {
-    insertSection(model.createStarterSection(assets, kind));
+  function add(kind: Parameters<typeof model.createStarterSection>[1]) {
+    if (insertSection(model.createStarterSection(assets, kind)) && kind === "blank")
+      setSectionPanel("add");
   }
   function insertSection(section: PageForgeSectionDraft, position = target, origin = history) {
-    addAndEdit({ section, target: position, type: "insertSection" }, origin);
+    return addAndEdit({ section, target: position, type: "insertSection" }, origin);
   }
   function addAndEdit(
     op: Extract<GroupEdit, { type: "duplicate" | "insertSection" }>,
@@ -250,6 +291,7 @@ function PageSession({
       setBeforeAdd(origin);
       openSection(added.present.sections.at(-1), added.present);
     }
+    return !!added;
   }
   function showEdit({ section, theme }: Edit) {
     const draft = structuredClone(page);
@@ -363,6 +405,7 @@ function PageSession({
             <ResizeHandle
               commit={(size) => resize("minHeight", size)}
               label="Resize row height"
+              select={() => setSelectedItem(row.id)}
               value={typeof row.minHeight === "number" ? row.minHeight : undefined}
             />
             {row.slots.length === 2 && (
@@ -370,6 +413,7 @@ function PageSession({
                 columns
                 commit={(size) => resize("leftPercent", size)}
                 label="Resize page columns"
+                select={() => setSelectedItem(row.id)}
                 value={row.leftPercent}
               />
             )}
@@ -394,6 +438,7 @@ function PageSession({
           />
         );
       },
+      selected: selectedItem,
     };
   }
   async function persist() {
@@ -416,6 +461,42 @@ function PageSession({
       setSaving(false);
     }
   }
+  function resolveRecovery(choice: "load" | "keep" | "dismiss") {
+    const copy = recovery.candidate;
+    if (!copy) return;
+    if (choice === "dismiss") {
+      recovery.setReview(false);
+      return;
+    }
+    recovery.resolve();
+    if (choice === "load") return;
+
+    // Preserve the saved reference when only the open section changed. Cancel
+    // returns to that page (or the page before a provisional insertion).
+    const clean = saved ?? initialPage;
+    const restore = (draft: Page) =>
+      JSON.stringify(draft) === JSON.stringify(clean) ? clean : draft;
+    const restored = restore(copy.page);
+    setHistory(createHistory(restored));
+    if (copy.beforeAdd) setBeforeAdd(createHistory(restore(copy.beforeAdd)));
+    const section = restored.sections.find((item) => item.id === copy.sectionId);
+    if (!section) return;
+    openSection(section, restored);
+    openBlock(copy.blockId);
+    const pending = copy.pending;
+    const unfinished = pending?.sections.find((item) => item.id === copy.sectionId);
+    if (pending && unfinished) {
+      setLive(pending);
+      setSession(
+        createHistory({
+          blockId: copy.blockId,
+          section: unfinished,
+          theme: placementFor(pending, unfinished.id)?.presentation.theme,
+        }),
+      );
+    }
+  }
+
   function resolveConflict(choice: "load" | "keep" | "dismiss") {
     setConflict(undefined);
     if (!conflict || choice === "dismiss") return;
@@ -440,6 +521,7 @@ function PageSession({
       }}
     >
       <SaveConflict mine={page} resolve={resolveConflict} saved={conflict} />
+      <RecoveryReview recovery={recovery} resolve={resolveRecovery} saved={{ page, revision }} />
       <header className="flex flex-wrap items-center gap-sm">
         <Button aria-label="Back to Site Builder" href={links.site} variant="link">
           <ArrowLeft /> <span>Site Builder</span>
@@ -472,6 +554,31 @@ function PageSession({
             </Button>
             <Button onClick={() => finishSection(true, true)}>Done</Button>
           </>
+        )}
+        {pageAssistant && (
+          <PageLayoutReview
+            apply={(next) =>
+              !!change((draft) => {
+                draft.document = next.document;
+                draft.sections = next.sections;
+              })
+            }
+            assets={assets}
+            assetUrl={assetUrl}
+            assistant={pageAssistant}
+            blocked={!!conflict}
+            collections={collections}
+            dirty={dirty}
+            disabled={pageLocked}
+            editing={!!editing}
+            navigationLabels={navigationLabels}
+            page={page}
+            pageId={pageId}
+            revision={revision}
+            saved={!!saved}
+            settings={settings}
+            stale={!!stale}
+          />
         )}
         <DesignActions
           disabled={pageLocked || !!stale}
@@ -507,7 +614,7 @@ function PageSession({
         </p>
       )}
       <p role="status">{message || designStatus(editing, saved === page)}</p>
-      <div className={styles.workspace} data-full={full}>
+      <div className={styles.workspace} data-full={full} inert={!!recovery.candidate}>
         <ThemeParents.Provider
           value={{
             blockId: selectedBlock,
@@ -515,7 +622,7 @@ function PageSession({
             section: editing,
             site: {
               ...settings.appearance,
-              mode: toolbar.appearance,
+              mode: settings.theme,
             },
           }}
         >
@@ -553,8 +660,11 @@ function PageSession({
               openSection={openSection}
               page={page}
               panel={panel}
+              presets={presets}
               revision={revision}
               sectionAssistant={sectionAssistant}
+              selected={selectedItem}
+              selectItem={setSelectedItem}
               selectPanel={selectPanel}
               target={target}
             />
@@ -567,8 +677,8 @@ function PageSession({
             </div>
             <PreviewToolbar {...toolbar} />
           </div>
-          <div
-            data-device={toolbar.device}
+          <PreviewViewport
+            device={toolbar.device}
             onClickCapture={(event) => {
               const target = event.target;
               if (
@@ -586,6 +696,7 @@ function PageSession({
                 else selectSection(key);
               }
             }}
+            zoom={toolbar.zoom}
           >
             <PageDocument
               assets={assets.map((a) => a.id)}
@@ -603,7 +714,7 @@ function PageSession({
               settings={{ ...settings, theme }}
               tools={canvasTools()}
             />
-          </div>
+          </PreviewViewport>
         </section>
       </div>
     </main>
@@ -629,6 +740,7 @@ function DesignActions({
   persist: () => void;
   links: PageBuilderProps["links"];
 }) {
+  const accessLabel = useMessages().pages.audience.access;
   if (editing) return null;
   return (
     <>
@@ -653,6 +765,17 @@ function DesignActions({
             <Eye />
             <span>Preview</span>
           </Button>
+          {links.audience && (
+            <Button
+              aria-label={accessLabel}
+              href={links.audience}
+              title={accessLabel}
+              variant="outline"
+            >
+              <Lock />
+              <span>{accessLabel}</span>
+            </Button>
+          )}
           <Button href={links.release}>Review &amp; publish</Button>
         </>
       ) : (

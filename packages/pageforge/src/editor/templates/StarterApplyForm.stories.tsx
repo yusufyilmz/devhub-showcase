@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { StarterApplyForm } from "./StarterApplyForm";
+import { StarterApplyForm, type StarterApplyIssue } from "./StarterApplyForm";
 
 const meta = {
   args: {
-    action: async () => "duplicate",
+    action: async (): Promise<StarterApplyIssue> => "duplicate",
     pages: [
       { key: "intro", title: "Home" },
       { key: "about", title: "About" },
@@ -19,6 +19,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const PrivateDraft: Story = {
+  args: { action: async () => "capacity" },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole("textbox", { name: "Site name" }), "Kitchen");
+    await userEvent.click(canvas.getByRole("button", { name: "Create site and manage pages" }));
+    await canvas.findByRole("alert");
+  },
+};
 export const DuplicateHandle: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole("textbox", { name: "Site name" }), "Fictional studio");

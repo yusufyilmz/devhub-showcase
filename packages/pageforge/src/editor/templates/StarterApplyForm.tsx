@@ -2,6 +2,7 @@
 
 import { type FormEvent, startTransition, useActionState, useState } from "react";
 
+import { getMessages, type Locale } from "@internal/config/i18n";
 import { Button } from "@mydevstudio/ui/button";
 import { Checkbox } from "@mydevstudio/ui/checkbox";
 import { ArrowRight, FileText, Lock } from "@mydevstudio/ui/icons";
@@ -34,12 +35,15 @@ const messages: Record<StarterApplyIssue, string> = {
 export function StarterApplyForm({
   action,
   pages,
+  locale = "en",
   requestId,
 }: {
   action: (previous: StarterApplyIssue | null, form: FormData) => Promise<StarterApplyIssue>;
   pages: readonly { key: string; title: string; optional?: boolean }[];
   requestId: string;
+  locale?: Locale;
 }) {
+  const labels = getMessages(locale).studio.sites;
   const [issue, submit, pending] = useActionState(action, null);
   const [included, setIncluded] = useState(() =>
     pages.filter((page) => !page.optional).map((page) => page.key),
@@ -69,17 +73,21 @@ export function StarterApplyForm({
           {messages[issue]}
         </p>
       )}
-      <h3 className="text-xl font-semibold">Site details</h3>
+      <h3 className="text-xl font-semibold">{labels.destination}</h3>
       <SiteNameField
         aria-describedby={issue === "title" ? "starter-apply-issue" : undefined}
         aria-invalid={issue === "title" || undefined}
         placeholder="Your site name"
       />
       <SiteHandleField
-        aria-describedby={handleIssue ? "starter-apply-issue" : undefined}
+        aria-describedby={handleIssue ? "starter-apply-issue" : "starter-handle-tip"}
         aria-invalid={handleIssue || undefined}
         placeholder="your-site"
+        required={false}
       />
+      <p className="text-sm text-muted-foreground" id="starter-handle-tip">
+        {labels.optional}
+      </p>
       {pages.length === 1 && home ? (
         <>
           <input name="page" type="hidden" value={home.key} />

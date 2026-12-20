@@ -1971,6 +1971,18 @@ export type Database = {
         Returns: boolean;
       };
       pageforge_list_assets: { Args: { target_site: string }; Returns: Json };
+      pageforge_list_presets: { Args: { target_site: string }; Returns: Json };
+      pageforge_manage_definition: {
+        Args: {
+          expected_revision: number;
+          payload: Json;
+          record_kind: string;
+          target_id: string;
+          target_page: string;
+          target_site: string;
+        };
+        Returns: number;
+      };
       pageforge_operator_withdraw: {
         Args: { expected_release: string; target_site: string };
         Returns: boolean;
@@ -1995,7 +2007,15 @@ export type Database = {
         Args: { target_asset: string; target_site: string };
         Returns: string;
       };
+      pageforge_read_draft_motion: {
+        Args: { target_asset: string; target_site: string };
+        Returns: string;
+      };
       pageforge_read_public_asset: {
+        Args: { target_asset: string; target_handle: string };
+        Returns: string;
+      };
+      pageforge_read_public_motion: {
         Args: { target_asset: string; target_handle: string };
         Returns: string;
       };
@@ -2022,12 +2042,26 @@ export type Database = {
         };
         Returns: number;
       };
+      pageforge_set_page_audience: {
+        Args: { page_audience: string; review_token: string; target_page: string; target_site: string };
+        Returns: boolean;
+      };
       pageforge_set_asset_approval: {
         Args: { approved: boolean; target_asset: string; target_site: string };
         Returns: boolean;
       };
       pageforge_upload_asset: {
         Args: { asset_label: string; png_base64: string; target_site: string };
+        Returns: string;
+      };
+      pageforge_upload_motion: {
+        Args: {
+          asset_label: string;
+          mp4_base64: string;
+          png_base64: string;
+          request_id: string;
+          target_site: string;
+        };
         Returns: string;
       };
       pageforge_usage: { Args: { target_site?: string }; Returns: Json };

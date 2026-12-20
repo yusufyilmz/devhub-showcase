@@ -9,7 +9,10 @@ export function SiteNameField(props: SiteFieldProps) {
   return <TextField {...props} label="Site name" maxLength={120} name="title" required />;
 }
 
-export function SiteHandleField(props: SiteFieldProps & { pattern?: string }) {
+export function SiteHandleField({
+  required = true,
+  ...props
+}: SiteFieldProps & { pattern?: string; required?: boolean }) {
   return (
     <TextField
       {...props}
@@ -18,7 +21,7 @@ export function SiteHandleField(props: SiteFieldProps & { pattern?: string }) {
       maxLength={50}
       minLength={3}
       name="handle"
-      required
+      required={required}
     />
   );
 }

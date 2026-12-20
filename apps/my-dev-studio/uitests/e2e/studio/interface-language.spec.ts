@@ -28,11 +28,13 @@ test("Studio language changes keep the current route and survive reload and sign
   await signIn(context, owner);
   await page.goto("/studio/sites/new?source=language-check#draft");
   const url = page.url();
-  await page.getByLabel("Page title", { exact: true }).fill("Fictional page");
+  await page.getByRole("textbox", { exact: true, name: "Page title" }).fill("Fictional page");
   await page.getByRole("button", { name: "Switch interface language to Türkçe" }).click();
   await expect(page.getByRole("heading", { exact: true, name: "Sayfa oluştur" })).toBeVisible();
   await expect(page).toHaveURL(url);
-  await expect(page.getByLabel("Sayfa başlığı", { exact: true })).toHaveValue("Fictional page");
+  await expect(page.getByRole("textbox", { exact: true, name: "Sayfa başlığı" })).toHaveValue(
+    "Fictional page",
+  );
   await page.reload();
   await expect(page.getByRole("heading", { exact: true, name: "Sayfa oluştur" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
@@ -41,17 +43,21 @@ test("Studio language changes keep the current route and survive reload and sign
   await signIn(context, owner);
   await page.goto("/studio/account");
   await expect(page.getByRole("heading", { name: "Hesap ayarları" })).toBeVisible();
-  const language = page.getByRole("combobox", { exact: true, name: "Arayüz dili" });
+  const language = page
+    .getByRole("main")
+    .getByRole("combobox", { exact: true, name: "Arayüz dili" });
   await expect(language).toHaveText("Türkçe");
   await language.click();
   await page.getByRole("option", { exact: true, name: "English" }).click();
   await page.getByRole("button", { name: "Dili kaydet" }).click();
   await expect(page.getByRole("heading", { name: "Account settings" })).toBeVisible();
-  await expect(page.getByRole("status")).toContainText("Interface language saved.");
+  await expect(page.getByRole("main").getByRole("status")).toContainText(
+    "Interface language saved.",
+  );
   await expect(page).toHaveURL(/\/studio\/account$/);
 
   await page.goto("/studio/sites/new");
-  await page.getByLabel("Page title", { exact: true }).fill("Fictional page");
+  await page.getByRole("textbox", { exact: true, name: "Page title" }).fill("Fictional page");
   await page.getByRole("button", { exact: true, name: "Create page" }).click();
   await expect(page).toHaveURL(/\/studio\/sites\/[^/]+\/pages\/[^/]+$/);
   await page.getByRole("link", { name: "Return to original editor" }).click();

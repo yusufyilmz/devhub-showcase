@@ -11,6 +11,10 @@ import {
   makePageForgeRendition,
   pageForgeImageLimit,
 } from "@/features/pageforge/media/image-rendition";
+import {
+  MotionUnavailableError,
+  makePageForgeMotion,
+} from "@/features/pageforge/media/motion-rendition";
 import { sitePath } from "@/features/pageforge/routes";
 
 export async function POST(request: Request, { params }: { params: Promise<{ siteId: string }> }) {
@@ -30,10 +34,21 @@ export async function POST(request: Request, { params }: { params: Promise<{ sit
   try {
     const releases = await getPageForgeReleases();
     const form = await request.formData();
-    const file = form.get("image");
+    const motion = form.has("motion");
+    if (motion && form.has("image")) return back("invalid");
+    const file = form.get(motion ? "motion" : "image");
     const label = z.string().trim().min(1).max(120).safeParse(form.get("label"));
     const allocation = pageForgeIdSchema.safeParse(form.get("requestId"));
     if (!(file instanceof File) || !label.success || !allocation.success) return back("invalid");
+    if (motion) {
+      // Verify site ownership before spending CPU on conversion. The write checks again.
+      if (!(await releases.review(id.data))) return new Response(null, { status: 404 });
+      const media = await makePageForgeMotion(file);
+      return back(
+        "uploaded",
+        await releases.uploadMotion(id.data, label.data, media, allocation.data),
+      );
+    }
     const rendition = await makePageForgeRendition(file);
     const assetId = await releases.uploadAsset(id.data, label.data, rendition, allocation.data);
     return back("uploaded", assetId);
@@ -43,12 +58,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ sit
 }
 
 function uploadFailure(error: unknown, back: (result: string) => Response) {
+  if (error instanceof MotionUnavailableError) return back("unavailable");
   if (error instanceof AuthAccessError) return new Response(null, { status: 401 });
   if (error instanceof PageForgePersistenceError && error.code === "P0002")
     return new Response(null, { status: 404 });
   if (error instanceof PageForgePersistenceError && error.code === "PFG02") return back("paused");
   if (error instanceof PageForgePersistenceError && error.code === "PFG01") {
-    logger.info("PageForge image quota reached");
+    logger.info("PageForge media quota reached");
     return back("capacity");
   }
   return back("invalid");

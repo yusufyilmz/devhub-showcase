@@ -9,11 +9,14 @@ import {
   type PageForgePageContent,
   type PageForgePageScope,
   type PageForgeSettings,
+  type PageForgeTemplateRecord,
   pageForgeAuthoringSlugSchema,
   pageForgeBuilderKeySchema,
+  pageForgeBuilderRecordSchema,
   pageForgeBuilderSnapshotSchema,
   pageForgeBuilderWriteSchema,
   pageForgeHandleSchema,
+  pageForgeIdSchema,
   pageForgePageContentSchema,
   pageForgePageDocumentReaderSchema,
   pageForgePageReaderSchema,
@@ -21,10 +24,17 @@ import {
   pageForgeTransferDraftSchema,
   pageForgeUsageSchema,
 } from "@internal/types";
+import { type PageForgePageDraft, pageForgePageDraftSchema } from "@internal/types/page";
 import type { Json, SupabaseDbClient } from "@internal/types/supabase";
 
 import { PageForgePersistenceError } from "../../services/pageforge/errors";
 
+type StartingDesign = {
+  design: PageForgePageDraft;
+  selection: { layout: string; sections: string[] };
+};
+
+const templateKind = z.enum(["group-template", "section-template", "page-template"]);
 const revisionSchema = z.strictObject({ revision: z.number().int().positive() });
 
 export class PageForgeDraftRepository {
@@ -32,6 +42,43 @@ export class PageForgeDraftRepository {
     private readonly client: SupabaseDbClient,
     private readonly ownerId: string,
   ) {}
+
+  async listPresets(siteId: string) {
+    const { data, error } = await this.client.rpc("pageforge_list_presets", {
+      target_site: pageForgeIdSchema.parse(siteId),
+    });
+    if (error) throw new PageForgePersistenceError(error.code);
+    return z
+      .array(
+        revisionSchema.extend({
+          definitionId: pageForgeIdSchema.optional(),
+          id: pageForgeIdSchema,
+          kind: templateKind,
+          name: z.string().trim().min(1).max(120),
+          sourcePageId: pageForgeIdSchema.optional(),
+        }),
+      )
+      .parse(data);
+  }
+
+  async manageDefinition(
+    input: PageForgeBuilderKey & { pageId: string; expectedRevision: number },
+    record: PageForgeTemplateRecord | null,
+  ) {
+    const { siteId, pageId, recordId, kind, expectedRevision } = input;
+    const payload = record && pageForgeBuilderRecordSchema.parse(record);
+    if (payload && payload.kind !== kind) throw new PageForgePersistenceError("22023");
+    const { data, error } = await this.client.rpc("pageforge_manage_definition", {
+      expected_revision: z.number().int().nonnegative().parse(expectedRevision),
+      payload: payload as Json,
+      record_kind: templateKind.parse(kind),
+      target_id: pageForgeIdSchema.parse(recordId),
+      target_page: pageForgeIdSchema.parse(pageId),
+      target_site: pageForgeIdSchema.parse(siteId),
+    });
+    if (error) throw new PageForgePersistenceError(error.code);
+    return revisionSchema.shape.revision.parse(data);
+  }
 
   async readBuilderRecord(input: PageForgeBuilderKey) {
     const key = pageForgeBuilderKeySchema.parse(input);
@@ -130,7 +177,13 @@ export class PageForgeDraftRepository {
     return data.id;
   }
 
-  async createFirstPage(title: string, slug: string, language: string, requestId: string) {
+  async createFirstPage(
+    title: string,
+    slug: string,
+    language: string,
+    requestId: string,
+    start?: StartingDesign,
+  ) {
     const settings = pageForgeSettingsSchema.parse({
       homePageId: null,
       language,
@@ -139,11 +192,17 @@ export class PageForgeDraftRepository {
       theme: "system",
       title,
     });
-    const pageId = await this.allocate(requestId, "first-page", {
-      settings,
-      slug: pageForgeAuthoringSlugSchema.parse(slug),
-      title: settings.title,
-    });
+    const pageId = await this.allocate(
+      requestId,
+      start ? "first-design" : "first-page",
+      {
+        ...(start && { selection: start.selection }),
+        settings,
+        slug: pageForgeAuthoringSlugSchema.parse(slug),
+        title: settings.title,
+      },
+      start && pageForgePageDraftSchema.parse(start.design),
+    );
     const { data, error } = await this.client
       .from("site_pages")
       .select("site_id")
@@ -154,12 +213,27 @@ export class PageForgeDraftRepository {
     return { pageId, siteId: data.site_id };
   }
 
-  async createTitledPage(siteId: string, title: string, slug: string, requestId: string) {
-    return this.allocate(requestId, "titled-page", {
-      site: siteId,
-      slug: pageForgeAuthoringSlugSchema.parse(slug),
-      title,
-    });
+  async createTitledPage(
+    siteId: string,
+    title: string,
+    slug: string,
+    requestId: string,
+    start?: StartingDesign,
+    exactSlug = false,
+  ) {
+    return this.allocate(
+      requestId,
+      // Older databases silently suffix an occupied slug in titled-page.
+      start ? "titled-design" : exactSlug ? "titled-path" : "titled-page",
+      {
+        ...(start && { selection: start.selection }),
+        ...(exactSlug && { exactSlug }),
+        site: siteId,
+        slug: pageForgeAuthoringSlugSchema.parse(slug),
+        title,
+      },
+      start && pageForgePageDraftSchema.parse(start.design),
+    );
   }
 
   async claimHandle(siteId: string, handle: string) {
@@ -184,7 +258,7 @@ export class PageForgeDraftRepository {
   ) {
     const { pages, settings, builderTheme, resources } =
       pageForgeTransferDraftSchema.parse(template);
-    const targetHandle = handle === undefined ? "" : pageForgeHandleSchema.parse(handle);
+    const targetHandle = handle === undefined ? null : pageForgeHandleSchema.parse(handle);
     if (resources || builderTheme || pages.some((page) => page.design)) {
       if (!request || siteId || key !== (resources ? "site-import@3" : "site-import@2"))
         throw new PageForgePersistenceError("22023");
@@ -204,7 +278,7 @@ export class PageForgeDraftRepository {
       );
     const { data, error } = await this.client.rpc("pageforge_apply_template", {
       site_settings: settings,
-      target_handle: targetHandle,
+      target_handle: targetHandle ?? "",
       target_site: siteId,
       template_key: key,
       template_pages: pages,
@@ -231,7 +305,11 @@ export class PageForgeDraftRepository {
     );
   }
 
-  async updateSiteSettings(siteId: string, settings: PageForgeSettings) {
+  async updateSiteSettings(
+    siteId: string,
+    settings: PageForgeSettings,
+    expected?: PageForgeSettings,
+  ) {
     const decoded = pageForgeSettingsSchema.parse(settings);
     if (new Set(decoded.navigation).size !== decoded.navigation.length) {
       throw new PageForgePersistenceError("22023");
@@ -249,30 +327,32 @@ export class PageForgeDraftRepository {
       if (pages.error) throw new PageForgePersistenceError(pages.error.code);
       if (pages.data.length !== ids.size) throw new PageForgePersistenceError("22023");
     }
-    const { data, error } = await this.client
+    const query = this.client
       .from("sites")
       .update({ settings: decoded })
       .eq("id", siteId)
       .eq("owner_id", this.ownerId)
-      .is("archived_at", null)
-      .select("id")
-      .maybeSingle();
+      .is("archived_at", null);
+    // Compare the entire JSONB value in the write to preserve concurrent settings changes.
+    if (expected) query.eq("settings", JSON.stringify(expected));
+    const { data, error } = await query.select("id").maybeSingle();
     if (error) throw new PageForgePersistenceError(error.code);
-    if (!data) throw new PageForgePersistenceError("P0002");
+    if (!data) throw new PageForgePersistenceError(expected ? "40001" : "P0002");
     return decoded;
   }
 
   async listSites() {
     const { data, error } = await this.client
       .from("sites")
-      .select("id, handle, settings")
+      .select("id, handle, settings, active_release_id")
       .eq("owner_id", this.ownerId)
       .is("archived_at", null)
       .order("handle");
     if (error) throw new PageForgePersistenceError(error.code);
     return data.map((site) => ({
-      ...site,
       handle: z.string().nullable().parse(site.handle),
+      id: site.id,
+      published: !!site.active_release_id,
       settings: pageForgeSettingsSchema.parse(site.settings),
     }));
   }
@@ -315,7 +395,8 @@ export class PageForgeDraftRepository {
         ? undefined
         : z.string().trim().min(1).max(120).parse(options.title);
     if (options.requestId && (operation === "create" || operation === "duplicate")) {
-      return this.allocate(options.requestId, operation, {
+      const allocation = operation === "duplicate" ? "duplicate-page" : operation;
+      return this.allocate(options.requestId, allocation, {
         page: options.pageId,
         site: siteId,
         slug,

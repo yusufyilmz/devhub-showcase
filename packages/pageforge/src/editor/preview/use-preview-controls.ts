@@ -2,12 +2,19 @@
 
 import { useState } from "react";
 
+import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeSettings } from "@internal/types/page";
-import type { PreviewAppearance, PreviewDevice } from "@mydevstudio/ui/preview-toolbar";
+import type {
+  PreviewAppearance,
+  PreviewDevice,
+  PreviewZoom,
+} from "@mydevstudio/ui/preview-toolbar";
 
 import { useSystemPageForgeTheme } from "./PageForgeTheme";
 
 export function usePreviewControls(theme: PageForgeSettings["theme"] = "system") {
+  const labels = useMessages().studio.previewToolbar;
+  const [zoom, setZoom] = useState<PreviewZoom>("fit");
   const [device, setDevice] = useState<PreviewDevice>("desktop");
   const [override, setOverride] = useState<PreviewAppearance>();
   const system = useSystemPageForgeTheme();
@@ -18,8 +25,11 @@ export function usePreviewControls(theme: PageForgeSettings["theme"] = "system")
     toolbar: {
       appearance: selected === "system" ? system : selected,
       device,
+      labels,
       onAppearanceChange: setOverride,
       onDeviceChange: setDevice,
+      onZoomChange: setZoom,
+      zoom,
     },
   };
 }

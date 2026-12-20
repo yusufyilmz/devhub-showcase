@@ -1,4 +1,5 @@
-import type { PageForgeSettings, PageForgeUsage } from "@internal/types";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import type { PageForgeReview, PageForgeSettings, PageForgeUsage } from "@internal/types";
 import { Button } from "@mydevstudio/ui/button";
 import {
   Archive,
@@ -13,6 +14,7 @@ import {
   PanelsTopLeft,
   Pencil,
   Plus,
+  Sparkles,
 } from "@mydevstudio/ui/icons";
 import { Input } from "@mydevstudio/ui/input";
 import { Label } from "@mydevstudio/ui/label";
@@ -23,6 +25,7 @@ import { pageForgeStarters, pageForgeTemplateKey } from "../../templates/templat
 import { SiteHandleField, SiteNameField } from "../shared/SiteFields";
 import { NavigationEditor } from "./NavigationEditor";
 import { SiteBuilder } from "./SiteBuilder";
+import type { SaveSiteTheme } from "./SiteThemeComparison";
 import { SiteMode } from "./SiteTools";
 import { sitePanel } from "./styles";
 
@@ -36,15 +39,19 @@ type Manage = (
 
 const field = "grid gap-xs";
 
-export function FormError({ error }: { error?: string }) {
+export function FormError({ error, locale = "en" }: { error?: string; locale?: Locale }) {
+  const labels = getMessages(locale).studio.sites;
   const messages: Record<string, string> = {
     archive:
       "Select a valid replacement for Home and remove any links from other pages to the page you want to archive.",
     capacity:
       "Your plan limit has been reached. Existing drafts remain editable. Free a slot or change your plan.",
+    copyUnavailable: labels.copyUnavailable,
     duplicate: "That handle or page slug is already taken.",
     invalid: "Check the required fields, slug, language code, and page selections.",
+    invalidHandle: labels.invalidHandle,
     paused: "PageForge changes are temporarily paused. Your saved drafts are still available.",
+    reserved: labels.reserved,
   };
   return error && Object.hasOwn(messages, error) ? <p role="alert">{messages[error]}</p> : null;
 }
@@ -87,6 +94,14 @@ function PageFields({ title, slug }: { title?: string; slug?: string }) {
   );
 }
 
+function releaseLabel(id: string, pages: PageForgeReview["livePages"], locale: Locale) {
+  if (!pages) return undefined;
+  const labels = getMessages(locale).studio.sites;
+  const live = pages.find((item) => item.id === id);
+  if (!live) return labels.draftOnly;
+  return live.changed ? labels.liveEdited : labels.published;
+}
+
 export function SiteEditor({
   links,
   archived,
@@ -96,12 +111,16 @@ export function SiteEditor({
   pages,
   error,
   save,
+  saveTheme,
   manage,
   addTemplate,
   images,
   customDomains,
   claimHandle,
   handleSaved,
+  settingsSaved,
+  livePages,
+  locale,
 }: {
   links: {
     sites: string;
@@ -109,15 +128,20 @@ export function SiteEditor({
     release: string;
     collections: string;
     apps: string;
+    assistant?: string;
     languages: string;
     domains: string;
     export: string;
+    audience?: (id: string) => string;
     page: (id: string) => string;
     preview: (id: string) => string;
   };
   archived: Page[];
   claimHandle?: (form: FormData) => Promise<void>;
   handleSaved?: boolean;
+  settingsSaved?: boolean;
+  livePages?: PageForgeReview["livePages"];
+  locale?: Locale;
   customDomains?: boolean;
   restore: (id: string) => Promise<void>;
   site: Site;
@@ -125,6 +149,7 @@ export function SiteEditor({
   pages: Page[];
   error?: string;
   save: (form: FormData) => Promise<void>;
+  saveTheme?: SaveSiteTheme;
   manage: Manage;
   addTemplate: (form: FormData) => Promise<void>;
   images?: React.ReactNode;
@@ -203,7 +228,7 @@ export function SiteEditor({
           </section>
         )
       }
-      error={<FormError error={error} />}
+      error={<FormError error={error} locale={locale} />}
       handle={handle}
       homePageId={settings.homePageId}
       images={images}
@@ -214,6 +239,15 @@ export function SiteEditor({
         <>
           <nav aria-label="Site tools">
             {[
+              ...(links.assistant
+                ? [
+                    {
+                      href: links.assistant,
+                      icon: <Sparkles />,
+                      label: getMessages(locale ?? "en").studio.sites.assistant,
+                    },
+                  ]
+                : []),
               { href: links.collections, icon: <Layers />, label: "Collections" },
               { href: links.apps, icon: <LayoutGrid />, label: "App pages" },
               { href: links.languages, icon: <Languages />, label: "Languages" },
@@ -255,11 +289,22 @@ export function SiteEditor({
       pages={ordered.map((page) => ({
         href: links.page(page.id),
         id: page.id,
-        options: <PageManagement manage={manage} page={page} pages={pages} site={site} />,
+        options: (
+          <>
+            {links.audience && (
+              <Button href={links.audience(page.id)} variant="outline">
+                {getMessages(locale ?? "en").pages.audience.access}
+              </Button>
+            )}
+            <PageManagement manage={manage} page={page} pages={pages} site={site} />
+          </>
+        ),
         previewUrl: page.previewUrl ?? links.preview(page.id),
+        releaseLabel: releaseLabel(page.id, livePages, locale ?? "en"),
         slug: page.slug,
         title: page.title,
       }))}
+      saveTheme={saveTheme}
       settings={
         <>
           {claimHandle && (
@@ -283,6 +328,9 @@ export function SiteEditor({
           )}
           <section className={sitePanel} id="settings">
             <h2 className="font-semibold">Site details</h2>
+            {settingsSaved && (
+              <p role="status">{getMessages(locale ?? "en").studio.sites.settingsSaved}</p>
+            )}
             <form action={save} className="grid gap-md" id="site-settings">
               <SiteNameField defaultValue={settings.title} />
               <div className="grid gap-md">

@@ -22,6 +22,7 @@ export default async function Page({ params }: { params: Promise<{ siteId: strin
       back={sitePath(site.id)}
       locale={locale}
       requestId={crypto.randomUUID()}
+      settings={site.settings}
       siteTitle={site.settings.title}
     />
   );

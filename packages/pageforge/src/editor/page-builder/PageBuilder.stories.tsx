@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 
+import { draftStorage } from "@internal/runtime/storage";
+
 import { id, services } from "../../__mocks__/fixtures";
 import { createSection } from "../../sections";
 import { PageBuilder, type PageBuilderProps } from "./PageBuilder";
@@ -51,7 +53,7 @@ const meta = {
 } satisfies Meta<typeof PageBuilder>;
 export default meta;
 
-function splitSnapshot(): PageBuilderProps["snapshot"] {
+function splitSnapshot(): NonNullable<PageBuilderProps["snapshot"]> {
   const section = services();
   const contact = createSection(id(50));
   contact.document.header = { title: "Contact" };
@@ -90,6 +92,38 @@ function splitSnapshot(): PageBuilderProps["snapshot"] {
     revision: 1,
   };
 }
+
+export const InspectSplit: StoryObj<typeof meta> = {
+  args: { snapshot: splitSnapshot() },
+  play: async ({ args, canvas, userEvent }) => {
+    const button = (name: string) => canvas.getByRole("button", { name });
+    await userEvent.click(button("Phone"));
+    await userEvent.click(button("75%"));
+    await userEvent.click(button("Dark"));
+    await expect(button("Undo")).toBeDisabled();
+    await userEvent.click(button("Desktop"));
+    await userEvent.click(button("Fit"));
+    const divider = canvas.getByRole("separator", { name: "Resize page columns" });
+    divider.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(divider).toHaveAttribute("aria-valuenow", "55");
+    await userEvent.click(button("Undo"));
+    await userEvent.click(button("Outline"));
+    await userEvent.click(canvas.getByText("Row options"));
+    await userEvent.click(button("35 / 65"));
+    await userEvent.click(button("Pin left"));
+    await expect(button("Pin left")).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(button("Unpin"));
+    await userEvent.click(button("Undo"));
+    await userEvent.click(button("Save design"));
+    await canvas.findByText("All changes saved");
+    const saved = (args.save as typeof meta.args.save).mock.calls.at(-1)?.[2];
+    await expect(JSON.parse(saved ?? "null").document.groups[0]).toMatchObject({
+      leftPercent: 35,
+      pinSlotId: id(8),
+    });
+  },
+};
 
 export const ArrangeColumns: StoryObj<typeof meta> = {
   args: { snapshot: splitSnapshot() },
@@ -190,6 +224,27 @@ export const UseSavedVersion: StoryObj<typeof meta> = {
       canvas.getByRole("heading", { name: "Page design · Illustrations" }),
     ).toBeVisible();
     await expect(args.save).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const BlankSection: StoryObj<typeof meta> = {
+  args: { assets: [] },
+  play: async ({ args, canvas, userEvent }) => {
+    const button = (name: string) => canvas.getByRole("button", { name });
+    await userEvent.click(button("Add"));
+    await userEvent.click(button("Add blank section"));
+    await expect(button("Add media block")).toBeDisabled();
+    await userEvent.click(button("Add text block"));
+    await userEvent.type(canvas.getByRole("textbox", { name: "Body" }), "Open daily");
+    await userEvent.click(button("Duplicate block"));
+    await userEvent.click(button("Move block up"));
+    await userEvent.click(canvas.getByText("Delete block"));
+    await userEvent.click(button("Done"));
+    await expect(button("Edit section")).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await userEvent.click(button("1 · Text"));
+    await expect(canvas.getByRole("textbox", { name: "Body" })).toHaveValue("Open daily");
+    await expect(args.save).not.toHaveBeenCalled();
   },
 };
 
@@ -407,5 +462,188 @@ export const MoveAndRestore: StoryObj<typeof meta> = {
       heading: "Make it an occasion",
       kind: "text",
     });
+  },
+};
+
+function setupInterruption(revision: number) {
+  const snapshot = splitSnapshot();
+  if (!snapshot) throw new Error("Missing story design");
+  const owner = "storybook-interrupted";
+  const key = draftStorage.key(owner, JSON.stringify(["page", meta.args.links.site, pageId, 2]));
+  const page = structuredClone(snapshot.page);
+  page.document.title = "Private events";
+  return {
+    args: { recoveryOwner: owner, snapshot: { ...snapshot, revision } },
+    beforeEach() {
+      draftStorage.write(
+        key,
+        JSON.stringify({
+          at: Date.now(),
+          base: 1,
+          key,
+          page,
+          revision: 1,
+          version: 1,
+        }),
+      );
+      return () => {
+        draftStorage.remove(key);
+      };
+    },
+  };
+}
+
+export const ResumeDraft: StoryObj<typeof meta> = {
+  ...setupInterruption(1),
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const dialog = await body.findByRole("dialog", { name: "Review recovered work" });
+    await userEvent.click(within(dialog).getByRole("button", { name: "Resume editing" }));
+    await expect(
+      await canvas.findByRole("heading", { name: /Page design · Private events/ }),
+    ).toBeVisible();
+    await expect(args.save).not.toHaveBeenCalled();
+  },
+};
+
+export const NewerSavedDraft: StoryObj<typeof meta> = {
+  ...setupInterruption(2),
+  play: async ({ args, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const dialog = await body.findByRole("dialog", { name: "Review newer revision" });
+    await expect(within(dialog).getByText("Private events")).toBeVisible();
+    await userEvent.click(within(dialog).getByRole("button", { name: "Discard recovery" }));
+    await waitFor(() => expect(body.queryByRole("dialog")).toBeNull());
+    await expect(args.save).not.toHaveBeenCalled();
+  },
+};
+
+export const LinkedTemplateSections: StoryObj<typeof meta> = {
+  args: { snapshot: splitSnapshot() },
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(await canvas.findByRole("button", { name: "Catalog" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Sections from a template" }));
+    const dialog = within(await body.findByRole("dialog", { name: "Sections from a template" }));
+    const apply = dialog.getByRole("button", { name: "Add selected sections" });
+    await expect(apply).toBeDisabled();
+    await userEvent.click(dialog.getByRole("checkbox", { name: "Contact Alex" }));
+    await expect(dialog.getByRole("alert")).toHaveTextContent("Contact Alex");
+    await expect(apply).toBeDisabled();
+    await userEvent.click(dialog.getByRole("checkbox", { name: "Contact" }));
+    await userEvent.click(dialog.getByRole("checkbox", { name: "Projects" }));
+    await userEvent.click(apply);
+    await expect(await canvas.findByRole("link", { name: "Contact Alex" })).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^#section-/),
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Undo" }));
+    await expect(canvas.queryByRole("link", { name: "Contact Alex" })).toBeNull();
+    await expect(args.save).not.toHaveBeenCalled();
+  },
+};
+
+export const PrivateSectionPresets: StoryObj<typeof meta> = {
+  args: {
+    presets: {
+      list: fn(async () => []),
+      load: fn(async () => createSection(id(96), "Dinner")),
+      save: fn(async () => ({
+        id: id(95),
+        kind: "section-template" as const,
+        name: "Dinner",
+        revision: 1,
+      })),
+    },
+    snapshot: splitSnapshot(),
+  },
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(await canvas.findByRole("button", { name: "Catalog" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "My presets" }));
+    const dialog = within(await body.findByRole("dialog", { name: "Reusable presets" }));
+    await dialog.findByText("No presets saved for this site.");
+    await userEvent.type(dialog.getByRole("textbox", { name: "Preset name" }), "Dinner");
+    await userEvent.click(dialog.getByRole("button", { name: "Save preset" }));
+    await userEvent.click(await dialog.findByRole("button", { name: "Insert Dinner" }));
+    await canvas.findByRole("button", { name: "Done" });
+    await expect(args.presets?.save).toHaveBeenCalledOnce();
+    await expect(args.presets?.load).toHaveBeenCalledOnce();
+    await expect(args.save).not.toHaveBeenCalled();
+  },
+};
+
+const savedLayout = splitSnapshot();
+const suggestedLayout = structuredClone(savedLayout.page);
+const openingPlacement = suggestedLayout.document.groups[0]?.slots[0]?.placements[0];
+if (!openingPlacement) throw new Error("The layout story needs an opening section");
+openingPlacement.visible = false;
+
+export const LayoutProposal: StoryObj<typeof meta> = {
+  args: {
+    pageAssistant: {
+      accept: async () => ({ page: suggestedLayout }),
+      propose: async ({ requestId, rowId }) => ({
+        after: suggestedLayout,
+        before: savedLayout.page,
+        missingFacts: [],
+        requestId,
+        rowId,
+        summary: "Hide the opening section",
+        ticket: "story",
+      }),
+    },
+    snapshot: savedLayout,
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Suggest layout" }));
+    const modal = within(
+      await within(canvasElement.ownerDocument.body).findByRole("dialog", {
+        name: "Suggest layout",
+      }),
+    );
+    await userEvent.type(
+      modal.getByRole("textbox", { name: "Describe the change" }),
+      "Hide the first section",
+    );
+    await userEvent.click(modal.getByRole("button", { name: "Generate proposal" }));
+    await userEvent.click(await modal.findByRole("button", { name: "Apply to draft" }));
+    await expect(await canvas.findByText("Unsaved changes")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Undo" }));
+    await expect(await canvas.findByText("Saved draft")).toBeVisible();
+  },
+};
+
+export const CustomDefinitionArchive: StoryObj<typeof meta> = {
+  args: {
+    presets: {
+      archive: fn(async () => true),
+      list: fn(async () => [
+        {
+          definitionId: id(97),
+          id: id(95),
+          kind: "section-template" as const,
+          name: "Dinner",
+          revision: 2,
+        },
+      ]),
+      load: fn(async () => null),
+      save: fn(async () => null),
+    },
+    snapshot: splitSnapshot(),
+  },
+  play: async ({ canvas, canvasElement, args, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(await canvas.findByRole("button", { name: "Catalog" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "My presets" }));
+    const dialog = within(await body.findByRole("dialog", { name: "Reusable presets" }));
+    const archive = await dialog.findByRole("button", { name: "Archive Dinner" });
+    archive.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(args.presets?.archive).not.toHaveBeenCalled();
+    await userEvent.click(dialog.getByRole("button", { name: "Archive" }));
+    await dialog.findByText("No presets saved for this site.");
+    await expect(args.presets?.archive).toHaveBeenCalledOnce();
+    await expect(args.save).not.toHaveBeenCalled();
   },
 };

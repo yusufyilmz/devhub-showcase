@@ -12,7 +12,7 @@ export function splitStyle(
   return { "--columns": columns(left), "--track-gap": gap, gap };
 }
 
-const gaps = {
+export const groupGaps = {
   8: "var(--spacing-s)",
   16: "var(--spacing-md)",
   24: "var(--spacing-lg)",
@@ -23,7 +23,7 @@ type Group = {
   collection?: string;
   layout: ContentGroupLayout;
   smallScreens?: "keep" | "stack";
-  gap?: 8 | 16 | 24 | 32;
+  gap?: keyof typeof groupGaps;
   leftPercent?: number;
   minHeight?: number;
   alignment?: "left" | "center" | "right";
@@ -68,7 +68,7 @@ export function previewGroupLayout(group: Group, count: number) {
   const layout: ContentGroupLayout =
     pair || group.collection || group.layout === "row" ? "stack" : group.layout;
   const style: CSSProperties = {
-    ...splitStyle(percent, gaps[group.gap ?? 24]),
+    ...splitStyle(percent, groupGaps[group.gap ?? 24]),
     minHeight: group.minHeight,
     textAlign: group.alignment,
   };

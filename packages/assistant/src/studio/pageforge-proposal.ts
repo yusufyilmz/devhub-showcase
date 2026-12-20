@@ -2,6 +2,11 @@ import { z } from "zod";
 
 import { env } from "@internal/config/env";
 import {
+  pageCreateWire,
+  pageEditWire,
+  type pageLayoutOutline,
+} from "@internal/pageforge/pages/assistant";
+import {
   type PageForgeSection,
   pageForgeLayouts,
   pageForgeSectionRegistry,
@@ -178,6 +183,23 @@ export class PageForgeProposalModel {
       signal,
     );
     return editPageForgeSectionCopy(selected, raw);
+  }
+
+  async pageLayout(
+    prompt: string,
+    rows: ReturnType<typeof pageLayoutOutline>,
+    signal?: AbortSignal,
+  ) {
+    const schema = rows.length ? pageEditWire : pageCreateWire;
+    const raw = await this.generate(
+      JSON.stringify({ request: prompt, rows }),
+      rows.length
+        ? "Propose only requested edits to the supplied rows and placements. Use the exact IDs. Pin a slot only on a two-column row, or use null to unpin. Keep every other setting unchanged. Return no operations outside the supplied selection."
+        : "Choose the layout and ordered, distinct starter sections for an empty page. Split places the first section on the left. Cover puts it in a full-height first row. The sections contain editable sample copy. Identify missing facts.",
+      z.toJSONSchema(schema),
+      signal,
+    );
+    return schema.parse(raw);
   }
 
   async composition(prompt: string, heading?: string, signal?: AbortSignal) {

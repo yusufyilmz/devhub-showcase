@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 import { expect, test } from "../../support/fixture-owners";
+import { allowFixturePages } from "../../support/pageforge-audience";
 
 const shop = {
   items: [
@@ -79,6 +80,7 @@ test("imported sections stay editable and publish their seller and organizer lin
   await page.reload();
   await expect(page.getByRole("heading", { name: "Studio ceramics" })).toBeVisible();
   await page.getByRole("link", { name: "Review & publish" }).click();
+  await allowFixturePages(page);
   await button("Publish reviewed draft").click();
   await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
   await page.goto(`/${handle}`);
