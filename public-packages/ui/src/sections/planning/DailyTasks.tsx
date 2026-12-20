@@ -113,7 +113,7 @@ function EntryForm({ item, labels, onSave, onFinish }: TaskEntryProps) {
         </div>
       </div>
       {failed && (
-        <p className="mt-xs text-sm text-destructive" id={errorId} role="alert">
+        <p className="mt-xs text-sm text-destructive-text" id={errorId} role="alert">
           {labels.saveFailed}
         </p>
       )}
@@ -181,7 +181,7 @@ function TaskRow({
         </div>
       )}
       {failed && (
-        <p className="text-sm text-destructive" role="alert">
+        <p className="text-sm text-destructive-text" role="alert">
           {labels.saveFailed}
         </p>
       )}

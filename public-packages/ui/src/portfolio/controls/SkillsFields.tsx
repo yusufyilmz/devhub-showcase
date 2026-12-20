@@ -44,7 +44,7 @@ function SkillGroup({ name, skills, rename, change, remove }: SkillGroupOptions)
             />
           </Label>
           <Button
-            className="danger-button bg-transparent text-xs text-destructive shadow-none"
+            className="danger-button bg-transparent text-xs text-destructive-text shadow-none"
             onClick={() => {
               if (window.confirm(`Remove ${name}?`)) remove();
             }}
@@ -83,7 +83,7 @@ export function SkillsFields({
         </Button>
       </div>
       {error && (
-        <p className="form-error text-xs text-destructive" role="alert">
+        <p className="form-error text-xs text-destructive-text" role="alert">
           {error}
         </p>
       )}

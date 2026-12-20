@@ -16,8 +16,8 @@ type Release = {
   tarball?: { path: string; integrity: string };
 };
 
-function npmAuth(root: string, dir: string): NodeJS.ProcessEnv | undefined {
-  const tokenFrom = (env: NodeJS.ProcessEnv) =>
+function npmAuth(root: string, dir: string): Record<string, string> | undefined {
+  const tokenFrom = (env: Record<string, string | undefined>) =>
     env.NPM_TOKEN?.trim() || env.NODE_AUTH_TOKEN?.trim();
   let token = tokenFrom(process.env);
   for (const name of [".env.local", ".env"]) {
@@ -32,7 +32,7 @@ function npmAuth(root: string, dir: string): NodeJS.ProcessEnv | undefined {
   return { NODE_AUTH_TOKEN: token, NPM_CONFIG_USERCONFIG: config, npm_config_userconfig: config };
 }
 
-function execute([bin, ...args]: string[], auth?: NodeJS.ProcessEnv) {
+function execute([bin, ...args]: string[], auth?: Record<string, string>) {
   return (
     execFileSync(bin!, args, {
       cwd: repoRoot,

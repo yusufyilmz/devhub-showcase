@@ -141,7 +141,7 @@ export function Reminders({
             ))}
           </ul>
           {submission.failed && (
-            <p className="text-sm text-destructive" role="alert">
+            <p className="text-sm text-destructive-text" role="alert">
               {labels.saveFailed}
             </p>
           )}

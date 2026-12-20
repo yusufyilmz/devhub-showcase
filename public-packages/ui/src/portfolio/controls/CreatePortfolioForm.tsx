@@ -111,7 +111,7 @@ export function CreatePortfolioForm<Id extends string>({
         </fieldset>
         {error && (
           <p
-            className="editor-alert mb-6 rounded-[10px] border border-border px-5 py-4 text-xs leading-[1.8] whitespace-pre-line text-destructive [&_button]:mt-2.5 [&_button]:underline"
+            className="editor-alert mb-6 rounded-[10px] border border-border px-5 py-4 text-xs leading-[1.8] whitespace-pre-line text-destructive-text [&_button]:mt-2.5 [&_button]:underline"
             role="alert"
           >
             {error}
