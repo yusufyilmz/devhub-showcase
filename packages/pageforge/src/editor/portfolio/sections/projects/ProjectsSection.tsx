@@ -3,7 +3,7 @@ import type React from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import { getPortfolioCopy } from "@shared/types";
-import type { ProjectWithCompanyAndSkills } from "@shared/types/db";
+import type { ProjectWithCompanyAndSkills } from "@shared/types/portfolio";
 import { Button as StudioButton } from "@shared/ui/button";
 import { Card } from "@shared/ui/card";
 import { cn } from "@shared/ui/cn";

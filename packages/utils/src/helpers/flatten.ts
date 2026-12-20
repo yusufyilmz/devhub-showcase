@@ -12,6 +12,7 @@
  * - Configuration debugging
  * - API response transformation
  */
+/** biome-ignore-all lint/suspicious/noExplicitAny: utils */
 
 /**
  * Flatten a nested array into a single-level array

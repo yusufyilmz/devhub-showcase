@@ -18,29 +18,28 @@
 }
 
 :root {
+  /* Every Scale choice changes this one value. */
   --scale-factor: 1;
   /* Serif choice (data-font="serif", portfolio display faces): Georgia everywhere, matching Figma font/body Serif. */
   --font-serif: Georgia, "Times New Roman", serif;
-
-  /* Default text scale */
-  --text-scale: 1;
 }
 
 /* === Scale (scales text, sizes, etc.) === */
 [data-scale="small"] {
-  --text-scale: 0.875;
+  --scale-factor: 0.875;
 }
 
 [data-scale="base"] {
-  --text-scale: 1;
+  --scale-factor: 1;
 }
 
 [data-scale="large"] {
-  --text-scale: 1.125;
+  --scale-factor: 1.125;
 }
 
 :root,
 [data-scale] {
+  --text-scale: var(--scale-factor);
   /* biome-ignore-start lint/correctness/noMissingVarFunction: Tailwind --theme() expects token names and expands them at build time. */
   --text-xs: --theme(--text-xs);
   --text-sm: --theme(--text-sm);
@@ -56,32 +55,26 @@
 
 [data-scale="90"] {
   --scale-factor: 0.9;
-  --text-scale: 0.9;
 }
 
 [data-scale="95"] {
   --scale-factor: 0.95;
-  --text-scale: 0.95;
 }
 
 [data-scale="100"] {
   --scale-factor: 1;
-  --text-scale: 1;
 }
 
 [data-scale="105"] {
   --scale-factor: 1.05;
-  --text-scale: 1.05;
 }
 
 [data-scale="110"] {
   --scale-factor: 1.1;
-  --text-scale: 1.1;
 }
 
 [data-scale="120"] {
   --scale-factor: 1.2;
-  --text-scale: 1.2;
 }
 
 /* === Typography System === */
@@ -95,6 +88,14 @@
 
 [data-font="mono"] {
   --font-family: var(--font-mono);
+}
+
+[data-font="noto-sans-thai"] {
+  --font-family: var(--font-primary);
+}
+
+[data-font="sarabun"] {
+  --font-family: var(--font-secondary);
 }
 
 @layer base {
@@ -195,6 +196,12 @@
 }
 :root[data-platform="mydevstudio"][data-font="mono"] body {
   --studio-font: var(--font-geist-mono, ui-monospace), monospace;
+}
+:root[data-platform="mydevstudio"][data-font="noto-sans-thai"] body {
+  --studio-font: var(--font-primary);
+}
+:root[data-platform="mydevstudio"][data-font="sarabun"] body {
+  --studio-font: var(--font-secondary);
 }
 :root[data-platform="mydevstudio"][data-portfolio-theme]:not([data-font]) body {
   --studio-font: var(--portfolio-display);

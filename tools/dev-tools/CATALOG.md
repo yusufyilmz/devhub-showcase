@@ -2,7 +2,7 @@
 
 # @shared/dev-tools catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent cli:lookup "dev-tools" --package @shared/dev-tools --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent cli:lookup '<ExportName>' --package @shared/dev-tools`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent lookup "dev-tools" --package @shared/dev-tools --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup '<ExportName>' --package @shared/dev-tools`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 Run `pnpm exec dev-tools --help` to list the installed checks. See [check categories](README.md#checks-and-verification) for filters, Turbo groups and examples.
 
@@ -20,14 +20,15 @@ Run `pnpm exec dev-tools --help` to list the installed checks. See [check catego
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 
-| Script             | Command                                                        |
-| ------------------ | -------------------------------------------------------------- |
-| `prepack`          | `node scripts/pack-templates.ts && tsc -p tsconfig.build.json` |
-| `test`             | `vitest run`                                                   |
-| `test:lookup`      | `vitest run --config lookup/vitest.config.ts`                  |
-| `test:watch`       | `vitest`                                                       |
-| `typecheck`        | `tsc --noEmit`                                                 |
-| `typecheck:lookup` | `tsc --project lookup/tsconfig.json --noEmit`                  |
+| Script             | Command                                                     |
+| ------------------ | ----------------------------------------------------------- |
+| `depcheck`         | `dev-tools check-depcheck --workspace "$PWD"`               |
+| `prepack`          | `node pack/pack-templates.ts && tsc -p tsconfig.build.json` |
+| `test`             | `vitest run`                                                |
+| `test:lookup`      | `vitest run --config lookup/vitest.config.ts`               |
+| `test:watch`       | `vitest`                                                    |
+| `typecheck`        | `tsc --noEmit`                                              |
+| `typecheck:lookup` | `tsc --project lookup/tsconfig.json --noEmit`               |
 
 | Dependency          | Declared version | Kind            |
 | ------------------- | ---------------- | --------------- |
@@ -44,5 +45,5 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@tailwindcss/node` | `4.3.5`          | devDependencies |
 | `@turbo/gen`        | `2.11.14`        | devDependencies |
 | `@types/node`       | `26.6.12`        | devDependencies |
-| `typescript`        | `7.0.2`          | devDependencies |
+| `typescript`        | `7.1.2`          | devDependencies |
 | `vitest`            | `5.1.2`          | devDependencies |

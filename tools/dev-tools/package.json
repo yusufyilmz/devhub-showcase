@@ -19,7 +19,8 @@
     "dist"
   ],
   "scripts": {
-    "prepack": "node scripts/pack-templates.ts && tsc -p tsconfig.build.json",
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
+    "prepack": "node pack/pack-templates.ts && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "test:lookup": "vitest run --config lookup/vitest.config.ts",
     "test:watch": "vitest",

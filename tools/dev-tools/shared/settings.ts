@@ -24,9 +24,18 @@ interface RepositorySettings {
     buildDirectory?: string;
     schemas?: string[];
     examples?: string[];
+    /** Class prefixes that other libraries add at runtime, skipped by the unused CSS check. */
+    externalClasses?: string[];
+    keptCss?: string[];
   };
   hostManifest?: string;
   i18n?: { project?: string; files?: string[] };
+  pr?: {
+    /** Remote-tracking branch that pull requests target. Defaults to origin/main. */
+    base?: string;
+    /** Root script that runs before a commit is created. Defaults to verify:affected. */
+    verify?: string;
+  };
   skills?: SkillSettings;
   staged?: {
     skipAgents?: string[];

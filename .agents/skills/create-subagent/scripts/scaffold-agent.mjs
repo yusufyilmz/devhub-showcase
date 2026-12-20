@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Create a scoped Claude Code project subagent without overwriting existing files.
+// .claude/agents links to the canonical .agents/agents folder written here.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -24,7 +25,9 @@ if (!name || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name) || name.length > 64) 
 }
 const description = oneLine(option("--description"), "Description", 350);
 const mission = oneLine(option("--mission"), "Mission", 500);
-const scope = option("--scope").trim();
+const scope = option("--scope")
+  .trim()
+  .replace(/(?<=[^/])\/$/, "");
 const mode = option("--mode") || "review";
 if (!["review", "implementation"].includes(mode)) {
   fail("Mode must be review or implementation.");
@@ -38,11 +41,11 @@ if (
   scope.split("/").includes("") ||
   scope.length > 200
 ) {
-  fail("Scope must be a nonempty, repository-relative path without traversal.");
+  fail("Scope must be a repository-relative path without empty or '..' segments.");
 }
 
 const root = fs.realpathSync(process.cwd());
-const directory = path.join(root, ".claude", "agents");
+const directory = path.join(root, ".agents", "agents");
 fs.mkdirSync(directory, { recursive: true });
 const target = path.join(directory, `${name}.md`);
 const tools = mode === "review" ? "Read, Grep, Glob" : "Read, Grep, Glob, Edit, Write, Bash";

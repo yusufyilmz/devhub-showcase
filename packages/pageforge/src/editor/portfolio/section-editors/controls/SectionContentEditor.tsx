@@ -1,7 +1,5 @@
 "use client";
 
-import "./editor-controls.css";
-
 import {
   authorableSections,
   type CustomSection,

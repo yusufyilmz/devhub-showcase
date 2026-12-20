@@ -1,24 +1,26 @@
 {
   "agents": {
     "commands": {
+      "agents": "Regenerate this guide after changing its inputs",
       "build:studio": "Build MyDevStudio for production",
       "check": "Check staged changes without writing",
       "check:agents": "Check AGENTS.md without writing",
       "check:quick": "Check lint, complexity and package exports",
-      "cli:agents": "Regenerate this guide after changing its inputs",
-      "cli:lookup": "Add a query to search all repository references",
       "dev:studio": "Start MyDevStudio on port 3001",
-      "devstudio:db:start": "Start the local Studio database",
-      "devstudio:db:start:full": "Include Supabase Studio",
+      "generate:artifacts": "Regenerate package catalogs and this guide",
       "generate:catalogs": "Regenerate package catalogs",
       "health": "Run maintenance checks and save the report",
+      "lookup": "Add a query to search all repository references",
       "storybook": "Start Storybook on port 6006",
+      "supabase:start": "Start the local Studio database",
+      "supabase:start:full": "Include Supabase Studio",
       "test": "Run workspace tests with Turbo",
       "test:affected": "Test affected workspaces",
       "test:unit": "Run the unit projects in one Vitest invocation",
       "typecheck": "Check root and workspace types",
-      "verify": "Run checks, tests and builds",
-      "verify:affected": "Run quick checks, affected types and tests"
+      "verify": "Run static and security checks, then affected typechecks and tests",
+      "verify:affected": "Run quick checks, affected types and tests",
+      "verify:full": "Run static and security checks, all typechecks and tests, builds and maintenance audits"
     }
   },
   "checks": { "secrets": "check:secrets:worktree" },
@@ -34,6 +36,8 @@
     "accessibility": ["apps", "packages"],
     "buildDirectory": "apps/my-dev-studio/.next",
     "examples": [".env.example", "apps/my-dev-studio/.env.example"],
+    "externalClasses": ["rdp-", "sb-"],
+    "keptCss": [],
     "schemas": ["packages/env/src/index.ts", "packages/env/src/supabase-public.ts"],
     "sources": ["apps", "packages", "tools"]
   },

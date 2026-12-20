@@ -2,12 +2,11 @@
 name: repo-ui
 description: Use when building or reviewing MyDevStudio layouts or @shared/ui
   controls, themes, CSS, providers, sections and editors in the browser or Storybook.
-disable-model-invocation: true
 ---
 
 # MyDevStudio UI
 
-Find the closest composition with `pnpm --silent cli:lookup Button --package @shared/ui --limit 1 --max-tokens 1000`. Replace `Button` with the target export. Confirm props and imports in the [manifest](../../../packages/ui/package.json) and source. Check the [source map](references/map.md) if ownership is unclear.
+Find the closest composition with `pnpm --silent lookup Button --package @shared/ui --limit 1 --max-tokens 1000`. Replace `Button` with the target export. Confirm props and imports in the [manifest](../../../packages/ui/package.json) and source. Check the [source map](references/map.md) if ownership is unclear.
 
 ## Build or change UI
 

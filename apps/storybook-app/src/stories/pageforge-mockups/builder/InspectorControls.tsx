@@ -2,10 +2,10 @@ import styles from "./inspector.module.css";
 
 import type { ReactNode } from "react";
 
-import type { AppearanceValues } from "@shared/types/appearance";
 import type { PageForgeSectionTheme } from "@shared/types/page";
 import { updateAppearance } from "@shared/ui/appearance";
 import { LayoutPicker } from "@shared/ui/layout-picker";
+import type { AppearanceValues } from "@shared/ui/theme/appearance";
 import { ThemeCustomizer } from "@shared/ui/theme-customizer";
 
 type CardTheme = Pick<PageForgeSectionTheme, "brand" | "font" | "mode">;

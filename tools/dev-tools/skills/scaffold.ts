@@ -2,9 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { descriptionIssue, nameIssue } from "../checks/skills/fields.ts";
 import { logInfo } from "../shared/logger/log.ts";
 import { renderHbs } from "../shared/render-hbs.ts";
+import { descriptionIssue, nameIssue } from "./fields.ts";
 
 const templates = fileURLToPath(new URL("./templates/", import.meta.url));
 

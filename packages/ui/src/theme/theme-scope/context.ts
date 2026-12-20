@@ -43,7 +43,7 @@ export function themeScopeAttributes({ mode, theme, brand, appearance }: ThemeSc
     if (value) attributes[`data-${key === "container" ? "container-size" : key}`] = value;
   }
   const scale = Number(appearance.scale);
-  if (Number.isFinite(scale)) style["--text-scale"] = String(scale / 100);
+  if (Number.isFinite(scale)) style["--scale-factor"] = String(scale / 100);
   return { ...attributes, ...(Object.keys(style).length && { style: style as CSSProperties }) };
 }
 

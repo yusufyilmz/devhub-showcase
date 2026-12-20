@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { ThemeMode, ThemeOverrides } from "@shared/runtime/storage";
 import type { StudioRequest } from "@shared/runtime/studio";
 import type { PortfolioProfile, PortfolioTheme } from "@shared/types";
-import type { AppearanceValue } from "@shared/types/appearance";
+import type { AppearanceValue } from "@shared/ui/theme/appearance";
 
 type InterfaceTheme = AppearanceValue<"theme">;
 

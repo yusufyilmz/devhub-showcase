@@ -1,7 +1,6 @@
 /* === Container Presets === */
 [data-container-size="small"] {
   --container-3xs: 12rem;
-  --container-2xs: 14rem;
   --container-xs: 16rem;
   --container-sm: 20rem;
   --container-md: 24rem;
@@ -18,7 +17,6 @@
 
 [data-container-size="medium"] {
   --container-3xs: 16rem;
-  --container-2xs: 18rem;
   --container-xs: 20rem;
   --container-sm: 24rem;
   --container-md: 28rem;
@@ -35,7 +33,6 @@
 
 [data-container-size="large"] {
   --container-3xs: 20rem;
-  --container-2xs: 22rem;
   --container-xs: 24rem;
   --container-sm: 28rem;
   --container-md: 32rem;

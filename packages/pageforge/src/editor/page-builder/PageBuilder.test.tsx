@@ -15,6 +15,16 @@ import {
 } from "../../sections";
 import { PageBuilder, type PageBuilderProps } from "./PageBuilder";
 
+// Every edit redraws the builder. A short history reaches the undo limit without 100 redraws.
+const historyLimit = vi.hoisted(() => 3);
+vi.mock("../../sections/history", async (importOriginal) => {
+  const history = await importOriginal<typeof import("../../sections/history")>();
+  return {
+    ...history,
+    createHistory: <T,>(present: T) => history.createHistory(present, historyLimit),
+  };
+});
+
 const pageId = id(10);
 const title = "Book your table";
 
@@ -112,8 +122,8 @@ describe("Page Builder section handoff", () => {
     click("Edit section");
     const heading = screen.getByRole("textbox", { name: "Heading" });
     const undo = screen.getByRole("button", { name: "Undo" });
-    for (let i = 1; i <= 51; i++) fireEvent.change(heading, { target: { value: `Edit ${i}` } });
-    for (let i = 0; i < 50; i++) fireEvent.click(undo);
+    for (let i = 1; i <= historyLimit + 1; i++) fill("Heading", `Edit ${i}`);
+    for (let i = 0; i < historyLimit; i++) fireEvent.click(undo);
     expect(heading).toHaveProperty("value", "Edit 1");
     expect(undo).toHaveProperty("disabled", true);
     expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(false);

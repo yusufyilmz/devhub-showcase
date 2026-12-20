@@ -363,9 +363,6 @@
   transform: rotate(45deg);
   animation-duration: 65s;
 }
-.home-orbit-controls:is(:hover, :focus-within) .home-orbit-c {
-  animation-play-state: paused;
-}
 @keyframes home-orbit-spin {
   to {
     rotate: 360deg;
@@ -389,10 +386,6 @@
 }
 
 /* Larger preview inside the example dialog. */
-.home-site-dialog {
-  max-height: min(70vh, 620px);
-  overflow: auto;
-}
 .home-site-large {
   width: 100%;
   min-height: 420px;

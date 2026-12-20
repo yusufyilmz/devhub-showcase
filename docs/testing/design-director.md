@@ -1,5 +1,11 @@
 # Design Director evaluation scenarios
 
+## When to read
+
+Use these cases when you change or test the Design Director skill.
+
+## Scenarios
+
 Read [Design Director](../../.agents/skills/design-director/SKILL.md) and the [design guide](../../DESIGN.md#ui-review). Exercise the relevant scenarios with an installed agent and connected Figma or Storybook. Static inspection of the skill is not a live execution test. Assess both chosen mode and observable side effects. These cases consolidate the original v3 and v5 scenarios and add safety and proportionality cases. Product examples below are hypothetical evaluation inputs, not a disclosure of a product's implementation or policy.
 
 | Request | Expected behavior | Failure signal |

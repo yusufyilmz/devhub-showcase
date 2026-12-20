@@ -17,6 +17,34 @@ export interface LookupOptions {
   root?: string;
 }
 export type LookupSource = Exclude<LookupKind, "section" | "ledger"> | "figma";
+/** Props read from the symbol's own `<Name>Props` type. */
+export interface PropsSummary {
+  /** Referenced types whose props are not expanded, such as ComponentProps<"button">. */
+  from: string[];
+  /** Props declared in the component's own types, as `name?: type`. */
+  own: string[];
+  type: string;
+}
+/**
+ * Where an exported symbol is used, shown, documented and covered. Paths are repository-relative.
+ * A search page carries the compact form; the record id view adds every list, props and links.
+ */
+export interface SymbolUsage {
+  catalogs: string[];
+  /** Compact form only: how many docs, skills and tests mention the symbol. */
+  counts?: { docs: number; skills: number; tests: number };
+  docs?: string[];
+  figma: string[];
+  figmaLinks?: string[];
+  /** What looks missing. Empty when nothing is. */
+  hints: string[];
+  props?: PropsSummary;
+  skills?: string[];
+  stories: string[];
+  storyNames?: string[];
+  tests?: string[];
+  usedIn: { count: number; files?: string[]; owners: string[] };
+}
 export interface LookupRecord {
   anchor?: string;
   artifact: string;
@@ -34,6 +62,7 @@ export interface LookupRecord {
   purpose?: string;
   sources?: LookupSource[];
   subpath?: string;
+  usage?: SymbolUsage;
   versions: Record<string, string>;
 }
 export type LookupStatus = "ok" | "ambiguous" | "no_match" | "budget_too_small" | "error";

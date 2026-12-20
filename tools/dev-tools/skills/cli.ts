@@ -2,7 +2,7 @@ import path from "node:path";
 
 import { Command } from "commander";
 
-import { runSkills } from "../checks/skills/cli.ts";
+import { runSkills } from "../checks/check-skills.ts";
 import { formatError, setFailure } from "../shared/helpers.ts";
 import { logError } from "../shared/logger/log.ts";
 import { scaffoldSkill } from "./scaffold.ts";

@@ -7,6 +7,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

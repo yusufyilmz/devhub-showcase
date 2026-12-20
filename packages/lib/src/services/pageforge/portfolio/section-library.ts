@@ -70,7 +70,7 @@ export async function saveSectionLibrary(input: unknown): Promise<SectionLibrary
     const parsed = inputSchema.parse(input);
     const document = {
       revision: parsed.revision + 1,
-      templates: parsed.templates as unknown as Json,
+      templates: parsed.templates as unknown as NonNullable<Json>,
       updated_at: new Date().toISOString(),
     };
     const result =

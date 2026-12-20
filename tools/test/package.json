@@ -13,6 +13,9 @@
     "./pglite-setup": "./support/pglite-setup.ts",
     "./mocks/*": "./mocks/*.ts"
   },
+  "scripts": {
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\""
+  },
   "dependencies": {
     "@shared/types": "workspace:*"
   },

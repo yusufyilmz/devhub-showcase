@@ -2,7 +2,7 @@
 
 # PageForge
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent cli:lookup "pageforge" --package @shared/pageforge --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent cli:lookup '<ExportName>' --package @shared/pageforge`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent lookup "pageforge" --package @shared/pageforge --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup '<ExportName>' --package @shared/pageforge`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 See the [visual guide](README.md) for the page and section hierarchy, preview controls and storage boundaries.
 
@@ -86,14 +86,15 @@ The server uses `@shared/pageforge/pages/edits` for validated edits and `@shared
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 
-| Script      | Command                  |
-| ----------- | ------------------------ |
-| `build`     | `tsdown`                 |
-| `format`    | `biome format --write .` |
-| `lint`      | `biome lint .`           |
-| `lint:fix`  | `biome lint . --write`   |
-| `test`      | `vitest run`             |
-| `typecheck` | `tsc --noEmit`           |
+| Script      | Command                                       |
+| ----------- | --------------------------------------------- |
+| `build`     | `tsdown`                                      |
+| `depcheck`  | `dev-tools check-depcheck --workspace "$PWD"` |
+| `format`    | `biome format --write .`                      |
+| `lint`      | `biome lint .`                                |
+| `lint:fix`  | `biome lint . --write`                        |
+| `test`      | `vitest run`                                  |
+| `typecheck` | `tsc --noEmit`                                |
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
@@ -117,5 +118,5 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@types/react`              | `19.3.3`         | devDependencies |
 | `@types/react-dom`          | `19.3.0`         | devDependencies |
 | `storybook`                 | `^11.0.7`        | devDependencies |
-| `typescript`                | `7.0.2`          | devDependencies |
+| `typescript`                | `7.1.2`          | devDependencies |
 | `vitest`                    | `5.1.2`          | devDependencies |

@@ -80,6 +80,25 @@
   cursor: default;
 }
 
+[data-slot="agent-companion-control"] {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+[data-slot="agent-companion-launcher"]:focus-visible,
+[data-slot="agent-companion-control"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
 [data-slot="agent-companion"][data-dragging] > [data-slot="agent-companion-launcher"] {
   cursor: grabbing;
 }
@@ -87,12 +106,6 @@
 [data-slot="agent-companion"][data-dragging]
   :is([data-slot="agent-companion-label"], [data-slot="agent-companion-notice"]) {
   visibility: hidden;
-}
-
-[data-slot="agent-companion-launcher"]:focus-visible,
-[data-slot="agent-companion-control"]:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
 }
 
 /* Name label on hover and keyboard focus. */
@@ -204,19 +217,6 @@
 
 [data-slot="agent-companion-controls"]:empty {
   display: none;
-}
-
-[data-slot="agent-companion-control"] {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  color: var(--muted-foreground);
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-  border-radius: 0.5rem;
 }
 
 [data-slot="agent-companion-control"]:hover {

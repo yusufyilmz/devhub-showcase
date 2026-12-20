@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { matchesGlob, resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
@@ -15,12 +15,16 @@ describe("check entry points", () => {
       expect(command, name).not.toMatch(/^node (?:--[^ ]+ )*tools\/dev-tools\//);
       const file = /\b(tools\/dev-tools\/[\w./-]+\.(?:ts|mjs))\b/.exec(command)?.[1];
       if (file) expect(existsSync(resolve(repoRoot, file)), name).toBe(true);
-      const folder = /^dev-tools check-([\w-]+)/.exec(command)?.[1];
-      if (folder) expect(directories, name).toContain(folder);
+      const check = /^dev-tools (check-[\w-]+)/.exec(command)?.[1];
+      if (check) expect(commands, name).toContain(check);
     }
     expect(scripts.health).toBe("dev-tools health");
     expect(scripts.verify).toBe("dev-tools verify");
-    expect(scripts.prepush).toBe("dev-tools pr prepush");
+    for (const name of ["precommit", "prepush", "pr:prepare"]) {
+      const [, , ...args] = scripts[name]?.replace("dev-tools pr ", "dev-tools ").split(" ") ?? [];
+      expect(args.length, name).toBeGreaterThan(0);
+      for (const script of args) expect(scripts, name).toHaveProperty([script]);
+    }
   });
   it("declares the host tools launched indirectly by the check commands", () => {
     const { devDependencies } = JSON.parse(readFileSync(resolve(repoRoot, "package.json"), "utf8"));
@@ -36,12 +40,18 @@ describe("check entry points", () => {
     }
   });
 
-  const directories = readdirSync(import.meta.dirname, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name);
+  const entries = readdirSync(import.meta.dirname, { withFileTypes: true });
+  const commands = entries
+    .filter((entry) => entry.isFile() && /^check-[a-z0-9-]+\.ts$/.test(entry.name))
+    .map((entry) => entry.name.slice(0, -3));
 
-  it.each(directories)("offers standalone help for %s without running the check", (name) => {
-    const cli = resolve(import.meta.dirname, name, "cli.ts");
+  it("keeps all check entry points in a flat directory", () => {
+    expect(entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name)).toEqual([]);
+    expect(commands).toContain("check-exports");
+  });
+
+  it.each(commands)("offers standalone help for %s without running the check", (name) => {
+    const cli = resolve(import.meta.dirname, `${name}.ts`);
     const result = spawnSync(process.execPath, [cli, "--help"], { encoding: "utf8" });
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain("Usage:");
@@ -49,7 +59,8 @@ describe("check entry points", () => {
 });
 
 describe("workspace verification scripts", () => {
-  const scripts = JSON.parse(readFileSync(resolve(repoRoot, "package.json"), "utf8")).scripts;
+  const manifest = JSON.parse(readFileSync(resolve(repoRoot, "package.json"), "utf8"));
+  const { scripts } = manifest;
   const hook = readFileSync(resolve(repoRoot, ".husky/pre-commit"), "utf8");
   const turboConfig = JSON.parse(readFileSync(resolve(repoRoot, "turbo.json"), "utf8"));
   it("runs skill validation and authoring tests exactly once in the static graph", () => {
@@ -62,7 +73,7 @@ describe("workspace verification scripts", () => {
       "fix:skills": `${cli} --fix`,
       "report:skills": `${cli} --audit --json`,
     });
-    expect(scripts["test:agent-authoring"]).toContain("checks/skills/cli.node-test.mjs");
+    expect(scripts["test:agent-authoring"]).toContain("checks/check-skills.node-test.mjs");
     expect(turboConfig.tasks["//#check:skills:tasks"].dependsOn).toEqual([
       "//#check:skills:validate",
       "//#test:agent-authoring",
@@ -72,23 +83,78 @@ describe("workspace verification scripts", () => {
     );
   });
 
-  it("keeps the quality, test and build steps wired to the repository", () => {
-    for (const script of ["check:verify", "test", "build:verify"]) {
-      expect(scripts[script]).toBeDefined();
+  it.each(["check", "check:precommit"])("previews the staged checks for %s", (script) => {
+    const result = spawnSync("pnpm", ["--silent", script, "--list"], {
+      cwd: repoRoot,
+      encoding: "utf8",
+    });
+    expect(result.status, result.stderr).toBe(0);
+    const checks = [
+      "check:secrets",
+      "check:staged:agents",
+      "check:staged:catalogs",
+      "check:staged:skills",
+    ];
+    if (script === "check") checks.push("check:staged:biome", "check:staged:markdown");
+    const tasks = result.stdout
+      .trim()
+      .split("\n")
+      .map((line) => line.split(" ")[0]);
+    expect(tasks.sort()).toEqual(checks.sort());
+  });
+
+  it("runs each staged fixer once and keeps Markdown writes in order", () => {
+    const rules = Object.entries<string[]>(manifest["lint-staged"]);
+    const tools = (file: string) =>
+      rules.flatMap(([pattern, commands]) =>
+        matchesGlob(file, pattern) ? commands.map((command) => command.split(" ")[0]) : [],
+      );
+    for (const ext of [
+      "js",
+      "jsx",
+      "ts",
+      "tsx",
+      "mjs",
+      "cjs",
+      "mts",
+      "cts",
+      "json",
+      "jsonc",
+      "yaml",
+      "yml",
+    ]) {
+      expect(tools(`file.${ext}`)).toEqual(["biome"]);
     }
+    expect(tools("guide.md")).toEqual(["biome", "markdownlint-cli2"]);
+    expect(tools("guide.mdx")).toEqual(["markdownlint-cli2"]);
+    expect(scripts["lint:staged"]).toContain("--concurrent false");
+  });
+
+  it("runs affected types and tests by default, with all workspaces and builds in full mode", () => {
     const { tasks } = turboConfig;
     expect(scripts["check:verify"]).toContain("//#verify:types");
-    expect(tasks["//#verify:tasks"].dependsOn).toContain("//#verify:builds");
-    expect(tasks["//#verify:builds"].dependsOn).toContain("//#verify:tests");
-    expect(tasks["//#verify:tests"].dependsOn).toContain("//#verify:types");
-    expect(tasks["//#verify:types"].dependsOn).toEqual(
+    expect(tasks["//#verify:tasks"].dependsOn).toEqual(["//#verify:tests"]);
+    expect(tasks["//#verify:tests"].dependsOn).toEqual(["//#verify:types"]);
+    expect(tasks["//#verify:types"].dependsOn).toEqual(["//#verify:checks"]);
+    expect(scripts["verify:types"]).toBe("pnpm typecheck:affected");
+    expect(scripts["verify:tests"]).toBe("pnpm test:affected");
+    expect(scripts["typecheck:affected"]).toBe("tsc --noEmit && turbo run typecheck --affected");
+    expect(scripts["test:affected"]).toBe("turbo run test --affected");
+    expect(tasks["//#verify:full:tasks"].dependsOn).toEqual(["//#verify:builds"]);
+    expect(tasks["//#verify:builds"].dependsOn).toEqual(["//#verify:full:tests"]);
+    expect(tasks["//#verify:full:tests"].dependsOn).toEqual(["//#verify:full:types"]);
+    expect(tasks["//#verify:full:types"].dependsOn).toEqual(["//#verify:checks"]);
+    expect(tasks["//#verify:checks"].dependsOn).toEqual(
       expect.arrayContaining(["//#check:static", "//#check:security", "//#check:secrets"]),
     );
     expect(turboConfig.global.ui).toBe("tui");
     expect(turboConfig.tasks["//#check:security"].cache).toBe(false);
     expect(turboConfig.tasks["//#check:secrets"].cache).toBe(false);
     expect(scripts["build:verify"]).toBe("turbo run build storybook-app#build-storybook");
-    expect(scripts["verify:full"]).toBe("pnpm verify && pnpm audit:quality");
+    expect(scripts["verify:full"]).toBe("dev-tools verify --full");
+    expect(scripts["verify:full:types"]).toBe("dev-tools check-types");
+    expect(scripts["verify:full:tests"]).toBe("dev-tools check-unit");
+    expect(scripts["verify:builds"]).toBe("dev-tools check-build --storybook");
     expect(scripts["verify:affected"]).toBe(
       "pnpm check:quick && pnpm typecheck:affected && pnpm test:affected",
     );
@@ -103,17 +169,16 @@ describe("workspace verification scripts", () => {
     );
     expect(scripts.check).not.toContain("pnpm format &&");
     expect(scripts["pr:new"]).toContain(
-      "pnpm pr:prepare --require-clean && pnpm verify && pnpm pr:push",
+      "pnpm pr:prepare --require-clean && pnpm verify:full && pnpm pr:push",
     );
-    expect(scripts.precommit).toBe("pnpm check --prepare");
+    // Staged fixes come first so that every later check, and the secret scan, reads the final content.
+    expect(scripts.precommit).toBe("dev-tools precommit lint:staged check:precommit");
     expect(hook.trim()).toBe("pnpm precommit");
   });
 
   it("only schedules uncached staged tasks without the static graph", () => {
-    expect(turboConfig.tasks["//#check:tasks"].dependsOn).toContain("//#check:secrets");
     for (const name of ["biome", "markdown", "skills", "catalogs", "agents"]) {
       const task = `check:staged:${name}`;
-      expect(turboConfig.tasks["//#check:tasks"].dependsOn).toContain(`//#${task}`);
       expect(scripts[task]).toBe(`${scripts.check} ${name}`);
       expect(turboConfig.tasks[`//#${task}`]).toEqual({ cache: false });
     }

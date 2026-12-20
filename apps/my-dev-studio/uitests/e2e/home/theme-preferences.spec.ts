@@ -1,7 +1,7 @@
 import { expect, type Locator, test } from "@playwright/test";
 
 import { storage, themePreferenceAliases, themeStorage } from "@shared/runtime/storage";
-import { appearanceOptions, effectOptions } from "@shared/types/appearance";
+import { appearanceOptions, effectOptions } from "@shared/ui/theme/appearance";
 
 test("keeps saved guest appearance across reloads and tabs", async ({ page }) => {
   await page.addInitScript(

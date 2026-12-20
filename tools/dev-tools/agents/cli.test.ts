@@ -118,10 +118,8 @@ describe("AGENTS.md generation", () => {
       "- `modules/` ([guide](modules/README.md))\n  - `a/`\n    - [`view/`](modules/a/view/package.json) — `@market/view`",
     );
     expect(guide).toContain("| Check the contrast. | [design-review]");
-    const topics = guide.split("## Topic Docs and When to Read")[1];
-    expect(topics).toContain("modules/README.md");
-    expect(topics).toContain("modules/a/view/README.md");
-    expect(topics).toContain("Read for the view.");
+    expect(guide.match(/modules\/README\.md/g)).toHaveLength(1);
+    expect(guide.match(/modules\/a\/view\/README\.md/g)).toHaveLength(1);
     expect(guide).not.toMatch(/unlisted|secret|postinstall|Private|devhub|MyDevStudio|@shared\//i);
   });
 
@@ -215,7 +213,8 @@ describe("AGENTS.md generation", () => {
     expect(read().split("## Daily Commands")[1]?.split("## Hard Constraints")[0]).not.toContain(
       "pnpm test",
     );
-    expect(read()).toContain("Available checks include `pnpm test`.");
+    expect(read()).toContain("Other checks: `pnpm test`.");
+    expect(read()).not.toMatch(/Other checks:.*pnpm dev/);
     expect(read().endsWith(rules)).toBe(true);
     const changed = read().replace("Tool rules", "Tool v2");
     write("AGENTS.md", changed);

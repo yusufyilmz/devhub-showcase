@@ -41,11 +41,11 @@ function projectRules(raw: string | undefined) {
 }
 
 const common: Record<string, string> = {
+  agents: "Refresh AGENTS.md",
   build: "Build the project",
-  "cli:agents": "Refresh AGENTS.md",
-  "cli:lookup": "Search repository references",
   dev: "Start development",
   lint: "Run the linter",
+  lookup: "Search repository references",
   storybook: "Start Storybook",
   test: "Run tests",
   typecheck: "Check types",
@@ -58,6 +58,7 @@ const gates = [
   "check",
   "verify:affected",
   "verify",
+  "verify:full",
   "build",
 ];
 
@@ -87,13 +88,18 @@ function commands(root: string, run: string, scripts: Record<string, unknown>) {
 function render(root: string, raw: string | undefined) {
   const { values, routes } = projectRules(raw);
   const { run, scripts, sections } = discover(root, routes);
+  const daily = commands(root, run, scripts);
+  // Daily Commands already explains its own scripts, so list only the remaining checks.
   const checks = gates
-    .filter((name) => typeof scripts[name] === "string")
+    .filter(
+      (name) =>
+        typeof scripts[name] === "string" && !daily.includes(`- ${code(`${run} ${name}`)} `),
+    )
     .map((name) => code(`${run} ${name}`));
   const blocks: Record<string, string> = {
     ...sections,
     ...values,
-    commands: commands(root, run, scripts),
+    commands: daily,
     constraints:
       values.constraints ??
       "Preserve unrelated changes and keep credentials out of source control and logs.",
@@ -111,7 +117,7 @@ function render(root: string, raw: string | undefined) {
       values.session ??
       "Confirm the project root and inspect the working tree. Read scoped instructions before editing.",
     verification: checks.length
-      ? `Available checks include ${checks.join(", ")}.`
+      ? `Other checks: ${checks.join(", ")}.`
       : "Verify the changed behavior and report any checks you could not run.",
   };
   return renderHbs(template, blocks)

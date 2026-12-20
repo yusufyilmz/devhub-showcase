@@ -29,15 +29,17 @@ describe("dev-tools executable", () => {
     "catalogs",
     "checks",
     "clean",
+    "kebab-folders",
     "lookup",
     "pr",
     "setup",
     "skills",
     "storybook",
+    "sync-ui-models",
   ])("exposes %s help without running its actions", (command) => {
     const { status, stderr, stdout } = invoke(command, "--help");
     expect(status, stderr).toBe(0);
-    expect(stdout).toMatch(new RegExp(`^Usage: (?:dev-tools |cli:)?${command}\\b`));
+    expect(stdout).toMatch(new RegExp(`^Usage: (?:dev-tools )?${command}\\b`));
   });
 
   it("passes options to the selected check without starting other checks", () => {

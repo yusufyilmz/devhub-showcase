@@ -8,12 +8,12 @@ Refined and restrained. It should feel like a calm, premium design tool: confide
 
 | Element | How the live site does it | Source to reuse |
 | --- | --- | --- |
-| Hero | Aurora background (soft radial light, dotted texture, slow motion), huge tight display headline (~80–90px, negative tracking), mono uppercase eyebrow with a glowing dot, short muted lede, one filled primary button and one text link, small check-mark notes | `HomeHeroSection`, `HeroBlock` landing variant, `Background effect="aurora"` |
+| Hero | Aurora background (soft radial light, dotted texture, slow motion), huge tight display headline (~80–90px, negative tracking), mono uppercase eyebrow with a glowing dot, short muted lede, one filled primary button and one text link, small check-mark notes | `HomeHeroSection` with `Background effect="aurora"` |
 | Section intro | Mono eyebrow, two-line H2 where the second line is a muted/accent tint, short description column | `.home-section-intro`, `.home-eyebrow` |
 | Product previews | Framed "browser" with chrome dots and URL, real-looking content: navigation, identity, imagery, CTA. Themed by a real portfolio theme and accent | `PortfolioPreview`, `ExampleThumbnail`, `.home-preview-browser[data-portfolio-theme]` |
-| Feature cards | Accent-backdrop cards in a masonry grid; each has one focal visual (URL bar, theme swatches, CV file icon) and a reveal/expand for details | `HomeFeaturesSection`, `Card backdrop="accent"`, `RevealCard`, `Masonry` |
-| Section explorer | Searchable picker beside a live preview rendered by the production section renderers with fixtures | `HomeLibrarySection`, `LibraryPicker`, `LiveSectionPreview` |
-| FAQ | Two columns: big title left, bordered disclosure rows right, keyboard accessible | `HomeFAQSection` / `FAQBlock` |
+| Feature cards | Accent-backdrop cards in a masonry grid; each has one focal visual (URL bar, theme swatches, CV file icon) and a reveal/expand for details | `HomeStudioSection`: `RevealCard backdrop="accent"` in `Masonry` |
+| Section explorer | Searchable picker beside a live preview rendered by the production section renderers with fixtures | `SectionLibrary`, `LibraryPicker`, `LiveSectionPreview` |
+| FAQ | Two columns: big title left, bordered disclosure rows right, keyboard accessible | `HomeFAQSection` with `FAQList` |
 | Rhythm | ~1200px content width, ~80px section padding, layered surfaces with fine borders and soft shadows | `home.css`, layout tokens |
 | Color | Teal primary on cool light canvas; deep navy in dark. Accent used sparingly | Semantic tokens only |
 
@@ -21,7 +21,7 @@ Published sample sites (restaurant, blog, shop, services) have their own persona
 
 ## Theme rules
 
-The full token pipeline and every user-adjustable dimension are in [theming](theming.md).
+See [theming](theming.md) for scopes, tokens and appearance controls.
 
 - Platform surfaces use semantic tokens (`--background`, `--card`, `--foreground`, `--muted-foreground`, `--border`, `--primary`) and follow light/dark/system, palette, density and radius settings.
 - Sample site and theme previews use `getPortfolioThemeVariables(theme)` and `getPreviewAccent(accent)` inside `.home-preview-browser[data-portfolio-theme]`, so they follow the page's light/dark mode too.

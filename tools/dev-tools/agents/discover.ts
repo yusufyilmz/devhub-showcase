@@ -79,9 +79,9 @@ function describe(root: string, file: string, isDoc: boolean) {
   return { description, name };
 }
 
-function topic(root: string, file: string, label?: string) {
+function topic(root: string, file: string) {
   const { name, description } = describe(root, file, true);
-  return `- ${link(label ?? name, file)}${description ? ` — ${description}` : ""}`;
+  return `- ${link(name, file)}${description ? ` — ${description}` : ""}`;
 }
 
 function docs(root: string) {
@@ -231,12 +231,9 @@ function workspaceEntry(root: string, folder: string, name?: string) {
   if (lstatSync(join(root, instructions), { throwIfNoEntry: false })?.isFile())
     refs.push(`(${link("instructions", instructions)})`);
   const readme = `${folder}/README.md`;
-  const hasGuide = lstatSync(join(root, readme), { throwIfNoEntry: false })?.isFile();
-  if (hasGuide) refs.push(`(${link("guide", readme)})`);
-  return {
-    entry: `${"  ".repeat(parts.length - 1)}- ${refs.join(" ")}`,
-    guide: hasGuide ? topic(root, readme, name) : undefined,
-  };
+  if (lstatSync(join(root, readme), { throwIfNoEntry: false })?.isFile())
+    refs.push(`(${link("guide", readme)})`);
+  return `${"  ".repeat(parts.length - 1)}- ${refs.join(" ")}`;
 }
 
 function workspaces(root: string) {
@@ -263,20 +260,15 @@ function workspaces(root: string) {
     }
     return left.length - right.length;
   });
-  const entries = paths.map((path) => workspaceEntry(root, path, folders.get(path)));
   return {
-    guides: entries
-      .map(({ guide }) => guide)
-      .filter(Boolean)
-      .join("\n"),
     packages,
-    tree: entries.map(({ entry }) => entry).join("\n"),
+    tree: paths.map((path) => workspaceEntry(root, path, folders.get(path))).join("\n"),
   };
 }
 
 export function discover(root: string, routes?: unknown) {
   const pkg = manifest(root, "package.json");
-  const { packages, guides, tree } = workspaces(root);
+  const { packages, tree } = workspaces(root);
   const { pin, install, run } = manager(root, pkg);
   const readme = documentInfo(root, "README.md");
   const intro = readme.nodes.find((node) => node.type === "paragraph");
@@ -289,7 +281,6 @@ export function discover(root: string, routes?: unknown) {
       ...repositoryConventions(root),
       agents: decisions(root, discoverMarkdown(root, ".agents/agents"), "Agent"),
       docs: docs(root),
-      guides,
       install: `Install dependencies with ${code(install)}.`,
       overview: `${link(name, "package.json")}${overview ? ` — ${overview}` : ""}`,
       skills: decisions(

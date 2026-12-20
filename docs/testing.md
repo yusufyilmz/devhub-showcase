@@ -19,8 +19,8 @@ Install with `pnpm install --frozen-lockfile`. Choose the command for the change
 | `pnpm check`           | Read-only checks on staged files before commit            |
 | `pnpm check:project`   | Full static checks, then root and workspace types         |
 | `pnpm health`          | Maintenance report for configured checks                  |
-| `pnpm verify`          | Static checks, security, staged secrets, tests and builds |
-| `pnpm verify:full`     | Verification plus maintenance audits                      |
+| `pnpm verify`          | Static and security checks, affected typechecks and tests |
+| `pnpm verify:full`     | All typechecks and tests, builds and maintenance audits   |
 | `pnpm audit:quality`   | Package lint, duplication and dependency hygiene          |
 | `pnpm test`            | Cached workspace unit suites via Turbo                    |
 | `pnpm test:all`        | All Vitest projects in one process                        |
@@ -29,21 +29,25 @@ Install with `pnpm install --frozen-lockfile`. Choose the command for the change
 
 Before committing, use `pnpm check`. Turbo runs applicable staged Biome and Markdown checks alongside Gitleaks and checks for affected skills, catalogs and agent instructions. Partial commits use the staged versions. An empty index diff prints `Nothing staged`. Use `pnpm check:quick` before staging or `pnpm check:project` for the previous full static and type checks.
 
-The Git hook runs `pnpm precommit`, which calls `pnpm check --prepare`. This mode applies staged lint fixes once, prepares or validates affected generated files, then scans the final staged diff for secrets. Review any generated changes before staging them.
+The Git hook runs `pnpm precommit`. After `pnpm lint:staged` applies fixes, `pnpm check:precommit` runs Gitleaks and checks affected skills, catalogs and agent instructions in parallel. It skips the two linters and never regenerates files. If a catalog or the agent guide is out of date, run `pnpm generate:catalogs` or `pnpm agents` and stage the result. See [how to change the hooks](../CONTRIBUTING.md#verify-before-opening-a-pr).
 
-`verify` starts with static checks, the dependency audit and the staged secret scan in parallel, then runs typechecks and unit tests. After tests pass, Turbo schedules production and Storybook builds together. Turbo respects build dependencies and can reuse valid task caches. `verify:affected` runs quick checks, typechecks and tests in that order. `verify:full` runs the maintenance audits in parallel after `verify` passes.
+`pnpm verify` and `pnpm verify:full` start with static checks, the dependency audit and the staged secret scan in parallel. Each runs the root TypeScript check before workspace typechecks.
 
-Use `pnpm check --list`, `pnpm verify --list` and `pnpm health --list` to inspect the three [Turbo groups](../turbo.json) without executing them. For periodic maintenance, `pnpm health` runs the configured checks with `--continue=always`. The [health report](../README.md#repository-health) distinguishes advisory findings from incomplete collection. A collection or report-writing failure returns a nonzero exit code.
+- `pnpm verify` runs `typecheck:affected` and `test:affected`. Turbo selects affected workspaces and their dependents. The command ends after tests.
+- `pnpm verify:full` typechecks and tests all workspaces once. After tests pass, Turbo schedules production and Storybook builds together. The five maintenance checks in `audit:quality` run after both builds pass.
+- `pnpm verify:affected` keeps the shorter commit helper path. It runs `check:quick`, `typecheck:affected` and `test:affected` in order.
+
+Use `pnpm check --list`, `pnpm check:precommit --list`, `pnpm verify --list`, `pnpm verify:full --list` and `pnpm health --list` to inspect the [Turbo groups](../turbo.json) without executing them. For periodic maintenance, `pnpm health` runs the configured checks with `--continue=always`. The [health report](../README.md#repository-health) distinguishes advisory findings from incomplete collection. A collection or report-writing failure returns a nonzero exit code.
 
 Parallel checks and builds use Turbo's interactive task view in a terminal and stream logs in non-interactive CI runs. To stream logs locally, run `TURBO_UI=0 pnpm verify`.
 
-`check`, `precommit` and `verify` require Gitleaks on PATH for the staged secret scan. CI scans commit history separately. Generate catalogs explicitly before checking them when their inputs change. For affected runs, inspect the selected tasks and use full checks if local or new files are omitted. Use the [browser testing prerequisites](#browser-environment) for the Studio fixtures.
+`check`, `check:precommit`, `precommit`, `verify` and `verify:full` require Gitleaks on PATH for the staged secret scan. CI scans commit history separately. Generate catalogs explicitly before checking them when their inputs change. For affected runs, inspect the selected tasks and use full checks if local or new files are omitted. Use the [browser testing prerequisites](#browser-environment) for the Studio fixtures.
 
 See [focused runs](#focused-runs) for fixture-backed browser tests.
 
 ## Parallel CI jobs
 
-On PRs, pushes to main and manual dispatch, [CI](../.github/workflows/ci.yml) runs unit tests, the production build and the Storybook build in parallel. **Verify requires all three.** Code quality reports separately. CI calls the [Studio browser workflow](../.github/workflows/e2e.yml) in non-blocking mode. That workflow also supports manual dispatch and uploads browser reports.
+On PRs, pushes to main and manual dispatch, [CI](../.github/workflows/ci.yml) runs unit tests, the production build and the Storybook build in parallel. **Verify requires all three.** Code quality reports separately. The [Studio browser workflow](../.github/workflows/e2e.yml) is switched off in CI by `if: false` on the `browser-studio` job. Run it by manual dispatch, or run the affected journeys locally. A dispatched run uploads browser reports.
 
 The [PR quality workflow](../.github/workflows/quality-pr.yml) runs `pnpm audit:quality` and the separate history secret scan, without repeating the main CI production build. The [weekly workflow](../.github/workflows/weekly.yml) adds scheduled checks including coverage. These workflows skip private repositories. See [deployments](deployments.md) for the main-branch release conditions.
 
@@ -105,7 +109,7 @@ Coverage includes homepage navigation and metadata, keyboard preview tabs, theme
 
 Use localhost consistently as configured because origin checks depend on the application origin. Do not redirect fixture traffic to a real database. Mobile Chromium emulation is not a real iPhone test.
 
-Step-by-step actions and expected results for onboarding, recovery, AI review and portfolio sections are in the [manual editor test guide](testing/manual-editor-checks.md). New PRs use the [repository PR template](../.github/pull_request_template.md) to record each change, its test steps and actual results.
+The [manual checklists](testing/manual-testing.md#contents) hold step-by-step actions and expected results for each feature, including [onboarding](testing/manual-testing.md#onboarding), [recovery](testing/manual-testing.md#draft-recovery), [AI review](testing/manual-testing.md#ai-review), [built-in sections](testing/manual-testing.md#built-in-sections) and [custom sections](testing/manual-testing.md#custom-sections). Dated records are in [evidence](evidence/README.md). New PRs use the [repository PR template](../.github/pull_request_template.md) to record each change, its test steps and actual results.
 
 ## Critical journey regression map
 

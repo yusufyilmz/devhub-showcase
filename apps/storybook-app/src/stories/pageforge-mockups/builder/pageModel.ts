@@ -5,13 +5,13 @@ import {
   createSectionLayout,
   sectionReferences,
 } from "@shared/pageforge/sections";
-import type { AppearanceValues } from "@shared/types/appearance";
 import {
   type PageForgeBuilderType,
   type PageForgePageGroup,
   type PageForgeSectionDraft,
   pageForgePageDraftSchema,
 } from "@shared/types/page";
+import type { AppearanceValues } from "@shared/ui/theme/appearance";
 
 import type { Space } from "./appearance";
 import { allocate, editHeading, examples, type Sheet, slots } from "./fixtures";

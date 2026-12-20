@@ -7,7 +7,7 @@ description: "Use when adding or changing portfolio sections, PageForge site
 
 # MyDevStudio sections
 
-Start with [shared section primitives](../../../packages/ui/src/sections) and the [Sections plan](../../plans/2026-12-12-ui-sections.md). Check [public exports](../../../packages/ui/package.json) before adding a component. Use `Section` for the frame, `SectionBackground` for decoration and the existing header, content, group and footer slots. Keep authored content and identifiers independent of layout.
+Start with [shared section primitives](../../../packages/ui/src/sections) and the [section system](../../../docs/dev-studio/section-system.md), which explains saved settings, ordering and compositions. For design status, see the [Sections plan](../../plans/2026-12-12-ui-sections.md). Check [public exports](../../../packages/ui/package.json) before adding a component. Use `Section` for the frame, `SectionBackground` for decoration and the existing header, content, group and footer slots. Keep authored content and identifiers independent of layout.
 
 Trace the document the editor saves before changing a renderer.
 
@@ -16,4 +16,4 @@ Trace the document the editor saves before changing a renderer.
 
 Use the [portfolio renderers](../../../packages/pageforge/src/editor/portfolio/sections), [section editors](../../../packages/pageforge/src/editor/portfolio/section-editors) and [PageForge composition](../../../packages/pageforge/src/editor/original). Keep PageForge controls with its editor and use generic components from `@shared/ui`. Avoid parallel registries, editors and schemas.
 
-Run `pnpm storybook` and review [Services](http://localhost:6006/?path=/story/storybook-services-composition--inherited-theme) at desktop and phone widths. Verify editing, serialization, rejected inputs, old documents and published output separately.
+Run `pnpm storybook` and review the changed section and the [Services composition](../../../apps/storybook-app/src/stories/pageforge-mockups/services-composition.stories.tsx) at desktop and phone widths. Verify editing, serialization, rejected inputs, old documents and published output separately.

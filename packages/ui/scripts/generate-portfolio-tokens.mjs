@@ -7,7 +7,6 @@ const roles = {
   bg: "background",
   border: "border",
   muted: "muted-foreground",
-  shadow: "shadow",
   soft: "secondary",
   surface: "card",
   text: "foreground",

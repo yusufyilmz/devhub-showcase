@@ -88,7 +88,7 @@
     [data-slot="palette-picker"],
     [data-slot="resizable-handle"] > span,
     .rdp-dropdown_root
-  ):is(.shadow-xs, .shadow-2xs):not(.shadow-sm),
+  ).shadow-xs:not(.shadow-sm),
   :is(
     button,
     [role="dialog"],

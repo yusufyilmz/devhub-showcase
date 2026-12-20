@@ -1,7 +1,8 @@
 ---
 name: repo-product-direction
-description: "Use for a MyDevStudio Notion ticket, V12 screen or user-facing
-  page: product model, theme and visual evidence."
+description: "Use when working from a Notion ticket or V12 mockup, or when adding or
+  changing a user-facing MyDevStudio page. Covers product scope, routes, theme
+  rules, the visual quality bar and required screenshots."
 ---
 
 # MyDevStudio product direction
@@ -18,7 +19,7 @@ For design planning, visual review or Figma changes, use [Design Director](../de
 
 Hard rules:
 
-- **The active theme always wins.** Use semantic tokens and the theme functions in `@shared/config`. Never add hex colors to components or new stylesheets.
+- **The active theme always wins.** Use semantic tokens and the theme functions in `@shared/types` (`getPortfolioThemeVariables`, `getPreviewAccent`). Never add hex colors to components or new stylesheets, because they ignore the visitor's theme.
 - **Reuse whole compositions, not just primitives.** A `Card` or `Button` alone does not preserve the design. Start from the closest existing styled composition (feature cards, `PortfolioPreview`, `LiveSectionPreview`, `ExampleThumbnail`, Studio shell) and extend it.
-- **V12 mockups are ideas, not specs.** They supply content, flow and section order. Approved Figma masters govern visuals. Use [DESIGN.md](../../../DESIGN.md) and the [current Storybook](http://localhost:6006/) for implementation checks. Compare the live consumer separately.
+- **V12 mockups are ideas, not specs.** They supply content, flow and section order. Approved Figma masters govern visuals. Use [DESIGN.md](../../../DESIGN.md) and Storybook (`pnpm storybook`) for implementation checks. Compare the live consumer separately.
 - **No claim without evidence.** Compare screenshots with the live site in light, dark and one alternate theme before calling UI work done.

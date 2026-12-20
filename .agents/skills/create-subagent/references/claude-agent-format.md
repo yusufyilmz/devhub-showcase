@@ -1,57 +1,47 @@
-# Claude Code subagent format and permissions
+# Claude Code agent format
 
-## Native project location
-
-Use `.claude/agents/<kebab-case-name>.md`. The filename is one subagent. It is distinct from linked `.claude/skills`, which points to `.agents/skills`. Do not introduce a second canonical skills folder.
-
-## Example (read-only reviewer)
+Store each agent in `.agents/agents/<kebab-case-name>.md`. `.claude/agents` is a link to that folder, so do not create a second copy. This format is for Claude Code. Check another runtime's own schema before writing an agent for it.
 
 ```md
 ---
 name: access-reviewer
-description: Review changed server-side MyDevStudio code for authorization regressions. Use when changes affect user identity, permissions or ownership.
+description: Review MyDevStudio server changes for authorization regressions. Use when a diff touches identity, permissions or ownership.
 tools: Read, Grep, Glob
 model: inherit
 ---
 
 # Access reviewer
 
-Mission: Identify concrete authorization and tenant-isolation risks in the requested diff.
+Find authorization and owner isolation risks in the requested diff.
 
-Read AGENTS.md, the relevant domain skill, and only the source necessary to evaluate this mission. Do not change files.
+Read AGENTS.md, the relevant skill and only the source needed for this mission. Do not change files.
 
 Return:
 
-- Paths and lines inspected.
-- Findings with severity, reproducible evidence and suggested tests.
-- Checks run (or explicitly Not run) and unresolved questions.
-- A concise handoff to the orchestrator.
+- Findings with severity, file and line, how to reproduce and a suggested test.
+- Paths inspected and checks not run.
+- Open questions.
 ```
 
-## Permission guidance
+See [security-reviewer](../../../agents/security-reviewer.md) for a complete example.
 
-| Agent kind | Typical tools | Intended behavior |
+## Tools
+
+| Agent | Tools | Behavior |
 | --- | --- | --- |
-| Reviewer, docs researcher | `Read, Grep, Glob` | Inspect and report, no writes |
-| Targeted implementer | `Read, Grep, Glob, Edit, Write, Bash` | Make authorized scoped changes, run checks and report |
+| Reviewer or researcher | `Read, Grep, Glob` | Inspects and reports |
+| Implementer | `Read, Grep, Glob, Edit, Write, Bash` | Makes authorized, scoped changes and runs checks |
 
-Avoid granting `Bash`, `Edit` or `Write` to inspection-only agents. Use `model: inherit` unless a verified cost/capability requirement justifies another supported model. Do not invent tool names, unsupported frontmatter or privileges.
+Keep `Bash`, `Edit` and `Write` away from inspection agents, since `Bash` can also write files. The list controls which tools an agent can call. It is not a sandbox and does not stop an agent from reading a file, so protect credentials separately.
 
-The tool allowlist limits which agent tools are callable; it does not provide OS sandboxing or guarantee that an instruction alone can restrict reading files. Protect credentials and access through actual permission boundaries.
+Use `model: inherit` unless measured cost or quality justifies another model.
 
-## Designing the mission
+## Mission
 
-Give each agent:
+The agent starts without this conversation, so its file must stand alone. Include:
 
-1. **Purpose:** one measurable delegated outcome, not “work on anything”.
-2. **Scope:** explicit folders, domain, feature or diff; state excluded areas.
-3. **Prerequisites:** `AGENTS.md`, applicable `.agents/skills` and relevant catalog.
-4. **Procedure:** focused inspection or test-driven implementation in existing package boundaries.
-5. **Validation:** exact checks, expected behavior, and how to report unavailable tools.
-6. **Handoff:** findings/changes, paths, test evidence, unverified claims and blockers.
-
-For read-only agents, give evidence, not a command to change code. For implementation agents, do not authorize git merges, deployments or production changes via an instruction template. Only an explicit authorized user request permits those operations.
-
-## Compatibility
-
-The `.claude/agents` YAML frontmatter documented here is the chosen Claude Code target. Other runtimes may load skills but not these agent definitions. If generating for another runtime, inspect its actual config schema and provide a different template with distinct file location; do not silently copy this file and claim compatibility.
+1. One outcome that can be checked. "Review this diff for owner isolation" works. "Improve the repository" does not.
+2. Paths in scope and areas to leave alone.
+3. The instructions and skills to read first.
+4. Checks to run and what to do when a tool is missing.
+5. The report fields the caller needs.

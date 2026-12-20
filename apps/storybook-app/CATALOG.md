@@ -2,7 +2,7 @@
 
 # storybook-app catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent cli:lookup "storybook-app" --package storybook-app --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent cli:lookup '<ExportName>' --package storybook-app`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent lookup "storybook-app" --package storybook-app --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup '<ExportName>' --package storybook-app`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 ## Generated package reference
 
@@ -14,6 +14,7 @@ No public package export map or main entry is declared.
 | `build-storybook`    | `storybook build`                                                                                                                                                                                                                                                      |
 | `build-storybook:ui` | `STORYBOOK_SCOPE=ui storybook build`                                                                                                                                                                                                                                   |
 | `chromatic`          | `chromatic`                                                                                                                                                                                                                                                            |
+| `depcheck`           | `dev-tools check-depcheck --workspace "$PWD"`                                                                                                                                                                                                                          |
 | `dev`                | `vite`                                                                                                                                                                                                                                                                 |
 | `format`             | `biome format --write .`                                                                                                                                                                                                                                               |
 | `format:check`       | `biome format .`                                                                                                                                                                                                                                                       |
@@ -30,7 +31,6 @@ No public package export map or main entry is declared.
 
 | Dependency                   | Declared version | Kind            |
 | ---------------------------- | ---------------- | --------------- |
-| `@shared/config`             | `workspace:*`    | dependencies    |
 | `@shared/pageforge`          | `workspace:*`    | dependencies    |
 | `@shared/runtime`            | `workspace:*`    | dependencies    |
 | `@shared/types`              | `workspace:*`    | dependencies    |
@@ -51,6 +51,6 @@ No public package export map or main entry is declared.
 | `@vitest/browser-playwright` | `5.1.2`          | devDependencies |
 | `react-docgen`               | `^8.0.5`         | devDependencies |
 | `storybook`                  | `^11.0.7`        | devDependencies |
-| `typescript`                 | `7.0.2`          | devDependencies |
+| `typescript`                 | `7.1.2`          | devDependencies |
 | `vite`                       | `^8.4.4`         | devDependencies |
 | `vitest`                     | `5.1.2`          | devDependencies |

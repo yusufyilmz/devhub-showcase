@@ -1,3 +1,23 @@
-# {{dashCase packageName}}
+# {{packagePrefix}}{{kebabCase packageName}}
 
-This is the {{dashCase packageName}} package.
+Describe what this package owns and who imports it.
+
+## Usage
+
+```ts
+import { greet } from "{{packagePrefix}}{{kebabCase packageName}}";
+
+greet();
+```
+
+## Commands
+
+Run these from the package folder, or add `--filter {{packagePrefix}}{{kebabCase packageName}}` from the repository root.
+
+| Command | What it does |
+| --- | --- |
+| `pnpm build` | Build with tsdown |
+| `pnpm typecheck` | Check types |
+| `pnpm lint` | Lint with Biome |
+| `pnpm format` | Format with Biome |
+| `pnpm depcheck` | Check declared dependencies |

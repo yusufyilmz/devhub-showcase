@@ -8,7 +8,7 @@ import {
   interfaceThemePresets,
   isAppearanceValue,
   themeOptions,
-} from "@shared/types/appearance";
+} from "@shared/ui/theme/appearance";
 
 import { accountPreferenceSession } from "../storage/accountPreferenceSession";
 import { themePreferenceAliases } from "../storage/themePreferences";
@@ -44,8 +44,8 @@ function applyAliases(root: HTMLElement, preferences: Record<string, string>) {
       root.setAttribute(attributeName(key), values[value] ?? value);
   }
   if (preferences.scale && /^\d+$/.test(preferences.scale))
-    root.style.setProperty("--text-scale", String(Number(preferences.scale) / 100));
-  else root.style.removeProperty("--text-scale");
+    root.style.setProperty("--scale-factor", String(Number(preferences.scale) / 100));
+  else root.style.removeProperty("--scale-factor");
 }
 
 function readAppearanceDefaults(root: HTMLElement): Record<string, string | null> {

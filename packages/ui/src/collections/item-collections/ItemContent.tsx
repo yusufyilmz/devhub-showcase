@@ -38,10 +38,10 @@ export function ItemContent({
 }: ItemContentProps) {
   const paragraphs = body.split(/\n\s*\n/).filter(Boolean);
   const prose = paragraphs.map((paragraph, index) => (
-    // biome-ignore lint/suspicious/noArrayIndexKey: paragraphs are split from text in order; the text has no stable id.
     <Typography
       as="p"
       className="text-base leading-relaxed text-muted-foreground"
+      // biome-ignore lint/suspicious/noArrayIndexKey: paragraphs are split from text in order; the text has no stable id.
       key={index}
       variant="inherit"
     >

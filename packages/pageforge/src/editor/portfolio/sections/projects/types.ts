@@ -1,5 +1,5 @@
 import type { PortfolioLanguage } from "@shared/types";
-import type { Project, ProjectWithCompanyAndSkills } from "@shared/types/db";
+import type { Project, ProjectWithCompanyAndSkills } from "@shared/types/portfolio";
 
 export interface ProjectFormProps {
   action: string;

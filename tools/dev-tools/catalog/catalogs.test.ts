@@ -47,7 +47,7 @@ describe("workspace catalog generation", () => {
       generateCatalogs({ root });
       const catalog = read(`${prefix}CATALOG.md`);
       expect(catalog).toContain("Card");
-      expect(catalog).toContain("cli:lookup");
+      expect(catalog).toContain("lookup");
       expect(catalog).not.toMatch(/full CLI usage|\.agents\/README|pnpm-workspace/);
       expect(generateCatalogs({ check: true, root }).stale).toEqual([]);
     },
@@ -179,7 +179,7 @@ describe("workspace catalog generation", () => {
     generateCatalogs({ root });
     const output = read("packages/example/CATALOG.md");
     expect(output.match(/^# Controls$/gm)).toHaveLength(1);
-    expect(output).toContain('cli:lookup "button"');
+    expect(output).toContain('lookup "button"');
     expect(output).toContain("Use {{name}} in examples.");
     expect(output.match(/## Generated package reference/g)).toHaveLength(1);
     expect(read("packages/example/catalog.guide.md")).toBe(guide);

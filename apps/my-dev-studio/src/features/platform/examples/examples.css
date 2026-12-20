@@ -25,9 +25,6 @@
 .example-rendered-preview > main {
   min-height: 100%;
 }
-.example-rendered-preview .site-header {
-  position: relative;
-}
 .example-rendered-preview :where(.hero, .folio-intro) {
   min-height: auto;
   padding-block: var(--spacing-lg);
@@ -118,14 +115,14 @@
 .example-nav-next {
   right: 12px;
 }
+.example-nav:disabled {
+  cursor: default;
+  opacity: 0;
+}
 .example-stage:hover .example-nav,
 .example-stage:focus-within .example-nav {
   pointer-events: auto;
   opacity: 1;
-}
-.example-nav:disabled {
-  cursor: default;
-  opacity: 0;
 }
 .example-stage:hover .example-nav:disabled,
 .example-stage:focus-within .example-nav:disabled {
@@ -156,20 +153,17 @@
   overflow: hidden;
   scroll-snap-align: start;
   background: var(--card);
-  border-radius: var(--portfolio-radius, var(--radius, 1.2rem));
-}
-.ui-card.example-card {
   border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  border-radius: var(--portfolio-radius, var(--radius, 1.2rem));
   box-shadow: none;
 }
 .example-card > a {
+  position: relative;
   display: block;
   height: 100%;
   color: inherit;
   text-decoration: none;
-}
-.example-card > a:focus-visible {
-  outline-offset: -4px;
+  cursor: pointer;
 }
 .example-card-copy {
   padding: 1.5rem;
@@ -338,6 +332,9 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.example-card > a:focus-visible {
+  outline-offset: -4px;
+}
 @media (max-width: 700px) {
   .example-card {
     flex-basis: 88%;
@@ -366,11 +363,6 @@
   padding: 0;
   margin: 0;
   border: 0;
-}
-.example-card > a {
-  position: relative;
-  display: block;
-  cursor: pointer;
 }
 .example-preview-action {
   position: absolute;

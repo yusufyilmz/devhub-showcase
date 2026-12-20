@@ -8,6 +8,20 @@ import {
   type LookupRecord,
   type LookupSource,
 } from "./types.ts";
+import { UsageIndex, withUsage } from "./usage.ts";
+
+const usageIndexes = new WeakMap<ArtifactReader, UsageIndex>();
+function usageOf(reader: ArtifactReader, records: LookupRecord[], detail: boolean) {
+  return withUsage(
+    () => {
+      const existing = usageIndexes.get(reader) ?? new UsageIndex(reader.root);
+      usageIndexes.set(reader, existing);
+      return existing;
+    },
+    records,
+    detail,
+  );
+}
 
 function compare(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
@@ -108,7 +122,8 @@ function section(reader: ArtifactReader, query: string, options: LookupOptions):
   return records;
 }
 function search(reader: ArtifactReader, kind: LookupKind, query: string, options: LookupOptions) {
-  if (kind === "section") return { records: section(reader, query, options) };
+  if (kind === "section")
+    return { records: usageOf(reader, section(reader, query, options), true) };
   const items = filtered(inventory(reader, kind), options);
   if (kind === "symbol") {
     items.sort((a, b) => compare(key(a), key(b)));
@@ -125,7 +140,7 @@ function search(reader: ArtifactReader, kind: LookupKind, query: string, options
           )
           .sort(compare)
           .slice(0, options.limit ?? 5);
-    return { records, suggestions };
+    return { records: usageOf(reader, records, false), suggestions };
   }
   const records = ranked(items, query);
   if (kind !== "design") return { records };

@@ -13,15 +13,14 @@ on:
       application:
         description: Application to deploy after verification
         type: choice
-        options: [ all, studio, fitness ]
+        options: [ all, studio ]
         default: all
 
 permissions:
   contents: read
 
 # Pull requests and manual runs replace an older run of the same ref.
-# Pushes to main keep a unique group so a later push cannot cancel a release
-# that may only affect the other app.
+# Keep main releases independent so a later docs-only push cannot cancel a deployment.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name == 'push' && github.run_id || github.ref }}
   cancel-in-progress: ${{ github.event_name != 'push' }}
@@ -38,7 +37,6 @@ jobs:
 
     outputs:
       studio: ${{ steps.apps.outputs.studio }}
-      fitness: ${{ steps.apps.outputs.fitness }}
 
     steps:
       - name: Checkout

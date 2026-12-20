@@ -13,6 +13,9 @@
     "./node.json": "./node.json",
     "./tsdown": "./tsdown.ts"
   },
+  "scripts": {
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\""
+  },
   "dependencies": {
     "tsdown": "catalog:"
   },

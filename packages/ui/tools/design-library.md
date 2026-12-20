@@ -73,7 +73,7 @@ Keep only tested values in the [comparison script](compare-design-library.mjs). 
 
 ## Refresh the effects audit for this page
 
-Run `pnpm check:ui-effects --figma-script --design-library` and pass the emitted JavaScript to `use_figma`. The page filter intersects mapped node IDs with component sets and masters on `1174:1041`. The result includes every scoped target, even one without effects. For those IDs only, replace the entries in the [effects snapshot](../../../tools/dev-tools/checks/ui-effects/figma-snapshot.json) with returned flags, removing a stale entry if a target is present without flags. Preserve other pages and the original baseline date. Update `designLibraryReadOn`. Stop on missing nodes or truncated output and narrow the read before changing the snapshot.
+Run `pnpm check:ui-effects --figma-script --design-library` and pass the emitted JavaScript to `use_figma`. The page filter intersects mapped node IDs with component sets and masters on `1174:1041`. The result includes every scoped target, even one without effects. For those IDs only, replace the entries in the [effects snapshot](../../../tools/configs/ui-effects/figma-snapshot.json) with returned flags, removing a stale entry if a target is present without flags. Preserve other pages and the original baseline date. Update `designLibraryReadOn`. Stop on missing nodes or truncated output and narrow the read before changing the snapshot.
 
 The December 12 read returned 156 targets, 95 with flags. The repeated scoped export matched all 156. Run `pnpm check:ui-effects` to see the repository-wide findings. It uses class-name matching and can flag nested artwork, wrapper components or delegated styles. Verify the actual layer and its owner before changing any style or exception.
 

@@ -12,15 +12,14 @@
   "main": "src/index.ts",
   "scripts": {
     "build": "tsdown",
-    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "lint": "biome lint .",
     "lint:check": "biome lint .",
     "lint:fix": "biome lint --write .",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "types:check": "pnpm typecheck"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@shared/env": "workspace:*",

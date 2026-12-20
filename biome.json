@@ -55,11 +55,9 @@
       "!!**/.turbo",
       "!!**/.vercel",
       "!!**/dist",
-      "!!build",
-      "!!{apps,packages,tools}/*/build",
+      "!!**/build",
       "!!**/out",
-      "!!coverage",
-      "!!{apps,packages,tools}/*/coverage",
+      "!!**/coverage",
       "!!**/storybook-static",
       "!!**/playwright-report",
       "!!**/test-results",
@@ -323,6 +321,10 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["apps/storybook-app/**/*.css"],
+      "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } }
+    },
     {
       "includes": ["**/AGENTS.md"],
       "linter": { "rules": { "nursery": { "useSingleTopLevelHeading": "off" } } }

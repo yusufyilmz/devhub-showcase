@@ -8,7 +8,7 @@ Start in `packages/config/src`. Follow the declared public export for configured
 | Browser storage key or preference cache | [Runtime](runtime.md) |
 | Platform or Studio label | [i18n](i18n.md) |
 | Generic URL joining or normalization | [Utils](utils.md) |
-| Theme model or CSS | `@shared/types/appearance`, `@shared/types/portfolio/themes` and shared UI tokens |
-| PageForge blocks, registry or renderer | Sections workflow from the repository skill map |
+| Theme model or CSS | `@shared/ui/theme/appearance`, `@shared/types/portfolio/themes` and shared UI tokens |
+| PageForge blocks, registry or renderer | [Sections](../../repo-sections/SKILL.md) |
 
 Keep site language, theme and visibility independent of CV choices. Keep credentials, authorization and database access outside configuration. Typecheck the affected owners. Test template defaults, legacy documents and affected consumers where relevant.

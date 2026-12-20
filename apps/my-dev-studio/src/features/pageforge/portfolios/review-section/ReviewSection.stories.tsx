@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
 import { NotificationProvider } from "@shared/runtime/notifications";
-import { ReviewState } from "@shared/types/db";
+import { ReviewState } from "@shared/types/portfolio";
 
 import { ReviewSection } from "./ReviewSection";
 import type { ReviewSectionProps } from "./types";

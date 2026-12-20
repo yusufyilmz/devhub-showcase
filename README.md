@@ -43,22 +43,22 @@ pnpm --filter my-dev-studio dev
 
 MyDevStudio serves <http://localhost:3001>. `pnpm dev:setup` copies the safe root [.env.development](.env.development) defaults to `apps/my-dev-studio/.env.development.local` only when that file does not exist. Repeating the command preserves it byte-for-byte. Next.js loads environment files from the app directory; it does not load root environment files. Exported shell variables, `.env.development.local`, `.env.local`, `.env.development`, then `.env` take precedence in that order during development. Restart the server after edits.
 
-For optional integrations, consult [.env.example](.env.example) and add only the settings you need to the ignored app file. Never commit it. For local authentication, install Docker and the Supabase CLI, run `pnpm devstudio:db:start` from the repository root, then run `pnpm dev:setup --supabase` before creating the app environment file. This reads only the running local stack's URL and public key; it does not start containers, reset data, link a hosted project or create users. If the file already exists, edit its local Supabase settings manually. See [local login setup](/docs/dev-studio/google-login.md#local-testing-without-google-oauth) and the [manual setup checks](docs/testing/manual-testing.md#local-development).
+For optional integrations, consult [.env.example](.env.example) and add only the settings you need to the ignored app file. Never commit it. For local authentication, install Docker and the Supabase CLI, run `pnpm supabase:start` from the repository root, then run `pnpm dev:setup --supabase` before creating the app environment file. This reads only the running local stack's URL and public key; it does not start containers, reset data, link a hosted project or create users. If the file already exists, edit its local Supabase settings manually. See [local login setup](/docs/dev-studio/google-login.md#local-testing-without-google-oauth) and the [manual setup checks](docs/testing/manual-testing.md#local-development).
 
 ### Local database commands
 
 Run database helpers from the repository root. MyDevStudio uses API/Postgres ports 54321/54322. Start and restart skip Supabase Studio and the image transformation service. Stop the project's stack before switching between startup modes.
 
-| Action                  | Command                        |
-| ----------------------- | ------------------------------ |
-| Start                   | `pnpm devstudio:db:start`      |
-| Start with all services | `pnpm devstudio:db:start:full` |
-| Status                  | `pnpm devstudio:db:status`     |
-| Apply local migrations  | `pnpm devstudio:db:migrate`    |
-| Stop                    | `pnpm devstudio:db:stop`       |
-| Restart                 | `pnpm devstudio:db:restart`    |
+| Action                  | Command                    |
+| ----------------------- | -------------------------- |
+| Start                   | `pnpm supabase:start`      |
+| Start with all services | `pnpm supabase:start:full` |
+| Status                  | `pnpm supabase:status`     |
+| Apply local migrations  | `pnpm supabase:migrate`    |
+| Stop                    | `pnpm supabase:stop`       |
+| Restart                 | `pnpm supabase:restart`    |
 
-Run `pnpm supabase:setup` to start the local stack if needed and apply local migrations. For the Supabase Studio dashboard, run `pnpm supabase:start:full` and then `pnpm supabase:studio`. Use `pnpm supabase:connect` separately to link a hosted project for type generation.
+Run `pnpm supabase:setup` to start the local stack if needed and apply local migrations. For the Supabase Studio dashboard, run `pnpm supabase:start:full` and then `pnpm supabase:studio`. After adding a migration, apply it and run `pnpm supabase:typegen` to update `packages/types/src/supabase/database.generated.ts` from the local database. Custom column types stay in `types.ts` beside it. Use `pnpm supabase:connect` separately to link a hosted project.
 
 ### Application environment
 
@@ -75,7 +75,7 @@ Use [.env.example](.env.example) for current defaults. Do not expose OpenAI, Red
 
 ## Everyday commands
 
-[Development tools](tools/dev-tools/README.md) live in one package, `@shared/dev-tools`. Run `pnpm exec dev-tools check-boundaries` or `pnpm exec dev-tools check-unused --docs`. Each category has a Commander entry under `tools/dev-tools/checks/<name>/cli.ts`. Edit the three groups in [turbo.json](turbo.json) and project settings in [repo-cli.json](repo-cli.json). Run `pnpm check --list`, `pnpm verify --list` or `pnpm health --list` to see the configured tasks.
+[Development tools](tools/dev-tools/README.md) live in one package, `@shared/dev-tools`. Run `pnpm exec dev-tools check-boundaries` or `pnpm exec dev-tools check-unused --docs`. Each category has a Commander entry under `tools/dev-tools/checks/check-<name>.ts`. Edit the command groups in [turbo.json](turbo.json) and project settings in [repo-cli.json](repo-cli.json). Run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` or `pnpm health --list` to see the configured tasks.
 
 [Shared test tooling](tools/test/README.md) (`@shared/test`) provides fixtures, Storybook helpers, setup and framework mocks. See [tooling verification](docs/testing/manual-testing.md#shared-tooling).
 
@@ -84,15 +84,18 @@ Run these from the repository root.
 | Command | Purpose |
 | --- | --- |
 | `pnpm dev` | Start workspace development through Turborepo |
-| `pnpm clean:all --dry-run` | Preview generated files and folders across the repository |
-| `pnpm clean:all` | Remove local build output, caches, coverage, reports, test results and generated screenshots. Stop running builds and dev servers first. Dependencies, tracked files, screenshot baselines and CV exports stay in place. |
+| `pnpm clean` | Remove build output such as `.next`, `dist` and `storybook-static` |
+| `pnpm clean:artifacts` | Remove test results, coverage, reports and generated screenshots |
+| `pnpm clean:cache` | Remove Next.js, Storybook, Vite, Vitest and local Turbo caches |
+| `pnpm clean:all` | Remove all of the above. Stop running builds and dev servers first. Dependencies, tracked files, screenshot baselines and CV exports stay in place. Add `--dry-run` to any clean command to preview it. |
 | `pnpm --filter my-dev-studio dev` | MyDevStudio on port 3001 |
 | `pnpm check` | Before commit, check staged files and secrets without writing fixes |
 | `pnpm check:quick` | While editing, run Biome, complexity and export checks across the repository |
 | `pnpm health` | Write a [repository health report](#repository-health) with findings for review. |
 | `pnpm verify:affected` | Quick checks, root and affected types, affected tests |
 | `pnpm check:project` | Full static checks, including architecture and cycles, then root and workspace types |
-| `pnpm verify` / `pnpm verify:full` | Full verification / verification plus maintenance audits |
+| `pnpm verify` | Run static and security checks, then typecheck the root and affected workspaces and run affected tests |
+| `pnpm verify:full` | Run static and security checks, all typechecks and tests, production and Storybook builds, then maintenance audits |
 | `pnpm audit:quality` | Package lint, duplicates and dependency hygiene |
 | `pnpm check:format` / `pnpm format` | Check / write formatting |
 | `pnpm lint` / `pnpm lint:fix` | Check / fix lint issues |
@@ -116,7 +119,7 @@ The report covers the direct dependencies of `//#health:tasks` in [turbo.json](t
 
 | Command | What to review |
 | --- | --- |
-| `pnpm check:dead-css` | Custom classes and CSS variables without a literal reference. Check dynamic and external uses before removing anything. |
+| `pnpm check:css` | Custom classes and CSS variables without a literal reference. Check dynamic and external uses before removing anything. |
 | `pnpm check:bundle-size` | Total uncompressed JS and CSS in the latest Studio production build. Growth above 10% since the previous measured build is flagged. Run `pnpm build:studio` to refresh the assets. |
 | `pnpm check:i18n` | English and Turkish message keys, placeholders and formatting |
 | `pnpm check:licenses` | Installed dependency licenses outside a short list of common permissive identifiers. Review these manually for compatibility. |

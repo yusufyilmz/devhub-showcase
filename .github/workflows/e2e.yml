@@ -183,10 +183,10 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Screenshot baselines are made in this exact image (`pnpm test:ui:docker`).
+    # Screenshot baselines are made in this exact image.
     # Keep the tag in step with `@playwright/test` in pnpm-workspace.yaml.
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
     continue-on-error: ${{ !inputs.blocking }}
     outputs:
       summary: ${{ steps.summary.outputs.summary }}

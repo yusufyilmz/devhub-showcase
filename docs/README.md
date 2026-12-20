@@ -5,7 +5,7 @@
 Use this index when the owning guide is unclear. For a known Markdown link with a fragment, read the matching heading through its subsections. For an unknown topic, search sections from the repository root:
 
 ```sh
-pnpm --silent cli:lookup "where code goes" --limit 1 --max-tokens 1000
+pnpm --silent lookup "where code goes" --limit 1 --max-tokens 1000
 ```
 
 Open the matching source when editing it. For Figma inventory data, use the [record lookup](../DESIGN.md#look-up-a-record).
@@ -15,6 +15,7 @@ Open the matching source when editing it. For Figma inventory data, use the [rec
 - [Placement conventions](conventions.md#where-code-goes) for a new file, [workspace ownership](architecture.md#workspace-ownership) for a package move, [enforced boundaries](architecture.md#enforced-workspace-boundaries) for a dependency change.
 - [Feature availability](features.md#availability) for product claims, [Studio guides](dev-studio/README.md) for implementation details.
 - [Focused tests](testing.md#focused-runs), [CI jobs](testing.md#parallel-ci-jobs), [deployments](deployments.md), [logging and monitoring](observability.md).
+- [Evidence records](evidence/README.md) for dated rollout and handoff notes.
 - [Design and Figma](../DESIGN.md#figma-library), [Trello integration](../packages/trello/README.md).
 
 ## App guides

@@ -1,15 +1,18 @@
 ---
 name: create-skill
-description: "Create or refine reusable repository skills, trigger descriptions,
-  references and workflow helpers."
+description: "Create, review or improve skills in .agents/skills. Use when adding a
+  skill, fixing one that is stale, too long or not triggering, merging
+  overlapping skills or deciding whether guidance deserves a skill."
 ---
 
 # Author a repository skill
 
-Check [repository conventions](../../README.md) and the closest existing skill. Choose one recurring task and test its trigger against a matching request, a nearby non-match and a difficult case.
+A skill earns its place when the task recurs and an agent would get it wrong without help. Put one-off facts in docs, rules that always apply in [rules.yaml](../../rules.yaml) and isolated delegated work in a [subagent](../create-subagent/SKILL.md).
 
-For a new skill, follow the [authoring standards](references/authoring-standards.md) and [creation workflow](workflows/create-and-evaluate.md). Scaffold with `pnpm cli:skills scaffold <name> --description "<trigger>"`. Update existing folders in place. Edit canonical files in `.agents/skills`.
+1. Search `.agents/skills` for an owner. Extend it when its scope already covers the request, because two skills with similar triggers compete.
+2. Follow the [workflow](workflows/create-and-evaluate.md) to define the trigger, write and test. Scaffold new skills with `pnpm skills scaffold <name> --description "<trigger>"`. Edit existing ones in place.
+3. Use the [standards](references/authoring-standards.md) for frontmatter limits, file layout and writing.
+4. Check every path, command, export and link against the current source. Stale facts do more harm than missing ones because agents trust them.
+5. Run `pnpm check:skills`, `pnpm check:docs` and `pnpm check:links`. After adding, renaming or removing a skill, update the routes in [rules.yaml](../../rules.yaml) and run `pnpm agents`.
 
-Keep the main instructions sufficient for the common case. Link detailed references or workflows where the reader needs them. Bundle scripts only for repeatable operations and document inputs, permissions and failure modes.
-
-Verify paths, commands and public exports. Run `pnpm check:skills`, `pnpm check:docs`, `pnpm check:links` and any helper tests. Inspect editor discovery with `pnpm cli:skills symlink --dry-run`. Report trigger cases as executed or reviewed, and identify any unverified runtime integration.
+To only shorten an entry file, use [compact](../compact-context/SKILL.md). Report which trigger cases you ran and which you only read through.

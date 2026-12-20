@@ -24,5 +24,11 @@
         "noExplicitAny": "info"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/page/schema.ts", "src/profile/schema.ts"],
+      "linter": { "rules": { "performance": { "noReExportAll": "off" } } }
+    }
+  ]
 }

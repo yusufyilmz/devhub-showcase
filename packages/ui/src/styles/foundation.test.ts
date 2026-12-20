@@ -39,7 +39,6 @@ describe("UI foundation entry points", () => {
       "tokens.css",
       "platform.css",
       "portfolio.css",
-      "sidebar.css",
       "platform-rgb.css",
       "browser-base.css",
       "document.css",
@@ -70,6 +69,7 @@ describe("UI foundation entry points", () => {
       "shadow-2xl",
       "dark:block",
       "bg-primary",
+      "font-sarabun",
     ]);
 
     expect(output).toContain("padding: var(--spacing-md)");
@@ -84,6 +84,26 @@ describe("UI foundation entry points", () => {
       const scope = output.split(`[data-spacing="${density}"]`)[1]?.split("}")[0];
       expect(scope).toContain(`--spacing-section-gutter-compact: ${gutter};`);
     }
+    // Every Scale choice sets one value, and text follows it.
+    for (const [scale, factor] of [
+      ["small", "0.875"],
+      ["large", "1.125"],
+      ["110", "1.1"],
+    ])
+      expect(output.split(`[data-scale="${scale}"] {`)[1]?.split("}")[0]?.trim()).toBe(
+        `--scale-factor: ${factor};`,
+      );
+    expect(output.split("[data-scale] {")[1]?.split("}")[0]).toContain(
+      "--text-scale: var(--scale-factor);",
+    );
+    expect(output).toMatch(
+      /\[data-font="noto-sans-thai"\]\s*\{\s*--font-family: var\(--font-primary\);/,
+    );
+    expect(output).toMatch(
+      /\[data-font="sarabun"\]\s*\{\s*--font-family: var\(--font-secondary\);/,
+    );
+    expect(output).toContain('--font-noto-sans-thai: "Noto Sans Thai Variable"');
+    expect(output).toContain("font-family: var(--font-sarabun)");
     expect(output.match(/--clr-sand-100:/g)).toHaveLength(1);
     expect(output.match(/--shadow-md:/g)).toHaveLength(1);
     expect(output).not.toContain("scroll-padding-top: 100px;");

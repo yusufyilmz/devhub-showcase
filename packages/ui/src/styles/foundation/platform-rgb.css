@@ -8,9 +8,15 @@
   --border-rgb: var(--clr-portfolio-dark-border-rgb);
   --accent-rgb: var(--clr-portfolio-dark-primary-rgb);
   --danger-rgb: var(--clr-platform-dark-destructive-rgb);
-  --shadow-rgb: var(--clr-portfolio-dark-shadow-rgb);
   color-scheme: dark;
 }
+[data-mode="light"] {
+  --platform-glow-start: var(--clr-platform-light-glow-start);
+  --platform-glow-middle: var(--clr-platform-light-glow-middle);
+  --platform-dot: rgb(var(--clr-platform-light-primary-rgb));
+  --platform-orbit: rgb(var(--clr-platform-light-primary-rgb));
+}
+
 :root[data-mode="light"] {
   --bg-rgb: var(--clr-platform-light-background-rgb);
   --surface-rgb: var(--clr-platform-light-card-rgb);
@@ -20,7 +26,6 @@
   --border-rgb: var(--clr-platform-light-border-rgb);
   --accent-rgb: var(--clr-platform-light-primary-rgb);
   --danger-rgb: var(--clr-platform-light-destructive-rgb);
-  --shadow-rgb: var(--clr-platform-light-shadow-rgb);
   color-scheme: light;
 }
 :root[data-accent="white"],
@@ -68,7 +73,6 @@
   --bg-rgb: var(--portfolio-bg-dark, var(--clr-portfolio-dark-background-rgb));
   --border-rgb: var(--portfolio-border-dark, var(--clr-portfolio-dark-border-rgb));
   --muted-rgb: var(--portfolio-muted-dark, var(--clr-portfolio-dark-muted-foreground-rgb));
-  --shadow-rgb: var(--portfolio-shadow-dark, var(--clr-portfolio-dark-shadow-rgb));
   --surface-rgb: var(--portfolio-surface-dark, var(--clr-portfolio-dark-card-rgb));
   --surface-soft-rgb: var(--portfolio-soft-dark, var(--clr-portfolio-dark-secondary-rgb));
   --text-rgb: var(--portfolio-text-dark, var(--clr-portfolio-dark-foreground-rgb));
@@ -77,7 +81,6 @@
   --bg-rgb: var(--portfolio-bg-light, var(--clr-platform-light-background-rgb));
   --border-rgb: var(--portfolio-border-light, var(--clr-platform-light-border-rgb));
   --muted-rgb: var(--portfolio-muted-light, var(--clr-platform-light-muted-foreground-rgb));
-  --shadow-rgb: var(--portfolio-shadow-light, var(--clr-platform-light-shadow-rgb));
   --surface-rgb: var(--portfolio-surface-light, var(--clr-platform-light-card-rgb));
   --surface-soft-rgb: var(--portfolio-soft-light, var(--clr-platform-light-secondary-rgb));
   --text-rgb: var(--portfolio-text-light, var(--clr-platform-light-foreground-rgb));
@@ -95,11 +98,4 @@
     var(--platform-glow-middle) 43%,
     transparent 100%
   );
-}
-
-[data-mode="light"] {
-  --platform-glow-start: var(--clr-platform-light-glow-start);
-  --platform-glow-middle: var(--clr-platform-light-glow-middle);
-  --platform-dot: rgb(var(--clr-platform-light-primary-rgb));
-  --platform-orbit: rgb(var(--clr-platform-light-primary-rgb));
 }

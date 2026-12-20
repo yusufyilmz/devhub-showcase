@@ -36,7 +36,7 @@ export function renderUiCatalogMarkers(template: string, value: unknown, owner: 
     );
   }
   const { themeOptions } = hostModule<{ themeOptions: Record<string, string[]> }>(
-    "@shared/types/appearance",
+    "@shared/ui/theme/appearance",
   );
   const { portfolioAccentIds, portfolioThemes } = hostModule<{
     portfolioAccentIds: string[];

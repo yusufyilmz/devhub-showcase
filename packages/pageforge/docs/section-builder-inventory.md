@@ -35,7 +35,7 @@ The [active Sections page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/M
 
 ### Compare historical options and stories
 
-After building Storybook with `pnpm verify`, run `node packages/pageforge/docs/section-builder-inventory.mjs --json --storybook > /tmp/section-builder-inventory.json`. Without `--storybook` the report skips comparison to the local build.
+After building Storybook with `pnpm build:storybook` or `pnpm verify:full`, run `node packages/pageforge/docs/section-builder-inventory.mjs --json --storybook > /tmp/section-builder-inventory.json`. Without `--storybook` the report skips comparison to the local build.
 
 - Use each family's `masters[].file` to find the corresponding mapping in `paths`. The catalog recorded 133 variant sets, nine single components and 534 historical snippets. The final mappings contain 90 enum reads with 237 choices and 85 boolean reads across those masters. The two additional mappings stay outside these totals.
 - Inspect `properties` for the receiving instance, line, property name and each choice's exact source literal. For example, Services maps Renderer to Accordion, Cards, Carousel, Gallery, List or Tabs. A separate Specimen property controls width and language examples. Nested controls and repeated boolean reads can belong to children. Combining every choice would invent unsupported variants.

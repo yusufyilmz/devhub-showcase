@@ -13,16 +13,18 @@ Read this when the change is about the portfolio studio: accounts, publication, 
 | [Google login](google-login.md) | Supabase Google sign-in and workspace access |
 | [Google profile import](google-profile-import.md) | Optional import of a Google profile |
 | [Editor workflow](editor-workflow.md) | Guided setup, tab-local recovery, and AI field review |
+| [Publication](publication.md) | Drafts, published snapshots, history, redirects, access modes and scheduling |
 | [Managed portfolios](managed-portfolios.md) | Administrator portfolios and ownership transfer |
 
 ## Sections and CV
 
-| Guide                                     | Read it for                                  |
-| ----------------------------------------- | -------------------------------------------- |
-| [Section system](section-system.md)       | Section registry, ordering, and compositions |
-| [Section templates](section-templates.md) | Private template library and import/export   |
-| [Gallery lightbox](gallery-lightbox.md)   | Gallery presentation and lightbox behavior   |
-| [CV import](cv-import.md)                 | Optional CV extraction into portfolio drafts |
+| Guide                                         | Read it for                                  |
+| --------------------------------------------- | -------------------------------------------- |
+| [Section system](section-system.md)           | Section registry, ordering, and compositions |
+| [Section templates](section-templates.md)     | Private template library and import/export   |
+| [Gallery lightbox](gallery-lightbox.md)       | Gallery presentation and lightbox behavior   |
+| [CV import](cv-import.md)                     | Optional CV extraction into portfolio drafts |
+| [Private CV versions](private-cv-versions.md) | Saved CV versions and job tailoring          |
 
 ## Premium, billing, and assistants
 

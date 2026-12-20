@@ -2,7 +2,7 @@
 
 # Runtime catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent cli:lookup "storage" --package @shared/runtime --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent cli:lookup '<ExportName>' --package @shared/runtime`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent lookup "storage" --package @shared/runtime --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup '<ExportName>' --package @shared/runtime`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 Browser helpers for `@shared/runtime`. These hooks do not choose an API URL or authorize a user.
 
@@ -49,23 +49,23 @@ Browser helpers for `@shared/runtime`. These hooks do not choose an API URL or a
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 
-| Script         | Command                                                                   |
-| -------------- | ------------------------------------------------------------------------- |
-| `build`        | `tsdown`                                                                  |
-| `clean`        | `node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"` |
-| `format`       | `biome format --write .`                                                  |
-| `format:check` | `biome format .`                                                          |
-| `lint`         | `biome lint .`                                                            |
-| `lint:check`   | `biome lint .`                                                            |
-| `lint:fix`     | `biome lint --write .`                                                    |
-| `test`         | `vitest run`                                                              |
-| `typecheck`    | `tsc --noEmit`                                                            |
-| `types:check`  | `pnpm typecheck`                                                          |
+| Script         | Command                                       |
+| -------------- | --------------------------------------------- |
+| `build`        | `tsdown`                                      |
+| `depcheck`     | `dev-tools check-depcheck --workspace "$PWD"` |
+| `format`       | `biome format --write .`                      |
+| `format:check` | `biome format .`                              |
+| `lint`         | `biome lint .`                                |
+| `lint:check`   | `biome lint .`                                |
+| `lint:fix`     | `biome lint --write .`                        |
+| `test`         | `vitest run`                                  |
+| `typecheck`    | `tsc --noEmit`                                |
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
 | `@shared/auth`              | `workspace:*`    | dependencies    |
 | `@shared/types`             | `workspace:*`    | dependencies    |
+| `@shared/ui`                | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `zustand`                   | `5.1.0`          | dependencies    |
@@ -73,5 +73,5 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@testing-library/react`    | `16.3.3`         | devDependencies |
 | `@types/node`               | `26.6.12`        | devDependencies |
 | `@types/react`              | `19.3.3`         | devDependencies |
-| `typescript`                | `7.0.2`          | devDependencies |
+| `typescript`                | `7.1.2`          | devDependencies |
 | `vitest`                    | `5.1.2`          | devDependencies |

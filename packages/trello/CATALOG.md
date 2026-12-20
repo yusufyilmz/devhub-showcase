@@ -2,7 +2,7 @@
 
 # Trello catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent cli:lookup "board" --package @shared/trello --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent cli:lookup '<ExportName>' --package @shared/trello`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent lookup "board" --package @shared/trello --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup '<ExportName>' --package @shared/trello`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 Trello board UI and client services for `@shared/trello`. The package root exports services, hooks, stores, constants, and types. Board screens live under `src/components` and are not all re-exported from the root.
 
@@ -35,18 +35,17 @@ Trello board UI and client services for `@shared/trello`. The package root expor
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 
-| Script         | Command                                                                   |
-| -------------- | ------------------------------------------------------------------------- |
-| `build`        | `tsdown`                                                                  |
-| `clean`        | `node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"` |
-| `format`       | `biome format --write .`                                                  |
-| `format:check` | `biome format .`                                                          |
-| `lint`         | `biome lint .`                                                            |
-| `lint:check`   | `biome lint .`                                                            |
-| `lint:fix`     | `biome lint --write .`                                                    |
-| `test`         | `vitest run`                                                              |
-| `typecheck`    | `tsc --noEmit`                                                            |
-| `types:check`  | `pnpm typecheck`                                                          |
+| Script         | Command                                       |
+| -------------- | --------------------------------------------- |
+| `build`        | `tsdown`                                      |
+| `depcheck`     | `dev-tools check-depcheck --workspace "$PWD"` |
+| `format`       | `biome format --write .`                      |
+| `format:check` | `biome format .`                              |
+| `lint`         | `biome lint .`                                |
+| `lint:check`   | `biome lint .`                                |
+| `lint:fix`     | `biome lint --write .`                        |
+| `test`         | `vitest run`                                  |
+| `typecheck`    | `tsc --noEmit`                                |
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
@@ -64,5 +63,5 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@types/node`               | `26.6.12`        | devDependencies |
 | `@types/react`              | `19.3.3`         | devDependencies |
 | `storybook`                 | `^11.0.7`        | devDependencies |
-| `typescript`                | `7.0.2`          | devDependencies |
+| `typescript`                | `7.1.2`          | devDependencies |
 | `vitest`                    | `5.1.2`          | devDependencies |

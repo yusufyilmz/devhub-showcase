@@ -60,7 +60,7 @@ MyDevStudio uses the Tailwind PostCSS integration. Storybook uses [the Vite inte
 
 ### Synchronize persisted choices
 
-After changing a source in [the UI model list](../../tools/dev-tools/scripts/sync-ui-models.ts), run `node tools/dev-tools/scripts/sync-ui-models.ts`. After palette changes run `pnpm --filter @shared/ui generate:portfolio-tokens` too. A CLI test checks the packaged copies against their sources.
+After changing a source in [the UI model list](../../tools/dev-tools/sync-ui-models/cli.ts), run `pnpm exec dev-tools sync-ui-models`. Add `--dry-run` to preview changes or `--check` to fail on stale copies without writing. After palette changes run `pnpm --filter @shared/ui generate:portfolio-tokens` too. A CLI test checks the packaged copies against their sources.
 
 ### Validate the integration
 

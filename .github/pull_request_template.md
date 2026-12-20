@@ -31,7 +31,7 @@
 ## Section and visual checks
 
 <!-- Complete for section/UI changes, or explain why not applicable. -->
-<!-- Detailed walkthrough: docs/testing/manual-editor-checks.md#portfolio-sections -->
+<!-- Detailed walkthrough: docs/testing/manual-testing.md#built-in-sections and #custom-sections -->
 
 - Sections and renderers exercised:
 - Content tested: populated, empty, long text, media/error states:
@@ -55,7 +55,7 @@
 | `pnpm --filter my-dev-studio build` when app behavior changes | Not run | TODO: Provide reason |
 | `pnpm exec playwright test <affected specs>` when browser behavior changes | Not run | TODO: Provide reason |
 
-Browser CI runs only on pushes to `main` and is non-blocking. Distinguish local test results, PR CI and deployed verification; do not claim one from another.
+Studio browser tests run manually through the **Browser tests** workflow in GitHub Actions. Automatic runs are disabled. Report local tests, PR checks and deployed verification separately.
 
 ## Configuration and remaining work
 

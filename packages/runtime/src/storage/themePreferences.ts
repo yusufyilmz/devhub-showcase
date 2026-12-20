@@ -3,7 +3,7 @@ import {
   type AppearanceValues,
   isAppearanceKey,
   isAppearanceValue,
-} from "@shared/types/appearance";
+} from "@shared/ui/theme/appearance";
 
 export type ThemePreferences = Partial<Record<AppearanceKey, string>>;
 

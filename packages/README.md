@@ -15,4 +15,4 @@ Use this index to choose a package before adding code or importing a shared API.
 | Deliver notifications or connect a board | [Notifications](notifications/README.md) and [Trello](trello/README.md) |
 | Share a general-purpose helper | [Utilities](utils/CATALOG.md) |
 
-Check the package's `package.json` for supported imports and `CATALOG.md` for exported symbols. Read [engineering conventions](../docs/conventions.md#package-source-layout) before changing the layout or public exports. The [workspace map](../.agents/skills/repo-setup/references/workspace.md) also covers apps and tools.
+Check the package's `package.json` for supported imports and `CATALOG.md` for exported symbols. Read [engineering conventions](../docs/conventions.md#package-source-layout) before changing the layout or public exports. The [workspace map](../.agents/skills/repo-architecture/references/workspace.md) also covers apps and tools.

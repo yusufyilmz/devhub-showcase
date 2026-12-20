@@ -35,7 +35,7 @@ A service entry point can expose the types, schemas, and domain errors needed by
 ## Enforced workspace boundaries
 
 - `pnpm check:boundaries` checks that imports stay inside their workspace or use declared package dependencies. Turbo's `shared` and `app` tags also prevent shared packages from depending on apps, including through another package. [Turbo configuration](../turbo.json)
-- `pnpm check:architecture` checks source-level rules. Shared packages cannot import apps, `@shared/types` cannot import `@shared/config`, and only lib can import its database, repository, and cache implementations. [Dependency Cruiser configuration](../tools/dev-tools/checks/architecture/.dependency-cruiser.cjs)
+- `pnpm check:architecture` runs `pnpm check:imports` and `pnpm check:circular`. `check:imports` checks source-level rules. Shared packages cannot import apps, `@shared/types` cannot import `@shared/config`, and only lib can import its database, repository, and cache implementations. [Dependency Cruiser configuration](../tools/configs/.dependency-cruiser.cjs)
 
 See [dependency conventions](conventions.md#tooling-and-dependencies) for declarations, test fixtures, and import examples.
 

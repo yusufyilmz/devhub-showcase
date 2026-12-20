@@ -5,8 +5,8 @@
   "scripts": {
     "build": "next build",
     "build:e2e": "node uitests/build-fixture-app.mjs",
-    "clean": "node -e \"require('node:fs').rmSync('.next',{recursive:true,force:true})\"",
     "demo:seed": "node --env-file-if-exists=.env.local scripts/seed-demo.mjs",
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
     "dev": "next dev --port=3001",
     "format": "biome format --write .",
     "format:check": "biome format .",
@@ -23,10 +23,11 @@
     "test": "vitest run",
     "test:e2e": "playwright test --project desktop-chromium --project mobile-chromium",
     "test:ui": "playwright test --project visual-desktop --project visual-mobile",
-    "typecheck": "next typegen && tsc --noEmit",
-    "types:check": "pnpm typecheck"
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-thai": "catalog:",
+    "@fontsource/sarabun": "catalog:",
     "@shared/assistant": "workspace:*",
     "@shared/auth": "workspace:*",
     "@shared/billing": "workspace:*",

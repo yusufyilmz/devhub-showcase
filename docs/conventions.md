@@ -93,7 +93,7 @@ packages/ui/
 
 Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog guide](../packages/ui/catalog.guide.md#component-index) and Code Connect metadata. Keep the source tree in the [Code Connect configuration](../figma.config.json).
 
-Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../tools/dev-tools/checks/ui-effects/component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../tools/dev-tools/checks/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../tools/dev-tools/checks/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
+Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../tools/configs/ui-effects/component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../tools/configs/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../tools/configs/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
 
 #### Public component imports
 
@@ -258,9 +258,9 @@ For a jobs feature, the route is `src/app/studio/jobs/page.tsx`, the colocated a
 
 Colocate package-specific test and Storybook helpers with the code they exercise. Put data used in multiple workspaces in `tools/test/fixtures` and import it from `@shared/test/fixtures/*`. Use `@shared/test` for harness setup and mocks too. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
 
-Library packages import build defaults from `@shared/typescript-config/tsdown`. Keep development commands in [`tools/dev-tools`](../tools/dev-tools/README.md) (`@shared/dev-tools`) with no workspace dependencies. Give each check a `checks/<name>/cli.ts` entry and keep its config beside it. Configure groups in `turbo.json` and host integrations in `repo-cli.json`. The [Code Connect configuration](../figma.config.json) discovers `.figma.ts` and `.figma.batch.json` files under `packages/ui/src`. Keep templates next to their UI source and run `pnpm figma:parse` to validate them locally.
+Library packages import build defaults from `@shared/typescript-config/tsdown`. Keep development commands in [`tools/dev-tools`](../tools/dev-tools/README.md) (`@shared/dev-tools`) with no workspace dependencies. Give each check a `checks/check-<name>.ts` entry and keep its config in `tools/configs/`. Configure groups in `turbo.json` and host integrations in `repo-cli.json`. The [Code Connect configuration](../figma.config.json) discovers `.figma.ts` and `.figma.batch.json` files under `packages/ui/src`. Keep templates next to their UI source and run `pnpm figma:parse` to validate them locally.
 
-Run `pnpm check:boundaries` and `pnpm check:architecture` when you change an export, move a file across workspaces, or change a package dependency. See [what each check enforces](architecture.md#enforced-workspace-boundaries).
+Run `pnpm check:boundaries` and `pnpm check:imports` when you change an export, move a file across workspaces, or change a package dependency. See [what each check enforces](architecture.md#enforced-workspace-boundaries).
 
 ## TypeScript and modules
 
@@ -282,7 +282,7 @@ A new saved property needs its type, validator, import/save handling, default an
 
 Choose records from authenticated authority on the server. Never trust payload owner IDs, usernames or editable identity metadata to grant access. Keep publication explicit. Respect revision conflicts instead of silently overwriting newer work.
 
-Keep database migrations in the owning app's `supabase/migrations` directory. The [local database helpers](../README.md#local-database-commands) select the app's Supabase project. Do not reintroduce Prisma or a second persistence path. Consult [SECURITY.md](../SECURITY.md) before changing ownership, publication, policies or transfer behavior.
+Keep database migrations in the owning app's `supabase/migrations` directory. After applying one locally, run `pnpm supabase:typegen` and commit the updated types. The [local database helpers](../README.md#local-database-commands) select the app's Supabase project. Do not reintroduce Prisma or a second persistence path. Consult [SECURITY.md](../SECURITY.md) before changing ownership, publication, policies or transfer behavior.
 
 ## Environment configuration
 

@@ -17,8 +17,6 @@ export function catalogTitle(name: string, existing: string | undefined): string
 
 export function catalogQuery(name: string, existing: string | undefined): string {
   return (
-    existing?.match(/(?:cli:lookup|lookup catalog) "([^"]+)"/)?.[1] ??
-    name.split("/").at(-1) ??
-    name
+    existing?.match(/(?:lookup|lookup catalog) "([^"]+)"/)?.[1] ?? name.split("/").at(-1) ?? name
   );
 }

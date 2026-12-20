@@ -1,7 +1,5 @@
 "use client";
 
-import "./sortable-list.css";
-
 import { type PointerEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "../../actions/button";

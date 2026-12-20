@@ -115,7 +115,7 @@
 - [Agent skill validation and safe fixes](#skill-validation)
 - [Generated agent instructions — manual testing](#agent-instructions)
 - [Unified repository lookup — manual testing](#repository-lookup)
-- [Repository verification commands and CI — manual testing](#repository-verification)
+- [Staged checks, affected and full verification, and CI](#repository-verification)
 - [Private responsive preview — task 11](#responsive-preview)
 - [Private saved revision history — task 10](#revision-history)
 - [App route colocation — manual testing](#route-colocation)
@@ -289,7 +289,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Fresh Next.js build and CI regression — task 04 support | Build fix shipped in PR #84; production verification is separate | [Open guide](#ci-build) |
 | Agent skill validation | Check canonical skill files, previews, JSON and staged changes | [Open guide](#skill-validation) |
 | Generated agent instructions | Preview, refresh and check the root guide and verify preservation of local rules | [Open guide](#agent-instructions) |
-| Repository verification commands and CI | Command hierarchy, retry, affected checks and parallel CI; manual and hosted acceptance pending | [Open guide](#repository-verification) |
+| Repository verification commands and CI | Staged checks, affected and full verification, retries and parallel CI. Manual and hosted acceptance pending | [Open guide](#repository-verification) |
 | Reviewed scheduled snapshots — task 16 | Implemented checkpoint; migration, worker credentials and recurring scheduler required; production unverified | [Open guide](#scheduled-publication) |
 
 ### Password access
@@ -300,7 +300,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 
 Password protection is not yet deployed; its separate migration remains pending in [PR #87](https://github.com/yusufyilmz/devhub-showcase/pull/87). Unlisted content is accessible by link. Publication migrations and the native minute-level scheduler are now verified live, including successful cron runs; this does not prove a deployed user-created scheduled publication or password flow.
 
-Other roadmap work without an implemented feature is not covered by a pretend test flow. Add a feature section and contents entry as each feature is implemented. See [publishing-policy progress](publishing-policies.md) for the current group boundary.
+Other roadmap work without an implemented feature is not covered by a pretend test flow. Add a feature section and contents entry as each feature is implemented. See the [publication rules](../dev-studio/publication.md) for current behavior.
 
 ### Adding or changing a feature
 
@@ -449,11 +449,19 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Accept/reject individual fields, reject all once, then accept a fresh subset and Apply selected changes to draft. | Only explicitly accepted validated fields are applied; rejected fields remain unchanged. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Use Undo AI changes; then try an invalid or stale proposal through the fixture case. | Undo restores the prior draft; stale/malformed changes are refused safely. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Apply a fresh proposal and Save changes; inspect the public URL before publication. | Saving remains private; only a separate reviewed publication changes public content. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Before accepting anything, inspect **Current value**, **Suggested value** and **Compare before and after**. | No field starts accepted and Apply is disabled. Values shortened in the summary remain available in full. | Not run |
+| 6 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Select **Accept all proposed changes**, then **Reject all proposed changes**. | The accepted count updates. Rejecting all disables Apply and changes no fields. | Not run |
+| 7 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | With a proposal open, use **Undo draft change** to alter its baseline. | A stale-proposal warning appears and Apply is disabled until a new proposal is generated. | Not run |
+
+Run the matching automated checks:
+
+```sh
+pnpm exec vitest run --project @shared/assistant --project @shared/types packages/assistant/src/studio/ui/AiAssistantEditor.test.tsx packages/types/src/profile/ai-edit/ai-edit.test.ts
+```
 
 ### Related evidence and detail
 
 - [e2e/edit/ai-editor.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/ai-editor.spec.ts)
-- [docs/testing/manual-editor-checks.md](manual-editor-checks.md)
 
 Return to the [manual testing index](#index).
 
@@ -512,7 +520,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Open](https://mydevstudio.vercel.app/) | `/` | Hover, focus or tap Appearance controls; activate Theme settings. | One launcher exposes mode/settings actions and opens a visual picker. | Not run |
 | 2 | [Open](https://mydevstudio.vercel.app/) | `/` | Inspect every preference group and selectable tile, including all accents/themes and Page default. | Options are visible as selectable previews; none are hidden behind More preferences or text-only dropdowns. | Not run |
-| 3 | [Open](https://mydevstudio.vercel.app/) | `/` | Choose Editorial Serif, Monospace and Geist Sans in turn. Change spacing, accent, corners and border. | Page text and controls use the selected font. Headings remain distinct and focus stays visible. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/) | `/` | Choose Editorial Serif, Monospace, Noto Sans Thai, Sarabun and Geist Sans in turn. Under Size, choose Scale 120, then Small. Change spacing, accent, corners and border. | Page text and controls use the selected font. Text grows at 120 and shrinks at Small. Headings remain distinct and focus stays visible. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/) | `/` | Sign in with a disposable account, change the theme, navigate to another page and reload. | The saved mode and palette appear on the first render and stay selected after navigation. | User confirmed the reported behavior was fixed. Repeat the full manual check on each target viewport. |
 | 5 | [Open](https://mydevstudio.vercel.app/) | `/` | Select Reset appearance and reload. | Defaults return and stale preference overrides are removed. | Not run |
 | 6 | [Interface themes](http://localhost:6006/?path=/story/ui-theme-theme-scope--interface-themes) | Storybook on port 6006 | Compare the 16 packs in Light and Dark. Change the toolbar brand. | Each theme keeps its typography, spacing and surfaces while the primary color changes. | Full visual comparison and toolbar brand change **Not run**. |
@@ -760,6 +768,8 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Select a subset of items, then select none and reset to defaults. | Subset, empty and default/all selections remain distinct; private projects never become public. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Reorder with pointer/touch, move buttons and keyboard; save and reload. | Order persists and focus remains usable; no automatic publication occurs. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/test-owner/cv.pdf) | `/test-owner/cv.pdf` | After separate publication, compare the website and public CV settings. | Website section order/selection does not silently redefine independent CV inclusion/layout. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Turn off **All items, including future additions**, select one item, then hide and show the section. | Only the selected item appears. Hiding the section does not delete its content. | Not run |
+| 6 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open **Preview your draft** at Mobile 375px, Tablet 768px and Desktop 1280px. Check light and dark mode, keyboard focus and reduced motion. | Unsaved content, order and selections remain. The page fits each width, and only intentional carousels scroll sideways. | Not run |
 
 In the Projects content editor, confirm that Section visibility and layout starts open. Use Preview sections to switch between sections while the input fields above stay in place. Try Row and Column with Cards, Gallery, and List. Uncheck a project on its preview item, then restore it under Excluded items. Save, reload, and confirm the arrangement and inclusion choices persist. Check a narrow viewport and confirm that private projects stay out of the preview.
 
@@ -999,7 +1009,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 ### Related evidence and detail
 
 - [e2e/edit/portfolio-types.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/portfolio-types.spec.ts)
-- [docs/testing/portfolio-presentation.md](portfolio-presentation.md)
+- [Layout, appearance and CV formats](../features.md#layout-appearance-and-language)
 
 Return to the [manual testing index](#index).
 
@@ -1023,6 +1033,8 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Duplicate a section, change the copy, bind another to profile content, and hide/remove a section. | Copies have independent identities; source bindings use permitted records; hidden/removed content disappears from preview. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Test carousel buttons, tab arrows, accordion summaries, map links and long/empty content. | Interactions are accessible and stable; no invented business numbers or live integrations are implied. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/test-owner) | `/test-owner` | Save, review and explicitly publish the disposable profile; compare with preview. | Only published allowed content appears, with keyboard/touch behavior and no overflow. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Duplicate a section, edit the copy, then remove only the copy and confirm. | The original stays unchanged. | Not run |
+| 6 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Test media sections with valid media, missing media and long descriptions. | Layouts stay usable and missing media shows readable text. Check embeds on the published disposable page if scripts are disabled in the draft preview. | Not run |
 
 ### Related evidence and detail
 
@@ -1084,7 +1096,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 
 ### Related evidence and detail
 
-- [docs/testing/portfolio-presentation.md](portfolio-presentation.md)
+- [Layout, appearance and CV formats](../features.md#layout-appearance-and-language)
 - [e2e/edit/portfolio-types.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/portfolio-types.spec.ts)
 
 Return to the [manual testing index](#index).
@@ -1114,12 +1126,12 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open CV versions and Create fresh version from profile; edit its title, contact flags, layout, language and item selection. | Only that private version changes; its download stays unavailable until saved. | Not run |
 | 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save CV versions, duplicate one and change the copy. | The original version and canonical portfolio retain their independent data. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Reload, select each saved version and Download saved version. | The selected saved content, contact choices, layout, language and order match the download. | Not run |
-| 4 | [Open](https://mydevstudio.vercel.app/api/cv-variants) | `/api/cv-variants` | Try signed-out access and the second disposable account; exercise a stale library save in two tabs. | Other accounts cannot read the library; conflicts keep local edits on screen and do not publish anything. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Copy a saved version's download URL and open it signed out, then from a second disposable account. Save the library from two tabs. | No PDF is returned to other visitors. The stale save reports a conflict, keeps local edits on screen and publishes nothing. | Not run |
 
 ### Related evidence and detail
 
 - [e2e/edit/cv-versions.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/cv-versions.spec.ts)
-- [docs/testing/private-cv-versions.md](private-cv-versions.md)
+- [Private CV version rules](../dev-studio/private-cv-versions.md)
 
 Return to the [manual testing index](#index).
 
@@ -1175,7 +1187,7 @@ Use fictional Storybook fixtures. Run `pnpm --filter storybook-app storybook` on
 
 1. Open [SectionHeading stories](http://localhost:6006/?path=/story/ui-sections-section-heading--examples), route `/?path=/story/ui-sections-section-heading--examples`. Select Standard, Display Small, Display, and Display Large at 1440px. Expected title sizes: 42, 52, 60, and 64px; heading levels remain semantic. At 375px, check wrapping and the responsive minimums. Actual: **Not run**; Storybook cannot listen on a network port in this session. The source fixtures and focused unit tests are available.
 2. Open [Section spacing contract](http://localhost:6006/?path=/story/ui-sections-section--responsive-review), route `/?path=/story/ui-sections-section--responsive-review`. Check Light, Dark and Cyan; Compact/Spacious; Square/Pill; and a non-Studio portfolio display font. Expected: semantic colors and font overrides remain effective; standard headings never exceed 42px. Actual: **Not run**; local server blocked. Do not treat Figma screenshots as runtime verification.
-3. Open [Figma StudioButton](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103`. Inspect all 30 variants and the Hero split/cover, canonical Project card and overview actions. Expected: Geist, linked styles/font/size variables, original IDs and label overrides, no clipped actions. Actual: structural audit passes for all 30 labels and all file consumers; matched before/after screenshots inspected. See [evidence](design-system-consistency-2026-12-05.md).
+3. Open [Figma StudioButton](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=118-1103`. Inspect all 30 variants and the Hero split/cover, canonical Project card and overview actions. Expected: Geist, linked styles/font/size variables, original IDs and label overrides, no clipped actions. Actual: structural audit passes for all 30 labels and all file consumers; matched before/after screenshots inspected.
 4. Open [Figma SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=117-332), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=117-332`. Inspect the 3 levels × 4 visual variants. Expected: standard 42px; opt-in 52/60/64px; original standard component IDs retained. Actual: read-back and wrapper screenshot verified; responsive clamps are implemented in React, not simulated by resizing these fixed desktop Figma specimens.
 5. Open [type role specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=416-325), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=416-325`. Inspect Type Small/Base/Large and Radius/Spacing token definitions. Expected: body 13.125/15/16.875px; item 16.625/19/21.375px; full radius 9999 in every mode; fixed spacing 40 in every density. Actual: variable values and bindings read back; manual mode switching **Not run**.
 6. Open [legacy Projects](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=344-15670), route `/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=344-15670`. Inspect set `344:16607` before considering archival. Expected: retain while dependencies exist. Actual: all 11 file pages scanned; 15 instances still reference this set within its review boards. Neither container nor set was archived. External-file dependencies were not verified.
@@ -1185,7 +1197,7 @@ Use fictional Storybook fixtures. Run `pnpm --filter storybook-app storybook` on
 
 ### Automated and hosted evidence
 
-The earlier focused heading, section-frame and StudioButton run passed 13 tests. This size change passed nine StudioButton unit tests. Full checks and earlier limitations are recorded in the [consistency checklist](design-system-consistency-2026-12-05.md). Preview deployment and provider behavior are **Not run**. Persistence, authorization and conflict tests are not applicable to these presentation-only changes.
+The earlier focused heading, section-frame and StudioButton run passed 13 tests. This size change passed nine StudioButton unit tests. Preview deployment and provider behavior are **Not run**. Persistence, authorization and conflict tests are not applicable to these presentation-only changes.
 
 ---
 
@@ -1207,11 +1219,20 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Choose Restore recovered draft, then simulate a failed save using the fixture test. Retry after clearing the failure. | Draft content survives the failure and can be saved explicitly. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Save a newer revision in the second tab, then try saving the first tab's stale draft. | A conflict is shown instead of overwriting the newer save. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Compare/reconcile recovered work with the newer saved revision before retrying. | The UI does not silently replace newer work; public content remains unchanged. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Type a value and immediately reload or leave the editor, then return. | Pending work is written on exit and offered for recovery. | Not run |
+| 6 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Reload the stale tab after the second tab saves, then choose **Discard recovery**. | Restore is disabled for the older record, which stays readable. Discarding removes only the recovery and keeps the newer saved content. | Not run |
+| 7 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Block browser storage using the recovery unit test, then select **Retry recovery save** once storage works. | The failure stays visible until the retry succeeds. The editor does not claim that recovery was saved early. | Not run |
+| 8 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Make an unsaved edit, sign out and confirm leaving. Also check expired and corrupt records using the unit tests. | Sign-out clears this tab's recovery. Records that are invalid or older than 24 hours are not restored. | Not run |
+
+Run the matching automated checks:
+
+```sh
+pnpm exec vitest run --project @shared/pageforge packages/pageforge/src/editor/portfolio/recovery
+```
 
 ### Related evidence and detail
 
 - [e2e/edit/editor-workflow.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/editor-workflow.spec.ts)
-- [docs/testing/manual-editor-checks.md](manual-editor-checks.md)
 
 Return to the [manual testing index](#index).
 
@@ -1695,7 +1716,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 ### Related evidence and detail
 
 - [e2e/edit/cv-versions.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/cv-versions.spec.ts)
-- [docs/testing/private-cv-versions.md](private-cv-versions.md)
+- [Private CV version rules](../dev-studio/private-cv-versions.md)
 
 Return to the [manual testing index](#index).
 
@@ -2110,7 +2131,7 @@ Scope: local development setup, test login, and Next.js build checks.
 
 ### Prerequisites
 
-Use Node and pnpm versions from root package.json and install dependencies. Start Docker and run `pnpm devstudio:db:start:full` from the repository root for authentication and Supabase Studio. `pnpm supabase:stop` and `pnpm supabase:restart` control the same stack. `pnpm supabase:status` prints the local URL and keys. `pnpm supabase:studio` opens Studio at <http://127.0.0.1:54323>. Use a confirmed disposable local Studio user and fictional content. Run `pnpm dev:setup --supabase` before the app environment file exists, add its credentials to the ignored app file, enable `LOCAL_TEST_LOGIN`, and start `pnpm --filter my-dev-studio dev`. Never copy hosted credentials. Existing environment files require manual edits; the setup command preserves them.
+Use Node and pnpm versions from root package.json and install dependencies. Start Docker and run `pnpm supabase:start:full` from the repository root for authentication and Supabase Studio. `pnpm supabase:stop` and `pnpm supabase:restart` control the same stack. `pnpm supabase:status` prints the local URL and keys. `pnpm supabase:studio` opens Studio at <http://127.0.0.1:54323>. Use a confirmed disposable local Studio user and fictional content. Run `pnpm dev:setup --supabase` before the app environment file exists, add its credentials to the ignored app file, enable `LOCAL_TEST_LOGIN`, and start `pnpm --filter my-dev-studio dev`. Never copy hosted credentials. Existing environment files require manual edits; the setup command preserves them.
 
 ### Steps
 
@@ -2830,7 +2851,7 @@ Use `desktop-protected-owner` (desktop) or `mobile-protected-owner` (mobile) on 
 | 6 | [Password gate](http://localhost:3100/desktop-protected-owner/access) | `/desktop-protected-owner/access` | Try an incorrect password, then the correct one. | Generic denial followed by the portfolio. The HttpOnly, SameSite=Lax cookie expires in one hour; HTTPS production cookies are Secure. | Not run |
 | 7 | [CV](http://localhost:3100/desktop-protected-owner/cv.pdf) | `/desktop-protected-owner/cv.pdf` | Open before and after unlocking; repeat for `/p/PROFILE_ID/cv.pdf`, `/USERNAME/icon.svg` and `/USERNAME/share.png`. | Locked resources return 404. Unlocked resources use the verified published snapshot and no-store caching. | Not run |
 | 8 | [Owner editor](http://localhost:3100/desktop-protected-owner/edit) | `/desktop-protected-owner/edit` | Republish with a blank password, then retry the previous visitor session. Repeat after withdrawal and transfer in a disposable account. | Republishing keeps the current password but revokes old grants. Withdrawal/transfer removes password credentials; a new owner must set a new password. | Not run |
-| 9 | [Unlock API](http://localhost:3100/api/portfolio-access/desktop-protected-owner) | `/api/portfolio-access/desktop-protected-owner` | POST incorrect passwords repeatedly; try another origin and malformed/oversized bodies. | Persistent attempt limits, origin checks and size validation deny requests; responses contain no password digest or snapshot. | Not run |
+| 9 | [Password gate](http://localhost:3100/desktop-protected-owner/access) | `/desktop-protected-owner/access` | Submit incorrect passwords repeatedly. Replay the unlock request from another origin and with a malformed or oversized body. | Attempt limits, origin checks and size validation deny the requests. Responses contain no password hash or portfolio content. | Not run |
 
 Protected mode currently supports immediate publication only. Scheduling controls and visitor chat are unavailable for protected portfolios. Existing pending jobs are cancelled by immediate publication. Publicly hosted or external image URLs remain accessible at their source; the page gate cannot revoke a third-party URL.
 
@@ -2982,13 +3003,13 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Change name/content and Save changes. Compare the signed-out page and public CV. | Only the private saved draft advances; the previously published snapshots stay unchanged. | Not run |
 | 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Select Review publication and inspect both before/after snapshots; Confirm publication. | The reviewed saved revision publishes atomically; dirty drafts cannot be published. | Not run |
-| 3 | [Open](https://mydevstudio.vercel.app/api/publication) | `/api/publication` | In a disposable environment, submit a stale revision or forged profile/document through browser developer tools; try signed out. | Conflict/validation/authorization failure; no public snapshot is changed. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | In a disposable environment, publish from an editor tab whose saved revision is out of date. Replay the publish request signed out and with a forged profile ID. | The request fails with a conflict, validation or authorization error. No public snapshot changes. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Select Withdraw public website and CV, then revisit both public URLs signed out. | Both public outputs become unavailable; private saved work/downloads remain available. | Not run |
 
 ### Related evidence and detail
 
 - [e2e/edit/publication.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/publication.spec.ts)
-- [docs/testing/publication-foundation.md](publication-foundation.md)
+- [Publication rules](../dev-studio/publication.md#drafts-and-published-snapshots)
 
 Return to the [manual testing index](#index).
 
@@ -3000,10 +3021,10 @@ Run from the [repository](https://github.com/yusufyilmz/devhub-showcase) root wi
 
 | Step | Repository path | Action | Expected result | Actual evidence |
 | --- | --- | --- | --- | --- |
-| 1 | [Checker](https://github.com/yusufyilmz/devhub-showcase/tree/main/tools/dev-tools/checks) · `tools/dev-tools/checks/skills` | Run `pnpm check:skills` and `pnpm cli:check skills` separately. | Each invokes one validation task and one authoring test task. | Passed locally. Each ran both tasks once, validating 21 skills and passing nine authoring tests. |
+| 1 | [Checker](https://github.com/yusufyilmz/devhub-showcase/tree/main/tools/dev-tools/checks) · `tools/dev-tools/checks/check-skills.ts` | Run `pnpm check:skills` and `pnpm checks skills` separately. | Each invokes one validation task and one authoring test task. | Passed locally. Each ran both tasks once, validating 21 skills and passing nine authoring tests. |
 | 2 | [Scripts](https://github.com/yusufyilmz/devhub-showcase/blob/main/package.json) · `package.json` | Run `pnpm --silent report:skills` twice on an unchanged tree. | Both outputs are identical JSON with counts, findings and token estimates. | Passed locally. Both outputs matched byte for byte with 57 files, 7,036 entry tokens and no findings. |
-| 3 | [Fixtures](https://github.com/yusufyilmz/devhub-showcase/tree/main/tools/dev-tools/checks) · `tools/dev-tools/checks/skills` | Run `pnpm --filter @shared/dev-tools test checks/skills`. | Invalid entries fail. Preview and a second fix leave files unchanged. Dollar signs, comments, body and CRLF survive. | Passed locally in disposable fixtures. |
-| 4 | [Preparation](https://github.com/yusufyilmz/devhub-showcase/blob/main/tools/dev-tools/scripts/prepare-pr.ts) · `tools/dev-tools/scripts` | Run `pnpm --filter @shared/dev-tools test scripts/prepare-pr`. | Invalid staged content and lost targets fail even with unrelated edits. A valid index passes with invalid unstaged content. | Passed locally in temporary Git repositories. |
+| 3 | [Fixtures](https://github.com/yusufyilmz/devhub-showcase/tree/main/tools/dev-tools/checks) · `tools/dev-tools/checks/check-skills.ts` | Run `pnpm --filter @shared/dev-tools test checks/check-skills skills/`. | Invalid entries fail. Preview and a second fix leave files unchanged. Dollar signs, comments, body and CRLF survive. | Passed locally in disposable fixtures. |
+| 4 | [Change selection](https://github.com/yusufyilmz/devhub-showcase/blob/main/tools/dev-tools/skills/changes.ts) · `tools/dev-tools/skills/changes.ts` | Run `pnpm --filter @shared/dev-tools test skills/changes`. | Invalid staged content and lost targets fail even with unrelated edits. A valid index passes with invalid unstaged content. | Passed locally in temporary Git repositories. |
 
 See the [CLI guide](../../tools/dev-tools/README.md#skills-and-checks) and [manual testing index](#index).
 
@@ -3015,8 +3036,8 @@ Run from the [repository](https://github.com/yusufyilmz/devhub-showcase) root wi
 
 | Step | Action | Expected result | Actual result |
 | --- | --- | --- | --- |
-| 1 | Run `pnpm --silent cli:agents --dry-run` and compare the preview with the [template](../../tools/dev-tools/agents/templates/template.hbs) and [rules](../../.agents/rules.yaml). | The ten sections show a nested workspace tree, task-based skill choices, conventions, PR guidance and package README links. No file changes. | Passed locally. |
-| 2 | Run `pnpm cli:agents` twice, then `pnpm check:agents`. | The second run leaves the guide unchanged. The check passes and the Turbo and Storybook rules remain intact. | Passed locally. |
+| 1 | Run `pnpm --silent agents --dry-run` and compare the preview with the [template](../../tools/dev-tools/agents/templates/template.hbs) and [rules](../../.agents/rules.yaml). | The ten sections show a nested workspace tree, task-based skill choices, conventions, PR guidance and package README links. No file changes. | Passed locally. |
+| 2 | Run `pnpm agents` twice, then `pnpm check:agents`. | The second run leaves the guide unchanged. The check passes and the Turbo and Storybook rules remain intact. | Passed locally. |
 | 3 | Run `pnpm exec vitest run --project @shared/dev-tools tools/dev-tools/agents/cli.test.ts`. | Fixtures detect stale output, protect existing instructions and cover npm and pnpm projects. | Passed in [CLI tests](../../tools/dev-tools/agents/cli.test.ts). |
 
 See [generator usage](../../tools/dev-tools/README.md#agent-instructions) and the [manual testing index](#index).
@@ -3029,7 +3050,7 @@ Run these local checks from the [repository](https://github.com/yusufyilmz/devhu
 
 | Step | Action | Expected result | Actual result |
 | --- | --- | --- | --- |
-| 1 | Run `pnpm --silent cli:lookup Button`. | One JSON document has counts for all seven sources, source locations and matching exports. | Passed locally. |
+| 1 | Run `pnpm --silent lookup Button`. | One JSON document has counts for all seven sources, source locations and matching exports. | Passed locally. |
 | 2 | Pass a result ID as the next query. Repeat the original query with `--limit 1` and then its `--cursor`. | A full record and distinct pages are available through the same command. | Passed in CLI fixtures. |
 | 3 | Run `pnpm --filter @shared/dev-tools test:lookup`. | Fixture repositories cover missing sources, nested workspaces, symlinks, invalid queries and output budgets. | Passed locally in [CLI tests](../../tools/dev-tools/lookup/repository.test.ts). |
 
@@ -3045,7 +3066,7 @@ See [lookup usage](../../tools/dev-tools/README.md#token-bounded-repository-look
 
 **Prerequisites:** Use a disposable checkout/worktree of the commit under review with no unrelated edits. Run commands from the repository root using Node from `.nvmrc` (currently v26.13.1), pnpm from `package.json` (currently 12.26.0), and `pnpm install --frozen-lockfile`. Have the comparison base available locally for affected selection, Gitleaks on PATH, registry/network access for vulnerability checks and the documented non-production build environment. Install actionlint for workflow validation. Use GitHub Actions access to a disposable PR or the matching recorded run; never merge, dispatch a main-branch deployment or use production secrets for this checklist. Local CLI steps need no app HTTP route or test account; GitHub URLs and paths identify the source or workflow under review. Substitute the current PR number when checking a different branch.
 
-**Command groups.** From the root, run `pnpm check --list`, `pnpm verify --list` and `pnpm health --list`. Match their tasks to [turbo.json](../../turbo.json). Run `pnpm exec dev-tools --help` and `pnpm exec dev-tools check-unused --help` to inspect categories and filters. Check that `--docs` searches for unlinked guides and `--files` reports unused source files. These previews must leave source files and the Git index unchanged.
+**Command groups.** From the root, run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` and `pnpm health --list`. Match their tasks to [turbo.json](../../turbo.json). Only `verify:full` should show all workspace tests, both builds and the five maintenance checks. Run `pnpm exec dev-tools --help` and `pnpm exec dev-tools check-unused --help` to inspect categories and filters. Check that `--docs` searches for unlinked guides and `--files` reports unused source files. These previews must leave source files and the Git index unchanged.
 
 **PR preparation.** Use a disposable checkout with the toolchain above. These checks do not publish a PR.
 
@@ -3053,22 +3074,24 @@ See [lookup usage](../../tools/dev-tools/README.md#token-bounded-repository-look
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Add an unformatted TypeScript file, append a test marker to a generated catalog and run `pnpm pr:prepare` twice. Compare `git diff --cached` before and after. | Biome formats the file, the generator restores the catalog and the second run writes nothing. The index is unchanged. | Local fixture passed. One file formatted and one catalog refreshed. All 27 catalogs passed again on retry. |
 | 2 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Leave edits uncommitted and run `pnpm pr:prepare --require-clean`. | Preparation exits nonzero before verification or push and asks for a review and commit. | Local fixture passed with exit code 1. |
-| 3 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | With staged work and unrelated unstaged edits, run `pnpm pr:prepare --staged`. Inspect the staged diff and local edits. | Only staged files receive lint-staged fixes. The catalog check reads an isolated index snapshot. | Partial coverage. Snapshot check passed for 27 catalogs with unstaged edits and no staged files. Mixed staging remains **Not run**. |
+| 3 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | With staged work and unrelated unstaged edits, run `pnpm precommit`. Inspect the staged diff and local edits. | Only staged files receive lint-staged fixes. The catalog check reads an isolated index snapshot. | Partial coverage. Snapshot check passed for 27 catalogs with unstaged edits and no staged files. Mixed staging remains **Not run**. |
+| 4 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | In a disposable clone with its own bare remote, set `pr.base` to `origin/release` and `pr.verify` to a short script in `repo-cli.json`. Stage a package file and run `pnpm pr:commit-push`. | `precommit` runs first, then the configured script. The commit is named after the package and the branch is pushed to the disposable remote. | **Not run** by hand. [Fixture tests](../../tools/dev-tools/pr/cli.test.ts) with stubbed Git and pnpm passed on 20 December 2026. |
+| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm exec dev-tools prepush test typecheck --base main --dry-run`. Repeat with a misspelled script name. | The preview lists `test:affected` and `typecheck:affected` without running them. The misspelled name is reported and nothing runs. | Passed locally on 20 December 2026. |
 
 **Manual result:** **Not run**. Record the branch and exact commit, local toolchain or Actions run URL, tester/date, prerequisite availability, command exit codes and safe log evidence. Follow the [shared result rules](#before-you-start); record failures and blockers rather than marking unexecuted checks as passed. Browser, database, deployment and provider evidence remain separate.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | In a disposable checkout of the reviewed commit, run `pnpm check:quick` and then `pnpm check`. Compare `git status --short` before and after. | Quick checks run Biome, complexity and exports in parallel. The staged command uses the Git index and checks staged secrets. Use `pnpm check:project` for static checks and typechecking. Both commands report formatting issues without writing fixes. | **Not run** |
-| 2 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm verify:affected` after an uncommitted edit to an existing shared workspace source file in the disposable checkout. Inspect the selected Turbo tasks and repeat with a newly added workspace. Restore the fixture edits afterward. | Quick checks and root typechecking run; affected workspace typechecks and tests include the edited workspace and relevant dependents. If local or new files are omitted, record the selection as a failure and use full verification. | **Not run** |
-| 3 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm exec vitest run --project @shared/dev-tools tools/dev-tools/checks/verify/cli.test.ts`. | The command forwards failures, starts at the first stage on retry, accepts `--fresh` and rejects unknown options. | Passed in a local fixture. |
-| 4 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | With a passing static baseline in the disposable checkout, temporarily add a failing assertion (`expect(1).toBe(2)`) inside an existing unit test. Run `pnpm verify`. Remove only the fixture assertion and rerun `pnpm verify`. | The first run stops at the failed test step with a nonzero exit and does not run later builds. The retry starts at step 1, rather than resuming at the failed test. Turbo may reuse valid cached tasks. | **Not run** |
-| 5 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm check:skills` in a terminal and `pnpm verify --fresh` with output redirected. Record the task view, phase names and exit status. Use `pnpm build:verify --dry=json` to inspect build dependencies. | The terminal shows Turbo's interactive task view. Redirected output streams logs. The legacy flag is accepted. Static checks, the dependency audit and the staged scan run in parallel. After tests pass, Turbo schedules both builds and runs shared prerequisites once. | **Local:** The interactive view listed both skill checks. The latest `pnpm verify` stopped at formatting issues in five UI and CLI files. The separate MyDevStudio run passed all 353 tests. |
+| 2 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm verify` and `pnpm verify:affected` after an uncommitted edit to an existing shared workspace source file in the disposable checkout. Inspect the selected Turbo tasks and repeat with a newly added workspace. Restore the fixture edits afterward. | The default runs static and security checks. The shortcut runs quick checks. Both typecheck the root, then typecheck and test affected workspaces and dependents. Neither runs builds. If local or new files are omitted, record the selection as a failure and use full verification. | **Not run** |
+| 3 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm exec vitest run --project @shared/dev-tools tools/dev-tools/checks/check-verify.test.ts`. | Both modes preview their tasks, forward failures and stop at the first failed stage. The command starts from the beginning on retry, accepts `--fresh` and rejects unknown options. | Passed in a local fixture. |
+| 4 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | With a passing static baseline in the disposable checkout, temporarily add a failing assertion (`expect(1).toBe(2)`) inside an existing unit test. Run `pnpm verify:full`. Remove only the fixture assertion and rerun `pnpm verify:full`. | The first run stops at the failed test step with a nonzero exit and does not run later builds. The retry starts at step 1. Turbo may reuse valid cached tasks. | **Not run** |
+| 5 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm check:skills` in a terminal and `pnpm verify --fresh` with output redirected. Record the task view, phase names and exit status. Use `pnpm build:verify --dry=json` to inspect build dependencies. | The terminal shows Turbo's interactive task view. Redirected output streams logs. The legacy flag is accepted. Static checks, the dependency audit and the staged scan run in parallel. Verification ends after affected tests. The separate build preview shows both builds with shared prerequisites scheduled once. | **Local:** The interactive view listed both skill checks. The latest `pnpm verify` stopped at formatting issues in five UI and CLI files. The separate MyDevStudio run passed all 353 tests. |
 | 6 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm check:ci`, `pnpm check:secrets` and `pnpm check:strict`. Inspect the security and lint output. Do not stage real secrets. | `check:ci` runs full static checks and the high-severity dependency audit. `check:secrets` scans staged changes using Gitleaks. `check:strict` retains the separate warning-as-error Biome and Markdown lint contract. Nonzero exits remain visible. | **Not run** |
-| 7 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm audit:quality` and then `pnpm verify:full` after resolving any baseline failures. | The audit runs package lint, duplication, root and workspace depcheck and unused-dependency checks in parallel. Full verification starts the maintenance audit after `verify` passes. | **Local:** All five checks started. Root depcheck reported unused dependencies and returned exit 255. `verify:full` is **Not run**. |
+| 7 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm audit:quality` and then `pnpm verify:full` after resolving any baseline failures. | The audit runs package lint, duplication, root and workspace depcheck and unused-dependency checks in parallel. Full verification checks types and runs tests across all workspaces once, builds production and Storybook, then starts the maintenance audit. | **Local:** All five checks started. Root depcheck reported unused dependencies and returned exit 255. `verify:full` is **Not run**. |
 | 8 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | On a disposable checkout with current catalogs, temporarily edit a generated workspace `CATALOG.md` by appending a harmless test marker. Run `pnpm check:catalogs`, `pnpm build`, and `pnpm check:catalogs` again. Then run `pnpm generate:catalogs` followed by `pnpm check:catalogs`. | Both pre-generation catalog checks fail without rewriting the stale file, and the production build does not regenerate it. Explicit generation restores the expected catalog, after which check mode passes. Restore the fixture checkout afterward. | **Not run** |
 | 9 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm build:affected` after a known workspace edit, `pnpm build:studio`, and `pnpm build:storybook`; compare `pnpm storybook:build`. | Affected builds select relevant tasks and dependencies; the Studio build targets MyDevStudio; both Storybook commands use the same static build path. Record selected tasks, output and any environment blockers. | **Not run** |
-| 10 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm cli:check exports`, `pnpm cli:check catalogs` and their root equivalents. Run `pnpm check:docs` and `pnpm check:links`. | CLI checks delegate to the canonical root scripts and propagate failures. Documentation formatting, Markdown lint and internal links pass without modifying files. | **Not run** |
+| 10 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm checks exports`, `pnpm checks catalogs` and their root equivalents. Run `pnpm check:docs` and `pnpm check:links`. | CLI checks delegate to the canonical root scripts and propagate failures. Documentation formatting, Markdown lint and internal links pass without modifying files. | **Not run** |
 | 11 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Open the Actions run for a disposable draft PR containing these workflow changes. Inspect Code quality, Unit tests, build, Storybook and Verify. | Draft PRs run lint, typechecking and unit tests. The non-draft build, Storybook, browser and Verify jobs do not run. No deployment occurs. | **Not run** |
 | 12 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Mark the disposable PR ready for review (do not merge). Inspect the new run and its step logs. | Code quality calls `pnpm check:ci`; Unit tests calls `pnpm test`; Production monorepo build calls `pnpm build`; Build Storybook calls `pnpm build:storybook`. The redundant standalone architecture, cycles and dependency-audit steps are absent. Studio Playwright remains non-blocking. | **Not run** |
 | 13 | [PR Quality workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/quality-pr.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/quality-pr.yml` | Inspect the ready PR's PR Quality run and its job logs. | The existing Code Quality job runs only `pnpm audit:quality`, not a second full verification or production build. Secret Scan independently scans commit history. | **Not run** |
@@ -3077,8 +3100,8 @@ See [lookup usage](../../tools/dev-tools/README.md#token-bounded-repository-look
 
 ### Related evidence and detail
 
-- [Command definitions](../../package.json) and [development workflow](../../.agents/skills/repo-setup/references/workflow.md).
-- [Verification runner](../../tools/dev-tools/checks/verify/cli.ts), [Turbo task graph](../../turbo.json) and [regression tests](../../tools/dev-tools/checks/verify/cli.test.ts).
+- [Command definitions](../../package.json) and [standard checks](../testing.md#standard-checks).
+- [Verification runner](../../tools/dev-tools/checks/check-verify.ts), [Turbo task graph](../../turbo.json) and [regression tests](../../tools/dev-tools/checks/check-verify.test.ts).
 - [CI / CD](../../.github/workflows/ci.yml), [PR Quality](../../.github/workflows/quality-pr.yml) and [deployment policy](../deployments.md).
 - [Testing and verification](../testing.md) and [catalog generation](#catalog-generation).
 
@@ -3132,13 +3155,13 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 1 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open Revision history, choose a listed revision and Inspect revision. | Timestamp and before/after data are reviewable; inspection does not mutate the draft. | Not run |
 | 2 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Change the draft or saved revision after inspection, then try restoring the earlier review. | Stale restoration is blocked until inspection is repeated. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Inspect again and Restore reviewed revision to draft. | Earlier work enters the local draft only; there is no save or publication request. | Not run |
-| 4 | [Open](https://mydevstudio.vercel.app/api/profile-history?revision=1) | `/api/profile-history?revision=1` | Try signed-out/other-account reads and missing, expired or incompatible entries in a disposable migrated environment. | Workspace scoping is enforced; unusable revisions fail safely. At most 20 entries are readable within the 90-day window. | Not run |
+| 4 | [Open](https://mydevstudio.vercel.app/test-owner/edit) | `/test-owner/edit` | Open the editor signed out and from another account. In a disposable migrated environment, request missing, expired and incompatible revisions. | Each account sees only its own workspace history, and unusable revisions fail safely. At most 20 entries are readable within the 90-day window. | Not run |
 | 5 | [Open the Revision history story](http://localhost:6006/?path=/story/pageforge-portfolio-revision-history--default) | `/?path=/story/pageforge-portfolio-revision-history--default` | Compare Saved revision history with its description at desktop and phone widths, then toggle light and dark mode. | The title is larger and bolder than the body text and inherits the active theme colors. | Local Chromium: 32px desktop and 24px mobile heading, 16px body. White palette verified in both modes. |
 
 ### Related evidence and detail
 
 - [e2e/edit/revision-history.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/revision-history.spec.ts)
-- [docs/testing/publication-foundation.md](publication-foundation.md)
+- [Revision history rules](../dev-studio/publication.md#revision-history)
 
 Return to the [manual testing index](#index).
 
@@ -3176,7 +3199,7 @@ A Playwright smoke check against the local production build on port 3161 returne
 
 **Reviewed scheduled publication — task 16**
 
-**Scope/status:** Implemented checkpoint in draft PR #86. Production rollout is tracked in the [rollout record](publication-rollout.md). Production execution is not verified. Password protection remains separate and unfinished.
+**Scope/status:** Implemented checkpoint in draft PR #86. Production rollout is tracked in the [rollout record](../evidence/2026-11-04-publication-rollout.md). Production execution is not verified. Password protection remains separate and unfinished.
 
 **Prerequisites:** Disposable owner and manager accounts; apply the publication, alias, unlisted and `20261104090000_scheduled_publication.sql` migrations to a disposable database. Configure a recurring worker as described below. Use the [shared setup and result rules](#before-you-start) and replace `test-owner`, `PROFILE_ID` and the hostname with your test records and preview. Editor tabs use their parent editor route.
 
@@ -3390,7 +3413,7 @@ Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run 
 | 2 | [Storybook](http://localhost:6006) | `/` | Start Storybook and open a portfolio story that uses shared fixtures. | Shared frame, palette and fixture aliases resolve. | Not run |
 | 3 | [Local login](http://localhost:3001/login) | `/login` | Run pnpm test and pnpm check:exports; open login signed out. | Tests resolve relocated setup/mocks; exports are valid; normal login remains available. | Browser not run; see PR for command evidence |
 | 4 | [Local login](http://localhost:3001/login) | `/login` | Run pnpm exec turbo run build --dry=json and rerun pnpm dev:setup with an existing local file. | Build graph resolves CLI dependency without cycles; local configuration persists. | See PR for command evidence |
-| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/` (local CLI) | Run `pnpm clean:all --dry-run` after a build or test run. | Lists generated paths without deleting them. | Local preview listed 98 paths. |
+| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/` (local CLI) | After a build and test run, add `--dry-run` to `pnpm clean`, `pnpm clean:artifacts`, `pnpm clean:cache` and `pnpm clean:all`. | Each lists only its own paths: builds, test output, caches, then all three. Nothing is deleted. | Previews on a checkout without a fresh build listed 2, 0, 25 and 27 paths. After a build: Not run |
 | 6 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/` (local CLI) | In a disposable checkout, stop dev servers and run `pnpm clean:all` twice. | The first run removes the listed artifacts and the second finds none. Dependencies, settings and screenshot baselines remain. | Passed in a temporary test fixture. Manual checkout cleanup not run. |
 
 Package and component generators use `tools/dev-tools/generators/config.ts`. CV generation uses `tools/dev-tools/generators/cv.ts`. Library configs import `@shared/typescript-config/tsdown`. Existing `@fixtures/*` aliases point to `tools/test/fixtures`. These tooling changes do not change owner, other-user or signed-out access policy; login-specific checks remain in the [local development guide](#local-development).
@@ -3420,8 +3443,8 @@ The title rewrite command scans stories across the workspace. Use the repository
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [CLI usage](../../tools/dev-tools/README.md#storybook-titles) | Local CLI | From the root, run `pnpm cli:storybook rewrite-titles --dry-run`. | The summary includes stories under apps, packages, and tools. Files remain unchanged. | Local dry run checked 524 CSF files. |
-| 2 | [CLI usage](../../tools/dev-tools/README.md#storybook-titles) | Local CLI | In a disposable checkout, add a `.stories.jsx` file under `packages/` and a `.stories.js` file under `tools/` with old titles. Run `pnpm cli:storybook rewrite-titles --cwd /absolute/path/to/a/workspace/package`. | Both titles follow their paths. Stories in generated folders are skipped. | Not run manually. Covered by the CLI regression test. |
+| 1 | [CLI usage](../../tools/dev-tools/README.md#storybook-titles) | Local CLI | From the root, run `pnpm storybook:tools rewrite-titles --dry-run`. | The summary includes stories under apps, packages, and tools. Files remain unchanged. | Local dry run checked 524 CSF files. |
+| 2 | [CLI usage](../../tools/dev-tools/README.md#storybook-titles) | Local CLI | In a disposable checkout, add a `.stories.jsx` file under `packages/` and a `.stories.js` file under `tools/` with old titles. Run `pnpm storybook:tools rewrite-titles --cwd /absolute/path/to/a/workspace/package`. | Both titles follow their paths. Stories in generated folders are skipped. | Not run manually. Covered by the CLI regression test. |
 
 ---
 
@@ -4109,7 +4132,7 @@ Start the [combined Storybook preview](../../packages/ui/docs/storybook.md#story
 4. Open [Brand variants](http://localhost:6006/?path=/story/ui-src-navigation-brand--all-variants) at `/?path=/story/ui-src-navigation-brand--all-variants` and [Editor tree](http://localhost:6006/?path=/story/ui-editors-catalog-picker--tree-states) at `/?path=/story/ui-editors-catalog-picker--tree-states`. Check the three brand links, the wordmark examples and all six tree rows. Tab should focus Gallery. The dragging row uses a large shadow. The catalogue and focused stories passed. Visual approval **Not run**.
 5. Check [icon colors](http://localhost:6006/?path=/story/ui-icons--theme-defaults) at `/?path=/story/ui-icons--theme-defaults` and [nested previews](http://localhost:6006/?path=/story/ui-effects-scroll-process--two-nested-previews) at `/?path=/story/ui-effects-scroll-process--two-nested-previews`. Compare each preview with its surrounding canvas in both modes. Text and icons should inherit the local contrast. Both accessibility scans passed.
 
-For [shared UI integration](../conventions.md#loading-shared-ui), review the [button](http://localhost:6006/?path=/story/ui-actions-button--default). Check both themes and keyboard focus. In fixture-backed Studio, open [managed portfolios](http://localhost:3100/studio/portfolios), dismiss creation with Escape and check focus returns. At maximum font size, the compact profile trigger should stay 40px wide. Check former manager access after transfer using the [publication checklist](publication-foundation.md). Record browser results on UIV2-039.
+For [shared UI integration](../conventions.md#loading-shared-ui), review the [button](http://localhost:6006/?path=/story/ui-actions-button--default). Check both themes and keyboard focus. In fixture-backed Studio, open [managed portfolios](http://localhost:3100/studio/portfolios), dismiss creation with Escape and check focus returns. At maximum font size, the compact profile trigger should stay 40px wide. Check former manager access after transfer using the [publication checklist](../dev-studio/publication.md). Record browser results on UIV2-039.
 
 Run `pnpm storybook` with the local fixtures. Use Platform Light and Comfortable density for the dimensions below. Compare to the [browser expectations](../../packages/ui/tools/compare-design-library.mjs) and [family register](../../packages/ui/docs/figma/ui-migration-register.csv). Repeat at 375px, 768px and 1440px with Platform Dark, Copper and Sand, including reduced motion. The December 12 checks used local Chromium on port 6016 for the effect variables and other pilot checks and a static Storybook build on port 6023 for Background, Feedback and Navigation. Links use the default port.
 
@@ -4435,7 +4458,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 ### Related evidence and detail
 
 - [e2e/edit/publication.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/publication.spec.ts)
-- [docs/testing/publishing-policies.md](publishing-policies.md)
+- [Access rules](../dev-studio/publication.md#public-unlisted-and-password-access)
 
 Return to the [manual testing index](#index).
 
@@ -4463,7 +4486,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 ### Related evidence and detail
 
 - [e2e/edit/publication.spec.ts](../../apps/my-dev-studio/uitests/e2e/edit/publication.spec.ts)
-- [docs/testing/publishing-policies.md](publishing-policies.md)
+- [Username and redirect rules](../dev-studio/publication.md#usernames-and-redirects)
 
 Return to the [manual testing index](#index).
 
@@ -4558,7 +4581,7 @@ Use Node from `.nvmrc` and run `pnpm storybook` from the repository root. Start 
 | [Open dropdown](http://localhost:6006/?path=/story/ui-overlays-dropdown-menu--open) and [open popover](http://localhost:6006/?path=/story/ui-overlays-popover--open) | Compare the open menu, tooltip, hover card, dialog, lightbox, and social activity panels. Use Escape and reopen by keyboard where applicable. | Panels inherit the story theme, elevation stays visible, and supported keyboard interactions work. | Shortcuts and hover playback not run in the browser. |
 | [ChatBubble matrix](http://localhost:6006/?path=/story/ui-chat-chat-bubble--variant-matrix), [Alert variants](http://localhost:6006/?path=/story/ui-feedback-alert--variants), and [Resizable keyboard](http://localhost:6006/?path=/story/ui-layout-resizable--keyboard-resize) | Compare all bubble sizes and directions, both alert variants, and both resize orientations and splits. | Text wraps inside the bubble, alert icons use their variant colors, and arrows resize the focused panel separator. | Figma masters inspected. Storybook browser comparison not run. |
 
-Run `pnpm check:ui-effects` to compare declarations against the dated Figma snapshot and the [saved component baseline](../../tools/dev-tools/checks/ui-effects/component-baseline.json). Use the allowlist to see documented differences. This source scan cannot establish visual or motion parity.
+Run `pnpm check:ui-effects` to compare declarations against the dated Figma snapshot and the [saved component baseline](../../tools/configs/ui-effects/component-baseline.json). Use the allowlist to see documented differences. This source scan cannot establish visual or motion parity.
 
 Return to the [manual testing index](#index).
 

@@ -18,14 +18,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-gray-900);
   --ring: var(--clr-gray-400);
-  --sidebar: var(--clr-white);
-  --sidebar-foreground: var(--clr-gray-200);
-  --sidebar-primary: var(--clr-gray-100);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-gray-1000);
-  --sidebar-accent-foreground: var(--clr-gray-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 
 [data-mode="dark"]:not([data-brand], [data-theme]),
@@ -48,14 +40,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-gray-300);
   --ring: var(--clr-gray-700);
-  --sidebar: var(--clr-gray-200);
-  --sidebar-foreground: var(--clr-white);
-  --sidebar-primary: var(--clr-white);
-  --sidebar-primary-foreground: var(--clr-gray-200);
-  --sidebar-accent: var(--clr-gray-500);
-  --sidebar-accent-foreground: var(--clr-white);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-gray-700);
 }
 
 /* === Sand Brand === */
@@ -78,14 +62,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-sand-900);
   --ring: var(--clr-sand-500);
-  --sidebar: var(--clr-sand-1200);
-  --sidebar-foreground: var(--clr-sand-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-sand-900);
-  --sidebar-accent-foreground: var(--clr-sand-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 
 [data-mode="dark"][data-brand="sand"] {
@@ -107,14 +83,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-sand-300);
   --ring: var(--clr-sand-700);
-  --sidebar: var(--clr-sand-200);
-  --sidebar-foreground: var(--clr-sand-1200);
-  --sidebar-primary: var(--clr-sand-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-sand-700);
-  --sidebar-accent-foreground: var(--clr-sand-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-sand-700);
 }
 
 /* === Aqua Brand === */
@@ -137,14 +105,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-aqua-900);
   --ring: var(--clr-aqua-400);
-  --sidebar: var(--clr-aqua-1200);
-  --sidebar-foreground: var(--clr-aqua-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-aqua-900);
-  --sidebar-accent-foreground: var(--clr-aqua-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 
 [data-mode="dark"][data-brand="aqua"] {
@@ -166,14 +126,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-aqua-300);
   --ring: var(--clr-aqua-700);
-  --sidebar: var(--clr-aqua-200);
-  --sidebar-foreground: var(--clr-aqua-1200);
-  --sidebar-primary: var(--clr-aqua-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-aqua-700);
-  --sidebar-accent-foreground: var(--clr-aqua-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-aqua-700);
 }
 
 /* Full-surface chromatic brands (sand/aqua/white stay in palettes.css). */
@@ -197,14 +149,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-gray-900);
   --ring: var(--clr-gray-400);
-  --sidebar: var(--clr-gray-1200);
-  --sidebar-foreground: var(--clr-gray-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-gray-900);
-  --sidebar-accent-foreground: var(--clr-gray-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="gray"] {
   --background: var(--clr-gray-100);
@@ -225,14 +169,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-gray-300);
   --ring: var(--clr-gray-700);
-  --sidebar: var(--clr-gray-200);
-  --sidebar-foreground: var(--clr-gray-1200);
-  --sidebar-primary: var(--clr-gray-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-gray-700);
-  --sidebar-accent-foreground: var(--clr-gray-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-gray-700);
 }
 
 /* === Slate Brand === */
@@ -255,14 +191,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-slate-900);
   --ring: var(--clr-slate-400);
-  --sidebar: var(--clr-slate-1200);
-  --sidebar-foreground: var(--clr-slate-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-slate-900);
-  --sidebar-accent-foreground: var(--clr-slate-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="slate"] {
   --background: var(--clr-slate-100);
@@ -283,14 +211,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-slate-300);
   --ring: var(--clr-slate-700);
-  --sidebar: var(--clr-slate-200);
-  --sidebar-foreground: var(--clr-slate-1200);
-  --sidebar-primary: var(--clr-slate-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-slate-700);
-  --sidebar-accent-foreground: var(--clr-slate-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-slate-700);
 }
 
 /* === Red Brand === */
@@ -313,14 +233,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-red-900);
   --ring: var(--clr-red-400);
-  --sidebar: var(--clr-red-1200);
-  --sidebar-foreground: var(--clr-red-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-red-900);
-  --sidebar-accent-foreground: var(--clr-red-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="red"] {
   --background: var(--clr-red-100);
@@ -341,14 +253,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-red-300);
   --ring: var(--clr-red-700);
-  --sidebar: var(--clr-red-200);
-  --sidebar-foreground: var(--clr-red-1200);
-  --sidebar-primary: var(--clr-red-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-red-700);
-  --sidebar-accent-foreground: var(--clr-red-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-red-700);
 }
 
 /* === Orange Brand === */
@@ -371,14 +275,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-orange-900);
   --ring: var(--clr-orange-400);
-  --sidebar: var(--clr-orange-1200);
-  --sidebar-foreground: var(--clr-orange-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-orange-900);
-  --sidebar-accent-foreground: var(--clr-orange-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="orange"] {
   --background: var(--clr-orange-100);
@@ -399,14 +295,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-orange-300);
   --ring: var(--clr-orange-700);
-  --sidebar: var(--clr-orange-200);
-  --sidebar-foreground: var(--clr-orange-1200);
-  --sidebar-primary: var(--clr-orange-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-orange-700);
-  --sidebar-accent-foreground: var(--clr-orange-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-orange-700);
 }
 
 /* === Yellow Brand === */
@@ -429,14 +317,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-yellow-900);
   --ring: var(--clr-yellow-400);
-  --sidebar: var(--clr-yellow-1200);
-  --sidebar-foreground: var(--clr-yellow-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-yellow-900);
-  --sidebar-accent-foreground: var(--clr-yellow-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="yellow"] {
   --background: var(--clr-yellow-100);
@@ -457,14 +337,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-yellow-300);
   --ring: var(--clr-yellow-700);
-  --sidebar: var(--clr-yellow-200);
-  --sidebar-foreground: var(--clr-yellow-1200);
-  --sidebar-primary: var(--clr-yellow-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-yellow-700);
-  --sidebar-accent-foreground: var(--clr-yellow-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-yellow-700);
 }
 
 /* === Moss Brand === */
@@ -487,14 +359,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-moss-900);
   --ring: var(--clr-moss-400);
-  --sidebar: var(--clr-moss-1200);
-  --sidebar-foreground: var(--clr-moss-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-moss-900);
-  --sidebar-accent-foreground: var(--clr-moss-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="moss"] {
   --background: var(--clr-moss-100);
@@ -515,14 +379,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-moss-300);
   --ring: var(--clr-moss-700);
-  --sidebar: var(--clr-moss-200);
-  --sidebar-foreground: var(--clr-moss-1200);
-  --sidebar-primary: var(--clr-moss-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-moss-700);
-  --sidebar-accent-foreground: var(--clr-moss-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-moss-700);
 }
 
 /* === Green Brand === */
@@ -545,14 +401,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-green-900);
   --ring: var(--clr-green-400);
-  --sidebar: var(--clr-green-1200);
-  --sidebar-foreground: var(--clr-green-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-green-900);
-  --sidebar-accent-foreground: var(--clr-green-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="green"] {
   --background: var(--clr-green-100);
@@ -573,14 +421,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-green-300);
   --ring: var(--clr-green-700);
-  --sidebar: var(--clr-green-200);
-  --sidebar-foreground: var(--clr-green-1200);
-  --sidebar-primary: var(--clr-green-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-green-700);
-  --sidebar-accent-foreground: var(--clr-green-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-green-700);
 }
 
 /* === Indigo Brand === */
@@ -603,14 +443,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-indigo-900);
   --ring: var(--clr-indigo-400);
-  --sidebar: var(--clr-indigo-1200);
-  --sidebar-foreground: var(--clr-indigo-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-indigo-900);
-  --sidebar-accent-foreground: var(--clr-indigo-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="indigo"] {
   --background: var(--clr-indigo-100);
@@ -631,14 +463,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-indigo-300);
   --ring: var(--clr-indigo-700);
-  --sidebar: var(--clr-indigo-200);
-  --sidebar-foreground: var(--clr-indigo-1200);
-  --sidebar-primary: var(--clr-indigo-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-indigo-700);
-  --sidebar-accent-foreground: var(--clr-indigo-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-indigo-700);
 }
 
 /* === Magenta Brand === */
@@ -661,14 +485,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-magenta-900);
   --ring: var(--clr-magenta-400);
-  --sidebar: var(--clr-magenta-1200);
-  --sidebar-foreground: var(--clr-magenta-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-magenta-900);
-  --sidebar-accent-foreground: var(--clr-magenta-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="magenta"] {
   --background: var(--clr-magenta-100);
@@ -689,14 +505,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-magenta-300);
   --ring: var(--clr-magenta-700);
-  --sidebar: var(--clr-magenta-200);
-  --sidebar-foreground: var(--clr-magenta-1200);
-  --sidebar-primary: var(--clr-magenta-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-magenta-700);
-  --sidebar-accent-foreground: var(--clr-magenta-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-magenta-700);
 }
 
 /* === Blue Brand === */
@@ -719,14 +527,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-blue-900);
   --ring: var(--clr-blue-400);
-  --sidebar: var(--clr-blue-1200);
-  --sidebar-foreground: var(--clr-blue-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-blue-900);
-  --sidebar-accent-foreground: var(--clr-blue-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="blue"] {
   --background: var(--clr-blue-100);
@@ -747,14 +547,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-blue-300);
   --ring: var(--clr-blue-700);
-  --sidebar: var(--clr-blue-200);
-  --sidebar-foreground: var(--clr-blue-1200);
-  --sidebar-primary: var(--clr-blue-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-blue-700);
-  --sidebar-accent-foreground: var(--clr-blue-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-blue-700);
 }
 
 /* === Violet Brand === */
@@ -777,14 +569,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-violet-900);
   --ring: var(--clr-violet-400);
-  --sidebar: var(--clr-violet-1200);
-  --sidebar-foreground: var(--clr-violet-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-violet-900);
-  --sidebar-accent-foreground: var(--clr-violet-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="violet"] {
   --background: var(--clr-violet-100);
@@ -805,14 +589,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-violet-300);
   --ring: var(--clr-violet-700);
-  --sidebar: var(--clr-violet-200);
-  --sidebar-foreground: var(--clr-violet-1200);
-  --sidebar-primary: var(--clr-violet-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-violet-700);
-  --sidebar-accent-foreground: var(--clr-violet-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-violet-700);
 }
 
 /* === Pink Brand === */
@@ -835,14 +611,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-pink-900);
   --ring: var(--clr-pink-400);
-  --sidebar: var(--clr-pink-1200);
-  --sidebar-foreground: var(--clr-pink-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-pink-900);
-  --sidebar-accent-foreground: var(--clr-pink-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="pink"] {
   --background: var(--clr-pink-100);
@@ -863,14 +631,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-pink-300);
   --ring: var(--clr-pink-700);
-  --sidebar: var(--clr-pink-200);
-  --sidebar-foreground: var(--clr-pink-1200);
-  --sidebar-primary: var(--clr-pink-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-pink-700);
-  --sidebar-accent-foreground: var(--clr-pink-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-pink-700);
 }
 
 /* === Cyan Brand === */
@@ -893,14 +653,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-cyan-900);
   --ring: var(--clr-cyan-400);
-  --sidebar: var(--clr-cyan-1200);
-  --sidebar-foreground: var(--clr-cyan-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-cyan-900);
-  --sidebar-accent-foreground: var(--clr-cyan-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="cyan"] {
   --background: var(--clr-cyan-100);
@@ -921,14 +673,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-cyan-300);
   --ring: var(--clr-cyan-700);
-  --sidebar: var(--clr-cyan-200);
-  --sidebar-foreground: var(--clr-cyan-1200);
-  --sidebar-primary: var(--clr-cyan-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-cyan-700);
-  --sidebar-accent-foreground: var(--clr-cyan-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-cyan-700);
 }
 
 /* === Emerald Brand === */
@@ -951,14 +695,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-emerald-900);
   --ring: var(--clr-emerald-400);
-  --sidebar: var(--clr-emerald-1200);
-  --sidebar-foreground: var(--clr-emerald-300);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-emerald-900);
-  --sidebar-accent-foreground: var(--clr-emerald-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 }
 [data-mode="dark"][data-brand="emerald"] {
   --background: var(--clr-emerald-100);
@@ -979,14 +715,6 @@
   --destructive-foreground: var(--clr-white);
   --border: var(--clr-emerald-300);
   --ring: var(--clr-emerald-700);
-  --sidebar: var(--clr-emerald-200);
-  --sidebar-foreground: var(--clr-emerald-1200);
-  --sidebar-primary: var(--clr-emerald-400);
-  --sidebar-primary-foreground: var(--clr-white);
-  --sidebar-accent: var(--clr-emerald-700);
-  --sidebar-accent-foreground: var(--clr-emerald-100);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--clr-emerald-700);
 }
 
 /* === Burgundy, Graphite, Copper, Aurora and Studio brands === */
@@ -1009,14 +737,6 @@
   --destructive-foreground: var(--clr-burgundy-30);
   --border: var(--clr-burgundy-20);
   --ring: var(--clr-burgundy-15);
-  --sidebar: var(--clr-burgundy-25);
-  --sidebar-foreground: var(--clr-burgundy-5);
-  --sidebar-primary: var(--clr-burgundy-14);
-  --sidebar-primary-foreground: var(--clr-burgundy-30);
-  --sidebar-accent: var(--clr-burgundy-21);
-  --sidebar-accent-foreground: var(--clr-burgundy-10);
-  --sidebar-border: var(--clr-burgundy-20);
-  --sidebar-ring: var(--clr-burgundy-15);
 }
 
 [data-mode="dark"][data-brand="burgundy"] {
@@ -1038,14 +758,6 @@
   --destructive-foreground: var(--clr-burgundy-3);
   --border: var(--clr-burgundy-11);
   --ring: var(--clr-burgundy-17);
-  --sidebar: var(--clr-burgundy-2);
-  --sidebar-foreground: var(--clr-burgundy-26);
-  --sidebar-primary: var(--clr-burgundy-16);
-  --sidebar-primary-foreground: var(--clr-burgundy-1);
-  --sidebar-accent: var(--clr-burgundy-9);
-  --sidebar-accent-foreground: var(--clr-burgundy-22);
-  --sidebar-border: var(--clr-burgundy-11);
-  --sidebar-ring: var(--clr-burgundy-17);
 }
 
 [data-mode="light"][data-brand="graphite"] {
@@ -1067,14 +779,6 @@
   --destructive-foreground: var(--clr-graphite-29);
   --border: var(--clr-graphite-20);
   --ring: var(--clr-graphite-15);
-  --sidebar: var(--clr-graphite-25);
-  --sidebar-foreground: var(--clr-graphite-5);
-  --sidebar-primary: var(--clr-graphite-13);
-  --sidebar-primary-foreground: var(--clr-graphite-29);
-  --sidebar-accent: var(--clr-graphite-21);
-  --sidebar-accent-foreground: var(--clr-graphite-9);
-  --sidebar-border: var(--clr-graphite-20);
-  --sidebar-ring: var(--clr-graphite-15);
 }
 
 [data-mode="dark"][data-brand="graphite"] {
@@ -1096,14 +800,6 @@
   --destructive-foreground: var(--clr-graphite-2);
   --border: var(--clr-graphite-11);
   --ring: var(--clr-graphite-19);
-  --sidebar: var(--clr-graphite-3);
-  --sidebar-foreground: var(--clr-graphite-27);
-  --sidebar-primary: var(--clr-graphite-16);
-  --sidebar-primary-foreground: var(--clr-graphite-1);
-  --sidebar-accent: var(--clr-graphite-10);
-  --sidebar-accent-foreground: var(--clr-graphite-24);
-  --sidebar-border: var(--clr-graphite-11);
-  --sidebar-ring: var(--clr-graphite-19);
 }
 
 [data-mode="light"][data-brand="copper"] {
@@ -1125,14 +821,6 @@
   --destructive-foreground: var(--clr-copper-30);
   --border: var(--clr-copper-20);
   --ring: var(--clr-copper-15);
-  --sidebar: var(--clr-copper-25);
-  --sidebar-foreground: var(--clr-copper-5);
-  --sidebar-primary: var(--clr-copper-14);
-  --sidebar-primary-foreground: var(--clr-copper-30);
-  --sidebar-accent: var(--clr-copper-21);
-  --sidebar-accent-foreground: var(--clr-copper-11);
-  --sidebar-border: var(--clr-copper-20);
-  --sidebar-ring: var(--clr-copper-15);
 }
 
 [data-mode="dark"][data-brand="copper"] {
@@ -1154,14 +842,6 @@
   --destructive-foreground: var(--clr-copper-3);
   --border: var(--clr-copper-10);
   --ring: var(--clr-copper-17);
-  --sidebar: var(--clr-copper-2);
-  --sidebar-foreground: var(--clr-copper-27);
-  --sidebar-primary: var(--clr-copper-16);
-  --sidebar-primary-foreground: var(--clr-copper-1);
-  --sidebar-accent: var(--clr-copper-9);
-  --sidebar-accent-foreground: var(--clr-copper-23);
-  --sidebar-border: var(--clr-copper-10);
-  --sidebar-ring: var(--clr-copper-17);
 }
 
 [data-mode="light"][data-brand="aurora"] {
@@ -1183,14 +863,6 @@
   --destructive-foreground: var(--clr-aurora-29);
   --border: var(--clr-aurora-20);
   --ring: var(--clr-aurora-15);
-  --sidebar: var(--clr-aurora-25);
-  --sidebar-foreground: var(--clr-aurora-4);
-  --sidebar-primary: var(--clr-aurora-14);
-  --sidebar-primary-foreground: var(--clr-aurora-29);
-  --sidebar-accent: var(--clr-aurora-21);
-  --sidebar-accent-foreground: var(--clr-aurora-9);
-  --sidebar-border: var(--clr-aurora-20);
-  --sidebar-ring: var(--clr-aurora-15);
 }
 
 [data-mode="dark"][data-brand="aurora"] {
@@ -1212,14 +884,6 @@
   --destructive-foreground: var(--clr-aurora-2);
   --border: var(--clr-aurora-10);
   --ring: var(--clr-aurora-17);
-  --sidebar: var(--clr-aurora-3);
-  --sidebar-foreground: var(--clr-aurora-26);
-  --sidebar-primary: var(--clr-aurora-16);
-  --sidebar-primary-foreground: var(--clr-aurora-1);
-  --sidebar-accent: var(--clr-aurora-11);
-  --sidebar-accent-foreground: var(--clr-aurora-22);
-  --sidebar-border: var(--clr-aurora-10);
-  --sidebar-ring: var(--clr-aurora-17);
 }
 
 /* Destructive action colors for the Page Default palette. */

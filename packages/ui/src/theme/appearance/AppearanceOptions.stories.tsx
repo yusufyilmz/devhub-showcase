@@ -168,6 +168,26 @@ export const Orbit: Story = {
   render: () => <EditorPreview navigation="orbit" />,
 };
 
+/** The Thai faces and a scale step change the sample text they are chosen for. */
+export const FontAndScale: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Font" }));
+    const heading = canvas.getByRole("heading", { name: "Atlas Studio" });
+    await userEvent.click(canvas.getByRole("button", { name: "Font: Noto Sans Thai" }));
+    await expect(getComputedStyle(heading).fontFamily).toContain("Noto Sans Thai");
+    await userEvent.click(canvas.getByRole("button", { name: "Font: Sarabun" }));
+    await expect(getComputedStyle(heading).fontFamily).toContain("Sarabun");
+    await document.fonts.load('400 16px "Sarabun"', "สวัสดี");
+    await expect(document.fonts.check('400 16px "Sarabun"', "สวัสดี")).toBe(true);
+
+    const size = Number.parseFloat(getComputedStyle(heading).fontSize);
+    await userEvent.click(canvas.getByRole("button", { name: "Size" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Scale: 120" }));
+    await expect(Number.parseFloat(getComputedStyle(heading).fontSize)).toBeCloseTo(size * 1.2, 1);
+  },
+  render: () => <EditorPreview navigation="tabs" />,
+};
+
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
     const themes = canvas.getByRole("group", { name: "Interface theme" });

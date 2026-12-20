@@ -422,18 +422,10 @@
   --secondary-foreground: var(--foreground);
   --destructive: rgb(var(--danger-rgb));
   --border: rgb(var(--border-rgb));
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
 
   &:where(:not([data-brand])) {
     --primary: rgb(var(--accent-rgb));
     --primary-foreground: var(--theme-primary-foreground);
     --ring: var(--primary);
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-ring: var(--ring);
   }
 }

@@ -29,7 +29,6 @@ const verificationScripts = new Set([
   "test:fitness",
   "test:storybook",
   "test:studio",
-  "test:tools",
   "test:unit",
   "test:visual",
   "typecheck",

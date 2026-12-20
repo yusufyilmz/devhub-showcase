@@ -10,7 +10,7 @@
     "node_modules",
     "**/*.test.ts",
     "**/vitest.config.ts",
-    "scripts/pack-templates.ts"
+    "pack/pack-templates.ts"
   ],
   "extends": "./tsconfig.json",
   "include": ["**/*.ts"]

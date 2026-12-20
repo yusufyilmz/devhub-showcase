@@ -1,4 +1,5 @@
 @import "@shared/ui/foundation.css";
+@import "./fonts/thai.css";
 @import "@shared/ui/browser-base.css";
 @import "@shared/ui/document.css";
 @import "@shared/pageforge/portfolio/styles.css";

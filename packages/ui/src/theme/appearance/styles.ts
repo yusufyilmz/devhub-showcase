@@ -12,6 +12,7 @@ const preferenceNames: Record<string, string> = {
   ease: "Easing",
   font: "Font",
   mono: "Monospace",
+  "noto-sans-thai": "Noto Sans Thai",
   "portfolio-theme": "Portfolio preset",
   radius: "Corners",
   saas: "SaaS",

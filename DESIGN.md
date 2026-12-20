@@ -278,8 +278,8 @@ Check the [catalog](packages/ui/CATALOG.md#component-index) and [exports](packag
 From the repository root, search once and use a result ID to retrieve the complete section with its prerequisites.
 
 ```sh
-pnpm --silent cli:lookup "card" --limit 2
-pnpm --silent cli:lookup "<result-id>" --max-tokens 4000
+pnpm --silent lookup "card" --limit 2
+pnpm --silent lookup "<result-id>" --max-tokens 4000
 ```
 
 The [lookup CLI](tools/dev-tools/README.md#token-bounded-repository-lookup) returns one JSON response across sources. Add `--package @shared/ui` or `--package @shared/pageforge` for package-specific guides and exports. Keep the query and filters when following a cursor. Increase the budget if a section is too large.
@@ -289,8 +289,8 @@ The [lookup CLI](tools/dev-tools/README.md#token-bounded-repository-lookup) retu
 Search the [Figma family register](packages/ui/docs/figma/ui-migration-register.csv) by master ID, family or source path. The result can include the guide itself. Select the entry from `ui-migration-register.csv` and use its `ledger:` ID to read the full row. Inspect the live master for individual variants.
 
 ```sh
-pnpm --silent cli:lookup "118:856" --limit 4 --max-tokens 4000
-pnpm --silent cli:lookup "<record-id>" --max-tokens 4000
+pnpm --silent lookup "118:856" --limit 4 --max-tokens 4000
+pnpm --silent lookup "<record-id>" --max-tokens 4000
 ```
 
 Check screens and templates on the [live Figma pages](#figma-library). Use the [Plugin API](packages/ui/tools/design-library.md#look-up-one-variable-or-frame) for current layer values and bindings.
@@ -362,16 +362,16 @@ For a persisted choice, [synchronize the packaged model](docs/reference/shared-p
 | `companion` | `data-companion` | `white`, `sand`, `gray`, `slate`, `red`, `orange`, `yellow`, `moss`, `green`, `emerald`, `aqua`, `cyan`, `blue`, `indigo`, `violet`, `magenta`, `pink` | `--companion-accent` |
 | `portfolio-theme` | `data-portfolio-theme` | `studio`, `paper`, `graphite`, `bloom`, `gloom`, `ink`, `dune`, `harbor` | `--portfolio-*` in [portfolio themes](packages/types/src/portfolio/themes.ts) |
 | `gradient` | `data-gradient` | `none`, `subtle`, `vivid` | `--gradient` |
-| `font` | `data-font` | `sans`, `serif`, `mono` | `--font-family` and the Studio font override |
+| `font` | `data-font` | `sans`, `serif`, `mono`, `noto-sans-thai`, `sarabun` | `--font-family` and the Studio font override |
 | `weight` | `data-weight` | `light`, `normal`, `medium`, `semibold`, `bold` | `--font-weight` |
 | `tracking` | `data-tracking` | `normal`, `tight`, `wide` | `--tracking` |
 | `font-size` | `data-font-size` | `xs`, `sm`, `base`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `5xl`, `6xl` | Document root `font-size` |
 | `line-height` | `data-line-height` | `none`, `tight`, `snug`, `normal`, `relaxed`, `loose` | Document root `line-height` |
-| `scale` | `data-scale` | `small`, `base`, `large`, `90`, `95`, `100`, `105`, `110`, `120` | `--text-scale` and numeric `--scale-factor` |
+| `scale` | `data-scale` | `small`, `base`, `large`, `90`, `95`, `100`, `105`, `110`, `120` | `--scale-factor`, which sets `--text-scale` |
 | `spacing` | `data-spacing` | `compact`, `comfortable`, `spacious` | `--spacing-xs` through `--spacing-3xl` |
 | `radius` | `data-radius` | `none`, `square`, `small`, `base`, `moderate`, `rounded`, `pill`, `circle` | `--radius-scale` and radius tokens |
 | `container` | `data-container-size` | `small`, `medium`, `large` | `--container-*` |
-| `border` | `data-border` | `none`, `thin`, `base`, `thick`, `moderate` | `--border-width` and `--border-style` |
+| `border` | `data-border` | `none`, `thin`, `base`, `thick`, `moderate` | `--border-width` |
 | `shadow` | `data-shadow` | `none`, `soft`, `medium`, `strong` | `--shadow-level` and [elevation](#elevation--depth) |
 | `blur` | `data-blur` | `none`, `soft`, `medium`, `strong`, `extra`, `huge`, `gigantic` | `--blur-level` |
 | `opacity` | `data-opacity` | `none`, `soft`, `medium`, `strong` | `--opacity-level` |
@@ -1225,7 +1225,7 @@ Use the [UI appearance model](packages/ui/src/theme/model/appearance.ts), [contr
 - Match type, line height, radius and [spacing](#spacing-conversions) to the active scope. Keep deliberate geometry where no token matches. Document exceptions. Use semantic pairs for surfaces and text, and distinct roles for inputs, borders, focus and status.
 - Trace a [recipe](#effects-and-motion-variables) from the component to the active attribute, pseudo-element and computed value. Compare `data-effect-<suffix>` with `--effect-<suffix>` for each relevant [Figma variable](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3168-35248). Confirm that the target actually uses it.
 - Test the 40 intensity inputs separately from the six motion accessibility settings. Verify omitted, zero, explicit and reset values. Omission inherits. `none` selects the undecorated preset. Preserve units and the `"0"` and `"1"` switches. Verify preset fallback without typed CSS `attr()`.
-- Check [elevation](#which-components-need-a-shadow), focus rings, glows and directional panel shadows independently. Inspect clipping and layer order. The legacy `shadow-2xs` has fixed opacity.
+- Check [elevation](#which-components-need-a-shadow), focus rings, glows and directional panel shadows independently. Inspect clipping and layer order.
 
 ### Additional theme values
 
@@ -1235,7 +1235,7 @@ Figma WEB bindings describe the connection to code. Verify the [14 shared recipe
 | --- | --- |
 | Effects / Surfaces | `--floating-glass-*` including highlight and shadow layers, `--button-glow-*`, `--background-pattern-dot-*`, `--background-pattern-grid-spacing`, `--background-pattern-line-width`, `--background-effect-wash-duration`, `--text-gradient-duration`, `--marquee-duration`, `--crossfade-duration` |
 | Effects / Background effect, Background image, Lighting and Mask | `--background-effect-tint`, `--background-effect-tint-soft`, `--background-effect-tint-fade`, `--background-effect-detail`, `--background-image-opacity`, `--background-image-duration`, `--lighting-strength`, `--lighting-falloff`, `--mask-solid`, `--mask-clear` |
-| Motion / Timing scale and Easing preference | `--transition-fast`, `--transition-base`, `--transition-medium`, `--transition-smooth`, `--transition-slow` (150, 200, 300, 400, 500ms), `--easing-standard`, `--easing-emphasized`, `data-ease` and `--ease-in-out` |
+| Motion / Timing scale and Easing preference | `--transition-fast`, `--transition-base`, `--transition-medium`, `--transition-smooth`, `--transition-slow` (150, 200, 300, 400, 500ms), `--easing-standard`, `data-ease` and `--ease-in-out` |
 | Motion / Transition preference and Animation preference | `data-transition`, `--transition-duration`, `--transition-ease`, `--motion-scale` for functional motion. `data-animation`, `--anim-speed`, `--anim-ease`, `--motion-decor` for decoration. The transform scale `--effect-motion-scale` serves a different purpose. |
 
 ### Effects in Figma
@@ -1275,7 +1275,7 @@ pnpm verify:affected
 pnpm --filter storybook-app build-storybook:ui
 ```
 
-`pnpm check:ui-effects` compares components against a [fixed baseline](tools/dev-tools/checks/ui-effects/component-baseline.json). Investigate flags against the owning surface before changing styles.
+`pnpm check:ui-effects` compares components against a [fixed baseline](tools/configs/ui-effects/component-baseline.json). Investigate flags against the owning surface before changing styles.
 
 For the Storybook CLI, run `npx storybook tools test run <story-files>` from `apps/storybook-app`. Include focused states and `AllVariants`. Investigate [effect snapshot flags](packages/ui/tools/design-library.md#refresh-the-effects-audit-for-this-page) against the actual owner. For mapping changes follow [Code Connect QA](packages/ui/docs/storybook.md#code-connect-migration). Record local parsing, variant mappings, remote associations, Storybook links and Dev Mode separately. Never infer publication from a local check.
 
@@ -1415,7 +1415,6 @@ The December review reconciled these roles in Figma and code.
 | Primary, ring, muted text | Violet and Slate light | Step 400 of each ramp. |
 | Muted text, ring | White light | `--clr-gray-400`. |
 | Accent foreground | White dark | `--clr-gray-200`. |
-| Sidebar primary and ring | Emerald, Violet, Slate light and White light ring | Follow `--primary` and `--ring`, which they already duplicated. |
 | Filled danger action | Violet, Emerald, Sand, Slate light | `--button-danger-fill` is `#a82438` with white. `--destructive` is unchanged for error and validation text. |
 | Input | Platform light and dark | Figma matched the source mixes. |
 
@@ -1423,9 +1422,9 @@ These additional changes were recorded in code only at the time.
 
 | Role | Mode | Decision |
 | --- | --- | --- |
-| Primary, ring, muted text, sidebar primary and ring | Aqua, Blue, Cyan, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red and Yellow light | Step 400 of each ramp. |
+| Primary, ring, muted text | Aqua, Blue, Cyan, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red and Yellow light | Step 400 of each ramp. |
 | Filled danger action | The same 12 palettes, light | `#a82438` with white. |
-| Muted text, ring, sidebar ring | Studio light | `--clr-cyan-400`. |
+| Muted text, ring | Studio light | `--clr-cyan-400`. |
 | `--info-foreground` | All | Black, like success and warning (was white, 2.99:1 on `--info`). Figma `info-foreground` (`VariableID:737:8114`) still pointed to white at review. |
 
 ### Effect intensity reconciliation

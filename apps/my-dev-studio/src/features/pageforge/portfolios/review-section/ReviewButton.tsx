@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { useNotification } from "@shared/runtime/notifications";
-import { ReviewState } from "@shared/types/db";
+import { ReviewState } from "@shared/types/portfolio";
 import { Button } from "@shared/ui/button";
 
 import type { ReviewButtonOptions } from "./types";

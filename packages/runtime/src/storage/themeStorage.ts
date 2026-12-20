@@ -3,7 +3,7 @@ import {
   type AppearanceMode,
   appearanceOptions,
   interfaceThemePresets,
-} from "@shared/types/appearance";
+} from "@shared/ui/theme/appearance";
 
 import { accountPreferenceSession } from "./accountPreferenceSession";
 import { localStorageBase, versionedStorage } from "./browserStorage";
@@ -96,7 +96,7 @@ export function themeBootstrapScript(fallback: ThemeMode, accountTheme?: ThemeOv
       defaults[key] = root.getAttribute(attribute);
       root.setAttribute(attribute, alias ?? value);
       if (key === "scale" && Number.isFinite(Number(value))) {
-        root.style.setProperty("--text-scale", String(Number(value) / 100));
+        root.style.setProperty("--scale-factor", String(Number(value) / 100));
       }
     }
     root.dataset.appearanceDefaults = JSON.stringify(defaults);

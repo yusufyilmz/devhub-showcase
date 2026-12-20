@@ -60,7 +60,7 @@ References: [Supabase Google OAuth](https://supabase.com/docs/guides/auth/social
 
 The MyDevStudio login page can show **Continue as local test user** when the app is running in development against **local Supabase**. This signs in through Supabase's normal email/password flow and still runs the standard confirmed-user workspace provisioning and ownership checks. It does not forge a session or make any existing portfolio accessible.
 
-1. Start the full local stack with `pnpm devstudio:db:start:full` and run the local database migrations required by MyDevStudio. If the stack is already running with the default services, stop it first with `pnpm devstudio:db:stop`.
+1. Start the full local stack with `pnpm supabase:start:full` and run the local database migrations required by MyDevStudio. If the stack is already running with the default services, stop it first with `pnpm supabase:stop`.
 2. In the local Supabase Studio Auth users screen (usually `http://127.0.0.1:54323`), create a **confirmed**, disposable test user with an email address and password.
 3. Run `pnpm dev:setup --supabase` from the repository root to create `apps/my-dev-studio/.env.development.local` with the local public key. Existing files are preserved; edit them manually when necessary. Set:
 

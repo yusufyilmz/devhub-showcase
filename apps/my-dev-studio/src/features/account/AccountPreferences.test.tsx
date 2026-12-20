@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { accountPreferenceSession, companionStorage } from "@shared/runtime/storage";
 import { useThemeStore } from "@shared/runtime/user";
-import { effectOptions } from "@shared/types/appearance";
+import { effectOptions } from "@shared/ui/theme/appearance";
 
 import { AccountPreferences } from "@/features/account/AccountPreferences";
 import { readAccountPreferencesAction } from "@/features/account/preferences/account-preferences-action";

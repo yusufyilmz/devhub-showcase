@@ -1,75 +1,54 @@
-# Feature implementation plan
+# Plan template
 
-This file is the canonical **template** for new plans under `.agents/plans/YYYY-MM-DD-feature-slug.md`. Adapt sections to the feature, but retain the **final execution checklist** and stable task identifiers. Replace example content with verified repository details.
+Copy the block into `.agents/plans/YYYY-MM-DD-short-slug.md`. Drop sections that do not apply, except the checklist. Replace every example with verified repository details.
 
-**Goal:** A one-sentence user-observable result.
+```md
+# <Feature> plan
 
-**Status:** Proposed. No implementation or verification has run.
+**Goal:** One sentence describing the result a user can observe.
 
-**Scope:** Exact behavior in scope and explicitly out of scope.
+**Status:** Proposed. Nothing has been implemented or verified.
 
-**Repository context:** Current commit or branch; affected app and package paths; read the relevant catalog and skill.
+**Scope:** What is included, and what is explicitly left out.
 
-## Architecture and boundaries
+**Starting point:** Branch or commit, owning app and packages, and the source, tests and tables already read. Mark anything you could not confirm as unknown.
 
-Describe request flow, ownership and storage, validation, UI/service/package placement, and rollback or migration boundaries. Document trade-offs and any decisions still open.
+## Design
 
-## Evidence and prerequisites
+Request flow, ownership, storage, validation and where the code goes. Note trade-offs and open decisions.
 
-Identify existing tests, APIs, tables, configuration and permissions that were read. Note missing prerequisites as unknown rather than guessing.
+## Steps
 
-## Implementation steps
+### Step 1: <Contract and tests>
 
-### Step 1: Contract and tests
+**Paths:** Exact files to add or change.
 
-**Paths:** Exact files to modify or add.
+**Work:** The failing test to write, the smallest change that passes it and the checks to repeat.
 
-**Procedure:**
+**Accept when:** Named tests pass and the described behavior is visible.
 
-1. Write a test covering the requested behavior and one important failure case.
-2. Execute the narrow test and record the actual failure.
-3. Implement the smallest change satisfying that test.
-4. Re-run the test, then the relevant package checks.
-5. Review security, accessibility and workspace ownership, and commit the change when requested.
+## Verification
 
-**Acceptance:** Observable behavior and named tests pass; no unintended changes.
-
-### Step 2: Integration
-
-**Paths:** Exact integration files.
-
-**Procedure:** Trace and adapt the actual entry point, domain logic and UI boundary. Check multiuser isolation and existing compatibility. Add a meaningful integration or browser test.
-
-**Acceptance:** Feature works in the targeted environment with documented evidence.
-
-## Verification matrix
-
-| Check | Command or procedure | Required result | Actual evidence |
-| --- | --- | --- | --- |
-| Targeted unit tests | `pnpm exec vitest run --project <workspace-name> <test-file>` | Pass | Not run |
-| Repository checks | `pnpm check:project` | Pass | Not run |
-| Unit suite | `pnpm test` | Pass | Not run |
-| Browser (when applicable) | `pnpm test:e2e:studio` | Pass | Not run |
-| Manual guide (when applicable) | `docs/testing/manual-testing.md#<feature-section>` | Reviewed | Not run |
-
-Do not mark verification as passed from source inspection. Distinguish CI, local, fixture, staging and production evidence.
+| Check | Command or procedure | Result |
+| --- | --- | --- |
+| Targeted tests | `pnpm exec vitest run --project <workspace-name> <test-file>` | Not run |
+| Static, security and affected checks | `pnpm verify` | Not run |
+| Browser flow, when affected | `pnpm test:e2e:studio` | Not run |
+| Manual guide, for features | The feature's section in `docs/testing/manual-testing.md` | Not run |
 
 ## Risk and rollback
 
-Describe user/data risk, rollout prerequisites, feature flag or rollback mechanism, and actions that require explicit approval (for example destructive migrations, production changes or merging).
+User and data risks, how to undo the change, and steps that need explicit approval such as migrations, production changes or merging.
 
 ## Execution checklist
 
-- [ ] **P1.1** Confirm repository paths, contracts and acceptance cases.
-- [ ] **P1.2** Write and run failing targeted tests; capture the failure.
-- [ ] **P1.3** Implement the smallest change and pass the targeted tests.
-- [ ] **P1.4** Add integration/error/permission coverage and pass required checks.
-- [ ] **P1.5** Update docs, run applicable CI and manual verification, and review the diff.
-- [ ] **P1.6** Confirm rollout gates or explicitly document remaining blockers.
+- [ ] **P1.1** Write the failing test for <behavior> and record the failure.
+- [ ] **P1.2** Make the smallest change that passes it.
+- [ ] **P2.1** Cover errors, permissions and older saved data.
+- [ ] **P3.1** Update the docs and manual guide, then run the verification table.
 
 ## Completion evidence
 
 | Task | Verified evidence |
 | ---- | ----------------- |
-
-The implementation agent appends a row only after completion is demonstrated. Keep incomplete tasks unchecked, even when code has been written.
+```

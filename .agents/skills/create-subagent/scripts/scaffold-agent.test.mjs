@@ -13,7 +13,7 @@ const options = [
   "--mission",
   "Find concrete tenant isolation regressions and return evidence.",
   "--scope",
-  "apps/my-dev-studio/services/admin",
+  "apps/my-dev-studio/src/features/auth",
 ];
 
 function run(root, ...args) {
@@ -28,7 +28,7 @@ describe("scaffold-agent", () => {
     const root = mkdtempSync(path.join(os.tmpdir(), "create-subagent-"));
     try {
       assert.equal(run(root, "access-reviewer", ...options).status, 0);
-      const file = path.join(root, ".claude/agents/access-reviewer.md");
+      const file = path.join(root, ".agents/agents/access-reviewer.md");
       const original = readFileSync(file, "utf8");
       assert.match(original, /^---\nname: access-reviewer/m);
       assert.match(original, /tools: Read, Grep, Glob\n/);
@@ -47,8 +47,20 @@ describe("scaffold-agent", () => {
         run(root, "focused-implementer", ...options, "--mode", "implementation").status,
         0,
       );
-      const file = readFileSync(path.join(root, ".claude/agents/focused-implementer.md"), "utf8");
+      const file = readFileSync(path.join(root, ".agents/agents/focused-implementer.md"), "utf8");
       assert.match(file, /tools: Read, Grep, Glob, Edit, Write, Bash/);
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
+  });
+
+  it("accepts a folder scope with a trailing slash", () => {
+    const root = mkdtempSync(path.join(os.tmpdir(), "create-subagent-"));
+    try {
+      const scoped = [...options.slice(0, -1), "packages/lib/"];
+      assert.equal(run(root, "lib-reviewer", ...scoped).status, 0);
+      const file = readFileSync(path.join(root, ".agents/agents/lib-reviewer.md"), "utf8");
+      assert.match(file, /\*\*Scope:\*\* packages\/lib\n/);
     } finally {
       rmSync(root, { force: true, recursive: true });
     }

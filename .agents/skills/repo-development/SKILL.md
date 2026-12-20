@@ -3,7 +3,6 @@ name: repo-development
 description: Use when implementing or debugging MyDevStudio features across
   routes, auth, services, client state, assistant, CVs, translations, config,
   Trello or utilities, including changes that span packages.
-disable-model-invocation: true
 ---
 
 # Develop MyDevStudio
@@ -27,6 +26,6 @@ For stored fields, start with [compatibility](references/persisted-fields.md). O
 | Trello boards, cards or API                                | [Trello](workflows/trello.md)       |
 | Generic helpers or logging                                 | [Utils](workflows/utils.md)         |
 
-Use the [skill map](../../../AGENTS.md#package-and-app-skills) for UI, Storybook, sections and design. See the [development workflow](../repo-setup/references/workflow.md) for setup and commands.
+Use the [skill map](../../../AGENTS.md#package-and-app-skills) for UI, Storybook, sections and design. Use [repo-workflow](../repo-workflow/SKILL.md) for setup, commands and failing checks.
 
 Use fictional fixtures and stub providers. Run focused tests, affected typechecks and the [verification gates](../../../AGENTS.md#verification-gates). Report results and gaps.

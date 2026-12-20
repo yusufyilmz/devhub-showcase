@@ -3,7 +3,6 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export type Application = "studio" | "fitness";
 const sharedFiles = new Set([
   "package.json",
   "pnpm-lock.yaml",
@@ -18,7 +17,6 @@ const sharedFiles = new Set([
 ]);
 export function classifyChanges(paths: readonly string[]) {
   let studio = false;
-  const fitness = false;
   for (const path of paths) {
     const shared =
       path.startsWith("packages/") ||
@@ -29,7 +27,7 @@ export function classifyChanges(paths: readonly string[]) {
       /^tsconfig[^/]*\.json$/.test(path);
     studio ||= shared || path.startsWith("apps/my-dev-studio/");
   }
-  return { fitness, studio };
+  return { studio };
 }
 function git(cwd: string, args: string[]) {
   return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -62,12 +60,11 @@ export function deploymentSelection(
 ) {
   if (eventName === "workflow_dispatch") {
     const app = event.inputs?.application ?? "all";
-    if (!["all", "studio", "fitness"].includes(app)) throw new Error("Unknown application.");
-    return { fitness: app !== "studio", reason: "manual selection", studio: app !== "fitness" };
+    if (app !== "all" && app !== "studio") throw new Error("Unknown application.");
+    return { reason: "manual selection", studio: true };
   }
   const base = event.pull_request?.base.sha ?? event.before;
-  if (!base || /^0+$/.test(base))
-    return { fitness: true, reason: "initial push; both apps", studio: true };
+  if (!base || /^0+$/.test(base)) return { reason: "initial push", studio: true };
   try {
     return {
       ...classifyChanges(
@@ -76,17 +73,15 @@ export function deploymentSelection(
       reason: "changed paths",
     };
   } catch {
-    // An unavailable pre-force-push commit must never make a changed app disappear.
-    return { fitness: true, reason: "comparison unavailable; both apps", studio: true };
+    // Missing history must never suppress a Studio release.
+    return { reason: "comparison unavailable", studio: true };
   }
 }
 export function currentDeployment(cwd: string, application: string, head: string) {
-  if (application !== "studio" && application !== "fitness")
-    throw new Error("Unknown application.");
+  if (application !== "studio") throw new Error("Unknown application.");
   const main = git(cwd, ["rev-parse", "origin/main"]).trim();
-  // Per-app deployment concurrency plus this check prevents an older, slower CI
-  // run from rolling back a newer release. Changes to the other app do not skip it.
-  return !classifyChanges(changedPaths(cwd, head, main))[application];
+  // Skip older releases only when a later push affects Studio.
+  return !classifyChanges(changedPaths(cwd, head, main)).studio;
 }
 function output(values: Record<string, boolean | string>) {
   if (process.env.GITHUB_OUTPUT)
@@ -121,7 +116,7 @@ function main() {
   if (process.env.GITHUB_STEP_SUMMARY)
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      `### Deployment selection\n\nStudio: **${selection.studio}** · Fitness: **${selection.fitness}**\n\n${selection.reason}.\n`,
+      `### Deployment selection\n\nStudio: **${selection.studio}**\n\n${selection.reason}.\n`,
     );
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

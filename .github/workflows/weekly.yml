@@ -39,11 +39,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # - name: Unused files
-      #   id: unused_files
-      #   continue-on-error: true
-      #   run: pnpm check:unused:files
-
       - name: Unused dependencies
         id: unused_deps
         continue-on-error: true
@@ -97,7 +92,6 @@ jobs:
         id: findings
         if: always()
         env:
-          UNUSED_FILES: ${{ steps.unused_files.outcome }}
           UNUSED_DEPS: ${{ steps.unused_deps.outcome }}
           UNUSED_CODE: ${{ steps.unused_code.outcome }}
           UNUSED_NAMESPACES: ${{ steps.unused_namespaces.outcome }}
@@ -108,21 +102,22 @@ jobs:
           SECURITY_PROD: ${{ steps.security_prod.outcome }}
           COVERAGE: ${{ steps.coverage.outcome }}
         run: |
+          failed=0
           {
             echo 'summary<<END_SUMMARY'
             echo '| Check | Result |'
             echo '| --- | --- |'
             for name in UNUSED_DEPS UNUSED_CODE UNUSED_NAMESPACES DUPLICATES DEPCHECK DEPCHECK_WORKSPACES UI_CATALOG SECURITY_PROD COVERAGE; do
-              if [ "${!name}" = success ]; then echo "| $name | ✅ passed |"; else echo "| $name | ❌ ${!name:-did not run} |"; fi
+              if [ "${!name}" = success ]; then
+                echo "| $name | ✅ passed |"
+              else
+                echo "| $name | ❌ ${!name:-did not run} |"
+                failed=1
+              fi
             done
             echo 'END_SUMMARY'
           } >> "$GITHUB_OUTPUT"
-          for result in "$UNUSED_FILES" "$UNUSED_DEPS" "$UNUSED_CODE" "$UNUSED_NAMESPACES" "$DUPLICATES" "$DEPCHECK" "$DEPCHECK_WORKSPACES" "$UI_CATALOG" "$SECURITY_PROD" "$COVERAGE"; do
-            if [ "$result" != "success" ]; then
-              echo "One or more health checks failed"
-              exit 1
-            fi
-          done
+          exit "$failed"
 
   e2e:
     # Studio browser tests are switched off for now. Restore with

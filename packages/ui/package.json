@@ -215,10 +215,6 @@
     "./sidebar": "./src/navigation/sidebar/index.ts",
     "./sidebar-nav-row": "./src/navigation/sidebar/SidebarNavRow.tsx",
     "./sidebar-navigation-list": "./src/navigation/sidebar/SidebarNavigationList.tsx",
-    "./sidebar.css": {
-      "types": "./src/styles/foundation.css.d.ts",
-      "default": "./src/styles/foundation/sidebar.css"
-    },
     "./site-preview": "./src/displays/site-preview/index.ts",
     "./site-login": "./src/forms/site-login/index.ts",
     "./site-login.css": "./src/forms/site-login/auth-login.css",
@@ -239,6 +235,7 @@
     "./team-switcher": "./src/navigation/sidebar/TeamSwitcher.tsx",
     "./text-field": "./src/forms/text-field/index.ts",
     "./textarea": "./src/forms/textarea/index.ts",
+    "./theme/appearance": "./src/theme/model/appearance.ts",
     "./theme/context": "./src/navigation/theme-toggle/theme-context.ts",
     "./theme-choices": "./src/theme/theme-choices/index.ts",
     "./theme-customizer": "./src/theme/theme-customizer/index.ts",
@@ -280,6 +277,7 @@
     "!src/**/*.md"
   ],
   "scripts": {
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
     "generate:portfolio-tokens": "node scripts/generate-portfolio-tokens.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"

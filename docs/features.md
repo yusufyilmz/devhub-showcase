@@ -76,6 +76,8 @@ Themes work with all six layouts in light/dark mode. Appearance thumbnails and p
 
 Existing documents default to Engineer, Studio, English and Classic where settings are absent. A new user's first layout selection suggests a CV format; later layout changes preserve their chosen CV format. Layout and theme changes do not publish, change usernames or replace profile content.
 
+A curated profession preset changes only the portfolio type, section display and order. It keeps content, private projects, hidden sections, item selection, custom sections, theme and CV settings. The ATS-friendly formats use one selectable text column with visible URLs and clear headings. Applicant tracking systems differ, so compatibility is not guaranteed.
+
 Names, biographies, project descriptions, skills, and qualifications stay as entered. The English and Turkish platform catalogs supply interface text on localized surfaces, including the homepage at `/` and `/tr`. Portfolio and PDF language choices are saved independently and also offer Spanish. Follow the [interface-text convention](conventions.md#interface-text) when adding product text to a page.
 
 Project covers use validated public image URLs loaded by the visitor's browser with no referrer. Missing images have a usable placeholder. The app/PDF renderer does not fetch arbitrary remote project images.
