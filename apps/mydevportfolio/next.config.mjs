@@ -10,7 +10,6 @@ const config = {
     "@internal/pageforge",
     "@internal/runtime",
     "@internal/types",
-    "@internal/utils",
     "@mydevstudio/services",
     "@mydevstudio/ui",
   ],

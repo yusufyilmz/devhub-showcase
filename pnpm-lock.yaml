@@ -762,9 +762,6 @@ importers:
       '@internal/types':
         specifier: workspace:*
         version: link:../../packages/types
-      '@internal/utils':
-        specifier: workspace:*
-        version: link:../../packages/utils
       '@mydevstudio/services':
         specifier: workspace:*
         version: link:../../public-packages/services
@@ -796,9 +793,6 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
-      '@internal/test':
-        specifier: workspace:*
-        version: link:../../packages/test
       '@mydevstudio/devtools':
         specifier: workspace:*
         version: link:../../public-packages/devtools

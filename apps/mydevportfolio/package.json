@@ -5,6 +5,7 @@
   "scripts": {
     "build": "next build",
     "build:e2e": "node uitests/build-fixture-app.mjs",
+    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
     "dev": "next dev --hostname=127.0.0.1 --port=3002",
     "lint": "biome lint .",
     "start": "next start --port=3002",
@@ -21,7 +22,6 @@
     "@internal/pageforge": "workspace:*",
     "@internal/runtime": "workspace:*",
     "@internal/types": "workspace:*",
-    "@internal/utils": "workspace:*",
     "@mydevstudio/services": "workspace:*",
     "@mydevstudio/ui": "workspace:*",
     "@supabase/ssr": "catalog:",
@@ -34,7 +34,6 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@internal/test": "workspace:*",
     "@mydevstudio/devtools": "workspace:*",
     "@playwright/test": "catalog:",
     "@storybook/react-vite": "catalog:",
