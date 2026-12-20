@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
 
 import { test } from "../../support/fixture-owners";
-import { allowFixturePages } from "../../support/pageforge-audience";
+import { allowFixturePages, attachReleaseEvidence } from "../../support/pageforge-audience";
 
 async function checkPublishedLayout(page: Page) {
   const title = page.getByRole("heading", { level: 1 });
@@ -132,7 +132,7 @@ test("moves a section, combines columns and publishes a readable full-width hero
   await checkPublishedLayout(page);
 });
 
-async function checkProfileRail(page: Page) {
+async function checkProfileRail(page: Page, stage: "preview" | "release") {
   const rows = page.locator("[data-page-width]");
   const profile = page.locator("[data-pinned-column]");
   await expect(rows).toHaveCount(3);
@@ -144,12 +144,20 @@ async function checkProfileRail(page: Page) {
   await expect(rows.nth(1)).toContainText("Selected work");
   await expect(rows.last()).toContainText("Let’s work together.");
   await page.evaluate(() => document.fonts.ready);
-  for (const width of [320, 390, 768, 1440]) {
-    await page.setViewportSize({ height: 800, width });
+  // A 1440 × 800 window at 200% browser zoom has a 720 × 400 CSS viewport.
+  const captureWidth = test.info().project.name.startsWith("mobile") ? 390 : 1440;
+  for (const width of [320, 390, 720, 768, 1440]) {
+    await page.setViewportSize({ height: width === 720 ? 400 : 800, width });
     await expect(profile).toHaveCSS("position", width < 768 ? "static" : "sticky");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
+    if (width === captureWidth) {
+      await test.info().attach(`Profile ${stage} at ${width}px`, {
+        body: await page.screenshot({ animations: "disabled", fullPage: true }),
+        contentType: "image/png",
+      });
+    }
   }
   const top = () => profile.evaluate((rail) => rail.getBoundingClientRect().top);
   // scrollIntoView respects the document's scroll-padding and can stop before the rail pins.
@@ -179,12 +187,13 @@ async function checkProfileRail(page: Page) {
 }
 
 test("pins the cover profile beside work, releases it before contact and keeps later edits private", async ({
+  browser,
   page,
   seedOwner,
   request,
 }) => {
   test.setTimeout(100_000);
-  await seedOwner("pageforge");
+  const owner = await seedOwner("pageforge");
   await page.emulateMedia({ reducedMotion: "reduce" });
   const button = (name: string) => page.getByRole("button", { exact: true, name });
   const choose = async (label: string, value: string) => {
@@ -236,7 +245,7 @@ test("pins the cover profile beside work, releases it before contact and keeps l
   await page.reload();
   await expect(resize).toHaveAttribute("aria-valuenow", "45");
   await page.goto(`${editor}/preview`);
-  await checkProfileRail(page);
+  await checkProfileRail(page, "preview");
   expect((await request.get(`/${handle}`)).status()).toBe(404);
 
   await page.goto(editor);
@@ -244,8 +253,17 @@ test("pins the cover profile beside work, releases it before contact and keeps l
   await allowFixturePages(page);
   await button("Publish reviewed draft").click();
   await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
-  await page.goto(`/${handle}`);
-  await checkProfileRail(page);
+  const [, siteId, pageId] =
+    new URL(editor).pathname.match(/sites\/([^/]+)\/pages\/([^/]+)$/) ?? [];
+  if (!siteId || !pageId) throw new Error("Missing fixture identifiers");
+  await attachReleaseEvidence(request, owner, siteId, pageId);
+  const guest = await browser.newPage({ reducedMotion: "reduce" });
+  try {
+    await guest.goto(new URL(`/${handle}`, editor).href);
+    await checkProfileRail(guest, "release");
+  } finally {
+    await guest.close();
+  }
 
   await page.goto(editor);
   await button("Outline").click();

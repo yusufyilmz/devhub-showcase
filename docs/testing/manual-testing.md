@@ -2742,6 +2742,24 @@ For the next checks, use a separate published fixture with a public homepage, a 
 | 49 | [Collections](http://localhost:3001/studio/sites/10000000-0000-4000-8000-000000000001/collections) | `/studio/sites/:siteId/collections` | Choose **New collection** → **Save collection**, then **New entry**. Set **Release status**, **Save entry** and publish the reviewed draft. Edit or withdraw the entry, save and use **Open live entry** before publishing again. | The list distinguishes draft changes and removals from the live version. Visitors see the earlier entry until publication. Excluded collections and unreleased entries have no public links. | **Not run** |
 | 50 | [Import a site](http://localhost:3001/studio/sites/import) | `/studio/sites/import` | Under **PageForge file**, supply a fictional export in **JSON file** and choose **Review file**. Expand **Review content and links**. Check the warnings. Select **Copy the reviewed content into a new private draft** → **Create reviewed draft**. Retry a malformed file and a stale review. | Review alone creates nothing. A valid import makes an independent private site. Its copied images require approval. Invalid or stale input leaves the source and destination unchanged. | **Not run** |
 
+### Reference pages and release evidence
+
+Use the [browser prerequisites](../testing.md#browser-environment). Run the [sticky profile](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/grouped-layout.spec.ts) and [media portfolio and showroom](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/reference-pages.spec.ts) together.
+
+```sh
+pnpm --filter my-dev-studio exec playwright test grouped-layout.spec.ts reference-pages.spec.ts --project=desktop-chromium --project=mobile-chromium
+```
+
+Open the HTML report and compare each saved preview with its anonymous release. **Published fixture** records the generated site and page IDs, handle, draft revisions and active release number for that run. Use the same page ID across save, reload and publication. Recreating the fixture generates new IDs.
+
+| Page | How the draft starts | What to compare |
+| --- | --- | --- |
+| About | Choose Cover, add Hero and Profile, then place Work beside Profile and add Contact below. | The profile sticks beside Work, releases before Contact and stacks on narrow screens. A later unpin stays private. Compare 320, 390, 768 and 1440 px. The 720 × 400 reflow check simulates the available space at 200% zoom. Actual browser zoom still needs a manual check. |
+| Media portfolio | Accept a deterministic proposal using the AI layout schema. Replace its hero through the section editor commands. | The revised heading remains visible. Reduced motion shows the still. After a failed video request the poster remains available. This fixture uses no live model. |
+| Showroom | Start with a cover and a catalog grid. Save a customized section as Lights, read it back and insert an independent copy. | Both grids keep their products. Only Studio favourites uses the larger gap. |
+
+The site owns navigation, the default theme, header and footer. A page may override its layout, theme and header presentation. Check the source and a sibling after changing a copy. Transfers create new destination IDs, remap internal links and require fresh media approval. They carry no publication permissions.
+
 For repeatable fixture coverage see [starting layouts](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/starting-layout.spec.ts), [recovery and owner access](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/blank-site.spec.ts), [address conflicts](../../apps/my-dev-studio/uitests/e2e/studio/pageforge/handle-paths.spec.ts) and [database publication checks](../../apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts).
 
 ---

@@ -6,13 +6,11 @@ import { describe, expect, it } from "vitest";
 
 import { PGlite } from "@electric-sql/pglite";
 
-import { createStartingLayout, pageEditor } from "@internal/pageforge/pages";
-import { reviewPageLayout } from "@internal/pageforge/pages/assistant";
+import { createStartingLayout } from "@internal/pageforge/pages";
 import { PageDocument } from "@internal/pageforge/preview";
 import {
   acceptSectionProposal,
   applySectionCommands,
-  copySection,
   createHistory,
   createSectionCatalog,
   createSectionPreset,
@@ -37,6 +35,12 @@ import {
   pageForgeReviewSchema,
   pageForgeSettingsSchema,
 } from "@internal/types/page";
+
+import {
+  editCatalogCopy,
+  mediaPortfolio,
+  showroom,
+} from "../../uitests/e2e/support/pageforge-references";
 
 const owner = "10000000-0000-4000-8000-000000000001";
 const other = "10000000-0000-4000-8000-000000000002";
@@ -1485,24 +1489,6 @@ function presetFixtures() {
   });
 }
 
-function editCatalogCopy(source: PageForgeSectionDraft, title: string) {
-  const copy = copySection(source, () => crypto.randomUUID());
-  const commands: SectionCommand[] = [
-    { fields: { header: { enabled: true, title } }, type: "set" },
-  ];
-  const first = copy.document.content[0];
-  if (first?.kind === "group" && first.children[1])
-    commands.push({ id: first.children[1].id, index: 0, parentId: first.id, type: "move" });
-  else if (first && (first.kind === "links" || first.kind === "faq") && first.items[1])
-    commands.push({ id: first.items[1].id, index: 0, type: "move-item" });
-  else if (first?.kind === "gallery" && first.images[1])
-    commands.push({ id: first.images[1].id, index: 0, type: "move-item" });
-  else if (copy.document.content[1])
-    commands.push({ id: copy.document.content[1].id, index: 0, parentId: null, type: "move" });
-  const edited = applySectionCommands(copy, commands);
-  return readSection(serializeSection(edited));
-}
-
 function renderPresets(
   snapshot: { assets: string[]; collections?: unknown; content: unknown; settings: unknown },
   ownerPreview = false,
@@ -1588,56 +1574,19 @@ function mixedDesign(title: string, terrace: string) {
   };
 }
 
-function mediaPortfolio() {
-  const { after } = reviewPageLayout(
-    { document: { groups: [], schemaVersion: 2, title: "Media portfolio" }, sections: [] },
-    undefined,
-    {
-      kind: "page-create",
-      layout: "cover",
-      missingFacts: [],
-      sections: ["Hero", "Work", "Contact"],
-      summary: "Introduce the work with a cover.",
-    },
-  );
-  const design = structuredClone(after);
-  const video = createSectionCatalog([]).find((entry) => entry.kind === "Video hero")!.draft!;
-  // Replace only the hero after accepting a reviewed layout. All placements stay intact.
-  pageEditor.updateSection(design, {
-    ...editCatalogCopy(video, "New perspectives"),
-    id: design.sections[0]!.id,
+function savedShowroom(db: PGlite) {
+  return showroom(async (preset) => {
+    await db.query("select public.pageforge_save_builder_record($1,$2,0,null,$3)", [
+      site,
+      id(94),
+      preset,
+    ]);
+    const { rows } = await db.query<{ saved: unknown }>(
+      "select public.pageforge_read_builder_record($1,$2,'section-template') as saved",
+      [site, id(94)],
+    );
+    return rows[0]?.saved;
   });
-  return design;
-}
-
-async function showroom(db: PGlite) {
-  const { design } = createStartingLayout("Showroom", { layout: "cover", sections: ["Hero"] });
-  const products = createSectionCatalog([]).find((entry) => entry.kind === "Filtered shop grid")!
-    .draft!;
-  const selected = editCatalogCopy(products, "Studio favourites");
-  const preset = { kind: "section-template", name: "Lights", schemaVersion: 1, section: selected };
-  await db.query("select public.pageforge_save_builder_record($1,$2,0,null,$3)", [
-    site,
-    id(94),
-    preset,
-  ]);
-  const { rows } = await db.query<{ saved: unknown }>(
-    "select public.pageforge_read_builder_record($1,$2,'section-template') as saved",
-    [site, id(94)],
-  );
-  const { record } = pageForgeBuilderSnapshotSchema.parse(rows[0]?.saved);
-  if (record.kind !== "section-template") throw new Error("Missing saved products");
-  const copy = copySection(record.section, () => crypto.randomUUID());
-  const grid = copy.document.content[0];
-  if (grid?.kind !== "group") throw new Error("Missing product grid");
-  grid.gap = 32;
-  pageEditor.insertPageSection(design, products, {
-    rowId: design.document.groups[1]!.id,
-    side: "inside",
-    slotId: design.document.groups[1]!.slots[0]!.id,
-  });
-  pageEditor.insertPageSection(design, copy);
-  return design;
 }
 
 describe("Reviewed grouped releases", () => {
@@ -1647,7 +1596,7 @@ describe("Reviewed grouped releases", () => {
       const db = new PGlite();
       try {
         const { save, readDraft, reviewDraft, change, guest } = await releaseActions(db);
-        const design = name === "Showroom" ? await showroom(db) : mediaPortfolio();
+        const design = name === "Showroom" ? await savedShowroom(db) : mediaPortfolio();
         const record = pageForgeBuilderRecordSchema.parse({ ...draft, page: design });
         await save(0, record);
         const saved = await readDraft();
