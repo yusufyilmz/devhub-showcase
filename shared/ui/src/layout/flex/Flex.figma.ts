@@ -4,6 +4,8 @@
 
 import figma from "figma";
 
+import { buttonSlot } from "../../actions/button/ButtonSlot.figma.helpers";
+
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 const direction = instance.getEnum("direction", { column: "column", row: "row" });
@@ -16,7 +18,7 @@ const gap = instance.getEnum("gap", {
   xs: "xs",
 });
 const wrap = instance.getEnum("wrap", { false: "false", true: "true" });
-const content = instance.getSlot("Content");
+const content = buttonSlot(instance, "Content");
 
 export default {
   example: figma.code`<Flex${renderProp("direction", direction)}${renderProp("gap", gap)}${renderProp("wrap", wrap === "true" || undefined)}>${content}</Flex>`,

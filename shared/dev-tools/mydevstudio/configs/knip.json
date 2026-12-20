@@ -3,7 +3,6 @@
   "ignoreBinaries": ["supabase"],
   "ignoreFiles": [
     "packages/trello/**",
-    "shared/ui/src/**/*.figma.ts",
     "packages/utils/**",
     "**/.storybook/**",
     "**/scripts/**",
@@ -26,7 +25,13 @@
   "tags": ["-lintignore"],
   "workspaces": {
     ".": {
-      "ignoreDependencies": ["dependency-cruiser", "jscpd", "markdownlint-cli2-formatter-pretty"]
+      "ignoreDependencies": [
+        "@figma/code-connect",
+        "depcheck",
+        "dependency-cruiser",
+        "jscpd",
+        "markdownlint-cli2-formatter-pretty"
+      ]
     },
     "apps/*": {
       "includeEntryExports": true
@@ -59,6 +64,10 @@
         "mydevstudio/generators/cv.ts"
       ],
       "includeEntryExports": true
+    },
+    "shared/ui": {
+      "entry": ["src/**/*.figma.ts", "src/**/*.figma.batch.ts"],
+      "ignoreDependencies": ["figma"]
     }
   }
 }

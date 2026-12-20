@@ -10,7 +10,7 @@ const text = instance.getString("Text");
 const { renderProp } = figma.helpers.react;
 
 export default {
-  example: figma.code`<Typography${renderProp("variant", variant)}>{${JSON.stringify(text)}}</Typography>`,
+  example: figma.code`<Typography${renderProp("variant", typeof variant === "string" ? variant : undefined)}>{${JSON.stringify(text)}}</Typography>`,
   id: "mydevstudio-typography",
   imports: ['import { Typography } from "@mydevstudio/ui/typography";'],
 };

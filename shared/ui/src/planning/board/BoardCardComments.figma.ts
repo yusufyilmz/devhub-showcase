@@ -6,12 +6,13 @@ import figma from "figma";
 
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
-const state = instance.getEnum("state", {
-  empty: "empty",
-  error: "error",
-  loading: "loading",
-  ready: "ready",
-});
+const state =
+  instance.getEnum("state", {
+    empty: "empty",
+    error: "error",
+    loading: "loading",
+    ready: "ready",
+  } as const) ?? "ready";
 
 const actions = {
   empty: figma.code` onSubmit={onSubmit}`,

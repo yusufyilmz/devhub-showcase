@@ -4,6 +4,10 @@
 
 import figma from "figma";
 
+import { withTemplate } from "../../utils/nested-example.figma.helpers";
+import { renderLayers, slotLayers } from "../../utils/slot.figma.helpers";
+import { quickLinkTemplate } from "./QuickLinkItem.figma.helpers";
+
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 const layout = instance.getEnum("layout", {
@@ -13,7 +17,7 @@ const layout = instance.getEnum("layout", {
 });
 
 export default {
-  example: figma.code`<QuickLinks${renderProp("layout", layout)} aria-label="Quick links">${instance.getSlot("Links")}</QuickLinks>`,
+  example: figma.code`<QuickLinks${renderProp("layout", layout)} aria-label="Quick links">${renderLayers(slotLayers(instance, "Links"), withTemplate(quickLinkTemplate))}</QuickLinks>`,
   id: "mydevstudio-v2-quick-links",
   imports: ['import { QuickLinks } from "@mydevstudio/ui/quick-links";'],
   metadata: { nestable: true },

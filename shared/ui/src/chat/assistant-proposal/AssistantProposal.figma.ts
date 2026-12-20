@@ -4,6 +4,8 @@
 
 import figma from "figma";
 
+import { renderLayers, slotLayers } from "../../utils/slot.figma.helpers";
+
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 const layout = instance.getEnum("Layout", {
@@ -19,7 +21,7 @@ const facts = instance.getBoolean("Show facts")
   : undefined;
 const copy =
   layout === "review-content"
-    ? figma.code` reviewContent={<>${instance.getSlot("Review content")}</>}`
+    ? figma.code` reviewContent={<>${renderLayers(slotLayers(instance, "Review content"))}</>}`
     : figma.code`${renderProp("currentLabel", instance.getString("Current label"))}${renderProp("currentCopy", instance.getString("Current copy"))}${renderProp("suggestedLabel", instance.getString("Suggested label"))}${renderProp("suggestedCopy", instance.getString("Proposed copy"))}`;
 const apply = instance.getBoolean("Show apply") ? " onApply={apply}" : undefined;
 const edit = instance.getBoolean("Show edit") ? " onEdit={edit}" : undefined;

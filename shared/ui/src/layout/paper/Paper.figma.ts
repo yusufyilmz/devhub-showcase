@@ -4,6 +4,8 @@
 
 import figma from "figma";
 
+import { renderLayers, slotLayers } from "../../utils/slot.figma.helpers";
+
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 const borderRadius = instance.getEnum("borderRadius", { lg: "lg", xl: "xl" });
@@ -16,7 +18,7 @@ const highlight = instance.getEnum("highlight", { false: "false", true: "true" }
 const showTitle = instance.getBoolean("Show title");
 const showAccent = instance.getBoolean("Show accent");
 const title = instance.getString("Title");
-const content = instance.getSlot("Content");
+const content = renderLayers(slotLayers(instance, "Content"));
 
 export default {
   example: figma.code`<Paper${renderProp("borderRadius", borderRadius)}${renderProp("enhancedSurface", surface === "enhanced" || undefined)}${renderProp("glass", surface === "glass" || undefined)}${renderProp("highlight", highlight === "true" || undefined)}${renderProp("showTitle", showTitle)}${renderProp("showAccent", showAccent)}${renderProp("title", title)}>${content}</Paper>`,

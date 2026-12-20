@@ -4,7 +4,9 @@
 
 import figma from "figma";
 
-const items = figma.selectedInstance.getSlot("Items");
+import { buttonSlot } from "../button/ButtonSlot.figma.helpers";
+
+const items = buttonSlot(figma.selectedInstance, "Items");
 
 export default {
   example: figma.code`<Toolbar>${items}</Toolbar>`,

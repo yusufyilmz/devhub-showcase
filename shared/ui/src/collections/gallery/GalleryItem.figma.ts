@@ -4,18 +4,9 @@
 
 import figma from "figma";
 
-const instance = figma.selectedInstance;
-const { renderProp } = figma.helpers.react;
-const size = instance.getEnum("Size", {
-  Feature: "feature",
-  Phone: "phone",
-  Tile: "tile",
-  Wide: "wide",
-});
+import { galleryItemTemplate } from "./GalleryItem.figma.helpers";
 
 export default {
-  example: figma.code`<GalleryItem${renderProp("size", size)}${renderProp("index", instance.getString("Index"))} title={${JSON.stringify(instance.getString("Title"))}}>{/* media */}</GalleryItem>`,
-  id: "mydevstudio-v2-gallery-item",
-  imports: ['import { GalleryItem } from "@mydevstudio/ui/gallery";'],
-  metadata: { nestable: true },
+  id: galleryItemTemplate.id,
+  ...galleryItemTemplate.render(figma.selectedInstance),
 };

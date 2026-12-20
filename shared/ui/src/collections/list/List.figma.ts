@@ -4,8 +4,12 @@
 
 import figma from "figma";
 
+import { withTemplate } from "../../utils/nested-example.figma.helpers";
+import { renderLayers, slotLayers } from "../../utils/slot.figma.helpers";
+import { listItemTemplate } from "./ListItem.figma.helpers";
+
 const instance = figma.selectedInstance;
-const items = instance.getSlot("Items");
+const items = renderLayers(slotLayers(instance, "Items"), withTemplate(listItemTemplate));
 
 export default {
   example: figma.code`<List>

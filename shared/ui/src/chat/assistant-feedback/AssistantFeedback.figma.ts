@@ -4,11 +4,13 @@
 
 import figma from "figma";
 
+import { renderLayers, slotLayers } from "../../utils/slot.figma.helpers";
+
 const instance = figma.selectedInstance;
 
 export default {
   example: figma.code`<AssistantFeedback${figma.helpers.react.renderProp("heading", instance.getString("Heading"))}>
-  ${instance.getSlot("Feedback entries")}
+  ${renderLayers(slotLayers(instance, "Feedback entries"))}
 </AssistantFeedback>`,
   id: "mydevstudio-v2-assistant-feedback",
   imports: ['import { AssistantFeedback } from "@mydevstudio/ui/assistant-feedback";'],

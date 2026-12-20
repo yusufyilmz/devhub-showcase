@@ -1,5 +1,7 @@
 import figma from "figma";
 
+import { renderLayers, slotLayers } from "../../utils/slot.figma.helpers";
+
 export const cardTemplate = {
   id: "mydevstudio-v2-card",
   render(instance: figma.InstanceHandle) {
@@ -65,7 +67,7 @@ export const cardTemplate = {
     return {
       example:
         layout === "custom"
-          ? figma.code`<Card${renderProp("type", type)} layout="custom"${effects}>${instance.getSlot("Content")}</Card>`
+          ? figma.code`<Card${renderProp("type", type)} layout="custom"${effects}>${renderLayers(slotLayers(instance, "Content"))}</Card>`
           : figma.code`<Card${renderProp("type", type)}${renderProp("layout", layout)}${renderProp("showDescription", showDescription)}${renderProp("showBody", showBody)}${effects} title={${JSON.stringify(instance.getString("Title"))}} description={${JSON.stringify(instance.getString("Description"))}}>{${JSON.stringify(instance.getString("Body"))}}</Card>`,
       imports: ['import { Card } from "@mydevstudio/ui/card";'],
       metadata: { nestable: true },

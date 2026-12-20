@@ -2,7 +2,7 @@
 
 **Goal** — A designer can insert an approved component and a developer can follow its Dev Mode link to the matching React implementation, reproduce its states in Storybook and trust its behavior in Studio.
 
-**Status** — Reviewed through P3.4. The full component comparison and 71 local nested fixes are complete. P4.1 remains open for other unresolved icons and slots. Keep every family editable. The remote source path, release approval and Dev Mode checks remain open. This plan authorizes no release, Git operation or lock.
+**Status** — P4.1 is complete for the agreed non-icon scope. [PR #269](https://github.com/yusufyilmz/mydevstudio/pull/269) contains the package move and local snippet repairs. Wait for the owner to merge before publishing Code Connect. Keep the native library editable and unchanged. Dev Mode verification and locks remain open.
 
 **Scope** — The [Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/devhub-showcase?node-id=1174-1041), [shared UI](../../shared/ui/README.md), Storybook and Code Connect. Keep the Google sign-in panel local. Leave templates, QA, compatibility masters and unfinished work outside the approved set. The [package release plan](2026-12-20-npm-package-release.md) owns npm separately.
 
@@ -87,7 +87,7 @@ The definition changes removed Label from DisclosureItem, Show agenda and Footer
 
 ### Code Connect and release decisions
 
-The local fixes use exposed property names, correct the Input source casing and props, drop the unsupported SortableList status prop and escape card content. A custom title with embedded quotes caused invalid JSX in both DisclosureItem and Card. Both previews now pass with quotes, braces and markup in text. The migration register is unchanged. Previewed 1,550 real variant or standalone IDs from 208 mapped non-icon library masters using temporary copies with only the target IDs changed. The initial pass rendered 1,479. After the nested fixes, reran the 406 affected IDs. Combined with unchanged results, all 1,550 rendered. Of these, 142 still report unresolved children outside the six repaired families. Inspect those slots and icons before sign-off.
+The local fixes use exposed property names, correct the Input source casing and props, drop the unsupported SortableList status prop and escape card content. A custom title with embedded quotes caused invalid JSX in both DisclosureItem and Card. Both previews now pass with quotes, braces and markup in text. The migration register is unchanged. Previewed 1,550 real variant or standalone IDs from 208 mapped non-icon library masters using temporary copies with only the target IDs changed. The initial pass rendered 1,479. After the nested fixes, reran the 406 affected IDs. Combined with unchanged results, all 1,550 rendered. That pass left 142 examples with unresolved children, including 87 with slot warnings.
 
 The 71 failures came from published child templates reading internal property IDs. They affected PageHeading (39), DrawerContent (16), Tooltip (11), NavigationMenu (2), ActionGroup (2) and CollectionCard (1). When a known child reports that exact error, the parent can use the same local renderer as the standalone child. Healthy snippets and unknown swaps retain their own templates. CollectionCard now renders its media, status and two slotted buttons. The compatibility SectionCard 2537:1527 also reuses the local Card renderer to quote text correctly. No publication was needed.
 
@@ -95,7 +95,9 @@ All 76 real variants of those six families plus the compatibility example passed
 
 All 40 Socials snippets match live imports, sources and examples. All 29 DisclosureItem previews work locally, including the two reveal states at 3368:37795 and 3368:37809. All 29 live examples still contain a property error.
 
-After merge, review the exact dependency and DisclosureItem selection in a scoped dry run. Seek separate approval for that selection before publishing. Retest the parents and inspect real Dev Mode links and a customized instance before proposing a named version or lock. Hold the full publish command.
+The slot follow-up rechecked 258 real IDs from 27 families, including all 87 affected examples and all 29 DisclosureItem examples. All rendered. The 87 slot examples passed content checks and JSX typechecking against local exports with the host apply, edit and discard callbacks declared. The combined 1,550 examples now have 56 icon-only warnings, including the EmptyState symbol. Icons are outside this release. The Carousel examples use visible card content and project captions where Figma exposes no media source. Tabs shows the selected panel.
+
+After the owner merges, confirm the source links on main. Repeat the dry run for the approved mappings and publish only that selection. Exclude icons, compatibility-only targets and Google sign-in. Retest the parents and inspect real Dev Mode links and a customized instance before proposing a named version or lock. Hold the full publish command.
 
 ## Verification
 
@@ -103,17 +105,17 @@ After merge, review the exact dependency and DisclosureItem selection in a scope
 | --- | --- | --- |
 | Focused comparison | `pnpm figma:diff --from "$FROM" --to "$TO" --node 709:5420` | One master per side, no changes |
 | Full comparison | `pnpm figma:diff --from "$FROM" --to "$TO"` | Original full run failed. Pinned smaller live reads completed. A separate CLI replay with forced truncated parents matched every change. The full unmocked command was not rerun. |
-| Mappings | `pnpm figma:parse` and `pnpm figma:check` | 226 parsed and passed live dry run |
-| Preview | `pnpm figma:preview`, Activity batch with `--all` and actual variant targets | All 226 default previews passed. Actual IDs are listed separately above. |
+| Mappings | `pnpm figma:parse` and `pnpm figma:check` | 226 passed initially. The follow-up parsed and dry-ran 212 non-icon mappings, including four compatibility targets for validation only. |
+| Preview | `pnpm figma:preview`, Activity batch with `--all` and actual variant targets | All 226 default previews passed initially. All 212 non-icon defaults passed again after the slot repairs. |
 | Browser | `pnpm storybook` and the [comparison guide](../../shared/ui/tools/design-library.md#match-the-story-to-the-reference) | Targeted local Chromium checks and consumer results above. Human review remains open. |
 | Tests | `pnpm exec vitest run --project @mydevstudio/ui` and focused dev-tools tests | 1,042 UI and 23 Figma tests passed. Dev-tools build, affected typechecks and template typecheck passed. |
-| Workspace | `pnpm check:quick`, `pnpm check:docs`, `pnpm check:links` and `pnpm verify` | Initial quick checks, docs, links and both dev-tools and Storybook builds passed. See the separate workspace failures below. |
+| Workspace | `pnpm check:quick`, `pnpm check:docs`, `pnpm check:links` and `pnpm verify` | Initial quick checks, docs, links and both dev-tools and Storybook builds passed. The follow-up resolved the original test failures below. |
 | Release and lock | Dev Mode readback, publication, consumer smoke test and lock readback | Pending merge, selection and approval |
 
 ### Remaining verification limits
 
-- `pnpm verify` reached the audit after a network retry. Root TypeScript then failed at `shared/dev-tools/ci/playwright-summary.test.ts` line 30 and `shared/dev-tools/mydevstudio/ci/changes.test.ts` line 32. Both test fixtures supply an empty environment where NODE_ENV is required. All 13 affected workspace typechecks passed separately.
-- `pnpm test:affected` reported three failures outside the Figma checks. The duplicate scanner test expects the old tools directory, the workspace CLI test expects setup help to fail and the publication workflow test expects a pull request trigger. These CI and workspace assumptions need separate review. No checks were weakened.
+- The two test environments now supply NODE_ENV. The CLI, duplicate scanner and paused package workflow tests reflect the current workspace. All 19 targeted tests passed. Knip now checks Code Connect entry points and accounts for its virtual Figma module and the two CLI tools invoked by dev-tools.
+- All six nested and slot regression tests passed. The strict template typecheck and link checks passed. See the [PR](https://github.com/yusufyilmz/mydevstudio/pull/269) for the latest full workspace run.
 - P4.2 through P5.2 remain pending. No new native edits, publication, version save, locks or post-lock checks were performed. Reconfirm current main, check scoped dry-run output and verify the actual Dev Mode source and Storybook links before release approval.
 
 ## Risk and rollback
@@ -131,7 +133,7 @@ Keep release and lock decisions independent. If a link, override or behavior reg
 - [x] **P3.2** Complete the nine Socials reviews and verify a customized consumer.
 - [x] **P3.3** Review Planning and Chat, then Editors and its four related categories.
 - [x] **P3.4** Review Sections and remaining existing library families. Record unresolved decisions by ID.
-- [ ] **P4.1** Validate real snippets, including DisclosureItem, and finish the full release comparison.
+- [x] **P4.1** Validate real non-icon snippets, including DisclosureItem, and finish the full release comparison.
 - [ ] **P4.2** Confirm the merged revision, review the exact release selection and complete authorized publications.
 - [ ] **P4.3** Verify Dev Mode source links, imports, rendered snippets, Storybook links and consumer updates.
 - [ ] **P5.1** Save a recovery point and lock approved sections only, beginning with Socials.
@@ -150,3 +152,4 @@ Keep release and lock decisions independent. If a link, override or behavior reg
 | P3.2 | Nine native Socials references, 40 live snippets matching local examples and imports, 49 unit tests, 62 Storybook checks, 212 renders, 72 axe scans and 11 interaction checks including a customized Fitness reminder. Reproduced and fixed Activity title and loading list overflow. Visual approval remains open. |
 | P3.3 | Reviewed 17 Planning and 19 Chat masters with 53 of 235 browser states sampled. 146 unit, eight consumer and 164 Storybook checks. Reproduced cancellation and focus loss, fixed both and reran six input cases. Reviewed 17 Editors and related masters at 83 native widths with 56 unit and 95 Storybook checks. Enlarged text, contrast, toolbar layout and mobile calendar decisions remain open. |
 | P3.4 | Recorded decisions by ID for nine moved Sections and 183 existing non-icon masters. Checked 92 Section variants and 133 representative core stories. 754 unit tests plus 68 Section or consumer and 210 core stories passed. Verified phone reflow in 48 renders. The open menus, enlarged text, four ownership decisions and incomplete nested examples remain under review. |
+| P4.1 | Compared all six pages at both published versions using scoped reads. The combined 1,550 local previews rendered. The latest 258 verified IDs include all 29 DisclosureItem cases and all 87 corrected slot examples. Only excluded icon warnings remain. |

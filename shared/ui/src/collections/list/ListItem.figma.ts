@@ -4,11 +4,6 @@
 
 import figma from "figma";
 
-const instance = figma.selectedInstance;
-const label = instance.getString("Label");
+import { listItemTemplate } from "./ListItem.figma.helpers";
 
-export default {
-  example: figma.code`<ListItem>{${JSON.stringify(label)}}</ListItem>`,
-  id: "mydevstudio-v2-list-item",
-  imports: ['import { ListItem } from "@mydevstudio/ui/list-item";'],
-};
+export default { id: listItemTemplate.id, ...listItemTemplate.render(figma.selectedInstance) };
