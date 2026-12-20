@@ -132,7 +132,7 @@ The report covers the checks in `//#health:tasks` and its nested groups in [turb
 
 Next.js App Router and React run in a pnpm/Turborepo workspace. The app uses TypeScript, Biome and Tailwind CSS. External dependency versions live in [pnpm-workspace.yaml](pnpm-workspace.yaml). Internal packages use `@internal/*` and local dependencies use `workspace:*`.
 
-Use [`@mydevstudio/ui`](shared/ui/README.md) for shared components and styles, [`@mydevstudio/services`](shared/services/README.md) for auth, billing, caching, rate limits and notifications, and [`@mydevstudio/dev-tools`](shared/dev-tools/README.md) for repository commands. All three packages remain private. Run `pnpm test:publish` to test the archives locally.
+Use [`@mydevstudio/ui`](shared/ui/README.md) for shared components and styles, [`@mydevstudio/services`](shared/services/README.md) for auth, billing, caching, rate limits and notifications, and [`@mydevstudio/dev-tools`](shared/dev-tools/README.md) for repository commands. The workspaces stay private. Run `pnpm test:publish` to validate the three archives locally. See [npm releases](docs/deployments.md#npm-package-checks) before changing the release version.
 
 | Location | Responsibility |
 | --- | --- |

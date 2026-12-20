@@ -1,8 +1,8 @@
 # Repository CLI
 
-`@mydevstudio/dev-tools` is a private workspace in `shared/dev-tools`. Run `pnpm test:publish` from the monorepo root for an offline npm publication dry run. The test verifies the archive checksum, installs that archive in a temporary project and checks all three commands, helper exports, TypeScript declarations and [shared presets](#shared-presets). The same command checks `@mydevstudio/services` with and without optional providers and installs `@mydevstudio/ui` to check its component and stylesheet imports.
+`@mydevstudio/dev-tools` is a private workspace in `shared/dev-tools`. Run `pnpm test:publish` from the monorepo root to rehearse the [three-package npm release](../../docs/deployments.md#npm-package-checks). It uses the version in [shared/release.json](../release.json) for temporary public candidates, checks archive contents and checksums, and installs each candidate into a fresh consumer. The dry run is offline. The consumer installs need a populated pnpm store or registry access. No package is published locally.
 
-Run `pnpm build:tools` to compile the CLI and copy its templates and presets. Packaging runs this build automatically. The dry run uses the [npm guide](docs/npm.md) as the archive README and sets a preview version only in a temporary directory.
+Run `pnpm build:tools` to compile the CLI and copy its templates and presets. Packaging runs this build automatically. The dry run uses the [npm guide](docs/npm.md) as the archive README and leaves the workspace manifest unchanged.
 
 The CLI uses Node 26 and has no workspace dependencies. Run the examples from the repository root with dependencies installed. The `pnpm` commands below are scripts in the host project's `package.json`.
 
@@ -176,7 +176,7 @@ The CLI selects npm or pnpm using `packageManager`, then the project's lockfiles
 | `check-accessibility`, `check-complexity`, `check-imports`, `check-circular`, `check-unused`, `check-duplicates`, `check-depcheck`, `check-i18n` | Install the relevant tool locally. These checks use Biome, dependency-cruiser, Knip, jscpd, depcheck or Vitest. The i18n check also needs test paths or a project. |
 | `check-security`, `check-outdated`, `check-licenses` | Dependency metadata and registry access for audits or updates. The license report uses pnpm's license inventory. |
 | `check`, `verify`, `health`, `check-docs`, `check-lint --strict` | Turbo and the matching [task groups](#checks-and-verification). Use `check-docs lint` with markdownlint-cli2 or `check-lint --strict --biome` for individual tools. |
-| `pr`, `precommit`, `prepush`, `clean`, affected checks and staged checks | Git and any named scripts. Staged secret scans require Gitleaks. `check-secrets --worktree` uses the bundled scanner. |
+| `pr`, `precommit`, `prepush`, `clean`, affected checks and staged checks | Git and any named scripts. Staged secret scans require Gitleaks. `check-secrets --worktree` uses the bundled scanner. Exit codes are 0 for a complete clean scan, 1 for matches and 2 for incomplete scans, including unreadable files or directories. |
 | `figma`, `typegen`, `sync-ui-models`, `check-ui-effects` | The [project settings](#project-settings) and the files or services for the selected integration. Code Connect commands also require the Figma CLI. |
 
 The shortcuts below belong to this repository. Use the executable column when setting up a new client.
@@ -322,7 +322,7 @@ Storybook supports `workspaceDirs`, path `prefixes` (longest match first), exact
 
 ## Markdown links
 
-The root `pnpm check:links` script checks local files, images, reference definitions and heading anchors in Markdown and MDX. It already passes `--no-external`. To include external URLs, run `pnpm exec dev-tools check-links`.
+The root `pnpm check:links` script checks local files, images, reference definitions and heading anchors in Markdown and MDX. It already passes `--no-external`. To include external URLs, run `pnpm exec dev-tools check-links`. External failures identify the document, line, host and status. Query values, credentials and provider error details stay out of diagnostics.
 
 `--fix` rewrites a missing local document link when exactly one document in the repository matches its path suffix. Replacements are root-relative, such as `/docs/guide.md`. Ambiguous matches, missing anchors, external URLs, and links whose target already exists are left unchanged. Changed files are copied to `.link-fix-backups/` before they are written. `--dry-run` previews those repairs and requires `--fix`.
 

@@ -180,7 +180,9 @@ export function LoginPanel({
         </form>
       )}
       <form
+        action={sessionEndpoint}
         className="grid gap-sm"
+        method="post"
         onSubmit={async (event) => {
           event.preventDefault();
           showError("");

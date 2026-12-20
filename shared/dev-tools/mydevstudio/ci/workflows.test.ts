@@ -14,24 +14,35 @@ function yaml(path: string) {
 }
 
 describe("GitHub workflows", () => {
-  it("keeps the package dry run paused without publishing or using credentials", () => {
+  it("checks packages without credentials and only releases version changes on main", () => {
     const workflow = yaml(".github/workflows/publish.yml");
     expect(workflow.permissions).toEqual({ contents: "read" });
-    expect(Object.keys(workflow.on)).toEqual(["push"]);
-    expect(workflow.on.push.branches).toEqual(["master"]);
-    expect(workflow.on.push.paths).toContain("shared/**");
-    const job = workflow.jobs.packages;
-    expect(job.if).toBe(false);
-    expect(job.steps).toContainEqual(
+    expect(Object.keys(workflow.on).sort()).toEqual(["pull_request", "push"]);
+    expect(workflow.on.pull_request.branches).toEqual(["main"]);
+    expect(workflow.on.push).toEqual({ branches: ["main"], paths: ["shared/release.json"] });
+    expect(workflow.concurrency["cancel-in-progress"]).toBe(false);
+
+    const { packages, publish } = workflow.jobs;
+    expect(JSON.stringify(packages)).not.toMatch(/secrets\.|id-token|NPM_TOKEN/);
+    expect(packages.steps).toContainEqual(
       expect.objectContaining({
-        name: expect.stringMatching(/dry run/i),
+        env: { NPM_RELEASE_DIR: expect.any(String) },
         run: "pnpm test:publish",
       }),
     );
-    expect(job.steps[0].with["persist-credentials"]).toBe(false);
-    const actions = JSON.stringify(workflow.jobs).replaceAll('"pnpm test:publish"', '""');
-    expect(actions).not.toMatch(/\bpublish\b/);
-    expect(JSON.stringify(workflow)).not.toMatch(/secrets\.|id-token|NPM_TOKEN/);
+    expect(publish.needs).toBe("packages");
+    expect(publish.if).toContain("github.event_name == 'push'");
+    expect(publish.if).toContain("github.ref == 'refs/heads/main'");
+    expect(publish.if).toContain("github.repository == 'yusufyilmz/mydevstudio'");
+    expect(publish.environment).toBe("npm");
+    expect(publish.permissions).toEqual({ contents: "read", "id-token": "write" });
+    for (const job of [packages, publish]) {
+      expect(job.steps[0].with["persist-credentials"]).toBe(false);
+    }
+    const last = publish.steps.at(-1);
+    expect(last.run).toBe("node shared/dev-tools/pack/release.mjs");
+    expect(JSON.stringify(publish.steps.slice(0, -1))).not.toMatch(/secrets\.|NPM_TOKEN/);
+    expect(last.env.NODE_AUTH_TOKEN).toContain("secrets.NPM_TOKEN");
   });
 
   it("builds production and Storybook together and requires both builds and unit tests", () => {

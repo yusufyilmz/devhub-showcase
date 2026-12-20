@@ -1,4 +1,7 @@
 // @vitest-environment jsdom
+
+import { renderToStaticMarkup } from "react-dom/server";
+
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -53,6 +56,22 @@ describe("LoginPanel", () => {
     expect(screen.getByLabelText("Password")).toBeTruthy();
   });
 
+  it("posts to the session endpoint before hydration without putting credentials in the URL", () => {
+    const markup = renderToStaticMarkup(
+      <LoginPanel
+        description="Sign in"
+        googleAction="/fitness/google"
+        sessionEndpoint="/fitness/session"
+        successPath="/fitness"
+        title="Fitness"
+      />,
+    );
+    const page = new DOMParser().parseFromString(markup, "text/html");
+    const form = page.querySelector('input[name="password"]')?.closest("form");
+    expect(form?.method).toBe("post");
+    expect(form?.getAttribute("action")).toBe("/fitness/session");
+  });
+
   it("submits password credentials to the configured app and retains an accessible error", async () => {
     const fetcher = vi.fn().mockResolvedValue({
       json: async () => ({ error: "Check your fitness account" }),
@@ -76,6 +95,9 @@ describe("LoginPanel", () => {
     });
     fireEvent.submit(screen.getByLabelText("Password").closest("form") as HTMLFormElement);
     expect((await screen.findByRole("alert")).textContent).toBe("Check your fitness account");
-    expect(fetcher.mock.calls[0]?.[0]).toBe("/fitness/session");
+    expect(fetcher).toHaveBeenCalledWith(
+      "/fitness/session",
+      expect.objectContaining({ headers: { "Content-Type": "application/json" }, method: "POST" }),
+    );
   });
 });
