@@ -24,7 +24,7 @@ function readChecksums(options: PublishOptions) {
   const sums = new Map<string, string>();
   const file = options.checksums ?? join(options.dir, "SHA512SUMS");
   for (const line of readFileSync(file, "utf8").trimEnd().split(/\r?\n/)) {
-    const match = /^([a-f0-9]{128}) [ *](devtools|devtools|services|ui)\.tgz$/.exec(line);
+    const match = /^([a-f0-9]{128}) [ *](dev-tools|devtools|services|ui)\.tgz$/.exec(line);
     if (!match || sums.has(match[2]!)) throw new Error("Invalid or duplicate SHA512SUMS entry");
     sums.set(match[2]!, match[1]!);
   }
@@ -54,8 +54,8 @@ function checkArchive(options: PublishOptions, shortName: string, digest: string
   ) {
     throw new Error(`Unexpected release manifest for ${name}`);
   }
-  // The retired devtools archive was already accepted before receipts were introduced.
-  const accepted = shortName === "devtools" || options.accepted?.includes(shortName);
+  // The retired dev-tools archive was already accepted before receipts were introduced.
+  const accepted = shortName === "dev-tools" || options.accepted?.includes(shortName);
   const integrity = `sha512-${Buffer.from(digest, "hex").toString("base64")}`;
   return {
     accepted,

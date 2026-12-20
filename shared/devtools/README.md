@@ -71,7 +71,7 @@ pnpm publish:packages --dir ./packages-to-release --version 0.1.0
 pnpm publish:packages --dir ./packages-to-release --version 0.1.0 --package ui services --verify
 ```
 
-The first command checks all listed archives offline. The second compares selected packages with npm and exits with code 2 if any are absent or pending. A conflict exits with code 1. The retired `devtools` package is always treated as submitted.
+The first command checks all listed archives offline. The second compares selected packages with npm and exits with code 2 if any are absent or pending. A conflict exits with code 1. The retired `dev-tools` package is always treated as submitted.
 
 Only `--publish` and `--resume` upload missing packages. Both require `--user <npm-account>` and default to `--tag latest`. Keep the `.tgz.accepted` receipts next to the archives. If npm accepted an upload before the command stopped, pass `--accepted ui` for that package to prevent another submission while npm processes it. Use the [release workflow](../../docs/deployments.md#npm-package-checks) for subsequent versions.
 
