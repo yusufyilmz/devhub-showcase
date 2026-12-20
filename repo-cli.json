@@ -1,11 +1,14 @@
 {
   "agents": {
     "commands": {
+      "build:mydevportfolio": "Build the dedicated portfolio editor",
       "build:studio": "Build MyDevStudio for production",
       "check": "Check staged changes without writing",
       "check:agents": "Check AGENTS.md without writing",
       "check:health": "Run maintenance checks and save the report",
       "check:quick": "Check lint, complexity and package exports",
+      "dev:both": "Start Studio and MyDevPortfolio together",
+      "dev:mydevportfolio": "Start MyDevPortfolio on port 3002",
       "dev:studio": "Start MyDevStudio on port 3001",
       "figma:diff": "For published Figma comparisons or syncs into code, use [Design Director](.agents/skills/design-director/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)",
       "generate:agents-md": "Regenerate this guide after changing its inputs",

@@ -31,6 +31,25 @@ describe("explicit saved revision publication", () => {
     await waitFor(() => expect(onChanged).toHaveBeenCalledWith(true));
     expect(change).toHaveBeenCalledWith(true, 3);
   });
+  it("uses the public host and published name when editing on another origin", async () => {
+    render(
+      <PublicationControls
+        change={vi.fn()}
+        dirty={false}
+        disabled={false}
+        load={async () => ({
+          currentRevision: 3,
+          published: { revision: 1, updated_at: "", username: "old-public-name" },
+        })}
+        onChanged={vi.fn()}
+        profile={profile}
+        publicOrigin="https://studio.example.test"
+        revision={3}
+      />,
+    );
+    const link = await screen.findByRole("link", { name: "Open published portfolio ↗" });
+    expect(link.getAttribute("href")).toBe("https://studio.example.test/old-public-name");
+  });
   it("invalidates status after conflicts so retry requires a refresh", async () => {
     const load = vi.fn().mockResolvedValue({ currentRevision: 3, published: null });
     const change = vi.fn().mockRejectedValue(new Error("Another revision was saved"));

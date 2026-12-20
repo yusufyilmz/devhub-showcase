@@ -54,6 +54,16 @@ describe("Studio deployment selection", () => {
         encoding: "utf8",
         env: { NODE_ENV: "test" },
       });
+    const portfolio = ["--paths", "--app", "mydevportfolio", "--app-path", "apps/mydevportfolio/"];
+    for (const [file, studio, mydevportfolio] of [
+      ["apps/mydevportfolio/src/app/layout.tsx", false, true],
+      ["apps/my-dev-studio/src/app/layout.tsx", true, false],
+      ["packages/pageforge/src/portfolio/index.ts", true, true],
+      ["public-packages/ui/src/styles/foundation.css", true, true],
+    ] as const) {
+      expect(classifyChanges([file])).toEqual({ studio });
+      expect(JSON.parse(run(...portfolio, file).stdout)).toEqual({ mydevportfolio });
+    }
     const rules = ["--app", "docs", "--app-path", "apps/docs/", "--shared-path", "libs/"];
     expect(run("--paths", ...rules, "apps/docs/a.md").stdout.trim()).toBe('{"docs":true}');
     expect(run("--paths", ...rules, "libs/x.ts").stdout.trim()).toBe('{"docs":true}');

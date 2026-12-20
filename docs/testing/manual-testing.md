@@ -89,6 +89,7 @@
 - [My Calendar, task editing and Month, Week and Day drag-to-reschedule](#my-calendar)
 - [Planning board and availability window](#ui-planning-review-checks)
 - [Notifications and PWA — manual testing](#notifications)
+- [MyDevPortfolio authoring and Studio compatibility](#mydevportfolio)
 - [Guided portfolio onboarding](#onboarding)
 - [Independent website/CV fields — task 28](#output-fields)
 - [MyDevStudio full-page compositions](#page-compositions)
@@ -249,6 +250,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | PageForge custom domains | Premium domain ownership, public routing and hosted fallback | [Open guide](#pageforge-domains) |
 | PageForge platform expansion | Pilot evidence, cost scenarios and independent acceptance criteria for integrations | [Open guide](#pageforge-expansion) |
 | Password submission, sign-in and workspace access | Implemented. Live OAuth requires provider configuration. | [Open guide](#authentication) |
+| MyDevPortfolio authoring and Studio compatibility | Separate app with local fixtures and optional provider checks | [Open guide](#mydevportfolio) |
 | Guided portfolio setup, CV import and section-by-section details | Implemented | [Open guide](#onboarding) |
 | Completion checklist — task 06 | Implemented | [Open guide](#completion) |
 | Draft undo/redo and reorder focus — task 09 | Implemented | [Open guide](#undo-redo) |
@@ -2414,6 +2416,65 @@ See [Google’s web server OAuth guide](https://developers.google.com/identity/p
 - Reusable settings UI and stories: `public-packages/ui/src/forms/notification-preferences/`.
 - Optional operator-run scheduler: `apps/my-dev-studio/supabase/setup/fitness-notification-cron.sql`.
 - Automated browser checks, configuration and execution results are recorded in the PR. These use local fictional data and do not contact a live push service.
+
+---
+
+## mydevportfolio
+
+**MyDevPortfolio authoring and Studio compatibility**
+
+The separate editor runs on port 3002. Studio keeps public URLs, managed portfolios, PageForge sites and its original editor on port 3001. The optional switch from Studio to the new app is rehearsed only in tests. No production rollout or Studio navigation change is part of this phase.
+
+### Prerequisites
+
+- Follow [Before you start](#before-you-start) and [MyDevPortfolio setup](../../apps/mydevportfolio/README.md#run-locally). Configure both apps against one disposable Supabase project. Run `pnpm dev:mydevportfolio` and `pnpm dev:studio` in separate terminals so you can stop just one process. Use the exact origins below.
+- Prepare a confirmed account without a profile, a returning owner of `alex-demo` with website and CV snapshots, previous handle `alex-old`, distinct email and phone, two saved revisions, a cover image and a private project. Also prepare an unrelated account, a test manager and an anonymous browser. Reserve `alex-new` for the first account. Only use fictional data.
+- Have a valid portfolio JSON file under 250,000 bytes and a malformed file. For site checks, publish a disposable `studio-demo` PageForge release with an About page and set Studio's `PAGEFORGE_BUILDER=true`. For optional password and scheduler checks, use [password access](#password-access) and [scheduled publication](#scheduled-publication) with local credentials only. Google needs a sandbox provider and an allowed [callback URL](http://127.0.0.1:3002/auth/callback).
+- Run the main journey on desktop and at 390 px with reduced motion. On mobile, use **Expand sidebar** for editor sections. Use the English controls below after checking Turkish. Record browser, role, commit and safe evidence for each run.
+
+**Manual result** — Not run. The local test environment blocked the fixture server from listening on port 3101. Record automated checks, browser observations, hosted previews and provider results separately.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Gallery](http://127.0.0.1:3002/) | `/` | Tab to **Create your portfolio**, then open **Download sample CV** and **Open portfolio**. | Focus stays visible. Maya Chen’s PDF and portfolio open without sign-in. | Not run |
+| 2 | [Turkish homepage](http://127.0.0.1:3002/tr) | `/tr` | Use **Tema seç** for **Koyu**, **Açık** and **Kâğıt**. Reload and select **English** under **Dili değiştir**. | The theme survives reload. Labels switch language, the sample content stays intact and controls fit at phone width. | Not run |
+| 3 | [Example](http://127.0.0.1:3002/examples/maya-chen) | `/examples/maya-chen` | Choose **All examples**, visit Avery Morgan and Alex Rivera, then return to Maya and choose **Use this layout**. | The samples have distinct projects. The signed-out flow reaches `/login?layout=designer`. | Not run |
+| 4 | [New owner](http://127.0.0.1:3002/login?layout=designer) | `/login` | Submit incorrect **Email** and **Password** once, then retry with the new account using **Open my portfolio →**. | The failed attempt exposes no data. The retry reaches setup with the designer layout selected. | Not run |
+| 5 | [Setup](http://127.0.0.1:3002/setup) | `/setup` | Choose **Import a portfolio JSON file** with malformed JSON. Retry with the valid file and choose **Cancel import**. | Invalid content is rejected, manual fields remain available and cancellation leaves the draft unchanged. | Not run |
+| 6 | [Import review](http://127.0.0.1:3002/setup) | `/setup` | Reopen the file, select only **Projects** and choose **Apply selected details**. | Only reviewed projects enter the unsaved draft. Imported projects start private. | Not run |
+| 7 | [First draft](http://127.0.0.1:3002/setup) | `/setup` | Leave **Full name** blank, then fill it, **Professional title** and **Username** with fictional details and `alex-new`. Choose **Save private draft**. | An incomplete draft cannot submit. Success opens `/alex-new/edit` with the selected layout and no placeholder username. | Not run |
+| 8 | [Resume](http://127.0.0.1:3002/start) | `/start` | Reload, **Sign out**, then sign back in to the new account. | The same draft reopens without another setup or username prompt. | Not run |
+| 9 | [Anonymous reader](http://127.0.0.1:3001/alex-new) | `/alex-new` | Open the new handle in a signed-out browser. | Studio returns 404 before explicit publication. | Not run |
+| 10 | [Returning owner](http://127.0.0.1:3002/login) | `/login` | Use **Open my portfolio →** with the existing owner. In a separate provider run, cancel **Continue with Google**, then retry. | The existing account reaches `/alex-demo/edit`. Cancellation offers retry. No external return URL is honored. | Not run |
+| 11 | [Editor](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | In **Profile**, enter a long **Professional title**, then use **Undo** and **Redo**. | The value reverses and returns. **Unsaved changes** appears and the toolbar stays usable. | Not run |
+| 12 | [Design](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Change **Portfolio theme** in **Appearance**, reorder a populated section in **Section order** and clear **Show section** for another in **Section display**. | The website preview reflects the new theme, order and hidden section. Existing media remains attached. | Not run |
+| 13 | [Outputs](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | In **Field visibility**, enable email only under **CV contact details** and phone only under **Website contact details**. In **PDF**, enable **Include email**. | The two selections stay independent. The private project stays excluded from visitor previews. | Not run |
+| 14 | [Languages](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Choose different **Portfolio language** and **CV language** values in **Language settings**. Change **CV layout** and **Page size** in **PDF**. | Output labels follow their selected language. Authored copy and the website layout stay unchanged. | Not run |
+| 15 | [Preview](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Select **Preview**, switch **Website** between **Desktop** and **Mobile**, then select **CV**. | The private previews show the corresponding contact fields. The CV content preview includes unsaved edits. | Not run |
+| 16 | [Publication guard](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Choose **Review and publish** before saving, then **Save changes** and reload. | Review is initially blocked. **Saved privately** shows a newer revision and the edits persist after reload. | Not run |
+| 17 | [Private PDF](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Open **PDF** and choose **Preview private PDF** and **Download private PDF**. | The saved PDF uses the chosen layout, language and email. It omits the excluded phone and private project. | Not run |
+| 18 | [PDF retry](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Keep the private PDF link, change **Full name**, save and retry the old link. Reopen **PDF** and download again. | The stale link returns 409. A fresh download reflects the latest saved revision without publishing. | Not run |
+| 19 | [CV versions](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | In **PDF**, choose **Create fresh version from profile**, **Save CV versions**, reload and select **Download saved version**. | The saved version has an independent private download. It leaves the canonical draft and visitor CV unchanged. | Not run |
+| 20 | [Access check](http://127.0.0.1:3002/api/cv) | `/api/cv` | Open this route signed out, then open the copied private PDF and version links as an unrelated account. | Signed-out requests return 403. The other account receives no file belonging to the owner. | Not run |
+| 21 | [Draft access](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Visit as the unrelated account, then retry with the owner’s session expired. | No fields from Alex’s draft are visible. A signed-out visitor must authenticate. | Not run |
+| 22 | [Recovery](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | As the owner, edit a field, go offline and click **Save changes**. Reconnect and reload the same tab after recovery storage has updated. | The failed save does not advance the revision. **Review recovered work** lets the same owner inspect unsaved edits. | Not run |
+| 23 | [Restore](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Choose **Restore recovered draft** and save. In **Revision history**, select a **Saved revision**, **Inspect revision**, then **Restore reviewed revision to draft**. | History restoration populates the draft without publishing. Save again only after inspecting the restored values. | Not run |
+| 24 | [Concurrent editors](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Use **Open Studio tools** and authenticate independently. Save a newer revision in Studio, then try **Save changes** in the older MyDevPortfolio tab. | The stale save fails. Reload exposes the newer Studio revision. Old recovery cannot silently overwrite it. | Not run |
+| 25 | [Public baseline](http://127.0.0.1:3001/alex-demo) | `/alex-demo` | As an anonymous visitor compare the original website, [public CV](http://127.0.0.1:3001/alex-demo/cv.pdf) and [chat](http://127.0.0.1:3001/alex-demo/chat) with the private edits. | Only the prior publication is visible. Chat is available only for eligible profiles. | Not run |
+| 26 | [Review](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Reopen the latest draft. If stale recovery appears, inspect it and select **Discard recovery**. Choose **Review and publish**, **Copy link** and **Review publication**. Expand **Review website snapshot changes** and **Review public CV snapshot changes**. | The address points to Studio. Both comparisons identify the saved revision and independent output fields. | Not run |
+| 27 | [Publish](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Choose **Confirm publication** after checking both outputs. Repeat on the new owner’s [first draft](http://127.0.0.1:3002/alex-new/edit). | **Open published portfolio ↗** opens the correct Studio handle. Both visitor outputs reflect the reviewed revision. | Not run |
+| 28 | [Previous handle](http://127.0.0.1:3001/alex-old/cv.pdf) | `/alex-old/cv.pdf` | Check the final URL and repeat with [icon](http://127.0.0.1:3001/alex-old/icon.svg) and [share image](http://127.0.0.1:3001/alex-old/share.png). | Each redirects directly to the same suffix under `/alex-demo` on Studio. | Not run |
+| 29 | [Discovery](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | In **Field visibility**, set **Portfolio discovery** to **Unlisted · accessible by link**, save and republish. Inspect the [sitemap](http://127.0.0.1:3001/sitemap.xml). | The link works, the profile requests no indexing and the public sitemap omits this handle. | Not run |
+| 30 | [Schedule](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | With scheduling configured, select **Review publication**, enter **Publish date and time**, choose **Confirm scheduled publication**, then **Cancel scheduled publication**. | One reviewed revision appears and can be cancelled. With scheduling disabled, immediate publication is still available. | Not run |
+| 31 | [Password](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Choose **Password · verified visitors only**, save, review, enter a **Publication password** and confirm. In a fresh browser use [the gate](http://127.0.0.1:3001/alex-demo/access), then republish as owner. | Locked CV and images return 404 until unlocked. Chat stays unavailable. Republish revokes the visitor’s old access. | Not run |
+| 32 | [Fallback](http://127.0.0.1:3001/alex-demo/edit) | `/alex-demo/edit` | Stop only MyDevPortfolio. In Studio, authenticate as the owner, change **Full name** and choose **Save changes**. | The original editor saves without redirects. Visitors still see the previous publication and access rules. | Not run |
+| 33 | [PageForge](http://127.0.0.1:3001/studio-demo/about) | `/studio-demo/about` | Open the [home page](http://127.0.0.1:3001/studio-demo), About, [legacy path](http://127.0.0.1:3001/s/studio-demo/about) and [missing page](http://127.0.0.1:3001/studio-demo/missing). Repeat after restarting Studio with `PAGEFORGE_BUILDER=false`. Revisit [the portfolio](http://127.0.0.1:3001/alex-demo). | With the builder on, valid pages resolve the same release. With it off, site-only paths return 404. Missing pages never expose a portfolio. The portfolio keeps its password gate. | Not run |
+| 34 | [Management](http://127.0.0.1:3001/studio/portfolios) | `/studio/portfolios` | Try the list as an ordinary account, then as a manager. Open the owner’s [review URL](http://127.0.0.1:3001/alex-demo/review) without moderator rights. | Management remains restricted to assigned portfolios. The moderation queue stays private. | Not run |
+| 35 | [Withdrawal](http://127.0.0.1:3002/alex-demo/edit) | `/alex-demo/edit` | Restart MyDevPortfolio and reopen the saved draft. Under **Publishing**, choose **Withdraw public website and CV**, cancel, then repeat and accept the confirmation. | Cancel preserves the publication. Confirmation removes access through both current and former names, including PDF and images. The owner can still edit the private draft. | Not run |
+
+### Related evidence and detail
+
+The [route contract](../reference/mydevportfolio.md) lists the expected redirects, permissions and public outputs. The [example tests](../../apps/mydevportfolio/uitests/home.spec.ts), [owner tests](../../apps/mydevportfolio/uitests/owner.spec.ts), [publication journey](../../apps/mydevportfolio/uitests/integration/publish.spec.ts) and [Studio compatibility tests](../../apps/mydevportfolio/uitests/compatibility) use fictional sessions and dedicated ports. Automated checks cannot establish manual, Google OAuth or deployed behavior. Record actual runs and remaining limitations in the PR.
 
 ---
 

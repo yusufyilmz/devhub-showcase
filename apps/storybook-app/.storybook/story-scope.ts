@@ -15,6 +15,7 @@ export function storyGlobs(scope?: string) {
         current,
         "../../../packages/*/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
         studio,
+        "../../../apps/mydevportfolio/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
       ];
     default:
       return [

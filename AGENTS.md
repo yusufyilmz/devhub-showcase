@@ -12,6 +12,7 @@ PageForge builds sites, including portfolios. Studio is the signed-in workspace 
 
 - `apps/`
   - [`my-dev-studio/`](apps/my-dev-studio/package.json) ([instructions](apps/my-dev-studio/AGENTS.md)) ([guide](apps/my-dev-studio/README.md))
+  - [`mydevportfolio/`](apps/mydevportfolio/package.json) ([guide](apps/mydevportfolio/README.md))
   - [`storybook-app/`](apps/storybook-app/package.json) ([guide](apps/storybook-app/README.md))
 - `packages/` ([guide](packages/README.md))
   - [`assistant/`](packages/assistant/package.json) — `@internal/assistant` ([guide](packages/assistant/README.md))
@@ -52,11 +53,14 @@ For a first run, use `pnpm dev:setup` to create the app's local environment file
 
 ## Daily Commands
 
+- `pnpm build:mydevportfolio` — Build the dedicated portfolio editor
 - `pnpm build:studio` — Build MyDevStudio for production
 - `pnpm check` — Check staged changes without writing
 - `pnpm check:agents` — Check AGENTS.md without writing
 - `pnpm check:health` — Run maintenance checks and save the report
 - `pnpm check:quick` — Check lint, complexity and package exports
+- `pnpm dev:both` — Start Studio and MyDevPortfolio together
+- `pnpm dev:mydevportfolio` — Start MyDevPortfolio on port 3002
 - `pnpm dev:studio` — Start MyDevStudio on port 3001
 - `pnpm figma:diff` — For published Figma comparisons or syncs into code, use [Design Director](.agents/skills/design-director/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)
 - `pnpm generate:agents-md` — Regenerate this guide after changing its inputs
@@ -209,6 +213,7 @@ Use the [workflow index](docs/README.md#current-studio-workflows) to locate a ma
 - [Evidence records](docs/evidence/README.md) — Open a record to see what was done on a past date.
 - [Features](docs/features.md) — Read this to see what MyDevStudio currently does, which capabilities need OpenAI, Redis, or Stripe, and which flows are still local or sandbox-only.
 - [Observability](docs/observability.md) — Read this before adding logs, changing log levels, or planning hosted error monitoring.
+- [MyDevPortfolio and Studio route ownership](docs/reference/mydevportfolio.md) — MyDevPortfolio runs on port 3002 and edits portfolios.
 - [PageForge routing, ownership and release boundaries](docs/reference/pageforge-release-boundaries.md) — This decision record guides the generic workspace, database and publishing work.
 - [Portfolio table RLS review](docs/reference/portfolio-table-rls-review.md) — Historical review.
 - [Shared packages in MyDevStudio](docs/reference/shared-packages.md) — Use this guide to connect packages to a MyDevStudio app.

@@ -4,6 +4,8 @@ MyDevStudio is a Next.js application for building websites, portfolios and PDF C
 
 [**Live app**](https://mydevstudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mydevstudio/) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
 
+[MyDevPortfolio](apps/mydevportfolio/README.md) is a separate portfolio and CV editor on port 3002. Run `pnpm dev:both` to use it alongside Studio on port 3001. Studio keeps the public URLs and original editor.
+
 ## What it does
 
 Open [Maya Chen’s sample portfolio](https://mydevstudio.vercel.app/portfolios/examples/maya-chen) and choose **Download CV**. The cards on the website and the entries in the PDF come from the same fictional profile. Owners can include a project on the website, leave it off the CV and prepare a private version for a specific job. Publishing updates both visitor-facing outputs together.

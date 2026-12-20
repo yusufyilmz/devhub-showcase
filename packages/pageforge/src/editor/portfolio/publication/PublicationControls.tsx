@@ -10,6 +10,8 @@ import type { PublicationProps, PublicationStatus } from "./types";
 /** Publication is an explicit action against the current saved revision. */
 export function PublicationControls({
   revision,
+  publicOrigin,
+  confirmWithdrawal,
   profile,
   dirty,
   disabled,
@@ -110,10 +112,16 @@ export function PublicationControls({
       onPublish={() => update(true)}
       onRefresh={refresh}
       onReview={() => setReview(true)}
-      onWithdraw={() => update(false)}
+      onWithdraw={() => {
+        if (!confirmWithdrawal || confirmWithdrawal()) update(false);
+      }}
       password={password}
       publishDisabled={blocked || (password.length > 0 && password.length < 12)}
-      publishedHref={status?.published ? `/${status.published.username}` : undefined}
+      publishedHref={
+        status?.published
+          ? `${publicOrigin ?? ""}/${encodeURIComponent(status.published.username)}`
+          : undefined
+      }
       refreshDisabled={disabled || busy}
       requiresPassword={requiresPassword}
       revision={revision}

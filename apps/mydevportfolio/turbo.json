@@ -1,0 +1,24 @@
+{
+  "extends": ["//"],
+  "tags": ["app", "private"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "env": [
+        "CI",
+        "NODE_ENV",
+        "MYDEVPORTFOLIO_ORIGIN",
+        "MYDEVSTUDIO_ORIGIN",
+        "NEXT_PUBLIC_*",
+        "STUDIO_PUBLICATION_SCHEDULER_ENABLED"
+      ],
+      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*", "!uitests/**"],
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"],
+      "passThroughEnv": ["REDIS_TOKEN", "REDIS_URL", "SUPABASE_SERVICE_ROLE_KEY"]
+    },
+    "test:e2e": {
+      "cache": false,
+      "env": ["MYDEVPORTFOLIO_COMPAT", "CI"]
+    }
+  }
+}
