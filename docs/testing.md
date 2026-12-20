@@ -21,7 +21,7 @@ Install with `pnpm install --frozen-lockfile`. Choose the command for the change
 | `pnpm health`          | Maintenance report for configured checks                  |
 | `pnpm verify`          | Static and security checks, affected typechecks and tests |
 | `pnpm verify:full`     | All typechecks and tests, builds and maintenance audits   |
-| `pnpm audit:quality`   | Package lint, duplication and dependency hygiene          |
+| `pnpm quality:audit`   | Package lint, duplication and dependency hygiene          |
 | `pnpm test`            | Cached workspace unit suites via Turbo                    |
 | `pnpm test:all`        | All Vitest projects in one process                        |
 | `pnpm test:coverage`   | V8 coverage of the configured source subset               |
@@ -34,7 +34,7 @@ The Git hook runs `pnpm precommit`. After `pnpm lint:staged` applies fixes, `pnp
 `pnpm verify` and `pnpm verify:full` start with static checks, the dependency audit and the staged secret scan in parallel. Each runs the root TypeScript check before workspace typechecks.
 
 - `pnpm verify` runs `typecheck:affected` and `test:affected`. Turbo selects affected workspaces and their dependents. The command ends after tests.
-- `pnpm verify:full` typechecks and tests all workspaces once. After tests pass, Turbo schedules production and Storybook builds together. The five maintenance checks in `audit:quality` run after both builds pass.
+- `pnpm verify:full` typechecks and tests all workspaces once. After tests pass, Turbo schedules production and Storybook builds together. The five maintenance checks in `quality:audit` run after both builds pass.
 - `pnpm verify:affected` keeps the shorter commit helper path. It runs `check:quick`, `typecheck:affected` and `test:affected` in order.
 
 Use `pnpm check --list`, `pnpm check:precommit --list`, `pnpm verify --list`, `pnpm verify:full --list` and `pnpm health --list` to inspect the [Turbo groups](../turbo.json) without executing them. For periodic maintenance, `pnpm health` runs the configured checks with `--continue=always`. The [health report](../README.md#repository-health) distinguishes advisory findings from incomplete collection. A collection or report-writing failure returns a nonzero exit code.
@@ -47,9 +47,13 @@ See [focused runs](#focused-runs) for fixture-backed browser tests.
 
 ## Parallel CI jobs
 
-On PRs, pushes to main and manual dispatch, [CI](../.github/workflows/ci.yml) runs unit tests, the production build and the Storybook build in parallel. **Verify requires all three.** Code quality reports separately. The [Studio browser workflow](../.github/workflows/e2e.yml) is switched off in CI by `if: false` on the `browser-studio` job. Run it by manual dispatch, or run the affected journeys locally. A dispatched run uploads browser reports.
+On ready PRs, pushes to main and manual dispatch, [CI](../.github/workflows/ci.yml) runs unit tests alongside `pnpm build:verify`. Turbo builds production and Storybook together so shared packages build once. **Verify requires unit tests and both builds.** Code quality reports separately. CI also scans commit history for secrets on ready PRs and manual runs. Draft PRs run lint, typechecks and unit tests.
 
-The [PR quality workflow](../.github/workflows/quality-pr.yml) runs `pnpm audit:quality` and the separate history secret scan, without repeating the main CI production build. The [weekly workflow](../.github/workflows/weekly.yml) adds scheduled checks including coverage. These workflows skip private repositories. See [deployments](deployments.md) for the main-branch release conditions.
+The [PR health workflow](../.github/workflows/pr-health.yml) runs `pnpm check:health --pr` and `pnpm quality:audit --pr`. The audit owns duplication and dependency checks. CI already covers package lint, Markdown formatting and translation tests. Append `--list` to preview either selection. Omit `--pr` for the full local commands.
+
+The workflow adds both sections to the run summary and updates one PR comment linked to the checked commit. Fork and Dependabot PRs get the summary only. Findings, missing results and comment failures do not block the PR. A clean runner has no Studio build, so the bundle check reports a skip.
+
+The [Studio browser workflow](../.github/workflows/e2e.yml) is switched off in CI by `if: false` on the `browser-studio` job. Run it by manual dispatch, or run the affected journeys locally. A dispatched run uploads browser reports. The [weekly workflow](../.github/workflows/weekly.yml) adds scheduled checks including coverage. These workflows skip private repositories. See [deployments](deployments.md) for the main-branch release conditions.
 
 ## Colocated unit tests
 

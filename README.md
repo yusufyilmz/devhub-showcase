@@ -96,7 +96,7 @@ Run these from the repository root.
 | `pnpm check:project` | Full static checks, including architecture and cycles, then root and workspace types |
 | `pnpm verify` | Run static and security checks, then typecheck the root and affected workspaces and run affected tests |
 | `pnpm verify:full` | Run static and security checks, all typechecks and tests, production and Storybook builds, then maintenance audits |
-| `pnpm audit:quality` | Package lint, duplicates and dependency hygiene |
+| `pnpm quality:audit` | Package lint, duplicates and dependency hygiene. The `pnpm audit:quality` alias still works. |
 | `pnpm check:format` / `pnpm format` | Check / write formatting |
 | `pnpm lint` / `pnpm lint:fix` | Check / fix lint issues |
 | `pnpm test` / `pnpm test:watch` | Unit tests / watch mode |
@@ -115,7 +115,7 @@ See [testing](docs/testing.md) for browser prerequisites and coverage limitation
 
 Run `pnpm health` from the root. Open `reports/health/latest.md` for the summary and `reports/health/latest.json` for the full list of scan findings. Each run replaces both local files. Findings are advisory. A missing build is marked skipped. A failure to collect or write the report exits nonzero. Individual checks and `pnpm verify` keep their own exit codes.
 
-The report covers the direct dependencies of `//#health:tasks` in [turbo.json](turbo.json). Turbo shares one source scan across unused CSS, large files and TODOs. Rerun a flagged command for details. The existing `pnpm check:health` alias also works.
+The report covers the checks in `//#health:tasks` and its nested groups in [turbo.json](turbo.json). Turbo shares one source scan across unused CSS, large files and TODOs. Rerun a flagged command for details. The existing `pnpm check:health` alias also works.
 
 | Command | What to review |
 | --- | --- |
@@ -204,7 +204,7 @@ The generator does not overwrite existing output. See [personal workspaces](/doc
 
 ## CI and deployment
 
-[CI / CD](.github/workflows/ci.yml) runs code quality, unit tests, the production build and the Storybook build in separate jobs. The `Verify` job requires the unit, production build and Storybook build jobs. The [Studio browser workflow](.github/workflows/e2e.yml) has its own reports and runs without blocking verification.
+[CI / CD](.github/workflows/ci.yml) requires unit tests and the combined production and Storybook build for `Verify`. Code quality and secret scanning report separately. The [PR health workflow](.github/workflows/pr-health.yml) updates one advisory comment with health and audit results for the latest checked commit. The [Studio browser workflow](.github/workflows/e2e.yml) has its own reports and runs without blocking verification.
 
 The checked-in workflow can deploy MyDevStudio on eligible pushes to `main` after verification. See the [repository deployment guide](docs/deployments.md) for setup and release verification.
 

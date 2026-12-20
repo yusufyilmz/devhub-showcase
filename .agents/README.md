@@ -47,7 +47,7 @@ Run `pnpm generate:catalogs` for every workspace package, or add `--package @sha
 
 ## Repository skill names
 
-Use the `repo-` prefix for repository workflows and product rules. [repo-development](skills/repo-development/SKILL.md) covers Studio features and changes across packages. [repo-ui](skills/repo-ui/SKILL.md) covers shared UI and browser review. [repo-workflow](skills/repo-workflow/SKILL.md) covers setup, choosing checks and diagnosing build or CI failures. Keep the public name in sync with its folder and update [the routes](/.agents/rules.yaml) before regenerating the root guide.
+Use the `repo-` prefix for repository workflows and product rules. [repo-development](skills/repo-development/SKILL.md) covers Studio features and changes across packages. [repo-ui](skills/repo-ui/SKILL.md) covers shared UI and browser review. [repo-workflow](skills/repo-workflow/SKILL.md) covers setup, choosing checks and diagnosing build or CI failures. Keep the public name in sync with its folder and update [the routes](rules.yaml) before regenerating the root guide.
 
 ## Optional user-installed skills
 

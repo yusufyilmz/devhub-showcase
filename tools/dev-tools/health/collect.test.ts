@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
 import { collect } from "./collect.ts";
-import { markdown } from "./report.ts";
+import { markdown, prSummary } from "./report.ts";
 import { result, saveResult } from "./result.ts";
 import * as turbo from "./turbo.ts";
 
@@ -29,6 +29,11 @@ describe("health collection", () => {
     expect(checks.map(({ name }) => name)).toEqual(names);
     expect(checks.map(({ status }) => status)).toEqual(["pass", "review", "skipped", "pass"]);
     expect(markdown("date", checks)).toContain("a.ts:1 FIXME");
+    const summary = prSummary(checks);
+    expect(summary).toContain("| `check:todos` | review | 1 |");
+    expect(summary).toContain("| `check:bundle-size` | skipped |");
+    expect(summary).not.toContain("a.ts:1 FIXME");
+    expect(summary).not.toContain("Review comments");
     expect(existsSync(scratch)).toBe(false);
   });
 

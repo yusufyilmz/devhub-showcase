@@ -7,14 +7,24 @@ import type { Check } from "./result.ts";
 
 type Task = { taskId: string; execution?: { exitCode?: number } };
 
-const group = "//#health:tasks";
-
-export function healthTasks(root = repoRoot): string[] {
+export function healthTasks(root = repoRoot, group = "//#health:tasks"): string[] {
   const { tasks } = JSON.parse(readFileSync(resolve(root, "turbo.json"), "utf8"));
-  const ids: string[] = tasks[group].dependsOn;
-  if (!Array.isArray(ids) || !ids.length || ids.some((id) => !/^\/\/#[\w:-]+$/.test(id)))
-    throw new Error(`Expected root tasks in ${group}.dependsOn`);
-  return ids.map((id) => id.slice(3));
+  const checks = new Set<string>();
+  const visited = new Set<string>();
+  function visit(id: string) {
+    if (visited.has(id)) return;
+    visited.add(id);
+    if (!id.endsWith(":tasks")) {
+      checks.add(id.slice(3));
+      return;
+    }
+    const ids: string[] = tasks[id]?.dependsOn;
+    if (!Array.isArray(ids) || !ids.length || ids.some((name) => !/^\/\/#[\w:-]+$/.test(name)))
+      throw new Error(`Expected root tasks in ${id}.dependsOn`);
+    ids.forEach(visit);
+  }
+  visit(group);
+  return [...checks];
 }
 
 export function summarize(tasks: Task[], expected: string[]): Check[] {
@@ -30,7 +40,11 @@ export function summarize(tasks: Task[], expected: string[]): Check[] {
   });
 }
 
-export function turboChecks(expected: string[], directory: string): Check[] {
+export function turboChecks(
+  expected: string[],
+  directory: string,
+  group = "//#health:tasks",
+): Check[] {
   const dir = ".turbo/runs";
   const before = new Set(existsSync(dir) ? readdirSync(dir) : []);
   const run = spawnSync(

@@ -161,6 +161,9 @@ These commands run through Turbo. Hosts with matching tasks can use `pnpm exec d
 | `pnpm verify` | `//#verify:tasks` | Run static checks, the vulnerability audit and the staged secret scan, then `typecheck:affected` and `test:affected`. |
 | `pnpm verify:full` | `//#verify:full:tasks` then `//#audit:quality:tasks` | Run the same initial checks, all typechecks and tests, production and Storybook builds, then maintenance audits. Each stage requires the previous one to pass. |
 | `pnpm health` | `//#health:tasks` | Run maintenance checks and write `reports/health/latest.md` and `latest.json`. Findings are advisory. Incomplete results fail the command. |
+| `pnpm quality:audit` | `//#audit:quality:tasks` | Run the full audit including package lint. The `pnpm audit:quality` alias still works. |
+| `pnpm check:health --pr` | `//#health:pr:tasks` | Report the health checks outside the quality audit and CI. |
+| `pnpm quality:audit --pr` | `//#quality:pr:tasks` | Report duplication and dependency checks once. CI handles package lint. |
 
 Append `--list` to any of these commands to preview its tasks. `pnpm check:health` remains an alias. For a full local static and type check, run `pnpm check:project`.
 
@@ -174,6 +177,8 @@ Append `--list` to any of these commands to preview its tasks. `pnpm check:healt
 For staged guards, `staged.skipCatalogs` and `staged.skipAgents` in [repo-cli.json](../../repo-cli.json) list paths known to have no effect on each generator. Unknown paths, deletions and both sides of renames participate in selection. For maintenance, set `health.sources` and `health.accessibility` to select scan directories.
 
 ## CI reports
+
+The [PR health workflow](../../.github/workflows/pr-health.yml) combines the two `--pr` summaries in one non-blocking comment for the checked commit. Each command writes counts and statuses to the GitHub step output and leaves the full local health report untouched.
 
 Both commands consume existing Playwright JSON results. Replace the sample paths with the report and screenshot paths from your test run.
 

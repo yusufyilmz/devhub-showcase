@@ -115,7 +115,7 @@
 - [Agent skill validation and safe fixes](#skill-validation)
 - [Generated agent instructions — manual testing](#agent-instructions)
 - [Unified repository lookup — manual testing](#repository-lookup)
-- [Staged checks, affected and full verification, and CI](#repository-verification)
+- [Staged checks, verification, CI and the PR health report](#repository-verification)
 - [Private responsive preview — task 11](#responsive-preview)
 - [Private saved revision history — task 10](#revision-history)
 - [App route colocation — manual testing](#route-colocation)
@@ -289,7 +289,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Fresh Next.js build and CI regression — task 04 support | Build fix shipped in PR #84; production verification is separate | [Open guide](#ci-build) |
 | Agent skill validation | Check canonical skill files, previews, JSON and staged changes | [Open guide](#skill-validation) |
 | Generated agent instructions | Preview, refresh and check the root guide and verify preservation of local rules | [Open guide](#agent-instructions) |
-| Repository verification commands and CI | Staged checks, affected and full verification, retries and parallel CI. Manual and hosted acceptance pending | [Open guide](#repository-verification) |
+| Repository verification commands and CI | Staged checks, affected and full verification, CI and the advisory PR report. Hosted acceptance pending | [Open guide](#repository-verification) |
 | Reviewed scheduled snapshots — task 16 | Implemented checkpoint; migration, worker credentials and recurring scheduler required; production unverified | [Open guide](#scheduled-publication) |
 
 ### Password access
@@ -1154,7 +1154,7 @@ Use the [deployment setup](../deployments.md) for the current routing. Local sel
 
 ### Code Quality and Verify
 
-Verify requires Unit tests, Production monorepo build and Build Storybook. Code Quality reports separately. Check the [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) for the run's actual job results.
+Verify requires Unit tests and the combined Production and Storybook builds job. Code quality reports separately. Check the [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) for the run's actual job results.
 
 ### Verification recorded on 2026-11-05
 
@@ -3062,7 +3062,7 @@ See [lookup usage](../../tools/dev-tools/README.md#token-bounded-repository-look
 
 **PR preparation, repository verification and CI**
 
-**Scope/status:** Verification command hierarchy, fresh-by-default runner, explicit catalog generation, affected workspaces, maintenance audits, CLI delegation and CI orchestration. Changes are proposed in [PR #235](https://github.com/yusufyilmz/devhub-showcase/pull/235) and also applied to the UI v2 foundation branch. Local verification and hosted acceptance are pending; the deployment gate policy is unchanged.
+**Scope/status:** Verification commands, catalog generation, affected workspaces, maintenance audits, combined builds and the advisory PR report. Hosted acceptance is pending. The deployment requirements are unchanged.
 
 **Prerequisites:** Use a disposable checkout/worktree of the commit under review with no unrelated edits. Run commands from the repository root using Node from `.nvmrc` (currently v26.13.1), pnpm from `package.json` (currently 12.26.0), and `pnpm install --frozen-lockfile`. Have the comparison base available locally for affected selection, Gitleaks on PATH, registry/network access for vulnerability checks and the documented non-production build environment. Install actionlint for workflow validation. Use GitHub Actions access to a disposable PR or the matching recorded run; never merge, dispatch a main-branch deployment or use production secrets for this checklist. Local CLI steps need no app HTTP route or test account; GitHub URLs and paths identify the source or workflow under review. Substitute the current PR number when checking a different branch.
 
@@ -3092,17 +3092,18 @@ See [lookup usage](../../tools/dev-tools/README.md#token-bounded-repository-look
 | 8 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | On a disposable checkout with current catalogs, temporarily edit a generated workspace `CATALOG.md` by appending a harmless test marker. Run `pnpm check:catalogs`, `pnpm build`, and `pnpm check:catalogs` again. Then run `pnpm generate:catalogs` followed by `pnpm check:catalogs`. | Both pre-generation catalog checks fail without rewriting the stale file, and the production build does not regenerate it. Explicit generation restores the expected catalog, after which check mode passes. Restore the fixture checkout afterward. | **Not run** |
 | 9 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm build:affected` after a known workspace edit, `pnpm build:studio`, and `pnpm build:storybook`; compare `pnpm storybook:build`. | Affected builds select relevant tasks and dependencies; the Studio build targets MyDevStudio; both Storybook commands use the same static build path. Record selected tasks, output and any environment blockers. | **Not run** |
 | 10 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm checks exports`, `pnpm checks catalogs` and their root equivalents. Run `pnpm check:docs` and `pnpm check:links`. | CLI checks delegate to the canonical root scripts and propagate failures. Documentation formatting, Markdown lint and internal links pass without modifying files. | **Not run** |
-| 11 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Open the Actions run for a disposable draft PR containing these workflow changes. Inspect Code quality, Unit tests, build, Storybook and Verify. | Draft PRs run lint, typechecking and unit tests. The non-draft build, Storybook, browser and Verify jobs do not run. No deployment occurs. | **Not run** |
-| 12 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Mark the disposable PR ready for review (do not merge). Inspect the new run and its step logs. | Code quality calls `pnpm check:ci`; Unit tests calls `pnpm test`; Production monorepo build calls `pnpm build`; Build Storybook calls `pnpm build:storybook`. The redundant standalone architecture, cycles and dependency-audit steps are absent. Studio Playwright remains non-blocking. | **Not run** |
-| 13 | [PR Quality workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/quality-pr.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/quality-pr.yml` | Inspect the ready PR's PR Quality run and its job logs. | The existing Code Quality job runs only `pnpm audit:quality`, not a second full verification or production build. Secret Scan independently scans commit history. | **Not run** |
-| 14 | [PR checks](https://github.com/yusufyilmz/devhub-showcase/pull/235/checks) | `/yusufyilmz/devhub-showcase/pull/235/checks` | Inspect Verify, Code quality and Studio Playwright for the matching ready PR SHA. Compare a failed required job result with a successful one using an existing failed test run or a disposable PR fixture; do not trigger deployment. | Verify succeeds only when Unit tests, Production monorepo build and Build Storybook succeed. Code quality and Studio Playwright report separately under the unchanged deployment policy. No PR run deploys Studio. | **Not run** |
+| 11 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Open the Actions run for a disposable draft PR containing these workflow changes. Inspect the jobs and PR comments. | Draft PRs run lint, typechecking and unit tests. The combined build, PR report, secret scan, browser and Verify jobs stay skipped. No deployment occurs. | **Not run** |
+| 12 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Mark the disposable PR ready for review (do not merge). Inspect the new run and its step logs. | Code quality runs `pnpm check:ci` and Unit tests runs `pnpm test`. The combined build runs `pnpm build:verify` and builds shared dependencies once. Secret Scan checks commit history separately. | **Not run** |
+| 13 | [PR health workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/pr-health.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/pr-health.yml` | On a same-repository PR, compare the run summary and comment. Rerun the workflow and check the comment again. | `pnpm check:health --pr` and `pnpm quality:audit --pr` cover distinct checks. One comment shows both sections and links to the checked commit. The rerun updates that comment. Findings and incomplete checks remain visible without failing the workflow. | **Not run** |
+| 14 | [PR checks](https://github.com/yusufyilmz/devhub-showcase/pull/235/checks) | `/yusufyilmz/devhub-showcase/pull/235/checks` | Inspect Verify, Code quality and Studio Playwright for the matching ready PR SHA. Compare a failed required job result with a successful one using an existing failed test run or a disposable PR fixture; do not trigger deployment. | Verify succeeds only when unit tests, production and Storybook all succeed. Code quality and Studio Playwright report separately under the unchanged deployment policy. No PR run deploys Studio. | **Not run** |
 | 15 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Run `actionlint` from the repository root with the reviewed workflow files and inspect deployment conditions in `.github/workflows/ci.yml` without dispatching a main-branch run. | Workflow syntax and expressions validate; deployment remains restricted to eligible main-branch runs after Verify and affected-app selection. No deployment or production smoke test is implied. | **Not run** |
+| 16 | [PR health workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/pr-health.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/pr-health.yml` | Inspect an existing ready fork or Dependabot PR run. | The report appears in the run summary. The comment step is skipped and the checks run with read-only permissions. | **Not run** |
 
 ### Related evidence and detail
 
 - [Command definitions](../../package.json) and [standard checks](../testing.md#standard-checks).
 - [Verification runner](../../tools/dev-tools/checks/check-verify.ts), [Turbo task graph](../../turbo.json) and [regression tests](../../tools/dev-tools/checks/check-verify.test.ts).
-- [CI / CD](../../.github/workflows/ci.yml), [PR Quality](../../.github/workflows/quality-pr.yml) and [deployment policy](../deployments.md).
+- [CI / CD](../../.github/workflows/ci.yml), [PR health and quality](../../.github/workflows/pr-health.yml) and [deployment policy](../deployments.md).
 - [Testing and verification](../testing.md) and [catalog generation](#catalog-generation).
 
 Automated and hosted evidence: **Not run** in the documentation update. A passing GitHub Verify job is not evidence that the maintenance, manual, browser, database or production checks passed. Record the actual job conclusions separately.

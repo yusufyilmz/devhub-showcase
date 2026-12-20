@@ -117,7 +117,7 @@ testing: |-
 pullRequests: |-
   Review the diff for scope and secrets. Update docs for changed commands, boundaries or behavior. During implementation run `pnpm check:quick` and focused tests. For a small change, run only the matching tests and affected typechecks, then say which wider checks you skipped. After a larger change, run `pnpm verify` once at the end. Tell the user before a small request spreads across packages. Add relevant builds for UI, routes or runtime configuration. Confirm the affected selection includes local changes and new workspaces. Run full checks if uncertain.
 
-  Before a PR run `pnpm verify:full`. Report actual results, skipped checks and blockers. See [Verify](.github/workflows/ci.yml), [PR quality](.github/workflows/quality-pr.yml) and [browser CI](.github/workflows/e2e.yml).
+  Before a PR run `pnpm verify:full`. Report actual results, skipped checks and blockers. See [Verify](.github/workflows/ci.yml), [PR health and quality](.github/workflows/pr-health.yml) and [browser CI](.github/workflows/e2e.yml).
 
 reading: |-
   Use the [workflow index](docs/README.md#current-studio-workflows) to locate a manual checklist and the [design system](DESIGN.md) for visual decisions. For package moves, read [placement rules](docs/conventions.md#where-code-goes) and [boundaries](docs/architecture.md#enforced-workspace-boundaries).

@@ -5,7 +5,7 @@
   "scripts": {
     "agents": "dev-tools agents",
     "assist": "biome check --write --formatter-enabled=false --linter-enabled=false .",
-    "audit:quality": "turbo run '//#audit:quality:tasks' --env-mode=loose",
+    "audit:quality": "pnpm quality:audit",
     "audit:skills": "dev-tools check-skills --audit",
     "build": "turbo run build",
     "build:affected": "turbo run build --affected",
@@ -128,6 +128,7 @@
     "prepare": "husky",
     "prepare:commit": "pnpm run generate:artifacts && pnpm run format",
     "prepush": "dev-tools prepush lint lint:docs check:links",
+    "quality:audit": "dev-tools health --audit",
     "report:skills": "dev-tools check-skills --audit --json",
     "setup": "dev-tools setup",
     "setup:e2e": "pnpm exec playwright install chromium",

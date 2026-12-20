@@ -1,4 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 import type { Check } from "./result.ts";
 
@@ -16,6 +17,27 @@ export function totals(checks: Check[]) {
   const count = (status: Check["status"]) =>
     checks.filter((check) => check.status === status).length;
   return `${checks.length} checks, ${count("pass")} passed, ${count("review")} for review, ${count("skipped")} skipped, ${count("incomplete")} incomplete`;
+}
+
+// Keep file paths, source text and raw tool output out of public comments.
+export function prSummary(checks: Check[]) {
+  return [
+    totals(checks),
+    "",
+    "| Check | Status | Findings |",
+    "| --- | --- | ---: |",
+    ...checks.map(
+      ({ name, status, findings }) => `| \`${name}\` | ${status} | ${findings.length || "—"} |`,
+    ),
+  ].join("\n");
+}
+
+export function writePrSummary(checks: Check[]) {
+  const summary = prSummary(checks);
+  console.info(summary);
+  if (!process.env.GITHUB_OUTPUT) return;
+  const delimiter = randomUUID();
+  appendFileSync(process.env.GITHUB_OUTPUT, `summary<<${delimiter}\n${summary}\n${delimiter}\n`);
 }
 
 export function markdown(date: string, checks: Check[]) {

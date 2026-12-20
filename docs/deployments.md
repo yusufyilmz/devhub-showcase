@@ -14,7 +14,7 @@ Use this guide to check how CI selects a production release and to find the work
 
 The [change selector](../tools/dev-tools/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
 
-**Verify** requires the unit, workspace build and Storybook build jobs. Code quality and Studio Playwright report separately. Draft PRs run code quality and unit checks before the full gate starts on ready-for-review.
+**Verify** requires unit tests and a successful `pnpm build:verify` run covering production and Storybook. Code quality, secret scanning and the [advisory PR report](../.github/workflows/pr-health.yml) report separately. Draft PRs run lint, typechecks and unit tests until marked ready for review.
 
 ## Existing deployment target and configuration
 

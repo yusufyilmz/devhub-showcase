@@ -48,13 +48,7 @@
   },
   "tasks": {
     "//#audit:quality:tasks": {
-      "dependsOn": [
-        "//#check:packages",
-        "//#check:duplicates",
-        "//#check:depcheck",
-        "//#check:depcheck:workspaces",
-        "//#check:unused:deps"
-      ]
+      "dependsOn": ["//#check:packages", "//#quality:pr:tasks"]
     },
     "//#check:accessibility": { "cache": false },
     "//#check:agents": { "cache": false },
@@ -154,17 +148,11 @@
     "//#check:unused:docs": { "cache": false },
     "//#check:unused:files": { "cache": false },
     "//#check:unused:namespaces": { "cache": false },
-    "//#health:tasks": {
+    "//#health:pr:tasks": {
       "dependsOn": [
-        "//#check:docs:format",
         "//#lint:docs",
         "//#check:unused:docs",
-        "//#check:duplicates",
-        "//#check:depcheck",
-        "//#check:depcheck:workspaces",
-        "//#check:i18n",
         "//#check:unused:code",
-        "//#check:unused:deps",
         "//#check:css",
         "//#check:file-size",
         "//#check:todos",
@@ -174,7 +162,23 @@
         "//#check:accessibility"
       ]
     },
+    "//#health:tasks": {
+      "dependsOn": [
+        "//#check:docs:format",
+        "//#check:i18n",
+        "//#health:pr:tasks",
+        "//#quality:pr:tasks"
+      ]
+    },
     "//#lint:docs": { "cache": false },
+    "//#quality:pr:tasks": {
+      "dependsOn": [
+        "//#check:duplicates",
+        "//#check:depcheck",
+        "//#check:depcheck:workspaces",
+        "//#check:unused:deps"
+      ]
+    },
     "//#test:agent-authoring": { "cache": false },
     "//#verify:builds": {
       "cache": false,
