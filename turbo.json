@@ -29,9 +29,9 @@
     "envMode": "strict",
     "inputs": [
       "pnpm-workspace.yaml",
-      "shared/dev-tools/tsconfig/*.json",
-      "shared/dev-tools/tsconfig/*.d.ts",
-      "shared/dev-tools/tsdown/*.ts"
+      "shared/devtools/tsconfig/*.json",
+      "shared/devtools/tsconfig/*.d.ts",
+      "shared/devtools/tsdown/*.ts"
     ],
     "passThroughEnv": ["NODE_OPTIONS"],
     "remoteCache": {

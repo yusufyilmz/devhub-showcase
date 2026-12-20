@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [ main ]
     paths:
+      - ".changeset/**"
       - "shared/**"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -12,7 +13,7 @@ on:
       - ".github/workflows/publish.yml"
   push:
     branches: [ main ]
-    paths: [ "shared/release.json" ]
+    paths: [ ".changeset/**", "shared/*/package.json" ]
 
 permissions:
   contents: read
@@ -29,8 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # A push can contain multiple commits. Compare with main before the entire push.
-          fetch-depth: ${{ github.event_name == 'push' && '0' || '1' }}
+          # Changesets needs the base branch. A release can span multiple commits.
+          fetch-depth: 0
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
@@ -40,17 +41,23 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - name: Check for a release version increase
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      # Pull request checkouts have origin/main but no local main branch.
+      - run: pnpm changeset:status ${{ github.event_name == 'pull_request' && '--since origin/main' || '' }}
+      - name: Check for pending Changesets
+        id: mode
+        if: github.event_name == 'push'
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+      - name: Select version increases from consumed changesets
         id: release
         if: github.event_name == 'push'
         env:
           BEFORE: ${{ github.event.before }}
-        run: node shared/dev-tools/pack/release.mjs --check-version "$BEFORE" >> "$GITHUB_OUTPUT"
-      - run: pnpm install --frozen-lockfile --ignore-scripts
+        run: node "$GITHUB_WORKSPACE/shared/devtools/pack/release.mjs" --check-version "$BEFORE" >> "$GITHUB_OUTPUT"
       - run: pnpm check:security
       - run: pnpm --filter '@mydevstudio/*' typecheck
-      - run: pnpm exec vitest run --project @mydevstudio/dev-tools --project @mydevstudio/services --project @mydevstudio/ui --maxWorkers=3
-      - run: node --test shared/dev-tools/pack/release.node-test.mjs
+      - run: pnpm exec vitest run --project @mydevstudio/devtools --project @mydevstudio/services --project @mydevstudio/ui --maxWorkers=3
+      - run: node --test shared/devtools/pack/release.node-test.mjs
       - name: Validate archives and run the npm publication dry run
         env:
           NPM_RELEASE_DIR: ${{ runner.temp }}/npm-release
@@ -59,10 +66,10 @@ jobs:
         id: checksums
         working-directory: ${{ runner.temp }}/npm-release
         run: |
-          sha512sum dev-tools.tgz services.tgz ui.tgz > SHA512SUMS
+          sha512sum devtools.tgz services.tgz ui.tgz > SHA512SUMS
           echo "digest=$(sha256sum SHA512SUMS | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.release.outputs.publish == 'true'
+        if: steps.release.outputs.releases != ''
         with:
           name: npm-release
           path: ${{ runner.temp }}/npm-release/
@@ -70,7 +77,39 @@ jobs:
           retention-days: 7
     outputs:
       digest: ${{ steps.checksums.outputs.digest }}
-      publish: ${{ steps.release.outputs.publish }}
+      mode: ${{ steps.mode.outputs.mode }}
+      releases: ${{ steps.release.outputs.releases }}
+
+  version:
+    name: Open or update the release PR
+    needs: packages
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.repository == 'yusufyilmz/mydevstudio' && needs.packages.outputs.mode == 'version'
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.26.0
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          script: pnpm changeset:version
+          pr-title: "chore: release shared packages"
+          commit-message: "chore: release shared packages"
 
   publish:
     name: Publish validated packages
@@ -78,7 +117,7 @@ jobs:
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
       github.repository == 'yusufyilmz/mydevstudio' && github.event.repository.private == false &&
-      needs.packages.outputs.publish == 'true'
+      needs.packages.outputs.releases != ''
     environment: npm
     permissions:
       contents: read
@@ -90,8 +129,10 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            shared/dev-tools/pack/release.mjs
-            shared/release.json
+            shared/devtools/pack/release.mjs
+            shared/devtools/package.json
+            shared/services/package.json
+            shared/ui/package.json
             .nvmrc
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -113,5 +154,6 @@ jobs:
       - name: Publish with npm trusted publishing or an initial release token
         env:
           NPM_RELEASE_DIR: ${{ runner.temp }}/npm-release
+          NPM_RELEASE_PACKAGES: ${{ needs.packages.outputs.releases }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: node shared/dev-tools/pack/release.mjs
+        run: node shared/devtools/pack/release.mjs

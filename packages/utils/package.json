@@ -32,7 +32,7 @@
   "main": "src/index.ts",
   "scripts": {
     "build": "tsdown",
-    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
+    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "lint": "biome lint .",
@@ -51,7 +51,7 @@
     "short-uuid": "catalog:"
   },
   "devDependencies": {
-    "@mydevstudio/dev-tools": "workspace:*",
+    "@mydevstudio/devtools": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "beautify-console-log": "catalog:",

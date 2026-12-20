@@ -1,6 +1,6 @@
 {
   "name": "@mydevstudio/services",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Supabase authentication, subscription billing, Redis caching, fixed-window rate limiting, browser notifications and Web Push.",
   "repository": {
@@ -41,7 +41,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
+    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "lint": "biome lint .",
     "prepack": "node -e \"require('node:fs').rmSync('dist',{force:true,recursive:true})\" && pnpm run build",

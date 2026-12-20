@@ -24,7 +24,7 @@ PageForge builds sites, including portfolios. Studio is the signed-in workspace 
   - [`types/`](packages/types/package.json) — `@internal/types` ([guide](packages/types/README.md))
   - [`utils/`](packages/utils/package.json) — `@internal/utils` ([guide](packages/utils/README.md))
 - `shared/`
-  - [`dev-tools/`](shared/dev-tools/package.json) — `@mydevstudio/dev-tools` ([guide](shared/dev-tools/README.md))
+  - [`devtools/`](shared/devtools/package.json) — `@mydevstudio/devtools` ([guide](shared/devtools/README.md))
   - [`services/`](shared/services/package.json) — `@mydevstudio/services` ([guide](shared/services/README.md))
   - [`ui/`](shared/ui/package.json) — `@mydevstudio/ui` ([guide](shared/ui/README.md))
 
@@ -130,7 +130,7 @@ Read [engineering conventions](docs/conventions.md) before changing code or pack
 - `lib` owns domain services, repositories, private database clients in `src/db` and Studio quota policies. Use `@mydevstudio/services` subpaths for auth, billing, Redis cache, fixed-window rate limiting and notifications. Keep services in flat domain folders with export-only index files and colocated tests. Keep billing presentation in `@mydevstudio/ui/billing` and app-specific plans, storage and actions in Studio’s `src/features/billing`. Never import `@internal/*` or app code from `shared/`. Group tests by domain. Keep schemas and document models in `types` independently of config. Import `Database` and `Json` from `@internal/types/supabase`. Generic helpers belong in `utils`. Use `@internal/lib/services/calendar` with Studio calendar service bindings.
 - Keep shared hooks, contexts, stores and state providers together in `packages/runtime/src/<domain>`. Import them from `@internal/runtime/<domain>`. Keep portable visual components and their presentation contracts in `shared/ui/src`.
 - Use `@internal/*` for private libraries and tools. Keep npm candidates under `shared/` with the `@mydevstudio` scope. Import UI through the public subpaths of `@mydevstudio/ui` in `shared/ui`.
-- Keep `@mydevstudio/services`, `@mydevstudio/ui` and `@mydevstudio/dev-tools` free of workspace dependencies. Hosts supply routes, translations, storage and data. Keep commands under `shared/dev-tools` and reusable presets in `shared/dev-tools/configs`. Keep host overrides and Figma snapshots in `tools/configs`. Each standalone check has a Commander entry in `checks/check-<name>.ts`. Configure command groups in `turbo.json` and project settings in `repo-cli.json`. See [package integration](docs/reference/shared-packages.md) and [CLI tools](shared/dev-tools/README.md).
+- Keep `@mydevstudio/services`, `@mydevstudio/ui` and `@mydevstudio/devtools` free of workspace dependencies. Hosts supply routes, translations, storage and data. Keep commands under `shared/devtools` and reusable presets in `shared/devtools/configs`. Keep host overrides and Figma snapshots in `tools/configs`. Each standalone check has a Commander entry in `checks/check-<name>.ts`. Configure command groups in `turbo.json` and project settings in `repo-cli.json`. See [package integration](docs/reference/shared-packages.md) and [CLI tools](shared/devtools/README.md).
 - Consult the owning catalog before changing exports. Edit package guidance in `catalog.guide.md`, the manifest and source exports as needed. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
 
 ### MyDevStudio Page Domains
@@ -192,6 +192,8 @@ Update the feature checklist and contents entry in the [Studio guide](docs/testi
 Follow the [commit and pull request conventions](docs/conventions.md#tests-commits-and-documentation).
 
 Review the diff for scope and secrets. Update docs for changed commands, boundaries or behavior. During implementation run `pnpm check:quick` and focused tests. For a small change, run only the matching tests and affected typechecks, then say which wider checks you skipped. After a larger change, run `pnpm verify` once at the end. Tell the user before a small request spreads across packages. Add relevant builds for UI, routes or runtime configuration. Confirm the affected selection includes local changes and new workspaces. Run full checks if uncertain.
+
+If a PR changes what an `@mydevstudio/*` package ships, run `pnpm changeset` and include the generated `.changeset/*.md` file in the PR. Check the planned releases with `pnpm changeset:status`. See [changesets](docs/conventions.md#changesets) for scope and version choices.
 
 Before a PR run `pnpm verify:full`. Report actual results, skipped checks and blockers. See [Verify](.github/workflows/ci.yml), [PR health and quality](.github/workflows/pr-health.yml) and [browser CI](.github/workflows/e2e.yml).
 

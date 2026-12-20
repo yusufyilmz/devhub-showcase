@@ -54,7 +54,7 @@ jobs:
       - name: Detect changed applications
         id: apps
         run: >-
-          node shared/dev-tools/mydevstudio/ci/changes.ts
+          node shared/devtools/mydevstudio/ci/changes.ts
           --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH"
           --head "$GITHUB_SHA" --github-output "$GITHUB_OUTPUT"
           --step-summary "$GITHUB_STEP_SUMMARY"

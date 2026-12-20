@@ -1,0 +1,47 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": "//",
+  "linter": {
+    "rules": {
+      "complexity": {
+        "noExcessiveCognitiveComplexity": "off",
+        "noVoid": "off"
+      },
+      "style": {
+        "noNonNullAssertion": "off",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": [
+                  "@internal/**",
+                  "@/**",
+                  "my-dev-studio",
+                  "my-dev-studio/**",
+                  "storybook-app",
+                  "storybook-app/**",
+                  "apps/**",
+                  "packages/**",
+                  "**/../apps/**",
+                  "**/../packages/**",
+                  "**/../tools/**"
+                ],
+                "message": "Keep shared packages independent. Pass app and internal dependencies in from the host."
+              },
+              {
+                "group": ["@mydevstudio/devtools", "@mydevstudio/devtools/**"],
+                "message": "Use relative imports within @mydevstudio/devtools instead of the package alias."
+              }
+            ]
+          }
+        }
+      },
+      "suspicious": {
+        "noConsole": "off",
+        "noExplicitAny": "off",
+        "noUndeclaredEnvVars": "off"
+      }
+    }
+  }
+}

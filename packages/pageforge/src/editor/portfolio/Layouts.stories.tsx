@@ -51,7 +51,12 @@ export const Designer: Story = {
 export const Engineer: Story = {
   args: { profile: { ...sample, portfolioType: "engineer" }, username: "alex-morgan" },
   play: async ({ canvas, userEvent }) => {
-    await expect(canvas.getByRole("heading", { level: 1 })).toHaveTextContent("Alex Morgan");
+    const heading = canvas.getByRole("heading", { level: 1 });
+    await expect(heading).toHaveTextContent("Alex Morgan");
+    await expect(heading.closest(".hero-frame")).toHaveStyle({
+      "background-color": "rgba(0, 0, 0, 0)",
+      "border-width": "0px",
+    });
     await expect(canvas.getByRole("navigation", { name: "Portfolio sections" })).toBeVisible();
     const reveal = canvas.getByRole("button", { name: /Hover to explore|Tap for details/ });
     await userEvent.click(reveal);
@@ -63,5 +68,22 @@ export const Engineer: Story = {
   },
   render: ({ profile: example }) => (
     <EngineerPage featured profile={example} resources={getPortfolioResources(example)} />
+  ),
+};
+
+export const EngineerFramed: Story = {
+  args: Engineer.args,
+  play: async ({ canvas }) => {
+    const frame = canvas.getByRole("heading", { level: 1 }).closest(".hero-frame");
+    await expect(frame).toHaveStyle({ "border-width": "1px" });
+    await expect(frame).not.toHaveStyle({ "background-color": "rgba(0, 0, 0, 0)" });
+  },
+  render: ({ profile: example }) => (
+    <EngineerPage
+      featured
+      heroVariant="framed"
+      profile={example}
+      resources={getPortfolioResources(example)}
+    />
   ),
 };

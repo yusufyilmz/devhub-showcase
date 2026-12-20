@@ -9,7 +9,7 @@ Search by exact export name or keyword from the repository root.
 pnpm --silent lookup "defaultLocale" --package @internal/config --limit 2
 ```
 
-Pass a result ID as the next query for details. See [lookup options](../../shared/dev-tools/README.md#token-bounded-repository-lookup).
+Pass a result ID as the next query for details. See [lookup options](../../shared/devtools/README.md#token-bounded-repository-lookup).
 
 See [package.json](package.json) for exports, scripts and dependencies.
 <!-- END:catalog-lookup -->

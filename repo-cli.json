@@ -24,8 +24,8 @@
       "verify:full": "Run static and security checks, all typechecks and tests, builds and maintenance audits"
     }
   },
-  "catalogRenderer": "shared/dev-tools/mydevstudio/catalog/ui-registry.ts",
-  "checkConfigDirectory": "shared/dev-tools/mydevstudio/configs",
+  "catalogRenderer": "shared/devtools/mydevstudio/catalog/ui-registry.ts",
+  "checkConfigDirectory": "shared/devtools/mydevstudio/configs",
   "checks": { "secrets": "check:secrets:worktree" },
   "exports": {
     "@internal/lib": ["./src/index.ts", "./src/services/"]

@@ -12,13 +12,17 @@ export async function updateSession(request: NextRequest, env: SupabasePublicEnv
     cookieOptions: { secure: process.env.NODE_ENV !== "development" },
     cookies: {
       getAll: () => request.cookies.getAll(),
-      setAll(cookies) {
+      setAll(cookies, headers) {
         for (const { name, value } of cookies) request.cookies.set(name, value);
         response = NextResponse.next({ request });
         for (const { name, value, options } of cookies) response.cookies.set(name, value, options);
+        // Cache headers keep a refreshed session cookie out of shared caches.
+        for (const [name, value] of Object.entries(headers ?? {}))
+          response.headers.set(name, value);
       },
     },
   });
-  await supabase.auth.getUser();
+  // Verifies the token signature locally when the project uses asymmetric keys.
+  await supabase.auth.getClaims();
   return response;
 }

@@ -16,14 +16,14 @@
     "types": ["node", "vitest/globals"]
   },
   "exclude": ["node_modules", "**/dist/**", "wip"],
-  "extends": "@mydevstudio/dev-tools/typescript/react-library.json",
+  "extends": "@mydevstudio/devtools/typescript/react-library.json",
   "include": [
     "packages/**/*.test.ts",
     "packages/**/*.test.tsx",
     "apps/**/*.test.ts",
     "apps/**/*.test.tsx",
-    "shared/dev-tools/**/*.ts",
-    "shared/dev-tools/**/*.tsx",
+    "shared/devtools/**/*.ts",
+    "shared/devtools/**/*.tsx",
     "shared/services/src/**/*.test.ts",
     "shared/ui/src/**/*.test.ts",
     "shared/ui/src/**/*.test.tsx",

@@ -34,8 +34,8 @@ Use the original master ID and key to match records across renames. Keep variant
 ### 2. Establish a fast comparison and a real source link
 
 1. Confirm `git remote get-url origin`, the target branch and the merged revision. The [manifest](../../shared/ui/package.json) names `yusufyilmz/mydevstudio` while the checkout uses `yusufyilmz/devhub-showcase`. Check redirects and the URL Dev Mode actually opens. Resolve any mismatch with the owner. Verify that `shared/ui/src` exists at the target revision before a family can be locked.
-2. Compare the current Figma draft with the local checkout now. In parallel, pin the previous and current **Components published** versions by ID, label and date for the [release comparison](../../shared/dev-tools/README.md#figma-release-comparison). Keep the draft and published evidence separate.
-3. For a quick check, set `FROM` and `TO` to those verified IDs and run the ActivityItem command below. The [diff implementation](../../shared/dev-tools/figma/diff.ts) reads each of [six configured pages](../../repo-cli.json) twice in sequence. A focused master normally takes two node requests. Oversized, timed out or truncated responses now fall back to ordered child requests at the same pin. Reserve the full comparison for release review and use matching saved snapshots for repeats.
+2. Compare the current Figma draft with the local checkout now. In parallel, pin the previous and current **Components published** versions by ID, label and date for the [release comparison](../../shared/devtools/README.md#figma-release-comparison). Keep the draft and published evidence separate.
+3. For a quick check, set `FROM` and `TO` to those verified IDs and run the ActivityItem command below. The [diff implementation](../../shared/devtools/figma/diff.ts) reads each of [six configured pages](../../repo-cli.json) twice in sequence. A focused master normally takes two node requests. Oversized, timed out or truncated responses now fall back to ordered child requests at the same pin. Reserve the full comparison for release review and use matching saved snapshots for repeats.
 4. If history returns 403, verify `file_versions:read` or pass both pins with `file_content:read`. Without pins, mark release history **Blocked** and continue draft checks. Never store tokens or private snapshots in Git. For moved, added or removed masters, check both source and destination pages.
 
 ### 3. Prove one family, then review the remaining batches
@@ -108,13 +108,13 @@ After the owner merges, confirm the source links on main. Repeat the dry run for
 | Mappings | `pnpm figma:parse` and `pnpm figma:check` | 226 passed initially. The follow-up parsed and dry-ran 212 non-icon mappings, including four compatibility targets for validation only. |
 | Preview | `pnpm figma:preview`, Activity batch with `--all` and actual variant targets | All 226 default previews passed initially. All 212 non-icon defaults passed again after the slot repairs. |
 | Browser | `pnpm storybook` and the [comparison guide](../../shared/ui/tools/design-library.md#match-the-story-to-the-reference) | Targeted local Chromium checks and consumer results above. Human review remains open. |
-| Tests | `pnpm exec vitest run --project @mydevstudio/ui` and focused dev-tools tests | 1,042 UI and 23 Figma tests passed. Dev-tools build, affected typechecks and template typecheck passed. |
-| Workspace | `pnpm check:quick`, `pnpm check:docs`, `pnpm check:links` and `pnpm verify` | Initial quick checks, docs, links and both dev-tools and Storybook builds passed. The follow-up resolved the original test failures below. |
+| Tests | `pnpm exec vitest run --project @mydevstudio/ui` and focused devtools tests | 1,042 UI and 23 Figma tests passed. devtools build, affected typechecks and template typecheck passed. |
+| Workspace | `pnpm check:quick`, `pnpm check:docs`, `pnpm check:links` and `pnpm verify` | Initial quick checks, docs, links and both devtools and Storybook builds passed. The follow-up resolved the original test failures below. |
 | Release and lock | Dev Mode readback, publication, consumer smoke test and lock readback | Pending merge, selection and approval |
 
 ### Remaining verification limits
 
-- The two test environments now supply NODE_ENV. The CLI, duplicate scanner and paused package workflow tests reflect the current workspace. All 19 targeted tests passed. Knip now checks Code Connect entry points and accounts for its virtual Figma module and the two CLI tools invoked by dev-tools.
+- The two test environments now supply NODE_ENV. The CLI, duplicate scanner and paused package workflow tests reflect the current workspace. All 19 targeted tests passed. Knip now checks Code Connect entry points and accounts for its virtual Figma module and the two CLI tools invoked by devtools.
 - All six nested and slot regression tests passed. The strict template typecheck and link checks passed. See the [PR](https://github.com/yusufyilmz/mydevstudio/pull/269) for the latest full workspace run.
 - P4.2 through P5.2 remain pending. No new native edits, publication, version save, locks or post-lock checks were performed. Reconfirm current main, check scoped dry-run output and verify the actual Dev Mode source and Storybook links before release approval.
 

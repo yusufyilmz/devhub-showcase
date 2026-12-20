@@ -19,7 +19,7 @@ Use this guide for package ownership, request boundaries and data flow. For a ne
 | `packages/assistant` | Chat screens, companion guides, model orchestration, proposals and PDF rendering. Domain services authorize persisted changes. |
 | `packages/runtime` | Browser hooks and stores. Exclude private payloads from telemetry. |
 | `packages/trello` | Board integration |
-| [`shared/dev-tools`](../shared/dev-tools/README.md) | Reusable commands, generators, deployment tools and [TypeScript, Biome, tsdown and check presets](../shared/dev-tools/README.md#shared-presets). The [Studio tools](../shared/dev-tools/README.md#studio-tools) stay out of the npm build. [Design snapshots](../shared/dev-tools/mydevstudio/configs/ui-effects/) live with Studio’s check settings. |
+| [`shared/devtools`](../shared/devtools/README.md) | Reusable commands, generators, deployment tools and [TypeScript, Biome, tsdown and check presets](../shared/devtools/README.md#shared-presets). The [Studio tools](../shared/devtools/README.md#studio-tools) stay out of the npm build. [Design snapshots](../shared/devtools/mydevstudio/configs/ui-effects/) live with Studio’s check settings. |
 | [`shared/ui`](../shared/ui/README.md) | Reusable controls, layouts, theme tokens and foundation CSS. Import through the [`@mydevstudio/ui` subpaths](../shared/ui/package.json). |
 | [`packages/test`](../packages/test/README.md) | Reusable test data, test setup and mocks |
 | `apps/my-dev-studio/supabase` | Studio configuration, schema and access policies |
@@ -39,7 +39,7 @@ A service entry point can expose the types, schemas, and domain errors needed by
 Biome rejects imports from `@internal/*` and app code throughout `shared/`, including stories and tests. Dependency Cruiser also checks resolved paths into `packages/` and `apps/`.
 
 - `pnpm check:boundaries` checks that imports stay inside their workspace or use declared package dependencies. Turbo's `shared` and `app` tags also prevent shared packages from depending on apps, including through another package. [Turbo configuration](../turbo.json)
-- `pnpm check:architecture` runs `pnpm check:imports` and `pnpm check:circular`. `check:imports` checks source-level rules. Shared packages cannot import apps, `@internal/types` cannot import `@internal/config`, and only lib can import its database and repository implementations. The shared services package is independent of every other workspace. [Studio import rules](../shared/dev-tools/mydevstudio/configs/.dependency-cruiser.cjs) extend the [shared rules](../shared/dev-tools/checks/configs/.dependency-cruiser.cjs).
+- `pnpm check:architecture` runs `pnpm check:imports` and `pnpm check:circular`. `check:imports` checks source-level rules. Shared packages cannot import apps, `@internal/types` cannot import `@internal/config`, and only lib can import its database and repository implementations. The shared services package is independent of every other workspace. [Studio import rules](../shared/devtools/mydevstudio/configs/.dependency-cruiser.cjs) extend the [shared rules](../shared/devtools/checks/configs/.dependency-cruiser.cjs).
 
 See [dependency conventions](conventions.md#tooling-and-dependencies) for declarations, test fixtures, and import examples.
 

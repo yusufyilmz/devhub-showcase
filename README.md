@@ -114,7 +114,7 @@ The packages under `shared/` can be used outside MyDevStudio. They have no depen
 | --- | --- | --- |
 | [`@mydevstudio/ui`](https://www.npmjs.com/package/@mydevstudio/ui) | React components, layout and section primitives, theme tokens, motion and effects. | [Next.js setup](shared/ui/docs/npm.md) · [Component index](shared/ui/CATALOG.md#component-index) |
 | [`@mydevstudio/services`](https://www.npmjs.com/package/@mydevstudio/services) | Authentication, billing, caching, rate limits, HTTP helpers and notifications. | [Entry points and optional providers](shared/services/README.md) |
-| [`@mydevstudio/dev-tools`](https://www.npmjs.com/package/@mydevstudio/dev-tools) | Workspace lookup, catalog and instruction generators, checks and reusable presets. | [CLI setup](shared/dev-tools/docs/npm.md) · [Commands](shared/dev-tools/README.md) |
+| [`@mydevstudio/devtools`](https://www.npmjs.com/package/@mydevstudio/devtools) | Workspace lookup, catalog and instruction generators, checks and reusable presets. | [CLI setup](shared/devtools/docs/npm.md) · [Commands](shared/devtools/README.md) |
 
 The [design system](DESIGN.md) pairs [theme tokens](shared/ui/docs/styling.md) with [Storybook states and Figma Code Connect mappings](shared/ui/docs/storybook.md). In Storybook, switch brands, color modes, density and motion to compare the same component across themes.
 
@@ -175,6 +175,7 @@ Run commands from the repository root. Start with [focused tests](docs/testing.m
 | Check staged files or verify affected workspaces | `pnpm check` or `pnpm verify` |
 | Build the app or Storybook | `pnpm build:studio` or `pnpm build:storybook` |
 | Run full checks, tests, builds and maintenance audits | `pnpm verify:full` |
+| Record a package change and preview pending versions | `pnpm changeset`, then `pnpm changeset:status` |
 | Test the three npm archives in disposable projects | `pnpm test:publish` |
 
 ### Repository health
@@ -183,13 +184,13 @@ Run commands from the repository root. Start with [focused tests](docs/testing.m
 
 ### CV generation
 
-Run `pnpm cv:generate` to choose a public profile and output path, or use `pnpm cv:generate --args output/my-cv.pdf main` for the main profile. The [generator](shared/dev-tools/mydevstudio/generators/cv.ts) uses the [PDF template](packages/assistant/templates/cv.json.hbs) and refuses to overwrite an existing file. Download private versions from Studio.
+Run `pnpm cv:generate` to choose a public profile and output path, or use `pnpm cv:generate --args output/my-cv.pdf main` for the main profile. The [generator](shared/devtools/mydevstudio/generators/cv.ts) uses the [PDF template](packages/assistant/templates/cv.json.hbs) and refuses to overwrite an existing file. Download private versions from Studio.
 
 ## CI and deployment
 
 - **Application** · [Verify](.github/workflows/ci.yml) requires unit tests and both the production and Storybook builds. Quality and secret scans report separately. Eligible changes on `main` can deploy to Vercel. [Storybook](.github/workflows/deploy-storybook.yml) publishes separately to GitHub Pages.
 - **Browser tests** · The automatic Studio browser job is disabled in CI. Run the affected journeys locally or dispatch the [Playwright workflow](.github/workflows/e2e.yml). Fixture results cover the app flow. Live providers and hosted database policies need separate checks.
-- **npm** · [Release CI](.github/workflows/publish.yml) validates the shared packages on relevant PRs. Publication requires a stable version increase in [`shared/release.json`](shared/release.json) on `main`. The first entry sets a baseline. The release job verifies the exact tested archives before publishing. See [release and retry instructions](docs/deployments.md#npm-package-checks).
+- **npm** · Run `pnpm changeset` for changes to published packages. After merge, [release CI](.github/workflows/publish.yml) opens or updates a release PR with independent versions and changelogs. Merging that PR publishes only the selected, tested archives. See [release and retry instructions](docs/deployments.md#npm-package-checks).
 
 ## Documentation
 
@@ -199,7 +200,7 @@ Use the [documentation index](docs/README.md) to find a guide, the [manual check
 
 - Update [feature availability](docs/features.md) and [deployment instructions](docs/deployments.md) in their own guides. Link to them here when a new workflow needs an entry point.
 - To refresh the section counts, run `node packages/pageforge/docs/section-builder-inventory.mjs` in a checkout with full Git history. Use `catalog` for the example count and add the two `families` counts.
-- After editing package exports or source guides, [regenerate catalogs](shared/dev-tools/README.md#generate-catalogs-for-every-workspace-package) with `pnpm generate:catalogs`.
+- After editing package exports or source guides, [regenerate catalogs](shared/devtools/README.md#generate-catalogs-for-every-workspace-package) with `pnpm generate:catalogs`.
 - The first sentence of this README supplies the overview in [AGENTS.md](AGENTS.md). If it changes, run `pnpm generate:agents-md` and review the diff. Check both documents with `pnpm check:docs` and `pnpm check:links`.
 
 [Contributing](CONTRIBUTING.md) · [Engineering conventions](docs/conventions.md) · [Testing](docs/testing.md) · [Observability](docs/observability.md) · [Security](SECURITY.md)
