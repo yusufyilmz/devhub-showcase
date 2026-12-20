@@ -62,7 +62,11 @@ describe("GitHub workflows", () => {
     expect(gate.env.BEFORE).toContain("github.event.before");
     const fixture = project();
     onTestFinished(fixture.cleanup);
-    const env = { HOME: fixture.root, PATH: process.env.PATH };
+    const env: NodeJS.ProcessEnv = {
+      HOME: fixture.root,
+      NODE_ENV: "test",
+      PATH: process.env.PATH,
+    };
     const git = (...args: string[]) =>
       execFileSync("git", args, { cwd: fixture.root, encoding: "utf8", env }).trim();
     git("init", "--quiet");
