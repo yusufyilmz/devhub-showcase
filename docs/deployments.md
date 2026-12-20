@@ -9,24 +9,29 @@ Use this guide to check how CI selects a production release and to find the work
 | Changed path | MyDevStudio deploy selection |
 | --- | --- |
 | `apps/my-dev-studio/**` | Selected |
-| `packages/**`, `shared/**`, workspace build configuration and GitHub workflows/actions | Selected |
+| `packages/**`, `public-packages/**`, workspace build configuration and GitHub workflows/actions | Selected |
 | Changes limited to Storybook or documentation | Skipped |
 
-The [change selector](../shared/devtools/mydevstudio/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
+The [change selector](../public-packages/devtools/mydevstudio/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
 
 **Verify** requires unit tests and a successful `pnpm build:verify` run covering production and Storybook. Code quality, secret scanning and the [advisory PR report](../.github/workflows/pr-health.yml) report separately. Draft PRs run lint, typechecks and unit tests until marked ready for review.
 
 ## npm package checks
 
-[Publish npm packages](../.github/workflows/publish.yml) validates pull requests that touch shared packages or release inputs. The validation job has read access and receives no npm publishing credentials. It runs the dependency audit, typechecks and tests all three packages, builds candidate archives, and checks them in fresh consumer projects.
+[Publish npm packages](../.github/workflows/publish.yml) checks feature PRs that touch public packages or release inputs. `pnpm verify:changeset` compares the working tree with the merge base of `origin/main` or `--since <ref>`. It includes committed, staged, unstaged and untracked changes. Each changed public package needs a new or updated `.changeset/*.md` file naming it with a patch, minor or major bump and a summary. One file can cover several packages. Existing unchanged notes, empty changesets and `none` bumps do not count.
+
+The command skips private workspaces, tests, stories, internal tooling and documentation outside the published guides. The read-only CI job separately checks boundaries, audits dependencies, typechecks and tests all three packages, and rehearses npm installation. Run `pnpm test:publish` for the archive rehearsal alone.
 
 ### Release a package
 
 1. Run `pnpm changeset` in the feature branch. Select only the affected packages and write a short note for consumers. Use patch for a fix, minor for a compatible feature and major for a breaking change. Include the generated file under `.changeset/` in the feature PR. Preview pending versions with `pnpm changeset:status`.
-2. Merge the feature PR. The [Changesets action](https://github.com/changesets/action) runs `pnpm changeset:version` on a release branch. It opens or updates a PR that removes the notes and updates each selected manifest and `CHANGELOG.md`. The [configuration](../.changeset/config.json) versions the three private shared workspaces independently and excludes apps and internal packages.
-3. Review the release PR and merge it into `main` when ready to publish. The workflow compares the entire push with its previous commit. It selects a package only if a removed changeset names it and its stable version increased. A manual version edit alone cannot trigger a release. Missing history and invalid versions for a selected package fail validation.
+2. Merge the feature PR. The [Changesets action](https://github.com/changesets/action) runs `pnpm changeset:version` on a release branch. It opens or updates a PR that removes the notes and updates each selected manifest and `CHANGELOG.md`. The [configuration](../.changeset/config.json) versions the three public packages independently and excludes apps and internal packages.
+3. Review the versions and changelogs in **chore: release shared packages**. The bot puts `[skip ci]` on its generated commit to [skip PR workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs). If you add required status checks to `main`, revisit this setting because skipped workflows can leave required checks pending.
+4. Merge the release PR into `main` to start publishing automatically. Approving a review or closing the PR without merging cannot publish. The [merge event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request_target) runs from the default branch and works even when the skip marker suppresses the push workflow. It requires the GitHub Actions bot's `changeset-release/main` branch in this repository and an exact match between the merged commit and the event's `main` commit.
 
-On the release branch, run `node shared/devtools/pack/release.mjs --check-version "$(git rev-parse origin/main)"` to preview selection without contacting npm. For example, `releases=ui` selects UI alone. An empty `releases=` skips publication. To rehearse versioning locally, use a disposable checkout because `pnpm changeset:version` edits manifests and consumes pending notes.
+The workflow validates the merged code and compares it with its first parent. It selects a package only if a removed changeset names it and its stable version increased. A manual version edit alone cannot trigger a release. Missing history and invalid versions for a selected package fail validation.
+
+On the release branch, run `node public-packages/devtools/pack/release.mjs --check-version "$(git rev-parse origin/main)"` to preview selection without contacting npm. For example, `releases=ui` selects UI alone. An empty `releases=` skips publication. To rehearse versioning locally, use a disposable checkout because `pnpm changeset:version` edits manifests and consumes pending notes.
 
 ### Before an automated release
 
@@ -38,13 +43,13 @@ On the release branch, run `node shared/devtools/pack/release.mjs --check-versio
 
 | Package | Contents verified in the consumer |
 | --- | --- |
-| [Dev tools](../shared/devtools/docs/npm.md) | Compiled CLI, declarations, templates and presets. The three commands run in a standalone app. |
-| [Services](../shared/services/README.md) | Compiled modules and declarations. Tests cover portable imports and optional providers separately. |
-| [UI](../shared/ui/docs/npm.md) | React, TypeScript and CSS sources plus styling guidance. All subpaths resolve without stories, tests or app media. |
+| [Dev tools](../public-packages/devtools/docs/npm.md) | Compiled CLI, declarations, templates and presets. The three commands run in a standalone app. |
+| [Services](../public-packages/services/README.md) | Compiled modules and declarations. Tests cover portable imports and optional providers separately. |
+| [UI](../public-packages/ui/docs/npm.md) | Compiled React modules, declarations and CSS plus styling guidance. All subpaths resolve without stories, tests or app media. |
 
-The [packaging step](../shared/devtools/pack/candidate.mjs) keeps the workspace version and removes the private flag, development dependencies and scripts only in the temporary archive. On the release push, the validation job retains the exact archives that passed the [consumer tests](../shared/devtools/pack/npm-packages.node-test.mjs). A separate job verifies their checksums, then checks each selected manifest and registry version before publishing with provenance. Only this job can request an OIDC token.
+The [packaging step](../public-packages/devtools/pack/candidate.mjs) keeps the workspace version and removes development dependencies and scripts only in the temporary archive. On release merge, the validation job retains the exact archives that passed the [consumer tests](../public-packages/devtools/pack/npm-packages.node-test.mjs). A separate job verifies their checksums, then checks each selected manifest and registry version before publishing with provenance. Only this job can request an OIDC token.
 
-npm publishes packages individually. If a run stops after a partial release, rerun the failed job with the original artifacts. The [release script](../shared/devtools/pack/release.mjs) skips an existing version with matching integrity and stops on different bytes. For a conflicting version, investigate the existing release and add a new changeset for that package. Confirm each released version and its provenance on npm after publication.
+npm publishes packages individually. If a run stops after a partial release, rerun the failed job with the original artifacts. The [release script](../public-packages/devtools/pack/release.mjs) skips an existing version with matching integrity and stops on different bytes. For a conflicting version, investigate the existing release and add a new changeset for that package. Confirm each released version and its provenance on npm after publication.
 
 ## Existing deployment target and configuration
 
@@ -82,9 +87,9 @@ Run `pnpm check` and `pnpm test` for workspace verification. Use actionlint for 
 Local selection previews do not deploy anything:
 
 ```sh
-node shared/devtools/mydevstudio/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
-node shared/devtools/mydevstudio/ci/changes.ts --paths shared/ui/src/example.tsx
-node shared/devtools/mydevstudio/ci/changes.ts --paths docs/example.md
+node public-packages/devtools/mydevstudio/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
+node public-packages/devtools/mydevstudio/ci/changes.ts --paths public-packages/ui/src/example.tsx
+node public-packages/devtools/mydevstudio/ci/changes.ts --paths docs/example.md
 ```
 
 See the [manual acceptance guide](testing/manual-testing.md#deployments) for links, expected results and the distinction between local tests, configuration changes and a real post-merge production deployment.

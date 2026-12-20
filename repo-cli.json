@@ -24,8 +24,8 @@
       "verify:full": "Run static and security checks, all typechecks and tests, builds and maintenance audits"
     }
   },
-  "catalogRenderer": "shared/devtools/mydevstudio/catalog/ui-registry.ts",
-  "checkConfigDirectory": "shared/devtools/mydevstudio/configs",
+  "catalogRenderer": "public-packages/devtools/mydevstudio/catalog/ui-registry.ts",
+  "checkConfigDirectory": "public-packages/devtools/mydevstudio/configs",
   "checks": { "secrets": "check:secrets:worktree" },
   "exports": {
     "@internal/lib": ["./src/index.ts", "./src/services/"]
@@ -33,22 +33,22 @@
   "figma": {
     "fileUrl": "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio",
     "pages": ["1174:1041", "1155:20897", "1155:20898", "1155:20899", "1155:20902", "2135:843"],
-    "register": "shared/ui/docs/figma/ui-migration-register.csv"
+    "register": "public-packages/ui/docs/figma/ui-migration-register.csv"
   },
   "generators": {
-    "componentDirectory": "shared/ui/src/core",
+    "componentDirectory": "public-packages/ui/src/core",
     "cvTemplate": "packages/assistant/templates/cv.json.hbs",
     "devToolsVersion": "workspace:*",
     "scope": "@internal"
   },
   "health": {
-    "accessibility": ["apps", "packages", "shared/ui"],
+    "accessibility": ["apps", "packages", "public-packages/ui"],
     "buildDirectory": "apps/my-dev-studio/.next",
     "examples": [".env.example", "apps/my-dev-studio/.env.example"],
     "externalClasses": ["rdp-", "sb-"],
     "keptCss": [],
     "schemas": ["packages/config/src/env/index.ts", "packages/config/src/env/supabase-public.ts"],
-    "sources": ["apps", "packages", "shared"]
+    "sources": ["apps", "packages", "public-packages"]
   },
   "hostManifest": "apps/my-dev-studio/package.json",
   "hostModules": {
@@ -72,7 +72,7 @@
       "apps/*/src/**/*.{js,jsx,ts,tsx,css}",
       "apps/*/uitests/**/*.{ts,tsx}",
       "packages/*/src/**/*.{js,jsx,ts,tsx,css}",
-      "shared/ui/src/**/*.{js,jsx,ts,tsx,css}"
+      "public-packages/ui/src/**/*.{js,jsx,ts,tsx,css}"
     ],
     "skipCatalogs": [
       "apps/*/src/**/*.{js,jsx,ts,tsx,css}",
@@ -102,7 +102,7 @@
     },
     "titles": {
       "App/Billing/Billing Page": "Storybook/Billing Page",
-      "App/Site/Page Shell": "UI/Layout/Page Shell",
+      "App/Layout/Site/Page Shell": "UI/Layout/Page Shell",
       "PageForge/Page Builder": "PageForge/Original/Page Builder",
       "PageForge/Portfolio/CV Settings Editor": "Studio/cv-settings-editor/CvSettingsEditor",
       "PageForge/Portfolio/Layout Editor": "Studio/layout-editor/LayoutEditor",
@@ -128,5 +128,5 @@
     "imports": { "@mydevstudio/ui/theme/appearance": "./appearance" }
   },
   "uiPackage": "@mydevstudio/ui",
-  "uiSource": "shared/ui/src"
+  "uiSource": "public-packages/ui/src"
 }

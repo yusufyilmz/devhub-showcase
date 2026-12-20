@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "declaration": true,
+    "noEmit": false,
+    "outDir": "dist",
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src"
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/assets",
+    "src/story-helpers",
+    "src/**/*.test.*",
+    "src/**/*.stories.*",
+    "src/**/*.examples.*",
+    "src/**/*.figma.*",
+    "src/**/story-*.ts",
+    "src/**/testing.ts"
+  ],
+  "extends": "./tsconfig.json"
+}

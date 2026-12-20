@@ -34,7 +34,7 @@ export default mergeConfig(
       projects: [
         "apps/*/vitest.config.mts",
         "packages/*/vitest.config.mts",
-        "shared/*/vitest.config.mts",
+        "public-packages/*/vitest.config.mts",
 
         // Real Chromium browser tests for Storybook.
         {

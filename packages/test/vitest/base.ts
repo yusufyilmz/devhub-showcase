@@ -82,8 +82,8 @@ export const baseConfig = defineConfig({
       },
 
       ...packageFolders.flatMap((folder) => exportAliases(folder)),
-      ...exportAliases("services", "shared"),
-      ...exportAliases("ui", "shared"),
+      ...exportAliases("services", "public-packages"),
+      ...exportAliases("ui", "public-packages"),
     ],
     tsconfigPaths: true,
   },

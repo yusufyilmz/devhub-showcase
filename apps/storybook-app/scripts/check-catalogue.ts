@@ -13,7 +13,7 @@ if (!indexPath) throw new Error("Pass the path to Storybook's generated index.js
 
 const repository = new URL("../../../", import.meta.url);
 const storybook = fileURLToPath(new URL("apps/storybook-app/", repository));
-const ui = new URL("shared/ui/", repository);
+const ui = new URL("public-packages/ui/", repository);
 const register = new URL("docs/figma/ui-migration-register.csv", ui);
 const rows = readMigrationRegister(readFileSync(register, "utf8"));
 const { entries } = JSON.parse(readFileSync(indexPath, "utf8")) as {

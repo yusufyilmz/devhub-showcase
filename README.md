@@ -1,4 +1,4 @@
-# <img src="shared/ui/src/assets/studio/studio-icon.svg" width="32" height="32" alt=""> MyDevStudio
+# <img src="public-packages/ui/src/assets/studio/studio-icon.svg" width="32" height="32" alt=""> MyDevStudio
 
 MyDevStudio is a Next.js application for building websites, portfolios and PDF CVs in one private workspace. Arrange pages and sections in **PageForge**, then review and publish from **Studio**. Saving your next edit leaves the live version untouched.
 
@@ -108,15 +108,15 @@ The server verifies the session and checks access to each private resource. Supa
 
 ### Shared packages
 
-The packages under `shared/` can be used outside MyDevStudio. They have no dependencies on the app or private `@internal/*` packages.
+The root, `apps/` and `packages/` are private. `public-packages/` contains the three public npm packages. Run `pnpm build:public` to compile them and `pnpm check:boundaries` to check that none depends on a private workspace. Local imports use source files. The npm packages expose JavaScript and type declarations from `dist/`.
 
 | npm | What ships | Start here |
 | --- | --- | --- |
-| [`@mydevstudio/ui`](https://www.npmjs.com/package/@mydevstudio/ui) | React components, layout and section primitives, theme tokens, motion and effects. | [Next.js setup](shared/ui/docs/npm.md) · [Component index](shared/ui/CATALOG.md#component-index) |
-| [`@mydevstudio/services`](https://www.npmjs.com/package/@mydevstudio/services) | Authentication, billing, caching, rate limits, HTTP helpers and notifications. | [Entry points and optional providers](shared/services/README.md) |
-| [`@mydevstudio/devtools`](https://www.npmjs.com/package/@mydevstudio/devtools) | Workspace lookup, catalog and instruction generators, checks and reusable presets. | [CLI setup](shared/devtools/docs/npm.md) · [Commands](shared/devtools/README.md) |
+| [`@mydevstudio/ui`](https://www.npmjs.com/package/@mydevstudio/ui) | React components, layout and section primitives, theme tokens, motion and effects. | [Next.js setup](public-packages/ui/docs/npm.md) · [Component index](public-packages/ui/CATALOG.md#component-index) |
+| [`@mydevstudio/services`](https://www.npmjs.com/package/@mydevstudio/services) | Authentication, billing, caching, rate limits, HTTP helpers and notifications. | [Entry points and optional providers](public-packages/services/README.md) |
+| [`@mydevstudio/devtools`](https://www.npmjs.com/package/@mydevstudio/devtools) | Workspace lookup, catalog and instruction generators, checks and reusable presets. | [CLI setup](public-packages/devtools/docs/npm.md) · [Commands](public-packages/devtools/README.md) |
 
-The [design system](DESIGN.md) pairs [theme tokens](shared/ui/docs/styling.md) with [Storybook states and Figma Code Connect mappings](shared/ui/docs/storybook.md). In Storybook, switch brands, color modes, density and motion to compare the same component across themes.
+The [design system](DESIGN.md) pairs [theme tokens](public-packages/ui/docs/styling.md) with [Storybook states and Figma Code Connect mappings](public-packages/ui/docs/storybook.md). In Storybook, switch brands, color modes, density and motion to compare the same component across themes.
 
 ## Start locally
 
@@ -176,6 +176,7 @@ Run commands from the repository root. Start with [focused tests](docs/testing.m
 | Build the app or Storybook | `pnpm build:studio` or `pnpm build:storybook` |
 | Run full checks, tests, builds and maintenance audits | `pnpm verify:full` |
 | Record a package change and preview pending versions | `pnpm changeset`, then `pnpm changeset:status` |
+| Check that every changed public package has a [changeset](docs/deployments.md#npm-package-checks) | `pnpm verify:changeset` |
 | Test the three npm archives in disposable projects | `pnpm test:publish` |
 
 ### Repository health
@@ -184,7 +185,7 @@ Run commands from the repository root. Start with [focused tests](docs/testing.m
 
 ### CV generation
 
-Run `pnpm cv:generate` to choose a public profile and output path, or use `pnpm cv:generate --args output/my-cv.pdf main` for the main profile. The [generator](shared/devtools/mydevstudio/generators/cv.ts) uses the [PDF template](packages/assistant/templates/cv.json.hbs) and refuses to overwrite an existing file. Download private versions from Studio.
+Run `pnpm cv:generate` to choose a public profile and output path, or use `pnpm cv:generate --args output/my-cv.pdf main` for the main profile. The [generator](public-packages/devtools/mydevstudio/generators/cv.ts) uses the [PDF template](packages/assistant/templates/cv.json.hbs) and refuses to overwrite an existing file. Download private versions from Studio.
 
 ## CI and deployment
 
@@ -200,7 +201,7 @@ Use the [documentation index](docs/README.md) to find a guide, the [manual check
 
 - Update [feature availability](docs/features.md) and [deployment instructions](docs/deployments.md) in their own guides. Link to them here when a new workflow needs an entry point.
 - To refresh the section counts, run `node packages/pageforge/docs/section-builder-inventory.mjs` in a checkout with full Git history. Use `catalog` for the example count and add the two `families` counts.
-- After editing package exports or source guides, [regenerate catalogs](shared/devtools/README.md#generate-catalogs-for-every-workspace-package) with `pnpm generate:catalogs`.
+- After editing package exports or source guides, [regenerate catalogs](public-packages/devtools/README.md#generate-catalogs-for-every-workspace-package) with `pnpm generate:catalogs`.
 - The first sentence of this README supplies the overview in [AGENTS.md](AGENTS.md). If it changes, run `pnpm generate:agents-md` and review the diff. Check both documents with `pnpm check:docs` and `pnpm check:links`.
 
 [Contributing](CONTRIBUTING.md) · [Engineering conventions](docs/conventions.md) · [Testing](docs/testing.md) · [Observability](docs/observability.md) · [Security](SECURITY.md)

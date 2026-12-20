@@ -8,7 +8,7 @@ import {
   customDomainsEnabled,
   isHostedPageForgeHost,
 } from "@/features/pageforge/publishing/domain-routing";
-import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 export default async function NotFound() {
   const request = await headers();

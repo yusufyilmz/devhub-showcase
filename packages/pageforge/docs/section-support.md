@@ -1,6 +1,6 @@
 # Section support and removed implementations
 
-The [migration register](section-builder-inventory.md) tracks paths from [PR #233](https://github.com/yusufyilmz/mydevstudio/pull/233). Old paths below start at `shared/ui/src/sections/` in `a33ccfe5`. **Moved** means a retained implementation has a current consumer. **Replaced** means another component handles the responsibility. Keep the historical references until the listed checks are resolved.
+The [migration register](section-builder-inventory.md) tracks paths from [PR #233](https://github.com/yusufyilmz/mydevstudio/pull/233). Old paths below start at `public-packages/ui/src/sections/` in `a33ccfe5`. **Moved** means a retained implementation has a current consumer. **Replaced** means another component handles the responsibility. Keep the historical references until the listed checks are resolved.
 
 ## Six shared outcomes
 

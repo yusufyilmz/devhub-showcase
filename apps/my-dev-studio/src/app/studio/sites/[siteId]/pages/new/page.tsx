@@ -5,7 +5,7 @@ import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { newPagePath, sitePath } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 import { createPageFromTitle } from "../../../actions";
 

@@ -12,20 +12,21 @@ Read the [shared prerequisites](testing/manual-testing.md#before-you-start) and 
 
 Install with `pnpm install --frozen-lockfile`. Choose the command for the change.
 
-| Command                | Scope                                                     |
-| ---------------------- | --------------------------------------------------------- |
-| `pnpm check:quick`     | Combined Biome, complexity and exports                    |
-| `pnpm verify:affected` | Quick checks, root and affected types, affected tests     |
-| `pnpm check`           | Read-only checks on staged files before commit            |
-| `pnpm check:project`   | Full static checks, then root and workspace types         |
-| `pnpm check:health`    | Maintenance report for configured checks                  |
-| `pnpm verify`          | Static and security checks, affected typechecks and tests |
-| `pnpm verify:full`     | All typechecks and tests, builds and maintenance audits   |
-| `pnpm quality:audit`   | Package lint, duplication and dependency hygiene          |
-| `pnpm test`            | Cached workspace unit suites via Turbo                    |
-| `pnpm test:all`        | All Vitest projects in one process                        |
-| `pnpm test:coverage`   | V8 coverage of the configured source subset               |
-| `pnpm build`           | Production workspace build                                |
+| Command                 | Scope                                                     |
+| ----------------------- | --------------------------------------------------------- |
+| `pnpm check:quick`      | Combined Biome, complexity and exports                    |
+| `pnpm verify:affected`  | Quick checks, root and affected types, affected tests     |
+| `pnpm verify:changeset` | Check release notes for changed public packages           |
+| `pnpm check`            | Read-only checks on staged files before commit            |
+| `pnpm check:project`    | Full static checks, then root and workspace types         |
+| `pnpm check:health`     | Maintenance report for configured checks                  |
+| `pnpm verify`           | Static and security checks, affected typechecks and tests |
+| `pnpm verify:full`      | All typechecks and tests, builds and maintenance audits   |
+| `pnpm quality:audit`    | Package lint, duplication and dependency hygiene          |
+| `pnpm test`             | Cached workspace unit suites via Turbo                    |
+| `pnpm test:all`         | All Vitest projects in one process                        |
+| `pnpm test:coverage`    | V8 coverage of the configured source subset               |
+| `pnpm build`            | Production workspace build                                |
 
 Before committing, use `pnpm check`. Turbo runs applicable staged Biome and Markdown checks alongside Gitleaks and checks for affected skills, catalogs and agent instructions. Partial commits use the staged versions. An empty index diff prints `Nothing staged`. Use `pnpm check:quick` before staging or `pnpm check:project` for the previous full static and type checks.
 
@@ -94,7 +95,7 @@ Use `pnpm --filter my-dev-studio test:e2e` for all desktop and mobile journeys o
 ## Test performance rules
 
 - Benchmark the same command, machine and pass/fail set before and after each change. Record wall time, CPU and the Vitest phase split. Repeat runs and compare against an isolated baseline so edits stay intact. Count actual setup calls before sharing expensive fixtures.
-- Run `pnpm test --force --summarize` to benchmark without Turbo cache hits. Turbo can run five workspaces at once. Each Vitest project allows four workers locally and two in CI. Keep [shared tests](../packages/test/vitest/node.ts), [UI](../shared/ui/vitest.config.mts) and [devtools](../shared/devtools/vitest.config.mts) aligned so `pnpm test:unit` can schedule them together.
+- Run `pnpm test --force --summarize` to benchmark without Turbo cache hits. Turbo can run five workspaces at once. Each Vitest project allows four workers locally and two in CI. Keep [shared tests](../packages/test/vitest/node.ts), [UI](../public-packages/ui/vitest.config.mts) and [devtools](../public-packages/devtools/vitest.config.mts) aligned so `pnpm test:unit` can schedule them together.
 - UI uses `vmForks` for component tests (`.test.tsx`). Each file gets a fresh VM context while workers reuse the DOM setup. Node tests (`.test.ts`) use `forks` because Tailwind needs native module hooks. Run `pnpm exec vitest run --project @mydevstudio/ui` to cover both groups.
 - Use `defineNodeConfig` or `defineReactConfig` from `packages/test/vitest/` for packages that share the test setup. Register packages in the root project list. Resolve migrations and fixtures from `import.meta.url` and load DOM matchers only when `window` exists.
 - Pass each Vitest file as a separate argument. If zsh’s lazy Node loader fails, use `pnpm exec node`. Report interrupted runs as inconclusive and record the actual failing tests for the comparison.
@@ -146,6 +147,6 @@ Distinguish local checks, GitHub `Verify`, deployed smoke checks and external-se
 
 ## UI visual tests
 
-The [UI visual tests workflow](../.github/workflows/chromatic-ui.yml) sends screenshots of the `shared/ui` stories to Chromatic when UI components, the theme or the Storybook setup change, and only for the affected stories (CSS changes capture all of them). Only one story per component is captured: `Default`, or the first one when there is none. Changes on `main` become the baseline; changes on other branches wait for review in Chromatic and do not fail the run. The run is skipped until the `CHROMATIC_PROJECT_TOKEN` repository secret exists.
+The [UI visual tests workflow](../.github/workflows/chromatic-ui.yml) sends screenshots of the `public-packages/ui` stories to Chromatic when UI components, the theme or the Storybook setup change, and only for the affected stories (CSS changes capture all of them). Only one story per component is captured: `Default`, or the first one when there is none. Changes on `main` become the baseline; changes on other branches wait for review in Chromatic and do not fail the run. The run is skipped until the `CHROMATIC_PROJECT_TOKEN` repository secret exists.
 
 To build the same Storybook locally: `pnpm --filter storybook-app build-storybook:ui`. A manual `npx chromatic` run from `apps/storybook-app` uses that script through `chromatic.config.json`, so `@mydevstudio/ui` stories are not sent. For `pnpm --filter storybook-app chromatic`, set `CHROMATIC_PROJECT_TOKEN` in your shell or in the git-ignored `apps/storybook-app/.env`; never put the token in a script.

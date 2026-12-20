@@ -1,6 +1,6 @@
 {
   "extends": ["//"],
-  "tags": ["app"],
+  "tags": ["app", "private"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -17,7 +17,7 @@
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/shared/ui/src/assets/**",
+        "$TURBO_ROOT$/public-packages/ui/src/assets/**",
         "!**/*.md",
         "!**/*.mdx",
         "!**/*.test.ts",

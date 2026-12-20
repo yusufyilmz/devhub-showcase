@@ -3,11 +3,12 @@
   "agentGuidance": true,
   "boundaries": {
     "tags": {
-      "shared": {
+      "private": {
         "dependencies": {
           "deny": ["app"]
         }
-      }
+      },
+      "public": { "dependencies": { "deny": ["private", "app"] } }
     }
   },
   "futureFlags": {
@@ -29,9 +30,9 @@
     "envMode": "strict",
     "inputs": [
       "pnpm-workspace.yaml",
-      "shared/devtools/tsconfig/*.json",
-      "shared/devtools/tsconfig/*.d.ts",
-      "shared/devtools/tsdown/*.ts"
+      "public-packages/devtools/tsconfig/*.json",
+      "public-packages/devtools/tsconfig/*.d.ts",
+      "public-packages/devtools/tsdown/*.ts"
     ],
     "passThroughEnv": ["NODE_OPTIONS"],
     "remoteCache": {
@@ -47,7 +48,7 @@
     "//#check:accessibility": { "cache": false },
     "//#check:agents": { "cache": false },
     "//#check:architecture:tasks": {
-      "dependsOn": ["//#check:imports", "//#check:circular"]
+      "dependsOn": ["//#check:boundaries", "//#check:imports", "//#check:circular"]
     },
     "//#check:assist": { "cache": false },
     "//#check:boundaries": { "cache": false },

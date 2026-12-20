@@ -105,7 +105,7 @@ After the [Sections checks](2026-12-12-ui-sections.md), trace one Engineer portf
 [form]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/views/pageforge/create-page-form.tsx
 [sites]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/views/pageforge/sites-view.tsx
 [schema]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/packages/types/src/page/pageforge/schema.ts
-[renderer]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/shared/ui/src/pageforge/page-composition/page-composition.tsx
+[renderer]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/public-packages/ui/src/pageforge/page-composition/page-composition.tsx
 [edits]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/packages/lib/src/services/pageforge/page-edits.ts
 [ai]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/services/pageforge/assistant.ts
 [images]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/services/pageforge/image-rendition.ts

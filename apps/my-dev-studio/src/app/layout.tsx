@@ -1,4 +1,4 @@
-import "./globals.css";
+import "../styles/globals.css";
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -9,7 +9,6 @@ import { StudioCompanion } from "@internal/assistant/companion/ui";
 import { urls } from "@internal/config";
 import { LocaleProvider } from "@internal/config/i18n/react";
 
-import { SitePageShell } from "@/components/site/SitePageShell";
 import { AccountPreferences } from "@/features/account/AccountPreferences";
 import { readAccountPreferences } from "@/features/account/preferences/account-preferences-data";
 import { readAccountTheme } from "@/features/account/preferences/account-theme";
@@ -24,7 +23,8 @@ import {
   customDomainsEnabled,
   isHostedPageForgeHost,
 } from "@/features/pageforge/publishing/domain-routing";
-import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { SitePageShell } from "@/layout/site/SitePageShell";
 import { getPagePresentation } from "@/lib/site/get-presentation";
 import {
   getProfileStructuredData,
@@ -35,13 +35,13 @@ import {
 } from "@/lib/site/get-site";
 
 const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
+  src: "../styles/fonts/GeistVF.woff",
   variable: "--font-geist-sans",
   weight: "100 900",
 });
 
 const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
+  src: "../styles/fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
 });

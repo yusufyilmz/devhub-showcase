@@ -1,11 +1,11 @@
 # Shared packages in MyDevStudio
 
-Use this guide to connect packages to a MyDevStudio app. To install UI on its own, start with [the consumer guide](../../shared/ui/README.md).
+Use this guide to connect packages to a MyDevStudio app. To install UI on its own, start with [the consumer guide](../../public-packages/ui/README.md).
 
 | Package | Responsibility | Must not depend on |
 | --- | --- | --- |
-| [`@mydevstudio/devtools`](../../shared/devtools/README.md#shared-presets) | Development commands and TypeScript, Biome, tsdown and check presets | Other workspace packages and project data |
-| [`@mydevstudio/services`](../../shared/services/README.md) | Supabase auth, billing, Redis caching, fixed-window rate limits, notifications and Web Push | Private workspaces, repositories, UI, app routes |
+| [`@mydevstudio/devtools`](../../public-packages/devtools/README.md#shared-presets) | Development commands and TypeScript, Biome, tsdown and check presets | Other workspace packages and project data |
+| [`@mydevstudio/services`](../../public-packages/services/README.md) | Supabase auth, billing, Redis caching, fixed-window rate limits, notifications and Web Push | Private workspaces, repositories, UI, app routes |
 | `@mydevstudio/ui` | Controls, cards, editors, section primitives, design tokens and foundation CSS | Other workspace packages, authentication, data access, app routes |
 | `@internal/types` | Saved document schemas and appearance choices | Application routes or React components |
 | `@internal/pageforge` | Site builders, templates and portfolio rendering | App routes or credentials |
@@ -53,19 +53,19 @@ Register each app's callback in Supabase and its origin in Google. Sharing auth 
 
 ## Billing in Studio
 
-The [Studio billing page](../../apps/my-dev-studio/src/features/billing/billing-settings.tsx) passes labels, prices, usage and actions to [`@mydevstudio/ui/billing`](../../shared/ui/src/displays/billing). Use `@mydevstudio/services/billing` for plan periods, usage tracking, pricing validation and safe redirects. Studio owns the plan names, feature limits, portfolio assignment and [Stripe storage adapter](../../apps/my-dev-studio/src/features/billing/stripe-store.ts). The [server binding](../../apps/my-dev-studio/src/features/billing/server.ts) supplies a session client for account actions and separate service settings for usage reservations. [Stripe settings](../../apps/my-dev-studio/src/features/billing/settings.ts) keep return paths and customer idempotency keys stable. The [webhook route](../../apps/my-dev-studio/src/app/api/billing/webhook/route.ts) verifies the signed raw body and rejects live events before synchronization.
+The [Studio billing page](../../apps/my-dev-studio/src/features/billing/billing-settings.tsx) passes labels, prices, usage and actions to [`@mydevstudio/ui/billing`](../../public-packages/ui/src/displays/billing). Use `@mydevstudio/services/billing` for plan periods, usage tracking, pricing validation and safe redirects. Studio owns the plan names, feature limits, portfolio assignment and [Stripe storage adapter](../../apps/my-dev-studio/src/features/billing/stripe-store.ts). The [server binding](../../apps/my-dev-studio/src/features/billing/server.ts) supplies a session client for account actions and separate service settings for usage reservations. [Stripe settings](../../apps/my-dev-studio/src/features/billing/settings.ts) keep return paths and customer idempotency keys stable. The [webhook route](../../apps/my-dev-studio/src/app/api/billing/webhook/route.ts) verifies the signed raw body and rejects live events before synchronization.
 
 ## Components in another app
 
-Use the [UI package guide](../../shared/ui/README.md) for installation, the account menu, sign-in, localized labels, reusable page controls and state. The [styling guide](../../shared/ui/docs/styling.md) covers Tailwind, optional styles and nested themes. UI can be installed independently of the authentication package.
+Use the [UI package guide](../../public-packages/ui/README.md) for installation, the account menu, sign-in, localized labels, reusable page controls and state. The [styling guide](../../public-packages/ui/docs/styling.md) covers Tailwind, optional styles and nested themes. UI can be installed independently of the authentication package.
 
 ## MyDevStudio integration
 
 | Responsibility | Where to change it |
 | --- | --- |
-| Credential endpoints, legal links and translations | [Login route](../../apps/my-dev-studio/src/app/(platform)/login/page.tsx) and [layout labels](../../apps/my-dev-studio/src/lib/i18n/layout-labels.ts) |
-| Saved preferences and notifications | [UI preferences](../../apps/my-dev-studio/src/components/site/page-shell/UiPreferences.tsx) and [page providers](../../apps/my-dev-studio/src/components/site/page-shell/PageProviders.tsx) |
-| App CSS and source scanning | [Studio global stylesheet](../../apps/my-dev-studio/src/app/globals.css) loads the foundation, browser and document defaults, and PageForge portfolio styles. |
+| Credential endpoints, legal links and translations | [Login route](../../apps/my-dev-studio/src/app/(platform)/login/page.tsx) and [layout labels](../../apps/my-dev-studio/src/i18n/layout-labels.ts) |
+| Saved preferences and notifications | [UI preferences](../../apps/my-dev-studio/src/layout/site/page-shell/UiPreferences.tsx) and [page providers](../../apps/my-dev-studio/src/layout/site/page-shell/PageProviders.tsx) |
+| App CSS and source scanning | [Studio global stylesheet](../../apps/my-dev-studio/src/styles/globals.css) loads the foundation, browser and document defaults, and PageForge portfolio styles. |
 | Page and section editing | [PageForge](../../packages/pageforge/README.md#section-builder-reference) owns builders, portfolio layout and PDF settings. |
 
 MyDevStudio uses the Tailwind PostCSS integration. Storybook uses [the Vite integration](../../apps/storybook-app/vite.config.ts). Dependency versions are pinned in the [workspace catalog](../../pnpm-workspace.yaml).

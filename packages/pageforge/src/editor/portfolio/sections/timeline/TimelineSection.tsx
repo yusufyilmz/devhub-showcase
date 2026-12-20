@@ -13,7 +13,7 @@ import type { SectionProps } from "../types";
 
 type TimelineSectionProps = SectionProps & {
   eyebrow?: string;
-  heading?: "original" | "shared";
+  heading?: "original" | "public-packages";
   highlightedItemId?: string;
 };
 

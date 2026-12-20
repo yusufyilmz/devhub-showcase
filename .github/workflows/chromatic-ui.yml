@@ -1,18 +1,18 @@
 name: UI visual tests
 
-# Chromatic compares screenshots of the shared/ui stories only. It runs on push, which
+# Chromatic compares screenshots of the public-packages/ui stories only. It runs on push, which
 # keeps baselines tied to real commits, and only when something that changes their look changed.
 # TurboSnap (onlyChanged) then captures just the stories those files affect.
 on:
   push:
     paths:
-      - "shared/ui/src/**"
-      - "!shared/ui/src/**/*.test.ts"
-      - "!shared/ui/src/**/*.test.tsx"
-      - "!shared/ui/src/**/*.figma.ts"
-      - "!shared/ui/src/**/*.figma.batch.ts"
-      - "!shared/ui/src/**/*.figma.batch.json"
-      - "!shared/ui/src/**/*.md"
+      - "public-packages/ui/src/**"
+      - "!public-packages/ui/src/**/*.test.ts"
+      - "!public-packages/ui/src/**/*.test.tsx"
+      - "!public-packages/ui/src/**/*.figma.ts"
+      - "!public-packages/ui/src/**/*.figma.batch.ts"
+      - "!public-packages/ui/src/**/*.figma.batch.json"
+      - "!public-packages/ui/src/**/*.md"
       - "apps/storybook-app/.storybook/**"
       - ".github/workflows/chromatic-ui.yml"
   workflow_dispatch:
@@ -79,6 +79,6 @@ jobs:
           onlyChanged: true
           # CSS pulled in with @import is outside the story import graph, so capture everything.
           externals: |
-            shared/ui/src/**/*.css
+            public-packages/ui/src/**/*.css
           autoAcceptChanges: main
           exitZeroOnChanges: true

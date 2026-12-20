@@ -10,7 +10,7 @@ import { ThemeToggle } from "@mydevstudio/ui/theme-toggle";
 
 import { env } from "@/env";
 import { pageForgeCreationReturn } from "@/features/pageforge/access/creation-return";
-import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 import { signInWithGoogle } from "./actions";
 

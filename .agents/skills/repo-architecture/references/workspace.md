@@ -6,18 +6,18 @@ Follow the [repository placement rules](../../../../AGENTS.md#apps-and-packages)
 | --- | --- |
 | Route, metadata or transport | [Studio routes](../../../../apps/my-dev-studio/src/app) |
 | App-only screen or request binding | [Studio features](../../../../apps/my-dev-studio/src/features) |
-| CLI commands and package checks | [Development tools](../../../../shared/devtools/README.md) |
-| Portable UI, section building blocks or generic editor controls | [UI source](../../../../shared/ui/src) and [public exports](../../../../shared/ui/package.json) |
+| CLI commands and package checks | [Development tools](../../../../public-packages/devtools/README.md) |
+| Portable UI, section building blocks or generic editor controls | [UI source](../../../../public-packages/ui/src) and [public exports](../../../../public-packages/ui/package.json) |
 | PageForge builders, rendering, templates or document edits | [PageForge source](../../../../packages/pageforge/src) and [placement table](../../../../docs/conventions.md#pageforge) |
-| Theme variables and foundations | [Theme source](../../../../shared/ui/src/styles) |
+| Theme variables and foundations | [Theme source](../../../../public-packages/ui/src/styles) |
 | Validated document or API contract | [Shared types](../../../../packages/types/src) |
 | Assistant workflow or CV generation | [Assistant source](../../../../packages/assistant/src) |
-| Authentication, billing logic, Redis cache, rate limiting or Web Push | [Shared services](../../../../shared/services/README.md) |
+| Authentication, billing logic, Redis cache, rate limiting or Web Push | [Shared services](../../../../public-packages/services/README.md) |
 | Persistence, publication or calendar service | [Lib services](../../../../packages/lib/src/services) |
 | Interface locale and translated labels | [Shared i18n](../../../../packages/config/src/i18n) |
 
 Keep UI callbacks and fixtures independent of request credentials. Bind session, navigation and transport in the app.
 
-Use `@mydevstudio/ui/billing` for billing presentation and [Studio billing](../../../../apps/my-dev-studio/src/features/billing) for plan rules, assignment and persistence. Workspaces in `shared/` cannot import `@internal/*` or app code.
+Use `@mydevstudio/ui/billing` for billing presentation and [Studio billing](../../../../apps/my-dev-studio/src/features/billing) for plan rules, assignment and persistence. Workspaces in `public-packages/` cannot import `@internal/*` or app code.
 
 Other package owners include `config` (validated settings, locales, URLs and templates), `types` (contracts and appearance options), `runtime` (browser hooks, storage keys and client state), `trello` (board integrations) and `utils` (generic helpers and logging). Use the [Storybook scopes](../../../../apps/storybook-app/.storybook/story-scope.ts) to select focused previews, UI snapshots or the full library with Studio views.

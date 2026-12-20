@@ -20,7 +20,7 @@ import {
 } from "@mydevstudio/ui/theme/appearance";
 import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
-/** Global theme recipes from shared/ui/src/styles/tokens/effects/index.css. */
+/** Global theme recipes from public-packages/ui/src/styles/tokens/effects/index.css. */
 const materials = [
   "glass",
   "frosted",

@@ -5,12 +5,12 @@ For releases, [pin the pair](figma.md#published-releases) first. Otherwise confi
 ## Match the same experience
 
 1. Look up the master in the [family register](../../../../DESIGN.md#look-up-a-record). Confirm ID, key, variant and dependencies. For a removed ID, follow the parent, replacements and existing consumers before recommending retirement.
-2. Follow the [public export](../../../../shared/ui/package.json) into the implementation, styles, tests, colocated story and a real caller. Check actual imports, props, defaults, supported states, slots, swaps and overrides. Identify what the app supplies. A story may stub a callback or omit a permission check.
+2. Follow the [public export](../../../../public-packages/ui/package.json) into the implementation, styles, tests, colocated story and a real caller. Check actual imports, props, defaults, supported states, slots, swaps and overrides. Identify what the app supplies. A story may stub a callback or omit a permission check.
 3. Match content, fonts, crop, width, theme, density and state in the approved render, Storybook and consuming screen. Compare default and non-default states. Exercise the same keyboard, pointer, touch and recovery paths where relevant. Apply the [visual checks](../references/visual-quality.md) and [parity checks](../references/parity.md). Document missing views and intentional exceptions.
 
 ## Attribute each difference
 
-Trace a differing property from the master through its resolved alias and WEB syntax to the [loaded stylesheet](../../../../shared/ui/src/styles/tokens/index.css), computed style and overriding selector. Check an unrelated consumer. Separate shared values or presets from component defaults, host layout, content, stale fixtures and prototype simulations. Count a shared cause once and list its affected families.
+Trace a differing property from the master through its resolved alias and WEB syntax to the [loaded stylesheet](../../../../public-packages/ui/src/styles/tokens/index.css), computed style and overriding selector. Check an unrelated consumer. Separate shared values or presets from component defaults, host layout, content, stale fixtures and prototype simulations. Count a shared cause once and list its affected families.
 
 | Finding | Evidence and recommendation |
 | --- | --- |

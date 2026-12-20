@@ -18,7 +18,7 @@ The [master board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=7
 | [Platform Pages](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681cb953f000cb6909bde) | 13 not started | Check sign-in, resume, private-page and creator entry points first. |
 | [Studio apps](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43531f7bdb568187b741000ccfe91b93) and [Site apps](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43531f7bdb568140845e000cd5a44345) | 30 and 31 not started | Verify Calendar from owner configuration to visitor release first. |
 
-Use the [project roadmap](https://app.notion.com/p/30f31f7bdb5683029ca18143e0f659ec) for dependencies. Pair [V12 screens](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=42c31f7bdb56818cb29e000c1380fdab) with their engineering cards. Keep Studio screens, visitor pages and reusable UI distinct. Check the current tree before following old paths. The shared foundation lives in `shared/ui/src/styles`. The UI retirement card still describes an older checkout.
+Use the [project roadmap](https://app.notion.com/p/30f31f7bdb5683029ca18143e0f659ec) for dependencies. Pair [V12 screens](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=42c31f7bdb56818cb29e000c1380fdab) with their engineering cards. Keep Studio screens, visitor pages and reusable UI distinct. Check the current tree before following old paths. The shared foundation lives in `public-packages/ui/src/styles`. The UI retirement card still describes an older checkout.
 
 ## First work to pick up
 

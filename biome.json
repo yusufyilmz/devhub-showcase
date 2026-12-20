@@ -328,7 +328,7 @@
   },
   "overrides": [
     {
-      "includes": ["shared/**"],
+      "includes": ["public-packages/**"],
       "linter": {
         "rules": {
           "style": {
@@ -452,7 +452,7 @@
       }
     },
     {
-      "includes": ["packages/test/**", "shared/devtools/**"],
+      "includes": ["packages/test/**", "public-packages/devtools/**"],
       "linter": {
         "rules": {
           "complexity": {

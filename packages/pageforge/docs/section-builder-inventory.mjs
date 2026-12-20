@@ -11,7 +11,7 @@ const base = "a33ccfe5437571806ff13a9ce8904a226191031d";
 const review = "d940422f0ab7485ef046df422ce9f1a57ee58cb9";
 const final = "6131d196ee6b4f9bb6c83f30af8e6264f97c07bd";
 const merge = "a14674ad32a9bea4099e0fffcc88d6e2b7b5003d";
-// The pinned revisions predate the move to shared/ui. Keep their original paths here.
+// The pinned revisions predate the move to public-packages/ui. Keep their original paths here.
 const root = "packages/ui/src/sections/";
 const portfolio = "packages/pageforge/src/editor/portfolio/";
 const read = (file) => readFileSync(file, "utf8");
@@ -414,7 +414,7 @@ for (const name of Object.keys(variationFamilies))
     name,
   );
 
-const checkout = git("ls-files", "--", "packages", "apps", "shared");
+const checkout = git("ls-files", "--", "packages", "apps", "public-packages");
 // Use the built index only when requested. A file with the same basename is a
 // comparison candidate, even if an export also has the same name.
 const index = process.argv.includes("--storybook")
@@ -598,7 +598,7 @@ const examples = [
   ["Sections / Services / Index", "Service index"],
   ["Sections / Services / Package", "Service packages"],
 ];
-const manifest = JSON.parse(read("shared/ui/package.json"));
+const manifest = JSON.parse(read("public-packages/ui/package.json"));
 for (const line of read("packages/pageforge/docs/section-library-additions.tsv")
   .trimEnd()
   .split("\n")
@@ -609,7 +609,7 @@ for (const line of read("packages/pageforge/docs/section-library-additions.tsv")
   const example = examples.find(([prefix]) => name.startsWith(prefix))?.[1];
   const subpath = structure[name];
   const source = subpath
-    ? posix.join("shared/ui", manifest.exports[`./${subpath}`])
+    ? posix.join("public-packages/ui", manifest.exports[`./${subpath}`])
     : ["_Section content", "SectionFrame"].includes(name)
       ? support["section-content-frame.tsx"]
       : undefined;

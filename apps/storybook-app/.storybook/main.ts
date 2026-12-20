@@ -9,7 +9,9 @@ import { getMonorepoAliases } from "./tooling/monorepo-aliases.ts";
 
 const storybookDir = fileURLToPath(new URL("./", import.meta.url));
 const studioDir = fileURLToPath(new URL("../../my-dev-studio/", import.meta.url));
-const artworkDir = fileURLToPath(new URL("../../../shared/ui/src/assets/artwork", import.meta.url));
+const artworkDir = fileURLToPath(
+  new URL("../../../public-packages/ui/src/assets/artwork", import.meta.url),
+);
 const nextFontGoogle = `${storybookDir}next/next-font-google.ts`;
 const nextImage = `${storybookDir}next/next-image.tsx`;
 const nextLink = `${storybookDir}next/next-link.tsx`;
@@ -51,7 +53,7 @@ const config: StorybookConfig = {
   framework: getAbsolutePath("@storybook/react-vite"),
   previewAnnotations: scope === "combined" ? [`${storybookDir}providers.tsx`] : [],
   staticDirs: [
-    { from: "../../../shared/ui/src/assets/examples", to: "/examples" },
+    { from: "../../../public-packages/ui/src/assets/examples", to: "/examples" },
     { from: artworkDir, to: "/artwork" },
   ],
   stories: storyGlobs(scope),
@@ -74,8 +76,9 @@ const config: StorybookConfig = {
       ...existing,
       ...getMonorepoAliases(),
       // Studio stories use the app's tsconfig paths (apps/my-dev-studio/tsconfig.json).
-      { find: /^@\/components\//, replacement: `${studioDir}src/components/` },
       { find: /^@\/features\//, replacement: `${studioDir}src/features/` },
+      { find: /^@\/i18n\//, replacement: `${studioDir}src/i18n/` },
+      { find: /^@\/layout\//, replacement: `${studioDir}src/layout/` },
       { find: /^@\/lib\//, replacement: `${studioDir}src/lib/` },
       { find: "@/env", replacement: `${studioDir}src/lib/env.ts` },
       { find: "next/font/google", replacement: nextFontGoogle },

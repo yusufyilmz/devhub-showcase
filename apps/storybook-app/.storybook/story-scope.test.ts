@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 
 import { storyGlobs } from "./story-scope";
 
-const current = "../../../shared/ui/src/chat/chat-window/ChatWindow.stories.tsx";
+const current = "../../../public-packages/ui/src/chat/chat-window/ChatWindow.stories.tsx";
+const shell = "../../../apps/my-dev-studio/src/layout/site/page-shell/page-shell.stories.tsx";
 const assistant = "../../../packages/assistant/src/chat/ui/PortfolioVisitorChat.stories.tsx";
 const welcome = "../src/stories/welcome.stories.tsx";
 const guide = "../src/stories/pageforge-guide.stories.tsx";
@@ -22,6 +23,7 @@ const services = "../src/stories/pageforge-mockups/services-composition.stories.
 const studio = "../../../apps/my-dev-studio/src/features/studio-home/StudioHome.stories.tsx";
 const fixtures = [
   current,
+  shell,
   assistant,
   welcome,
   guide,
@@ -46,12 +48,15 @@ describe("Storybook discovery", () => {
     const matches = (file: string) =>
       storyGlobs("combined").some((glob) => matchesGlob(file, glob));
     expect(matches("../../../packages/example/src/a/b/Widget.stories.tsx")).toBe(true);
-    expect(matches("../../../shared/ui/node_modules/example/src/Widget.stories.tsx")).toBe(false);
+    expect(matches("../../../public-packages/ui/node_modules/example/src/Widget.stories.tsx")).toBe(
+      false,
+    );
   });
 
   it("keeps the combined test suite and the UI-only snapshot build", () => {
     expect(selected()).toEqual([
       current,
+      shell,
       assistant,
       welcome,
       guide,

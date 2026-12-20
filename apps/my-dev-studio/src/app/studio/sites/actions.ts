@@ -28,7 +28,7 @@ import {
   sitePath,
   sitesPath,
 } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 function reason(error: unknown) {
   if (error instanceof z.ZodError) return "invalid";

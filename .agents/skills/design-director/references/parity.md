@@ -16,7 +16,7 @@ Classify the smallest fit as reuse, compose, extend shared or product-specific. 
 
 ## Handoff
 
-For Code Connect, check [the active configuration](../../../../figma.config.json) and [mapping procedure](../../../../shared/ui/docs/storybook.md#code-connect-migration). Exclude review wrappers and ineligible targets. Compare default and non-default snippets with the public import, prop names, values, slots and swaps. Keep local parse, authenticated dry run, remote association and inspected Dev Mode output separate. Publication needs explicit permission.
+For Code Connect, check [the active configuration](../../../../figma.config.json) and [mapping procedure](../../../../public-packages/ui/docs/storybook.md#code-connect-migration). Exclude review wrappers and ineligible targets. Compare default and non-default snippets with the public import, prop names, values, slots and swaps. Keep local parse, authenticated dry run, remote association and inspected Dev Mode output separate. Publication needs explicit permission.
 
 Use the [family report](figma-review.md#report-one-result-per-family) for a full review. Record which variants were inspected structurally and which were rendered. A visually sound default can still hide an unusable interaction or wrong alias.
 

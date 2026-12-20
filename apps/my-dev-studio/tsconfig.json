@@ -2,9 +2,10 @@
   "compilerOptions": {
     "incremental": true,
     "paths": {
-      "@/components/*": ["./src/components/*"],
       "@/env": ["./src/lib/env.ts"],
       "@/features/*": ["./src/features/*"],
+      "@/i18n/*": ["./src/i18n/*"],
+      "@/layout/*": ["./src/layout/*"],
       "@/lib/*": ["./src/lib/*"]
     },
     "plugins": [
