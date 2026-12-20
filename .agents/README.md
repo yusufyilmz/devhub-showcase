@@ -1,6 +1,6 @@
 # AI guide to repository lookup
 
-The [root instructions](../AGENTS.md) are generated. Edit [rules.yaml](/.agents/rules.yaml) for project rules or [repo-cli.json](../repo-cli.json) for daily commands. Run `pnpm agents` to refresh the guide and `pnpm check:agents` to check it. See [agent instructions](../tools/dev-tools/README.md#agent-instructions) for all inputs.
+The [root instructions](../AGENTS.md) are generated. Edit [rules.yaml](/.agents/rules.yaml) for project rules or [repo-cli.json](../repo-cli.json) for daily commands. Run `pnpm generate:agents-md` to refresh the guide and `pnpm check:agents` to check it. See [agent instructions](../shared/dev-tools/README.md#agent-instructions) for all inputs.
 
 Use lookup to select relevant context from catalogs, skills, documentation and design references before reading large files. It runs locally, does not call a model or use the network, and does not write indexes or change source files.
 
@@ -9,9 +9,9 @@ Use lookup to select relevant context from catalogs, skills, documentation and d
 Use Node from `.nvmrc` (currently 26.13.1), pnpm from `package.json` (currently 12.26.0), and installed workspace dependencies. Run from the repository root:
 
 ```sh
-pnpm --silent lookup "button" --package @shared/ui --limit 2
-pnpm --silent lookup Button --package @shared/ui
-pnpm --silent lookup "companion" --package @shared/assistant --limit 2
+pnpm --silent lookup "button" --package @mydevstudio/ui --limit 2
+pnpm --silent lookup Button --package @mydevstudio/ui
+pnpm --silent lookup "companion" --package @internal/assistant --limit 2
 pnpm --silent lookup "workspace" --limit 2
 pnpm --silent lookup "revision conflicts" --limit 2
 pnpm --silent lookup "spacing" --limit 1 --max-tokens 1000
@@ -26,7 +26,7 @@ Use the [workspace map](skills/repo-architecture/references/workspace.md) to cho
 ## Keep context small and complete
 
 1. Start with a few specific keywords and `--limit 1` or `--limit 2`. Text searches are case-insensitive lexical AND matches; every word must match. Use fewer words if there is no result.
-2. Use `--package @shared/ui` or another exact owner when searching catalogs or symbols. Choose `--max-tokens` for the final stdout budget. Counts use `cl100k_base`; they estimate this encoding, not billed conversation tokens.
+2. Use `--package @mydevstudio/ui` or another exact owner when searching catalogs or symbols. Choose `--max-tokens` for the final stdout budget. Counts use `cl100k_base`; they estimate this encoding, not billed conversation tokens.
 3. Inspect `status`, `hasMore` and `results`. A first page is not exhaustive. Continue the same query and filters with `--cursor '<cursor>'`; the limit and budget may change.
 4. Retrieve an ID with `pnpm --silent lookup '<id>' --max-tokens 4000`. If a complete record exceeds the budget, use its `locator.id` and increase the budget. Never treat a budget error as evidence that a rule or export is absent.
 5. Read mandatory project/skill instructions and the relevant source contracts before changing code. Catalog excerpts are discovery context; declared exports still need contract verification. Repeat the original query when source edits invalidate an ID or cursor.
@@ -39,15 +39,23 @@ Exit codes: 0 match (including multiple symbol owners), 1 command syntax error, 
 
 This repository uses workspace `CATALOG.md` files, `.agents/skills`, root `docs/`, root `DESIGN.md`, and package export maps. A generated `.ai` folder is not a catalog or skill source. `.ai/manifest.json`, when a project actually ships one, supplies bundled symbols only.
 
-Read [AGENTS.md](../AGENTS.md) for repository instructions, [full CLI usage](../tools/dev-tools/README.md#token-bounded-repository-lookup) for all options, and [lookup verification](../docs/testing/manual-testing.md#repository-lookup) for checks.
+Read [AGENTS.md](../AGENTS.md) for repository instructions, [full CLI usage](../shared/dev-tools/README.md#token-bounded-repository-lookup) for all options, and [lookup verification](../docs/testing/manual-testing.md#repository-lookup) for checks.
 
 ## Keep catalogs current
 
-Run `pnpm generate:catalogs` for every workspace package, or add `--package @shared/assistant` for one package. Edit a package's `catalog.guide.md` for guidance. The CLI generates the export, script and dependency tables from current metadata and source declarations. `pnpm check:catalogs` validates all outputs without writing. App-specific bindings are colocated with pages/routes; the old home/reviews/portfolio/platform/chat feature folders are removed.
+Run `pnpm generate:catalogs` for every workspace package, or add `--package @internal/assistant` for one package. Edit a package's `catalog.guide.md` for guidance. The CLI generates the export, script and dependency tables from current metadata and source declarations. `pnpm check:catalogs` validates all outputs without writing. App-specific bindings are colocated with pages/routes; the old home/reviews/portfolio/platform/chat feature folders are removed.
 
 ## Repository skill names
 
 Use the `repo-` prefix for repository workflows and product rules. [repo-development](skills/repo-development/SKILL.md) covers Studio features and changes across packages. [repo-ui](skills/repo-ui/SKILL.md) covers shared UI and browser review. [repo-workflow](skills/repo-workflow/SKILL.md) covers setup, choosing checks and diagnosing build or CI failures. Keep the public name in sync with its folder and update [the routes](rules.yaml) before regenerating the root guide.
+
+## Optional Claude Code verification hook
+
+[filter-hook.mjs](hooks/verification/filter-hook.mjs) handles Claude Code’s `PreToolUse` event for supported foreground pnpm commands. The repository leaves this hook disabled by default.
+
+[run-verification.sh](hooks/verification/run-verification.sh) saves the full output in a private temporary log, prints its path and preserves the command’s exit code. For long logs it prints selected diagnostics and the last 2,000 bytes. Pass `--full` to the hook or before the runner’s `--` to stream all output.
+
+Run the [hook tests](hooks/verification/verification.node-test.mjs) from the repository root with `node --test .agents/hooks/verification/verification.node-test.mjs`.
 
 ## Optional user-installed skills
 
@@ -84,7 +92,7 @@ Run `pnpm check:skills:validate` for fast feedback on the current checkout. The 
 
 Use `pnpm audit:skills` for local suggestions or `pnpm --silent report:skills` for JSON. Only `pnpm check:skills:strict` makes warnings fail. Token estimates describe file sizes. They cannot establish runtime activation.
 
-Preview formatting with `pnpm fix:skills --dry-run` and review the proposed paths before `pnpm fix:skills`. This only formats validated entry headers. Correct invalid fields, links and instructions by hand. See [the command reference](../tools/dev-tools/README.md#skills-and-checks).
+Preview formatting with `pnpm fix:skills --dry-run` and review the proposed paths before `pnpm fix:skills`. This only formats validated entry headers. Correct invalid fields, links and instructions by hand. See [the command reference](../shared/dev-tools/README.md#skills-and-checks).
 
 Read each SKILL.md for the full contract before invoking helpers. A script recording evidence is not equivalent to running tests. A skill being visible through `.claude/skills` does not guarantee a generated subagent works in a different agent runtime.
 

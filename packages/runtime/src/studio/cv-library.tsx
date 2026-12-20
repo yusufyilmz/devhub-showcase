@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { createContext, useContext } from "react";
 
-import type { CvVariant } from "@shared/types";
+import type { CvVariant } from "@internal/types";
 
 export type CvLibraryResult =
   | { ok: true; revision: number; variants: CvVariant[] }

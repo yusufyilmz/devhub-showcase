@@ -3,8 +3,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import { Button } from "@shared/ui/button";
-import { ThemeScope } from "@shared/ui/theme-scope";
+import { Button } from "@mydevstudio/ui/button";
+import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 import { foundations, GuidePage, guideParameters, StoryLink } from "../guide/guide";
 import { repository } from "../links";
@@ -18,7 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const tokenGrid = "grid grid-cols-2 gap-md sm:grid-cols-3 lg:grid-cols-4";
-const foundationSource = `${repository}/tree/main/packages/ui/src/styles/tokens`;
+const foundationSource = `${repository}/tree/main/shared/ui/src/styles/tokens`;
 
 export const Overview: Story = {
   render: () => (

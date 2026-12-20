@@ -1,6 +1,6 @@
 import { Redis } from "@upstash/redis";
 
-import { env } from "@shared/env";
+import { env } from "@internal/config/env";
 
 export const jobResearchImportLimitScript = `
 local personal = redis.call('INCR', KEYS[1])

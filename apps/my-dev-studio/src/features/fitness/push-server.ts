@@ -1,5 +1,5 @@
-import { sameOrigin } from "@shared/auth";
-import { createFitnessNotificationHandlers } from "@shared/lib/services/fitness-notifications";
+import { createFitnessNotificationHandlers } from "@internal/lib/services/fitness-notifications";
+import { sameOrigin } from "@mydevstudio/services/auth";
 
 import { env } from "@/env";
 

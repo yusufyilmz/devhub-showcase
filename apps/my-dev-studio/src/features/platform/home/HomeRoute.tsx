@@ -1,7 +1,7 @@
-import { HomeChatLauncher, PublicChat } from "@shared/assistant/chat/ui";
-import { StudioCompanion } from "@shared/assistant/companion/ui";
-import { getMessages, type Locale } from "@shared/i18n";
-import type { PageAction } from "@shared/types";
+import { HomeChatLauncher, PublicChat } from "@internal/assistant/chat/ui";
+import { StudioCompanion } from "@internal/assistant/companion/ui";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import type { PageAction } from "@internal/types";
 
 import { getAccountMenu } from "@/components/account-menu/GetAccountMenu";
 import { saveAccountLocaleAction } from "@/features/account/locale/save-account-locale";

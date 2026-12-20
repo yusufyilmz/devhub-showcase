@@ -1,9 +1,9 @@
 "use client";
 import { useCallback } from "react";
 
-import { RevisionHistory } from "@shared/pageforge/portfolio/revision-history";
-import { usePortfolioActions } from "@shared/runtime/studio";
-import type { PortfolioProfile } from "@shared/types";
+import { RevisionHistory } from "@internal/pageforge/portfolio/revision-history";
+import { usePortfolioActions } from "@internal/runtime/studio";
+import type { PortfolioProfile } from "@internal/types";
 export function OwnerRevisionHistory({
   profile,
   managedId,

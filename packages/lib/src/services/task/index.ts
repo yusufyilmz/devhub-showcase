@@ -1,4 +1,4 @@
-import type { Workspace } from "@shared/types";
+import type { Workspace } from "@internal/types";
 import {
   createTask,
   defaultDetails,
@@ -6,7 +6,7 @@ import {
   type TaskKind,
   taskSchema,
   validateWorkspace,
-} from "@shared/types";
+} from "@internal/types";
 
 export { canAddPlanSubtask, defaultChildTaskKind, resolvePlanTaskPath } from "./plan";
 

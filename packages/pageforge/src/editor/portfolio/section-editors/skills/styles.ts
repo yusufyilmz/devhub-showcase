@@ -1,5 +1,5 @@
-import { buttonVariants } from "@shared/ui/button";
-import { eyebrowClass } from "@shared/ui/eyebrow";
+import { buttonVariants } from "@mydevstudio/ui/button";
+import { eyebrowClass } from "@mydevstudio/ui/eyebrow";
 
 export const skillsEditorStyles = {
   element1:

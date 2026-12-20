@@ -2,7 +2,7 @@ import { Resolver } from "node:dns/promises";
 
 import { z } from "zod";
 
-import type { PageForgeDomainClaim } from "@shared/types";
+import type { PageForgeDomainClaim } from "@internal/types";
 
 import { env } from "@/env";
 

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { formatPortfolioPeriod, getPortfolioCopy, languages, profile } from "@shared/types";
+import { formatPortfolioPeriod, getPortfolioCopy, languages, profile } from "@internal/types";
 
 import { createCvDefinition } from "./definition";
 import { renderCv } from "./render";
@@ -23,7 +23,7 @@ it("renders a CV when Node cannot require ES modules", () => {
       const isPdfDependency = /[\\/]node_modules[\\/](pdfmake|pdfkit|fontkit)[\\/]/.test(filename);
       return (isPdfDependency ? loadJavaScript : loadWithTsx)(module, filename);
     };
-    const { profile } = require("@shared/types");
+    const { profile } = require("@internal/types");
     const { renderCv } = require("./src/cv/pdf/render.ts");
     renderCv({ ...profile, cvLayout: "ats-compact" }, readFileSync("templates/cv.json.hbs", "utf8"))
       .then((pdf) => {

@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fireEvent, fn } from "storybook/test";
 
-import type { PageForgeSectionDraft } from "@shared/types/page";
+import type { PageForgeSectionDraft } from "@internal/types/page";
 
 import { timeLayouts } from "../../sections/time-layouts";
 import { SectionBuilder } from "./SectionBuilder";

@@ -1,0 +1,210 @@
+{
+  "name": "@mydevstudio/services",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Supabase authentication, subscription billing, Redis caching, fixed-window rate limiting, browser notifications and Web Push.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yusufyilmz/mydevstudio.git",
+    "directory": "shared/services"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./auth": "./src/auth/index.ts",
+    "./auth/client": "./src/auth/client.ts",
+    "./auth/config": "./src/auth/config.ts",
+    "./auth/handlers": "./src/auth/create-auth-handler.ts",
+    "./auth/login": "./src/auth/local-test-login.ts",
+    "./auth/middleware": "./src/auth/middleware.ts",
+    "./auth/oauth": "./src/auth/oauth.ts",
+    "./auth/providers": "./src/auth/providers.ts",
+    "./auth/server": "./src/auth/server.ts",
+    "./auth/session": "./src/auth/session.ts",
+    "./billing": "./src/billing/index.ts",
+    "./billing/handler": "./src/billing/handler.ts",
+    "./billing/server": "./src/billing/server.ts",
+    "./billing/simulated-order": "./src/billing/simulated-order.ts",
+    "./billing/stripe": "./src/billing/stripe.ts",
+    "./cache": "./src/cache/index.ts",
+    "./cache/memory": "./src/cache/memory-cache.ts",
+    "./http": "./src/http/read-body.ts",
+    "./notifications": "./src/notifications/index.ts",
+    "./notifications/client": "./src/notifications/client.ts",
+    "./notifications/server": "./src/notifications/server.ts",
+    "./notifications/websocket": "./src/notifications/websocket.ts",
+    "./notifications/worker": "./src/notifications/worker.ts",
+    "./rate-limiter": "./src/rate-limiter/index.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "prepack": "node -e \"require('node:fs').rmSync('dist',{force:true,recursive:true})\" && pnpm run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@supabase/ssr": "catalog:",
+    "@supabase/supabase-js": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@types/web-push": "catalog:",
+    "@upstash/redis": "catalog:",
+    "jsdom": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "stripe": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "web-push": "catalog:"
+  },
+  "peerDependencies": {
+    "@supabase/ssr": "catalog:",
+    "@supabase/supabase-js": "catalog:",
+    "@upstash/redis": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "stripe": "catalog:",
+    "web-push": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "@supabase/ssr": {
+      "optional": true
+    },
+    "@supabase/supabase-js": {
+      "optional": true
+    },
+    "@upstash/redis": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "stripe": {
+      "optional": true
+    },
+    "web-push": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "publishConfig": {
+    "exports": {
+      "./auth": {
+        "types": "./dist/auth/index.d.ts",
+        "default": "./dist/auth/index.js"
+      },
+      "./auth/client": {
+        "types": "./dist/auth/client.d.ts",
+        "default": "./dist/auth/client.js"
+      },
+      "./auth/config": {
+        "types": "./dist/auth/config.d.ts",
+        "default": "./dist/auth/config.js"
+      },
+      "./auth/handlers": {
+        "types": "./dist/auth/create-auth-handler.d.ts",
+        "default": "./dist/auth/create-auth-handler.js"
+      },
+      "./auth/login": {
+        "types": "./dist/auth/local-test-login.d.ts",
+        "default": "./dist/auth/local-test-login.js"
+      },
+      "./auth/middleware": {
+        "types": "./dist/auth/middleware.d.ts",
+        "default": "./dist/auth/middleware.js"
+      },
+      "./auth/oauth": {
+        "types": "./dist/auth/oauth.d.ts",
+        "default": "./dist/auth/oauth.js"
+      },
+      "./auth/providers": {
+        "types": "./dist/auth/providers.d.ts",
+        "default": "./dist/auth/providers.js"
+      },
+      "./auth/server": {
+        "types": "./dist/auth/server.d.ts",
+        "default": "./dist/auth/server.js"
+      },
+      "./auth/session": {
+        "types": "./dist/auth/session.d.ts",
+        "default": "./dist/auth/session.js"
+      },
+      "./billing": {
+        "types": "./dist/billing/index.d.ts",
+        "default": "./dist/billing/index.js"
+      },
+      "./billing/handler": {
+        "types": "./dist/billing/handler.d.ts",
+        "default": "./dist/billing/handler.js"
+      },
+      "./billing/server": {
+        "types": "./dist/billing/server.d.ts",
+        "default": "./dist/billing/server.js"
+      },
+      "./billing/simulated-order": {
+        "types": "./dist/billing/simulated-order.d.ts",
+        "default": "./dist/billing/simulated-order.js"
+      },
+      "./billing/stripe": {
+        "types": "./dist/billing/stripe.d.ts",
+        "default": "./dist/billing/stripe.js"
+      },
+      "./cache": {
+        "types": "./dist/cache/index.d.ts",
+        "default": "./dist/cache/index.js"
+      },
+      "./cache/memory": {
+        "types": "./dist/cache/memory-cache.d.ts",
+        "default": "./dist/cache/memory-cache.js"
+      },
+      "./http": {
+        "types": "./dist/http/read-body.d.ts",
+        "default": "./dist/http/read-body.js"
+      },
+      "./notifications": {
+        "types": "./dist/notifications/index.d.ts",
+        "default": "./dist/notifications/index.js"
+      },
+      "./notifications/client": {
+        "types": "./dist/notifications/client.d.ts",
+        "default": "./dist/notifications/client.js"
+      },
+      "./notifications/server": {
+        "types": "./dist/notifications/server.d.ts",
+        "default": "./dist/notifications/server.js"
+      },
+      "./notifications/websocket": {
+        "types": "./dist/notifications/websocket.d.ts",
+        "default": "./dist/notifications/websocket.js"
+      },
+      "./notifications/worker": {
+        "types": "./dist/notifications/worker.d.ts",
+        "default": "./dist/notifications/worker.js"
+      },
+      "./rate-limiter": {
+        "types": "./dist/rate-limiter/index.d.ts",
+        "default": "./dist/rate-limiter/index.js"
+      }
+    }
+  }
+}

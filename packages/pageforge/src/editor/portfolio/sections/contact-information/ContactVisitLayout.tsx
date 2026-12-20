@@ -1,8 +1,8 @@
 import "./contact-info-section.css";
 
-import { Button } from "@shared/ui/button";
-import { LocationMap } from "@shared/ui/location-map";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { Button } from "@mydevstudio/ui/button";
+import { LocationMap } from "@mydevstudio/ui/location-map";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { isWebLink } from "../../is-web-link";
 import { PreviewEmbed } from "../content/PreviewEmbed";

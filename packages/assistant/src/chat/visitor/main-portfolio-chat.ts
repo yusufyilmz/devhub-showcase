@@ -1,15 +1,21 @@
 import { z } from "zod";
 
-import { readPublicProfileByUsername } from "@shared/lib/services/published-profile";
-import { allowPortfolioChat } from "@shared/lib/services/rate-limits";
-import { buildPublicPortfolioKnowledge, usernameSchema } from "@shared/types";
+import { readPublicProfileByUsername } from "@internal/lib/services/published-profile";
+import { allowPortfolioChat } from "@internal/lib/services/rate-limits";
+import { buildPublicPortfolioKnowledge, usernameSchema } from "@internal/types";
 
 export const portfolioChatInput = z.object({
   category: z.string().max(50).optional(),
   content: z.string().trim().min(1).max(2000),
   type: z.enum(["cv", "referral"]),
 });
-export function createMainPortfolioChat({ configured }: { configured: () => boolean }) {
+export function createMainPortfolioChat({
+  configured,
+  visitorAddress,
+}: {
+  configured: () => boolean;
+  visitorAddress: () => Promise<string>;
+}) {
   const session = z.uuid();
   /** Resolve data on the server for every request, including after unpublishing. */
   async function requireMainPortfolioChat(username: string, sessionId: string) {
@@ -21,7 +27,7 @@ export function createMainPortfolioChat({ configured }: { configured: () => bool
     const knowledge = buildPublicPortfolioKnowledge(snapshot);
     if (!knowledge) throw new Error("Portfolio chat is not available.");
     if (!configured()) throw new Error("Portfolio chat is not configured.");
-    if (!(await allowPortfolioChat(snapshot.id, sessionId)))
+    if (!(await allowPortfolioChat(snapshot.id, await visitorAddress())))
       throw new Error("Portfolio chat limit reached. Please try later.");
     return { knowledge, snapshot };
   }

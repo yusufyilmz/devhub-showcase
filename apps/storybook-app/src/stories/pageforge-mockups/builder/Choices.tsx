@@ -1,4 +1,4 @@
-import { SegmentedControl } from "@shared/ui/segmented-control";
+import { SegmentedControl } from "@mydevstudio/ui/segmented-control";
 
 export function Choices<T extends string>({
   name,

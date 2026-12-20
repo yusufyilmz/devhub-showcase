@@ -1,12 +1,12 @@
-import { localStorageBase } from "@shared/runtime/browser-storage";
+import { localStorageBase } from "@internal/runtime/browser-storage";
 import {
   pageForgeBuilderTypeSchema,
   pageForgeIdSchema,
   pageForgeSectionDraftSchema,
   pageForgeSectionLayoutSchema,
-} from "@shared/types/page";
-import type { PreviewAppearance } from "@shared/ui/preview-toolbar";
-import { isAppearanceKey, isAppearanceValue } from "@shared/ui/theme/appearance";
+} from "@internal/types/page";
+import type { PreviewAppearance } from "@mydevstudio/ui/preview-toolbar";
+import { isAppearanceKey, isAppearanceValue } from "@mydevstudio/ui/theme/appearance";
 
 import { allocate, type Sheet, slots } from "./fixtures";
 import { type Group, type Item, library, locate, type Page } from "./pageModel";

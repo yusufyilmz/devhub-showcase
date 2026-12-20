@@ -10,8 +10,8 @@ import {
   portfolioSectionLabels,
   resolveSectionSource,
   type SectionRendererId,
-} from "@shared/types";
-import { SortableList } from "@shared/ui/sortable-list";
+} from "@internal/types";
+import { SortableList } from "@mydevstudio/ui/sortable-list";
 
 import { CustomPortfolioSection } from "./sections/configured/CustomPortfolioSection";
 import { ConfiguredSection } from "./sections/configured/configured-section";

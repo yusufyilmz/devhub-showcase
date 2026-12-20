@@ -1,4 +1,4 @@
-import type { ChatCategory, ChatCategoryType, CVModel } from "@shared/types";
+import type { ChatCategory, ChatCategoryType, CVModel } from "@internal/types";
 
 import {
   goodbyeMessage,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatPortfolioPeriod as formatDateRange, profile } from "@shared/types";
+import { formatPortfolioPeriod as formatDateRange, profile } from "@internal/types";
 
 import { createCVModel } from "./cv-model";
 import { formatAllCV, formatters } from "./formatter";

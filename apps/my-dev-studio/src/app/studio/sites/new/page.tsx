@@ -1,4 +1,4 @@
-import { CreatePageForm } from "@shared/pageforge/site-builder";
+import { CreatePageForm } from "@internal/pageforge/site-builder";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { newSitePath } from "@/features/pageforge/routes";

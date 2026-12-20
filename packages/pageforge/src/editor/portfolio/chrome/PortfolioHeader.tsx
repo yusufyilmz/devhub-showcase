@@ -1,17 +1,17 @@
 import { cn } from "cn";
 import { ArrowUpRight, Menu } from "lucide-react";
 
-import { getNameInitials } from "@shared/types/portfolio";
-import { Brand } from "@shared/ui/brand";
-import { Button } from "@shared/ui/button";
+import { getNameInitials } from "@internal/types/portfolio";
+import { Brand } from "@mydevstudio/ui/brand";
+import { Button } from "@mydevstudio/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from "@shared/ui/dropdown-menu";
-import { Wordmark } from "@shared/ui/wordmark";
+} from "@mydevstudio/ui/dropdown-menu";
+import { Wordmark } from "@mydevstudio/ui/wordmark";
 
 import { HeaderNav } from "./header-nav";
 import type { HeaderLink, HeaderOptions } from "./header-types";

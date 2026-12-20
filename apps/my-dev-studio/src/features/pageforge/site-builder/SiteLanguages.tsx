@@ -1,8 +1,8 @@
-import { format, getMessages, type Locale, localeNames } from "@shared/i18n";
-import type { PageForgeSettings } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
+import { format, getMessages, type Locale, localeNames } from "@internal/config/i18n";
+import type { PageForgeSettings } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 import { pagePath, releasePath, sitePath } from "@/features/pageforge/routes";
 

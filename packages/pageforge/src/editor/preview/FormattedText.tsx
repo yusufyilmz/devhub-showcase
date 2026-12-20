@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 
 import { remark } from "remark";
 
-import { pageForgeLinkSchema } from "@shared/types/page";
+import { pageForgeLinkSchema } from "@internal/types/page";
 
 type Node = ReturnType<typeof remark.parse>["children"][number];
 

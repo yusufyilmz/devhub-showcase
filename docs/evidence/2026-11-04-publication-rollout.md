@@ -5,7 +5,7 @@ The user authorized applying the pending database migrations and configuring the
 ## Verified targets
 
 - Supabase: `devhub-showcase`, project `quepwjalwkfzxyqhtyby`.
-- Vercel: `devhub-showcase`, project `prj_6vMihdg2V3t5405P0RdV4RNmEtpH`.
+- Vercel: `mydevstudio`, project `prj_6vMihdg2V3t5405P0RdV4RNmEtpH`.
 - Production: [MyDevStudio](https://mydevstudio.vercel.app/), path `/`.
 - Production commit at inspection: `57c5e1b5c83d936da8b68f8077ae19187043e444`, merged PR #84.
 - Working branch: `feat/protected-publications`, based on current `main`. PR #86 was merged into `feat/publication-foundation`, so its changes are carried forward in a follow-up PR targeting `main`.

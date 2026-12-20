@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 
-import { type ColorMode, type PortfolioProfile, portfolioAccents } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { PalettePicker } from "@shared/ui/palette-picker";
-import { SectionHeading } from "@shared/ui/section-heading";
-import { ThemePicker } from "@shared/ui/theme-picker";
+import { type ColorMode, type PortfolioProfile, portfolioAccents } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { PalettePicker } from "@mydevstudio/ui/palette-picker";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
+import { ThemePicker } from "@mydevstudio/ui/theme-picker";
 
 import { SelectField } from "../PortfolioFields";
 import { HeroSettingsEditor } from "./HeroSettingsEditor";

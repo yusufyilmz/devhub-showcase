@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { answerStudioQuestion } from "./free-chat";
 
 const generate = vi.hoisted(() => vi.fn());
-vi.mock("@shared/env", () => ({ env: { OPENAI_EDITOR_MODEL: "fixture-model" } }));
+vi.mock("@internal/config/env", () => ({ env: { OPENAI_EDITOR_MODEL: "fixture-model" } }));
 vi.mock("../generation/provider", () => ({
   AssistantService: class {
     generate = generate;

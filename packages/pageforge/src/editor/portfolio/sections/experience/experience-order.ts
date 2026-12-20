@@ -1,4 +1,4 @@
-import type { ExperienceWithCompanyProjectAndSkills } from "@shared/types";
+import type { ExperienceWithCompanyProjectAndSkills } from "@internal/types";
 
 /** A current role comes first; otherwise, show the latest role by start date. */
 export function compareExperienceDates(

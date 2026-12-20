@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { validatePublicProfile } from "@shared/types";
+import { validatePublicProfile } from "@internal/types";
 
 import {
   createPortfolioAccessServer,

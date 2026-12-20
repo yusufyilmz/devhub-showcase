@@ -4,8 +4,8 @@ import type {
   ResolvedIngredient,
   Task,
   Workspace,
-} from "@shared/types";
-import { shiftDate } from "@shared/utils/date";
+} from "@internal/types";
+import { shiftDate } from "@internal/utils/date";
 
 import { ScheduleService } from "../schedule/scheduling";
 

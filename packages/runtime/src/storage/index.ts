@@ -1,4 +1,4 @@
-export { themeOptions } from "@shared/ui/theme/appearance";
+export { themeOptions } from "@mydevstudio/ui/theme/appearance";
 
 export { accountPreferenceSession } from "./accountPreferenceSession";
 export { chatStorage, type VisitorMessage } from "./chatStorage";

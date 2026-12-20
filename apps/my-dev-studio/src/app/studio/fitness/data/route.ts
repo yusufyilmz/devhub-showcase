@@ -1,6 +1,5 @@
 import type { z } from "zod";
 
-import { sameOrigin } from "@shared/auth";
 import {
   changeFitnessDay,
   createFitnessWorkspaceService,
@@ -8,7 +7,8 @@ import {
   InvalidDayChange,
   InvalidWorkspaceError,
   RevisionConflictError,
-} from "@shared/lib/services/fitness";
+} from "@internal/lib/services/fitness";
+import { sameOrigin } from "@mydevstudio/services/auth";
 
 import { updateDay } from "@/features/fitness/contracts";
 import { fitnessOwner } from "@/features/fitness/owner";

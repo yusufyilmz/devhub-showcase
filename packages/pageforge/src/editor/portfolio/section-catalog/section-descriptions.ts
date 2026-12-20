@@ -1,4 +1,4 @@
-import type { AuthorableSectionType } from "@shared/types";
+import type { AuthorableSectionType } from "@internal/types";
 export const sectionDescriptions = {
   about: {
     category: "Story",

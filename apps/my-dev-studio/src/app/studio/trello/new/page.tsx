@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 
-import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
-import { TrelloBoardCreateForm } from "@shared/trello/pages";
-import { Button } from "@shared/ui/button";
-import { StudioPageHeading } from "@shared/ui/studio";
-import { Toast } from "@shared/ui/toast";
+import { requirePortfolioAdmin } from "@internal/lib/services/managed-portfolios";
+import { TrelloBoardCreateForm } from "@internal/trello/pages";
+import { Button } from "@mydevstudio/ui/button";
+import { StudioPageHeading } from "@mydevstudio/ui/studio";
+import { Toast } from "@mydevstudio/ui/toast";
 
 import { trelloConfig } from "@/features/boards/get-config";
 

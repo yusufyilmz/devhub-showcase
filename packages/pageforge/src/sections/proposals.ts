@@ -5,7 +5,7 @@ import {
   type PageForgeSectionDraft,
   pageForgeSectionDraftSchema,
   pageForgeSectionFieldsSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { sectionCapabilities } from "./capabilities";
 import { type SectionCommand, sectionCommandBatchSchema } from "./command-schema";

@@ -2,7 +2,7 @@
 
 **Start with [PFG-010](https://app.notion.com/p/42831f7bdb5681cbbfe3e2afd08f58ae) and [PFG-134](https://app.notion.com/p/43131f7bdb5681499af1ca0d35fca995).** Recheck the existing two-page site before changing it. In parallel, close the gap between editing a section in Storybook and reopening that same section from a saved page. The first release milestone is a private draft that its owner can edit, preview, publish and withdraw without exposing a newer draft.
 
-**Scope.** This plan orders existing work across boards. The original Notion cards own status and acceptance. The [Page Builder plan](2026-12-13-pageforge-page-builder.md), [Section Builder plan](2026-12-13-pageforge-section-builder.md) and [companion plan](2026-12-09-agent-companion-development-plan.md) retain their detailed checklists. Keep existing work in `codex/pageforge-canvas-controls` at `4297d90a` plus local changes. Refresh the board and checkout when starting a task.
+**Scope.** This plan orders existing work across boards. The original Notion cards own status and acceptance. The [Page Builder plan](2026-12-13-pageforge-page-builder.md) and [Section Builder plan](2026-12-13-pageforge-section-builder.md) retain their detailed checklists. See the [archived Companion plan](../archive/2026-12-09-agent-companion-development-plan.md) for earlier rollout notes. Keep existing work in `codex/pageforge-canvas-controls` at `4297d90a` plus local changes. Refresh the board and checkout when starting a task.
 
 ## What the boards show
 
@@ -18,7 +18,7 @@ The [master board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=7
 | [Platform Pages](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681cb953f000cb6909bde) | 13 not started | Check sign-in, resume, private-page and creator entry points first. |
 | [Studio apps](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43531f7bdb568187b741000ccfe91b93) and [Site apps](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43531f7bdb568140845e000cd5a44345) | 30 and 31 not started | Verify Calendar from owner configuration to visitor release first. |
 
-Use the [project roadmap](https://app.notion.com/p/30f31f7bdb5683029ca18143e0f659ec) for dependencies. Pair [V12 screens](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=42c31f7bdb56818cb29e000c1380fdab) with their engineering cards. Keep Studio screens, visitor pages and reusable UI distinct. Check the current tree before following old paths. The shared foundation lives in `packages/ui/src/styles`. The UI retirement card still describes an older checkout.
+Use the [project roadmap](https://app.notion.com/p/30f31f7bdb5683029ca18143e0f659ec) for dependencies. Pair [V12 screens](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=42c31f7bdb56818cb29e000c1380fdab) with their engineering cards. Keep Studio screens, visitor pages and reusable UI distinct. Check the current tree before following old paths. The shared foundation lives in `shared/ui/src/styles`. The UI retirement card still describes an older checkout.
 
 ## First work to pick up
 
@@ -28,7 +28,7 @@ Use the [project roadmap](https://app.notion.com/p/30f31f7bdb5683029ca18143e0f65
 
 **Shared UI — [PFG-030](https://app.notion.com/p/42b31f7bdb5681d5bad8fd1337db67e5) and UI review.** Recheck PFG-002, PFG-004 and PFG-012 before accepting clean handles. Verify collisions, aliases and draft privacy in `apps/my-dev-studio/uitests/e2e/studio/pageforge/handle-paths.spec.ts`. Compare current imports and actual consumers against [UIV2-039](https://app.notion.com/p/43131f7bdb56813cabe9eba45dde5081), [UIV2-041](https://app.notion.com/p/43131f7bdb568177956ece906bb040d4) and [UIV2-042](https://app.notion.com/p/43131f7bdb5681c69bedc136fbd22d91). Record remaining defects against the owning UI pair. Keep UIV2-040 and the other product builds separate. Close each review only when its own acceptance criteria pass.
 
-**Shared UI recheck, 17 December.** The tracked workspace has one UI package. No source or manifest references to `@shared/ui_old` or `@shared/ui-v2` remain. The original PageComposition imports Section, Footer and Button from `@shared/ui`. ComposedSection imports Section, SectionBackground, Card, Gallery, ContentTabs and ThemeScope through the same public package. The public route also uses its Button. Export checks passed.
+**Shared UI recheck, 17 December.** The tracked workspace has one UI package. No source or manifest references to `@shared/ui_old` or `@shared/ui-v2` remain. The original PageComposition imports Section, Footer and Button from `@mydevstudio/ui`. ComposedSection imports Section, SectionBackground, Card, Gallery, ContentTabs and ThemeScope through the same public package. The public route also uses its Button. Export checks passed.
 
 - UIV2-039 still needs the wider consumer review across themes, devices and owner flows. No compatibility adapter is active in these paths.
 - UIV2-041 still needs the cross-category visual and keyboard review. The effects check found no unlisted gaps in 226 components. Three Services stories passed with no accessibility violations.
@@ -65,8 +65,8 @@ For each gap, first add a failing regression in the owning test, make the smalle
 | Check | Command | Evidence to capture |
 | --- | --- | --- |
 | Baseline and release | `pnpm --filter my-dev-studio build:e2e` then `pnpm --filter my-dev-studio exec playwright test studio/pageforge --project=desktop-chromium --project=mobile-chromium` | Owner, second account and signed-out results on each device |
-| Readers and commands | `pnpm exec vitest run --project @shared/types --project @shared/pageforge packages/types/src/page/pageforge packages/pageforge/src/sections packages/pageforge/src/pages` | Compatible documents, IDs, replay and undo |
-| Storage | `pnpm exec vitest run --project @shared/lib --project my-dev-studio packages/lib/src/services/pageforge apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts` | Owner and revision rejections, database evidence |
+| Readers and commands | `pnpm exec vitest run --project @internal/types --project @internal/pageforge packages/types/src/page/pageforge packages/pageforge/src/sections packages/pageforge/src/pages` | Compatible documents, IDs, replay and undo |
+| Storage | `pnpm exec vitest run --project @internal/lib --project my-dev-studio packages/lib/src/services/pageforge apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts` | Owner and revision rejections, database evidence |
 | Services | `pnpm --filter storybook-app exec storybook tools test run src/stories/pageforge-mockups/services-composition.stories.tsx` | Interaction and accessibility, then separate saved and public results |
 | Companion | After the fixture build run `pnpm --filter my-dev-studio exec playwright test studio/companion.spec.ts edit/studio-chat.spec.ts --project=desktop-chromium --project=mobile-chromium` | Local result from the companion implementation was 14 passes. Hosted checks remain open. |
 | Handoff | `pnpm verify:affected`, `pnpm build:studio`, `pnpm storybook:build`, `pnpm check:docs` and `pnpm check:links` | Record the checkout, changed scope and separate local, CI and hosted results |

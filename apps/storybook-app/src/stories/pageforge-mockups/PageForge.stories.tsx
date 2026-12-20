@@ -3,8 +3,8 @@ import type { ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fireEvent, screen, waitFor, within } from "storybook/test";
 
-import { readPage, renderPage, serializePage } from "@shared/pageforge/pages";
-import type { PageForgeSectionDraft } from "@shared/types/page";
+import { readPage, renderPage, serializePage } from "@internal/pageforge/pages";
+import type { PageForgeSectionDraft } from "@internal/types/page";
 
 import { allocate, examples, images } from "./builder/fixtures";
 import { LocalStudy } from "./builder/LocalStudy";

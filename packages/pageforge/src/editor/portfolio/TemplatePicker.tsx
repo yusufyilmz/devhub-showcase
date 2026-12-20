@@ -2,10 +2,10 @@
 
 import { cn } from "cn";
 
-import { applyPortfolioTemplate, portfolioTemplates } from "@shared/config";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Typography } from "@shared/ui/typography";
+import { applyPortfolioTemplate, portfolioTemplates } from "@internal/config";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { LayoutEditor } from "./layout-editor";
 import type { TemplatePickerProps } from "./types";

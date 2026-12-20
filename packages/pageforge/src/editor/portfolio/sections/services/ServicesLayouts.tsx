@@ -1,7 +1,7 @@
 import "./services-layouts.css";
 
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { ItemContent } from "../content/ItemContent";
 import type { SectionProps } from "../types";

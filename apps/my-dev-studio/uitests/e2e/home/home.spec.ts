@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { getThemePalette, portfolioAccents } from "@shared/types";
+import { getThemePalette, portfolioAccents } from "@internal/types";
 
 const demoAccents = ["cyan", "yellow", "emerald", "magenta", "red", "indigo"] as const;
 

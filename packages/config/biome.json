@@ -9,8 +9,8 @@
           "options": {
             "patterns": [
               {
-                "group": ["@shared/config", "@shared/config/**"],
-                "message": "Use relative imports within @shared/config instead of the package alias."
+                "group": ["@internal/config", "@internal/config/**"],
+                "message": "Use relative imports within @internal/config instead of the package alias."
               }
             ]
           }

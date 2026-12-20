@@ -2,8 +2,8 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { z } from "zod";
 
-import { pageForgeAssistantProposal } from "@shared/pageforge/pages/assistant";
-import { pageForgeIdSchema } from "@shared/types";
+import { pageForgeAssistantProposal } from "@internal/pageforge/pages/assistant";
+import { pageForgeIdSchema } from "@internal/types";
 
 const envelope = z.strictObject({
   expires: z.number().int().positive(),

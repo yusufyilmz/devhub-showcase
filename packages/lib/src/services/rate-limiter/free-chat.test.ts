@@ -6,7 +6,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 import { freeChatAllowance } from "./free-chat";
 
 const evaluate = vi.hoisted(() => vi.fn());
-vi.mock("@shared/env", () => ({ env: {} }));
+vi.mock("@internal/config/env", () => ({ env: {} }));
 vi.mock("@upstash/redis", () => ({
   Redis: class {
     eval = evaluate;
@@ -22,7 +22,11 @@ describe("Free chat allowance", () => {
     await expect(freeChatAllowance("alice", "commit", "last", started)).resolves.toBe(0);
     expect(evaluate).toHaveBeenCalledWith(
       expect.any(String),
-      ["mydevstudio:free-chat:2026-12-17:alice", "mydevstudio:free-chat:2026-12-17:global"],
+      [
+        "mydevstudio:free-chat:2026-12-17:alice",
+        "mydevstudio:free-chat:2026-12-17:global",
+        "mydevstudio:free-chat:2026-12-17:attempts:alice",
+      ],
       ["commit", "last", now],
     );
   });
@@ -101,6 +105,17 @@ describe.runIf(process.env.TEST_COMPANION_REDIS === "1")("Free chat Redis reserv
     clock.mockReturnValue(started + 90_001);
     expect(await freeChatAllowance("late", "commit", "b", started)).toBe(-2);
     expect(await freeChatAllowance("late", "read", "", started)).toBe(1);
+  });
+
+  it("bounds released attempts without consuming another account’s share", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-20T12:00:00Z"));
+    for (let i = 0; i < 10; i++) {
+      expect(await freeChatAllowance("alice", "reserve", String(i))).toBe(1);
+      expect(await freeChatAllowance("alice", "release", String(i))).toBe(2);
+    }
+    expect(await freeChatAllowance("alice", "reserve", "over")).toBe(-2);
+    expect(await redis("GET", "mydevstudio:free-chat:2026-12-20:global")).toBe("10");
+    expect(await freeChatAllowance("bob", "reserve", "next")).toBe(1);
   });
 
   it("counts failed attempts toward the shared cap without charging the member", async () => {

@@ -2,8 +2,8 @@
 
 import { type ReactNode, useEffect, useId, useState } from "react";
 
-import { useChatMessages, useChatState } from "@shared/runtime/chat";
-import { type ChatMessage, ChatRole, type ChatType } from "@shared/types";
+import { useChatMessages, useChatState } from "@internal/runtime/chat";
+import { type ChatMessage, ChatRole, type ChatType } from "@internal/types";
 
 import { ChatPanel } from "./ChatPanel";
 import type { ConversationMessage } from "./Conversation";

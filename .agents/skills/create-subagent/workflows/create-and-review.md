@@ -10,6 +10,6 @@ Check that the agent:
 - Returns findings with source paths and the checks it ran.
 - Says when something was not run, and never claims a merge or deployment.
 
-If you could not run it, report its behavior as **Not verified**.
+Report the generated path under `.agents/agents`, the target host and which host actually loaded and ran the agent. If you only inspected the definition or ran scaffolder tests, mark runtime behavior **Not verified**.
 
 For sensitive changes made by an implementer, ask a separate read-only agent or person to review them. When an agent finishes part of a plan, inspect its evidence before you [tick the task](../../create-plan/workflows/plan-and-execute.md#execute).

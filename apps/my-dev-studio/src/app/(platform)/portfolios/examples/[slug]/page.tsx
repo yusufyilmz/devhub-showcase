@@ -3,7 +3,7 @@ import "@/features/platform/examples/examples.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PortfolioLayout } from "@shared/pageforge/portfolio/ui";
+import { PortfolioLayout } from "@internal/pageforge/portfolio/ui";
 
 import { ExamplePortfolioPreview } from "@/features/pageforge/portfolios/public/engineer/ExamplePortfolioPreview";
 import {

@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 
 import { cn } from "cn";
 
-import { Badge } from "@shared/ui/badge";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Label } from "@shared/ui/label";
+import { Badge } from "@mydevstudio/ui/badge";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Label } from "@mydevstudio/ui/label";
 
 import { type Completion, FitnessCheck, FitnessFrame, type FitnessPanel } from "./FitnessFrame";
 

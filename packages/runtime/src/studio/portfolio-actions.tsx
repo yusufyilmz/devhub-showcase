@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import { createContext, useContext } from "react";
 
-import type { GoogleProfileCategory } from "@shared/auth/providers";
 import type {
   GoogleProfileReview,
   PortfolioProfile,
@@ -12,7 +11,8 @@ import type {
   ProfileSnapshot,
   PublicationChangeResult,
   PublicationStatusResult,
-} from "@shared/types";
+} from "@internal/types";
+import type { GoogleProfileCategory } from "@mydevstudio/services/auth/providers";
 
 export type PublicationChangeInput = {
   publish: boolean;

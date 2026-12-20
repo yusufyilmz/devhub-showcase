@@ -1,6 +1,6 @@
-import { getPortfolioCopy } from "@shared/types";
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { getPortfolioCopy } from "@internal/types";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { Section } from "../frame/Section";
 import { SectionFrame } from "../frame/section-frame";

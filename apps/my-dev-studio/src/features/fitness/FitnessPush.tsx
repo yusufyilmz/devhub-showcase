@@ -2,8 +2,8 @@
 
 import { useEffect, useId, useMemo, useState } from "react";
 
-import { useMessages } from "@shared/i18n/react";
-import { Button } from "@shared/ui/button";
+import { useMessages } from "@internal/config/i18n/react";
+import { Button } from "@mydevstudio/ui/button";
 
 import { type FitnessPushDevice, fitnessPushDevice, type PushState } from "./push";
 

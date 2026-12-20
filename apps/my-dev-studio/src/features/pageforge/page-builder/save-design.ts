@@ -1,7 +1,7 @@
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
-import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
-import { renderPage } from "@shared/pageforge/pages";
-import { pageForgePageDraftSchema, pageLimits } from "@shared/types/page";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
+import { renderPage } from "@internal/pageforge/pages";
+import { pageForgePageDraftSchema, pageLimits } from "@internal/types/page";
 
 import { requirePageForgeBuilder } from "../access/builder-access";
 

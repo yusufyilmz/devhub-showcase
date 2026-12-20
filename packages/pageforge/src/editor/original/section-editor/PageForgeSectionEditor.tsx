@@ -4,11 +4,11 @@ import {
   type PageForgePlacement,
   type PageForgeSection,
   pageForgeSectionRegistry,
-} from "@shared/types";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
-import { Textarea } from "@shared/ui/textarea";
+} from "@internal/types";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import { PageForgeListEditor } from "../list/ListEditor";
 import { PageForgeMenuEditor } from "../menu/MenuEditor";

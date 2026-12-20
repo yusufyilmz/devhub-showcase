@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-import { urls } from "@shared/config/urls";
-import { storage } from "@shared/runtime/storage";
-import { getPortfolioCopy } from "@shared/types";
+import { urls } from "@internal/config/urls";
+import { storage } from "@internal/runtime/storage";
+import { getPortfolioCopy } from "@internal/types";
 
 import { openEditor, selectEditorSection } from "../support/editor";
 import { confirmPublication } from "../support/publication";

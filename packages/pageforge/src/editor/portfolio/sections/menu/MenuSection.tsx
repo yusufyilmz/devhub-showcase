@@ -1,4 +1,4 @@
-import { SectionHeading } from "@shared/ui/section-heading";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { ItemCollections } from "../content/ItemCollections";
 import { isSectionImage } from "../content/section-image";

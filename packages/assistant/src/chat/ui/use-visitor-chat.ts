@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import { chatStorage, type VisitorMessage } from "@shared/runtime/storage";
+import { chatStorage, type VisitorMessage } from "@internal/runtime/storage";
 
 export function useVisitorChat(
   key: string,

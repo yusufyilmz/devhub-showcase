@@ -1,6 +1,6 @@
-import { getPortfolioResources } from "@shared/pageforge/portfolio";
-import type { PageResources, PortfolioWorkspace } from "@shared/types";
-import type { Logger } from "@shared/utils/logger";
+import { getPortfolioResources } from "@internal/pageforge/portfolio";
+import type { PageResources, PortfolioWorkspace } from "@internal/types";
+import type { Logger } from "@internal/utils/logger";
 
 import {
   createPortfolioAccessServer,

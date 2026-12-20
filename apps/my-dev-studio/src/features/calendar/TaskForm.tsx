@@ -2,13 +2,13 @@
 
 import { type FormEvent, useId } from "react";
 
-import { useMessages } from "@shared/i18n/react";
-import type { CalendarItem, TaskDraft } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { Textarea } from "@shared/ui/textarea";
+import { useMessages } from "@internal/config/i18n/react";
+import type { CalendarItem, TaskDraft } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 export function TaskForm({
   busy,

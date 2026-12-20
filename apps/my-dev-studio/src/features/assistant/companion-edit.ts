@@ -2,19 +2,19 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 
 import { z } from "zod";
 
-import { readAccountBillingSummary } from "@shared/billing/server";
 import {
   readAccountPreferenceRows,
   writeAccountPreferences,
-} from "@shared/lib/services/account-preferences";
-import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
-import type { AssistantActions } from "@shared/runtime/studio";
-import { pageForgeAuthoringSlugSchema, pageForgeSectionSchema } from "@shared/types";
-import type { Json } from "@shared/types/supabase";
+} from "@internal/lib/services/account-preferences";
+import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
+import type { AssistantActions } from "@internal/runtime/studio";
+import { pageForgeAuthoringSlugSchema, pageForgeSectionSchema } from "@internal/types";
+import type { Json } from "@internal/types/supabase";
 
 import { env } from "@/env";
 import { validAccountPreference } from "@/features/account/preferences/account-preferences-data";
 import { requireWorkspace } from "@/features/auth/get-auth";
+import { readAccountBillingSummary } from "@/features/billing/server";
 
 import { archiveSummary, builderChange } from "./companion-design";
 import { parsePreference } from "./companion-preference";

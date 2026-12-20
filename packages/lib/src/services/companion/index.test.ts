@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { SupabaseDbClient } from "@shared/types/supabase";
+import type { SupabaseDbClient } from "@internal/types/supabase";
 
 import { companionProgressHandlers } from "./index";
 

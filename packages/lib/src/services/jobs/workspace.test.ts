@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { subscriptionFingerprint } from "@shared/notifications/server";
+import { subscriptionFingerprint } from "@mydevstudio/services/notifications/server";
 
 import { bindProfileWorkspace } from "../profile/workspace-client";
 import { createJobStorageClient } from "./storage";

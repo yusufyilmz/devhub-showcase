@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/types";
+import { profile } from "@internal/types";
 
 import { EditorGuidance } from "./EditorGuidance";
 import { usePortfolioHistory } from "./use-portfolio-history";

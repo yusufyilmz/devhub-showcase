@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { getMessages } from "@shared/i18n";
+import type { getMessages } from "@internal/config/i18n";
 
 type Offer = { id: string; title: string; content: ReactNode; details?: string[] };
 type Labels = Pick<

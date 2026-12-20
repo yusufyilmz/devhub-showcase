@@ -5,7 +5,7 @@ import {
   pageForgeSectionBlocks,
   pageForgeSectionFieldsSchema,
   pageForgeSectionGroupLayouts,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { type SectionCommand, sectionCommandSchema } from "./command-schema";
 

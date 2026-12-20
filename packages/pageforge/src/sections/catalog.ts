@@ -2,7 +2,7 @@ import {
   type PageForgeAsset,
   type PageForgeSectionDraft,
   pageForgeGalleryLimits,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { catalogRecipes } from "./catalog-recipes";
 import { catalogVariations } from "./catalog-variations";

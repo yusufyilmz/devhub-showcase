@@ -4,7 +4,7 @@ import { useContext, useRef, useState } from "react";
 
 import { Play } from "lucide-react";
 
-import { Button } from "@shared/ui/button";
+import { Button } from "@mydevstudio/ui/button";
 
 import { PassiveSectionPreview } from "./passive-section-preview";
 import { isNativeVideoSource, isSectionImage } from "./section-image";

@@ -6,13 +6,13 @@ import {
   type SectionSize,
   sectionFits,
   sectionMinimumSize,
-} from "@shared/pageforge/sections";
+} from "@internal/pageforge/sections";
 import {
   type PageForgeLayoutCell,
   type PageForgeSectionDraft,
   type PageForgeSectionNode,
   pageForgeSectionDraftSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { allocate, examples, images, options, place, type Sheet } from "./fixtures";
 

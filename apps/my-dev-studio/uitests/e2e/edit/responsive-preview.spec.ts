@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 
-import { portfolioTypes } from "@shared/types";
+import { portfolioTypes } from "@internal/types";
 
 import { openEditor, selectEditorSection, showEditorPreview } from "../support/editor";
 import { expect, fixtureServerUrl, readFixtureProfile, test } from "../support/fixture-owners";

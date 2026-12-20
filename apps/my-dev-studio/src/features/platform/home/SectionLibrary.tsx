@@ -1,15 +1,15 @@
-import { format, getMessages, type Locale } from "@shared/i18n";
+import { format, getMessages, type Locale } from "@internal/config/i18n";
 import {
   SectionCatalogPreview,
   sectionExamples,
-} from "@shared/pageforge/portfolio/section-catalog";
+} from "@internal/pageforge/portfolio/section-catalog";
 import {
   authorableSections,
   authorableSectionTypes,
   type CustomSection,
   type PageAction,
-} from "@shared/types";
-import { LibraryPicker } from "@shared/ui/library-picker";
+} from "@internal/types";
+import { LibraryPicker } from "@mydevstudio/ui/library-picker";
 
 import { SectionGallery } from "./SectionGallery";
 import { SectionVariantPreview } from "./SectionVariantPreview";

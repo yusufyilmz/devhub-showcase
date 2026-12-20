@@ -1,8 +1,18 @@
 # PageForge
 
-**Build a site one page at a time.** Use the page editor to arrange sections. Open a section to edit its content, then return to the same place on the page.
+## When to read
 
-[PageForge → Start here](http://127.0.0.1:6006/?path=/story/pageforge-start-here--start-here) · [Site Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--pages) · [Page Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--page-editor) · [Section Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--section-editor) · [Earlier mockups](../../apps/storybook-app/src/stories/pageforge-mockups/README.md) · [Package API](CATALOG.md)
+Find which builder owns an edit, trace a draft save or compare a site preview with its published page.
+
+| Editor | What it controls | Public import |
+| --- | --- | --- |
+| [Site Builder](src/editor/site-builder/index.ts) | Manage the site and its pages. Select a page to open Page Builder. | `@internal/pageforge/site-builder` |
+| [Page Builder](src/editor/page-builder/index.ts) | Arrange rows and sections. Choose **Edit section** to open Section Builder. | `@internal/pageforge/page-builder` |
+| [Section Builder](src/editor/section-builder/index.ts) | Edit the selected section’s content and appearance, then return to the page. | `@internal/pageforge/section-builder` |
+
+Studio supplies authorized data and actions. [Saving a design](#follow-a-design-save) updates the private draft. Visitors see the last [published release](#save-a-design-and-publish-it).
+
+[PageForge → Start here](http://127.0.0.1:6006/?path=/story/pageforge-start-here--start-here) · [Site Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--pages) · [Page Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--page-editor) · [Section Builder](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-pageforge-site-builder--section-editor) · [Earlier mockups](../../apps/storybook-app/src/stories/pageforge-mockups/README.md) · [Package guide and API lookup](CATALOG.md)
 
 [Arrange sections](#arrange-sections-in-page-builder) · [Build a full-width hero](#build-a-full-width-hero) · [Where to make changes](#where-to-make-changes) · [File placement and naming](../../docs/conventions.md#pageforge)
 
@@ -17,7 +27,7 @@
 | Replace an old section or check a consumer | [Support and replacements](docs/section-support.md) separates editable examples from live integrations. |
 | Check access or publish a page | [Release boundaries](../../docs/reference/pageforge-release-boundaries.md) covers the host routes, owner checks, revisions and public release. |
 
-The editor owns how sections are built. Apps supply the authorized data and actions. Use [shared UI](../ui/README.md) for reusable controls.
+Use [shared UI](../../shared/ui/README.md) for reusable controls.
 
 ## How a page fits together
 
@@ -218,7 +228,7 @@ packages/pageforge/src/
 | Document rules, edits, history, presets and layout | [Pages](src/pages), [sections](src/sections) and [templates](src/templates) |
 | Portfolio and Editorial Portfolio starters, selected profile fields and section imports | [Portfolio](src/portfolio) |
 | Draft cloning and site file transfers | [Transfer](src/transfer) |
-| Generic controls such as Drawer, Select and Slider | [UI](../ui/src) |
+| Generic controls such as Drawer, Select and Slider | [UI](../../shared/ui/src) |
 
 The [page editor](src/pages/editor.ts) applies a batch of group edits to a copy and validates the whole draft before adding one history entry. Moves preserve placement and section IDs. Duplication assigns fresh IDs to the placement, section and nested content. An invalid target or a page limit violation leaves the original draft intact.
 
@@ -292,6 +302,6 @@ All 17 template families have implementation tickets. Start with one complete Se
 Follow the [page](../../docs/testing/manual-testing.md#pageforge-page-builder), [column and hero](../../docs/testing/manual-testing.md#pageforge-grouped-layout) and [section](../../docs/testing/manual-testing.md#pageforge-services-composition) checklists. Start `pnpm storybook` for the [Studio reader fixture](http://localhost:6006/?path=/story/studio-pageforge-page-document--bound-text). The database test uses disposable PostgreSQL with fictional accounts.
 
 ```sh
-pnpm exec vitest run --project @shared/pageforge --project @shared/types packages/pageforge/src packages/types/src/page/pageforge
+pnpm exec vitest run --project @internal/pageforge --project @internal/types packages/pageforge/src packages/types/src/page/pageforge
 pnpm exec vitest run --project my-dev-studio apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts apps/my-dev-studio/src/features/pageforge
 ```

@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { profile, projectPublicProfile } from "@shared/types";
+import { profile, projectPublicProfile } from "@internal/types";
 
 const mocks = vi.hoisted(() => ({ cookie: vi.fn(), rpc: vi.fn() }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: mocks.cookie }) }));
 vi.mock("@supabase/supabase-js", () => ({ createClient: () => ({ rpc: mocks.rpc }) }));
 
-import { issuePortfolioGrant } from "@shared/lib/services/portfolio-password";
+import { issuePortfolioGrant } from "@internal/lib/services/portfolio-password";
 
 import { readProtectedProfile } from "@/features/pageforge/portfolios/public/get-access-session";
 

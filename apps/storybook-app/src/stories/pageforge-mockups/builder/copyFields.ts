@@ -1,10 +1,10 @@
-import type { SectionCommand } from "@shared/pageforge/sections";
+import type { SectionCommand } from "@internal/pageforge/sections";
 import {
   type PageForgeSectionDraft,
   type PageForgeSectionNode,
   pageForgeGalleryLimits,
   pageForgeListLimits,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 export type CopyField = {
   label: string;

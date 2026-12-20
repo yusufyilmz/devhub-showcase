@@ -6,7 +6,7 @@ import {
   pageForgeIdSchema,
   pageForgeSectionDraftSchema,
   visitPageForgeSectionIds,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 type Tree = PageForgeSectionDraft | PageForgeSectionNode | PageForgeSectionItem;
 

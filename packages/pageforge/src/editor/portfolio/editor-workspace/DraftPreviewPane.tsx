@@ -7,8 +7,8 @@ import {
   getPortfolioCopy,
   type PortfolioProfile,
   projectPublicProfile,
-} from "@shared/types";
-import { Button } from "@shared/ui/button";
+} from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 
 import type { DraftPreviewPaneProps } from "./types";
 

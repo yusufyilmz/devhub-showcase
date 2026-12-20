@@ -2,8 +2,8 @@
 
 import type { ComponentProps } from "react";
 
-import type { PortfolioActions } from "@shared/runtime/studio";
-import { PortfolioActionsProvider } from "@shared/runtime/studio";
+import type { PortfolioActions } from "@internal/runtime/studio";
+import { PortfolioActionsProvider } from "@internal/runtime/studio";
 
 import { PreviewContent } from "../editor/PreviewContent";
 import { ManagedWorkspace } from "./ManagedWorkspace";

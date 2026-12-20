@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { PageForgePage } from "@shared/types";
+import type { PageForgePage } from "@internal/types";
 
 import { PageForgeLayoutPicker } from "./LayoutPicker";
 

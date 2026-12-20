@@ -13,7 +13,7 @@ if (!indexPath) throw new Error("Pass the path to Storybook's generated index.js
 
 const repository = new URL("../../../", import.meta.url);
 const storybook = fileURLToPath(new URL("apps/storybook-app/", repository));
-const ui = new URL("packages/ui/", repository);
+const ui = new URL("shared/ui/", repository);
 const register = new URL("docs/figma/ui-migration-register.csv", ui);
 const rows = readMigrationRegister(readFileSync(register, "utf8"));
 const { entries } = JSON.parse(readFileSync(indexPath, "utf8")) as {
@@ -23,7 +23,7 @@ const { entries } = JSON.parse(readFileSync(indexPath, "utf8")) as {
 const errors: string[] = [];
 const { exports: exportsMap } = JSON.parse(readFileSync(new URL("package.json", ui), "utf8"));
 function validateExport(name: string, label: string) {
-  const subpath = name.replace("@shared/ui/", "./");
+  const subpath = name.replace("@mydevstudio/ui/", "./");
   if (!(subpath in exportsMap)) errors.push(`${label}: missing UI export ${name}`);
 }
 for (const line of readFileSync(new URL("catalog.guide.md", ui), "utf8").split("\n")) {
@@ -31,7 +31,7 @@ for (const line of readFileSync(new URL("catalog.guide.md", ui), "utf8").split("
   const label = line.split("|")[1]?.trim() ?? "UI catalogue";
   const entry = /\[Entry\]\(([^)]+)\)/.exec(line)?.[1];
   if (entry && !existsSync(new URL(entry, ui))) errors.push(`${label}: missing entry ${entry}`);
-  for (const [name] of line.matchAll(/@shared\/ui\/[\w-]+/g)) validateExport(name, label);
+  for (const [name] of line.matchAll(/@mydevstudio\/ui\/[\w-]+/g)) validateExport(name, label);
   for (const [, id] of line.matchAll(/path=\/story\/([\w-]+)/g)) {
     if (id && entries[id]?.type !== "story") errors.push(`${label}: missing story ${id}`);
   }

@@ -1,4 +1,4 @@
-import { pageForgeIdSchema } from "@shared/types";
+import { pageForgeIdSchema } from "@internal/types";
 
 import { newPagePath, newSitePath } from "../routes";
 

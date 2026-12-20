@@ -15,11 +15,17 @@ Configuration missing or storage unavailable returns a generic error without log
 
 ## Synchronization and retries
 
-billing_customers privately maps a verified account to its Stripe customer and persisted checkout idempotency key. A 90 second database lease serializes account checkout/synchronization. Stripe calls have no automatic retries and a 15 second per-call timeout. Checkout reuses an open session and rejects existing nonterminal subscriptions. The persistent key survives lost responses; rotation happens only after a known closed checkout. Customer creation also uses an account-specific idempotency key. Account rows/Stripe resources remain separate between deployment environments; do not reuse a database with different Stripe sandboxes.
+billing_customers privately maps a verified account to its Stripe customer and persisted checkout idempotency key. A 90 second database lease serializes checkout, portal and synchronization for each account. Stripe calls have no automatic retries and a 15 second per-call timeout. Checkout reuses an open session and rejects existing nonterminal subscriptions. The persistent key survives lost responses; rotation happens only after a known closed checkout. Customer creation also uses an account-specific idempotency key. Account rows/Stripe resources remain separate between deployment environments; do not reuse a database with different Stripe sandboxes.
 
 Webhooks ignore unrelated event types and customers not mapped by this app. For known customers they acquire the account lease and fetch current subscription state rather than trusting an old event payload. This handles out-of-order delivery; competing/busy or failed requests return 503 for Stripe retry. A fenced RPC atomically updates entitlements and the event receipt. Expired workers cannot commit over a newer worker, and duplicate receipts are idempotent. Leases release best effort and expire after crashes. The RPC is SECURITY INVOKER with an empty search path, callable only by service_role. Browser roles have no access to customer mappings/receipts.
 
 Only a single configured-price, quantity-one test subscription with active/trialing status receives allowances. Past due or unsupported states deny access. Multiple subscriptions or paginated ambiguity fail for operational review. Periods come from the subscription item; scheduled cancellation retains access until Stripe reports the actual ended state. Entitlement expiry independently denies access even if a renewal webhook is delayed. No refund, tax registration, trial, discount or live payment policy is provisioned here. Set those policies before a future live launch.
+
+## Request limits
+
+Checkout and portal share a one-minute window of five attempts per confirmed account and 20 per client. Studio logs a sanitized `billing.session.throttled` warning at most once per minute per instance for each source, distinguishing local denials from Stripe rate limits. The pricing route allows 30 requests per minute per client. Each server instance reuses one price lookup for five minutes across query strings and concurrent requests. Webhooks reject bodies over 1,000,000 bytes before signature verification.
+
+Studio edits, interview prep and PageForge proposals reserve Pro usage before spending shared capacity. If the limiter refuses or is unavailable, the server cancels only that pending reservation, scoped to the account, profile, feature and request. Once the provider is called, failed attempts still count. Studio and job tools have separate pools. Each allows 10 attempts per account per hour, 20 per account per 24 hours and 100 total per 24 hours.
 
 ## Verification limits
 

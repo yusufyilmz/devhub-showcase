@@ -2,12 +2,12 @@ import "./home.css";
 
 import type { CSSProperties } from "react";
 
-import { getMessages, type Locale, type Messages } from "@shared/i18n";
-import { getThemePalette, type PortfolioTheme, portfolioThemes } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Masonry } from "@shared/ui/masonry";
-import { RevealCard } from "@shared/ui/reveal-card";
-import { Section } from "@shared/ui/section";
+import { getMessages, type Locale, type Messages } from "@internal/config/i18n";
+import { getThemePalette, type PortfolioTheme, portfolioThemes } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Masonry } from "@mydevstudio/ui/masonry";
+import { RevealCard } from "@mydevstudio/ui/reveal-card";
+import { Section } from "@mydevstudio/ui/section";
 
 type StudioCopy = Messages["home"]["homeLanding"]["studio"];
 type StudioCardId = StudioCopy["cards"][number]["id"];

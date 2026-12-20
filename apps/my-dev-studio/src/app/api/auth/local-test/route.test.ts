@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
   signIn: vi.fn(),
   signOut: vi.fn(),
 }));
-vi.mock("@shared/auth/server", () => ({
+vi.mock("@mydevstudio/services/auth/server", () => ({
   createClient: async () => ({
     auth: { signInWithPassword: mocks.signIn, signOut: mocks.signOut },
   }),

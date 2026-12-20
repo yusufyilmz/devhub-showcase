@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { describe, expect, it } from "vitest";
 
-import { RegisteredSections } from "@shared/pageforge/portfolio/ui";
+import { RegisteredSections } from "@internal/pageforge/portfolio/ui";
 import {
   getPortfolioSectionOrder,
   getPortfolioSections,
@@ -13,7 +13,7 @@ import {
   profile,
   profileSchema,
   sectionRegistry,
-} from "@shared/types";
+} from "@internal/types";
 
 describe("SectionRegistry", () => {
   it("defines a valid existing renderer and real content binding for every section in every layout", () => {

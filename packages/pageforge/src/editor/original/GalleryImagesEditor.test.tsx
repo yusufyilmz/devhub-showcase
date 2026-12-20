@@ -2,7 +2,7 @@
 import { act, fireEvent, render, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { PageForgeGallerySection } from "@shared/types";
+import type { PageForgeGallerySection } from "@internal/types";
 
 const refresh = vi.fn();
 

@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 
-import { urls } from "@shared/config";
-import { listPageForgePublicPaths } from "@shared/lib/services/pageforge-releases";
-import { listPublishedPortfolioLinks } from "@shared/lib/services/published-profile";
+import { urls } from "@internal/config";
+import { listPageForgePublicPaths } from "@internal/lib/services/pageforge-releases";
+import { listPublishedPortfolioLinks } from "@internal/lib/services/published-profile";
 
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import { publicSitePath } from "@/features/pageforge/routes";

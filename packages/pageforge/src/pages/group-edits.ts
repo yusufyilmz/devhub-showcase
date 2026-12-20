@@ -7,7 +7,7 @@ import {
   pageForgePageDraftSchema,
   pageForgeSectionDraftSchema,
   pageLimits,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { copySection } from "../sections/identity";
 

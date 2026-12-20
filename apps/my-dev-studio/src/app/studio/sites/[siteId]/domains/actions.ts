@@ -2,9 +2,9 @@
 
 import { notFound, redirect } from "next/navigation";
 
-import { getPageForgeDomains } from "@shared/lib/services/pageforge-domains";
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
-import { pageForgeIdSchema } from "@shared/types";
+import { getPageForgeDomains } from "@internal/lib/services/pageforge-domains";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import {

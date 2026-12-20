@@ -11,13 +11,13 @@ import {
   type SectionSize,
   sectionFits,
   sectionMinimumSize,
-} from "@shared/pageforge/sections";
-import type { PageForgeSectionDraft } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Columns2, Eye, EyeOff, Monitor, Rows2, Smartphone, Trash2 } from "@shared/ui/icons";
-import { SectionBackground } from "@shared/ui/section-background";
-import { SegmentedControl } from "@shared/ui/segmented-control";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shared/ui/tabs";
+} from "@internal/pageforge/sections";
+import type { PageForgeSectionDraft } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Columns2, Eye, EyeOff, Monitor, Rows2, Smartphone, Trash2 } from "@mydevstudio/ui/icons";
+import { SectionBackground } from "@mydevstudio/ui/section-background";
+import { SegmentedControl } from "@mydevstudio/ui/segmented-control";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mydevstudio/ui/tabs";
 
 import { previewTheme, readAppearance, setSectionAppearance } from "./appearance";
 import { Choices } from "./Choices";

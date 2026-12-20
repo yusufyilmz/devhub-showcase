@@ -1,8 +1,8 @@
 "use client";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Label } from "@shared/ui/label";
-import { Textarea } from "@shared/ui/textarea";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Label } from "@mydevstudio/ui/label";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import {
   type Completion,

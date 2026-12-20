@@ -1,4 +1,4 @@
-import { defineLibraryConfig } from "@shared/typescript-config/tsdown";
+import { defineLibraryConfig } from "@mydevstudio/dev-tools/tsdown";
 
 export default defineLibraryConfig({
   entry: [

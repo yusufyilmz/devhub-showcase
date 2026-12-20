@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-import type { PageForgePageContent } from "@shared/types";
-import { Button } from "@shared/ui/button";
+import type { PageForgePageContent } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 import {
   type PreviewAppearance,
   type PreviewDevice,
   PreviewToolbar,
-} from "@shared/ui/preview-toolbar";
+} from "@mydevstudio/ui/preview-toolbar";
 
 import { PageForgePageComposition, useSystemPageForgeTheme } from "../original";
 

@@ -2,7 +2,7 @@ import os from "node:os";
 
 import pino, { type Logger, type LoggerOptions } from "pino";
 
-import { env } from "@shared/env";
+import { env } from "@internal/config/env";
 
 export type { Logger, LoggerOptions };
 

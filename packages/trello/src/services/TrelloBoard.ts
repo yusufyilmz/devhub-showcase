@@ -1,5 +1,5 @@
-import { urls } from "@shared/config/urls";
-import { createComponentLogger } from "@shared/utils/client-logger";
+import { urls } from "@internal/config/urls";
+import { createComponentLogger } from "@internal/utils/client-logger";
 
 import { TRELLO_ERRORS, TRELLO_SUCCESS_MESSAGES } from "../constants";
 // Trello Board Operations

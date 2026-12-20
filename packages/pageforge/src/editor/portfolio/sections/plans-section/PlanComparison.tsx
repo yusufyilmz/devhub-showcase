@@ -1,7 +1,7 @@
 import { cn } from "cn";
 import { Check } from "lucide-react";
 
-import { Button } from "@shared/ui/button";
+import { Button } from "@mydevstudio/ui/button";
 
 import { isWebLink } from "../../is-web-link";
 import type { SectionProps } from "../types";

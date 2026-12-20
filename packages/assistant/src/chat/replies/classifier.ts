@@ -1,7 +1,7 @@
 import nlp from "compromise";
 import type { Logger } from "pino";
 
-import type { ChatCategory, CVModel } from "@shared/types";
+import type { ChatCategory, CVModel } from "@internal/types";
 
 import { createQuestionCategories } from "./question-categories";
 

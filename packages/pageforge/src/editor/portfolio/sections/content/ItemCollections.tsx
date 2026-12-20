@@ -1,5 +1,5 @@
-import { Card } from "@shared/ui/card";
-import { Masonry } from "@shared/ui/masonry";
+import { Card } from "@mydevstudio/ui/card";
+import { Masonry } from "@mydevstudio/ui/masonry";
 
 import { SectionAccordion } from "../frame/SectionAccordion";
 import { SectionCarousel } from "../frame/SectionCarousel";

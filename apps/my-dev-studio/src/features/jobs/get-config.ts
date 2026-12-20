@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { env as sharedEnv } from "@shared/env";
+import { env as sharedEnv } from "@internal/config/env";
 
 import { env } from "@/env";
 

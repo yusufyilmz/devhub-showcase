@@ -2,9 +2,9 @@ import "./engineer-page.css";
 
 import type { ComponentProps, ReactNode } from "react";
 
-import type { PageResources } from "@shared/types";
-import { getPortfolioCopy, type PortfolioProfile, type SectionRendererId } from "@shared/types";
-import { ScrollButton } from "@shared/ui/scroll-button";
+import type { PageResources } from "@internal/types";
+import { getPortfolioCopy, type PortfolioProfile, type SectionRendererId } from "@internal/types";
+import { ScrollButton } from "@mydevstudio/ui/scroll-button";
 
 import { HeroSurface } from "./chrome/hero/hero-surface";
 import { PortfolioFooter, PortfolioFooterPlatform } from "./chrome/PortfolioFooter";

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Input } from "@shared/ui/input";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Input } from "@mydevstudio/ui/input";
 
 function ThemeGallery() {
   return (

@@ -6,9 +6,9 @@ import {
   componentEntries,
   componentStyleFiles,
   findMissingStyles,
-} from "@shared/test/component-styles";
+} from "@internal/test/component-styles";
 
-const source = resolve(import.meta.dirname, "../../../packages/ui/src");
+const source = resolve(import.meta.dirname, "../../../shared/ui/src");
 const options = { root: source, stylesheetFiles: componentStyleFiles(source, ["styles/**"]) };
 
 describe("component stylesheet imports", () => {

@@ -1,7 +1,7 @@
 import { unstable_rethrow } from "next/navigation";
 
-import { renderCv } from "@shared/assistant/cv";
-import template from "@shared/assistant/cv.hbs";
+import { renderCv } from "@internal/assistant/cv";
+import template from "@internal/assistant/cv.hbs";
 
 import { getPublishedProfile } from "@/features/cv/get-published-profile";
 

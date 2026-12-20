@@ -1,13 +1,13 @@
 import type OpenAI from "openai";
 
-import { env } from "@shared/env";
-import type { PortfolioProfile } from "@shared/types";
+import { env } from "@internal/config/env";
+import type { PortfolioProfile } from "@internal/types";
 import {
   type AssistantTaskOptions,
   validateAiEdit,
   writingProposal,
   writingSource,
-} from "@shared/types";
+} from "@internal/types";
 
 import { AssistantService } from "../../generation/provider";
 

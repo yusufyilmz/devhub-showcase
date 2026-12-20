@@ -1,7 +1,7 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: todo */
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { logger } from "@shared/utils/client-logger";
+import { logger } from "@internal/utils/client-logger";
 
 import fetchTimeout from "./fetchTimeout";
 

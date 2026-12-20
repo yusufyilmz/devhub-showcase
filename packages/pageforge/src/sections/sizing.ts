@@ -5,7 +5,7 @@ import {
   type PageForgeSectionLayout,
   type PageForgeSectionNode,
   pageForgeLayoutLimits,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { type beginDividerDrag, getLayoutCell } from "./layout";
 

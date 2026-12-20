@@ -2,10 +2,10 @@
 
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 
-import type { PageForgeSectionTheme } from "@shared/types/page";
-import { ControlledAppearanceOptions } from "@shared/ui/appearance";
-import { Button } from "@shared/ui/button";
-import { Check, FileText, SlidersHorizontal } from "@shared/ui/icons";
+import type { PageForgeSectionTheme } from "@internal/types/page";
+import { ControlledAppearanceOptions } from "@mydevstudio/ui/appearance";
+import { Button } from "@mydevstudio/ui/button";
+import { Check, FileText, SlidersHorizontal } from "@mydevstudio/ui/icons";
 
 import { BuilderDock } from "../shared/BuilderDock";
 import {

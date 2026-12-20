@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   maybeSingle: vi.fn(),
   select: vi.fn(),
 }));
-vi.mock("@shared/auth/server", () => ({
+vi.mock("@mydevstudio/services/auth/server", () => ({
   createClient: async () => ({
     auth: { getUser: mocks.getUser },
     from: () => ({ select: mocks.select }),

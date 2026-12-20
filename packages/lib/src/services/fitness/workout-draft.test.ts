@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createTask, defaultDetails, validateWorkspace } from "@shared/types";
+import { createTask, defaultDetails, validateWorkspace } from "@internal/types";
 
 import { starterWorkspace } from "../workspace/defaults";
 import { appendWorkoutDraft } from "./workout-draft";

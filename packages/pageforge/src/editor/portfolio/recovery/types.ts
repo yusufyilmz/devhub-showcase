@@ -1,4 +1,4 @@
-import type { PortfolioProfile, PortfolioType } from "@shared/types";
+import type { PortfolioProfile, PortfolioType } from "@internal/types";
 
 export type SetupStep = "template" | "details" | "review" | "done";
 export type RecoveryValue = {

@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
-import { premiumAiConfigured } from "@shared/billing/server";
-import { pageForgeIdSchema } from "@shared/types";
+import { pageForgeIdSchema } from "@internal/types";
 
+import { premiumAiConfigured } from "@/features/billing/server";
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { AssistantView } from "@/features/pageforge/assistant/AssistantView";
 

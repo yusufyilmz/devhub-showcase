@@ -1,4 +1,4 @@
-import type { ReferralQuestionCategory } from "@shared/types";
+import type { ReferralQuestionCategory } from "@internal/types";
 
 export const REFERRAL_MODAL: Record<
   ReferralQuestionCategory,

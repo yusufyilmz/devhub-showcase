@@ -1,6 +1,6 @@
 "use client";
 
-import { PageBuilder, type PageBuilderProps } from "@shared/pageforge/page-builder";
+import { PageBuilder, type PageBuilderProps } from "@internal/pageforge/page-builder";
 
 import {
   draftAssetPath,

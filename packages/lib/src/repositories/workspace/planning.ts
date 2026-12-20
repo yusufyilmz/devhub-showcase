@@ -1,6 +1,6 @@
 import { asc, eq } from "drizzle-orm";
 
-import type { Workspace } from "@shared/types/workspace";
+import type { Workspace } from "@internal/types/workspace";
 
 import type { Transaction } from "../../db/client";
 import {

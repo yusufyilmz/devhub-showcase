@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { PageForgePageDraft } from "@shared/types/page";
+import type { PageForgePageDraft } from "@internal/types/page";
 
 import { pageEditor } from "../pages";
 import { instantiatePageForgeTemplate } from "../templates/templates";

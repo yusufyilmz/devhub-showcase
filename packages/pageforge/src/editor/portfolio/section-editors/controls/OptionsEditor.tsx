@@ -1,4 +1,4 @@
-import { authorableSections, getSectionLayouts, type SectionOptions } from "@shared/types";
+import { authorableSections, getSectionLayouts, type SectionOptions } from "@internal/types";
 
 import { EditorField, SelectField } from "../../PortfolioFields";
 import { editorPanelStyles, optionsEditorStyles } from "./styles";

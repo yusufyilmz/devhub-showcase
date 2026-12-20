@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import type { Messages } from "@shared/i18n";
-import type { PortfolioAccentId, PortfolioTheme } from "@shared/types";
+import type { Messages } from "@internal/config/i18n";
+import type { PortfolioAccentId, PortfolioTheme } from "@internal/types";
 
 import { PreviewThemeFrame } from "./PreviewTheme";
 

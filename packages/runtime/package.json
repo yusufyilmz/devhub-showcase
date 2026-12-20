@@ -1,5 +1,5 @@
 {
-  "name": "@shared/runtime",
+  "name": "@internal/runtime",
   "version": "0.0.0",
   "private": true,
   "exports": {
@@ -30,18 +30,20 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@shared/auth": "workspace:*",
-    "@shared/types": "workspace:*",
-    "@shared/ui": "workspace:*",
-    "@shared/utils": "workspace:*",
+    "@internal/config": "workspace:*",
+    "@internal/types": "workspace:*",
+    "@internal/utils": "workspace:*",
+    "@mydevstudio/services": "workspace:*",
+    "@mydevstudio/ui": "workspace:*",
     "react": "catalog:",
     "zustand": "catalog:"
   },
   "devDependencies": {
-    "@shared/typescript-config": "workspace:*",
+    "@mydevstudio/dev-tools": "workspace:*",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
+    "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

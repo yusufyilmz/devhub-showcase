@@ -3,7 +3,7 @@ import {
   getPortfolioCopy,
   type PortfolioProfile,
   projectPublicProfile,
-} from "@shared/types";
+} from "@internal/types";
 
 const cvFormats = {
   ats: {

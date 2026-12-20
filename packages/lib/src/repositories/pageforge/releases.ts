@@ -7,8 +7,8 @@ import {
   pageForgePageReaderSchema,
   pageForgeReviewSchema,
   pageForgeSettingsSchema,
-} from "@shared/types";
-import type { SupabaseDbClient } from "@shared/types/supabase";
+} from "@internal/types";
+import type { SupabaseDbClient } from "@internal/types/supabase";
 
 import { PageForgePersistenceError } from "../../services/pageforge/errors";
 

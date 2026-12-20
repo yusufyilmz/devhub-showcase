@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { AuthAccessError } from "@shared/auth";
+import { AuthAccessError } from "@mydevstudio/services/auth";
 
 import { requirePageForgeBuilder } from "./builder-access";
 
 const fixture = vi.hoisted(() => ({ drafts: vi.fn(), env: { PAGEFORGE_BUILDER: "false" } }));
 vi.mock("@/env", () => ({ env: fixture.env }));
-vi.mock("@shared/lib/services/pageforge-drafts", () => ({ getPageForgeDrafts: fixture.drafts }));
+vi.mock("@internal/lib/services/pageforge-drafts", () => ({ getPageForgeDrafts: fixture.drafts }));
 
 describe("PageForge builder preview access", () => {
   beforeEach(() => {

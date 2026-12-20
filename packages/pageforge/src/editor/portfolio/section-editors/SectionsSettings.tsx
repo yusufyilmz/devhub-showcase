@@ -1,8 +1,8 @@
 import { Layers3, ListOrdered, PanelTop, SlidersHorizontal } from "lucide-react";
 
-import type { PortfolioProfile } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
+import type { PortfolioProfile } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
 
 const destinations = [
   {

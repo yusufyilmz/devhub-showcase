@@ -5,7 +5,7 @@ import type {
   PortfolioProfile,
   PortfolioSection,
   SectionRendererId,
-} from "@shared/types";
+} from "@internal/types";
 
 import type { SectionItem } from "../frame/types";
 import type { SectionProps } from "../types";

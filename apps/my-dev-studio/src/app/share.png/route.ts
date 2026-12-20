@@ -1,4 +1,4 @@
-import { createShareImage } from "@shared/ui/seo";
+import { createShareImage } from "@mydevstudio/ui/seo";
 
 import { platformSeo } from "@/lib/site/get-site";
 

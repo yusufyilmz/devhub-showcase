@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { storyGlobs } from "./story-scope";
 
-const current = "../../../packages/ui/src/chat/chat-window/ChatWindow.stories.tsx";
+const current = "../../../shared/ui/src/chat/chat-window/ChatWindow.stories.tsx";
 const assistant = "../../../packages/assistant/src/chat/ui/PortfolioVisitorChat.stories.tsx";
 const welcome = "../src/stories/welcome.stories.tsx";
 const guide = "../src/stories/pageforge-guide.stories.tsx";
@@ -46,7 +46,7 @@ describe("Storybook discovery", () => {
     const matches = (file: string) =>
       storyGlobs("combined").some((glob) => matchesGlob(file, glob));
     expect(matches("../../../packages/example/src/a/b/Widget.stories.tsx")).toBe(true);
-    expect(matches("../../../packages/ui/node_modules/example/src/Widget.stories.tsx")).toBe(false);
+    expect(matches("../../../shared/ui/node_modules/example/src/Widget.stories.tsx")).toBe(false);
   });
 
   it("keeps the combined test suite and the UI-only snapshot build", () => {

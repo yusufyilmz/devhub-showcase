@@ -1,4 +1,4 @@
-import { ScrollProcess, type ScrollProcessStep } from "@shared/ui/scroll-process";
+import { ScrollProcess, type ScrollProcessStep } from "@mydevstudio/ui/scroll-process";
 
 import { ItemCollections } from "../content/ItemCollections";
 import { ItemContent } from "../content/ItemContent";

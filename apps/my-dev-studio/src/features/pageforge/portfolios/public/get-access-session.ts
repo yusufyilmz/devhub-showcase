@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-import { createProtectedProfileReader } from "@shared/lib/services/portfolio-access";
+import { createProtectedProfileReader } from "@internal/lib/services/portfolio-access";
 
 import { env } from "@/env";
 

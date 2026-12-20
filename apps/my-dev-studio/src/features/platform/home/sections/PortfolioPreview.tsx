@@ -14,10 +14,10 @@ import {
   portfolioAccentIds,
   portfolioAccents,
   portfolioThemes,
-} from "@shared/types";
-import { getNameInitials } from "@shared/types/portfolio";
-import { Button } from "@shared/ui/button";
-import { SitePreview } from "@shared/ui/site-preview";
+} from "@internal/types";
+import { getNameInitials } from "@internal/types/portfolio";
+import { Button } from "@mydevstudio/ui/button";
+import { SitePreview } from "@mydevstudio/ui/site-preview";
 
 import { usePreviewTheme } from "./PreviewTheme";
 

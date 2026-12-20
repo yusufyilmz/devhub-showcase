@@ -2,11 +2,11 @@ import styles from "./playground.module.css";
 
 import { useState } from "react";
 
-import type { SectionCommand } from "@shared/pageforge/sections";
-import { Button } from "@shared/ui/button";
-import { Check, Pencil, Sparkles, X } from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
+import type { SectionCommand } from "@internal/pageforge/sections";
+import { Button } from "@mydevstudio/ui/button";
+import { Check, Pencil, Sparkles, X } from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
+import { Popover, PopoverContent, PopoverTrigger } from "@mydevstudio/ui/popover";
 
 import type { CopyField } from "./copyFields";
 import type { Photo } from "./fixtures";

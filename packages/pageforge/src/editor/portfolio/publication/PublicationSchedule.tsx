@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { TextField } from "@shared/ui/text-field";
+import { Button } from "@mydevstudio/ui/button";
+import { TextField } from "@mydevstudio/ui/text-field";
 
 import { scheduledInstant } from "./schedule-time";
 import { publicationStyles } from "./styles";

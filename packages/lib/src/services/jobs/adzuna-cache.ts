@@ -2,11 +2,12 @@ import { setTimeout } from "node:timers/promises";
 
 import { z } from "zod";
 
-import type { RedisCacheClient } from "../../cache/redis-cache";
+import type { CacheClient } from "@mydevstudio/services/cache";
+
 import { type JobListing, listingSchema } from "./schema";
 
 type SearchResult = { examined: number; jobs: JobListing[] };
-type Cache = Pick<RedisCacheClient, "get" | "set">;
+type Cache = Pick<CacheClient, "get" | "set">;
 const storedResult = z.object({
   examined: z.number().int().min(0).max(20),
   jobs: z.array(listingSchema.extend({ source: z.literal("adzuna") })).max(20),

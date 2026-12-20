@@ -1,8 +1,8 @@
 import { cn } from "cn";
 import { ArrowUpRight, Check } from "lucide-react";
 
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
 
 import { isWebLink } from "../../is-web-link";
 import { ItemMedia } from "../content/ItemMedia";

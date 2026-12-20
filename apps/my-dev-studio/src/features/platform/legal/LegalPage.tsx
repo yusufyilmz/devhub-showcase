@@ -1,9 +1,9 @@
-import type { Locale } from "@shared/i18n";
-import { getMessages } from "@shared/i18n";
-import { Card } from "@shared/ui/card";
-import { PlatformLayout } from "@shared/ui/platform-layout";
-import { Section } from "@shared/ui/section";
-import { SectionHeading } from "@shared/ui/section-heading";
+import type { Locale } from "@internal/config/i18n";
+import { getMessages } from "@internal/config/i18n";
+import { Card } from "@mydevstudio/ui/card";
+import { PlatformLayout } from "@mydevstudio/ui/platform-layout";
+import { Section } from "@mydevstudio/ui/section";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { platformLayoutLabels } from "@/lib/i18n/layout-labels";
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { applicationDraft } from "@shared/types";
+import { applicationDraft } from "@internal/types";
 
 import { generateStructuredProposal } from "../generation/structured-proposal";
 

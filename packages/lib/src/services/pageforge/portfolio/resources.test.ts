@@ -12,8 +12,8 @@ vi.mock("../../../repositories/pageforge/portfolio/referral", () => ({
 }));
 vi.mock("../../../db/portfolio-access", () => ({ createPortfolioAccessServer: mocks.client }));
 
-import { profile } from "@shared/types";
-import type { Logger } from "@shared/utils/logger";
+import { profile } from "@internal/types";
+import type { Logger } from "@internal/utils/logger";
 
 import { createPortfolioResourceLoader } from "./resources";
 

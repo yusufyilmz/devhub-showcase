@@ -5,7 +5,7 @@
 import { statSync } from "node:fs";
 
 const app = "apps/my-dev-studio/src";
-const planning = "packages/ui/src/planning";
+const planning = "shared/ui/src/planning";
 const services = "packages/lib/src/services";
 const assistant = "packages/assistant/src/studio/ui";
 const calendar = `${app}/features/calendar/CalendarWorkspace.tsx`;
@@ -13,7 +13,7 @@ const calendarRoute = `${app}/app/studio/calendar/page.tsx`;
 const calendarFlow = "apps/my-dev-studio/uitests/e2e/calendar/my-calendar.spec.ts";
 const calendarView = `${planning}/event-calendar/EventCalendar`;
 const taskForm = `${app}/features/calendar/TaskForm.tsx`;
-const checkboxTest = "packages/ui/src/forms/checkbox/Checkbox.test.tsx";
+const checkboxTest = "shared/ui/src/forms/checkbox/Checkbox.test.tsx";
 const fitnessTest = `${services}/fitness/index.test.ts`;
 
 const states = new Map();
@@ -211,7 +211,7 @@ register(
   },
 );
 
-const bell = "packages/ui/src/socials/notifications/Notifications";
+const bell = "shared/ui/src/socials/notifications/Notifications";
 const notification = {
   consumer: `${app}/features/fitness/FitnessWorkspace.tsx`,
   coverage: "Studio UI",

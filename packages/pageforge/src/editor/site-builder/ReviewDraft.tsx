@@ -1,7 +1,7 @@
-import type { PageForgePageDraft, PageForgeTransferDraft } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+import type { PageForgePageDraft, PageForgeTransferDraft } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 const panel = "grid gap-md rounded-xl border border-border bg-card p-lg";
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { logger } from "@shared/utils/client-logger";
+import { logger } from "@internal/utils/client-logger";
 
 import { trelloActions } from "../stores/trelloStore";
 

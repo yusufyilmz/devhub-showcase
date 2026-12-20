@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
-import type { PageForgePageDraft, PageForgeSectionNode } from "@shared/types/page";
+import type { PageForgePageDraft, PageForgeSectionNode } from "@internal/types/page";
 
 type Row = PageForgePageDraft["document"]["groups"][number];
 type Group = Extract<PageForgeSectionNode, { kind: "group" }>;

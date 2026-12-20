@@ -1,6 +1,6 @@
 import { assert, describe, expect, it } from "vitest";
 
-import { pageForgeSectionDraftSchema } from "@shared/types/page";
+import { pageForgeSectionDraftSchema } from "@internal/types/page";
 
 import { previewTheme, readAppearance, setSectionAppearance, spaceFor } from "./appearance";
 import { initialSheet, place, removeCell, slots } from "./fixtures";

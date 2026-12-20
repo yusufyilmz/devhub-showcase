@@ -2,9 +2,9 @@
 
 import { redirect } from "next/navigation";
 
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
-import { clonePageForgeDraft } from "@shared/pageforge/transfer";
-import { pageForgeHandleSchema, pageForgeIdSchema } from "@shared/types";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { clonePageForgeDraft } from "@internal/pageforge/transfer";
+import { pageForgeHandleSchema, pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { sitePath, sitesPath } from "@/features/pageforge/routes";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { validateWorkspace } from "@shared/types";
+import { validateWorkspace } from "@internal/types";
 
 import { MealPlanningService } from "../meal/planning";
 import { starterWorkspace } from "../workspace/defaults";

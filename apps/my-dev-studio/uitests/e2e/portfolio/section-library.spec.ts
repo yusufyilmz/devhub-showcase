@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-import { storage } from "@shared/runtime/storage";
-import { authorableSectionTypes } from "@shared/types";
+import { storage } from "@internal/runtime/storage";
+import { authorableSectionTypes } from "@internal/types";
 
 test("homepage replaces the example without mounting the previous section", async ({
   page,

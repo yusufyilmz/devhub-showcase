@@ -2,9 +2,9 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { accountPreferenceSession, companionStorage } from "@shared/runtime/storage";
-import { AgentCompanion } from "@shared/ui/agent-companion";
-import { CompanionSettings } from "@shared/ui/appearance";
+import { accountPreferenceSession, companionStorage } from "@internal/runtime/storage";
+import { AgentCompanion } from "@mydevstudio/ui/agent-companion";
+import { CompanionSettings } from "@mydevstudio/ui/appearance";
 
 import { UiPreferences } from "./UiPreferences";
 

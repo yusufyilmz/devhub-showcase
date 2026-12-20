@@ -1,4 +1,4 @@
-import type { PageForgeDevice, PageForgeSectionNode } from "@shared/types/page";
+import type { PageForgeDevice, PageForgeSectionNode } from "@internal/types/page";
 
 type Group = Extract<PageForgeSectionNode, { kind: "group" }>;
 

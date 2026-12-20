@@ -1,8 +1,8 @@
 import "./home.css";
 
-import { getMessages, type Locale } from "@shared/i18n";
-import { Card } from "@shared/ui/card";
-import { Section } from "@shared/ui/section";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import { Card } from "@mydevstudio/ui/card";
+import { Section } from "@mydevstudio/ui/section";
 
 import { HomeThemePicker } from "./HomeThemePicker";
 import { PortfolioPreview } from "./PortfolioPreview";

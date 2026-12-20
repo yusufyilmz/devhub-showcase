@@ -1,4 +1,4 @@
-import { createComponentLogger } from "@shared/utils/client-logger";
+import { createComponentLogger } from "@internal/utils/client-logger";
 
 import { DEFAULT_TRELLO_CONFIG, TRELLO_CONFIG } from "../constants";
 import type { TrelloServiceConfig } from "../types";

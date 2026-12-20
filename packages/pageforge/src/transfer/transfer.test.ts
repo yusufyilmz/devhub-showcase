@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { pageForgeLayouts } from "@shared/types";
+import { pageForgeLayouts } from "@internal/types";
 
 import {
   instantiatePageForgeTemplate,

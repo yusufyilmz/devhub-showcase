@@ -1,8 +1,8 @@
 import { ZodError, z } from "zod";
 
-import { AuthAccessError, requireConfirmedUser } from "@shared/auth";
-import { type SectionLibraryResult, savedSectionTemplateSchema } from "@shared/types";
-import type { Json } from "@shared/types/supabase";
+import { type SectionLibraryResult, savedSectionTemplateSchema } from "@internal/types";
+import type { Json } from "@internal/types/supabase";
+import { AuthAccessError, requireConfirmedUser } from "@mydevstudio/services/auth";
 
 import { createClient as createServerClient } from "../../../db/clients/server";
 

@@ -1,10 +1,10 @@
 import { cn } from "cn";
 import { ArrowRight } from "lucide-react";
 
-import { getSocialWork } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Media } from "@shared/ui/media";
+import { getSocialWork } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Media } from "@mydevstudio/ui/media";
 
 import { isWebLink } from "../../is-web-link";
 import { isSectionImage } from "../content/section-image";

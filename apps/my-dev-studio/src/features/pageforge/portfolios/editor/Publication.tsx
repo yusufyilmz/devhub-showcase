@@ -1,10 +1,10 @@
 "use client";
 import { useCallback, useMemo } from "react";
 
-import type { PublicationScheduleRecord } from "@shared/pageforge/portfolio/publication";
-import { PublicationControls } from "@shared/pageforge/portfolio/publication";
-import { usePortfolioActions } from "@shared/runtime/studio";
-import type { PortfolioProfile } from "@shared/types";
+import type { PublicationScheduleRecord } from "@internal/pageforge/portfolio/publication";
+import { PublicationControls } from "@internal/pageforge/portfolio/publication";
+import { usePortfolioActions } from "@internal/runtime/studio";
+import type { PortfolioProfile } from "@internal/types";
 
 export function ProfilePublication({
   id,

@@ -2,7 +2,7 @@ import styles from "./playground.module.css";
 
 import { useState } from "react";
 
-import { Button } from "@shared/ui/button";
+import { Button } from "@mydevstudio/ui/button";
 import {
   AppWindow,
   ChevronDown,
@@ -19,8 +19,8 @@ import {
   Plus,
   Rows2,
   Type,
-} from "@shared/ui/icons";
-import { SegmentedControl } from "@shared/ui/segmented-control";
+} from "@mydevstudio/ui/icons";
+import { SegmentedControl } from "@mydevstudio/ui/segmented-control";
 
 import { isHidden } from "./fixtures";
 import { type Insert, insertion, inserts } from "./inserts";

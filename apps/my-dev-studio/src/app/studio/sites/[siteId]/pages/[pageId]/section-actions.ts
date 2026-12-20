@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
 import {
   acceptSectionCopy,

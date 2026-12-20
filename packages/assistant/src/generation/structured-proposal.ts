@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { env } from "@shared/env";
+import { env } from "@internal/config/env";
 
 import { AssistantService, type AssistantTask } from "./provider";
 

@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { sameOrigin } from "@shared/auth";
-import { reportPageForgeRelease } from "@shared/lib/services/pageforge-releases";
-import { pageForgeHandleSchema } from "@shared/types";
+import { reportPageForgeRelease } from "@internal/lib/services/pageforge-releases";
+import { pageForgeHandleSchema } from "@internal/types";
+import { sameOrigin } from "@mydevstudio/services/auth";
 
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 

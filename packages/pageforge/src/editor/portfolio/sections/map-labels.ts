@@ -1,4 +1,4 @@
-import type { PortfolioLanguage } from "@shared/types";
+import type { PortfolioLanguage } from "@internal/types";
 
 export const loadingLabels: Record<PortfolioLanguage, string> = {
   en: "Loading map…",

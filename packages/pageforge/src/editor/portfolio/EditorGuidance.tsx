@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@shared/ui/button";
+import { Button } from "@mydevstudio/ui/button";
 
 import { portfolioCompletion } from "./completion";
 import type { EditorGuidanceProps } from "./types";

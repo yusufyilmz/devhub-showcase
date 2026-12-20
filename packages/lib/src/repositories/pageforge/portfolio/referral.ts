@@ -1,8 +1,8 @@
-import type { ResourceService } from "@shared/types";
-import { type Referral, ReviewState } from "@shared/types";
-import type { Database, SupabaseDbClient } from "@shared/types/supabase";
-import { keysToCamelCase } from "@shared/utils";
-import type { Logger } from "@shared/utils/logger";
+import type { ResourceService } from "@internal/types";
+import { type Referral, ReviewState } from "@internal/types";
+import type { Database, SupabaseDbClient } from "@internal/types/supabase";
+import { keysToCamelCase } from "@internal/utils";
+import type { Logger } from "@internal/utils/logger";
 
 import { referralFormatter } from "../../../services/pageforge/portfolio/formatter";
 

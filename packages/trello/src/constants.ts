@@ -1,4 +1,4 @@
-import { env } from "@shared/env";
+import { env } from "@internal/config/env";
 // Trello Module Constants
 
 export const isDev = () => env.NODE_ENV === "development";

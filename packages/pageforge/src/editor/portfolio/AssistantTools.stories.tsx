@@ -2,8 +2,8 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import type { AssistantTaskOptions } from "@shared/types";
-import { profile } from "@shared/types";
+import type { AssistantTaskOptions } from "@internal/types";
+import { profile } from "@internal/types";
 
 import { AssistantFeedback, AssistantTools, PublishedSources } from "./AssistantTools";
 

@@ -1,5 +1,5 @@
 {
-  "name": "@shared/pageforge",
+  "name": "@internal/pageforge",
   "version": "0.0.0",
   "private": true,
   "exports": {
@@ -47,11 +47,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@shared/config": "workspace:*",
-    "@shared/i18n": "workspace:*",
-    "@shared/runtime": "workspace:*",
-    "@shared/types": "workspace:*",
-    "@shared/ui": "workspace:*",
+    "@internal/config": "workspace:*",
+    "@internal/runtime": "workspace:*",
+    "@internal/types": "workspace:*",
+    "@mydevstudio/ui": "workspace:*",
     "cn": "catalog:",
     "lucide-react": "catalog:",
     "next": "catalog:",
@@ -62,13 +61,14 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
-    "@shared/typescript-config": "workspace:*",
+    "@mydevstudio/dev-tools": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "storybook": "catalog:",
+    "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

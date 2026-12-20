@@ -1,9 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
-import { env } from "@shared/env";
-import { type PageForgeDomainClaim, pageForgeDomainClaimSchema } from "@shared/types";
-import type { Database, SupabaseDbClient } from "@shared/types/supabase";
+import { env } from "@internal/config/env";
+import { type PageForgeDomainClaim, pageForgeDomainClaimSchema } from "@internal/types";
+import type { Database, SupabaseDbClient } from "@internal/types/supabase";
 
 import { PageForgePersistenceError } from "../../services/pageforge/errors";
 

@@ -4,21 +4,21 @@ import { notFound, redirect } from "next/navigation";
 
 import { z } from "zod";
 
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
-import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 import {
   instantiatePageForgeTemplate,
   pageForgeStarters,
   pageForgeTemplateKey,
-} from "@shared/pageforge/templates";
-import type { StarterApplyIssue } from "@shared/pageforge/templates/ui";
+} from "@internal/pageforge/templates";
+import type { StarterApplyIssue } from "@internal/pageforge/templates/ui";
 import {
   pageForgeAuthoringSlugSchema,
   pageForgeHandleSchema,
   pageForgeIdSchema,
-} from "@shared/types";
-import { pageForgeSiteAppearanceSchema } from "@shared/types/page";
-import { logger } from "@shared/utils/logger";
+} from "@internal/types";
+import { pageForgeSiteAppearanceSchema } from "@internal/types/page";
+import { logger } from "@internal/utils/logger";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import {

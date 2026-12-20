@@ -1,12 +1,11 @@
 "use server";
 
-import { readAccountBillingSummary } from "@shared/billing/server";
-
 import { answerFreeChat } from "@/features/assistant/companion-chat";
 import { companionEdit } from "@/features/assistant/companion-edit";
 import { prepareInterview } from "@/features/assistant/interview-prep";
 import { assistantStatus, proposeStudioEdit } from "@/features/assistant/studio-assistant";
 import { requireWorkspace } from "@/features/auth/get-auth";
+import { readAccountBillingSummary } from "@/features/billing/server";
 import { saveProfile } from "@/features/pageforge/portfolios/profile-save";
 
 export async function chatAssistantStatusAction() {

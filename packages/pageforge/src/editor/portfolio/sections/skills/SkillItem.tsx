@@ -1,6 +1,6 @@
 import type React from "react";
 
-import { Tag } from "@shared/ui/tag";
+import { Tag } from "@mydevstudio/ui/tag";
 
 import type { SkillItemProps } from "./types";
 

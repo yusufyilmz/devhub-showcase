@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Card } from "@shared/ui/card";
+import { Card } from "@mydevstudio/ui/card";
 
 export function Step({ number, title, body }: { number: string; title: string; body: ReactNode }) {
   return (

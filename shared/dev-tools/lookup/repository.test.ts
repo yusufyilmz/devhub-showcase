@@ -1,0 +1,278 @@
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import {
+  findSymbol,
+  getArtifactSection,
+  searchCapabilities,
+  searchCatalog,
+  searchDesign,
+  searchDocs,
+  searchLedgers,
+  searchSkills,
+} from "./engine.ts";
+import { countLookupTokens } from "./output.ts";
+
+const cli = path.join(import.meta.dirname, "cli.ts");
+let root: string;
+function write(file: string, text: string) {
+  const target = path.join(root, file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, text);
+}
+
+describe("native repository lookup and CLI", () => {
+  beforeEach(() => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), "repository-lookup-"));
+    write("packages/.DS_Store", "ignored non-directory");
+    write("shared/ui/src/en.json", '{"label":"fictional"}');
+    write("pnpm-workspace.yaml", "packages:\n  - packages/*\n  - shared/*\n");
+    write(
+      "shared/ui/package.json",
+      JSON.stringify({
+        exports: {
+          ".": { types: "./src/index.ts" },
+          "./*": "./src/*.ts",
+          "./button": "./src/button.ts",
+        },
+        name: "@mydevstudio/ui",
+        version: "1.2.3",
+      }),
+    );
+    write(
+      "shared/ui/src/button.ts",
+      "throw new Error('MUST NEVER EXECUTE');\nexport const Button = 1;\nexport interface ButtonProps { label: string }\nexport default Button;",
+    );
+    write(
+      "shared/ui/src/index.ts",
+      "export * from './button.js';\nexport { Button as Action } from './button.js';\nexport { default as locale } from './en.json';\n",
+    );
+    write(
+      "shared/ui/CATALOG.md",
+      "# UI catalog\n\n## Controls\n\n| Component | Use | Import |\n| --- | --- | --- |\n| Button | Submit a form | @mydevstudio/ui/button |\n| Card | Group content | @mydevstudio/ui/card |\n",
+    );
+    write(
+      "docs/architecture.md",
+      "# Architecture\n\n## Storage\nUse private repositories for storage.\n\n### Conflicts\nPreserve revisions when retrying writes.\n",
+    );
+    write(
+      ".agents/skills/build-ui/SKILL.md",
+      "---\nname: build-ui\ndescription: Build reusable controls\n---\n# Build UI\n\n## Workflow\nRead the catalog before building controls.\n",
+    );
+    write("DESIGN.md", "# Design\n\n## Spacing\nUse 8px for compact controls.\n");
+  });
+  afterEach(() => fs.rmSync(root, { force: true, recursive: true }));
+
+  it("discovers shared and internal packages without shadowing the active UI", () => {
+    write("pnpm-workspace.yaml", "packages: [packages/*, shared/*]\n");
+    for (const [dir, name] of [
+      ["shared/dev-tools", "@mydevstudio/dev-tools"],
+      ["shared/services", "@mydevstudio/services"],
+      ["packages/test", "@internal/test"],
+    ] as const) {
+      write(`${dir}/package.json`, JSON.stringify({ exports: "./index.ts", name }));
+      write(`${dir}/index.ts`, "export const Fixture = 1;");
+    }
+    const { response } = findSymbol("Fixture", { root });
+    expect(response.results.map((entry) => entry.package).sort()).toEqual([
+      "@internal/test",
+      "@mydevstudio/dev-tools",
+      "@mydevstudio/services",
+    ]);
+    expect(findSymbol("Button", { root }).response.results[0]?.package).toBe("@mydevstudio/ui");
+  });
+
+  it("keeps native lookups available when .ai contains only a usage README", () => {
+    write(".agents/README.md", "# AI lookup guide\nUse native repository artifacts.\n");
+    expect(findSymbol("Button", { root }).response.total).toBe(2);
+    expect(searchDesign("compact controls", { root }).response.results[0]?.artifact).toBe(
+      "DESIGN.md",
+    );
+    expect(searchCatalog("submit form", { root }).response.total).toBe(1);
+  });
+
+  it("reads generic arrows in TypeScript sources", () => {
+    write(
+      "shared/ui/src/storage.ts",
+      "export const chatStorage = {\n  persistence: <T>(scope: { id: string }) => scope as T,\n};\n",
+    );
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(root, "shared/ui/package.json"), "utf8"),
+    ) as { exports: Record<string, string> };
+    manifest.exports["./storage"] = "./src/storage.ts";
+    write("shared/ui/package.json", JSON.stringify(manifest));
+    expect(findSymbol("chatStorage", { root }).response.total).toBe(1);
+  });
+  it("reads native exports and relative barrels without executing modules", () => {
+    const output = findSymbol("Button", { root });
+    expect(output.response.total).toBe(2);
+    expect(output.response.results[0]).toMatchObject({
+      audience: "UI",
+      package: "@mydevstudio/ui",
+      versions: { "@mydevstudio/ui": "1.2.3" },
+    });
+    expect(findSymbol("Action", { root }).response.total).toBe(1);
+    expect(
+      findSymbol("ButtonProps", { root }).response.results.every(
+        (record) => record.kind === "type",
+      ),
+    ).toBe(true);
+    expect(findSymbol("default", { root }).response.total).toBe(1);
+    expect(output.response.unresolved).toBeGreaterThan(0);
+  });
+  it("searches compact catalog rows with their original headers and retrieves them by id", () => {
+    const output = searchCatalog("submit form", { root });
+    expect(output.response.total).toBe(1);
+    const record = output.response.results[0]!;
+    expect(record.content).toContain("| Component | Use | Import |");
+    expect(record.content).not.toContain("Group content");
+    expect(getArtifactSection(record.id, { root }).response.results[0]).toEqual(record);
+    expect(searchCapabilities("submit form", { root }).response.results[0]).toEqual(record);
+  });
+  it("includes package READMEs and nested guides in filtered lookup and ID retrieval", () => {
+    write("shared/ui/README.md", "# Getting started\nUse the layout grid.");
+    write("shared/ui/docs/layout/grid.md", "# Layout\n## Layout grid\nGrid spacing");
+    write("docs/grid.md", "# Layout grid\nOther project guidance");
+    const options = { package: "@mydevstudio/ui", root };
+    const { results } = searchDocs("layout grid", options).response;
+    expect(results.map((row) => row.artifact).sort()).toEqual([
+      "shared/ui/README.md",
+      "shared/ui/docs/layout/grid.md",
+    ]);
+    for (const row of results) {
+      expect(getArtifactSection(row.id, options).response.results[0]?.package).toBe(
+        "@mydevstudio/ui",
+      );
+    }
+  });
+
+  it("finds design inventories in the owning workspace and preserves package filters by ID", () => {
+    write("pnpm-workspace.yaml", "packages:\n  - modules/*/*\n");
+    const dir = "modules/base/widgets";
+    write(`${dir}/package.json`, JSON.stringify({ name: "@example/widgets" }));
+    const csv = `${dir}/docs/figma/families.csv`;
+    write(csv, "record,figma_nodes,family\nfamily,15:90,Offer control\n");
+    write(`${dir}/docs/figma/variants.json`, '[{"name":"Offer compact"}]');
+    write("docs/designs/review.json", '[{"name":"Offer review"}]');
+    write("docs/data/prices.json", '[{"name":"Offer price"}]');
+
+    expect(searchLedgers("Offer", { root }).response.total).toBe(3);
+    const options = { package: "@example/widgets", root };
+    const { results } = searchLedgers("Offer", options).response;
+    expect(results.map((row) => row.artifact).sort()).toEqual([
+      csv,
+      `${dir}/docs/figma/variants.json`,
+    ]);
+    for (const row of results) {
+      expect(getArtifactSection(row.id, options).response.results[0]).toEqual(row);
+    }
+    expect(searchLedgers("Offer", { package: "@other/ui", root }).response.total).toBe(0);
+  });
+
+  it("supports skill discovery, nested doc prerequisites and native design", () => {
+    expect(searchSkills("building controls", { root }).response.total).toBe(1);
+    const output = searchDocs("revisions", { root });
+    expect(output.response.results[0]?.constraints?.join("\n")).toContain("private repositories");
+    expect(searchDesign("compact controls", { root }).response.results[0]?.artifact).toBe(
+      "DESIGN.md",
+    );
+    write("docs/short.md", "A short document about retries.");
+    expect(searchDocs("retries", { root }).response.total).toBe(1);
+  });
+  it("detects stale doc ids and cursors after edits or file additions", () => {
+    write("docs/second.md", "# Storage\n\n## Storage\nOther storage facts.\n");
+    const output = searchDocs("storage", { limit: 1, root });
+    expect(output.response.hasMore).toBe(true);
+    expect(
+      searchDocs("storage", { cursor: output.response.cursor, root }).response.results,
+    ).toHaveLength(1);
+    const id =
+      output.response.results.find((record) => record.artifact === "docs/architecture.md")?.id ??
+      searchDocs("private repositories", { root }).response.results[0]!.id;
+    write("docs/architecture.md", "# Architecture\n\n## Storage\nChanged storage facts.\n");
+    expect(getArtifactSection(id, { root }).response.error?.code).toBe("invalid_section");
+    expect(
+      searchDocs("storage", { cursor: output.response.cursor, root }).response.error?.code,
+    ).toBe("invalid_cursor");
+  });
+  it("rejects escaped symlinks in native docs and source files", () => {
+    fs.symlinkSync("/etc/hosts", path.join(root, "docs/escape.md"));
+    expect(searchDocs("localhost", { root }).response.error?.code).toBe("unsafe_path");
+    fs.unlinkSync(path.join(root, "shared/ui/src/button.ts"));
+    fs.symlinkSync("/etc/hosts", path.join(root, "shared/ui/src/button.ts"));
+    expect(findSymbol("Button", { root }).response.error?.code).toBe("unsafe_path");
+  });
+  it("uses one command for matching sources, ids and bounded pages", () => {
+    write("docs/buttons.md", "## Button\nButton examples");
+    write("DESIGN.md", "## Button\nButton dimensions");
+    write(".agents/skills/button/SKILL.md", "# Button guide");
+    write("docs/designs/components.json", '[{"name":"Button"}]');
+    const run = (...args: string[]) =>
+      spawnSync(process.execPath, [cli, ...args], {
+        cwd: path.join(root, "shared/ui"),
+        encoding: "utf8",
+      });
+    const result = run("Button", "--max-tokens", "3000");
+    expect(result.status, result.stderr).toBe(0);
+    const response = JSON.parse(result.stdout);
+    expect(response.sources).toMatchObject({
+      capability: 1,
+      catalog: 1,
+      design: 1,
+      docs: 1,
+      figma: 1,
+      skills: 1,
+      symbol: 2,
+    });
+    expect(countLookupTokens(result.stdout)).toBe(response.accounting.tokens);
+    const id = response.results[0].id;
+    const full = JSON.parse(run(id).stdout);
+    expect(full.results[0].id).toBe(id);
+    const page = JSON.parse(run("Button", "--limit", "1").stdout);
+    expect(page.hasMore).toBe(true);
+    expect(JSON.parse(run("Button", "--cursor", page.cursor).stdout).results[0].id).not.toBe(id);
+    expect(run("catalog", "Button").status).toBe(1);
+  }, 30000);
+  it("works with a different namespace, nested workspace paths and no optional design artifacts", () => {
+    write("pnpm-workspace.yaml", "packages:\n  - modules/*/*\n");
+    write(
+      "modules/base/widgets/package.json",
+      JSON.stringify({ exports: "./index.ts", name: "@example/widgets" }),
+    );
+    write("modules/base/widgets/index.ts", "export const Button=1;");
+    write("modules/base/widgets/CATALOG.md", "## Button\nA widget");
+    fs.unlinkSync(path.join(root, "DESIGN.md"));
+    const result = spawnSync(process.execPath, [cli, "Button", "--root", root], {
+      encoding: "utf8",
+    });
+    expect(result.status, result.stderr).toBe(0);
+    const response = JSON.parse(result.stdout);
+    expect(response.sources).toMatchObject({ catalog: 1, design: 0, symbol: 1 });
+    expect(response.results[0].import).toBe("@example/widgets");
+  }, 15000);
+  it.each([false, true])("searches a standalone package or npm workspace (nested %s)", (nested) => {
+    const dir = nested ? "modules/shop/" : "";
+    fs.unlinkSync(path.join(root, "pnpm-workspace.yaml"));
+    const project = path.join(root, "example");
+    if (nested) write("example/package.json", JSON.stringify({ workspaces: ["modules/*"] }));
+    write(`example/${dir}package.json`, JSON.stringify({ main: "./index.js", name: "shop" }));
+    write(`example/${dir}index.js`, "export * from './bid.js';");
+    write(`example/${dir}bid.js`, "export const Bid=1;");
+    write("example/README.md", "# Bid\nOverview");
+    const result = spawnSync(process.execPath, [cli, "Bid"], { cwd: project, encoding: "utf8" });
+    expect(result.status, result.stderr).toBe(0);
+    expect(JSON.parse(result.stdout).sources).toMatchObject({ design: 0, docs: 1, symbol: 1 });
+  });
+  it("uses documented CLI exit codes for syntax errors, no match and tiny budgets", () => {
+    const run = (...args: string[]) =>
+      spawnSync(process.execPath, [cli, ...args, "--root", root], { encoding: "utf8" });
+    expect(run("absent").status).toBe(3);
+    expect(run("storage", "--max-tokens", "1").status).toBe(4);
+    expect(run("storage", "--limit", "0").status).toBe(2);
+    expect(run("storage", "--format", "xml").status).toBe(1);
+  });
+});

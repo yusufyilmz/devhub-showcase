@@ -24,16 +24,15 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@shared/pageforge": "workspace:*",
-    "@shared/runtime": "workspace:*",
-    "@shared/types": "workspace:*",
-    "@shared/ui": "workspace:*",
+    "@internal/pageforge": "workspace:*",
+    "@internal/runtime": "workspace:*",
+    "@internal/types": "workspace:*",
+    "@mydevstudio/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "catalog:",
-    "@shared/billing": "workspace:*",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-vitest": "catalog:",
     "@storybook/react-vite": "catalog:",

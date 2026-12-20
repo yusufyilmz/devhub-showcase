@@ -1,0 +1,61 @@
+/* A light scope inside a dark page keeps light utilities. `:where` adds no specificity.
+   Only one level is excluded: a dark scope inside that light scope gets no dark utilities. */
+@custom-variant dark (
+  &:is(.dark, .dark *, [data-mode="dark"], [data-mode="dark"] *):not(
+    :where(
+      :is(.dark, [data-mode="dark"]) [data-mode="light"],
+      :is(.dark, [data-mode="dark"]) [data-mode="light"] *
+    )
+  )
+);
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-text: var(--destructive-text);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-text: var(--warning-text);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-status-info: var(--status-info, var(--info));
+  --color-status-success: var(--status-success, var(--success));
+  --color-status-error: var(--status-error, var(--destructive));
+  --color-status-neutral: var(--status-neutral, var(--muted-foreground));
+  /* Strengthen icon strokes on tinted light tiles without changing the status colors. */
+  --color-status-info-icon: color-mix(
+    in srgb,
+    var(--status-info, var(--info)) 80%,
+    var(--foreground)
+  );
+  --color-status-success-icon: color-mix(
+    in srgb,
+    var(--status-success, var(--success)) 80%,
+    var(--foreground)
+  );
+}

@@ -1,6 +1,6 @@
-import { sameOrigin } from "@shared/auth";
-import { calendarRangeSchema } from "@shared/lib/services/calendar";
-import { openStudioCalendar, taskMutation } from "@shared/lib/services/studio-calendar";
+import { calendarRangeSchema } from "@internal/lib/services/calendar";
+import { openStudioCalendar, taskMutation } from "@internal/lib/services/studio-calendar";
+import { sameOrigin } from "@mydevstudio/services/auth";
 
 import type { CalendarData } from "@/features/calendar/contracts";
 import { calendarJson } from "@/features/calendar/get-access";

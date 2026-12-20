@@ -2,9 +2,9 @@
 
 import { type ComponentPropsWithoutRef, useSyncExternalStore } from "react";
 
-import { type PageForgeSettings, pageForgeSectionThemeSchema } from "@shared/types/page";
-import { getPortfolioThemeAppearance } from "@shared/types/portfolio/themes";
-import { ThemeScope } from "@shared/ui/theme-scope";
+import { type PageForgeSettings, pageForgeSectionThemeSchema } from "@internal/types/page";
+import { getPortfolioThemeAppearance } from "@internal/types/portfolio/themes";
+import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 const query = "(prefers-color-scheme: dark)";
 const light = () => false;

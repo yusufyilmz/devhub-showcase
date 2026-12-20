@@ -2,9 +2,9 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { createSectionExample } from "@shared/pageforge/portfolio/section-catalog";
-import { getSectionRenderers } from "@shared/types";
-import { LibraryPicker } from "@shared/ui/library-picker";
+import { createSectionExample } from "@internal/pageforge/portfolio/section-catalog";
+import { getSectionRenderers } from "@internal/types";
+import { LibraryPicker } from "@mydevstudio/ui/library-picker";
 
 import { SectionVariantPreview } from "./SectionVariantPreview";
 import { HomePreviewThemeProvider } from "./sections/PreviewTheme";

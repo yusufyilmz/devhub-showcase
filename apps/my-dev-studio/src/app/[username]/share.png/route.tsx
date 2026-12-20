@@ -1,6 +1,6 @@
-import { urls } from "@shared/config";
-import { getNameInitials } from "@shared/types/portfolio";
-import { createShareImage } from "@shared/ui/seo";
+import { urls } from "@internal/config";
+import { getNameInitials } from "@internal/types/portfolio";
+import { createShareImage } from "@mydevstudio/ui/seo";
 
 import { getUsernameProfile } from "@/features/pageforge/portfolios/public/get-profile";
 import { brandColor } from "@/features/pageforge/portfolios/public/portfolio-branding";

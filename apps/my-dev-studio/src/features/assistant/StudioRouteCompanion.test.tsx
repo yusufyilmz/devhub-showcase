@@ -6,7 +6,7 @@ import { StudioRouteCompanion } from "./StudioRouteCompanion";
 
 const pathname = vi.hoisted(() => vi.fn<() => string>());
 vi.mock("next/navigation", () => ({ usePathname: pathname }));
-vi.mock("@shared/assistant/companion/ui", () => ({
+vi.mock("@internal/assistant/companion/ui", () => ({
   StudioCompanion: ({ origin, paused }: { origin: string; paused: boolean }) => (
     <span data-paused={paused}>{origin}</span>
   ),

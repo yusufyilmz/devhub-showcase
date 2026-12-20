@@ -15,14 +15,14 @@ import {
   sectionMinimumSize,
   splitLayoutCell,
   undo,
-} from "@shared/pageforge/sections";
+} from "@internal/pageforge/sections";
 import {
   type PageForgeLayoutAxis,
   type PageForgeLayoutCell,
   type PageForgeSectionLayout,
   pageForgeLayoutLimits,
-} from "@shared/types/page";
-import { Button } from "@shared/ui/button";
+} from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
 import {
   Columns2,
   Eye,
@@ -35,9 +35,9 @@ import {
   Rows2,
   Trash2,
   Undo2,
-} from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
-import { ThemeScope } from "@shared/ui/theme-scope";
+} from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
+import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 import { previewTheme, readAppearance } from "./appearance";
 import { CanvasActions, edges } from "./CanvasActions";

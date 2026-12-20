@@ -1,5 +1,5 @@
-import { getPortfolioCopy } from "@shared/types";
-import { LocationMap } from "@shared/ui/location-map";
+import { getPortfolioCopy } from "@internal/types";
+import { LocationMap } from "@mydevstudio/ui/location-map";
 
 import { PreviewEmbed } from "../content/PreviewEmbed";
 import { loadingLabels } from "../map-labels";

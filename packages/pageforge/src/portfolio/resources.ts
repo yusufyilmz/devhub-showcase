@@ -1,5 +1,5 @@
-import type { PageResources, Skill } from "@shared/types";
-import { profile as initialProfile, type PortfolioProfile } from "@shared/types";
+import type { PageResources, Skill } from "@internal/types";
+import { profile as initialProfile, type PortfolioProfile } from "@internal/types";
 
 const timestamp = "2026-10-27T00:00:00.000Z";
 const company = (name: string, link: string) => ({

@@ -2,12 +2,12 @@
 
 import { type ReactNode, useRef, useState } from "react";
 
-import { getMessages } from "@shared/i18n";
-import type { PageForgeSectionNode } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Chip } from "@shared/ui/chip";
-import { SearchBar } from "@shared/ui/search-bar";
-import { SelectField, SelectItem } from "@shared/ui/select";
+import { getMessages } from "@internal/config/i18n";
+import type { PageForgeSectionNode } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Chip } from "@mydevstudio/ui/chip";
+import { SearchBar } from "@mydevstudio/ui/search-bar";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 import type { SearchLayout } from "../../sections/block-layout";
 import { useVisibleEntries } from "./useVisibleEntries";

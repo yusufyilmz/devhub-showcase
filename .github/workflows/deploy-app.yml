@@ -21,7 +21,7 @@ jobs:
   deploy:
     if: >-
       ${{ github.event.repository.private == false
-      && github.repository == 'yusufyilmz/devhub-showcase'
+      && github.repository == 'yusufyilmz/mydevstudio'
       && github.ref == 'refs/heads/main'
       && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
@@ -50,7 +50,8 @@ jobs:
           APPLICATION: ${{ inputs.application }}
         run: |
           git fetch --no-tags origin main
-          node tools/dev-tools/ci/changes.ts --current "$APPLICATION"
+          node shared/dev-tools/mydevstudio/ci/changes.ts --current "$APPLICATION" \
+            --head "$GITHUB_SHA" --github-output "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         if: steps.release.outputs.current == 'true' && inputs.application == 'studio'
         with:

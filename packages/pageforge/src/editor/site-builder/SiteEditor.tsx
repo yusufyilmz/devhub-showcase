@@ -1,5 +1,5 @@
-import type { PageForgeSettings, PageForgeUsage } from "@shared/types";
-import { Button } from "@shared/ui/button";
+import type { PageForgeSettings, PageForgeUsage } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 import {
   Archive,
   ChevronRight,
@@ -13,11 +13,11 @@ import {
   PanelsTopLeft,
   Pencil,
   Plus,
-} from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectGroup, SelectItem, SelectLabel } from "@shared/ui/select";
-import { Textarea } from "@shared/ui/textarea";
+} from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectGroup, SelectItem, SelectLabel } from "@mydevstudio/ui/select";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import { pageForgeStarters, pageForgeTemplateKey } from "../../templates/templates";
 import { NavigationEditor } from "./NavigationEditor";

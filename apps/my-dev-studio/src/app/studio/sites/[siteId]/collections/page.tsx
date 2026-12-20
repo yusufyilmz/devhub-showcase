@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { getPageForgeCollections } from "@shared/lib/services/pageforge-collections";
-import { pageForgeIdSchema } from "@shared/types";
+import { getPageForgeCollections } from "@internal/lib/services/pageforge-collections";
+import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { CollectionsView } from "@/features/pageforge/site-builder/CollectionsView";

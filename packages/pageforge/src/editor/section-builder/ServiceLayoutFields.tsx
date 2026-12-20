@@ -1,11 +1,11 @@
 "use client";
 
-import { useMessages } from "@shared/i18n/react";
-import { type PageForgeSectionNode, pageForgeGroupSettingsSchema } from "@shared/types/page";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
-import { Switch } from "@shared/ui/switch";
-import { Textarea } from "@shared/ui/textarea";
+import { useMessages } from "@internal/config/i18n/react";
+import { type PageForgeSectionNode, pageForgeGroupSettingsSchema } from "@internal/types/page";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Switch } from "@mydevstudio/ui/switch";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import { cardCollections } from "../../sections/block-layout";
 

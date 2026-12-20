@@ -1,5 +1,5 @@
-import { fitnessCompanionFeatures } from "@shared/config";
-import type { Workspace } from "@shared/types";
+import { fitnessCompanionFeatures } from "@internal/config";
+import type { Workspace } from "@internal/types";
 
 import type { AgentGuide } from "./types";
 

@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { type PageForgePageDraft, pageForgePageDraftSchema } from "@shared/types/page";
+import { type PageForgePageDraft, pageForgePageDraftSchema } from "@internal/types/page";
 
 import { id, services } from "../../__mocks__/fixtures";
 import { insertPageSection, pageEditor, placementFor } from "../../pages/editor";

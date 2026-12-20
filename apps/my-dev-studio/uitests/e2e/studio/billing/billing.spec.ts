@@ -1,9 +1,33 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
-import { urls } from "@shared/config/urls";
+import { urls } from "@internal/config/urls";
 
-const profileApi = urls.studio.profile();
-const billingApi = urls.billing.root();
+import { actionNames, respondToAction } from "../../support/server-actions";
+
+async function mockBillingActions(
+  page: Page,
+  initial: Omit<typeof summary, "assignedProfileId"> & { assignedProfileId: string | null },
+) {
+  const names = await actionNames();
+  let billing = initial;
+  await page.route(/\/studio\/billing(?:\?.*)?$/, async (route) => {
+    const request = route.request();
+    const id = request.headers()["next-action"];
+    if (!id) return route.continue();
+    switch (names[id]?.exportedName) {
+      case "readBillingProfileAction":
+        return respondToAction(route, { profile: { id: "alpha", isPublic: false } });
+      case "readBillingSummaryAction":
+        return respondToAction(route, { summary: billing });
+      case "assignBillingProfileAction":
+        expect(request.postDataJSON()).toEqual([{ chatEnabled: true, profileId: "alpha" }]);
+        billing = { ...billing, chatEnabled: true };
+        return respondToAction(route, {});
+      default:
+        return route.continue();
+    }
+  });
+}
 
 async function signIn(context: import("@playwright/test").BrowserContext, id: string) {
   const exp = Math.floor(Date.now() / 1000) + 3600;
@@ -42,18 +66,7 @@ test("owner sees separate AI readiness and refreshes without changing publicatio
       ? "94949494-9494-4494-8494-949494949491"
       : "94949494-9494-4494-8494-949494949490",
   );
-  await page.route(`**${profileApi}`, (route) =>
-    route.fulfill({ json: { id: "alpha", isPublic: false } }),
-  );
-  let saved = false;
-  await page.route(`**${billingApi}`, async (route) => {
-    if (route.request().method() === "PUT") {
-      expect(route.request().postDataJSON()).toEqual({ chatEnabled: true, profileId: "alpha" });
-      saved = true;
-      return route.fulfill({ json: { saved: true } });
-    }
-    return route.fulfill({ json: { ...summary, chatEnabled: saved } });
-  });
+  await mockBillingActions(page, summary);
   await page.route(`**${urls.billing.pricing()}`, (route) =>
     route.fulfill({ json: { available: false }, status: 503 }),
   );
@@ -90,20 +103,13 @@ test("checkout return alone never displays active Pro and portal errors explain 
       ? "95959595-9595-4595-8595-959595959591"
       : "95959595-9595-4595-8595-959595959590",
   );
-  await page.route(`**${profileApi}`, (route) =>
-    route.fulfill({ json: { id: "alpha", isPublic: false } }),
-  );
-  await page.route(`**${billingApi}`, (route) =>
-    route.fulfill({
-      json: {
-        ...summary,
-        access: "free",
-        assignedProfileId: null,
-        limits: { portfolio_chat: 0, studio_assistant: 0 },
-        plan: "free",
-      },
-    }),
-  );
+  await mockBillingActions(page, {
+    ...summary,
+    access: "free",
+    assignedProfileId: null,
+    limits: { portfolio_chat: 0, studio_assistant: 0 },
+    plan: "free",
+  });
   await page.route(`**${urls.billing.action("portal")}`, (route) =>
     route.fulfill({
       json: { code: "no_subscription", error: "hidden provider detail" },

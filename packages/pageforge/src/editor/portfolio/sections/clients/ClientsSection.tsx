@@ -2,9 +2,9 @@ import "./clients-section.css";
 
 import { cn } from "cn";
 
-import { getSocialWork } from "@shared/types";
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { getSocialWork } from "@internal/types";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { ItemCollections } from "../content/ItemCollections";
 import { ItemContent } from "../content/ItemContent";

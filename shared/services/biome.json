@@ -1,0 +1,42 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": "//",
+  "linter": {
+    "rules": {
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": [
+                  "@internal/**",
+                  "@/**",
+                  "my-dev-studio",
+                  "my-dev-studio/**",
+                  "storybook-app",
+                  "storybook-app/**",
+                  "apps/**",
+                  "packages/**",
+                  "**/../apps/**",
+                  "**/../packages/**",
+                  "**/../tools/**"
+                ],
+                "message": "Keep shared packages independent. Pass app and internal dependencies in from the host."
+              },
+              {
+                "group": [
+                  "@mydevstudio/services",
+                  "@mydevstudio/services/**",
+                  "@mydevstudio/ui/login",
+                  "@mydevstudio/ui/login/**"
+                ],
+                "message": "Use relative imports within @mydevstudio/services instead of the package alias."
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -9,12 +9,12 @@ import {
   authorableSections,
   getSectionLayouts,
   type SectionOptions,
-} from "@shared/types";
-import { Badge } from "@shared/ui/badge";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+} from "@internal/types";
+import { Badge } from "@mydevstudio/ui/badge";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 import { LiveSectionPreview, type LiveSectionPreviewProps } from "./LiveSectionPreview";
 import { type SectionExampleId, sectionExamples } from "./preview-examples";

@@ -8,7 +8,7 @@ import {
   pageForgeSectionDraftSchema,
   pageForgeSectionLimits,
   pageForgeSlugSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 const id = () => crypto.randomUUID();
 const title = pageForgeListItemSchema.shape.title;

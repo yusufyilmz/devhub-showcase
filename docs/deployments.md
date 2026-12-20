@@ -9,18 +9,24 @@ Use this guide to check how CI selects a production release and to find the work
 | Changed path | MyDevStudio deploy selection |
 | --- | --- |
 | `apps/my-dev-studio/**` | Selected |
-| `packages/**`, `tools/**`, workspace build configuration and GitHub workflows/actions | Selected |
+| `packages/**`, `shared/**`, workspace build configuration and GitHub workflows/actions | Selected |
 | Changes limited to Storybook or documentation | Skipped |
 
-The [change selector](../tools/dev-tools/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
+The [change selector](../shared/dev-tools/mydevstudio/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
 
 **Verify** requires unit tests and a successful `pnpm build:verify` run covering production and Storybook. Code quality, secret scanning and the [advisory PR report](../.github/workflows/pr-health.yml) report separately. Draft PRs run lint, typechecks and unit tests until marked ready for review.
+
+## npm package checks
+
+[Check npm packages](../.github/workflows/publish.yml) is paused. Once re-enabled, the job runs only on pushes to `master` that match the workflow's path filters in a public repository. Run `pnpm test:publish` locally for the same checks. The workflow has read access and needs no npm credentials.
+
+The CLI and services checks run `npm publish --dry-run` offline against a disabled registry address. They compare the reported name, version and checksum with each archive before installing it in a temporary project. Services tests cover imports with and without optional providers. The TypeScript check compares the provider-enabled install against the same Next.js and Supabase versions alone. The [UI check](../shared/dev-tools/pack/npm-packages.node-test.mjs) installs the private `@mydevstudio/ui` archive in a separate project, resolves every subpath and typechecks imports including stylesheets. The checks run locally without uploading a package or verifying registry access.
 
 ## Existing deployment target and configuration
 
 | Application | Vercel project | Root directory | Public URL |
 | --- | --- | --- | --- |
-| MyDevStudio | `devhub-showcase` | `apps/my-dev-studio` | [MyDevStudio](https://mydevstudio.vercel.app/) |
+| MyDevStudio | `mydevstudio` | `apps/my-dev-studio` | [MyDevStudio](https://mydevstudio.vercel.app/) |
 
 The [Studio deployment job](../.github/workflows/ci.yml) passes `VERCEL_TOKEN`, `VERCEL_ORG_ID` and the Studio `VERCEL_PROJECT_ID` to the [reusable deployment workflow](../.github/workflows/deploy-app.yml). That workflow checks for newer relevant main changes before publishing. The app's [Vercel configuration](../apps/my-dev-studio/vercel.json) disables native main deployments. Native PR previews use the ignored-build check to skip unaffected changes.
 
@@ -52,9 +58,9 @@ Run `pnpm check` and `pnpm test` for workspace verification. Use actionlint for 
 Local selection previews do not deploy anything:
 
 ```sh
-node tools/dev-tools/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
-node tools/dev-tools/ci/changes.ts --paths packages/ui/src/example.tsx
-node tools/dev-tools/ci/changes.ts --paths docs/example.md
+node shared/dev-tools/mydevstudio/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
+node shared/dev-tools/mydevstudio/ci/changes.ts --paths shared/ui/src/example.tsx
+node shared/dev-tools/mydevstudio/ci/changes.ts --paths docs/example.md
 ```
 
 See the [manual acceptance guide](testing/manual-testing.md#deployments) for links, expected results and the distinction between local tests, configuration changes and a real post-merge production deployment.

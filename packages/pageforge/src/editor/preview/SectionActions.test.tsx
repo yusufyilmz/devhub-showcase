@@ -2,7 +2,7 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import type { PageForgeSectionDraft } from "@shared/types/page";
+import type { PageForgeSectionDraft } from "@internal/types/page";
 
 import { id } from "../../__mocks__/fixtures";
 import { readSection, serializeSection } from "../../sections/documents";

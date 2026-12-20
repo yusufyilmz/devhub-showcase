@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo } from "react";
 
-import { themeBootstrapScript } from "@shared/runtime/storage";
-import { MouseCircle } from "@shared/ui/mouse-circle";
-import { safeJson } from "@shared/utils";
+import { themeBootstrapScript } from "@internal/runtime/storage";
+import { safeJson } from "@internal/utils";
+import { MouseCircle } from "@mydevstudio/ui/mouse-circle";
 
 import { PageProviders } from "./PageProviders";
 import { getPublicThemeStyle } from "./page-theme";

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import { dateKey } from "@shared/utils/date";
+import { dateKey } from "@internal/utils/date";
 
 import { CalendarWorkspace } from "@/features/calendar/CalendarWorkspace";
 import { calendarSession } from "@/features/calendar/get-access";

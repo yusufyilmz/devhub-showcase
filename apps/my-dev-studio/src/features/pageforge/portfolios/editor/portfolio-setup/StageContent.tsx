@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 import {
   CustomSectionsEditor,
   SectionSettingsEditor,
-} from "@shared/pageforge/portfolio/section-editors";
-import { PortfolioTypePicker } from "@shared/pageforge/portfolio/type-picker";
-import type { PortfolioProfile, PortfolioType } from "@shared/types";
-import { Button } from "@shared/ui/button";
+} from "@internal/pageforge/portfolio/section-editors";
+import { PortfolioTypePicker } from "@internal/pageforge/portfolio/type-picker";
+import type { PortfolioProfile, PortfolioType } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 
 import { CvImportEditor } from "../../../../cv/import/CvImportEditor";
 import { SetupProfile } from "./Profile";

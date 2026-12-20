@@ -2,8 +2,8 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "@shared/ui/button";
-import { Typography } from "@shared/ui/typography";
+import { Button } from "@mydevstudio/ui/button";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { PageShell } from "./PageShell";
 

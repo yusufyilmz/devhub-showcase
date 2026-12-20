@@ -1,10 +1,10 @@
 import "./about-me-section.css";
 
-import { profile as fallback, getPortfolioCopy } from "@shared/types";
-import { getNameInitials } from "@shared/types/portfolio";
-import { Avatar } from "@shared/ui/avatar";
-import { Button as StudioButton } from "@shared/ui/button";
-import { Typography } from "@shared/ui/typography";
+import { profile as fallback, getPortfolioCopy } from "@internal/types";
+import { getNameInitials } from "@internal/types/portfolio";
+import { Avatar } from "@mydevstudio/ui/avatar";
+import { Button as StudioButton } from "@mydevstudio/ui/button";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { Section } from "../frame/Section";
 import { SocialIcon } from "../social/SocialIcon";

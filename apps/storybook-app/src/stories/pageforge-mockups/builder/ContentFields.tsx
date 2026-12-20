@@ -2,10 +2,10 @@ import styles from "./playground.module.css";
 
 import { useId, useRef, useState } from "react";
 
-import type { PageForgeSectionDraft, PageForgeSectionNode } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { ChevronRight, Trash2 } from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
+import type { PageForgeSectionDraft, PageForgeSectionNode } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { ChevronRight, Trash2 } from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
 
 import { blockFields, type CopyField, headingFields, regionFields } from "./copyFields";
 import { allocate } from "./fixtures";

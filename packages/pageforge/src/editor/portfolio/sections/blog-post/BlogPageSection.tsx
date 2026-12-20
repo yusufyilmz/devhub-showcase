@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-import { SectionHeading } from "@shared/ui/section-heading";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { CollectionFrame } from "../frame/CollectionFrame";
 import type { SectionProps } from "../types";

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createSectionPreset } from "@shared/pageforge/sections";
+import { createSectionPreset } from "@internal/pageforge/sections";
 
 import { acceptSectionCopy, proposeSectionCopy } from "./section-assistant";
 
@@ -22,15 +22,19 @@ vi.mock("../access/builder-access", () => ({
     readPage: mocks.page,
   }),
 }));
-vi.mock("@shared/lib/services/pageforge-releases", () => ({
+vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => ({ listAssets: mocks.assets }),
 }));
-vi.mock("@shared/lib/services/rate-limits", () => ({ allowStudioAssistant: mocks.allow }));
-vi.mock("@shared/billing/server", () => ({
+vi.mock("@internal/lib/services/rate-limits", () => ({ allowStudioAssistant: mocks.allow }));
+vi.mock("@/features/billing/server", () => ({
+  createPremiumUsage: () => ({
+    cancel: vi.fn(),
+    finish: vi.fn(async () => undefined),
+    reserve: mocks.bill,
+  }),
   premiumAiConfigured: () => true,
-  runBilledOperation: mocks.bill,
 }));
-vi.mock("@shared/assistant/pageforge-proposal", () => ({
+vi.mock("@internal/assistant/pageforge-proposal", () => ({
   PageForgeProposalModel: class {
     composition = mocks.composition;
   },
@@ -70,7 +74,7 @@ describe("Section Builder copy review", () => {
     mocks.read.mockResolvedValue(snapshot);
     mocks.assets.mockResolvedValue([]);
     mocks.allow.mockResolvedValue(true);
-    mocks.bill.mockImplementation((_, run) => run());
+    mocks.bill.mockResolvedValue(true);
     mocks.composition.mockResolvedValue({
       body: "",
       heading: "Our table",
@@ -88,12 +92,10 @@ describe("Section Builder copy review", () => {
       expect.any(AbortSignal),
     );
     expect(mocks.bill).toHaveBeenCalledWith(
-      expect.objectContaining({
-        accountId: owner,
-        feature: "studio_assistant",
-        requestId: payload.requestId,
-      }),
-      expect.any(Function),
+      owner,
+      "profile",
+      "studio_assistant",
+      payload.requestId,
     );
     expect(JSON.stringify(result)).not.toContain("Catering");
     const approved = await acceptSectionCopy(scope, result.ticket);
@@ -154,9 +156,17 @@ describe("Section Builder copy review", () => {
       proposeSectionCopy(scope, { ...payload, selected: { id: section.id, title: "New" } }),
     ).rejects.toThrow();
     await expect(proposeSectionCopy(scope, { ...payload, prompt: " " })).rejects.toThrow();
+    expect(mocks.bill).not.toHaveBeenCalled();
+    expect(mocks.allow).not.toHaveBeenCalled();
+  });
+
+  it("reserves before limiting and stops before generation on denial", async () => {
+    mocks.bill.mockRejectedValueOnce(new Error("not entitled"));
+    await expect(proposeSectionCopy(scope, payload)).rejects.toThrow("not entitled");
+    expect(mocks.allow).not.toHaveBeenCalled();
     mocks.allow.mockResolvedValueOnce(false);
     await expect(proposeSectionCopy(scope, payload)).rejects.toThrow();
-    expect(mocks.bill).not.toHaveBeenCalled();
+    expect(mocks.bill).toHaveBeenCalledTimes(2);
     expect(mocks.composition).not.toHaveBeenCalled();
   });
 

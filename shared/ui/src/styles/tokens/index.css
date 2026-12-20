@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@import "./color/tailwind.css";
+@import "./color/primitives.css";
+@import "./color/platform.css";
+@import "./color/palettes.css";
+@import "./color/themes.css";
+@import "./color/interface.css";
+@import "./color/interface-roles.css";
+@import "./color/modes.css";
+
+@import "./appearance/border.css";
+@import "./appearance/font.css";
+@import "./appearance/icon.css";
+@import "./appearance/radius.css";
+@import "./appearance/shadow.css";
+@import "./appearance/timing.css";
+@import "./appearance/surface.css";
+@import "./sizing/spacing.css";
+@import "./sizing/containers.css";
+
+@import "./effects/index.css";
+@import "./base.css";
+@import "./typography.css";
+@import "./sizing/spacing-utilities.css";
+@import "./motion.css";

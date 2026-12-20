@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 import { Pause, Play } from "lucide-react";
 
-import { getPortfolioCopy } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { useMotionPreference } from "@shared/ui/motion-preference";
+import { getPortfolioCopy } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { useMotionPreference } from "@mydevstudio/ui/motion-preference";
 
 const still = "/artwork/motion/tides.png";
 const imageClass = "absolute inset-0 size-full object-cover";

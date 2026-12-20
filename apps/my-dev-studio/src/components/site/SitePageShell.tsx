@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { type ComponentProps, useState } from "react";
 
-import { Navigator } from "@shared/ui/navigator";
+import { Navigator } from "@mydevstudio/ui/navigator";
 
 import { getRouteAppearance } from "@/lib/site/site-paths";
 

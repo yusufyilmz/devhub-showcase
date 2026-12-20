@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-import { requireConfirmedUser } from "@shared/auth";
-import { type CalendarItem, taskDraftSchema } from "@shared/types";
-import type { calendarRangeSchema } from "@shared/types/calendar";
-import type { Database } from "@shared/types/supabase";
+import { type CalendarItem, taskDraftSchema } from "@internal/types";
+import type { calendarRangeSchema } from "@internal/types/calendar";
+import type { Database } from "@internal/types/supabase";
+import { requireConfirmedUser } from "@mydevstudio/services/auth";
 
 import { createClient } from "../../db/clients/server";
 

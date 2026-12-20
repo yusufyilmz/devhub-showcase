@@ -1,8 +1,8 @@
-import { useMessages } from "@shared/i18n/react";
-import { type PageForgeSectionDraft, pageForgeSectionFieldsSchema } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Label } from "@shared/ui/label";
-import { Switch } from "@shared/ui/switch";
+import { useMessages } from "@internal/config/i18n/react";
+import { type PageForgeSectionDraft, pageForgeSectionFieldsSchema } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Label } from "@mydevstudio/ui/label";
+import { Switch } from "@mydevstudio/ui/switch";
 
 import { Field } from "../shared/DesignFields";
 import { Choice } from "./ContentControls";

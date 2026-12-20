@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { describe, expect, it } from "vitest";
 
-import type { PageForgeListSection } from "@shared/types";
+import type { PageForgeListSection } from "@internal/types";
 
 import { PageForgeListContent } from "./ListContent";
 

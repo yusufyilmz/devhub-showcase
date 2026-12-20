@@ -1,6 +1,6 @@
 import { Quote } from "lucide-react";
 
-import { Card } from "@shared/ui/card";
+import { Card } from "@mydevstudio/ui/card";
 
 import { referralItemStyles } from "./styles";
 import type { ReferralItemProps } from "./types";

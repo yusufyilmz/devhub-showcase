@@ -4,22 +4,28 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 
 import type { z } from "zod";
 
-import { useMessages } from "@shared/i18n/react";
-import { calendarRange } from "@shared/lib/services/calendar";
-import type { taskMutation } from "@shared/lib/services/studio-calendar";
-import type { CalendarItem, TaskDraft } from "@shared/types";
-import { AgendaEntry } from "@shared/ui/agenda";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Dialog, DialogContent } from "@shared/ui/dialog";
+import { useMessages } from "@internal/config/i18n/react";
+import { calendarRange } from "@internal/lib/services/calendar";
+import type { taskMutation } from "@internal/lib/services/studio-calendar";
+import type { CalendarItem, TaskDraft } from "@internal/types";
+import { dateKey, dateLabel, shiftDate } from "@internal/utils/date";
+import { AgendaEntry } from "@mydevstudio/ui/agenda";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
 import {
   type CalendarEvent,
   EventCalendar,
   type EventCalendarView,
-} from "@shared/ui/event-calendar";
-import { Label } from "@shared/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
-import { dateKey, dateLabel, shiftDate } from "@shared/utils/date";
+} from "@mydevstudio/ui/event-calendar";
+import { Label } from "@mydevstudio/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@mydevstudio/ui/select";
 
 import type { CalendarData, StudioTask } from "@/features/calendar/contracts";
 

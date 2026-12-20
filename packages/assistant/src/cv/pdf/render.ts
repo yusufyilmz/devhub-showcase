@@ -1,7 +1,7 @@
 import pdfmake from "pdfmake/build/pdfmake.js";
 import fonts from "pdfmake/build/vfs_fonts.js";
 
-import type { PortfolioProfile } from "@shared/types";
+import type { PortfolioProfile } from "@internal/types";
 
 import { createCvData } from "./data";
 import { createCvDefinition } from "./definition";

@@ -1,8 +1,8 @@
-import type { PageForgeAsset } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Eye, ImageIcon, Upload } from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+import type { PageForgeAsset } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Eye, ImageIcon, Upload } from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 export function SiteImages({
   assetsUrl,

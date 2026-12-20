@@ -2,12 +2,12 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
-import { useMessages } from "@shared/i18n/react";
-import type { PageForgeAsset } from "@shared/types/page";
-import { type PageForgeSectionDraft, pageForgeSectionDraftSchema } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { CatalogPicker } from "@shared/ui/catalog-picker";
-import { ArrowLeft, ChevronRight, Images, Plus } from "@shared/ui/icons";
+import { useMessages } from "@internal/config/i18n/react";
+import type { PageForgeAsset } from "@internal/types/page";
+import { type PageForgeSectionDraft, pageForgeSectionDraftSchema } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { CatalogPicker } from "@mydevstudio/ui/catalog-picker";
+import { ArrowLeft, ChevronRight, Images, Plus } from "@mydevstudio/ui/icons";
 
 import { createSectionCatalog } from "../../sections/catalog";
 import { applySectionCommands } from "../../sections/commands";

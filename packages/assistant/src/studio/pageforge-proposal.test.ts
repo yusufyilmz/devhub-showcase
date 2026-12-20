@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { PageForgeSection } from "@shared/types";
+import type { PageForgeSection } from "@internal/types";
 
 import type { AssistantService } from "../generation/provider";
 import {

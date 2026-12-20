@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { Spinner } from "@shared/ui/spinner";
+import { Button } from "@mydevstudio/ui/button";
+import { Spinner } from "@mydevstudio/ui/spinner";
 
 import { SelectField } from "../PortfolioFields";
 import { ProposalComparison } from "../ProposalComparison";

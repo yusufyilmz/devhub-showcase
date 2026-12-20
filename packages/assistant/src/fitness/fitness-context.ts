@@ -1,7 +1,7 @@
-import { TaskService } from "@shared/lib/services/task";
-import { workoutTarget } from "@shared/lib/services/workout-draft";
-import type { Task, Workspace } from "@shared/types";
-import type { FitnessAssistantRequest } from "@shared/types/fitness";
+import { TaskService } from "@internal/lib/services/task";
+import { workoutTarget } from "@internal/lib/services/workout-draft";
+import type { Task, Workspace } from "@internal/types";
+import type { FitnessAssistantRequest } from "@internal/types/fitness";
 
 const tasks = new TaskService();
 export function canSuggestSubtasks(task: Task) {

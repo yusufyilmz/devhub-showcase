@@ -6,7 +6,7 @@ Security fixes target the current `main` branch. Older commits, forks and separa
 
 ## Report a vulnerability privately
 
-Use [GitHub private vulnerability reporting](https://github.com/yusufyilmz/devhub-showcase/security/advisories/new) if the repository offers **Report a vulnerability**. Availability depends on the repository's settings; this document does not enable the feature.
+Use [GitHub private vulnerability reporting](https://github.com/yusufyilmz/mydevstudio/security/advisories/new) if the repository offers **Report a vulnerability**. Availability depends on the repository's settings; this document does not enable the feature.
 
 If private reporting is unavailable, contact the maintainer using a contact method listed on [their GitHub profile](https://github.com/yusufyilmz) and ask for a private reporting channel. Do not include exploit details in that initial request. Do not publish vulnerabilities, credentials, private CV content or reproduction data in a public issue or PR.
 

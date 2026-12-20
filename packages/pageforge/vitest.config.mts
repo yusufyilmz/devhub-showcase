@@ -1,3 +1,3 @@
-import { defineNodeConfig } from "../../tools/test/vitest/node";
+import { defineNodeConfig } from "../test/vitest/node";
 
-export default defineNodeConfig({ name: "@shared/pageforge" });
+export default defineNodeConfig({ name: "@internal/pageforge" });

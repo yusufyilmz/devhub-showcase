@@ -1,4 +1,4 @@
-import type { CustomSection, PortfolioProfile } from "@shared/types";
+import type { CustomSection, PortfolioProfile } from "@internal/types";
 export type CustomSectionsEditorOptions = {
   focused?: boolean;
   libraryDefaultOpen?: boolean;

@@ -1,6 +1,10 @@
-# @shared/trello
+# Trello boards
 
-Trello board screens, API services and client state for DevHub Showcase. See the [package catalog](CATALOG.md) for exports and source locations.
+## When to read
+
+Connect Trello to Studio, change board actions or troubleshoot access to cards, lists and comments.
+
+`@internal/trello` supplies the [board screens and services](#package-entry-points). Studio supplies credentials, verifies the administrator and binds each action to the open board. See the [package catalog](CATALOG.md) for usage guidance and the lookup command for individual exports.
 
 ## Studio setup
 
@@ -8,22 +12,26 @@ Trello board screens, API services and client state for DevHub Showcase. See the
 2. Set `TRELLO_WORKSPACE_ID` to choose where new boards are created. If omitted, Trello chooses the connected account's default destination.
 3. Sign in as a platform administrator and open [Trello boards](http://localhost:3001/studio/trello) from the Studio profile menu. Create a private board with starter lists or an empty layout, or select **Open board** for an existing board. Use **Open in Trello** for member management and other board settings.
 
-Studio requires administrator access on the server. It checks access to the open board and verifies that targeted cards and lists belong to it before applying changes. Keep the integration credentials on the server. For preview checks, use a disposable Trello board and follow the [manual checklist](../../docs/testing/manual-testing.md#trello).
+Keep credentials on the server. For preview checks, use a disposable Trello board and follow the [manual checklist](../../docs/testing/manual-testing.md#trello).
 
 ## Package entry points
 
 | Import | Use |
 | --- | --- |
-| `@shared/trello/service` | `TrelloService` for direct, server-side Trello API access. Its domain services cover boards, lists, cards and members. |
-| `@shared/trello/pages` | `TrelloBoardDirectory`, `TrelloBoardCreateForm` and `TrelloBoardWorkspace` for app-supplied data and server actions. |
-| `@shared/trello/board-creation` | Board form parsing, validation limits and Trello board links. |
-| `@shared/trello` | Shared types, services, hooks and the Zustand board store. |
+| `@internal/trello/service` | `TrelloService` for direct, server-side Trello API access. Its domain services cover boards, lists, cards and members. |
+| `@internal/trello/pages` | `TrelloBoardDirectory`, `TrelloBoardCreateForm` and `TrelloBoardWorkspace` for app-supplied data and server actions. |
+| `@internal/trello/board-creation` | Board form parsing, validation limits and Trello board links. |
+| `@internal/trello` | Shared types, services, hooks and the Zustand board store. |
 
-The Studio [board route](../../apps/my-dev-studio/src/app/studio/trello/boards/%5BboardId%5D/page.tsx) loads the board, open lists and cards on the server. It passes those records and board-scoped actions to [TrelloBoardWorkspace](src/components/pages/TrelloBoardWorkspace.tsx). The workspace reads comments on demand and posts them as Trello card comments. Use the [Studio actions](../../apps/my-dev-studio/src/app/studio/trello/boards/%5BboardId%5D/actions.ts) as the example for binding the package screens to app authorization and credentials.
+## Trace a Studio board action
+
+1. The [board route](../../apps/my-dev-studio/src/app/studio/trello/boards/%5BboardId%5D/page.tsx) uses [openBoard](../../apps/my-dev-studio/src/features/boards/get-board-access.ts) to check administrator access and confirm the board is open and available to the connected account.
+2. Studio passes the board, open lists, cards and bound actions to [TrelloBoardWorkspace](src/components/pages/TrelloBoardWorkspace.tsx). The workspace loads comments on demand.
+3. The [server actions](../../apps/my-dev-studio/src/app/studio/trello/boards/%5BboardId%5D/actions.ts) verify that the targeted cards and lists belong to this board. Keep the [cross-board rejection tests](../../apps/my-dev-studio/src/app/studio/trello/boards/%5BboardId%5D/actions.test.ts) alongside the actions.
 
 ## Existing client integrations
 
-- [useTrelloBoards](src/hooks/useTrelloBoards.ts) uses `TrelloApiService` and the Zustand board store. It uses `@shared/runtime/notifications` for toasts. Error toasts are on by default and success toasts are opt-in. [useTrelloBoardView](src/hooks/useTrelloBoardView.ts) returns loading and error state for list and card operations.
+- [useTrelloBoards](src/hooks/useTrelloBoards.ts) uses `TrelloApiService` and the Zustand board store. It uses `@internal/runtime/notifications` for toasts. Error toasts are on by default and success toasts are opt-in. [useTrelloBoardView](src/hooks/useTrelloBoardView.ts) returns loading and error state for list and card operations.
 - The `TrelloBoardPageSSR` export seeds the client store from an initial board, lists, cards and members. The app supplies that initial data. Studio uses `TrelloBoardWorkspace` for its board route.
 - Older article-linked cards may store metadata in Trello custom fields or a block in the card description. The [metadata reader](src/components/integration/TrelloArticleComments.tsx) tries custom fields first, then uses the [description parser](src/utils/articleMetadata.ts). Studio comments are read from and written to the Trello card.
 
@@ -36,7 +44,7 @@ The [direct API client](src/services/TrelloClient.ts) makes up to two retries wi
 From the repository root, run the package checks with stubbed Trello requests.
 
 ```sh
-pnpm --filter @shared/trello lint
-pnpm --filter @shared/trello typecheck
-pnpm --filter @shared/trello test
+pnpm --filter @internal/trello lint
+pnpm --filter @internal/trello typecheck
+pnpm --filter @internal/trello test
 ```

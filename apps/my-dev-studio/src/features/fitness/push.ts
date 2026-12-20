@@ -1,5 +1,5 @@
-import { notificationCapabilities } from "@shared/notifications";
-import { NotificationClient } from "@shared/notifications/client";
+import { notificationCapabilities } from "@mydevstudio/services/notifications";
+import { NotificationClient } from "@mydevstudio/services/notifications/client";
 
 const path = "/studio/fitness/notifications";
 const scope = `${path}/`;

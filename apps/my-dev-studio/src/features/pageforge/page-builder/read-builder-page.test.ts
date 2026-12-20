@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { z } from "zod";
 
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
 import { readPageForgeBuilderPage, readPageForgePreview } from "./read-builder-page";
 
@@ -16,10 +16,10 @@ const mocks = vi.hoisted(() => ({
   readSite: vi.fn(),
 }));
 vi.mock("../access/builder-access", () => ({ requirePageForgeBuilder: async () => mocks }));
-vi.mock("@shared/lib/services/pageforge-collections", () => ({
+vi.mock("@internal/lib/services/pageforge-collections", () => ({
   getPageForgeCollections: async () => mocks,
 }));
-vi.mock("@shared/lib/services/pageforge-releases", () => ({
+vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => mocks,
 }));
 vi.mock("next/navigation", () => ({

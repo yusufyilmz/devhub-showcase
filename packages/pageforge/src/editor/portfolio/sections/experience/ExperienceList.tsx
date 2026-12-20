@@ -2,8 +2,8 @@
 
 import { useMemo } from "react";
 
-import { getPortfolioCopy } from "@shared/types";
-import { FolderStack } from "@shared/ui/folder-stack";
+import { getPortfolioCopy } from "@internal/types";
+import { FolderStack } from "@mydevstudio/ui/folder-stack";
 
 import { createExperienceFolder } from "./ExperienceItem";
 import { compareExperienceDates } from "./experience-order";

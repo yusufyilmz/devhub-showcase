@@ -5,11 +5,11 @@ import {
   failureMessage,
   MessageProcessor,
   PortfolioChatModel,
-} from "@shared/assistant";
-import { portfolioChatInput } from "@shared/assistant/chat";
-import { isCategoryReferralCategory } from "@shared/lib/services/referral-category";
-import { type ChatMessage, ChatRole, type ReviewState } from "@shared/types";
-import { logger } from "@shared/utils/logger";
+} from "@internal/assistant";
+import { portfolioChatInput } from "@internal/assistant/chat";
+import { isCategoryReferralCategory } from "@internal/lib/services/referral-category";
+import { type ChatMessage, ChatRole, type ReviewState } from "@internal/types";
+import { logger } from "@internal/utils/logger";
 
 import { answerPremiumChat } from "@/features/assistant/visitor-chat/get-access";
 import {

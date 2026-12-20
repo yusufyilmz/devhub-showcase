@@ -2,10 +2,10 @@
 
 import { type ReactNode, useId } from "react";
 
-import { portfolioTypes } from "@shared/types";
-import { Card } from "@shared/ui/card";
-import { ChoiceTiles } from "@shared/ui/choice-tiles";
-import { Typography } from "@shared/ui/typography";
+import { portfolioTypes } from "@internal/types";
+import { Card } from "@mydevstudio/ui/card";
+import { ChoiceTiles } from "@mydevstudio/ui/choice-tiles";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import type { PortfolioEditorProps } from "../types";
 import { PortfolioFooterEditor } from "./PortfolioFooterEditor";

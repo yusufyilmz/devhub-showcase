@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 
-import { getMessages } from "@shared/i18n";
-import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
-import { pageForgeIdSchema } from "@shared/types";
-import { StudioLayout } from "@shared/ui/studio-layout";
+import { getMessages } from "@internal/config/i18n";
+import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
+import { pageForgeIdSchema } from "@internal/types";
+import { StudioLayout } from "@mydevstudio/ui/studio-layout";
 
 import { getAccountMenu } from "@/components/account-menu/GetAccountMenu";
 import { PageLanguage } from "@/components/i18n/PageLanguage";

@@ -3,8 +3,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import type { ProfileSnapshot } from "@shared/types";
-import { portfolioTypes, profileSchema } from "@shared/types";
+import type { ProfileSnapshot } from "@internal/types";
+import { portfolioTypes, profileSchema } from "@internal/types";
 
 import {
   examplePath,

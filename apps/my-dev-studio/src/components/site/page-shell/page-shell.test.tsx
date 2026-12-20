@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { storage } from "@shared/runtime/storage";
+import { storage } from "@internal/runtime/storage";
 
 import { PageShell } from "./PageShell";
 

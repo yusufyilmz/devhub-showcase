@@ -2,15 +2,15 @@
 
 import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { cn } from "@shared/ui/cn";
-import { Dialog, DialogDescription, DialogPanel, DialogTitle } from "@shared/ui/dialog";
-import { Flex } from "@shared/ui/flex";
-import { Separator } from "@shared/ui/separator";
-import { TextField } from "@shared/ui/text-field";
-import { Textarea } from "@shared/ui/textarea";
-import { Typography } from "@shared/ui/typography";
-import { logger } from "@shared/utils/client-logger";
+import { logger } from "@internal/utils/client-logger";
+import { Button } from "@mydevstudio/ui/button";
+import { cn } from "@mydevstudio/ui/cn";
+import { Dialog, DialogDescription, DialogPanel, DialogTitle } from "@mydevstudio/ui/dialog";
+import { Flex } from "@mydevstudio/ui/flex";
+import { Separator } from "@mydevstudio/ui/separator";
+import { TextField } from "@mydevstudio/ui/text-field";
+import { Textarea } from "@mydevstudio/ui/textarea";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { trelloActions } from "../../stores/trelloStore";
 import type { TrelloCard as TrelloCardType } from "../../types";

@@ -1,4 +1,4 @@
-import type { Task, TaskKind } from "@shared/types";
+import type { Task, TaskKind } from "@internal/types";
 
 export function canAddPlanSubtask(task: Task) {
   return !["set", "supplement", "water"].includes(task.kind);

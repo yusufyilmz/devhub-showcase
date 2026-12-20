@@ -57,7 +57,7 @@ The [strict draft](../../types/src/page/pageforge/section-draft.ts) owns the sec
 
 ## Fields, controls and rendering
 
-[Capabilities](../src/sections/capabilities.ts) expose schema version 2, registry version 1, limits, fields, defaults, child kinds and commands. [Builder record](../../types/src/page/pageforge/builder.ts) version and save revisions are independent. [SectionBuilder](../src/editor/section-builder/SectionBuilder.tsx) edits the draft. [ComposedSection](../src/editor/preview/ComposedSection.tsx) supplies the public [Section](../../ui/src/sections/section/Section.tsx) slots. Shared UI receives props and children. Only the editor supplies selection tools.
+[Capabilities](../src/sections/capabilities.ts) expose schema version 2, registry version 1, limits, fields, defaults, child kinds and commands. [Builder record](../../types/src/page/pageforge/builder.ts) version and save revisions are independent. [SectionBuilder](../src/editor/section-builder/SectionBuilder.tsx) edits the draft. [ComposedSection](../src/editor/preview/ComposedSection.tsx) supplies the public [Section](../../../shared/ui/src/sections/section/Section.tsx) slots. Shared UI receives props and children. Only the editor supplies selection tools.
 
 | Draft field | Validation and authoring | Visitor result |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ Service collections allow list, gallery, carousel, accordion, tabs, numbered, pa
 
 - [Countdowns](../src/editor/preview/SectionCountdown.tsx) live on text blocks. Store a UTC target with seconds, a named display zone or UTC, and a completion message of 1–120 characters. Pausing freezes the digits while the deadline stays fixed. The initial render shows a dated fallback. A timeline may mark one card `current`. The first visible marked step wins if an import contains duplicates.
 - [Filters](../src/editor/preview/SearchCollection.tsx) derive categories from visible card descriptions. Keywords search the rendered title, description and body after access and visibility checks. Search hero initially waits for a submission. Queries and selections stay in the browser. Cards can use existing entry bindings. No new listing service or customer records are required.
-- [Basket and payment](../src/editor/preview/BasketCollection.tsx) renders authored order examples with payment disabled. A separate application may pass an authorized checkout to `BasketCollection` from `@shared/pageforge/preview`. That host owns the actual summary, fields, amount, pending state and payment callback. Published pages never provide the adapter or submit card data.
+- [Basket and payment](../src/editor/preview/BasketCollection.tsx) renders authored order examples with payment disabled. A separate application may pass an authorized checkout to `BasketCollection` from `@internal/pageforge/preview`. That host owns the actual summary, fields, amount, pending state and payment callback. Published pages never provide the adapter or submit card data.
 
 ## Page headings
 
@@ -121,10 +121,10 @@ The [section renderer](../src/editor/preview/ComposedSection.tsx) supplies the s
 | Body | Design and runtime owner | Example consumers and saved values |
 | --- | --- | --- |
 | Quote | [Testimonials](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=4217-5756) uses the card's media and action slots. The body uses a figure with a quotation and caption. | Testimonials and Project spotlight keep the quote in body, author in title and role in description. |
-| Facts | [KeyValue](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=2232-5581) from `@shared/ui/key-value` | Contact information and Property use a definition list. The label is the title, with optional description and body in the value. |
-| Metrics | [MetricCard](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=868-18931) from `@shared/ui/metric-card` | Project dashboard and Fitness metrics retain an authored label, displayed value, period and context. They fetch no account data. |
-| Steps | [CodeBlock](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=947-18426) from `@shared/ui/code-block` inside an ordered list | How to and Quickstart retain order, title and instructions. Only a final fenced sample in an unbound body enables code copy. |
-| Timeline | [Timeline](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=947-18532) and [TimelineItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=947-18527) from `@shared/ui/timeline` | Project timeline, Studies and Work experience preserve authored sequence and dates. If multiple copied items are current, only the first visible one is marked. |
+| Facts | [KeyValue](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=2232-5581) from `@mydevstudio/ui/key-value` | Contact information and Property use a definition list. The label is the title, with optional description and body in the value. |
+| Metrics | [MetricCard](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=868-18931) from `@mydevstudio/ui/metric-card` | Project dashboard and Fitness metrics retain an authored label, displayed value, period and context. They fetch no account data. |
+| Steps | [CodeBlock](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=947-18426) from `@mydevstudio/ui/code-block` inside an ordered list | How to and Quickstart retain order, title and instructions. Only a final fenced sample in an unbound body enables code copy. |
+| Timeline | [Timeline](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=947-18532) and [TimelineItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=947-18527) from `@mydevstudio/ui/timeline` | Project timeline, Studies and Work experience preserve authored sequence and dates. If multiple copied items are current, only the first visible one is marked. |
 
 The [media specimens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=2787-7303) exercise narrow and wide body and video slots. The same [Media](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=950-18612) primitive displays approved foreground images and optional Cover. A video uses a validated provider ID. [Link actions](../src/editor/preview/SectionActions.tsx) resolve destinations through the host before rendering. Text formatting is opt-in. The shared [ContentText](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=2571-3437) specimen covers plain typography while the [formatted body](../src/editor/preview/FormattedText.tsx) owns supported Markdown.
 
@@ -161,7 +161,7 @@ The [shop and event importer](../src/sections/import-section.ts) translates the 
 Run the focused checks from the repository root.
 
 ```sh
-pnpm exec vitest run --project @shared/types --project @shared/pageforge packages/types/src/page/pageforge packages/pageforge/src/sections packages/pageforge/src/editor/preview packages/pageforge/src/editor/section-builder
+pnpm exec vitest run --project @internal/types --project @internal/pageforge packages/types/src/page/pageforge packages/pageforge/src/sections packages/pageforge/src/editor/preview packages/pageforge/src/editor/section-builder
 ```
 
 Follow the [connected editor guide](../../../docs/testing/manual-testing.md#pageforge-section-authoring) with a disposable owner. Duplicate a group, move a child, hide and restore Cover, clear a theme override and reload. Check the original IDs, copied links, sibling colors and phone order. Verify release redaction separately as a visitor. A rejected write must leave the previous revision readable. Hosted rollout and visual approval are separate checks.

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ProfileAccessError } from "@shared/lib/services/profile";
+import { ProfileAccessError } from "@internal/lib/services/profile";
 
 const mocks = vi.hoisted(() => ({
   exchange: vi.fn(),
@@ -18,7 +18,7 @@ const client = {
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),
 }));
-vi.mock("@shared/auth/server", () => ({
+vi.mock("@mydevstudio/services/auth/server", () => ({
   createClient: async () => client,
 }));
 vi.mock("@/features/auth/get-auth", async (original) => ({

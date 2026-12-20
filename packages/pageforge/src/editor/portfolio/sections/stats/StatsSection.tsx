@@ -1,8 +1,8 @@
 import "./stats-layout.css";
 
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
-import { Separator } from "@shared/ui/separator";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
+import { Separator } from "@mydevstudio/ui/separator";
 
 import { isWebLink } from "../../is-web-link";
 import { ItemCollections } from "../content/ItemCollections";

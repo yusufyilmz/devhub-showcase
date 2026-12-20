@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Card } from "@shared/ui/card";
+import { Card } from "@mydevstudio/ui/card";
 
 import type { SectionProps } from "../types";
 import { TerminalCommand } from "./TerminalCommand";

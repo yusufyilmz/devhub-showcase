@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { pageForgePageDraftSchema } from "@shared/types/page";
+import { pageForgePageDraftSchema } from "@internal/types/page";
 
 import { id, services } from "../__mocks__/fixtures";
 import { sectionReferences } from "../sections/identity";

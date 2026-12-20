@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
 
-import { suggestCvEvidence, tailorCvVariant } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { Textarea } from "@shared/ui/textarea";
+import { suggestCvEvidence, tailorCvVariant } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import { JobInterviewPrep } from "./JobInterviewPrep";
 import type { CvJobReviewProps } from "./types";

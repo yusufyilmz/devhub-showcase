@@ -3,8 +3,8 @@ import { z } from "zod";
 import {
   createManagedPortfolio as createManaged,
   transferManagedPortfolio as transferManaged,
-} from "@shared/lib/services/managed-portfolios";
-import { profileSchema, usernameSchema } from "@shared/types";
+} from "@internal/lib/services/managed-portfolios";
+import { profileSchema, usernameSchema } from "@internal/types";
 
 import { managedIssue, parseManagedBody } from "./get-api";
 

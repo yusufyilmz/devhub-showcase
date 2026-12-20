@@ -4,9 +4,9 @@ import { notFound, redirect } from "next/navigation";
 
 import { z } from "zod";
 
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
-import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
-import { pageForgeIdSchema } from "@shared/types";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
+import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { releasePath } from "@/features/pageforge/routes";

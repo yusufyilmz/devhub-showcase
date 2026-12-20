@@ -2,13 +2,13 @@ import type { ReactNode } from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { getMessages, type Locale } from "@shared/i18n";
-import { profile as fallback, getPortfolioCopy, type PortfolioProfile } from "@shared/types";
-import { getNameInitials } from "@shared/types/portfolio";
-import { Brand } from "@shared/ui/brand";
-import { cn } from "@shared/ui/cn";
-import { Footer } from "@shared/ui/footer";
-import { Wordmark } from "@shared/ui/wordmark";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import { profile as fallback, getPortfolioCopy, type PortfolioProfile } from "@internal/types";
+import { getNameInitials } from "@internal/types/portfolio";
+import { Brand } from "@mydevstudio/ui/brand";
+import { cn } from "@mydevstudio/ui/cn";
+import { Footer } from "@mydevstudio/ui/footer";
+import { Wordmark } from "@mydevstudio/ui/wordmark";
 
 import { isWebLink } from "../is-web-link";
 import { footerStyles } from "./footer-styles";

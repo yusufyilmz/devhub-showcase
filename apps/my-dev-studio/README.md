@@ -7,7 +7,7 @@ Next.js app for MyDevStudio. The workspace package is `my-dev-studio`.
 - `src/components` and `src/lib` hold UI and infrastructure shared within the app.
 - `public`, `supabase`, `scripts` and `uitests` hold static assets, database setup, tooling and browser tests.
 
-Reusable UI lives in `@shared/ui`, editor building blocks in `@shared/pageforge`, and reusable server operations in `@shared/lib`.
+Reusable UI lives in `@mydevstudio/ui`, editor building blocks in `@internal/pageforge`, and reusable server operations in `@internal/lib`.
 
 ## Run
 

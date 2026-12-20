@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { notificationCapabilities } from "@shared/notifications";
+import { notificationCapabilities } from "@mydevstudio/services/notifications";
 import {
   capturePwaInstall,
   NotificationClient,
   requestWebNotificationPermission,
-} from "@shared/notifications/client";
-import { NotificationPreferences } from "@shared/ui/notification-preferences";
+} from "@mydevstudio/services/notifications/client";
+import { NotificationPreferences } from "@mydevstudio/ui/notification-preferences";
 
 type Props = {
   busy: boolean;

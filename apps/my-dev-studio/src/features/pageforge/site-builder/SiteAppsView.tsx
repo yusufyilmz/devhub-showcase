@@ -1,4 +1,4 @@
-import { Button } from "@shared/ui/button";
+import { Button } from "@mydevstudio/ui/button";
 
 const appNames = ["Tasks", "Fitness", "Calendar", "Boards", "Assistant", "Jobs"];
 

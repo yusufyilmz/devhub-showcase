@@ -5,10 +5,9 @@ import localFont from "next/font/local";
 import { headers } from "next/headers";
 import { cache } from "react";
 
-import { StudioCompanion } from "@shared/assistant/companion/ui";
-import { BillingProvider } from "@shared/billing/provider";
-import { urls } from "@shared/config";
-import { LocaleProvider } from "@shared/i18n/react";
+import { StudioCompanion } from "@internal/assistant/companion/ui";
+import { urls } from "@internal/config";
+import { LocaleProvider } from "@internal/config/i18n/react";
 
 import { SitePageShell } from "@/components/site/SitePageShell";
 import { AccountPreferences } from "@/features/account/AccountPreferences";
@@ -34,11 +33,6 @@ import {
   isStudioPath,
   platformMetadata,
 } from "@/lib/site/get-site";
-
-import {
-  assignBillingProfileAction,
-  readBillingSummaryAction,
-} from "./studio/billing/account-actions";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -140,9 +134,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <LocaleProvider locale={interfaceLocale}>
         {!pageForge && <AccountPreferences initial={initialPreferences} />}
-        <BillingProvider assign={assignBillingProfileAction} readSummary={readBillingSummaryAction}>
-          {children}
-        </BillingProvider>
+        {children}
         {showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
       </LocaleProvider>
     </SitePageShell>

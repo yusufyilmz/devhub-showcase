@@ -5,9 +5,9 @@ import { type FC, useState } from "react";
 
 import { shallow } from "zustand/shallow";
 
-import { Button } from "@shared/ui/button";
-import { Typography } from "@shared/ui/typography";
-import { logger } from "@shared/utils/client-logger";
+import { logger } from "@internal/utils/client-logger";
+import { Button } from "@mydevstudio/ui/button";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
 import type { TrelloCard as TrelloCardType, TrelloList as TrelloListType } from "../../types";

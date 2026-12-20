@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/types";
+import { profile } from "@internal/types";
 
 const mocks = vi.hoisted(() => ({
   from: vi.fn(),
@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   managed: vi.fn(),
   rpc: vi.fn(),
 }));
-vi.mock("@shared/auth/server", () => ({
+vi.mock("@mydevstudio/services/auth/server", () => ({
   createClient: async () => ({
     auth: { getUser: mocks.getUser },
     from: mocks.from,

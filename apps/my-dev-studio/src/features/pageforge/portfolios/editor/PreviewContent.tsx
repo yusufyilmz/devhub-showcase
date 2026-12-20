@@ -1,6 +1,6 @@
 "use client";
-import { type ArrangePortfolioSections, PortfolioLayout } from "@shared/pageforge/portfolio/ui";
-import { type PortfolioProfile, projectPublicProfile } from "@shared/types";
+import { type ArrangePortfolioSections, PortfolioLayout } from "@internal/pageforge/portfolio/ui";
+import { type PortfolioProfile, projectPublicProfile } from "@internal/types";
 
 import { EngineerPortfolioView } from "@/features/pageforge/portfolios/public/engineer/EngineerPortfolioView";
 

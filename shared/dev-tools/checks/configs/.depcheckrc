@@ -1,0 +1,25 @@
+# Configuring parsers replaces depcheck's defaults. Preserve them and include
+# CSS so package @imports count as dependencies.
+parsers:
+  "**/*.{js,mjs,cjs,jsx}": jsx
+  "**/*.{coffee,litcoffee,coffee.md}": coffee
+  "**/*.graphql": graphql
+  "**/.storybook/main.js": storybook
+  "**/tsconfig*.json": tsconfig
+  "**/*.{cts,mts,ts,tsx}": typescript
+  "**/*.{sass,scss,css}": sass
+  "**/*.vue": vue
+  "**/*.svelte": svelte
+skip-missing: false
+ignore-patterns:
+  - node_modules
+  - .next
+  - .turbo
+  - dist
+  - build
+  - coverage
+  - reports
+  - storybook-static
+  - playwright-report
+  - test-results
+  - wip

@@ -1,9 +1,9 @@
 import "./testimonials-layout.css";
 
-import { getNameInitials } from "@shared/types/portfolio";
-import { Avatar } from "@shared/ui/avatar";
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { getNameInitials } from "@internal/types/portfolio";
+import { Avatar } from "@mydevstudio/ui/avatar";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { isWebLink } from "../../is-web-link";
 import { ItemContent } from "../content/ItemContent";

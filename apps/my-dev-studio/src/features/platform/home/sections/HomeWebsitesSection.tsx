@@ -1,7 +1,7 @@
 import "./home.css";
 
-import { getMessages, type Locale } from "@shared/i18n";
-import { Section } from "@shared/ui/section";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import { Section } from "@mydevstudio/ui/section";
 
 import type { SiteKind } from "./ExampleSite";
 import { HomeWebsitesCarousel } from "./HomeWebsitesCarousel";

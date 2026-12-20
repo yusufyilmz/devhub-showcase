@@ -1,4 +1,4 @@
-import { type ReferralQuestionCategory, validReferralCategories } from "@shared/types";
+import { type ReferralQuestionCategory, validReferralCategories } from "@internal/types";
 
 export const isCategoryReferralCategory = (
   category: unknown,

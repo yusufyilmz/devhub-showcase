@@ -2,13 +2,13 @@
 
 import { type ReactNode, useState } from "react";
 
-import { useMessages } from "@shared/i18n/react";
-import { Button } from "@shared/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@shared/ui/card";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shared/ui/tabs";
-import { Textarea } from "@shared/ui/textarea";
+import { useMessages } from "@internal/config/i18n/react";
+import { Button } from "@mydevstudio/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@mydevstudio/ui/card";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mydevstudio/ui/tabs";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import { NativeSelect } from "../PortfolioFields";
 import { JobTracker } from "./JobTracker";

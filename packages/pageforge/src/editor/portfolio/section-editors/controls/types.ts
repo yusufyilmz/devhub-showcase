@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { AuthorableSectionType, CustomSection } from "@shared/types";
+import type { AuthorableSectionType, CustomSection } from "@internal/types";
 
 import type { SectionEditorProps } from "../../sections/types";
 export type ItemFieldsOptions = {

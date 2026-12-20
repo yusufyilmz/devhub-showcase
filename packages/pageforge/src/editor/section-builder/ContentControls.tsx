@@ -1,16 +1,16 @@
-import { useMessages } from "@shared/i18n/react";
+import { useMessages } from "@internal/config/i18n/react";
 import type {
   PageForgeSectionItem as Item,
   PageForgeSectionNode as Node,
   PageForgeAsset,
   PageForgeSectionDraft as Section,
-} from "@shared/types/page";
-import { pageForgeSectionFieldsSchema, pageForgeSectionLimits } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { ArrowDown, ArrowUp, Copy, Trash2 } from "@shared/ui/icons";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
-import { Switch } from "@shared/ui/switch";
+} from "@internal/types/page";
+import { pageForgeSectionFieldsSchema, pageForgeSectionLimits } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { ArrowDown, ArrowUp, Copy, Trash2 } from "@mydevstudio/ui/icons";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Switch } from "@mydevstudio/ui/switch";
 
 import type { SectionCommand } from "../../sections/command-schema";
 import { sectionReferences } from "../../sections/identity";

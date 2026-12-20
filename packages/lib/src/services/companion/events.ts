@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { SupabaseDbClient } from "@shared/types/supabase";
+import type { SupabaseDbClient } from "@internal/types/supabase";
 
 const pageSize = 30;
 const activityCursor = z

@@ -3,12 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   upload: vi.fn(async () => "40000000-0000-4000-8000-000000000009"),
 }));
-vi.mock("@shared/auth", () => ({
+vi.mock("@mydevstudio/services/auth", () => ({
   AuthAccessError: class extends Error {},
   sameOrigin: (request: Request) => request.headers.get("origin") === "https://studio.test",
 }));
 vi.mock("@/features/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
-vi.mock("@shared/lib/services/pageforge-releases", () => ({
+vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => ({ uploadAsset: mocks.upload }),
 }));
 vi.mock("@/features/pageforge/media/image-rendition", () => ({
@@ -16,7 +16,7 @@ vi.mock("@/features/pageforge/media/image-rendition", () => ({
   pageForgeImageLimit: 2_000_000,
 }));
 
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
 import { POST } from "./route";
 

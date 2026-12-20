@@ -2,14 +2,14 @@ import {
   type AuthorableSectionType,
   authorableSectionTypes,
   type PortfolioProfile,
-} from "@shared/types";
+} from "@internal/types";
 import type {
   Education,
   ExperienceWithCompanyProjectAndSkills,
   ProjectWithCompanyAndSkills,
   Referral,
   Skill,
-} from "@shared/types/portfolio";
+} from "@internal/types/portfolio";
 
 import { sectionDescriptions } from "./section-descriptions";
 

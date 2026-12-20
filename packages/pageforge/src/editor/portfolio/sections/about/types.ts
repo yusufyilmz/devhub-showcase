@@ -1,3 +1,3 @@
-import type { PortfolioProfile } from "@shared/types";
+import type { PortfolioProfile } from "@internal/types";
 
 export type AboutMeSectionOptions = { profile?: PortfolioProfile };

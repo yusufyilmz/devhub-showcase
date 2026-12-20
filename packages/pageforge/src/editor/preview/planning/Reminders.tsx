@@ -2,14 +2,14 @@
 
 import { useId } from "react";
 
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { Section } from "@shared/ui/section";
-import { SectionHeading } from "@shared/ui/section-heading";
-import { SelectField, SelectItem } from "@shared/ui/select";
-import { Switch } from "@shared/ui/switch";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { Section } from "@mydevstudio/ui/section";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Switch } from "@mydevstudio/ui/switch";
 
 import { type Submission, useSubmission } from "./useSubmission";
 

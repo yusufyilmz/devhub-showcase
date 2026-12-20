@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { accountPreferenceSession, companionStorage } from "@shared/runtime/storage";
+import { accountPreferenceSession, companionStorage } from "@internal/runtime/storage";
 
 import { selectEvents } from "./events";
 import type { AgentCompanionProps, CompanionEvent, CompanionFeed } from "./types";

@@ -1,5 +1,5 @@
 {
-  "name": "@shared/config",
+  "name": "@internal/config",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -7,7 +7,10 @@
     "./variables": "./src/variables/index.ts",
     "./urls": "./src/urls/index.ts",
     "./portfolios": "./src/portfolio/index.ts",
-    "./copy": "./src/copy/index.ts"
+    "./copy": "./src/copy/index.ts",
+    "./env": "./src/env/index.ts",
+    "./i18n": "./src/i18n/index.ts",
+    "./i18n/react": "./src/i18n/react.tsx"
   },
   "main": "src/index.ts",
   "scripts": {
@@ -21,11 +24,17 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@t3-oss/env-nextjs": "catalog:",
+    "react": "catalog:",
+    "zod": "catalog:"
+  },
   "devDependencies": {
-    "@shared/env": "workspace:*",
-    "@shared/types": "workspace:*",
-    "@shared/typescript-config": "workspace:*",
-    "@shared/utils": "workspace:*",
+    "@internal/types": "workspace:*",
+    "@mydevstudio/dev-tools": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

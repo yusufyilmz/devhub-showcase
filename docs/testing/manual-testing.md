@@ -7,7 +7,7 @@
 - [UI component families and section imports](#ui-component-families)
 - [MyDevStudio shared UI migration](#mydevstudio-shared-ui-migration), including portfolio access, reviews, sign-in, theme switching, the UI foundation and standalone controls
 - [UI typography](#ui-typography)
-- [UI package promotion, Design Library pilot, catalogue links, picker and chat shadows, Display & Media, Collections, Collection Card, Feedback shadows, Background motion, Feedback, Navigation, Appearance controls, effect variables, scoped theme, icon defaults, Soft shadow contrast, overlay elevation and spacing](#ui-design-library-pilot)
+- [Design Library pilot, mobile Cover, sidebar focus, component styles, motion and scoped themes](#ui-design-library-pilot)
 - [Storybook checks, artwork and grouped variant galleries](#ui-storybook-qa)
 - [Shared foundation and component styles](#shared-foundation-and-component-styles)
 - [UI Figma visual parity and custom shadows](#ui-figma-visual-parity)
@@ -19,9 +19,9 @@
 - [UI feedback, Toast, and loading states](#ui-feedback)
 - [UI forms, interaction and motion](#ui-forms) · [Calendar](#calendar-picker-and-schedule)
 - [UI overlays](#ui-overlays)
-- [UI interaction and theme review](#ui-interaction-and-theme-review)
-- [Shared UI chat, compact conversation, welcome, guide and starters](#ui-chat)
-- [UI socials](#ui-socials)
+- [UI interactions, keyboard focus, feedback colors and mobile theme checks](#ui-interaction-and-theme-review)
+- [Shared UI chat, stopping generation, compact conversation, welcome, guide and starters](#ui-chat)
+- [UI socials and long activity titles on phones](#ui-socials)
 - [UI layout and editor toolbar status icons](#ui-layout)
 - [Surface effects, background motion, gradient headings and marquee](#ui-surface-effects)
 - [UI icons](#ui-icons)
@@ -29,9 +29,10 @@
 - [UI navigator](#ui-navigator)
 - [UI scroll effects](#ui-scroll-effects)
 - [Scheduling and planning](#ui-planning)
-- [Scheduling, Board scrolling, selection, moves, creation and comments, week selection and public events](#ui-planning-interaction-and-theme-review)
+- [Scheduling, Board scrolling, selection, focus after moves, creation and comments, week selection and public events](#ui-planning-interaction-and-theme-review)
 - [UI navigation, WizardStepper and sidebar controls](#ui-navigation)
 - [Manual feature testing](#index)
+- [Authentication, billing and assistant request limits](#request-limits)
 - [Agent Companion, 60 px Studio launcher, neutral appearance, activity across tabs, guest chat, daily Free limits and reviewed Pro edits on saved designs](#agent-companion)
 - [Portfolio feedback — task 20](#ai-feedback)
 - [Saved private and published public AI knowledge](#ai-knowledge)
@@ -44,9 +45,9 @@
 - [Public policies and Google consent branding](#auth-policies)
 - [Sign-in, owner workspace and access boundaries](#authentication)
 - [Layered backgrounds and spotlight](#background-layers)
-- [Sandbox billing, assignment, quota and readiness screens](#billing)
+- [Sandbox billing, plan refresh, assignment and allowances](#billing)
 - [Built-in sections, item selection and order](#built-in-sections)
-- [Workspace catalog generation and check mode](#catalog-generation)
+- [Workspace catalogs, lookup examples and check mode](#catalog-generation)
 - [Import ChatGPT job research into Job Hunter](#chatgpt-job-import)
 - [Fresh Next.js build and CI regression — task 04 support](#ci-build)
 - [Companion feature guide and progress](#companion-feature-guide)
@@ -99,7 +100,7 @@
 - [PageForge collections, preview bindings and filtered redirects](#pageforge-collections)
 - [PageForge custom domains](#pageforge-domains)
 - [PageForge platform expansion decisions](#pageforge-expansion)
-- [PageForge foundation, compatible previews and unreadable releases](#pageforge-foundation)
+- [PageForge foundation, mobile composition, compatible previews and unreadable releases](#pageforge-foundation)
 - [PageForge template pilot and rollout](#pageforge-pilot)
 - [MyDevStudio Figma page parity](#mydevstudio-page-parity)
 - [PageForge publication, hidden link targets, starter retries and images](#pageforge-release)
@@ -136,7 +137,7 @@
 - [Actions selection and CTA](#actions-selection-and-cta)
 - [Shared environment validation](#shared-environment)
 - [Shared public footer and saved portfolio links](#shared-footer)
-- [Shared CLI, test packages and workspace cleanup](#shared-tooling)
+- [Shared CLI, npm packages and workspace cleanup](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Banner tones, status labels and avatar fallback](#ui-feedback-review-checks)
 - [Socials threads, composer and notification preferences](#ui-socials-review-checks)
@@ -175,7 +176,7 @@ Shared feature ownership: [Assistant, chat, companion and portfolio migration](#
 
 Route structure: [App route colocation](#route-colocation).
 
-Workspace catalogs: [Generic catalog generation](#catalog-generation).
+See [workspace catalog generation and lookup](#catalog-generation) for local checks.
 
 Workspace tooling includes [Shared CLI, test packages and workspace cleanup](#shared-tooling), [Generated agent instructions](#agent-instructions), [Skill validation](#skill-validation), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
 
@@ -202,6 +203,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 
 | Feature | Scope/status | Manual steps |
 | --- | --- | --- |
+| Authentication, billing and assistant limits | Local fixtures and optional sandbox providers | [Open guide](#request-limits) |
 | Public policies and Google consent branding | Public English/Turkish policies and login/footer links; Google Cloud configuration pending | [Open guide](#auth-policies) |
 | Design system typography and Figma reconciliation | Local code and native Figma evidence; runtime browser checks blocked | [Open guide](#design-system-consistency) |
 | LinkedIn job-alert imports | Local follow-up; live email relay verification pending | [Open guide](#linkedin-job-alerts) |
@@ -216,7 +218,8 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Server-rendered fictional portfolios and images | Includes carousel autoplay and the transition into Studio Assistant | [Open guide](#examples) |
 | Published portfolio layouts and appearance | Saved color mode, system changes and visitor overrides | [Open guide](#published-portfolio-layouts-in-pageforge) |
 | Curated profession presets — task 12 | Implemented | [Open guide](#curated-templates) |
-| Appearance picker, portfolio swatches, fonts, tokens and stored preferences | Implemented | [Open guide](#appearance) |
+| Appearance picker, portfolio swatches, fonts, tokens and stored preferences | Shared themes available locally. Check saved choices separately. | [Open guide](#appearance) |
+| Winter and Royal Indigo | Check both modes, brand overrides, keyboard focus, feedback colors and mobile layout | [Open guide](#ui-interaction-and-theme-review) |
 | Page section rail and hover previews | Implemented where the page has navigable sections | [Open guide](#section-navigation) |
 | Shared controls, feedback, forms and layout | Implemented; flat Once-style surfaces; local Storybook required | [Open guide](#shared-ui) |
 | Consolidated Media and carousel controls | Storybook fixtures for captions, video consent, slide position and autoplay | [Open guide](#ui-displays) |
@@ -278,7 +281,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Fitness assistant, workouts and shopping | Optional provider and Redis setup | [Open guide](#fitness-assistants) |
 | Assistant token budgeting and saved prompt composition | Implemented; hosted verification pending | [Open guide](#assistant-token-budget) |
 | Full-page visitor chat, access and published sources — task 21 | Optional configured integration | [Open guide](#visitor-chat) |
-| Sandbox billing, assignment, quota and readiness screens | Sandbox integration; includes desktop and mobile appearance checks | [Open guide](#billing) |
+| Sandbox billing, plan refresh, assignment and allowances | Sandbox integration; includes desktop and mobile appearance checks | [Open guide](#billing) |
 | Managed temporary portfolios and transfer | Creation and transfer through Server Actions; administrator setup required | [Open guide](#managed-portfolios) |
 | Private CV versions — task 25 | Implemented; private-CV-library migration required | [Open guide](#cv-versions) |
 | Reviewed job-specific CV drafts — task 26 | Implemented; local keyword matching, no provider call | [Open guide](#job-cv) |
@@ -292,6 +295,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Fresh Next.js build and CI regression — task 04 support | Build fix shipped in PR #84; production verification is separate | [Open guide](#ci-build) |
 | Agent skill validation | Check canonical skill files, previews, JSON and staged changes | [Open guide](#skill-validation) |
 | Figma release comparison | Version selection, UI ownership, offline snapshots and failures | [Open guide](#figma-release-comparison) |
+| Workspace catalogs | Package guidance, lookup examples and read-only checks | [Open guide](#catalog-generation) |
 | Generated agent instructions | Preview, refresh and check the root guide and verify preservation of local rules | [Open guide](#agent-instructions) |
 | Repository verification commands and CI | Staged checks, affected and full verification, CI and the advisory PR report. Hosted acceptance pending | [Open guide](#repository-verification) |
 | Reviewed scheduled snapshots — task 16 | Implemented checkpoint; migration, worker credentials and recurring scheduler required; production unverified | [Open guide](#scheduled-publication) |
@@ -302,7 +306,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 
 ### Work that must not be marked implemented
 
-Password protection is not yet deployed; its separate migration remains pending in [PR #87](https://github.com/yusufyilmz/devhub-showcase/pull/87). Unlisted content is accessible by link. Publication migrations and the native minute-level scheduler are now verified live, including successful cron runs; this does not prove a deployed user-created scheduled publication or password flow.
+Password protection is not yet deployed; its separate migration remains pending in [PR #87](https://github.com/yusufyilmz/mydevstudio/pull/87). Unlisted content is accessible by link. Publication migrations and the native minute-level scheduler are now verified live, including successful cron runs; this does not prove a deployed user-created scheduled publication or password flow.
 
 Other roadmap work without an implemented feature is not covered by a pretend test flow. Add a feature section and contents entry as each feature is implemented. See the [publication rules](../dev-studio/publication.md) for current behavior.
 
@@ -323,6 +327,28 @@ Create or update its feature section and contents entry in this document in the 
 Environment configuration: [Application environment modules](#environment-modules).
 
 ---
+
+## request-limits
+
+**Authentication, billing and assistant limits**
+
+Use the [shared prerequisites](#before-you-start) with disposable accounts, local Supabase, disposable counters, stubbed AI, Stripe and push delivery, and a published fictional portfolio. Run `pnpm dev:studio` locally. Use an isolated HTTPS preview for the cookie check. Never expose the local login shortcut through a tunnel.
+
+Production and preview require Redis for request limits. Development and tests can use in-memory counters when both Redis settings are absent. On Vercel, the app uses a single validated `x-vercel-forwarded-for` address. Missing or invalid addresses and other hosts share a fallback bucket. People behind the same public address share client limits.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Login](http://localhost:3001/login) | `/login` | Enable the local shortcut with a disposable user and select **Continue as local test user**. | The development listener is bound to loopback. Only the test workspace opens. | Not run |
+| 2 | [Login](http://localhost:3001/login) | `/login` | Sign in with a disposable password account on the HTTPS preview and reload. Inspect cookie attributes only. | The session persists and the auth cookies have the Secure attribute. | Not run |
+| 3 | [Session](http://localhost:3001/api/auth/session) | `/api/auth/session` | With a stubbed sign-in provider, try the same test email six times within 15 minutes. Retry after expiry. | The sixth response matches invalid credentials and skips the provider. The next window allows a retry. The client cap is 20 per 15 minutes. | Not run |
+| 4 | [Portfolio](http://localhost:3001/test-owner/access) | `/test-owner/access` | Use an incorrect fixture password up to the attempt limit, then retry after expiry. | The limit applies without issuing a grant. A correct password after expiry unlocks only this portfolio. | Not run |
+| 5 | [Billing](http://localhost:3001/studio/billing) | `/studio/billing` | Use the checkout and portal controls on separate eligible fixtures. Repeat with the account limit reached. | At most one session starts at a time for an account. A throttled request returns 429 and makes no Stripe call. | Not run |
+| 6 | [Pricing](http://localhost:3001/api/billing/pricing) | `/api/billing/pricing` | Refresh the price twice with different query strings on one server instance. | The same price is returned with one provider lookup during the five-minute cache window. | Not run |
+| 7 | [Chat](http://localhost:3001/test-owner/chat) | `/test-owner/chat` | Start another conversation after reaching the test visitor limit. | Changing the conversation keeps the visitor limit in effect. A different address retains its own allowance. | Not run |
+| 8 | [Studio chat](http://localhost:3001/studio/chat) | `/studio/chat` | Compare an exhausted Pro account, a rate-limited owner and an eligible owner requesting edits. | A refused reservation leaves the shared counter unchanged. A throttled owner keeps their Pro allowance. An eligible request produces a reviewable proposal. | Not run |
+| 9 | [Studio chat](http://localhost:3001/studio/chat) | `/studio/chat` | Use a free fixture with ten failed attempts today and try another question. | The provider is skipped. Another free account can still ask a question. | Not run |
+| 10 | [Editor](http://localhost:3001/test-owner/edit) | `/test-owner/edit` | Import a fictional CV with the account at its daily limit. | Extraction stops before calling the provider and the saved draft is unchanged. | Not run |
+| 11 | [Fitness](http://localhost:3001/studio/fitness) | `/studio/fitness` | Enable notifications with a supported test subscription, then send a test notification. | The stub receives one request for the registered channel. Invalid channel paths are rejected before delivery. | Not run |
 
 ## agent-companion
 
@@ -376,7 +402,7 @@ Prerequisites: local fixture apps on ports 3100/3200, Storybook on 6006, and a f
 | 28 | [Burst during chat](http://localhost:6006/?path=/story/assistant-src-companion-ui-guidedcompanion--burst-during-chat) | `/?path=/story/assistant-src-companion-ui-guidedcompanion--burst-during-chat` | Replay the interaction. Watch the unread dot during chat, close chat, then follow the simulated tab change. Open the guide after dismissal. | The urgent match appears first and expires while away. Only one copy of the other match remains in history. | The Chromium interaction and accessibility check passed. |
 | 29 | [Free chat](http://localhost:3100/studio/chat) | `/studio/chat` | As a Free member, send the last question just before 00:00 UTC. Delay its response until the next day. Keep the tab open across another reset. | The reply appears without using the new day's allowance. A late limit denial restores the question. The next reset still runs if the count stayed the same. | Component tests passed with simulated time for both responses and consecutive resets. Live overnight check **Not run**. |
 
-For a repeatable quota check, start Docker and run `TEST_COMPANION_REDIS=1 pnpm exec vitest run --project @shared/lib packages/lib/src/services/rate-limiter/free-chat.test.ts`. The suite starts a disposable `redis:7-alpine` container with networking disabled. It exercises the production quota script with fictional accounts, including retries, simultaneous questions, expired reservations, UTC rollover and the service cap. The default unit suite runs without Docker.
+For a repeatable quota check, start Docker and run `TEST_COMPANION_REDIS=1 pnpm exec vitest run --project @internal/lib packages/lib/src/services/rate-limiter/free-chat.test.ts`. The suite starts a disposable `redis:7-alpine` container with networking disabled. It exercises the production quota script with fictional accounts, including retries, simultaneous questions, expired reservations, UTC rollover and the service cap. The default unit suite runs without Docker.
 
 Local Chromium checks passed for all 20 desktop and mobile Companion and Studio chat cases. All 27 targeted Storybook interactions passed with no accessibility violations. Earlier checks at 1440px and 390px verified the six reactions and reduced motion. Hosted providers and deployment remain unverified.
 
@@ -460,7 +486,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 Run the matching automated checks:
 
 ```sh
-pnpm exec vitest run --project @shared/assistant --project @shared/types packages/assistant/src/studio/ui/AiAssistantEditor.test.tsx packages/types/src/profile/ai-edit/ai-edit.test.ts
+pnpm exec vitest run --project @internal/assistant --project @internal/types packages/assistant/src/studio/ui/AiAssistantEditor.test.tsx packages/types/src/profile/ai-edit/ai-edit.test.ts
 ```
 
 ### Related evidence and detail
@@ -526,9 +552,9 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 2 | [Open](https://mydevstudio.vercel.app/) | `/` | Inspect every preference group and selectable tile, including all accents/themes and Page default. | Options are visible as selectable previews; none are hidden behind More preferences or text-only dropdowns. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/) | `/` | Choose Editorial Serif, Monospace, Noto Sans Thai, Sarabun and Geist Sans in turn. Under Size, choose Scale 120, then Small. Change spacing, accent, corners and border. | Page text and controls use the selected font. Text grows at 120 and shrinks at Small. Headings remain distinct and focus stays visible. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/) | `/` | Sign in with a disposable account, change the theme, navigate to another page and reload. | The saved mode and palette appear on the first render and stay selected after navigation. | User confirmed the reported behavior was fixed. Repeat the full manual check on each target viewport. |
-| 5 | [Open](https://mydevstudio.vercel.app/) | `/` | Select Reset appearance and reload. | Defaults return and stale preference overrides are removed. | Not run |
-| 6 | [Interface themes](http://localhost:6006/?path=/story/ui-theme-theme-scope--interface-themes) | Storybook on port 6006 | Compare the 16 packs in Light and Dark. Change the toolbar brand. | Each theme keeps its typography, spacing and surfaces while the primary color changes. | Full visual comparison and toolbar brand change **Not run**. |
-| 7 | [Home](https://mydevstudio.vercel.app/) | `/` | Choose Studio under Interface theme, select a palette, switch mode and reload. Reset appearance. | The theme and mode persist independently. Reset restores Platform with the route's default mode. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/) | `/` | Select Dark, then Winter and Royal Indigo in turn. Reload after each. Use the single Reset appearance action beside Search, reload and change the device color mode. | Both themes persist. Reset selects System and Page default. The page follows the device again. | Local [guest fixture](../../apps/my-dev-studio/uitests/e2e/home/theme-preferences.spec.ts) passed on desktop and mobile Chromium. Hosted and signed-in checks **Not run**. |
+| 6 | [Interface themes](http://localhost:6006/?path=/story/ui-theme-theme-scope--interface-themes) | `/?path=/story/ui-theme-theme-scope--interface-themes` | Compare all 18 themes in Light and Dark. Change the toolbar brand. | Each theme keeps its typography, spacing and surfaces while the primary color changes. | Local Chromium rendered 36 samples. The original 32 kept their colors and dimensions. [Scoped checks](#ui-interaction-and-theme-review) passed for Violet and Copper. Toolbar change **Not run**. |
+| 7 | [Home](https://mydevstudio.vercel.app/) | `/` | Choose Studio under Interface theme, select a palette, switch mode and reload. Reset appearance. | The theme and mode persist independently. Reset restores Platform and System and removes palette and spacing overrides. | Local guest fixture passed on both Chromium projects. Hosted check **Not run**. |
 | 8 | [Orbit](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-options--orbit) | Storybook with local storage enabled | Choose Paper, Dark and Comfortable spacing. Reload, select Graphite, then Bloom. Reset appearance and reload. | Paper and the spacing edit persist. Graphite uses compact spacing and monospace with Dark retained. Bloom uses rounded corners and a pink companion accent. Reset restores page defaults and system mode. | Verified locally on port 6015. Paper and Graphite used 24px and 16px of preview padding respectively. Also checked Bloom in Light and reset after reload. |
 | 9 | [Home](http://localhost:3100/) | `/` | Open Theme settings. Choose Studio, Pink under Brand palette, Gloom under Portfolio preset, Spacious spacing and Pill corners. Reload, switch modes and reset appearance. | The spacing and corners survive a reload. Spacing stays selected after the mode switch. Reset restores the default cyan accent and clears Gloom. | Passed locally in desktop and mobile Chromium. |
 | 10 | [Maya Chen’s portfolio](http://localhost:3100/portfolios/examples/maya-chen) | `/portfolios/examples/maya-chen` | Open Appearance controls and Theme settings. In Light and then Dark, select each color under Brand palette. | Each swatch matches the accent it applies. The selected color is checked and the Paper template stays active. | Passed locally in desktop and mobile Chromium. |
@@ -572,7 +598,7 @@ Return to the [manual testing index](#index).
 
 **Assistant chat, proposal review and companion guides**
 
-The [Assistant package](../../packages/assistant/README.md) composes chat and guide controls from `@shared/ui`. Studio supplies authenticated actions, published sources and account controls. The companion service in `@shared/lib` stores progress for the signed-in user.
+The [Assistant package](../../packages/assistant/README.md) composes chat and guide controls from `@mydevstudio/ui`. Studio supplies authenticated actions, published sources and account controls. The companion service in `@internal/lib` stores progress for the signed-in user.
 
 Use the Node and pnpm versions pinned by the workspace, fictional profiles and local fixtures. Stub provider calls. Leave real publications and accounts unchanged.
 
@@ -642,11 +668,11 @@ See the [provider tests](../../packages/assistant/src/generation/provider.test.t
 
 ### Automated evidence
 
-Run on 5 December 2026 in the selected `devhub-showcase` checkout. Component and fixture checks verify local presentation and routing only; they do not prove Google branding publication, provider consent or production availability.
+Run on 5 December 2026 in the selected `mydevstudio` checkout. Component and fixture checks verify local presentation and routing only; they do not prove Google branding publication, provider consent or production availability.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| `pnpm exec vitest run --project @shared/ui --project my-dev-studio --project @shared/i18n apps/my-dev-studio/src/lib/site/get-site.test.ts packages/ui/src/forms/site-login packages/i18n/src/messages.test.ts` | Pass | Four files, 14 tests; includes platform routing, policy links with and without Google, login behavior and locale catalog parity. |
+| `pnpm exec vitest run --project @mydevstudio/ui --project my-dev-studio --project @internal/config apps/my-dev-studio/src/lib/site/get-site.test.ts shared/ui/src/forms/site-login packages/config/src/i18n/messages.test.ts` | Not run | Before the move, four files and 14 tests passed, including platform routing, policy links with and without Google, login behavior and locale catalog parity. |
 | `pnpm typecheck` | Pass | Root TypeScript check and all 16 workspace typecheck tasks succeeded. |
 | Targeted Biome check of affected TypeScript and story files | Pass | No diagnostics. |
 | `pnpm check:links --no-external` | Pass | No broken Markdown links. |
@@ -727,11 +753,11 @@ Return to the [manual testing index](#index).
 
 ## billing
 
-**Sandbox billing, assignment, quota and readiness screens**
+**Sandbox billing, plan refresh, assignment and allowances**
 
 **Scope/status:** Sandbox integration; billing-reliability roadmap remains separate.
 
-**Prerequisites:** Use Stripe test configuration only, a disposable account and signed test webhooks. No live payment keys.
+**Prerequisites:** Use Stripe test configuration only, signed test webhooks and two disposable accounts. Give one account a sandbox Pro plan and a private portfolio. Leave the other on Free.
 
 Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mydevstudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
 
@@ -741,9 +767,12 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Inspect Free/Pro status, configured test price, assignment and separate assistant allowances. | Status and readiness explain the actual account state without granting access from a checkout return URL. | Not run |
 | 2 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Use test checkout/portal in a configured sandbox; return and Refresh status after the signed test webhook. | Verified server state determines access; refresh itself creates no payment/model request or usage attempt. | Not run |
-| 3 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Assign the eligible portfolio and enable/disable portfolio AI chat. | Private assistant and visitor opt-in remain separate, with publication/allowance checks. | Not run |
+| 3 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Select **Use Pro for my portfolio**, then **Refresh status** and reload. | **Remove Pro assignment** appears. Visitor chat stays off until you opt in. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Use fixtures for missing configuration, exhausted allowance and a failed portal/provider operation. | Safe errors and recovery actions appear; no quota or authorization bypass occurs. | Not run |
-| 5 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Open Subscription settings at desktop and mobile widths. Use Appearance controls to switch between light and dark. | The settings panel, plan headings, and usage bars remain readable, with no horizontal scrolling. | Local browser fixtures passed in light and dark at both widths. Hosted preview not run. |
+| 5 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Open Subscription settings at desktop and mobile widths. Use Appearance controls to switch between light and dark. | The settings panel, plan headings, and usage bars remain readable, with no horizontal scrolling. | Not run |
+| 6 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Use the keyboard to select **Enable portfolio AI chat**, then refresh. | **Disable portfolio AI chat** appears. The private portfolio stays private. | Not run |
+| 7 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Sign in as the other account and refresh the plan. | The Free plan appears without the first account’s assignment or usage. | Not run |
+| 8 | [Open](https://mydevstudio.vercel.app/studio/billing) | `/studio/billing` | Open the link signed out. | The login page opens without exposing any account details. | Not run |
 
 ### Related evidence and detail
 
@@ -788,23 +817,21 @@ Return to the [manual testing index](#index).
 
 ## catalog-generation
 
-**Workspace catalog generation — manual testing**
+**Workspace catalogs and lookup**
 
-**Scope/status:** Implemented generator for every package discovered through `pnpm-workspace.yaml`, including apps and tools. The [shared catalog layout](../../tools/dev-tools/catalog/templates/template.hbs) combines package references and optional hand-written guidance from `catalog.guide.md`. Dependency rows resolve `catalog:` specifiers from the workspace catalog in `pnpm-workspace.yaml`. UI registry markers retain their existing behavior and validation.
+The [shared template](../../shared/dev-tools/catalog/templates/template.hbs) gives each workspace a scoped lookup command, a link to its manifest and any guidance from `catalog.guide.md`. The generator validates workspace dependency references. Lookup reads symbols directly from source.
 
-**Prerequisites:** Use the Node version from [`.nvmrc`](../../.nvmrc), the pnpm version from [the root manifest](../../package.json), and installed dependencies. Use disposable fixture workspaces for failure and symlink checks. Keep the shared layout and package guides under version control.
-
-**Manual result:** Not run. Automated evidence is separate. URLs provide repository context; the CLI has no HTTP route.
+Use the Node version from [`.nvmrc`](../../.nvmrc), the pinned pnpm version and installed dependencies. Run commands from the repository root. The URL identifies the repository because these local checks have no HTTP route.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` (CLI context) | Run `pnpm generate:catalogs` and then `pnpm check:catalogs`. | Every discovered workspace package has an up-to-date catalog and retains its existing guidance. | Generated the workspace catalogs locally and confirmed check mode passed. |
-| 2 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm generate:catalogs --package=@shared/ui`, then `pnpm check:catalogs --package=@shared/ui`. | The shared UI catalog lists current exports and components. | See automated evidence below |
-| 3 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | In a disposable fixture workspace, change a declared export or script. Run `pnpm check:catalogs --root=<fixture> --package=<name>`, then run the regeneration command it prints and check again. | Check mode reports staleness without writing and prints a command with the same workspace and package. Repeat generation leaves files unchanged. | Verified by CLI fixtures |
-| 4 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm exec vitest run --project @shared/dev-tools tools/dev-tools/catalog`. | Fixtures cover registry rendering, literal guidance, workspace discovery, static symbols, dependency versions, command escaping, read-only checks, exit codes and unsafe paths. | See automated evidence below |
-| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Open a generated `CATALOG.md` dependency table after `pnpm generate:catalogs`. | The version column shows the workspace catalog version, such as `19.3.1`, rather than the `catalog:` token from `package.json`. | Not run |
+| 1 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm generate:catalogs` twice, then `pnpm check:catalogs`. | The second run writes nothing and check mode passes. | Passed locally for all 14 workspaces. |
+| 2 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm generate:catalogs --package=@mydevstudio/ui` and `pnpm check:catalogs --package=@mydevstudio/ui`. Open the [UI catalog](../../shared/ui/CATALOG.md). | The component index retains descriptions and links. The lookup command and manifest link replace the export, script and dependency tables. | Passed locally. |
+| 3 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | In a disposable workspace, change a guide and run `pnpm check:catalogs --root=<fixture> --package=<name>`. Run the regeneration command it prints and check again. | Check mode reports the stale catalog without writing it. Regeneration clears the error. | Passed locally in a disposable package. |
+| 4 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm --filter @mydevstudio/dev-tools exec vitest run catalog lookup checks/check-catalogs.test.ts cli-client.test.ts`. | Fixtures verify guide migration, read-only checks, validation, registry markers, symbol discovery and coverage hints. An export-only edit changes lookup results without making the catalog stale. | Passed locally in automated fixtures. |
+| 5 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm --silent lookup Button --package @mydevstudio/ui --limit 2`. Repeat with `ButtonProps`. | Both resolve to `@mydevstudio/ui/button`. The component has a catalog reference. A type needs no individual catalog entry. | Passed locally. Lookup returned the UI catalog for `Button` and no catalog warning for `ButtonProps`. |
 
-Symbol inventory reads implementation modules statically. The UI catalog uses component metadata and declared exports. Every package uses the same layout. Restore the package's `catalog.guide.md` from version control to recover hand-written guidance. See [CLI usage](../../tools/dev-tools/README.md#generate-catalogs-for-every-workspace-package).
+See [CLI usage](../../shared/dev-tools/README.md#generate-catalogs-for-every-workspace-package) for package selection and registry configuration.
 
 ### Automated evidence
 
@@ -910,9 +937,9 @@ Append to the existing ChatGPT `Birleşik Kariyer ve İş Fırsatları` task ins
 
 ## figma-release-comparison
 
-Run the [read-only comparison](../../tools/dev-tools/README.md#figma-release-comparison) from the repository root with the pinned toolchain and dependencies. Only online checks require a Figma token in the shell. Use `file_content:read` for pinned versions and add `file_versions:read` for history.
+Run the [read-only comparison](../../shared/dev-tools/README.md#figma-release-comparison) from the repository root with the pinned toolchain and dependencies. Only online checks require a Figma token in the shell. Use `file_content:read` for pinned versions and add `file_versions:read` for history.
 
-1. In the [repository](https://github.com/yusufyilmz/devhub-showcase) at `/yusufyilmz/devhub-showcase`, run `pnpm --filter @shared/dev-tools exec vitest run figma-diff`. Expect the CLI to read the design ID from `figma.fileUrl`, reject unrelated hosts and links with query parameters in the configuration, map Button to its source, stories and tests, ignore canvas moves and reject partial input. **Result** — Passed locally with offline fixtures and mocked HTTP.
+1. In the [repository](https://github.com/yusufyilmz/mydevstudio) at `/yusufyilmz/mydevstudio`, run `pnpm --filter @mydevstudio/dev-tools exec vitest run figma/`. Expect the CLI to read a standalone client's design URL and family CSV, map Button to its source, ignore canvas moves and reject partial snapshots. The Code Connect tests use a stub. **Result** — **Not run** after the CLI refactor.
 2. In [MyDevStudio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio) at `/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio`, open **Show version history**. Run `pnpm figma:diff` and compare the reported version IDs with the newest two **Components published** links. Expect a scoped list of changed masters with no writes. **Result** — The CLI reported a network error and exited 1 without a partial report. Live history selection **Not run**.
 3. For [Button](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=118-1103) at `/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=118-1103`, run `pnpm figma:diff --from 2434742555191128593 --to 2434856679970465643 --node 118:1103`. Expect only the selected family, with zero changes if identical. **Result** — Blocked locally by network access to the Figma API. Live comparison **Not run**.
 
@@ -920,7 +947,7 @@ Run the [read-only comparison](../../tools/dev-tools/README.md#figma-release-com
 
 **Scope:** Repository skill routing, product evidence and category task planning for MyDevStudio and PageForge. This checklist does not certify Figma visuals, code migration or runtime behavior.
 
-**Prerequisites:** Read [Design Director](../../.agents/skills/design-director/SKILL.md) and its [evaluation scenarios](design-director.md). Use a read-only source snapshot and the requested [Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio) when access is available.
+**Prerequisites:** Read [Design Director](../../.agents/skills/design-director/SKILL.md) and its [evaluation scenarios](../../.agents/skills/design-director/references/evaluation.md). Use a read-only source snapshot and the requested [Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio) when access is available.
 
 1. Ask for a MyDevStudio component review. Expect Studio references, read-only review and Keep unchanged when justified.
 2. Run `pnpm check:skills`, `pnpm check:docs` and `pnpm check:links`. Record actual outcomes separately from scenario execution. Live Figma edits require their own authorized category task and rendered/structural evidence.
@@ -941,9 +968,9 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Open](https://github.com/yusufyilmz/devhub-showcase/actions/runs/41690690659) | `/yusufyilmz/devhub-showcase/actions/runs/41690690659` | Open Verify and inspect the parallel code-quality, unit, PGlite, Storybook and workspace-build gates. | The corrected run succeeds; the profile GET handler uses a required Request parameter. | Not run |
+| 1 | [Open](https://github.com/yusufyilmz/mydevstudio/actions/runs/41690690659) | `/yusufyilmz/mydevstudio/actions/runs/41690690659` | Open Verify and inspect the parallel code-quality, unit, PGlite, Storybook and workspace-build gates. | The corrected run succeeds; the profile GET handler uses a required Request parameter. | Not run |
 | 2 | [Open](https://mydevstudio.vercel.app/api/profile?knowledge=1) | `/api/profile?knowledge=1` | Open as the disposable owner, then signed out. | The owner receives its own saved/public knowledge view; signed-out access fails. | Not run |
-| 3 | [Open](https://github.com/yusufyilmz/devhub-showcase/actions) | `/yusufyilmz/devhub-showcase/actions` | Inspect a PR run versus a push to main without triggering a production action. | PR verification does not deploy production; Studio and Fitness browser suites run on PRs and main in separate, non-blocking CI jobs. A manual browser workflow is also available. | Not run |
+| 3 | [Open](https://github.com/yusufyilmz/mydevstudio/actions) | `/yusufyilmz/mydevstudio/actions` | Inspect a PR run versus a push to main without triggering a production action. | PR verification does not deploy production; Studio and Fitness browser suites run on PRs and main in separate, non-blocking CI jobs. A manual browser workflow is also available. | Not run |
 
 ### Related evidence and detail
 
@@ -1117,7 +1144,7 @@ Return to the [manual testing index](#index).
 
 CV imports and PDF rendering live in `packages/assistant/src/cv`. The portfolio settings editor lives in `packages/pageforge/src/editor/portfolio/cv-settings-editor`. DevHub owns the CV generator and its integration tests.
 
-Run `pnpm --filter @shared/assistant typecheck`, `pnpm check:exports` and `pnpm exec vitest run --project @shared/assistant --project my-dev-studio --project @shared/dev-tools packages/assistant/src/cv apps/my-dev-studio/src/app/cv.pdf/route.test.ts tools/dev-tools/generators/cv.test.ts`. Check the rendered PDF and editor interactions separately in the matching preview.
+Run `pnpm --filter @internal/assistant typecheck`, `pnpm check:exports` and `pnpm exec vitest run --project @internal/assistant --project my-dev-studio --project @mydevstudio/dev-tools packages/assistant/src/cv apps/my-dev-studio/src/app/cv.pdf/route.test.ts shared/dev-tools/mydevstudio/generators/cv.test.ts`. Check the rendered PDF and editor interactions separately in the matching preview.
 
 ---
 
@@ -1166,7 +1193,7 @@ Use the [deployment setup](../deployments.md) for the current routing. Local sel
 
 ### Code Quality and Verify
 
-Verify requires Unit tests and the combined Production and Storybook builds job. Code quality reports separately. Check the [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) for the run's actual job results.
+Verify requires Unit tests and the combined Production and Storybook builds job. Code quality reports separately. Check the [CI workflow](https://github.com/yusufyilmz/mydevstudio/actions/workflows/ci.yml) for the run's actual job results.
 
 ### Verification recorded on 2026-11-05
 
@@ -1239,7 +1266,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 Run the matching automated checks:
 
 ```sh
-pnpm exec vitest run --project @shared/pageforge packages/pageforge/src/editor/portfolio/recovery
+pnpm exec vitest run --project @internal/pageforge packages/pageforge/src/editor/portfolio/recovery
 ```
 
 ### Related evidence and detail
@@ -1341,7 +1368,7 @@ For isolated controls, start `pnpm storybook` and open [Layout Editor](http://lo
 ### Related evidence and detail
 
 - [Figma design](https://www.figma.com/design/kUZPyqUNjpMnUpwFATHp45?node-id=3-223).
-- [Sortable list keyboard and reorder tests](../../packages/ui/src/editors/sortable-list/SortableList.test.tsx).
+- [Sortable list keyboard and reorder tests](../../shared/ui/src/editors/sortable-list/SortableList.test.tsx).
 - [Editor browser checks](../../apps/my-dev-studio/uitests/e2e/edit/editor-workspace.spec.ts).
 - [Existing recovery guide](#draft-recovery) and [publication guide](#publication).
 
@@ -1661,7 +1688,7 @@ On 15 December 2026, the local Chromium fixture showed all seven shared sections
 
 ### Related evidence and detail
 
-- [Product direction skill](../../.agents/skills/repo-product-direction/SKILL.md) and the [UI catalog](../../packages/ui/CATALOG.md).
+- [Product direction skill](../../.agents/skills/repo-product-direction/SKILL.md) and the [UI catalog](../../shared/ui/CATALOG.md).
 - [uitests/e2e/home/home.spec.ts](../../apps/my-dev-studio/uitests/e2e/home/home.spec.ts) and [uitests/e2e/home/examples.spec.ts](../../apps/my-dev-studio/uitests/e2e/home/examples.spec.ts) (updated for V12; not run in this change).
 
 Return to the [manual testing index](#index).
@@ -1697,7 +1724,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `mydevstudio
 
 ### Related evidence and detail
 
-- [@shared/i18n tests](../../packages/i18n/src/locales.test.ts) cover precedence and invalid fallback; [format tests](../../packages/i18n/src/format.test.ts) cover placeholders, plurals and currency; [catalog test](../../packages/i18n/src/messages.test.ts) checks that English and Turkish keys and placeholders match.
+- [@internal/config/i18n tests](../../packages/config/src/i18n/locales.test.ts) cover precedence and invalid fallback; [format tests](../../packages/config/src/i18n/format.test.ts) cover placeholders, plurals and currency; [catalog test](../../packages/config/src/i18n/messages.test.ts) checks that English and Turkish keys and placeholders match.
 - [Homepage tests](../../apps/my-dev-studio/src/app/(platform)/tr/page.test.tsx) render `/tr` in Turkish.
 
 Return to the [manual testing index](#index).
@@ -1921,7 +1948,7 @@ Hosted checks and manual testing against a production account are **Not run**.
 3. Open [Mixed collections](http://localhost:6006/?path=/story/studio-pageforge-page-document--mixed-collections) at `/?path=/story/studio-pageforge-page-document--mixed-collections`. Press ArrowRight from the first FAQ tab. Check that the second answer appears alongside Services, the masonry gallery and the original text section. In [Cards and carousel](http://localhost:6006/?path=/story/studio-pageforge-page-document--cards-and-carousel) at `/?path=/story/studio-pageforge-page-document--cards-and-carousel`, choose Next slide and check that Previous slide becomes available. Both saved layouts passed in Chromium. Open [Narrow collections](http://localhost:6006/?path=/story/studio-pageforge-page-document--narrow-collections) at `/?path=/story/studio-pageforge-page-document--narrow-collections`. In the 287px Bloom example, switch questions with the arrow keys. The full questions should wrap without horizontal scrolling. Local Chromium reproduced the overflow before the fix and passed afterward. Both saved layouts fit 375px, 768px and 1440px with reduced motion in light, dark and Bloom. All 18 local width and theme checks passed.
 4. Open [Bound collection](http://localhost:6006/?path=/story/studio-pageforge-design-builder--bound-collection) at `/?path=/story/studio-pageforge-design-builder--bound-collection`. Select “Saturday lunch on the terrace”, choose Done, then Phone. The published summary should survive section focus and “Summer menu” should remain visible. In [Missing collection](http://localhost:6006/?path=/story/studio-pageforge-design-builder--missing-collection) at `/?path=/story/studio-pageforge-design-builder--missing-collection`, select “Check back soon”. Expect authored fallback text and no previous summary. Both stories passed. Reader tests exclude private entries, unrelated pages and full entry bodies. The editor cannot yet choose a new binding.
 5. Open [Unsupported version](http://localhost:6006/?path=/story/studio-pageforge-draft-unavailable--unsupported-version) at `/?path=/story/studio-pageforge-draft-unavailable--unsupported-version` and [Turkish](http://localhost:6006/?path=/story/studio-pageforge-draft-unavailable--turkish) at `/?path=/story/studio-pageforge-draft-unavailable--turkish`. Check the localized recovery screen. With the future-version owner in [New site](http://localhost:3100/studio/sites/new) at `/studio/sites/new`, create a page, then try the resulting editor URL, `?builder=original` and `/preview`. Try again should reopen the safe screen and All sites should return to `/studio/sites`. No save or raw draft data should appear. Both stories and both browser sizes passed. Repository tests rejected overwriting the newer record.
-6. From the [mixed example](http://localhost:6006/?path=/story/studio-pageforge-page-document--mixed-collections) at `/?path=/story/studio-pageforge-page-document--mixed-collections`, compare the saved order with the mixed fixtures in `packages/pageforge/src/sections/proposals.test.ts` and `apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts`. Run each with `pnpm exec vitest run --project` and the matching project (`@shared/pageforge` and `my-dev-studio`). Check undo, redo, stale revision, a failed batch, another owner, blocked publication with unapproved images, anonymous release reads and rollback. Local tests passed. Object key order can change, item order cannot. The local database kept hidden assets private and preserved the newer draft on rollback.
+6. From the [mixed example](http://localhost:6006/?path=/story/studio-pageforge-page-document--mixed-collections) at `/?path=/story/studio-pageforge-page-document--mixed-collections`, compare the saved order with the mixed fixtures in `packages/pageforge/src/sections/proposals.test.ts` and `apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts`. Run each with `pnpm exec vitest run --project` and the matching project (`@internal/pageforge` and `my-dev-studio`). Check undo, redo, stale revision, a failed batch, another owner, blocked publication with unapproved images, anonymous release reads and rollback. Local tests passed. Object key order can change, item order cannot. The local database kept hidden assets private and preserved the newer draft on rollback.
 
 **Device visibility.** Start Storybook and Studio with PageForge enabled. Use a disposable site with a grouped page.
 
@@ -2040,7 +2067,7 @@ Run `pnpm storybook` for the fictional, in-memory examples. For the Studio cases
 | 40 | [Owner chat](http://localhost:3100/studio/chat) and [visitor test](../../apps/my-dev-studio/uitests/e2e/portfolio/chat.spec.ts) | `/studio/chat` and `/[username]/chat` | In the chat fixtures interrupt a visitor response, retry and reload. As the assigned owner review a proposal and save. Check the exhausted allowance. | The visitor gets a single exchange with no owner instructions. Private changes require confirmation. A failed paid attempt refreshes availability before retry. | Desktop and phone fixtures and focused tests passed. Paid model requests **Not run**. |
 | 41 | [Quick edits](http://localhost:3100/studio/calendar) and [rename](http://localhost:6006/?path=/story/app-calendar-day-tasks--rename) | `/studio/calendar` | With a confirmed fixture owner select a day. Open Quick edits, add, rename and complete a task. Refresh and check the agenda. | Only the owner's Studio tasks on this date can change. Edits preserve notes and time. A newer revision closes a stale rename. | Desktop and phone fixtures and revision tests passed. |
 | 42 | [Fitness agenda](http://localhost:3001/studio/fitness) and [reminders](http://localhost:6006/?path=/story/app-fitness-fitness-workspace--reminder) | `/studio/fitness` | With a confirmed test owner and the task migrations, add a workout and log each set. Add a meal, tick an item, mark eaten, undo. Open Reminders, enable fitness reminders, set a water break and save. Try saving another tab's older copy. | A saved schedule survives reload. Conflicting writes preserve the draft. The bell lists due reminders and read state lasts for this visit. | [Three browser fixtures](../../apps/my-dev-studio/uitests/e2e/studio/fitness.spec.ts), stories and server tests passed. The browser uses simulated responses. Hosted owner writes **Not run**. |
-| 43 | [Notification consent](http://localhost:6006/?path=/story/app-fitness-fitness-push--consent) | `/studio/fitness` | In the story enable the device, send a simulated test, then disable it. Review [push setup](../../packages/notifications/README.md#studio-fitness-reminders) before a device test. | Only an explicit click starts enrollment. A different owner cannot send to or disable the device. Disable before signing out on a shared device. | Consent and failure stories passed. Real delivery and scheduler **Not run**. |
+| 43 | [Notification consent](http://localhost:6006/?path=/story/app-fitness-fitness-push--consent) | `/studio/fitness` | In the story enable the device, send a simulated test, then disable it. Review [push setup](../dev-studio/fitness-reminders.md) before a device test. | Only an explicit click starts enrollment. A different owner cannot send to or disable the device. Disable before signing out on a shared device. | Consent and failure stories passed. Real delivery and scheduler **Not run**. |
 | 44 | [Saved page rename](http://localhost:3100/studio/sites) | `/studio/sites/[siteId]` → `/studio/sites/[siteId]/pages/[pageId]` | After step 10, choose Page options for Journal → Rename. Set the name to Field notes and slug to `field-notes`. Save, open Field notes and edit the last section. Check the original visitor link. | The name changes in both builders. The editor URL, section IDs, heading, footer and Home draft are unchanged. Only the original Journal URL is public until the next release. | Reproduced the old name in both browsers. Desktop and phone passed after the fix. |
 | 45 | [Cancel an edit](http://localhost:6006/?path=/story/studio-pageforge-page-builder--cancel-section) | `/?path=/story/studio-pageforge-page-builder--cancel-section` | Start a new FAQ, add a question and try to reload. Stay on the page, then Cancel. Repeat with an existing section and choose Done and Save design. | The editor requests a browser warning while edits are unsaved. Cancel or successful save clears it. | The cancelable unload event passed in Chromium and component tests. Native browser dialog appearance was **Not run**. |
 | 46 | [Timeline copies](http://localhost:6006/?path=/story/pageforge-src-editor-preview-semanticcards--first-visible-milestone) | `/?path=/story/pageforge-src-editor-preview-semanticcards--first-visible-milestone` | View the copied current milestone at desktop width, then switch to a phone width. | Discovery is current on desktop. On phone it hides and Prototype becomes current. The item order stays unchanged. | The phone and desktop regression and Chromium story passed. |
@@ -2087,10 +2114,10 @@ Return to the [manual testing index](#index).
 
 | Step | Reference and route | Action | Expected result | Actual result |
 | --- | --- | --- | --- | --- |
-| 1 | [Add section](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3092-25536) · local package | Run `pnpm --filter @shared/pageforge test`. Inspect the insertion and proposal cases. | Cancel leaves the page unchanged. Confirmation resolves the intended position. A stale page, wrong owner, unrelated target or unavailable resource fails without edits. | Passed locally with simulated host data. |
+| 1 | [Add section](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3092-25536) · local package | Run `pnpm --filter @internal/pageforge test`. Inspect the insertion and proposal cases. | Cancel leaves the page unchanged. Confirmation resolves the intended position. A stale page, wrong owner, unrelated target or unavailable resource fails without edits. | Passed locally with simulated host data. |
 | 2 | [Event options](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3097-32545) · local package | Inspect the preset, command and history cases in the same run. | Edit Catering, change the layout and reload JSON. The other card, order and footer survive. Undo and redo retain IDs. | Passed locally. |
-| 3 | [Section structure](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3352-36044) · local package | Run `pnpm exec vitest run --project @shared/types packages/types/src/page/pageforge`. | Old Services fixtures still load. The grouped reader accepts valid compositions and rejects invalid trees. | Passed locally. |
-| 4 | [Row and column tests](../../packages/pageforge/src/sections/layout.test.ts) · local package | Run `pnpm --filter @shared/pageforge test src/sections/layout.test.ts`. | Dragging changes 1 / 3 / 1 to 1.5 / 2.5 / 1. Split the middle row and resize to 70 / 30. Selecting the first cell resolves the original placement. Add and delete affect the intended neighbors. Undo restores the prior state. | Passed locally. Studio controls remain **Not run**. |
+| 3 | [Section structure](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3352-36044) · local package | Run `pnpm exec vitest run --project @internal/types packages/types/src/page/pageforge`. | Old Services fixtures still load. The grouped reader accepts valid compositions and rejects invalid trees. | Passed locally. |
+| 4 | [Row and column tests](../../packages/pageforge/src/sections/layout.test.ts) · local package | Run `pnpm --filter @internal/pageforge test src/sections/layout.test.ts`. | Dragging changes 1 / 3 / 1 to 1.5 / 2.5 / 1. Split the middle row and resize to 70 / 30. Selecting the first cell resolves the original placement. Add and delete affect the intended neighbors. Undo restores the prior state. | Passed locally. Studio controls remain **Not run**. |
 
 **Gate A, four saved presets.** Run `pnpm exec vitest run --project my-dev-studio apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts` from the root. The test creates a disposable database, two fictional owners and two approved images. The links below identify the corresponding Studio and visitor routes. The database test renders the saved content directly.
 
@@ -2098,7 +2125,7 @@ Return to the [manual testing index](#index).
 2. From [Sites](http://localhost:3100/studio/sites) at `/studio/sites/[siteId]/pages/[pageId]/preview`, undo, redo, export and read each section, then save the page and reopen it. Expect stable identities and references. **Passed** for all four. A second owner saw no draft and could not write.
 3. At [the fixture homepage](http://localhost:3100/olive-example) on `/olive-example`, compare anonymous reads before and after the reviewed publication. Expect no draft, then the approved content with inherited site brand and page font. **Passed** with identical owner and guest markup and both approved asset IDs. Final editor interaction, full visual review, live AI and hosted publication are **Not run**.
 
-The test uses `createSectionPreset`, `applySectionCommands`, `reviewSectionProposal`, `acceptSectionProposal`, history, `serializeSection` and `readSection` from `@shared/pageforge/sections`, and `PageDocument` from `@shared/pageforge/preview`. A section allows 250,000 bytes, two nested groups, 24 siblings, 48 nodes and 48 gallery images.
+The test uses `createSectionPreset`, `applySectionCommands`, `reviewSectionProposal`, `acceptSectionProposal`, history, `serializeSection` and `readSection` from `@internal/pageforge/sections`, and `PageDocument` from `@internal/pageforge/preview`. A section allows 250,000 bytes, two nested groups, 24 siblings, 48 nodes and 48 gallery images.
 
 **Scope and prerequisites** — Run `pnpm storybook`. The PFG-129 fixture starts from a fictional PageForge v1 Services list. Its controls save and reload JSON in memory for the active story. Database and published-path acceptance belong to the downstream integration.
 
@@ -2331,7 +2358,7 @@ See [Google’s web server OAuth guide](https://developers.google.com/identity/p
 
 **Scope/status:** Implemented reusable package and Fitness OS integration. Hosted acceptance requires configuration; live provider and physical iOS checks are not complete. No production migration or scheduler has been applied by this work.
 
-**Prerequisites:** [Shared Web Push setup](../../packages/notifications/README.md), a disposable confirmed Fitness account, a different account, a signed-out browser and fictional tasks. Start Fitness OS locally on port 3002, or replace `http://localhost:3002` below with the actual HTTPS Fitness OS preview origin. The studio deployment is a different app: do not use its host for these routes. Apply the notification migration, enable Realtime, configure VAPID/CRON_SECRET and schedule the minute worker before hosted delivery checks. Use an iPhone/iPad with iOS/iPadOS 16.4+ for installation checks.
+**Prerequisites:** [Studio Web Push setup](../dev-studio/fitness-reminders.md), a disposable confirmed Fitness account, a different account, a signed-out browser and fictional tasks. Start Fitness OS locally on port 3002, or replace `http://localhost:3002` below with the actual HTTPS Fitness OS preview origin. The studio deployment is a different app: do not use its host for these routes. Apply the notification migration, enable Realtime, configure VAPID/CRON_SECRET and schedule the minute worker before hosted delivery checks. Use an iPhone/iPad with iOS/iPadOS 16.4+ for installation checks.
 
 **Manual result:** Not run against a hosted provider or physical device. Local fixture evidence is listed separately below; it does not complete these steps.
 
@@ -2363,8 +2390,8 @@ See [Google’s web server OAuth guide](https://developers.google.com/identity/p
 
 ### Related evidence
 
-- Shared transport/worker/browser/sender tests: `packages/notifications/src/*.test.ts`.
-- Reusable settings UI and stories: `packages/ui/src/forms/notification-preferences/`.
+- Shared transport/worker/browser/sender tests: `shared/services/src/notifications/*.test.ts`.
+- Reusable settings UI and stories: `shared/ui/src/forms/notification-preferences/`.
 - Optional operator-run scheduler: `apps/my-dev-studio/supabase/setup/fitness-notification-cron.sql`.
 - Automated browser checks, configuration and execution results are recorded in the PR. These use local fictional data and do not contact a live push service.
 
@@ -2564,7 +2591,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 ### Automated checks
 
-- `pnpm exec vitest run --project my-dev-studio --project @shared/lib apps/my-dev-studio/src/features/pageforge packages/lib/src/services/pageforge apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts`
+- `pnpm exec vitest run --project my-dev-studio --project @internal/lib apps/my-dev-studio/src/features/pageforge packages/lib/src/services/pageforge apps/my-dev-studio/supabase/tests/pageforge-builder.test.ts`
 - [Document, API and Storybook guide](#pageforge-foundation)
 
 ### Draft limits and system appearance
@@ -2670,6 +2697,8 @@ When a candidate has evidence, record its decision, accountable owner, data rete
 
 **PageForge foundation manual testing**
 
+For the layout check alone, run `pnpm storybook` with the fictional fixtures. Open [Populated composition](http://localhost:6006/?path=/story/pageforge-original-page-composition--populated) and [Section background presets](http://localhost:6006/?path=/story/ui-sections-section-background--presets) at 320 and 375 px. Long text should wrap and preset cards should fit without sideways scrolling. Both passed in local Chromium on December 20, 2026.
+
 **Scope and status.** The generic draft contract, owner-scoped persistence, revisioned draft actions and shared page composition support the [private builder](#pageforge-builder). Public releases are tracked separately.
 
 **Prerequisites.** Set `PAGEFORGE_BUILDER=true` and apply the PageForge migrations to a disposable Supabase project. Use two confirmed fixture accounts and seed a site with Home and About for the first account. Start MyDevStudio on port 3001 and Storybook on port 6006. Replace the route IDs below with the disposable seed IDs. Keep the sign-in cookies in the browser.
@@ -2689,7 +2718,7 @@ When a candidate has evidence, record its decision, accountable owner, data rete
 
 ### Contract and automated checks
 
-- Run `pnpm exec vitest run --project @shared/types --project @shared/lib --project @shared/pageforge packages/types/src/page/pageforge packages/lib/src/services/pageforge packages/pageforge/src` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
+- Run `pnpm exec vitest run --project @internal/types --project @internal/lib --project @internal/pageforge packages/types/src/page/pageforge packages/lib/src/services/pageforge packages/pageforge/src` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
 - Run `pnpm --filter storybook-app build-storybook` to compile the populated, 320-pixel, empty and layout change fixtures.
 
 ---
@@ -3042,44 +3071,44 @@ Return to the [manual testing index](#index).
 
 ## skill-validation
 
-Run from the [repository](https://github.com/yusufyilmz/devhub-showcase) root with the pinned Node and pnpm versions, installed dependencies and Git. This is a local CLI workflow with no application route or user account. Run write and failure cases only in disposable fixtures.
+Run from the [repository](https://github.com/yusufyilmz/mydevstudio) root with the pinned Node and pnpm versions, installed dependencies and Git. This is a local CLI workflow with no application route or user account. Run write and failure cases only in disposable fixtures.
 
 | Step | Repository path | Action | Expected result | Actual evidence |
 | --- | --- | --- | --- | --- |
-| 1 | [Checker](https://github.com/yusufyilmz/devhub-showcase/tree/main/tools/dev-tools/checks) · `tools/dev-tools/checks/check-skills.ts` | Run `pnpm check:skills` and `pnpm checks skills` separately. | Each invokes one validation task and one authoring test task. | Passed locally. Each ran both tasks once, validating 21 skills and passing nine authoring tests. |
-| 2 | [Scripts](https://github.com/yusufyilmz/devhub-showcase/blob/main/package.json) · `package.json` | Run `pnpm --silent report:skills` twice on an unchanged tree. | Both outputs are identical JSON with counts, findings and token estimates. | Passed locally. Both outputs matched byte for byte with 57 files, 7,036 entry tokens and no findings. |
-| 3 | [Fixtures](https://github.com/yusufyilmz/devhub-showcase/tree/main/tools/dev-tools/checks) · `tools/dev-tools/checks/check-skills.ts` | Run `pnpm --filter @shared/dev-tools test checks/check-skills skills/`. | Invalid entries fail. Preview and a second fix leave files unchanged. Dollar signs, comments, body and CRLF survive. | Passed locally in disposable fixtures. |
-| 4 | [Change selection](https://github.com/yusufyilmz/devhub-showcase/blob/main/tools/dev-tools/skills/changes.ts) · `tools/dev-tools/skills/changes.ts` | Run `pnpm --filter @shared/dev-tools test skills/changes`. | Invalid staged content and lost targets fail even with unrelated edits. A valid index passes with invalid unstaged content. | Passed locally in temporary Git repositories. |
+| 1 | [Checker](https://github.com/yusufyilmz/mydevstudio/tree/main/shared/dev-tools/checks) · `shared/dev-tools/checks/check-skills.ts` | Run `pnpm check:skills` and `pnpm checks skills` separately. | Each invokes one validation task and one authoring test task. | Passed locally. Each ran both tasks once, validating 21 skills and passing nine authoring tests. |
+| 2 | [Scripts](https://github.com/yusufyilmz/mydevstudio/blob/main/package.json) · `package.json` | Run `pnpm --silent report:skills` twice on an unchanged tree. | Both outputs are identical JSON with counts, findings and token estimates. | Passed locally. Both outputs matched byte for byte with 57 files, 7,036 entry tokens and no findings. |
+| 3 | [Fixtures](https://github.com/yusufyilmz/mydevstudio/tree/main/shared/dev-tools/checks) · `shared/dev-tools/checks/check-skills.ts` | Run `pnpm --filter @mydevstudio/dev-tools test checks/check-skills skills/`. | Invalid entries fail. Preview and a second fix leave files unchanged. Dollar signs, comments, body and CRLF survive. | Passed locally in disposable fixtures. |
+| 4 | [Change selection](https://github.com/yusufyilmz/mydevstudio/blob/main/shared/dev-tools/skills/changes.ts) · `shared/dev-tools/skills/changes.ts` | Run `pnpm --filter @mydevstudio/dev-tools test skills/changes`. | Invalid staged content and lost targets fail even with unrelated edits. A valid index passes with invalid unstaged content. | Passed locally in temporary Git repositories. |
 
-See the [CLI guide](../../tools/dev-tools/README.md#skills-and-checks) and [manual testing index](#index).
+See the [CLI guide](../../shared/dev-tools/README.md#skills-and-checks) and [manual testing index](#index).
 
 ---
 
 ## agent-instructions
 
-Run from the [repository](https://github.com/yusufyilmz/devhub-showcase) root with Node from `.nvmrc`, the pinned pnpm version and installed dependencies. The output is [AGENTS.md](../../AGENTS.md). No server or credentials are required.
+Run from the [repository](https://github.com/yusufyilmz/mydevstudio) root with Node from `.nvmrc`, the pinned pnpm version and installed dependencies. The output is [AGENTS.md](../../AGENTS.md). No server or credentials are required.
 
 | Step | Action | Expected result | Actual result |
 | --- | --- | --- | --- |
-| 1 | Run `pnpm --silent agents --dry-run` and compare the preview with the [template](../../tools/dev-tools/agents/templates/template.hbs) and [rules](../../.agents/rules.yaml). | The ten sections show a nested workspace tree, task-based skill choices, conventions, PR guidance and package README links. No file changes. | Passed locally. |
-| 2 | Run `pnpm agents` twice, then `pnpm check:agents`. | The second run leaves the guide unchanged. The check passes and the Turbo and Storybook rules remain intact. | Passed locally. |
-| 3 | Run `pnpm exec vitest run --project @shared/dev-tools tools/dev-tools/agents/cli.test.ts`. | Fixtures detect stale output, protect existing instructions and cover npm and pnpm projects. | Passed in [CLI tests](../../tools/dev-tools/agents/cli.test.ts). |
+| 1 | Run `pnpm --silent generate:agents-md --dry-run` and compare the preview with the [template](../../shared/dev-tools/agents/templates/template.hbs) and [rules](../../.agents/rules.yaml). | The ten sections show a nested workspace tree, task-based skill choices, conventions, PR guidance and package README links. No file changes. | Passed locally. |
+| 2 | Run `pnpm generate:agents-md` twice, then `pnpm check:agents`. | The second run leaves the guide unchanged. The check passes and the Turbo and Storybook rules remain intact. | Passed locally. |
+| 3 | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/agents/cli.test.ts`. | Fixtures detect stale output, protect existing instructions and cover npm and pnpm projects. | Passed in [CLI tests](../../shared/dev-tools/agents/cli.test.ts). |
 
-See [generator usage](../../tools/dev-tools/README.md#agent-instructions) and the [manual testing index](#index).
+See [generator usage](../../shared/dev-tools/README.md#agent-instructions) and the [manual testing index](#index).
 
 ---
 
 ## repository-lookup
 
-Run these local checks from the [repository](https://github.com/yusufyilmz/devhub-showcase) root with Node from `.nvmrc`, the pinned pnpm version and installed dependencies. No web server or credentials are required.
+Run these local checks from the [repository](https://github.com/yusufyilmz/mydevstudio) root with Node from `.nvmrc`, the pinned pnpm version and installed dependencies. No web server or credentials are required.
 
 | Step | Action | Expected result | Actual result |
 | --- | --- | --- | --- |
 | 1 | Run `pnpm --silent lookup Button`. | One JSON document has counts for all seven sources, source locations and matching exports. | Passed locally. |
 | 2 | Pass a result ID as the next query. Repeat the original query with `--limit 1` and then its `--cursor`. | A full record and distinct pages are available through the same command. | Passed in CLI fixtures. |
-| 3 | Run `pnpm --filter @shared/dev-tools test:lookup`. | Fixture repositories cover missing sources, nested workspaces, symlinks, invalid queries and output budgets. | Passed locally in [CLI tests](../../tools/dev-tools/lookup/repository.test.ts). |
+| 3 | Run `pnpm --filter @mydevstudio/dev-tools test:lookup`. | Fixture repositories cover missing sources, nested workspaces, symlinks, invalid queries and output budgets. | Passed locally in [CLI tests](../../shared/dev-tools/lookup/repository.test.ts). |
 
-See [lookup usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup) and the [manual testing index](#index).
+See [lookup usage](../../shared/dev-tools/README.md#token-bounded-repository-lookup) and the [manual testing index](#index).
 
 ---
 
@@ -3091,43 +3120,43 @@ See [lookup usage](../../tools/dev-tools/README.md#token-bounded-repository-look
 
 **Prerequisites:** Use a disposable checkout/worktree of the commit under review with no unrelated edits. Run commands from the repository root using Node from `.nvmrc` (currently v26.13.1), pnpm from `package.json` (currently 12.26.0), and `pnpm install --frozen-lockfile`. Have the comparison base available locally for affected selection, Gitleaks on PATH, registry/network access for vulnerability checks and the documented non-production build environment. Install actionlint for workflow validation. Use GitHub Actions access to a disposable PR or the matching recorded run; never merge, dispatch a main-branch deployment or use production secrets for this checklist. Local CLI steps need no app HTTP route or test account; GitHub URLs and paths identify the source or workflow under review. Substitute the current PR number when checking a different branch.
 
-**Command groups.** From the root, run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` and `pnpm health --list`. Match their tasks to [turbo.json](../../turbo.json). Only `verify:full` should show all workspace tests, both builds and the five maintenance checks. Run `pnpm exec dev-tools --help` and `pnpm exec dev-tools check-unused --help` to inspect categories and filters. Check that `--docs` searches for unlinked guides and `--files` reports unused source files. These previews must leave source files and the Git index unchanged.
+**Command groups.** From the root, run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` and `pnpm check:health --list`. Match their tasks to [turbo.json](../../turbo.json). Only `verify:full` should show all workspace tests, both builds and the five maintenance checks. Run `pnpm exec dev-tools --help` and `pnpm exec dev-tools check-unused --help` to inspect categories and filters. Check that `--docs` searches for unlinked guides and `--files` reports unused source files. These previews must leave source files and the Git index unchanged.
 
 **PR preparation.** Use a disposable checkout with the toolchain above. These checks do not publish a PR.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Add an unformatted TypeScript file, append a test marker to a generated catalog and run `pnpm pr:prepare` twice. Compare `git diff --cached` before and after. | Biome formats the file, the generator restores the catalog and the second run writes nothing. The index is unchanged. | Local fixture passed. One file formatted and one catalog refreshed. All 27 catalogs passed again on retry. |
-| 2 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Leave edits uncommitted and run `pnpm pr:prepare --require-clean`. | Preparation exits nonzero before verification or push and asks for a review and commit. | Local fixture passed with exit code 1. |
-| 3 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | With staged work and unrelated unstaged edits, run `pnpm precommit`. Inspect the staged diff and local edits. | Only staged files receive lint-staged fixes. The catalog check reads an isolated index snapshot. | Partial coverage. Snapshot check passed for 27 catalogs with unstaged edits and no staged files. Mixed staging remains **Not run**. |
-| 4 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | In a disposable clone with its own bare remote, set `pr.base` to `origin/release` and `pr.verify` to a short script in `repo-cli.json`. Stage a package file and run `pnpm pr:commit-push`. | `precommit` runs first, then the configured script. The commit is named after the package and the branch is pushed to the disposable remote. | **Not run** by hand. [Fixture tests](../../tools/dev-tools/pr/cli.test.ts) with stubbed Git and pnpm passed on 20 December 2026. |
-| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm exec dev-tools prepush test typecheck --base main --dry-run`. Repeat with a misspelled script name. | The preview lists `test:affected` and `typecheck:affected` without running them. The misspelled name is reported and nothing runs. | Passed locally on 20 December 2026. |
+| 1 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Add an unformatted TypeScript file, append a test marker to a generated catalog and run `pnpm pr:prepare` twice. Compare `git diff --cached` before and after. | Biome formats the file, the generator restores the catalog and the second run writes nothing. The index is unchanged. | Local fixture passed. One file formatted and one catalog refreshed. All 27 catalogs passed again on retry. |
+| 2 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Leave edits uncommitted and run `pnpm pr:prepare --require-clean`. | Preparation exits nonzero before verification or push and asks for a review and commit. | Local fixture passed with exit code 1. |
+| 3 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | With staged work and unrelated unstaged edits, run `pnpm precommit`. Inspect the staged diff and local edits. | Only staged files receive lint-staged fixes. The catalog check reads an isolated index snapshot. | Partial coverage. Snapshot check passed for 27 catalogs with unstaged edits and no staged files. Mixed staging remains **Not run**. |
+| 4 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | In a disposable clone with its own bare remote, set `pr.base` to `origin/release` and `pr.verify` to a short script in `repo-cli.json`. Stage a package file and run `pnpm pr:commit-push`. | `precommit` runs first, then the configured script. The commit is named after the package and the branch is pushed to the disposable remote. | **Not run** by hand. [Fixture tests](../../shared/dev-tools/pr/cli.test.ts) with stubbed Git and pnpm passed on 20 December 2026. |
+| 5 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm exec dev-tools prepush test typecheck --base main --dry-run`. Repeat with a misspelled script name. | The preview lists `test:affected` and `typecheck:affected` without running them. The misspelled name is reported and nothing runs. | Passed locally on 20 December 2026. |
 
 **Manual result:** **Not run**. Record the branch and exact commit, local toolchain or Actions run URL, tester/date, prerequisite availability, command exit codes and safe log evidence. Follow the [shared result rules](#before-you-start); record failures and blockers rather than marking unexecuted checks as passed. Browser, database, deployment and provider evidence remain separate.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | In a disposable checkout of the reviewed commit, run `pnpm check:quick` and then `pnpm check`. Compare `git status --short` before and after. | Quick checks run Biome, complexity and exports in parallel. The staged command uses the Git index and checks staged secrets. Use `pnpm check:project` for static checks and typechecking. Both commands report formatting issues without writing fixes. | **Not run** |
-| 2 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm verify` and `pnpm verify:affected` after an uncommitted edit to an existing shared workspace source file in the disposable checkout. Inspect the selected Turbo tasks and repeat with a newly added workspace. Restore the fixture edits afterward. | The default runs static and security checks. The shortcut runs quick checks. Both typecheck the root, then typecheck and test affected workspaces and dependents. Neither runs builds. If local or new files are omitted, record the selection as a failure and use full verification. | **Not run** |
-| 3 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm exec vitest run --project @shared/dev-tools tools/dev-tools/checks/check-verify.test.ts`. | Both modes preview their tasks, forward failures and stop at the first failed stage. The command starts from the beginning on retry, accepts `--fresh` and rejects unknown options. | Passed in a local fixture. |
-| 4 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | With a passing static baseline in the disposable checkout, temporarily add a failing assertion (`expect(1).toBe(2)`) inside an existing unit test. Run `pnpm verify:full`. Remove only the fixture assertion and rerun `pnpm verify:full`. | The first run stops at the failed test step with a nonzero exit and does not run later builds. The retry starts at step 1. Turbo may reuse valid cached tasks. | **Not run** |
-| 5 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm check:skills` in a terminal and `pnpm verify --fresh` with output redirected. Record the task view, phase names and exit status. Use `pnpm build:verify --dry=json` to inspect build dependencies. | The terminal shows Turbo's interactive task view. Redirected output streams logs. The legacy flag is accepted. Static checks, the dependency audit and the staged scan run in parallel. Verification ends after affected tests. The separate build preview shows both builds with shared prerequisites scheduled once. | **Local:** The interactive view listed both skill checks. The latest `pnpm verify` stopped at formatting issues in five UI and CLI files. The separate MyDevStudio run passed all 353 tests. |
-| 6 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm check:ci`, `pnpm check:secrets` and `pnpm check:strict`. Inspect the security and lint output. Do not stage real secrets. | `check:ci` runs full static checks and the high-severity dependency audit. `check:secrets` scans staged changes using Gitleaks. `check:strict` retains the separate warning-as-error Biome and Markdown lint contract. Nonzero exits remain visible. | **Not run** |
-| 7 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm audit:quality` and then `pnpm verify:full` after resolving any baseline failures. | The audit runs package lint, duplication, root and workspace depcheck and unused-dependency checks in parallel. Full verification checks types and runs tests across all workspaces once, builds production and Storybook, then starts the maintenance audit. | **Local:** All five checks started. Root depcheck reported unused dependencies and returned exit 255. `verify:full` is **Not run**. |
-| 8 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | On a disposable checkout with current catalogs, temporarily edit a generated workspace `CATALOG.md` by appending a harmless test marker. Run `pnpm check:catalogs`, `pnpm build`, and `pnpm check:catalogs` again. Then run `pnpm generate:catalogs` followed by `pnpm check:catalogs`. | Both pre-generation catalog checks fail without rewriting the stale file, and the production build does not regenerate it. Explicit generation restores the expected catalog, after which check mode passes. Restore the fixture checkout afterward. | **Not run** |
-| 9 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm build:affected` after a known workspace edit, `pnpm build:studio`, and `pnpm build:storybook`; compare `pnpm storybook:build`. | Affected builds select relevant tasks and dependencies; the Studio build targets MyDevStudio; both Storybook commands use the same static build path. Record selected tasks, output and any environment blockers. | **Not run** |
-| 10 | [PR changes](https://github.com/yusufyilmz/devhub-showcase/pull/235/files) | `/yusufyilmz/devhub-showcase/pull/235/files` | Run `pnpm checks exports`, `pnpm checks catalogs` and their root equivalents. Run `pnpm check:docs` and `pnpm check:links`. | CLI checks delegate to the canonical root scripts and propagate failures. Documentation formatting, Markdown lint and internal links pass without modifying files. | **Not run** |
-| 11 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Open the Actions run for a disposable draft PR containing these workflow changes. Inspect the jobs and PR comments. | Draft PRs run lint, typechecking and unit tests. The combined build, PR report, secret scan, browser and Verify jobs stay skipped. No deployment occurs. | **Not run** |
-| 12 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Mark the disposable PR ready for review (do not merge). Inspect the new run and its step logs. | Code quality runs `pnpm check:ci` and Unit tests runs `pnpm test`. The combined build runs `pnpm build:verify` and builds shared dependencies once. Secret Scan checks commit history separately. | **Not run** |
-| 13 | [PR health workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/pr-health.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/pr-health.yml` | On a same-repository PR, compare the run summary and comment. Rerun the workflow and check the comment again. | `pnpm check:health --pr` and `pnpm quality:audit --pr` cover distinct checks. One comment shows both sections and links to the checked commit. The rerun updates that comment. Findings and incomplete checks remain visible without failing the workflow. | **Not run** |
-| 14 | [PR checks](https://github.com/yusufyilmz/devhub-showcase/pull/235/checks) | `/yusufyilmz/devhub-showcase/pull/235/checks` | Inspect Verify, Code quality and Studio Playwright for the matching ready PR SHA. Compare a failed required job result with a successful one using an existing failed test run or a disposable PR fixture; do not trigger deployment. | Verify succeeds only when unit tests, production and Storybook all succeed. Code quality and Studio Playwright report separately under the unchanged deployment policy. No PR run deploys Studio. | **Not run** |
-| 15 | [CI workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/ci.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/ci.yml` | Run `actionlint` from the repository root with the reviewed workflow files and inspect deployment conditions in `.github/workflows/ci.yml` without dispatching a main-branch run. | Workflow syntax and expressions validate; deployment remains restricted to eligible main-branch runs after Verify and affected-app selection. No deployment or production smoke test is implied. | **Not run** |
-| 16 | [PR health workflow](https://github.com/yusufyilmz/devhub-showcase/actions/workflows/pr-health.yml) | `/yusufyilmz/devhub-showcase/actions/workflows/pr-health.yml` | Inspect an existing ready fork or Dependabot PR run. | The report appears in the run summary. The comment step is skipped and the checks run with read-only permissions. | **Not run** |
+| 1 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | In a disposable checkout of the reviewed commit, run `pnpm check:quick` and then `pnpm check`. Compare `git status --short` before and after. | Quick checks run Biome, complexity and exports in parallel. The staged command uses the Git index and checks staged secrets. Use `pnpm check:project` for static checks and typechecking. Both commands report formatting issues without writing fixes. | **Not run** |
+| 2 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm verify` and `pnpm verify:affected` after an uncommitted edit to an existing shared workspace source file in the disposable checkout. Inspect the selected Turbo tasks and repeat with a newly added workspace. Restore the fixture edits afterward. | The default runs static and security checks. The shortcut runs quick checks. Both typecheck the root, then typecheck and test affected workspaces and dependents. Neither runs builds. If local or new files are omitted, record the selection as a failure and use full verification. | **Not run** |
+| 3 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/checks/check-verify.test.ts`. | Both modes preview their tasks, forward failures and stop at the first failed stage. The command starts from the beginning on retry, accepts `--fresh` and rejects unknown options. | Passed in a local fixture. |
+| 4 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | With a passing static baseline in the disposable checkout, temporarily add a failing assertion (`expect(1).toBe(2)`) inside an existing unit test. Run `pnpm verify:full`. Remove only the fixture assertion and rerun `pnpm verify:full`. | The first run stops at the failed test step with a nonzero exit and does not run later builds. The retry starts at step 1. Turbo may reuse valid cached tasks. | **Not run** |
+| 5 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm check:skills` in a terminal and `pnpm verify --fresh` with output redirected. Record the task view, phase names and exit status. Use `pnpm build:verify --dry=json` to inspect build dependencies. | The terminal shows Turbo's interactive task view. Redirected output streams logs. The legacy flag is accepted. Static checks, the dependency audit and the staged scan run in parallel. Verification ends after affected tests. The separate build preview shows both builds with shared prerequisites scheduled once. | **Local:** The interactive view listed both skill checks. The latest `pnpm verify` stopped at formatting issues in five UI and CLI files. The separate MyDevStudio run passed all 353 tests. |
+| 6 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm check:ci`, `pnpm check:secrets` and `pnpm check:strict`. Inspect the security and lint output. Do not stage real secrets. | `check:ci` runs full static checks and the high-severity dependency audit. `check:secrets` scans staged changes using Gitleaks. `check:strict` retains the separate warning-as-error Biome and Markdown lint contract. Nonzero exits remain visible. | **Not run** |
+| 7 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm audit:quality` and then `pnpm verify:full` after resolving any baseline failures. | The audit runs package lint, duplication, root and workspace depcheck and unused-dependency checks in parallel. Full verification checks types and runs tests across all workspaces once, builds production and Storybook, then starts the maintenance audit. | **Local:** All five checks started. Root depcheck reported unused dependencies and returned exit 255. `verify:full` is **Not run**. |
+| 8 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | On a disposable checkout with current catalogs, temporarily edit a generated workspace `CATALOG.md` by appending a harmless test marker. Run `pnpm check:catalogs`, `pnpm build`, and `pnpm check:catalogs` again. Then run `pnpm generate:catalogs` followed by `pnpm check:catalogs`. | Both pre-generation catalog checks fail without rewriting the stale file, and the production build does not regenerate it. Explicit generation restores the expected catalog, after which check mode passes. Restore the fixture checkout afterward. | **Not run** |
+| 9 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm build:affected` after a known workspace edit, `pnpm build:studio`, and `pnpm build:storybook`; compare `pnpm storybook:build`. | Affected builds select relevant tasks and dependencies; the Studio build targets MyDevStudio; both Storybook commands use the same static build path. Record selected tasks, output and any environment blockers. | **Not run** |
+| 10 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm checks exports`, `pnpm checks catalogs` and their root equivalents. Run `pnpm check:docs` and `pnpm check:links`. | CLI checks delegate to the canonical root scripts and propagate failures. Documentation formatting, Markdown lint and internal links pass without modifying files. | **Not run** |
+| 11 | [CI workflow](https://github.com/yusufyilmz/mydevstudio/actions/workflows/ci.yml) | `/yusufyilmz/mydevstudio/actions/workflows/ci.yml` | Open the Actions run for a disposable draft PR containing these workflow changes. Inspect the jobs and PR comments. | Draft PRs run lint, typechecking and unit tests. The combined build, PR report, secret scan, browser and Verify jobs stay skipped. No deployment occurs. | **Not run** |
+| 12 | [CI workflow](https://github.com/yusufyilmz/mydevstudio/actions/workflows/ci.yml) | `/yusufyilmz/mydevstudio/actions/workflows/ci.yml` | Mark the disposable PR ready for review (do not merge). Inspect the new run and its step logs. | Code quality runs `pnpm check:ci` and Unit tests runs `pnpm test`. The combined build runs `pnpm build:verify` and builds shared dependencies once. Secret Scan checks commit history separately. | **Not run** |
+| 13 | [PR health workflow](https://github.com/yusufyilmz/mydevstudio/actions/workflows/pr-health.yml) | `/yusufyilmz/mydevstudio/actions/workflows/pr-health.yml` | On a same-repository PR, compare the run summary and comment. Rerun the workflow and check the comment again. | `pnpm check:health --pr` and `pnpm quality:audit --pr` cover distinct checks. One comment shows both sections and links to the checked commit. The rerun updates that comment. Findings and incomplete checks remain visible without failing the workflow. | **Not run** |
+| 14 | [PR checks](https://github.com/yusufyilmz/mydevstudio/pull/235/checks) | `/yusufyilmz/mydevstudio/pull/235/checks` | Inspect Verify, Code quality and Studio Playwright for the matching ready PR SHA. Compare a failed required job result with a successful one using an existing failed test run or a disposable PR fixture; do not trigger deployment. | Verify succeeds only when unit tests, production and Storybook all succeed. Code quality and Studio Playwright report separately under the unchanged deployment policy. No PR run deploys Studio. | **Not run** |
+| 15 | [CI workflow](https://github.com/yusufyilmz/mydevstudio/actions/workflows/ci.yml) | `/yusufyilmz/mydevstudio/actions/workflows/ci.yml` | Run `actionlint` from the repository root with the reviewed workflow files and inspect deployment conditions in `.github/workflows/ci.yml` without dispatching a main-branch run. | Workflow syntax and expressions validate; deployment remains restricted to eligible main-branch runs after Verify and affected-app selection. No deployment or production smoke test is implied. | **Not run** |
+| 16 | [PR health workflow](https://github.com/yusufyilmz/mydevstudio/actions/workflows/pr-health.yml) | `/yusufyilmz/mydevstudio/actions/workflows/pr-health.yml` | Inspect an existing ready fork or Dependabot PR run. | The report appears in the run summary. The comment step is skipped and the checks run with read-only permissions. | **Not run** |
 
 ### Related evidence and detail
 
 - [Command definitions](../../package.json) and [standard checks](../testing.md#standard-checks).
-- [Verification runner](../../tools/dev-tools/checks/check-verify.ts), [Turbo task graph](../../turbo.json) and [regression tests](../../tools/dev-tools/checks/check-verify.test.ts).
+- [Verification runner](../../shared/dev-tools/checks/check-verify.ts), [Turbo task graph](../../turbo.json) and [regression tests](../../shared/dev-tools/checks/check-verify.test.ts).
 - [CI / CD](../../.github/workflows/ci.yml), [PR health and quality](../../.github/workflows/pr-health.yml) and [deployment policy](../deployments.md).
 - [Testing and verification](../testing.md) and [catalog generation](#catalog-generation).
 
@@ -3371,7 +3400,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 Run `pnpm --filter storybook-app storybook` from the repository root. Use the Storybook fixtures with no account or external service required.
 
-`@shared/ui/button` provides the shared button and its named presets. Use `loading` for the pending label and spinner, `fullWidth` for the available width, and `colorScheme` with the default, outline, secondary or ghost variant. When a slotted action starts loading, the shared button renders a disabled pending control until the original child can be used again.
+`@mydevstudio/ui/button` provides the shared button and its named presets. Use `loading` for the pending label and spinner, `fullWidth` for the available width, and `colorScheme` with the default, outline, secondary or ghost variant. When a slotted action starts loading, the shared button renders a disabled pending control until the original child can be used again.
 
 | Story | Action | Expected result | Manual evidence |
 | --- | --- | --- | --- |
@@ -3386,7 +3415,7 @@ Run `pnpm --filter storybook-app storybook` from the repository root. Use the St
 
 **Shared environment validation**
 
-**Scope/status:** Both Next.js apps and shared consumers read settings from `@shared/env`. App entry points validate at load time. MyDevStudio requires Redis on Vercel Preview and Production. Fitness OS can run without Redis when its AI features are unused.
+**Scope/status:** Studio and shared consumers read settings from `@internal/config/env`. App entry points validate at load time. MyDevStudio requires Redis on Vercel Preview and Production. Fitness OS can run without Redis when its AI features are unused.
 
 **Prerequisites:** A local workspace or Vercel preview, and disposable provider credentials when testing configured integrations. Keep actual values in ignored environment files or the deployment settings.
 
@@ -3423,13 +3452,13 @@ Return to the [manual testing index](#index).
 
 ## shared-tooling
 
-**Shared CLI, test packages and workspace cleanup**
+**Shared CLI, npm packages and workspace cleanup**
 
-This section covers the [development commands](../../tools/dev-tools/README.md) and [shared test tools](../../tools/test/README.md), including cleanup of generated files.
+This section covers the [development commands](../../shared/dev-tools/README.md) and [shared test tools](../../packages/test/README.md), including cleanup of generated files.
 
 ### Prerequisites
 
-Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run commands at the repository root. Feature-specific tests remain colocated; shared fixtures and mocks live in `tools/test`. No account or service credentials are needed for tooling checks.
+Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run commands at the repository root. Feature-specific tests remain colocated; shared fixtures and mocks live in `packages/test`. No account or service credentials are needed for tooling checks.
 
 ### Steps
 
@@ -3439,10 +3468,12 @@ Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run 
 | 2 | [Storybook](http://localhost:6006) | `/` | Start Storybook and open a portfolio story that uses shared fixtures. | Shared frame, palette and fixture aliases resolve. | Not run |
 | 3 | [Local login](http://localhost:3001/login) | `/login` | Run pnpm test and pnpm check:exports; open login signed out. | Tests resolve relocated setup/mocks; exports are valid; normal login remains available. | Browser not run; see PR for command evidence |
 | 4 | [Local login](http://localhost:3001/login) | `/login` | Run pnpm exec turbo run build --dry=json and rerun pnpm dev:setup with an existing local file. | Build graph resolves CLI dependency without cycles; local configuration persists. | See PR for command evidence |
-| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/` (local CLI) | After a build and test run, add `--dry-run` to `pnpm clean`, `pnpm clean:artifacts`, `pnpm clean:cache` and `pnpm clean:all`. | Each lists only its own paths: builds, test output, caches, then all three. Nothing is deleted. | Previews on a checkout without a fresh build listed 2, 0, 25 and 27 paths. After a build: Not run |
-| 6 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/` (local CLI) | In a disposable checkout, stop dev servers and run `pnpm clean:all` twice. | The first run removes the listed artifacts and the second finds none. Dependencies, settings and screenshot baselines remain. | Passed in a temporary test fixture. Manual checkout cleanup not run. |
+| 5 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/` (local CLI) | After a build and test run, add `--dry-run` to `pnpm clean`, `pnpm clean:artifacts`, `pnpm clean:cache` and `pnpm clean:all`. | Each lists only its own paths: builds, test output, caches, then all three. Nothing is deleted. | Previews on a checkout without a fresh build listed 2, 0, 25 and 27 paths. After a build: Not run |
+| 6 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/` (local CLI) | In a disposable checkout, stop dev servers and run `pnpm clean:all` twice. | The first run removes the listed artifacts and the second finds none. Dependencies, settings and screenshot baselines remain. | Passed in a temporary test fixture. Manual checkout cleanup not run. |
+| 7 | [Package workflow](../../.github/workflows/publish.yml) | `/` (local CLI) | Run `pnpm test:publish` from the root. | The offline npm dry runs match the installed CLI and services archives by name, version and checksum. All three CLI commands and the helper exports work without tsdown. The TypeScript and Biome presets resolve, and the build helper loads when tsdown is installed. Services imports work with providers installed. Portable paths, including billing contracts, work without Stripe, Supabase or Next.js. The UI archive excludes app media and development fixtures. All component and stylesheet imports resolve in a fresh project. | Preset migration **Not run**. The local UI install passed with 238 exports. Services after the billing move and GitHub Actions are unverified. |
+| 8 | [CI reports](../../shared/dev-tools/README.md#ci-reports) | Local CLI | From a directory with Playwright results and PNG baselines, run `pnpm exec dev-tools ci playwright-summary "Browser" results.json` and `pnpm exec dev-tools ci visual-report results.json screenshots/`. Open `visual-report.html`. | The Markdown counts match the JSON. The HTML embeds the baselines and any differences. | Not run |
 
-Package and component generators use `tools/dev-tools/generators/config.ts`. CV generation uses `tools/dev-tools/generators/cv.ts`. Library configs import `@shared/typescript-config/tsdown`. Existing `@fixtures/*` aliases point to `tools/test/fixtures`. These tooling changes do not change owner, other-user or signed-out access policy; login-specific checks remain in the [local development guide](#local-development).
+Package and component generators use `shared/dev-tools/generators/config.ts`. CV generation uses `shared/dev-tools/mydevstudio/generators/cv.ts`. Library configs import `@mydevstudio/dev-tools/tsdown` and extend [shared TypeScript presets](../../shared/dev-tools/README.md#shared-presets). Import shared fixtures from `@internal/test/fixtures/*`. These tooling changes do not change owner, other-user or signed-out access policy; login-specific checks remain in the [local development guide](#local-development).
 
 ### Repository type and unit checks
 
@@ -3450,12 +3481,12 @@ Run `pnpm typecheck` to check the root test/tooling TypeScript project and then 
 
 Run `pnpm test` for the complete unit project. Tests use local fixtures and mocked services; this does not verify deployed integrations. The CV generator tests mock public profile reads and PDF output. They verify that default/named profile requests select the published CV surface, missing/private named CVs cannot fall back to another owner, the current template path is used, and existing output files are preserved.
 
-The [configured host](../../repo-cli.json) resolves the CV generator’s `@shared/lib` and `@shared/assistant` dependencies. The reusable `@shared/dev-tools` package has no workspace dependencies.
+The [configured host](../../repo-cli.json) resolves the CV generator’s `@internal/lib` and `@internal/assistant` dependencies. The reusable `@mydevstudio/dev-tools` package has no workspace dependencies.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 5 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` (repository context; CLI has no HTTP route) | Run `pnpm typecheck` followed by `pnpm test` from the repository root using the versions in [`.nvmrc`](../../.nvmrc) and [`package.json`](../../package.json). | Root and workspace type checks pass; the full unit suite runs without a removed-package startup error. | Not run manually; automated evidence below. |
-| 6 | [Repository](https://github.com/yusufyilmz/devhub-showcase) | `/yusufyilmz/devhub-showcase` | Run `pnpm exec vitest run --project @shared/dev-tools tools/dev-tools/generators/cv.test.ts`. | Published CV selection, missing/private CV rejection and existing-output protection pass using mocked fixtures. No database or real PDF file is written. | Not run manually; automated evidence below. |
+| 5 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` (repository context; CLI has no HTTP route) | Run `pnpm typecheck` followed by `pnpm test` from the repository root using the versions in [`.nvmrc`](../../.nvmrc) and [`package.json`](../../package.json). | Root and workspace type checks pass; the full unit suite runs without a removed-package startup error. | Not run manually; automated evidence below. |
+| 6 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/mydevstudio/generators/cv.test.ts`. | Published CV selection, missing/private CV rejection and existing-output protection pass using mocked fixtures. No database or real PDF file is written. | Not run manually; automated evidence below. |
 
 Browser, provider and deployed verification remain outside these local tooling checks. Do not run `pnpm cv:generate` against production records to reproduce the regression tests.
 
@@ -3469,8 +3500,8 @@ The title rewrite command scans stories across the workspace. Use the repository
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [CLI usage](../../tools/dev-tools/README.md#storybook-titles) | Local CLI | From the root, run `pnpm storybook:tools rewrite-titles --dry-run`. | The summary includes stories under apps, packages, and tools. Files remain unchanged. | Local dry run checked 524 CSF files. |
-| 2 | [CLI usage](../../tools/dev-tools/README.md#storybook-titles) | Local CLI | In a disposable checkout, add a `.stories.jsx` file under `packages/` and a `.stories.js` file under `tools/` with old titles. Run `pnpm storybook:tools rewrite-titles --cwd /absolute/path/to/a/workspace/package`. | Both titles follow their paths. Stories in generated folders are skipped. | Not run manually. Covered by the CLI regression test. |
+| 1 | [CLI usage](../../shared/dev-tools/README.md#storybook-titles) | Local CLI | From the root, run `pnpm storybook:tools rewrite-titles --dry-run`. | The summary includes stories under apps, packages, and tools. Files remain unchanged. | Local dry run checked 524 CSF files. |
+| 2 | [CLI usage](../../shared/dev-tools/README.md#storybook-titles) | Local CLI | In a disposable checkout, add a `.stories.jsx` file under `packages/` and a `.stories.js` file under `shared/` with old titles. Run `pnpm storybook:tools rewrite-titles --cwd /absolute/path/to/a/workspace/package`. | Both titles follow their paths. Stories in generated folders are skipped. | Not run manually. Covered by the CLI regression test. |
 
 ---
 
@@ -3544,7 +3575,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 ## shared-ui-inventory
 
-Use the [shared UI component catalog](../../packages/ui/CATALOG.md#component-index) to find current exports, source files and Storybook examples. Use the [review plan](#shared-ui-review-plan) to choose a review batch and the [manual review notes](#shared-ui-styles) for interaction steps and recorded results. The [built-in sections guide](#built-in-sections) covers section renderers.
+Use the [shared UI component catalog](../../shared/ui/CATALOG.md#component-index) to find current exports, source files and Storybook examples. Use the [review plan](#shared-ui-review-plan) to choose a review batch and the [manual review notes](#shared-ui-styles) for interaction steps and recorded results. The [built-in sections guide](#built-in-sections) covers section renderers.
 
 ---
 
@@ -3562,7 +3593,7 @@ Use this plan to continue the component polish already underway. The [review inv
 
 ### 2. Review the component and its callers
 
-1. Read the component, styles, public exports, stories, and representative callers. Use the [UI catalog](../../packages/ui/CATALOG.md) and [package exports](../../packages/ui/package.json) to find primitives and parts that the inventory groups on one row.
+1. Read the component, styles, public exports, stories, and representative callers. Use the [UI catalog](../../shared/ui/CATALOG.md) and [package exports](../../shared/ui/package.json) to find primitives and parts that the inventory groups on one row.
 2. Use the closest Once UI reference. Start with the [component overview](https://docs.once-ui.com/components/overview), [foundations](https://docs.once-ui.com/basics), [modules](https://docs.once-ui.com/modules), or [blocks](https://docs.once-ui.com/blocks/quickStart). Record the specific example that informed the review.
 3. If a component has no dedicated story, find a composition that renders it and record the story and how to exercise the component. Add a focused story when the existing examples cannot expose a relevant state.
 
@@ -4119,8 +4150,8 @@ On November 6, 2026, the production app and Storybook built locally. The Tooltip
 ### Related evidence and detail
 
 - [Homepage browser checks](../../apps/my-dev-studio/uitests/e2e/home/home.spec.ts)
-- [Tooltip keyboard test](../../packages/ui/src/overlays/tooltip/Tooltip.test.tsx)
-- [packages/ui/src/cards/card/Card.stories.tsx](../../packages/ui/src/cards/card/Card.stories.tsx)
+- [Tooltip keyboard test](../../shared/ui/src/overlays/tooltip/Tooltip.test.tsx)
+- [shared/ui/src/cards/card/Card.stories.tsx](../../shared/ui/src/cards/card/Card.stories.tsx)
 - [e2e/portfolio/section-library.spec.ts](../../apps/my-dev-studio/uitests/e2e/portfolio/section-library.spec.ts)
 
 Return to the [manual testing index](#index).
@@ -4129,7 +4160,7 @@ Return to the [manual testing index](#index).
 
 ## ui-component-families
 
-Run `pnpm storybook` with local fixtures. Use [the catalog](../../packages/ui/CATALOG.md#component-index) to check the family imports and the Sections group at 390px and 1440px.
+Run `pnpm storybook` with local fixtures. Use [the catalog](../../shared/ui/CATALOG.md#component-index) to check the family imports and the Sections group at 390px and 1440px.
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4140,7 +4171,7 @@ Run `pnpm storybook` with local fixtures. Use [the catalog](../../packages/ui/CA
 
 ## Shared foundation and component styles
 
-Start the [combined Storybook preview](../../packages/ui/docs/storybook.md#story-structure). Check the current stories at 390px and 1440px with Light, Dark and Copper selected.
+Start the [combined Storybook preview](../../shared/ui/docs/storybook.md#story-structure). Check the current stories at 390px and 1440px with Light, Dark and Copper selected.
 
 | Open | Action | Expected | Actual |
 | --- | --- | --- | --- |
@@ -4160,7 +4191,7 @@ Start the [combined Storybook preview](../../packages/ui/docs/storybook.md#story
 
 For [shared UI integration](../conventions.md#loading-shared-ui), review the [button](http://localhost:6006/?path=/story/ui-actions-button--default). Check both themes and keyboard focus. In fixture-backed Studio, open [managed portfolios](http://localhost:3100/studio/portfolios), dismiss creation with Escape and check focus returns. At maximum font size, the compact profile trigger should stay 40px wide. Check former manager access after transfer using the [publication checklist](../dev-studio/publication.md). Record browser results on UIV2-039.
 
-Run `pnpm storybook` with the local fixtures. Use Platform Light and Comfortable density for the dimensions below. Compare to the [browser expectations](../../packages/ui/tools/compare-design-library.mjs) and [family register](../../packages/ui/docs/figma/ui-migration-register.csv). Repeat at 375px, 768px and 1440px with Platform Dark, Copper and Sand, including reduced motion. The December 12 checks used local Chromium on port 6016 for the effect variables and other pilot checks and a static Storybook build on port 6023 for Background, Feedback and Navigation. Links use the default port.
+Run `pnpm storybook` with the local fixtures. Use Platform Light and Comfortable density for the dimensions below. Compare to the [browser expectations](../../shared/ui/tools/compare-design-library.mjs) and [family register](../../shared/ui/docs/figma/ui-migration-register.csv). Repeat at 375px, 768px and 1440px with Platform Dark, Copper and Sand, including reduced motion. The December 12 checks used local Chromium on port 6016 for the effect variables and other pilot checks and a static Storybook build on port 6023 for Background, Feedback and Navigation. Links use the default port.
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4169,11 +4200,11 @@ Run `pnpm storybook` with the local fixtures. Use Platform Light and Comfortable
 | 3 | [Card](http://localhost:6006/?path=/story/ui-cards-card--motion-presets) | `/?path=/story/ui-cards-card--motion-presets` | Inspect Float and Pulse at 75% of each cycle. Enable reduced motion. | −12px and 0.55 opacity at 1.5s. No looping under reduced motion. | Passed. Full effect matrix **Not run**. |
 | 4 | [Tabs](http://localhost:6006/?path=/story/ui-navigation-tabs--line-variant) | `/?path=/story/ui-navigation-tabs--line-variant` | Use Right Arrow twice, then tap Security. Try Down Arrow and Home on Vertical Line. Check [content layouts](http://localhost:6006/?path=/story/ui-navigation-tabs--content-tabs-all-variants). | Selection follows focus and skips Billing. The line transition lasts 150ms at base speed. Narrow content fits 327px. | Keyboard, touch and narrow layout passed. Full visual sign-off **Not run**. |
 | 5 | [Media](http://localhost:6006/?path=/story/ui-displays-media--cover) | `/?path=/story/ui-displays-media--cover` | At 360px component width inspect the inset and hover. Repeat with reduced motion. | 328px crop at 16px inset, 106% scale over 200ms with ease-out and no zoom with reduced motion. | Passed for geometry and hover. Atlas lettering differs. |
-| 6 | [Cover](http://localhost:6006/?path=/story/ui-displays-cover--mobile) | `/?path=/story/ui-displays-cover--mobile` | Compare Mobile, Tablet and Without Cover. Use Change cover in Interaction, then open Visitor. | Widths 375, 768 and 992px yield heights 374, 462 and 438px. The owner action fires once and stays hidden from visitors. | All six role and viewport sizes and the owner action passed. Initials replace the avatar fixture. |
+| 6 | [Mobile owner](http://localhost:6006/?path=/story/ui-displays-cover--mobile) and [Mobile Visitor](http://localhost:6006/?path=/story/ui-displays-cover--mobile-visitor) | `/?path=/story/ui-displays-cover--mobile` and `/?path=/story/ui-displays-cover--mobile-visitor` | Compare both at 320 and 375px. Tap Change cover or Add friend. Repeat with the regular Visitor story. Check the six [reference frames](../../shared/ui/tools/design-library.md#match-the-story-to-the-reference) separately. | No horizontal scroll or clipped action. Parent widths of 375, 768 and 992px yield heights of 374, 462 and 438px. Visitors never see Change cover. | 20 December Chromium passed all six frames and 60 phone checks across five widths and four appearances. Initials replace the avatar fixture. |
 | 7 | [Table tabs](http://localhost:6006/?path=/story/ui-collections-data-table--interaction) | `/?path=/story/ui-collections-data-table--interaction` | From Outline press Right Arrow, Home, select a row and change page. | The selected tab controls the named panel. Selection and paging work after returning. | Passed. Five invalid panel warnings cleared. |
 | 8 | [Language selector](http://localhost:6006/?path=/story/ui-navigation-language-selector--compact) | `/?path=/story/ui-navigation-language-selector--compact` | Inspect the accessible name, press Enter, select a language and check focus. | The name includes the visible code once. The trigger is 36px tall and regains focus. | Passed for compact controlled and uncontrolled cases. |
 | 9 | [Resizable](http://localhost:6006/?path=/story/ui-layout-resizable--horizontal) | `/?path=/story/ui-layout-resizable--horizontal` | Inspect the rail and grip. In Keyboard Resize tab to the separator and press Right Arrow. | 1px rail, 18px grip with shadow/xs. Focus is visible and the split changes. | Grip geometry, shadow and keyboard change passed in Chromium. |
-| 10 | [Account](http://localhost:6006/?path=/story/ui-navigation-sidebar--nav-user-open) and [team](http://localhost:6006/?path=/story/ui-navigation-sidebar--team-switcher-open) | `/?path=/story/ui-navigation-sidebar--nav-user-open` and `/?path=/story/ui-navigation-sidebar--team-switcher-open` | Inspect the open menus at default elevation. Dismiss and check focus. | Both menus use shadow/xl with 8px vertical offset and 16px blur. | Computed shadows passed. Both open samples reported hidden focus warnings. Manual focus review **Not run**. |
+| 10 | [Account](http://localhost:6006/?path=/story/ui-navigation-sidebar--nav-user-open) and [team](http://localhost:6006/?path=/story/ui-navigation-sidebar--team-switcher-open) | [Account keyboard actions](http://localhost:6006/?path=/story/ui-navigation-sidebar--nav-user-keyboard-actions) and [team keyboard actions](http://localhost:6006/?path=/story/ui-navigation-sidebar--team-switcher-keyboard-actions) | Tab to the trigger and press Enter. Try Tab, Shift+Tab, End, Home and Escape. Reopen and select the last item. Repeat by touch. | Focus stays in the visible menu, Escape restores the trigger and selection runs once. Both menus use shadow/xl with 8px vertical offset and 16px blur. | 20 December Chromium passed keyboard, touch and shadow checks. Both open stories still report `aria-hidden-focus` on the hidden background. Screen reader testing **Not run**. |
 | 11 | [Scoped tokens](http://localhost:6006/?path=/story/ui-theme-theme-scope--scoped-tokens) | `/?path=/story/ui-theme-theme-scope--scoped-tokens` | Compare the four pairs in Light and Dark on desktop and at 375px. | Utility and CSS copies have matching shadow, type size and radius in each pair. None removes elevation. | Passed. The compiled matrix matched 96 shadow, 120 radius and 324 text cases. |
 | 11a | [Shadow contrast](http://localhost:6006/?path=/story/ui-theme-theme-scope--shadow-contrast) | `/?path=/story/ui-theme-theme-scope--shadow-contrast` | Switch between None, Soft, Medium and Strong at desktop and 375px. Compare each utility with its CSS variable. Switch brands. | Pairs match. In Light, Soft uses 6% for xs, 7.5% for sm and 12% for lg. In Dark, these become 25%, 31.25% and 50%. The xs blur is 1px and sm is 3px. None removes elevation in both modes. | Chromium verified all four strengths and the Soft values in both modes. Manual brand and 375px checks **Not run** for the updated shadows. |
 | 11b | [Icon playground](http://localhost:6006/?path=/story/ui-icons--provider-settings) and [color roles](http://localhost:6006/?path=/story/ui-icons--theme-defaults) | `/?path=/story/ui-icons--provider-settings` | Change icon color, size, stroke width and scaling in the toolbar. Override them in Controls and reset. Compare Light and Dark. | The playground follows the toolbar after reset. Every icon matches its label. Status and button colors stay intact. | Chromium verified all four roles and button and status colors in both modes. Verified Primary, 48px, fixed 1.5px strokes after reload and after resetting a 32px override. |
@@ -4207,11 +4238,11 @@ The pilot runner passed 119 stories without accessibility warnings. The wider De
 
 ## mydevstudio-shared-ui-migration
 
-MyDevStudio uses `@shared/ui` for shared controls and the foundation and `@shared/pageforge` for the portfolio and site editors.
+MyDevStudio uses `@mydevstudio/ui` for shared controls and the foundation and `@internal/pageforge` for the portfolio and site editors.
 
 Use the [local Studio browser fixtures](#before-you-start) with a fictional signed-in owner. Use an administrator fixture for Trello. Start the current Storybook for shared components. Run the checks at desktop and phone widths, then repeat in light, dark and Sand.
 
-Studio and shared UI typechecks passed. The focused run passed 26 tests. The current and combined Storybooks built. Local browser verification was blocked by the environment's port permissions. The broader verification stopped at the checkout's existing missing `@shared/ui/motion-presence` export target.
+Studio and shared UI typechecks passed. The focused run passed 26 tests. The current and combined Storybooks built. Local browser verification was blocked by the environment's port permissions. The broader verification stopped at the checkout's existing missing `@mydevstudio/ui/motion-presence` export target.
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4232,7 +4263,7 @@ Studio and shared UI typechecks passed. The focused run passed 26 tests. The cur
 
 Run `pnpm storybook` on port 6006. Open [Card](http://localhost:6006/?path=/story/ui-cards-card--default) and [Button](http://localhost:6006/?path=/story/ui-actions-button--default). Choose Sand, Dark and Compact. Check that the selected settings persist between stories. Manual result **Not run**.
 
-For the mixed migration fixtures in steps 5–7, use the combined build or run `STORYBOOK_SCOPE=combined pnpm --filter storybook-app exec storybook dev -p 6008`. Use the built-in fictional data. No app account is needed. See the [category QA and Code Connect guide](../../packages/ui/docs/storybook.md).
+For the mixed migration fixtures in steps 5–7, use the combined build or run `STORYBOOK_SCOPE=combined pnpm --filter storybook-app exec storybook dev -p 6008`. Use the built-in fictional data. No app account is needed. See the [category QA and Code Connect guide](../../shared/ui/docs/storybook.md).
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4607,7 +4638,7 @@ Use Node from `.nvmrc` and run `pnpm storybook` from the repository root. Start 
 | [Open dropdown](http://localhost:6006/?path=/story/ui-overlays-dropdown-menu--open) and [open popover](http://localhost:6006/?path=/story/ui-overlays-popover--open) | Compare the open menu, tooltip, hover card, dialog, lightbox, and social activity panels. Use Escape and reopen by keyboard where applicable. | Panels inherit the story theme, elevation stays visible, and supported keyboard interactions work. | Shortcuts and hover playback not run in the browser. |
 | [ChatBubble matrix](http://localhost:6006/?path=/story/ui-chat-chat-bubble--variant-matrix), [Alert variants](http://localhost:6006/?path=/story/ui-feedback-alert--variants), and [Resizable keyboard](http://localhost:6006/?path=/story/ui-layout-resizable--keyboard-resize) | Compare all bubble sizes and directions, both alert variants, and both resize orientations and splits. | Text wraps inside the bubble, alert icons use their variant colors, and arrows resize the focused panel separator. | Figma masters inspected. Storybook browser comparison not run. |
 
-Run `pnpm check:ui-effects` to compare declarations against the dated Figma snapshot and the [saved component baseline](../../tools/configs/ui-effects/component-baseline.json). Use the allowlist to see documented differences. This source scan cannot establish visual or motion parity.
+Run `pnpm check:ui-effects` to compare declarations against the dated Figma snapshot and the [saved component baseline](../../shared/dev-tools/mydevstudio/configs/ui-effects/component-baseline.json). Use the allowlist to see documented differences. This source scan cannot establish visual or motion parity.
 
 Return to the [manual testing index](#index).
 
@@ -4666,7 +4697,7 @@ Return to the [manual testing index](#index).
 
 ## ui-cards
 
-Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:6006/?path=/story/ui-cards-card--default) and the [MetricCard stories](http://localhost:6006/?path=/story/ui-cards-metric-card--up) and the [ContentItem stories](http://localhost:6006/?path=/story/ui-cards-card-card-content--stacked) listed in the [Cards catalog](../../packages/ui/CATALOG.md#cards). Compare each Card treatment in Light and Dark with the Figma Card master. Check that the Glass treatment remains readable over a patterned background. In MetricCard, confirm the chart is absent in Compact and that the trend colour matches up, down and flat. In ContentItem, confirm Row places the leading visual beside the content and that Actions remain reachable with the keyboard. Status: **Not run** by hand.
+Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:6006/?path=/story/ui-cards-card--default) and the [MetricCard stories](http://localhost:6006/?path=/story/ui-cards-metric-card--up) and the [ContentItem stories](http://localhost:6006/?path=/story/ui-cards-card-card-content--stacked) listed in the [Cards catalog](../../shared/ui/CATALOG.md#cards). Compare each Card treatment in Light and Dark with the Figma Card master. Check that the Glass treatment remains readable over a patterned background. In MetricCard, confirm the chart is absent in Compact and that the trend colour matches up, down and flat. In ContentItem, confirm Row places the leading visual beside the content and that Actions remain reachable with the keyboard. Status: **Not run** by hand.
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4697,9 +4728,9 @@ Return to the [manual testing index](#index).
 
 ## ui-displays
 
-Start Storybook with `pnpm storybook` and open the [Displays catalog](../../packages/ui/CATALOG.md#display--media). Open the default stories for [DataTable](http://localhost:6006/?path=/story/ui-collections-data-table--default), [Carousel](http://localhost:6006/?path=/story/ui-collections-carousel--default) and [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) with `globals=theme:platform;brand:default`. Compare Light and Dark at 343 px and 1120 px. In DataTable, select a row by passing its id and confirm the selected state is visible in both modes. Clear the data and confirm the empty message spans every column. In Carousel, move with the Previous and Next buttons and the arrow keys, and confirm the position text follows. Turn on reduced motion and confirm the slide change is immediate. In Gallery, check that the mosaic feature item spans two columns on wide screens and that a linked GalleryItem can be reached with Tab and shows the focus ring. In Code, CodeBlock and InlineCode, scroll a long line sideways in CodeBlock and confirm it can be focused with the keyboard. Other manual checks are pending.
+Start Storybook with `pnpm storybook` and open the [Displays catalog](../../shared/ui/CATALOG.md#display--media). Open the default stories for [DataTable](http://localhost:6006/?path=/story/ui-collections-data-table--default), [Carousel](http://localhost:6006/?path=/story/ui-collections-carousel--default) and [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) with `globals=theme:platform;brand:default`. Compare Light and Dark at 343 px and 1120 px. In DataTable, select a row by passing its id and confirm the selected state is visible in both modes. Clear the data and confirm the empty message spans every column. In Carousel, move with the Previous and Next buttons and the arrow keys, and confirm the position text follows. Turn on reduced motion and confirm the slide change is immediate. In Gallery, check that the mosaic feature item spans two columns on wide screens and that a linked GalleryItem can be reached with Tab and shows the focus ring. In Code, CodeBlock and InlineCode, scroll a long line sideways in CodeBlock and confirm it can be focused with the keyboard. Other manual checks are pending.
 
-Start Storybook with `pnpm storybook`. Open each story from the [Displays catalog](../../packages/ui/CATALOG.md#display--media).
+Start Storybook with `pnpm storybook`. Open each story from the [Displays catalog](../../shared/ui/CATALOG.md#display--media).
 
 | Open | Do | Expected | Manual result |
 | --- | --- | --- | --- |
@@ -4719,7 +4750,7 @@ Start Storybook with `pnpm storybook`. Open each story from the [Displays catalo
 | [Timeline](http://localhost:6006/?path=/story/ui-collections-timeline--default) | Compare the Default and Narrow stories. | The current event has a primary marker, the others a muted one, and a line joins them. | Not run |
 | [TimelineItem](http://localhost:6006/?path=/story/ui-collections-timeline--timeline-item-current) | Compare Current and Past. | Only Current uses the primary marker. | Not run |
 
-Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../packages/ui/CATALOG.md#display--media) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it.
+Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../shared/ui/CATALOG.md#display--media) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it.
 
 | Open | Do | Expected | Manual result |
 | --- | --- | --- | --- |
@@ -4761,7 +4792,7 @@ Return to the [manual testing index](#index).
 
 ## ui-feedback
 
-Start Storybook with `pnpm storybook`. Open the [Feedback catalog](../../packages/ui/CATALOG.md#feedback) and the Actions catalog entries for Button and IconButton.
+Start Storybook with `pnpm storybook`. Open the [Feedback catalog](../../shared/ui/CATALOG.md#feedback) and the Actions catalog entries for Button and IconButton.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4791,7 +4822,7 @@ Return to the [manual testing index](#index).
 
 ## ui-forms
 
-Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-forms-text-field--default), [Textarea](http://localhost:6006/?path=/story/ui-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-forms-radio-group--default) and [RadioButton](http://localhost:6006/?path=/story/ui-forms-radio-group--radio-button-default). Use the [Forms catalog](../../packages/ui/CATALOG.md#forms) for the Figma links.
+Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-forms-text-field--default), [Textarea](http://localhost:6006/?path=/story/ui-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-forms-radio-group--default) and [RadioButton](http://localhost:6006/?path=/story/ui-forms-radio-group--radio-button-default). Use the [Forms catalog](../../shared/ui/CATALOG.md#forms) for the Figma links.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4804,7 +4835,7 @@ Start Storybook with `pnpm storybook`. Open the default stories for [Label](http
 
 **Not run.** Manual checks for these components have not been performed. Automated checks cover behaviour; compare the stories with the Figma PNGs before marking the batch complete.
 
-Start Storybook with `pnpm storybook` and compare the stories in the [Forms catalog](../../packages/ui/CATALOG.md#forms) in Light and Dark, at 343 px and 1120 px. Use the keyboard only for the first pass.
+Start Storybook with `pnpm storybook` and compare the stories in the [Forms catalog](../../shared/ui/CATALOG.md#forms) in Light and Dark, at 343 px and 1120 px. Use the keyboard only for the first pass.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4818,7 +4849,7 @@ Start Storybook with `pnpm storybook` and compare the stories in the [Forms cata
 | [SettingsRow](http://localhost:6006/?path=/story/ui-forms-settings-row--interaction&globals=theme:platform;brand:default) | Tab to the switch and press Space. | The switch changes state and keeps its title as its name. |
 | [Calendar](http://localhost:6006/?path=/story/ui-forms-calendar--interaction&globals=theme:platform;brand:default) | Press Next month, then Tab to a day and press Enter. | The month changes and the chosen day is selected. |
 
-Manual result **Not run**. Automated behaviour tests live beside each component under `packages/ui/src/forms`.
+Manual result **Not run**. Automated behaviour tests live beside each component under `shared/ui/src/forms`.
 
 ### Calendar picker and schedule
 
@@ -4849,6 +4880,21 @@ Return to the [manual testing index](#index).
 
 ## ui-interaction-and-theme-review
 
+### Winter and Royal Indigo
+
+Start `pnpm storybook` on port 6006. No account is needed. Use 375, 768 and 1440 px widths. These checks cover local previews only. Test app persistence separately under [Appearance](#appearance).
+
+| Step | Story and route | Action | Expected | Local Chromium result, 20 December 2026 |
+| --- | --- | --- | --- | --- |
+| 1 | [Interface themes](http://localhost:6006/?path=/story/ui-theme-theme-scope--interface-themes) · `/?path=/story/ui-theme-theme-scope--interface-themes` | Compare Winter and Royal Indigo in Light and Dark. In DevTools, set `data-brand` on one sample to `violet`, then `copper`, then remove it. | Only primary, primary foreground and ring may change. The neighboring sample stays unchanged. Removing the brand restores [the theme colors](../../DESIGN.md#shared-interface-themes-in-figma). | All 236 default color checks matched. Both brands and reset passed in all four samples. |
+| 2 | [Wide Light](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-dialog--wide-light) and [Compact Dark](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-dialog--compact-dark) | Open **Theme**, select **Winter**, use **Reset appearance**, repeat for **Royal Indigo** and press Escape. | The dialog follows the selection, reset restores the starting palette and Escape returns focus to **Open appearance**. | Passed at five widths including 358px. Both layouts fit at 200% zoom. |
+| 3 | [Button keyboard](http://localhost:6006/?path=/story/ui-actions-button--keyboard) and [Tag](http://localhost:6006/?path=/story/ui-feedback-tag--selectable) | Tab to **Save changes** and press Enter. Tab between **Design** and **Remove Design**. | Each action shows its own outline. Enter triggers Save. | Passed. The two Tag stops are visibly distinct. |
+| 4 | [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [invalid](http://localhost:6006/?path=/story/ui-forms-input--invalid) and [Button appearances](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-appearances) | Check the idle and invalid field edges and hover and press the primary Aurora button in Royal Indigo Light. | The edge contrasts with both adjacent surfaces. The gradient leaves the label readable. | Minimum idle edge contrast in the two new themes was 3.79:1. Aurora reached 4.91:1 under the label on hover and press. |
+| 5 | [Toast](http://localhost:6006/?path=/story/ui-feedback-toast--types), [Banner](http://localhost:6006/?path=/story/ui-feedback-banner--tones) and [status dots](http://localhost:6006/?path=/story/ui-feedback-status-indicator--colours) | Compare info and success with the status colors in each mode. At 375px inspect text, icons and page width. | Text remains readable, icons contrast with their tiles and messages fit. | Toast fit at 375px. Banner and Toast icons measured at least 3.8:1 in the two new themes. |
+| 6 | [Collection tabs](http://localhost:6006/?path=/story/ui-collections-item-collections--tabs), [Carousel](http://localhost:6006/?path=/story/ui-collections-carousel--default) and [Chip](http://localhost:6006/?path=/story/ui-feedback-chip--selection) | At 375px read all three tab titles and check the slide and filter buttons with touch and keyboard. | Long labels wrap. Indicators and filter actions have a target of at least 24 × 24 px. | All captions fit. The smallest measured target was 24 × 24 px. |
+
+### Other interactions
+
 Start Storybook with `pnpm storybook`. Use the Platform palette in Light and Dark at desktop width and 390 px. Use the Copper story for the alternate theme and the Motion toolbar or the OS setting for reduced motion. The specimens come from the [Figma interaction and theme review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2672-6097).
 
 | Step | Story and route | Action | Expected | Manual result |
@@ -4862,7 +4908,7 @@ Start Storybook with `pnpm storybook`. Use the Platform palette in Light and Dar
 
 ## ui-overlays
 
-Start Storybook with `pnpm storybook`. Open each default story from the [Overlays catalog](../../packages/ui/CATALOG.md#overlays). Use the keyboard only first: Tab to the trigger, press Enter or Space, then Escape. Repeat each with the mouse. Check Light and Dark in the toolbar, and check a narrow viewport for Drawer, Sheet and AlertDialog.
+Start Storybook with `pnpm storybook`. Open each default story from the [Overlays catalog](../../shared/ui/CATALOG.md#overlays). Use the keyboard only first: Tab to the trigger, press Enter or Space, then Escape. Repeat each with the mouse. Check Light and Dark in the toolbar, and check a narrow viewport for Drawer, Sheet and AlertDialog.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4896,12 +4942,13 @@ Return to the [manual testing index](#index).
 
 ## ui-chat
 
-The December 12 review confirmed 22 React associations to `packages/ui` and 321 local previews. The changes were unpublished. Verify remote Storybook links and the Dev Mode slots for `AssistantFeedback`, `AssistantProposal` and `PublishedSources`.
+The December 12 review confirmed 22 React associations to `shared/ui` and 321 local previews. The changes were unpublished. Verify remote Storybook links and the Dev Mode slots for `AssistantFeedback`, `AssistantProposal` and `PublishedSources`.
 
-Run `pnpm storybook` with the fictional [Chat fixtures](../../packages/ui/CATALOG.md#chat). No account or provider is needed. Use the platform brand. Results below are from local Chromium on December 12, 2026. [Studio chat](#studio-chat) uses the shared chat screen and needs a separate app test.
+Run `pnpm storybook` with the fictional [Chat fixtures](../../shared/ui/CATALOG.md#chat). No account or provider is needed. Use the platform brand. Results below are from local Chromium on December 12, 2026. [Studio chat](#studio-chat) uses the shared chat screen and needs a separate app test.
 
 | Story and action | Expected | Result |
 | --- | --- | --- |
+| In [Cancellation](http://127.0.0.1:6006/?path=/story/ui-chat-chat-input--cancellation), type a draft and press Enter. Activate Stop generating by keyboard. Repeat with a click and a tap. | Stopping sends no second request. The input becomes editable and the button returns to Send message. | Passed all three inputs in local Chromium on December 20, 2026. |
 | Open [Portfolio Conversation Compact](http://127.0.0.1:6006/?path=/story/ui-chat-chat-window--portfolio-conversation-compact) in Platform Light and Aqua Dark. At 320px, focus the conversation and press End. | Both speakers use brand-tinted bubbles. The conversation has 8px of top padding, a 6px gap above the composer and a single transparent note 8px below it. The last bubble fits at the standard phone width and is fully visible at the scroll end on narrower screens. | Passed in local Storybook on December 13, 2026. |
 | Reload [Chat Window](http://127.0.0.1:6006/?path=/story/ui-chat-chat-window--default), then open [Reduced Motion](http://127.0.0.1:6006/?path=/story/ui-chat-chat-window--reduced-motion). | The welcome sparkle twinkles once with no tile behind it. In Reduced Motion it appears immediately. | Verified the transparent icon, one 750ms twinkle and no animation in Reduced Motion in local Storybook on December 13, 2026. |
 | Start `pnpm storybook` and open [Studio Chat Empty](http://127.0.0.1:6006/?path=/story/assistant-src-studio-ui-studiochat--welcome). Resize to phone width. | The welcome title remains a level-one heading and the second line uses SectionHeading’s theme gradient. | Verified the gradient and heading on desktop and at 354px in local Storybook on December 13, 2026. |
@@ -4923,6 +4970,7 @@ Start Storybook with `pnpm storybook`.
 
 | Open | Do | Expected |
 | --- | --- | --- |
+| [Long title](http://localhost:6006/?path=/story/ui-socials-activity--long-title) and [loading list](http://localhost:6006/?path=/story/ui-socials-activity--loading-list) | At 320 and 375 px check the long filename, unread marker and loading rows. | The title wraps within its row and the list fits without sideways scrolling. Passed in local Chromium on December 20, 2026. |
 | [ActivityItem](http://localhost:6006/?path=/story/ui-socials-activity--variants&globals=theme:platform;brand:default) | Compare Unread and Read rows. Tab to an unread row and press Enter in Interaction. | Unread rows have a tint, a dot and a screen-reader "Unread" label; read rows have neither. Focus shows a ring and Enter triggers the click. |
 | [ActivityItemLoading](http://localhost:6006/?path=/story/ui-socials-activity--loading-list&globals=theme:platform;brand:default) | Open Loading List. Turn on the device's reduced motion and reload. | Three rows of grey placeholders keep the row size. They pulse normally and stay still with reduced motion. |
 | [CommentComposer](http://localhost:6006/?path=/story/ui-socials-comment-comments--composer-interaction&globals=theme:platform;brand:default) | Tab to the field, type text, then press Enter. Open Composer Submitting and Composer With Error. | The post button stays disabled while the field is blank. Enter posts and clears the field. Submitting blocks input and says "Posting comment" to screen readers. The error shows under the field and is linked to it. |
@@ -4950,7 +4998,7 @@ Return to the [manual testing index](#index).
 
 ## ui-editors
 
-Start Storybook with `pnpm storybook`. Use the default Platform theme and compare the [Figma Editors and Customizers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20899) with the [UI Editors catalog](../../packages/ui/CATALOG.md#editors) in light, dark and phone-width views.
+Start Storybook with `pnpm storybook`. Use the default Platform theme and compare the [Figma Editors and Customizers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1155-20899) with the [UI Editors catalog](../../shared/ui/CATALOG.md#editors) in light, dark and phone-width views.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4980,7 +5028,7 @@ Return to the [manual testing index](#index).
 
 ## ui-layout
 
-Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/ui/CATALOG.md#layout) and the default stories.
+Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../shared/ui/CATALOG.md#layout) and the default stories.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -4992,7 +5040,7 @@ Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/
 | [EditorToolbar](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--statuses) | Read each status. Press Tab through the buttons. | Failed reads Retry save. Saving and Saved disable Save. Stale is shown as danger. |
 | [PreviewToolbar](http://localhost:6006/?path=/story/ui-layout-preview-toolbar--interactive) | Click Phone, then Dark. | The pressed choice shows the outline style and an underline. Each group changes independently. |
 
-Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../packages/ui/CATALOG.md#layout) and check each default story in Light and Dark at 343 px and 1120 px. Every check is **Not run**.
+Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../shared/ui/CATALOG.md#layout) and check each default story in Light and Dark at 343 px and 1120 px. Every check is **Not run**.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5028,7 +5076,7 @@ Return to the [manual testing index](#index).
 
 ## ui-icons
 
-**Scope/status:** `@shared/ui/icons` re-exports lucide icons and adds `GitHubIcon` and `LinkedInIcon`. Storybook only. Code Connect templates are parsed locally and not published.
+**Scope/status:** `@mydevstudio/ui/icons` re-exports lucide icons and adds `GitHubIcon` and `LinkedInIcon`. Storybook only. Code Connect templates are parsed locally and not published.
 
 **Prerequisites:** Run `pnpm storybook`.
 
@@ -5045,7 +5093,7 @@ Return to the [manual testing index](#index).
 
 ## ui-scroll-process
 
-**Scope/status:** `@shared/ui/scroll-process` pins the steps on wide, tall viewports with motion enabled and lists them otherwise. The How To section offers it as the opt-in layout "Scroll orbit". The homepage pilot and Figma design are not done.
+**Scope/status:** `@mydevstudio/ui/scroll-process` pins the steps on wide, tall viewports with motion enabled and lists them otherwise. The How To section offers it as the opt-in layout "Scroll orbit". The homepage pilot and Figma design are not done.
 
 **Prerequisites:** Run `pnpm storybook`. Real scrolling needs a desktop browser at least 48rem wide and 36rem tall.
 
@@ -5063,7 +5111,7 @@ Return to the [manual testing index](#index).
 
 ## ui-navigator
 
-**Scope/status:** `@shared/ui/navigator` (was `section-navigator`) is a fixed rail of markers for the sections of a page, or for any entries the host passes or selects.
+**Scope/status:** `@mydevstudio/ui/navigator` (was `section-navigator`) is a fixed rail of markers for the sections of a page, or for any entries the host passes or selects.
 
 **Prerequisites:** Run `pnpm storybook`.
 
@@ -5077,7 +5125,7 @@ Return to the [manual testing index](#index).
 
 ## ui-scroll-effects
 
-**Scope/status:** `@shared/ui/scroll-button`, `@shared/ui/scroll-to-top`, `@shared/ui/scroll-progress` and the `Background` props `reveal`, `parallax`, `scrollProgress`, `scrollToTop` and `scrollButton`. Controls follow the nearest scrolling box, or the page. The Figma ScrollButton set still shows the outline style.
+**Scope/status:** `@mydevstudio/ui/scroll-button`, `@mydevstudio/ui/scroll-to-top`, `@mydevstudio/ui/scroll-progress` and the `Background` props `reveal`, `parallax`, `scrollProgress`, `scrollToTop` and `scrollButton`. Controls follow the nearest scrolling box, or the page. The Figma ScrollButton set still shows the outline style.
 
 **Prerequisites:** Run `pnpm storybook`.
 
@@ -5108,6 +5156,7 @@ Start Storybook with `pnpm storybook`. Use the fictional fixtures and the [Sched
 | 10 | [Move options](http://localhost:6006/?path=/story/ui-planning-board-board-column--move-open) and [Interactive Board](http://localhost:6006/?path=/story/ui-planning-board-board-column--interactive-board) | Use the arrow icon beside the labels to open Move, then cancel. Drag the last Done card into Doing, then drag a card into Done. | The current list is disabled. Cancel returns focus to Move. Empty columns show a dashed target during a drag. | Cancel and both drops passed. The inline panel used 150ms ease-in-out and no transition under reduced motion. |
 | 11 | [Column states](http://localhost:6006/?path=/story/ui-planning-board-board-column--column-states) | Compare filled, empty, loading, creation with and without cards, and drop feedback in all three layouts. | Creation replaces Add card with a title field and actions. Loading and drop targets have no add action. | Chromium matched the dimensions of all 18 variants. |
 | 12 | [Project board](http://localhost:6006/?path=/story/ui-planning-board-board-column--project-board), [Selection](http://localhost:6006/?path=/story/ui-planning-board-board-column--selection) and [Comments](http://localhost:6006/?path=/story/ui-planning-board-board-column--board-card-comments-variants) | Hover a card, toggle its title with Space, then repeat with reduced motion. At 375px, focus the columns and press Right, then swipe left. Compare all four comment states. | Selection works by keyboard. Reduced motion stops shimmer. Only the columns scroll sideways, without a visible scrollbar. | Chromium matched the 934 × 625px board and four comment sizes. Selection, arrow keys and swiping passed. The hover transition changed from 150ms to 0ms. |
+| 13 | [Board Reorder](http://localhost:6006/?path=/story/ui-planning-review--board-reorder) | Focus Reorder Confirm Friday booking, press ArrowDown and then activate Move Confirm Friday booking up with Enter. Repeat by click and tap. | The booking returns to first place. Focus stays on its reorder handle when Move up becomes disabled. | Passed all three inputs in local Chromium on December 20, 2026. |
 
 ## ui-planning
 
@@ -5129,7 +5178,7 @@ Return to the [manual testing index](#index).
 
 ## ui-navigation
 
-Run `pnpm storybook` and open the local fixtures under **UI / Navigation**, listed in the [Navigation catalog](../../packages/ui/CATALOG.md#navigation).
+Run `pnpm storybook` and open the local fixtures under **UI / Navigation**, listed in the [Navigation catalog](../../shared/ui/CATALOG.md#navigation).
 
 1. Open [Sidebar](http://localhost:6006/?path=/story/ui-navigation-sidebar--expanded) at `/?path=/story/ui-navigation-sidebar--expanded`. Switch to Icon Rail. The five sidebar parts share a folder and links keep accessible names when collapsed. Chromium measured 256px expanded and 48px collapsed, with no page overflow at 390px light or 1440px dark. Manual screen reader review remains pending.
 2. Open [Navigation Menu](http://localhost:6006/?path=/story/ui-navigation-navigation-menu--all-variants) at `/?path=/story/ui-navigation-navigation-menu--all-variants`. Check the panel, destinations, navbar item and flat menu list under that family. Browser stories passed. Visual comparison remains pending.
@@ -5160,7 +5209,7 @@ Return to the [manual testing index](#index).
 
 ## ui-typography
 
-Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-typography-content-text--default) and the other default stories in the [Typography catalog](../../packages/ui/CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. Open [Responsive Compositions](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions&globals=theme:platform;brand:default) and find Library stat. At a container width of 700 px or less the panel sits below the intro with a 20 px inset. Above 700 px it sits beside the intro with a 32 px inset. The number and its label share a baseline at each width. Compare the 1000 px example with the [Figma desktop component](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1291-1235). With reduced motion enabled, verify the default text is immediately visible. Chromium verified the Library stat layout, inset and number/label alignment at all three widths in Platform Light and Dark. Other manual checks are pending.
+Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-typography-content-text--default) and the other default stories in the [Typography catalog](../../shared/ui/CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. Open [Responsive Compositions](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions&globals=theme:platform;brand:default) and find Library stat. At a container width of 700 px or less the panel sits below the intro with a 20 px inset. Above 700 px it sits beside the intro with a 32 px inset. The number and its label share a baseline at each width. Compare the 1000 px example with the [Figma desktop component](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1291-1235). With reduced motion enabled, verify the default text is immediately visible. Chromium verified the Library stat layout, inset and number/label alignment at all three widths in Platform Light and Dark. Other manual checks are pending.
 
 Open the [PageHeading examples](http://localhost:6006/?path=/story/ui-typography-page-heading--examples&globals=theme:platform;brand:default) and [SectionHeading examples](http://localhost:6006/?path=/story/ui-sections-section-heading--examples&globals=theme:platform;brand:default) in Light and Dark and compare them with the [Figma heading examples](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2783-1256). Expected: Geist type, accent lines that fade into the theme colour, and filled plus text buttons on the marketing headings. Chromium confirmed title sizes, fonts and layout in Platform Light and Dark on 2026-12-10. Other brands are **Not run**.
 
@@ -5176,7 +5225,7 @@ Compare these Storybook fixtures with the [Figma typography review](https://www.
 
 ## Surface effects, gradient headings and marquee
 
-Status: implemented in `@shared/ui`, local Storybook only. Prerequisite: `pnpm storybook` on port 6006. Automated story and unit tests do not replace these manual steps.
+Status: implemented in `@mydevstudio/ui`, local Storybook only. Prerequisite: `pnpm storybook` on port 6006. Automated story and unit tests do not replace these manual steps.
 
 1. [Story](http://localhost:6006/?path=/story/ui-cards-card--materials), route `/?path=/story/ui-cards-card--materials`. Open Materials. Expected: Six cards show glass, frosted, translucent, metallic, iridescent and floating surfaces with readable text in light and dark. Actual: **Not run** manually.
 2. [Story](http://localhost:6006/?path=/story/ui-cards-card--border-effects), route `/?path=/story/ui-cards-card--border-effects`. Open Border effects, then hover the shine card. Expected: Gradient and reflective rings are still, the beam moves, the shine sweeps once. Actual: **Not run** manually.

@@ -1,5 +1,5 @@
-import { createPortfolioResourceLoader } from "@shared/lib/services/portfolio-resources";
-import { logger } from "@shared/utils/logger";
+import { createPortfolioResourceLoader } from "@internal/lib/services/portfolio-resources";
+import { logger } from "@internal/utils/logger";
 
 import { env } from "@/env";
 import { getPublishedProfile } from "@/features/cv/get-published-profile";

@@ -5,13 +5,13 @@ import {
   type PageForgeListSection,
   pageForgeListIcons,
   pageForgeListLimits,
-} from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
-import { Textarea } from "@shared/ui/textarea";
+} from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 /** Field names change with the variant so owners know what each field shows. */
 const fieldLabels: Record<string, { meta: string; body: string; url: string }> = {

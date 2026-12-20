@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 
-import { env } from "@shared/env";
-import { type PublicPortfolioKnowledge, serializePublicKnowledge } from "@shared/types";
+import { env } from "@internal/config/env";
+import { type PublicPortfolioKnowledge, serializePublicKnowledge } from "@internal/types";
 
 import { AssistantService, type ResponseDelta } from "../../generation/provider";
 

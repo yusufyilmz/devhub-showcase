@@ -1,0 +1,375 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join, relative, resolve, sep } from "node:path";
+import { describe, it } from "node:test";
+
+import { packCandidate } from "./candidate.mjs";
+import { checkClientCommands } from "./client-commands.mjs";
+
+const previewVersion = "0.1.0";
+const root = resolve(import.meta.dirname, "../../..");
+const manifest = (dir) => JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+
+function run(cwd, executable, ...args) {
+  return execFileSync(executable, args, { cwd, encoding: "utf8" });
+}
+
+function previewRelease(dir) {
+  // Use only the temporary consumer's configuration. Never inherit registry credentials.
+  const output = execFileSync(
+    "npm",
+    [
+      "publish",
+      "./package.tgz",
+      "--dry-run",
+      "--offline",
+      "--ignore-scripts",
+      "--registry=https://registry.invalid/",
+      "--access=public",
+      "--json",
+      "--loglevel=error",
+    ],
+    {
+      cwd: dir,
+      encoding: "utf8",
+      env: {
+        HOME: dir,
+        npm_config_globalconfig: join(dir, "global.npmrc"),
+        npm_config_update_notifier: "false",
+        PATH: process.env.PATH,
+      },
+    },
+  );
+  return JSON.parse(output);
+}
+
+function localDependencies(pkg) {
+  return [pkg.dependencies, pkg.peerDependencies, pkg.optionalDependencies, pkg.devDependencies]
+    .flatMap((deps) => Object.entries(deps ?? {}))
+    .filter(
+      ([name, version]) =>
+        /^@(?:internal|shared|mydevstudio)\//.test(name) ||
+        /^(?:catalog|workspace|file|link):|^npm:@(?:internal|shared|mydevstudio)\//.test(version),
+    );
+}
+
+function install(dir, pkg, extra = {}) {
+  const dependencies = {
+    ...extra,
+    [pkg.name]: "file:./package.tgz",
+    "@types/node": pkg.devDependencies["@types/node"],
+    typescript: pkg.devDependencies.typescript,
+  };
+  writeFileSync(
+    join(dir, "package.json"),
+    JSON.stringify({ dependencies, name: "package-consumer", private: true, type: "module" }),
+  );
+  run(dir, "pnpm", "install", "--ignore-scripts");
+}
+
+function checkImports(dir, imports, baseline = []) {
+  const code = imports.map((name, i) => `export * as entry${i} from "${name}";`).join("\n");
+  writeFileSync(join(dir, "consumer.ts"), code);
+  run(dir, process.execPath, "consumer.ts");
+  const typecheck = (file) =>
+    run(
+      dir,
+      join(dir, "node_modules/.bin/tsc"),
+      "--noEmit",
+      "--strict",
+      "--skipLibCheck",
+      "false",
+      "--module",
+      "nodenext",
+      "--target",
+      "es2025",
+      "--types",
+      "node",
+      file,
+    );
+  if (!baseline.length) return typecheck("consumer.ts");
+
+  // Next and Supabase ship declarations that conflict with TypeScript's DOM types
+  // and reference private build modules. Compare against those same peers alone.
+  writeFileSync(join(dir, "peers.ts"), baseline.map((name) => `import "${name}";`).join("\n"));
+  const diagnostics = (file) => {
+    try {
+      return typecheck(file);
+    } catch (error) {
+      if (!error.stdout?.includes("error TS")) throw error;
+      return error.stdout;
+    }
+  };
+  return { consumer: diagnostics("consumer.ts"), peers: diagnostics("peers.ts") };
+}
+
+function checkUiImports(dir, imports) {
+  const consumer = join(dir, "consumer.tsx");
+  writeFileSync(consumer, imports.map((name) => `import "${name}";`).join("\n"));
+  // Next.js generates a non-strict tsconfig when the app has none.
+  for (const strict of [true, false]) {
+    run(
+      dir,
+      join(dir, "node_modules/.bin/tsc"),
+      "--noEmit",
+      "--strict",
+      String(strict),
+      "--skipLibCheck",
+      "--noUncheckedSideEffectImports",
+      "--module",
+      strict ? "preserve" : "esnext",
+      "--lib",
+      "dom,dom.iterable,esnext",
+      "--isolatedModules",
+      "--moduleResolution",
+      "bundler",
+      "--target",
+      strict ? "es2025" : "es2017",
+      "--jsx",
+      "react-jsx",
+      "--types",
+      "node,react,react-dom",
+      consumer,
+    );
+  }
+}
+
+describe("npm package rehearsal", () => {
+  for (const name of ["ui", "services", "dev-tools"]) {
+    it(`previews and installs the @mydevstudio/${name} archive`, async (t) => {
+      const dir = mkdtempSync(join(tmpdir(), "package-consumer-"));
+      t.after(() => rmSync(dir, { force: true, recursive: true }));
+      const folder = join(root, "shared", name);
+      const source = manifest(folder);
+      assert.equal(source.name, `@mydevstudio/${name}`);
+      assert.equal(source.private, true);
+      const workspace = packCandidate(folder, dir, previewVersion);
+      assert.equal(workspace.name, source.name);
+      assert.equal(workspace.version, source.version);
+      assert.deepEqual(localDependencies(workspace), []);
+      const entries = run(dir, "tar", "-tzf", "package.tgz").trim().split("\n");
+      assert.ok(entries.includes("package/LICENSE"));
+      assert.ok(!entries.includes("package/dist/biome/README.md"));
+      assert.ok(!entries.some((path) => /\/ui-effects\/.*\.json$|\.test\.|\/\.env/.test(path)));
+      const pkg = JSON.parse(run(dir, "tar", "-xOzf", "package.tgz", "package/package.json"));
+      assert.equal(pkg.name, source.name);
+      assert.equal(pkg.version, previewVersion);
+      assert.equal(pkg.private, undefined);
+      assert.equal(pkg.publishConfig.access, "public");
+      assert.equal(pkg.license, "MIT");
+      assert.deepEqual(pkg.exports, workspace.exports);
+      assert.equal(pkg.scripts, undefined);
+      assert.equal(pkg.devDependencies, undefined);
+      const readme = run(dir, "tar", "-xOzf", "package.tgz", "package/README.md");
+      assert.ok(readme.includes(pkg.name));
+      assert.doesNotMatch(readme, /workspace:\*|@internal\/|\]\(\.\.\//);
+      for (const [, link] of readme.matchAll(/\]\((?!https?:|#)([^)#]+)/g)) {
+        assert.ok(entries.includes(`package/${link}`), link);
+      }
+      assert.deepEqual(localDependencies(pkg), []);
+      const preview = previewRelease(dir)[pkg.name];
+      assert.ok(preview, `npm did not report ${pkg.name} in its dry run`);
+      assert.equal(preview.name, pkg.name);
+      assert.equal(preview.version, pkg.version);
+      const digest = createHash("sha512")
+        .update(readFileSync(join(dir, "package.tgz")))
+        .digest("base64");
+      assert.equal(preview.integrity, `sha512-${digest}`);
+      assert.deepEqual(Object.keys(pkg.exports).sort(), Object.keys(source.exports).sort());
+
+      t.diagnostic(
+        `${pkg.name} · ${Object.keys(pkg.exports).length} exports · ${preview.size} bytes packed · ${preview.unpackedSize} unpacked`,
+      );
+      if (name === "ui") {
+        assert.deepEqual(pkg.exports, source.exports);
+        for (const file of entries) {
+          assert.match(
+            file,
+            /^package\/(?:src\/.*\.(?:tsx?|css)|docs\/styling\.md|LICENSE|README\.md|package\.json)$/,
+          );
+          assert.doesNotMatch(
+            file,
+            /\/(?:assets\/|story-|testing\.ts$)|\.(?:test|stories|examples|figma)\./,
+          );
+        }
+        const peers = ["next", "react", "react-dom", "@types/react", "@types/react-dom"];
+        install(
+          dir,
+          workspace,
+          Object.fromEntries(peers.map((name) => [name, workspace.devDependencies[name]])),
+        );
+        const resolveEntry = createRequire(join(dir, "consumer.tsx")).resolve;
+        const imports = Object.keys(pkg.exports).map((key) => pkg.name + key.slice(1));
+        assert.ok(imports.includes("@mydevstudio/ui/billing"));
+        assert.ok(imports.includes("@mydevstudio/ui/button"));
+        assert.ok(imports.includes("@mydevstudio/ui/foundation.css"));
+        for (const name of imports) {
+          assert.ok(readFileSync(resolveEntry(name), "utf8").trim(), name);
+        }
+        checkUiImports(dir, imports);
+
+        return;
+      }
+
+      if (name === "services") {
+        const portable = [
+          "auth/config",
+          "auth/login",
+          "auth/oauth",
+          "auth/providers",
+          "billing",
+          "billing/simulated-order",
+          "cache/memory",
+          "notifications",
+          "notifications/client",
+          "notifications/worker",
+          "notifications/websocket",
+          "rate-limiter",
+        ];
+        const all = [
+          ...portable,
+          "auth",
+          "auth/client",
+          "auth/handlers",
+          "auth/middleware",
+          "auth/server",
+          "auth/session",
+          "billing/handler",
+          "billing/server",
+          "billing/stripe",
+          "cache",
+          "notifications/server",
+        ];
+        assert.deepEqual(Object.keys(pkg.exports).sort(), all.map((key) => `./${key}`).sort());
+        assert.ok(
+          entries.every(
+            (file) =>
+              !file ||
+              /^package\/(?:dist\/.*\.(?:js|d\.ts)|LICENSE|README\.md|package\.json)$/.test(file),
+          ),
+        );
+        const providers = [
+          "@supabase/ssr",
+          "@supabase/supabase-js",
+          "@upstash/redis",
+          "next",
+          "react",
+          "react-dom",
+          "stripe",
+          "web-push",
+        ];
+        for (const provider of providers)
+          assert.equal(pkg.peerDependenciesMeta[provider].optional, true);
+        install(dir, workspace);
+        run(
+          dir,
+          process.execPath,
+          "--input-type=module",
+          "--eval",
+          `
+      import assert from "node:assert/strict";
+      import { createRequire } from "node:module";
+      const fromService = createRequire(import.meta.resolve("@mydevstudio/services/rate-limiter"));
+      for (const name of ${JSON.stringify(providers)}) {
+        assert.throws(() => fromService.resolve(name), { code: "MODULE_NOT_FOUND" });
+      }
+    `,
+        );
+        checkImports(
+          dir,
+          portable.map((key) => `${pkg.name}/${key}`),
+        );
+        install(dir, workspace, {
+          ...pkg.peerDependencies,
+          "@types/react": workspace.devDependencies["@types/react"],
+          "@types/react-dom": workspace.devDependencies["@types/react-dom"],
+        });
+        const { consumer, peers } = checkImports(
+          dir,
+          all.map((key) => `${pkg.name}/${key}`),
+          ["@supabase/supabase-js", "next/server.js"],
+        );
+        assert.equal(consumer, peers, "Services added type errors beyond its peers");
+        return;
+      }
+      assert.ok(!entries.some((path) => path.startsWith("package/dist/mydevstudio/")));
+      assert.ok(!Object.hasOwn(pkg.dependencies, "tsx"));
+      const defaults = join(folder, "checks/configs");
+      const prefix = "package/dist/checks/configs/";
+      const presets = readdirSync(defaults, { recursive: true, withFileTypes: true })
+        .filter((entry) => entry.isFile())
+        .map((entry) =>
+          relative(defaults, join(entry.parentPath, entry.name)).replaceAll(sep, "/"),
+        );
+      assert.deepEqual(
+        entries.filter((path) => path.startsWith(prefix)).sort(),
+        presets.map((file) => prefix + file).sort(),
+      );
+      install(dir, workspace);
+      await checkClientCommands(t, dir);
+      for (const bin of ["dev-tools", "cli-agents", "cli-lookup"]) {
+        assert.match(run(dir, join(dir, "node_modules/.bin", bin), "--help"), /Usage:/);
+      }
+      assert.match(
+        run(dir, join(dir, "node_modules/.bin/cli-agents"), "--dry-run"),
+        /package-consumer/,
+      );
+      const duplicateConfig = run(
+        dir,
+        process.execPath,
+        "--eval",
+        `import { configFile } from "./node_modules/${pkg.name}/dist/shared/configs.js";
+       import { readFileSync } from "node:fs";
+       process.stdout.write(readFileSync(configFile(".jscpd.json")));`,
+      );
+      assert.equal(
+        duplicateConfig,
+        readFileSync(join(folder, "checks/configs/.jscpd.json"), "utf8"),
+      );
+      checkImports(
+        dir,
+        Object.keys(pkg.exports)
+          .filter((key) => !key.endsWith(".json") && !key.endsWith(".cjs") && key !== "./tsdown")
+          .map((key) => pkg.name + key.slice(1)),
+      );
+      const fromConsumer = createRequire(join(dir, "consumer.cjs"));
+      for (const key of Object.keys(pkg.exports).filter((entry) => entry.endsWith(".json"))) {
+        const preset = fromConsumer(pkg.name + key.slice(1));
+        assert.ok(preset.$schema, key);
+      }
+      const boundaries = fromConsumer(`${pkg.name}/checks/dependency-cruiser.cjs`);
+      assert.deepEqual(
+        boundaries.forbidden.map((rule) => rule.name),
+        ["no-packages-importing-apps"],
+      );
+
+      const tsc = join(dir, "node_modules/.bin/tsc");
+      writeFileSync(
+        join(dir, "presets.json"),
+        JSON.stringify({
+          extends: `${pkg.name}/typescript/react-library.json`,
+          include: ["consumer.ts"],
+        }),
+      );
+      const config = JSON.parse(run(dir, tsc, "--project", "presets.json", "--showConfig"));
+      assert.equal(config.compilerOptions.strict, true);
+      assert.equal(config.compilerOptions.jsx, "react-jsx");
+      assert.ok(config.files.some((file) => file.endsWith("/css.d.ts")));
+
+      // Only projects importing the build helper need the optional tsdown peer.
+      assert.equal(pkg.peerDependenciesMeta.tsdown.optional, true);
+      install(dir, workspace, { tsdown: pkg.peerDependencies.tsdown });
+      writeFileSync(
+        join(dir, "consumer.ts"),
+        `import { defineLibraryConfig } from "${pkg.name}/tsdown";
+     export default defineLibraryConfig({ platform: "browser" });`,
+      );
+      run(dir, process.execPath, "consumer.ts");
+      run(dir, tsc, "--project", "presets.json");
+    });
+  }
+});

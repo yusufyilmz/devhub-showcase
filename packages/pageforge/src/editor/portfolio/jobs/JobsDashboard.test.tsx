@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { LocaleProvider } from "@shared/i18n/react";
+import { LocaleProvider } from "@internal/config/i18n/react";
 
 import { JobsDashboard } from "./JobsDashboard";
 import { application, match } from "./jobs.fixtures";

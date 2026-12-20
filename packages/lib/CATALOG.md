@@ -1,16 +1,25 @@
-<!-- Generated from the catalog template, package manifest and declared public exports. Edit the sources and regenerate this catalog. -->
+<!-- Generated catalog. Edit catalog.guide.md and regenerate. -->
 
 # Lib catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent lookup "profile" --package @shared/lib --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup '<ExportName>' --package @shared/lib`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
+<!-- BEGIN:catalog-lookup -->
+Search by exact export name or keyword from the repository root.
 
-`@shared/lib` owns shared backend services, repositories, validation, domain models, database clients, and Redis caching. It uses one shared database layer. Source files are grouped by layer; services and repositories are organized into domain folders within each layer.
+```sh
+pnpm --silent lookup "ProfileService" --package @internal/lib --limit 2
+```
+
+Pass a result ID as the next query for details. See [lookup options](../../shared/dev-tools/README.md#token-bounded-repository-lookup).
+
+See [package.json](package.json) for exports, scripts and dependencies.
+<!-- END:catalog-lookup -->
+
+`@internal/lib` owns shared backend services, repositories, validation, domain models, database clients and Studio rate-limit policies. It uses one shared database layer. Source files are grouped by layer; services and repositories are organized into domain folders within each layer.
 
 ## Source layout
 
 | Directory | Responsibility |
 | --- | --- |
-| `src/cache/` | Redis cache access and atomic attempt limits, exported through `@shared/lib/cache` |
 | `src/db/` | Shared Postgres connection, anonymous Supabase discovery client, Drizzle tables, seeds and v1 data conversion |
 | `src/repositories/` | Profile, workspace, task, planning and portfolio resource persistence |
 | `src/services/` | Profile, portfolio, scheduling, meal planning, companion progress and rate limiting |
@@ -25,28 +34,26 @@ Public imports use at most **two** path segments after the package name (see AGE
 
 | Export | Path | Use |
 | --- | --- | --- |
-| `@shared/lib` | `src/index.ts` | Existing fitness and studio aggregate |
-| `@shared/lib/cache` | `src/cache/index.ts` | Redis client and CV, visitor chat, Studio and Fitness attempt limits |
-| `@shared/lib/db/*` | `src/db/*` | Shared clients, tables, seeds and v1 conversion |
-| `@shared/lib/repositories/profile` | `src/repositories/profile/index.ts` | Supabase profile persistence |
-| `@shared/lib/repositories/workspace` | `src/repositories/workspace/index.ts` | Owner-scoped workspace transactions |
-| `@shared/lib/repositories/task` | `src/repositories/workspace/task.ts` | Task storage |
-| `@shared/lib/repositories/planning` | `src/repositories/workspace/planning.ts` | Planning storage |
-| `@shared/lib/services/profile` | `src/services/profile/index.ts` | Profile saves and profile aggregate |
-| `@shared/lib/services/task` | `src/services/task/index.ts` | Task operations |
-| `@shared/lib/services/rate-limiter` | `src/services/rate-limiter/index.ts` | Rate limiting |
-| `@shared/types` | `src/types/index.ts` | Models, defaults, date helpers and existing validation exports |
-| `@shared/lib/schemas` | `src/schemas/index.ts` | Validation schemas and workspace validation |
-| `@shared/lib/profile` | `src/services/profile/index.ts` | Profile repository contracts, errors and services |
-| `@shared/lib/published-profile` | `src/services/profile/published-profile.ts` | Public snapshot reads and username resolution |
-| `@shared/lib/user-profile` | `src/services/profile/user-profile.ts` | Verified-account profile bootstrap |
-| `@shared/lib/studio` | `src/services/studio/index.ts` | Portfolio persistence and resource services |
-| `@shared/lib/fitness` | `src/services/fitness/index.ts` | Existing fitness aggregate |
-| `@shared/lib/workspace` | `src/services/workspace/index.ts` | Workspace repositories, access and saves |
-| `@shared/lib/schedule` | `src/services/schedule/index.ts` | Schedule, agenda and task operations |
-| `@shared/lib/meal` | `src/services/meal/index.ts` | Meal, shopping and weekly planning |
-| `@shared/lib/companion-progress` | `src/services/companion/index.ts` | Private feature completion |
-| `@shared/lib/rate-limiter` | `src/services/rate-limiter/index.ts` | Rate limiting |
+| `@internal/lib` | `src/index.ts` | Existing fitness and studio aggregate |
+| `@internal/lib/db/*` | `src/db/*` | Shared clients, tables, seeds and v1 conversion |
+| `@internal/lib/repositories/profile` | `src/repositories/profile/index.ts` | Supabase profile persistence |
+| `@internal/lib/repositories/workspace` | `src/repositories/workspace/index.ts` | Owner-scoped workspace transactions |
+| `@internal/lib/repositories/task` | `src/repositories/workspace/task.ts` | Task storage |
+| `@internal/lib/repositories/planning` | `src/repositories/workspace/planning.ts` | Planning storage |
+| `@internal/lib/services/profile` | `src/services/profile/index.ts` | Profile saves and profile aggregate |
+| `@internal/lib/services/task` | `src/services/task/index.ts` | Task operations |
+| `@internal/lib/services/rate-limits` | `src/services/rate-limiter/limits.ts` | Studio quotas and attempt limits |
+| `@internal/types` | `src/types/index.ts` | Models, defaults, date helpers and existing validation exports |
+| `@internal/lib/schemas` | `src/schemas/index.ts` | Validation schemas and workspace validation |
+| `@internal/lib/profile` | `src/services/profile/index.ts` | Profile repository contracts, errors and services |
+| `@internal/lib/published-profile` | `src/services/profile/published-profile.ts` | Public snapshot reads and username resolution |
+| `@internal/lib/user-profile` | `src/services/profile/user-profile.ts` | Verified-account profile bootstrap |
+| `@internal/lib/studio` | `src/services/studio/index.ts` | Portfolio persistence and resource services |
+| `@internal/lib/fitness` | `src/services/fitness/index.ts` | Existing fitness aggregate |
+| `@internal/lib/workspace` | `src/services/workspace/index.ts` | Workspace repositories, access and saves |
+| `@internal/lib/schedule` | `src/services/schedule/index.ts` | Schedule, agenda and task operations |
+| `@internal/lib/meal` | `src/services/meal/index.ts` | Meal, shopping and weekly planning |
+| `@internal/lib/companion-progress` | `src/services/companion/index.ts` | Private feature completion |
 
 Portfolio resource persistence classes retain their existing `*Service` names for callers; their implementations now live under `repositories/`.
 
@@ -54,7 +61,7 @@ Public profile reads use separate explicit website/CV snapshots. Canonical repos
 
 Task validation preserves earlier basic details, standalone exercise prescriptions/set history and postponed-workout details without rewriting stored JSON. Workspace writes retain owner filters, atomic transactions and revision conflict guards.
 
-Billing remains owned by `@shared/billing`; this package does not duplicate its implementation.
+Use `@mydevstudio/services/billing` for plan periods and usage reservations and `@mydevstudio/ui/billing` for display. Studio owns account and portfolio rules.
 
 ## Shared app backends
 
@@ -62,22 +69,22 @@ App adapters supply verified identity, cookies and configuration. Shared impleme
 
 | Export | Implementation | Responsibility |
 | --- | --- | --- |
-| `@shared/lib/fitness-notifications` | `src/repositories/notifications/index.ts` | Owner-scoped devices, queues and delivery leases |
-| `@shared/lib/fitness-notification-handlers` | `src/services/notifications/index.ts` | Subscriptions, test delivery and reminder dispatch |
-| `@shared/lib/fitness-reminders` | `src/services/notifications/reminders.ts` | Timezone/DST-aware reminder calculations |
-| `@shared/lib/workspace-defaults` | `src/services/workspace/defaults.ts` | Empty and fictional demo workspaces |
-| `@shared/lib/managed-portfolios` | `src/services/management/index.ts` | Managed workspace access composition and saves |
-| `@shared/lib/repositories/managed-portfolios` | `src/repositories/management/index.ts` | Membership checks, manager-filtered reads and inserts |
-| `@shared/lib/services/portfolio-publication` | `src/services/pageforge/portfolio/publication.ts` | Publication status and guarded changes |
-| `@shared/lib/services/publication-schedule` | `src/services/pageforge/portfolio/schedule.ts` | Schedule, cancel and status operations |
-| `@shared/lib/profile-history` | `src/services/profile/history.ts` | Owner-scoped saved revision reads |
-| `@shared/lib/services/portfolio-password` | `src/services/pageforge/portfolio/password.ts` | Password hashing and signed browser grants |
-| `@shared/lib/services/portfolio-access` | `src/services/pageforge/portfolio/access.ts` | Cookie-bound protected snapshot reads |
-| `@shared/lib/db/portfolio-access` | `src/db/portfolio-access.ts` | Client creation from supplied URL/key |
-| `@shared/lib/services/portfolio-unlock` | `src/services/pageforge/portfolio/unlock.ts` | Bounded password verification and attempt limits |
-| `@shared/lib/services/portfolio-resources` | `src/services/pageforge/portfolio/resources.ts` | Published resources and optional testimonials |
-| `@shared/lib/services/portfolio-reviews` | `src/services/pageforge/portfolio/reviews.ts` | Review queue, moderation and referral intake |
-| `@shared/lib/google-profile` | `src/services/profile/google-profile.ts` | Selected Google People fields and bounded IO |
+| `@internal/lib/fitness-notifications` | `src/repositories/notifications/index.ts` | Owner-scoped devices, queues and delivery leases |
+| `@internal/lib/fitness-notification-handlers` | `src/services/notifications/index.ts` | Subscriptions, test delivery and reminder dispatch |
+| `@internal/lib/fitness-reminders` | `src/services/notifications/reminders.ts` | Timezone/DST-aware reminder calculations |
+| `@internal/lib/workspace-defaults` | `src/services/workspace/defaults.ts` | Empty and fictional demo workspaces |
+| `@internal/lib/managed-portfolios` | `src/services/management/index.ts` | Managed workspace access composition and saves |
+| `@internal/lib/repositories/managed-portfolios` | `src/repositories/management/index.ts` | Membership checks, manager-filtered reads and inserts |
+| `@internal/lib/services/portfolio-publication` | `src/services/pageforge/portfolio/publication.ts` | Publication status and guarded changes |
+| `@internal/lib/services/publication-schedule` | `src/services/pageforge/portfolio/schedule.ts` | Schedule, cancel and status operations |
+| `@internal/lib/profile-history` | `src/services/profile/history.ts` | Owner-scoped saved revision reads |
+| `@internal/lib/services/portfolio-password` | `src/services/pageforge/portfolio/password.ts` | Password hashing and signed browser grants |
+| `@internal/lib/services/portfolio-access` | `src/services/pageforge/portfolio/access.ts` | Cookie-bound protected snapshot reads |
+| `@internal/lib/db/portfolio-access` | `src/db/portfolio-access.ts` | Client creation from supplied URL/key |
+| `@internal/lib/services/portfolio-unlock` | `src/services/pageforge/portfolio/unlock.ts` | Bounded password verification and attempt limits |
+| `@internal/lib/services/portfolio-resources` | `src/services/pageforge/portfolio/resources.ts` | Published resources and optional testimonials |
+| `@internal/lib/services/portfolio-reviews` | `src/services/pageforge/portfolio/reviews.ts` | Review queue, moderation and referral intake |
+| `@internal/lib/google-profile` | `src/services/profile/google-profile.ts` | Selected Google People fields and bounded IO |
 
 Existing app API tests exercise configured adapters. Persistence, password, reminder and Google IO tests are colocated with shared implementations.
 
@@ -93,123 +100,33 @@ Each domain contains its implementation files and colocated tests. `index.ts` is
 
 | Export | Source | Use |
 | --- | --- | --- |
-| `@shared/lib/profiles` | `src/schemas/profile/index.ts` | Profile, CV variant, username, proposal and context validation |
-| `@shared/lib/section` | `src/schemas/section/index.ts` | Section schemas |
-| `@shared/lib/section-templates` | `src/schemas/section/templates.ts` | Versioned template import/export validation |
-| `@shared/lib/project-schemas` | `src/schemas/project/index.ts` | Project request validation |
-| `@shared/lib/cv-import` | `src/services/profile/cv-import.ts` | Reviewed CV drafts |
-| `@shared/lib/cv-file` | `src/services/profile/cv-file.ts` | Bounded CV upload validation |
-| `@shared/lib/services/referral-category` | `src/services/pageforge/portfolio/referral-category.ts` | Referral category guard |
-| `@shared/types` | `src/types/index.ts` | Shared domain, chat, database and resource models |
-| `@shared/lib/supabase` | `src/db/clients/index.ts` | Typed browser/server clients and auth middleware |
+| `@internal/lib/profiles` | `src/schemas/profile/index.ts` | Profile, CV variant, username, proposal and context validation |
+| `@internal/lib/section` | `src/schemas/section/index.ts` | Section schemas |
+| `@internal/lib/section-templates` | `src/schemas/section/templates.ts` | Versioned template import/export validation |
+| `@internal/lib/project-schemas` | `src/schemas/project/index.ts` | Project request validation |
+| `@internal/lib/cv-import` | `src/services/profile/cv-import.ts` | Reviewed CV drafts |
+| `@internal/lib/cv-file` | `src/services/profile/cv-file.ts` | Bounded CV upload validation |
+| `@internal/lib/services/referral-category` | `src/services/pageforge/portfolio/referral-category.ts` | Referral category guard |
+| `@internal/types` | `src/types/index.ts` | Shared domain, chat, database and resource models |
 
-Generated Supabase schema types live in `src/db/generated/database.types.ts`. Import them through `@shared/types`.  Typed auth clients reuse `@shared/auth` without importing an app.
+Import `Database` and `Json` through `@internal/types/supabase`. Private typed clients bind `@mydevstudio/services/auth/client` and `@mydevstudio/services/auth/server` to the validated host settings.
 
 ## Redis cache and attempt limits
 
-Import these helpers from `@shared/lib/cache`, a subpath of `@shared/lib`, not a standalone workspace package. They are not re-exported by the package root.
+Import Studio quota helpers from `@internal/lib/services/rate-limits`.
 
 | Symbol | Source | Behavior |
 | --- | --- | --- |
-| `allowCvImport(userId)` | `src/cache/cv-import-limit.ts` | 3 attempts per user/hour plus a global daily cap; `CV_IMPORT_DAILY_LIMIT` defaults to 100 for missing, non-positive or non-integer values |
-| `allowJobResearchImport(userId)` | `src/cache/job-research-import-limit.ts` | 20 ChatGPT report imports per account each hour and 500 per day; hosted deployments without Redis refuse the import |
-| `allowPortfolioChat(profileId, sessionId)` | `src/cache/portfolio-chat-limit.ts` | 10 per visitor/minute, 100 per portfolio/hour, 500 global/day |
-| `allowStudioAssistant(account)` | `src/cache/studio-assistant-limit.ts` | 10 per account/hour, 100 global/day under `studio-assistant` keys |
-| `allowFitnessAssistant(account)` | `src/cache/studio-assistant-limit.ts` | Separate 10 per account/hour and 100 global/day under `fitness-assistant` keys |
-| `RedisCacheClient` | `src/cache/redis-cache.ts` | Prefixed `get`, `set`, `expire`, and `incr`; default prefix is `devhub-showcase` |
+| `allowCvImport(userId)` | `src/services/rate-limiter/cv-import-limit.ts` | 3 attempts per user/hour plus a global daily cap; `CV_IMPORT_DAILY_LIMIT` defaults to 100 for missing, non-positive or non-integer values |
+| `allowJobResearchImport(userId)` | `src/services/rate-limiter/job-research-import-limit.ts` | 20 ChatGPT report imports per account each hour and 500 per day; hosted deployments without Redis refuse the import |
+| `allowPortfolioChat(profileId, sessionId)` | `src/services/rate-limiter/portfolio-chat-limit.ts` | 10 per visitor/minute, 100 per portfolio/hour, 500 global/day |
+| `allowStudioAssistant(account)` | `src/services/rate-limiter/studio-assistant-limit.ts` | 10 per account/hour, 100 global/day under `studio-assistant` keys |
+| `allowFitnessAssistant(account)` | `src/services/rate-limiter/studio-assistant-limit.ts` | Separate 10 per account/hour and 100 global/day under `fitness-assistant` keys |
 
 The attempt helpers use atomic Redis Lua scripts and return booleans. They do not authorize callers. Routes bind verified identities and handle Redis failures without granting access. Server configuration is `REDIS_URL`, `REDIS_TOKEN`, and optional `CV_IMPORT_DAILY_LIMIT`.
 
-`src/cache/cache.ts` and `src/cache/types.ts` are internal cache adapters and contracts, not public exports. The separate `@shared/lib/rate-limiter` (`src/services/rate-limiter/index.ts`) uses `RedisCacheClient` and exposes a throwing `RateLimiter`; it is not the boolean attempt-helper API. The browser service-worker cache belongs to `@shared/utils/cache`.
+For a Redis cache, import `RedisCacheClient` from `@mydevstudio/services/cache` and supply the REST URL, token and key prefix. For a single fixed window, `RateLimiter` from `@mydevstudio/services/rate-limiter` throws when the limit is exceeded. Browser service-worker caching belongs to `@internal/utils/cache`.
 
 ## Updating this catalog
 
 Check `package.json` exports and the owning barrel before adding an import. Keep paths shallow and update this catalog with public API changes. Use relative imports within lib; app modules and app env files must never become dependencies of this package. Test with fictional fixtures and stub Redis rather than using a live provider.
-
-## Generated package reference
-
-| Import                                       | Source / condition                                        | Declared symbols                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@shared/lib`                                | `./src/index.ts`                                          | `AgendaService`, `InvalidDayChange`, `InvalidWorkspaceError`, `MealPlanningService`, `OwnerAccessRequiredError`, `RevisionConflictError`, `ScheduleService`, `ShoppingListService`, `TaskService`, `WeeklyPlanningService`, `WorkspaceAccessService`, `WorkspaceNotPublishedError`, `changeFitnessDay`, `createFitnessWorkspaceService`, `fitnessChange`, `fitnessDay`, `quantityLabel`, `type Activity`, `type AgendaEvent`, `type Day`, `type FitnessChange`, `type Reminder`, `type ShoppingItem`, `type WorkspaceSnapshot` |
-| `@shared/lib/services/account-preferences`   | `./src/services/account/preferences.ts`                   | `readAccountLocale`, `readAccountPreferenceRows`, `writeAccountPreferences`                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `@shared/lib/services/agenda`                | `./src/services/schedule/agenda.ts`                       | `AgendaService`, `toFitnessCalendarItem`, `type AgendaEvent`                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `@shared/lib/services/calendar`              | `./src/services/calendar/index.ts`                        | `GoogleAuthorizationError`, `calendarRange`, `exchangeGoogleCode`, `fetchGoogleItems`, `googleAuthorizationUrl`, `refreshGoogleToken`, `revokeGoogleToken`, `type GoogleCalendarRange`, `type GoogleConfig`                                                                                                                                                                                                                                                                                                                    |
-| `@shared/lib/services/companion-progress`    | `./src/services/companion/index.ts`                       | `companionProgressHandlers`, `studioCompanionProgressHandlers`, `type CompanionProgressOptions`                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `@shared/lib/services/cv-file`               | `./src/services/profile/cv-file.ts`                       | `CV_PROCESS_TIMEOUT_MS`, `CvImportError`, `MAX_CV_BYTES`, `type CvFile`, `validateCvFile`                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `@shared/lib/services/cv-import`             | `./src/services/profile/cv-import.ts`                     | `applyCvDraft`, `createCvDraft`, `cvDate`, `cvImportGroups`, `cvReviewNotes`, `type CvImportGroup`                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `@shared/lib/services/cv-library`            | `./src/services/profile/cv-library.ts`                    | `loadCvLibrary`, `readCvVariant`, `saveCvLibrary`, `type CvLibraryResult`                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `@shared/lib/services/fitness`               | `./src/services/fitness/index.ts`                         | `AgendaService`, `InvalidDayChange`, `InvalidWorkspaceError`, `MealPlanningService`, `OwnerAccessRequiredError`, `RevisionConflictError`, `ScheduleService`, `ShoppingListService`, `TaskService`, `WeeklyPlanningService`, `WorkspaceAccessService`, `WorkspaceNotPublishedError`, `changeFitnessDay`, `createFitnessWorkspaceService`, `fitnessChange`, `fitnessDay`, `quantityLabel`, `type Activity`, `type AgendaEvent`, `type Day`, `type FitnessChange`, `type Reminder`, `type ShoppingItem`, `type WorkspaceSnapshot` |
-| `@shared/lib/services/fitness-notifications` | `./src/services/notifications/index.ts`                   | `createFitnessNotificationHandlers`, `type FitnessNotificationServiceDependencies`                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `@shared/lib/services/fitness-reminders`     | `./src/services/notifications/reminders.ts`               | `dueFitnessReminders`, `reminderInstant`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `@shared/lib/services/google-profile`        | `./src/services/profile/google-profile.ts`                | `boundedText`, `readGoogleProfile`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `@shared/lib/services/job-inbox`             | `./src/services/jobs/linkedin-inbox.ts`                   | `enqueueLinkedInAlert`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `@shared/lib/services/job-research`          | `./src/services/jobs/import-research.ts`                  | `createJobResearchImporter`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `@shared/lib/services/job-worker`            | `./src/services/jobs/worker.ts`                           | `createJobDiscoveryWorker`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `@shared/lib/services/job-workspace`         | `./src/services/jobs/workspace.ts`                        | `JobsError`, `createJobWorkspaceService`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `@shared/lib/services/jobs`                  | `./src/services/jobs/index.ts`                            | `adzunaSearchKey`, `applicationStatuses`, `chatgptImportIssues`, `chatgptJobImportSchema`, `chatgptJobKey`, `discoverJobs`, `discoveryCandidates`, `extractLinkedInAlert`, `isProviderConfigured`, `jobFilters`, `listingSchema`, `normalizeChatgptJobUrl`, `parseChatgptJobImport`, `savedJobSearch`, `type ChatgptJobImport`, `type JobFilters`, `type JobListing`, `type JobProviders`, `type SavedJobSearch`                                                                                                               |
-| `@shared/lib/services/managed-portfolios`    | `./src/services/management/index.ts`                      | `createManagedPortfolio`, `listManagedPortfolios`, `managedId`, `managedPortfolioWorkspace`, `requirePortfolioAdmin`, `saveManaged`, `transferManagedPortfolio`                                                                                                                                                                                                                                                                                                                                                                |
-| `@shared/lib/services/meal`                  | `./src/services/meal/index.ts`                            | `MealPlanningService`, `ShoppingListService`, `WeeklyPlanningService`, `quantityLabel`, `type ShoppingItem`                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `@shared/lib/services/meal-planning`         | `./src/services/meal/planning.ts`                         | `MealPlanningService`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `@shared/lib/services/pageforge-collections` | `./src/services/pageforge/collections.ts`                 | `getPageForgeCollections`, `readPageForgeCollection`                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `@shared/lib/services/pageforge-domains`     | `./src/services/pageforge/domains.ts`                     | `getPageForgeDomains`, `readPageForgeDomainRoute`                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `@shared/lib/services/pageforge-drafts`      | `./src/services/pageforge/drafts.ts`                      | `PageForgePersistenceError`, `getPageForgeDrafts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `@shared/lib/services/pageforge-releases`    | `./src/services/pageforge/releases.ts`                    | `getPageForgeReleases`, `listPageForgePublicPaths`, `readPageForgePublicAsset`, `readPageForgeRelease`, `reportPageForgeRelease`                                                                                                                                                                                                                                                                                                                                                                                               |
-| `@shared/lib/services/portfolio-access`      | `./src/services/pageforge/portfolio/access.ts`            | `createProtectedProfileReader`, `passwordRecordSchema`                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `@shared/lib/services/portfolio-formatter`   | `./src/services/pageforge/portfolio/formatter.ts`         | `companyFormatter`, `educationFormatter`, `experienceFormatter`, `projectFormatter`, `referralFormatter`                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `@shared/lib/services/portfolio-password`    | `./src/services/pageforge/portfolio/password.ts`          | `accessAttemptBucket`, `hashPortfolioPassword`, `issuePortfolioGrant`, `portfolioGrantCookie`, `verifyPortfolioGrant`, `verifyPortfolioPassword`                                                                                                                                                                                                                                                                                                                                                                               |
-| `@shared/lib/services/portfolio-publication` | `./src/services/pageforge/portfolio/publication.ts`       | `createPublicationHandlers`, `portfolioPublicationInputSchema`, `type PortfolioPublicationInput`, `type PortfolioPublicationServiceDependencies`                                                                                                                                                                                                                                                                                                                                                                               |
-| `@shared/lib/services/portfolio-resources`   | `./src/services/pageforge/portfolio/resources.ts`         | `createPortfolioResourceLoader`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `@shared/lib/services/portfolio-reviews`     | `./src/services/pageforge/portfolio/reviews.ts`           | `createPortfolioReviewService`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `@shared/lib/services/portfolio-unlock`      | `./src/services/pageforge/portfolio/unlock.ts`            | `portfolioUnlockInputSchema`, `type PortfolioUnlockInput`, `type PortfolioUnlockResult`, `unlockPortfolio`                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `@shared/lib/services/profile`               | `./src/services/profile/index.ts`                         | `ProfileAccessError`, `ProfileConflictError`, `ProfileNotFoundError`, `ProfileService`, `ProfileSetupError`, `ProfileUsernameError`, `hasOwnedProfile`, `listPublishedPortfolioLinks`, `readOwnedPortfolioTransferSource`, `readPortfolioAccessStatus`, `readProfileNavigation`, `readPublicProfile`, `readPublicProfileByUsername`, `readPublishedProfile`, `requireMainProfileWorkspace`, `requireUserProfileWorkspace`, `resolvePublishedUsername`, `type PublishedProfileSurface`                                          |
-| `@shared/lib/services/profile-history`       | `./src/services/profile/history.ts`                       | `createProfileHistory`, `type ProfileHistoryServiceDependencies`                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `@shared/lib/services/publication-schedule`  | `./src/services/pageforge/portfolio/schedule.ts`          | `cancelPublicationInputSchema`, `createPublicationSchedule`, `executePortfolioSchedules`, `schedulePublicationInputSchema`, `type CancelPublicationInput`, `type PublicationScheduleDependencies`, `type ScheduleFailure`, `type ScheduleOutcome`, `type SchedulePublicationInput`                                                                                                                                                                                                                                             |
-| `@shared/lib/services/published-profile`     | `./src/services/profile/published-profile.ts`             | `listPublishedPortfolioLinks`, `readPortfolioAccessStatus`, `readPublicProfile`, `readPublicProfileByUsername`, `readPublishedProfile`, `resolvePublishedUsername`, `type PublishedProfileSurface`                                                                                                                                                                                                                                                                                                                             |
-| `@shared/lib/services/rate-limiter`          | `./src/services/rate-limiter/index.ts`                    | `RateLimiter`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `@shared/lib/services/rate-limits`           | `./src/services/rate-limiter/limits.ts`                   | `allowCvImport`, `allowFitnessAssistant`, `allowJobResearchImport`, `allowPortfolioChat`, `allowStudioAssistant`, `freeChatAllowance`                                                                                                                                                                                                                                                                                                                                                                                          |
-| `@shared/lib/services/referral-category`     | `./src/services/pageforge/portfolio/referral-category.ts` | `isCategoryReferralCategory`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `@shared/lib/services/resource-manager`      | `./src/services/pageforge/portfolio/resource-manager.ts`  | `ResourceManager`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `@shared/lib/services/schedule`              | `./src/services/schedule/index.ts`                        | `AgendaService`, `ScheduleService`, `TaskService`, `toFitnessCalendarItem`, `type AgendaEvent`                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `@shared/lib/services/scheduling`            | `./src/services/schedule/scheduling.ts`                   | `ScheduleService`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `@shared/lib/services/section-library`       | `./src/services/pageforge/portfolio/section-library.ts`   | `loadSectionLibrary`, `saveSectionLibrary`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `@shared/lib/services/shopping-list`         | `./src/services/meal/shopping-list.ts`                    | `ShoppingListService`, `type ShoppingItem`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `@shared/lib/services/studio-calendar`       | `./src/services/calendar/studio-tasks.ts`                 | `openStudioCalendar`, `taskMutation`, `type StudioTask`                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `@shared/lib/services/task`                  | `./src/services/task/index.ts`                            | `TaskService`, `canAddPlanSubtask`, `defaultChildTaskKind`, `resolvePlanTaskPath`                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `@shared/lib/services/weekly-planning`       | `./src/services/meal/weekly-planning.ts`                  | `WeeklyPlanningService`, `quantityLabel`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `@shared/lib/services/workout-draft`         | `./src/services/fitness/workout-draft.ts`                 | `appendWorkoutDraft`, `workoutTarget`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `@shared/lib/services/workspace`             | `./src/services/workspace/index.ts`                       | `InvalidWorkspaceError`, `OwnerAccessRequiredError`, `RevisionConflictError`, `WorkspaceAccessService`, `WorkspaceNotPublishedError`, `createFitnessWorkspaceService`, `type SharedWorkspaceReader`, `type WorkspaceSnapshot`                                                                                                                                                                                                                                                                                                  |
-| `@shared/lib/services/workspace-access`      | `./src/services/workspace/access.ts`                      | `OwnerAccessRequiredError`, `WorkspaceAccessService`, `WorkspaceNotPublishedError`, `type SharedWorkspaceReader`                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `@shared/lib/services/workspace-defaults`    | `./src/services/workspace/defaults.ts`                    | `demoWorkspace`, `starterWorkspace`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-
-Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
-
-| Script         | Command                                       |
-| -------------- | --------------------------------------------- |
-| `build`        | `tsdown`                                      |
-| `depcheck`     | `dev-tools check-depcheck --workspace "$PWD"` |
-| `format`       | `biome format --write .`                      |
-| `format:check` | `biome format .`                              |
-| `lint`         | `biome lint .`                                |
-| `lint:check`   | `biome lint .`                                |
-| `lint:fix`     | `biome lint --write .`                        |
-| `test`         | `vitest run`                                  |
-| `typecheck`    | `tsc --noEmit`                                |
-
-| Dependency                  | Declared version | Kind            |
-| --------------------------- | ---------------- | --------------- |
-| `@shared/auth`              | `workspace:*`    | dependencies    |
-| `@shared/config`            | `workspace:*`    | dependencies    |
-| `@shared/env`               | `workspace:*`    | dependencies    |
-| `@shared/notifications`     | `workspace:*`    | dependencies    |
-| `@shared/pageforge`         | `workspace:*`    | dependencies    |
-| `@shared/types`             | `workspace:*`    | dependencies    |
-| `@shared/utils`             | `workspace:*`    | dependencies    |
-| `@supabase/supabase-js`     | `2.120.0`        | dependencies    |
-| `@upstash/redis`            | `1.41.1`         | dependencies    |
-| `drizzle-orm`               | `0.45.4`         | dependencies    |
-| `postgres`                  | `4.3.0`          | dependencies    |
-| `zod`                       | `4.6.7`          | dependencies    |
-| `@shared/typescript-config` | `workspace:*`    | devDependencies |
-| `@types/node`               | `26.6.12`        | devDependencies |
-| `typescript`                | `7.1.2`          | devDependencies |
-| `vitest`                    | `5.1.2`          | devDependencies |

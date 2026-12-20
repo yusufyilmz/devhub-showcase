@@ -1,4 +1,4 @@
-import type { PageForgePageDraft, PageForgeSectionNode } from "@shared/types/page";
+import type { PageForgePageDraft, PageForgeSectionNode } from "@internal/types/page";
 
 // Use the visual reading order for both a saved page and a gallery of standalone sections.
 export function sectionLandmarks(sections: PageForgePageDraft["sections"]) {

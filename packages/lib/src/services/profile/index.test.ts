@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { profile, profileSchema } from "@shared/types";
+import { profile, profileSchema } from "@internal/types";
 
 import type { ProfileRepository } from "../../repositories/profile/contract";
 import { ProfileService } from "./index";

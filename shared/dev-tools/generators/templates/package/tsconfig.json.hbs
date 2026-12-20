@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+{{#if (devToolsVersion)}}
+    "outDir": "dist"
+{{else}}
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "outDir": "dist",
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2023"
+{{/if}}
+  },
+  "exclude": ["node_modules", "dist"],
+{{#if (devToolsVersion)}}
+  "extends": "@mydevstudio/dev-tools/typescript/library.json",
+{{/if}}
+  "include": ["src/**/*.ts"]
+}

@@ -24,7 +24,7 @@ const client = {
     signInWithOAuth: mocks.oauth,
   },
 };
-vi.mock("@shared/auth/server", () => ({
+vi.mock("@mydevstudio/services/auth/server", () => ({
   createClient: async () => client,
 }));
 

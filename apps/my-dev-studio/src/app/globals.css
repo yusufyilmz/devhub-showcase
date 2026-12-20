@@ -1,11 +1,10 @@
-@import "@shared/ui/foundation.css";
+@import "@mydevstudio/ui/foundation.css";
 @import "./fonts/thai.css";
-@import "@shared/ui/browser-base.css";
-@import "@shared/ui/document.css";
-@import "@shared/pageforge/portfolio/styles.css";
+@import "@mydevstudio/ui/browser-base.css";
+@import "@mydevstudio/ui/document.css";
+@import "@internal/pageforge/portfolio/styles.css";
 
 @source "..";
 @source "../../../../packages/pageforge/src";
 @source "../../../../packages/assistant/src";
-@source "../../../../packages/billing/src";
 @source "../../../../packages/trello/src";

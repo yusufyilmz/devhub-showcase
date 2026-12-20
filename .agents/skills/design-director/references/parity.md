@@ -10,13 +10,14 @@ Classify the smallest fit as reuse, compose, extend shared or product-specific. 
 
 ## Visual and behavioral evidence
 
-- Compare representative states in isolation and in context using the same content, width, theme and inputs. Exercise relevant loading, empty, error, permission and recovery paths. Preserve entered values and distinguish simulated outcomes from confirmed results.
+- Use the [review workflow](../workflows/design-code-review.md#match-the-same-experience) for a full comparison. For a single state check the actual trigger, expected transition and destination. Exercise applicable loading, empty, error, permission and recovery paths. Preserve entered values and distinguish simulated outcomes from confirmed results.
 - Trace semantic roles through aliases, units, inherited settings and computed styles. Check theme, density, typography, geometry, elevation and decoration independently. Inspect complete effect stacks, masks, gradients and opacity. Check that overrides stay local. Report the smallest missing role before changing foundations.
-- Check keyboard navigation, focus return, accessible names, non-color cues, zoom, touch and reduced motion where applicable. Verify animations by observing triggers, timing, interruption and completion. Static artwork cannot establish these behaviors.
-- For code changes, reproduce the issue in the host's fixture or test, make the scoped change and rerun required checks. Compare matched renders and exercise a real consumer. For mapping work, verify the canonical target and sample output for default and non-default properties. Keep local mappings, remote associations and inspected developer output separate.
+- Use [visual quality](visual-quality.md) for contrast, interaction and motion evidence. A native-only review needs no story changes. For implemented UI follow the [Storybook workflow](../../repo-storybook/SKILL.md). Run `/ui-review` only through the installed skill against running Storybook. Report what actually ran.
 
 ## Handoff
 
-For each material finding, give the target, expected and observed behavior, impact, owner, proposed or applied fix and exact recheck. Attach only relevant evidence. Separate visual approval, native integrity, source correspondence, runtime results and published mappings. A missing integration is a limitation only for claims that need it.
+For Code Connect, check [the active configuration](../../../../figma.config.json) and [mapping procedure](../../../../shared/ui/docs/storybook.md#code-connect-migration). Exclude review wrappers and ineligible targets. Compare default and non-default snippets with the public import, prop names, values, slots and swaps. Keep local parse, authenticated dry run, remote association and inspected Dev Mode output separate. Publication needs explicit permission.
 
-For a batch, compare the same IDs and layers before and after. Count each finding once. Use zero only for a verified absence. Keep unresolved work open and avoid duplicating a project backlog.
+Use the [family report](figma-review.md#report-one-result-per-family) for a full review. Record which variants were inspected structurally and which were rendered. A visually sound default can still hide an unusable interaction or wrong alias.
+
+Keep one record per finding, including intentional differences and their rationale. A missing integration limits only claims that need it. Follow the [batch report](../../../../DESIGN.md#batch-report) for counts and remaining work.

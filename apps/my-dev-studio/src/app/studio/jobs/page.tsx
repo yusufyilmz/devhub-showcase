@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { applicationStatuses } from "@shared/lib/services/jobs";
-import { ProfileAccessError } from "@shared/lib/services/profile";
-import { Card, CardBody, CardHeader, CardTitle } from "@shared/ui/card";
+import { applicationStatuses } from "@internal/lib/services/jobs";
+import { ProfileAccessError } from "@internal/lib/services/profile";
+import { Card, CardBody, CardHeader, CardTitle } from "@mydevstudio/ui/card";
 
 import { requireWorkspace } from "@/features/auth/get-auth";
 import { chatgptImportEnabled } from "@/features/jobs/get-config";

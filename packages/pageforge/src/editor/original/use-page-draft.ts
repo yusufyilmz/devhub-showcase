@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 
-import type { PageForgeDraft } from "@shared/types";
-import { pageForgePageContentSchema, pageLimits } from "@shared/types";
+import type { PageForgeDraft } from "@internal/types";
+import { pageForgePageContentSchema, pageLimits } from "@internal/types";
 
 import { applyPageForgeEdits, type PageForgeEditRequest } from "../../pages/page-edits";
 

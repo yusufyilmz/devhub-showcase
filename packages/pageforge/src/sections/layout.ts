@@ -4,7 +4,7 @@ import {
   type PageForgeSectionLayout as Layout,
   pageForgeLayoutLimits,
   pageForgeSectionLayoutSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 type Divider = { beforeId: string; afterId: string };
 type Point = { clientX: number; clientY: number };

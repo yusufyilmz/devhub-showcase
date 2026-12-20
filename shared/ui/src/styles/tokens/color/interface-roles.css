@@ -1,0 +1,176 @@
+/* These public roles belong to the two extended palettes. Keep them independent of brand overrides. */
+
+[data-mode]:is([data-theme="winter"], [data-theme="royal-indigo"]) {
+  --media-backdrop-warm: #f1ebdd;
+  --media-backdrop-cool: #e2e9e7;
+  --media-backdrop-neutral: #eee8de;
+  --media-backdrop-blush: #efe2dd;
+}
+
+[data-mode="light"]:is([data-theme="winter"], [data-theme="royal-indigo"]) {
+  --status-success: #009966;
+  --status-error: #e7000b;
+  --status-info: #0084d1;
+  --status-neutral: #45556c;
+}
+
+[data-mode="dark"]:is([data-theme="winter"], [data-theme="royal-indigo"]) {
+  --status-success: #00d492;
+  --status-error: #ff6467;
+  --status-info: #00bcff;
+  --status-neutral: #90a1b9;
+}
+
+[data-mode][data-theme="winter"] {
+  --brand-accent: #792c3a;
+  --action-highlight: #103d34;
+  --action-shade: #092f29;
+  --card-media-start: #f0f3ef;
+  --card-media-end: #d8d8cb;
+  --brand-highlight: #e4c89a;
+  --hero-surface: #f6eddf;
+  --hero-scrim-strong: #f6eddff7;
+  --hero-scrim-soft: #f6eddfc7;
+  --hero-scrim-clear: #f6eddf00;
+  --feature-first: #103d34;
+  --feature-second: #792c3a;
+  --feature-first-clear: #103d3400;
+  --feature-second-clear: #792c3a00;
+  --media-on-image: #ffffff;
+  --media-scrim: #092f29de;
+  --media-scrim-soft: #092f2914;
+  --media-scrim-clear: #092f2900;
+  --callout-border: #e4c89a;
+  --callout-glow: #103d341c;
+  --footer-surface: #092f29;
+  --footer-text: #fbf9f4;
+  --footer-subtle: #c8d7ce;
+  --footer-border: #466359;
+  --feedback-warning-surface: #f6eddf;
+  --feedback-error-surface: #f8ebe6;
+  --form-field-fill: #ffffff;
+}
+
+[data-mode="light"][data-theme="winter"] {
+  --background-accent-tint: #f1ebdd;
+  --background-grain-base: #ffffff;
+  --background-secondary-mesh: #f6eddf;
+  --selection-box-surface: #fbf9f4;
+  --selection-box-outline: #58665f;
+}
+
+[data-mode="dark"][data-theme="winter"] {
+  --background-accent-tint: #304f42;
+  --background-grain-base: #103d34;
+  --background-secondary-mesh: #1c473d;
+  --selection-box-surface: #092f29;
+  --selection-box-outline: #c8d7ce;
+}
+
+[data-mode][data-theme="royal-indigo"] {
+  --hero-scrim-strong: #211833f7;
+  --hero-scrim-soft: #211833c7;
+  --hero-scrim-clear: #21183300;
+  --feature-second: #432041;
+  --feature-first-clear: #32234800;
+  --feature-second-clear: #43204100;
+  --media-scrim: #110b22ed;
+  --media-scrim-soft: #110b2226;
+  --media-scrim-clear: #110b2200;
+  --callout-glow: #9657d852;
+  --footer-surface: #100c1c;
+}
+
+[data-mode="light"][data-theme="royal-indigo"] {
+  --brand-accent: #5530b9;
+  --action-highlight: #5530b9;
+  --action-shade: #6336dd;
+  --card-media-start: #f1ebfc;
+  --card-media-end: #6336dd;
+  --brand-highlight: #5530b9;
+  --hero-surface: #f6f3f8;
+  --feature-first: #f1ebfc;
+  --media-on-image: #191333;
+  --callout-border: #e5dfe8;
+  --footer-text: #191333;
+  --footer-subtle: #625a71;
+  --footer-border: #e5dfe8;
+  --feedback-warning-surface: #f9f0d7;
+  --feedback-error-surface: #fff2f1;
+  --form-field-fill: #fffdfa;
+  --background-accent-tint: #ebe2fb;
+  --background-grain-base: #fffdfa;
+  --background-secondary-mesh: #f1ebfc;
+  --selection-box-surface: #faf8f5;
+  --selection-box-outline: #625a71;
+}
+
+[data-mode="dark"][data-theme="royal-indigo"] {
+  --brand-accent: #d5c5ff;
+  --action-highlight: #d5c5ff;
+  --action-shade: #b09af7;
+  --card-media-start: #322348;
+  --card-media-end: #b09af7;
+  --brand-highlight: #d5c5ff;
+  --hero-surface: #211833;
+  --feature-first: #322348;
+  --media-on-image: #f7f2ff;
+  --callout-border: #3a314c;
+  --footer-text: #f7f2ff;
+  --footer-subtle: #c0b6d3;
+  --footer-border: #3a314c;
+  --feedback-warning-surface: #32271a;
+  --feedback-error-surface: #f8ebe6;
+  --form-field-fill: #372f43;
+  --background-accent-tint: #304f42;
+  --background-grain-base: #103d34;
+  --background-secondary-mesh: #1c473d;
+  --selection-box-surface: #092f29;
+  --selection-box-outline: #c8d7ce;
+}
+
+/* A nested legacy theme must resolve its own fallbacks instead of inheriting these roles. */
+
+:is([data-theme="winter"], [data-theme="royal-indigo"])
+  [data-theme]:where(:not([data-theme="winter"], [data-theme="royal-indigo"])) {
+  --brand-accent: initial;
+  --action-highlight: initial;
+  --action-shade: initial;
+  --card-media-start: initial;
+  --card-media-end: initial;
+  --brand-highlight: initial;
+  --hero-surface: initial;
+  --hero-scrim-strong: initial;
+  --hero-scrim-soft: initial;
+  --hero-scrim-clear: initial;
+  --feature-first: initial;
+  --feature-second: initial;
+  --feature-first-clear: initial;
+  --feature-second-clear: initial;
+  --media-on-image: initial;
+  --media-scrim: initial;
+  --media-scrim-soft: initial;
+  --media-scrim-clear: initial;
+  --callout-border: initial;
+  --callout-glow: initial;
+  --footer-surface: initial;
+  --footer-text: initial;
+  --footer-subtle: initial;
+  --footer-border: initial;
+  --feedback-warning-surface: initial;
+  --feedback-error-surface: initial;
+  --form-field-fill: initial;
+  --media-backdrop-warm: initial;
+  --media-backdrop-cool: initial;
+  --media-backdrop-neutral: initial;
+  --media-backdrop-blush: initial;
+  --background-accent-tint: initial;
+  --background-grain-base: initial;
+  --background-secondary-mesh: initial;
+  --selection-box-surface: initial;
+  --selection-box-outline: initial;
+  --status-success: initial;
+  --status-error: initial;
+  --status-info: initial;
+  --status-neutral: initial;
+}

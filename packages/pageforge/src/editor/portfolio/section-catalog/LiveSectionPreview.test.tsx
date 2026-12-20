@@ -7,7 +7,7 @@ import {
   createSectionTemplate,
   profile,
   profileSchema,
-} from "@shared/types";
+} from "@internal/types";
 
 import { LiveSectionPreview } from "./LiveSectionPreview";
 import { sectionExamples, viewOnlySectionExamples } from "./preview-examples";

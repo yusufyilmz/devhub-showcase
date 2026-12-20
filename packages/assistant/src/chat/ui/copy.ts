@@ -1,6 +1,6 @@
-import { getMessages, type Locale } from "@shared/i18n";
-import type { ChatStarterIcon } from "@shared/ui/chat-starter";
-import type { ChatStarter } from "@shared/ui/chat-window";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import type { ChatStarterIcon } from "@mydevstudio/ui/chat-starter";
+import type { ChatStarter } from "@mydevstudio/ui/chat-window";
 
 /** Icons stay in code; titles, details and prompts come from the `chat.chatWindow` catalog. */
 const starterIcons: readonly ChatStarterIcon[] = ["pen", "lines", "layout"];

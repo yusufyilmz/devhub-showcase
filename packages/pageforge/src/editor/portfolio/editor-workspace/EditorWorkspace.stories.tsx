@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { profile } from "@shared/types";
+import { profile } from "@internal/types";
 
 import { ProfileFields } from "../ProfileFields";
 import { DraftPreviewPane } from "./DraftPreviewPane";

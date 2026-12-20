@@ -2,8 +2,8 @@
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { draftStorage } from "@shared/runtime/storage";
-import { profile } from "@shared/types";
+import { draftStorage } from "@internal/runtime/storage";
+import { profile } from "@internal/types";
 
 import type { RecoveryOptions } from "./types";
 import { useDraftRecovery } from "./use-draft-recovery";

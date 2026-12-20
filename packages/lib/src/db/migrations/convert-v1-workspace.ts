@@ -1,5 +1,5 @@
-import { createTask } from "@shared/types";
-import type { Workspace } from "@shared/types/workspace";
+import { createTask } from "@internal/types";
+import type { Workspace } from "@internal/types/workspace";
 
 import { ScheduleService } from "../../services/schedule/scheduling";
 import { trainerIngredients } from "./trainer-ingredients";

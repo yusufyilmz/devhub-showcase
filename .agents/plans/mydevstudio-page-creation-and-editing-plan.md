@@ -102,13 +102,13 @@ After the [Sections checks](2026-12-12-ui-sections.md), trace one Engineer portf
 
 **Compose a full-width image hero, a sticky two-column body and a normal contact section in one private draft.** Use current Hero, Text/List and CTA kinds. Start from the current Layout and Editor frames. Include the same fixture in Storybook, saved preview and the public projection. Check 320, 390, 768 and 1440 px, 200% browser zoom, a long biography and a rail taller than the viewport. Save and reopen the page, then change Comfortable to Compact and verify an explicit local override survives. This ticket establishes whether the model works before investing in AI or motion delivery.
 
-[form]: https://github.com/yusufyilmz/devhub-showcase/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/views/pageforge/create-page-form.tsx
-[sites]: https://github.com/yusufyilmz/devhub-showcase/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/views/pageforge/sites-view.tsx
-[schema]: https://github.com/yusufyilmz/devhub-showcase/blob/9f812fff458e3c83326944ce87f57fe473a50705/packages/types/src/page/pageforge/schema.ts
-[renderer]: https://github.com/yusufyilmz/devhub-showcase/blob/9f812fff458e3c83326944ce87f57fe473a50705/packages/ui/src/pageforge/page-composition/page-composition.tsx
-[edits]: https://github.com/yusufyilmz/devhub-showcase/blob/9f812fff458e3c83326944ce87f57fe473a50705/packages/lib/src/services/pageforge/page-edits.ts
-[ai]: https://github.com/yusufyilmz/devhub-showcase/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/services/pageforge/assistant.ts
-[images]: https://github.com/yusufyilmz/devhub-showcase/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/services/pageforge/image-rendition.ts
+[form]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/views/pageforge/create-page-form.tsx
+[sites]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/views/pageforge/sites-view.tsx
+[schema]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/packages/types/src/page/pageforge/schema.ts
+[renderer]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/shared/ui/src/pageforge/page-composition/page-composition.tsx
+[edits]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/packages/lib/src/services/pageforge/page-edits.ts
+[ai]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/services/pageforge/assistant.ts
+[images]: https://github.com/yusufyilmz/mydevstudio/blob/9f812fff458e3c83326944ce87f57fe473a50705/apps/my-dev-studio/services/pageforge/image-rendition.ts
 [upstream]: https://github.com/yusufyilmz/pageforge-ai/blob/82ee192f7b9125bf42b899fb3e356c2be4983eb2/src/components/page-builder/PageBuilderInterface.tsx
 [fig-create]: https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=545-16994
 [fig-layout]: https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=549-22645

@@ -2,9 +2,9 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { PortfolioActions } from "@shared/runtime/studio";
-import { PortfolioActionsProvider } from "@shared/runtime/studio";
-import { profile } from "@shared/types";
+import type { PortfolioActions } from "@internal/runtime/studio";
+import { PortfolioActionsProvider } from "@internal/runtime/studio";
+import { profile } from "@internal/types";
 
 import { GoogleImportEditor } from "./GoogleImportEditor";
 
@@ -29,8 +29,8 @@ function withActions(ui: React.ReactElement) {
   return <PortfolioActionsProvider actions={actions}>{ui}</PortfolioActionsProvider>;
 }
 
-vi.mock("@shared/auth/providers", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@shared/auth/providers")>();
+vi.mock("@mydevstudio/services/auth/providers", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@mydevstudio/services/auth/providers")>();
   return {
     ...actual,
     loadGoogleConsent: mocks.load,

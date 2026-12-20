@@ -2,15 +2,15 @@
 
 import type { ComponentProps, ReactNode } from "react";
 
-import { ChatSection } from "@shared/assistant/chat/ui";
-import { getPortfolioResources } from "@shared/pageforge/portfolio";
+import { ChatSection } from "@internal/assistant/chat/ui";
+import { getPortfolioResources } from "@internal/pageforge/portfolio";
 import {
   type ArrangePortfolioSections,
   EngineerPage,
   PortfolioSources,
-} from "@shared/pageforge/portfolio/ui";
-import type { ChatMessage } from "@shared/types";
-import { type PortfolioProfile, publicChatSources, selectPortfolioContent } from "@shared/types";
+} from "@internal/pageforge/portfolio/ui";
+import type { ChatMessage } from "@internal/types";
+import { type PortfolioProfile, publicChatSources, selectPortfolioContent } from "@internal/types";
 
 interface EngineerPortfolioProps {
   arrange?: ArrangePortfolioSections;

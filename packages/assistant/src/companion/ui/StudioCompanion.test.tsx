@@ -10,7 +10,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { accountPreferenceSession } from "@shared/runtime/storage";
+import { accountPreferenceSession } from "@internal/runtime/storage";
 
 import type { CompanionEvent } from "../types";
 import { useActivity } from "../use-activity";

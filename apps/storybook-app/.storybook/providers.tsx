@@ -1,9 +1,9 @@
 import type { Decorator } from "@storybook/react-vite";
 import { useGlobals } from "storybook/preview-api";
 
-import { NotificationProvider, useNotification } from "@shared/runtime/notifications";
-import { ThemeContext } from "@shared/ui/theme/context";
-import { NotificationViewport } from "@shared/ui/toast";
+import { NotificationProvider, useNotification } from "@internal/runtime/notifications";
+import { ThemeContext } from "@mydevstudio/ui/theme/context";
+import { NotificationViewport } from "@mydevstudio/ui/toast";
 
 function Notifications() {
   const { notification, close } = useNotification();

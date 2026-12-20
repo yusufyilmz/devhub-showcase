@@ -1,5 +1,5 @@
-import type { ChatMessage } from "@shared/types";
-import { ChatRole } from "@shared/types";
+import type { ChatMessage } from "@internal/types";
+import { ChatRole } from "@internal/types";
 
 import { countTextTokens } from "../../generation/token-budget";
 

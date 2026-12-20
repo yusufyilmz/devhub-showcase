@@ -1,4 +1,4 @@
-import { urls } from "@shared/config/urls";
+import { urls } from "@internal/config/urls";
 
 // Client-side Trello service that routes all requests through our backend API
 import type {

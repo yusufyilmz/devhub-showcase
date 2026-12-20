@@ -2,14 +2,14 @@
 
 import { useId } from "react";
 
-import { useMessages } from "@shared/i18n/react";
+import { useMessages } from "@internal/config/i18n/react";
 import type {
   PageForgeBinding,
   PageForgeCollectionProjection,
   PageForgeSectionNode,
-} from "@shared/types/page";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
+} from "@internal/types/page";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 type Props = {
   node: PageForgeSectionNode;

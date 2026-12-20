@@ -5,8 +5,8 @@ import {
   getPortfolioCopy,
   type PortfolioProfile,
   type SectionRendererId,
-} from "@shared/types";
-import { Card } from "@shared/ui/card";
+} from "@internal/types";
+import { Card } from "@mydevstudio/ui/card";
 
 function Work({ profile, visual = false }: { profile: PortfolioProfile; visual?: boolean }) {
   const text = getPortfolioCopy(profile.portfolioLanguage);

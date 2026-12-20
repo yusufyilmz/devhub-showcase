@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import type { PortfolioProfile, suggestCvEvidence } from "@shared/types";
-import { Button } from "@shared/ui/button";
+import type { PortfolioProfile, suggestCvEvidence } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 
 import type { InterviewPrep, RequestInterviewPrep } from "./types";
 

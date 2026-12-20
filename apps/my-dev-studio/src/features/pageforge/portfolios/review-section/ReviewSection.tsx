@@ -5,11 +5,11 @@ import { useTransition } from "react";
 
 import { Inbox } from "lucide-react";
 
-import { Badge } from "@shared/ui/badge";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { EmptyState } from "@shared/ui/empty-state";
-import { List, ListItem } from "@shared/ui/list";
+import { Badge } from "@mydevstudio/ui/badge";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { EmptyState } from "@mydevstudio/ui/empty-state";
+import { List, ListItem } from "@mydevstudio/ui/list";
 
 import { ReviewButton } from "./ReviewButton";
 import { reviewSectionStyles as styles } from "./styles";

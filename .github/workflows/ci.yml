@@ -53,7 +53,11 @@ jobs:
 
       - name: Detect changed applications
         id: apps
-        run: node tools/dev-tools/ci/changes.ts
+        run: >-
+          node shared/dev-tools/mydevstudio/ci/changes.ts
+          --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH"
+          --head "$GITHUB_SHA" --github-output "$GITHUB_OUTPUT"
+          --step-summary "$GITHUB_STEP_SUMMARY"
 
   # ----------------------------------------
   # Code quality, security and build
@@ -214,7 +218,7 @@ jobs:
 
     if: >-
       ${{ github.event.repository.private == false
-      && github.repository == 'yusufyilmz/devhub-showcase'
+      && github.repository == 'yusufyilmz/mydevstudio'
       && github.ref == 'refs/heads/main'
       && github.event_name != 'pull_request'
       && needs.changes.outputs.studio == 'true' }}

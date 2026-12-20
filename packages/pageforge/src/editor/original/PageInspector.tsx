@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 
-import type { PageForgeAsset, PageForgePlacement, PageForgeSection } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
+import type { PageForgeAsset, PageForgePlacement, PageForgeSection } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 import {
   type ApproveImageAction,

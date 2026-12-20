@@ -2,9 +2,9 @@
 
 import { type FC, useEffect, useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { Typography } from "@shared/ui/typography";
-import { logger } from "@shared/utils/client-logger";
+import { logger } from "@internal/utils/client-logger";
+import { Button } from "@mydevstudio/ui/button";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { trelloActions } from "../../stores/trelloStore";
 import type { TrelloCard } from "../../types";

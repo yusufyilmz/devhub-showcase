@@ -1,8 +1,8 @@
-import { Button } from "@shared/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@shared/ui/card";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { Textarea } from "@shared/ui/textarea";
+import { Button } from "@mydevstudio/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@mydevstudio/ui/card";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import type { LinkedInAlerts, RunJobAction } from "./types";
 

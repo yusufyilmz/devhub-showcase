@@ -2,8 +2,8 @@
 
 import type { ReactNode } from "react";
 
-import type { PageForgeSectionNode } from "@shared/types/page";
-import { TimelineItem } from "@shared/ui/timeline";
+import type { PageForgeSectionNode } from "@internal/types/page";
+import { TimelineItem } from "@mydevstudio/ui/timeline";
 
 import { useVisibleEntries } from "./useVisibleEntries";
 import { visibilityClasses } from "./visibility";

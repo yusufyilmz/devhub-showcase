@@ -3,24 +3,24 @@
 import type { ReactNode } from "react";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
 
-import { useLocale, useMessages } from "@shared/i18n/react";
-import { AssistantFeedback, AssistantTools } from "@shared/pageforge/portfolio/assistant";
-import { ProposalComparison } from "@shared/pageforge/portfolio/proposal-comparison";
-import { chatStorage } from "@shared/runtime/storage";
-import { useAssistantActions } from "@shared/runtime/studio";
-import type { PortfolioProfile } from "@shared/types";
+import { useLocale, useMessages } from "@internal/config/i18n/react";
+import { AssistantFeedback, AssistantTools } from "@internal/pageforge/portfolio/assistant";
+import { ProposalComparison } from "@internal/pageforge/portfolio/proposal-comparison";
+import { chatStorage } from "@internal/runtime/storage";
+import { useAssistantActions } from "@internal/runtime/studio";
+import type { PortfolioProfile } from "@internal/types";
 import {
   type AiEditProposal,
   type AssistantTaskOptions,
   aiEditProposalSchema,
   applyAiEdit,
-} from "@shared/types";
-import { AssistantProposal } from "@shared/ui/assistant-proposal";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Label as LibraryLabel } from "@shared/ui/label";
-import { Textarea as LibraryTextarea } from "@shared/ui/textarea";
+} from "@internal/types";
+import { AssistantProposal } from "@mydevstudio/ui/assistant-proposal";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Label as LibraryLabel } from "@mydevstudio/ui/label";
+import { Textarea as LibraryTextarea } from "@mydevstudio/ui/textarea";
 
 import { ChatScreen } from "../../chat/ui/ChatScreen";
 import { isWorkspaceCommand } from "./account-preference-command";

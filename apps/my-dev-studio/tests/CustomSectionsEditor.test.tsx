@@ -8,15 +8,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   CustomSectionsEditor,
   SectionSettingsEditor,
-} from "@shared/pageforge/portfolio/section-editors";
-import { CustomPortfolioSection, RegisteredSections } from "@shared/pageforge/portfolio/ui";
+} from "@internal/pageforge/portfolio/section-editors";
+import { CustomPortfolioSection, RegisteredSections } from "@internal/pageforge/portfolio/ui";
 import type {
   CvLibrary,
   PortfolioActions,
   ProfileActionResult,
   ProfileSaveInput,
   SectionLibrary,
-} from "@shared/runtime/studio";
+} from "@internal/runtime/studio";
 import {
   type CustomSection,
   customSectionViews,
@@ -25,7 +25,7 @@ import {
   type PortfolioProfile,
   profile,
   profileSchema,
-} from "@shared/types";
+} from "@internal/types";
 
 import { StudioProfileEditor as ProfileEditor } from "@/features/pageforge/portfolios/editor/StudioProfileEditor";
 

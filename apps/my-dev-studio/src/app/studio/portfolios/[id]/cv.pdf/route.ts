@@ -1,4 +1,4 @@
-import { managedPortfolioWorkspace } from "@shared/lib/services/managed-portfolios";
+import { managedPortfolioWorkspace } from "@internal/lib/services/managed-portfolios";
 
 import { cvResponse } from "@/features/cv/get-response";
 import { managedFailure } from "@/features/pageforge/portfolios/managed-portfolios/get-api";

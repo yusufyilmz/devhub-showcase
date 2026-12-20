@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import { editCvPath } from "@shared/types";
+import { editCvPath } from "@internal/types";
 
 import { getModeratedPortfolioUsername } from "@/features/reviews/get-service";
 

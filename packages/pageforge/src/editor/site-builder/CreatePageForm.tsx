@@ -2,10 +2,10 @@
 
 import { useActionState } from "react";
 
-import { getMessages, type Locale } from "@shared/i18n";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 type State = { title: string; error?: string };
 

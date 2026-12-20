@@ -1,11 +1,11 @@
 import { ZodError } from "zod";
 
-import { AuthAccessError, requireConfirmedUser } from "@shared/auth";
 import {
   cvLibraryWriteSchema as inputSchema,
   cvLibrarySchema as librarySchema,
-} from "@shared/types";
-import type { Json } from "@shared/types/supabase";
+} from "@internal/types";
+import type { Json } from "@internal/types/supabase";
+import { AuthAccessError, requireConfirmedUser } from "@mydevstudio/services/auth";
 
 import { createClient as createServerClient } from "../../db/clients/server";
 

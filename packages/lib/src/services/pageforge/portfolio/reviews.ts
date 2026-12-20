@@ -1,5 +1,5 @@
-import { type PortfolioWorkspace, ReviewState } from "@shared/types";
-import type { Logger } from "@shared/utils/logger";
+import { type PortfolioWorkspace, ReviewState } from "@internal/types";
+import type { Logger } from "@internal/utils/logger";
 
 import {
   createPortfolioAccessServer,

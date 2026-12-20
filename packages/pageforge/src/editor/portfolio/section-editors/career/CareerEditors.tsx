@@ -1,7 +1,7 @@
 "use client";
 
-import { Checkbox } from "@shared/ui/checkbox";
-import { Label as LibraryLabel } from "@shared/ui/label";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Label as LibraryLabel } from "@mydevstudio/ui/label";
 
 import { EditorField, LinesField, SelectField } from "../../PortfolioFields";
 import { educationPlaceholders } from "../../sections/configured/education-placeholders";

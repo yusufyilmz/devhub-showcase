@@ -1,9 +1,9 @@
 import styles from "./playground.module.css";
 
-import { type PageForgeSectionDraft, pageForgeSectionLimits } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { ChevronLeft, Plus, Trash2 } from "@shared/ui/icons";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shared/ui/tabs";
+import { type PageForgeSectionDraft, pageForgeSectionLimits } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { ChevronLeft, Plus, Trash2 } from "@mydevstudio/ui/icons";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mydevstudio/ui/tabs";
 
 import { ComponentCustomizer, canCustomize } from "./ComponentCustomizer";
 import { BlockFields, RegionFields } from "./ContentFields";

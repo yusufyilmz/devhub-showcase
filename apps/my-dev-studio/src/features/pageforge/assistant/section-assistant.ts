@@ -2,12 +2,10 @@ import { createHash } from "node:crypto";
 
 import { z } from "zod";
 
-import { PageForgeProposalModel } from "@shared/assistant/pageforge-proposal";
-import { premiumAiConfigured, runBilledOperation } from "@shared/billing/server";
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
-import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
-import { allowStudioAssistant } from "@shared/lib/services/rate-limits";
-import { pageEditor } from "@shared/pageforge/pages";
+import { PageForgeProposalModel } from "@internal/assistant/pageforge-proposal";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
+import { pageEditor } from "@internal/pageforge/pages";
 import {
   acceptSectionProposal,
   createSection,
@@ -17,11 +15,13 @@ import {
   type SectionProposal,
   sectionCapabilities,
   sectionRequestSchema,
-} from "@shared/pageforge/sections";
-import { pageForgeIdSchema as id, pageForgeSectionDraftSchema } from "@shared/types/page";
+} from "@internal/pageforge/sections";
+import { pageForgeIdSchema as id, pageForgeSectionDraftSchema } from "@internal/types/page";
 
 import { env } from "@/env";
+import { runStudioOperation } from "@/features/assistant/studio-operation";
 import { requireWorkspace } from "@/features/auth/get-auth";
+import { premiumAiConfigured } from "@/features/billing/server";
 
 import { requirePageForgeBuilder } from "../access/builder-access";
 import { openAssistantTicket, sealAssistantTicket } from "./assistant-ticket";
@@ -152,11 +152,10 @@ export async function proposeSectionCopy(scope: Scope, raw: unknown) {
   )
     changed();
   const profile = await readProfile();
-  if (!profile?.id || !(await allowStudioAssistant(user.id)))
-    throw new Error("Assistant unavailable");
+  if (!profile?.id) throw new Error("Assistant unavailable");
   const signal = AbortSignal.timeout(45_000);
-  return runBilledOperation(
-    { accountId: user.id, feature: "studio_assistant", profileId: profile.id, requestId, signal },
+  return runStudioOperation(
+    { accountId: user.id, requestId, resourceId: profile.id, signal },
     async () => {
       const copy = await new PageForgeProposalModel().composition(prompt, heading, signal);
       const latest = await load();

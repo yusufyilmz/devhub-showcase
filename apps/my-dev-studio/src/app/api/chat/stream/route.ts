@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { PortfolioChatModel } from "@shared/assistant";
+import { PortfolioChatModel } from "@internal/assistant";
 
 import { requireMainPortfolioChat } from "@/features/assistant/visitor-chat/get-stream-access";
 import { sameOrigin } from "@/features/auth/get-auth";

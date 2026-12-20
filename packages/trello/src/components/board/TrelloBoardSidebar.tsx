@@ -4,11 +4,11 @@ import { type CSSProperties, type FC, type ReactNode, useState } from "react";
 
 import { shallow } from "zustand/shallow";
 
-import { Button } from "@shared/ui/button";
-import { cn } from "@shared/ui/cn";
-import { Flex } from "@shared/ui/flex";
-import { TextField } from "@shared/ui/text-field";
-import { Typography } from "@shared/ui/typography";
+import { Button } from "@mydevstudio/ui/button";
+import { cn } from "@mydevstudio/ui/cn";
+import { Flex } from "@mydevstudio/ui/flex";
+import { TextField } from "@mydevstudio/ui/text-field";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
 import type { TrelloBoard } from "../../types";

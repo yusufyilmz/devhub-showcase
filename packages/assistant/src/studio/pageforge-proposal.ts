@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { env } from "@shared/env";
+import { env } from "@internal/config/env";
 import {
   type PageForgeSection,
   pageForgeLayouts,
@@ -9,7 +9,7 @@ import {
   pageForgeSiteSchema,
   pageLimits,
   pageRegionIds,
-} from "@shared/types";
+} from "@internal/types";
 
 import { AssistantService } from "../generation/provider";
 

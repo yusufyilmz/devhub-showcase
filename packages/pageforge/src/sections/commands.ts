@@ -2,7 +2,7 @@ import {
   type PageForgeSectionDraft,
   pageForgeSectionDraftSchema,
   pageForgeSectionNodeSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { type SectionCommand, sectionCommandBatchSchema } from "./command-schema";
 import { editFields, resetNode, updateNode } from "./fields";

@@ -1,18 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/types";
+import { profile } from "@internal/types";
 
 const mocks = vi.hoisted(() => ({ limit: vi.fn(), read: vi.fn() }));
-vi.mock("@shared/lib/services/published-profile", () => ({
+vi.mock("@internal/lib/services/published-profile", () => ({
   readPublicProfileByUsername: mocks.read,
 }));
-vi.mock("@shared/lib/services/rate-limits", () => ({ allowPortfolioChat: mocks.limit }));
+vi.mock("@internal/lib/services/rate-limits", () => ({ allowPortfolioChat: mocks.limit }));
 
 import { createMainPortfolioChat } from "./main-portfolio-chat";
 
 const { requireMainPortfolioChat, assertCurrentPublication } = createMainPortfolioChat({
   configured: () =>
     Boolean(process.env.OPENAI_API_KEY && process.env.REDIS_URL && process.env.REDIS_TOKEN),
+  visitorAddress: async () => "192.0.2.1",
 });
 
 const session = "11111111-1111-4111-8111-111111111111";
@@ -39,10 +40,18 @@ describe("PortfolioChatAccess", () => {
       const result = await requireMainPortfolioChat("alex", session);
       expect(mocks.read).toHaveBeenCalledWith("alex");
       expect(result.knowledge.source.profileId).toBe("main");
-      expect(mocks.limit).toHaveBeenCalledWith("main", session);
+      expect(mocks.limit).toHaveBeenCalledWith("main", "192.0.2.1");
       mocks.read.mockResolvedValue(null);
       await expect(requireMainPortfolioChat("alex", session)).rejects.toThrow("not available");
       expect(mocks.read).toHaveBeenCalledTimes(2);
+    });
+    it("keeps the same visitor bucket when a new conversation starts", async () => {
+      await requireMainPortfolioChat("alex", session);
+      await requireMainPortfolioChat("alex", crypto.randomUUID());
+      expect(mocks.limit.mock.calls).toEqual([
+        ["main", "192.0.2.1"],
+        ["main", "192.0.2.1"],
+      ]);
     });
     it("does not fall back to the main portfolio or enable paid chat for other accounts", async () => {
       mocks.read.mockResolvedValue({
@@ -86,4 +95,4 @@ describe("PortfolioChatAccess", () => {
 });
 
 // Keep per-test configuration mutable; production schemas are validated separately.
-vi.mock("@shared/env", () => ({ env: process.env }));
+vi.mock("@internal/config/env", () => ({ env: process.env }));

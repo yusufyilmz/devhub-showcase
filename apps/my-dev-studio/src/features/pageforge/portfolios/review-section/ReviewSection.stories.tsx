@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { NotificationProvider } from "@shared/runtime/notifications";
-import { ReviewState } from "@shared/types/portfolio";
+import { NotificationProvider } from "@internal/runtime/notifications";
+import { ReviewState } from "@internal/types/portfolio";
 
 import { ReviewSection } from "./ReviewSection";
 import type { ReviewSectionProps } from "./types";

@@ -26,9 +26,9 @@ vi.mock("react", async (importOriginal) => {
     },
   };
 });
-vi.mock("@shared/auth/server", () => ({ createClient: mocks.createClient }));
+vi.mock("@mydevstudio/services/auth/server", () => ({ createClient: mocks.createClient }));
 
-import { profile } from "@shared/types";
+import { profile } from "@internal/types";
 
 import { readWorkspaceSnapshot, requireAdmin, requireWorkspace } from "./get-auth";
 

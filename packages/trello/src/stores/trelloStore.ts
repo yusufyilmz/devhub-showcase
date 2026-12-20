@@ -2,7 +2,7 @@ import { devtools } from "zustand/middleware";
 import { shallow } from "zustand/shallow";
 import { createWithEqualityFn } from "zustand/traditional";
 
-import { createComponentLogger } from "@shared/utils/client-logger";
+import { createComponentLogger } from "@internal/utils/client-logger";
 
 import { CLIENT_TRELLO_CONFIG } from "../constants";
 import { BoardService } from "../services/BoardService";

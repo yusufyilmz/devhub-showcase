@@ -1,7 +1,7 @@
 "use client";
 import "../workflow.css";
 
-import { Button } from "@shared/ui/button";
+import { Button } from "@mydevstudio/ui/button";
 
 import type { DraftRecoveryProps } from "./types";
 

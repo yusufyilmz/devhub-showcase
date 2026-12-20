@@ -3,13 +3,13 @@ import styles from "./inspector.module.css";
 
 import { createContext, type ReactNode, useContext } from "react";
 
-import type { PageForgePageDraft, PageForgeSectionTheme } from "@shared/types/page";
-import { updateAppearance } from "@shared/ui/appearance";
-import { Button } from "@shared/ui/button";
-import { ChevronDown, Palette, RotateCcw } from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
-import { LayoutPicker } from "@shared/ui/layout-picker";
-import { ThemeCustomizer } from "@shared/ui/theme-customizer";
+import type { PageForgePageDraft, PageForgeSectionTheme } from "@internal/types/page";
+import { updateAppearance } from "@mydevstudio/ui/appearance";
+import { Button } from "@mydevstudio/ui/button";
+import { ChevronDown, Palette, RotateCcw } from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
+import { LayoutPicker } from "@mydevstudio/ui/layout-picker";
+import { ThemeCustomizer } from "@mydevstudio/ui/theme-customizer";
 
 import { type ThemeContext, themeInheritance } from "../../pages/theme-inheritance";
 import { presetValues, resetThemeSetting } from "./theme-inheritance";

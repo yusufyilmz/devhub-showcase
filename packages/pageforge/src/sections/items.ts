@@ -3,7 +3,7 @@ import {
   type PageForgeSectionDraft,
   type PageForgeSectionNode,
   pageForgeSectionItemSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import type { SectionCommand } from "./command-schema";
 import { remapSectionIds, sectionReferences } from "./identity";

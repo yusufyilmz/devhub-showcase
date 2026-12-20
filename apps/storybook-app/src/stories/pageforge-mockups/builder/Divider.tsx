@@ -7,12 +7,12 @@ import {
   constrainDividerDrag,
   previewDividerDrag,
   type SectionSize,
-} from "@shared/pageforge/sections";
+} from "@internal/pageforge/sections";
 import type {
   PageForgeLayoutAxis,
   PageForgeLayoutCell,
   PageForgeSectionLayout,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 type Layout = PageForgeSectionLayout;
 export type ResizeContext = {

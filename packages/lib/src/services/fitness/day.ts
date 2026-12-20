@@ -1,5 +1,5 @@
-import { createTask, defaultDetails, type Task, type Workspace } from "@shared/types";
-import { dateKey } from "@shared/utils/date";
+import { createTask, defaultDetails, type Task, type Workspace } from "@internal/types";
+import { dateKey } from "@internal/utils/date";
 
 import { ScheduleService } from "../schedule/scheduling";
 import { TaskService } from "../task";

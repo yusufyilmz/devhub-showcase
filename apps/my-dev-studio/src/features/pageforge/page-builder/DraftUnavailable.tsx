@@ -1,6 +1,6 @@
-import { getMessages, type Locale } from "@shared/i18n";
-import { Alert } from "@shared/ui/alert";
-import { Button } from "@shared/ui/button";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import { Alert } from "@mydevstudio/ui/alert";
+import { Button } from "@mydevstudio/ui/button";
 
 import { sitesPath } from "../routes";
 

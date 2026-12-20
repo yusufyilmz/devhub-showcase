@@ -7,16 +7,16 @@ import type {
   PageForgeDraft,
   PageForgePlacement,
   PageForgeSettings,
-} from "@shared/types";
-import { layoutSupportsRegion, pageRegionIds } from "@shared/types";
-import { Button } from "@shared/ui/button";
+} from "@internal/types";
+import { layoutSupportsRegion, pageRegionIds } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 import {
   type PreviewAppearance,
   type PreviewDevice,
   PreviewToolbar,
-} from "@shared/ui/preview-toolbar";
-import { SelectField, SelectItem } from "@shared/ui/select";
-import { Switch } from "@shared/ui/switch";
+} from "@mydevstudio/ui/preview-toolbar";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Switch } from "@mydevstudio/ui/switch";
 
 import { pageForgeSectionPresets as starters } from "../../templates/templates";
 import type { GalleryActions } from "./GalleryImagesEditor";

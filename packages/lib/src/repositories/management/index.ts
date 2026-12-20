@@ -1,5 +1,5 @@
-import type { PortfolioProfile } from "@shared/types";
-import type { Json, SupabaseDbClient } from "@shared/types/supabase";
+import type { PortfolioProfile } from "@internal/types";
+import type { Json, SupabaseDbClient } from "@internal/types/supabase";
 
 import { ProfileAccessError, ProfileSetupError, ProfileUsernameError } from "../profile/contract";
 import { SupabaseProfileRepository } from "../profile/index";

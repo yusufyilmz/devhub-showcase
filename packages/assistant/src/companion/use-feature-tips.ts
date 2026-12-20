@@ -6,7 +6,7 @@ import {
   accountPreferenceSession,
   companionStorage,
   type TipSettings,
-} from "@shared/runtime/storage";
+} from "@internal/runtime/storage";
 
 import type { AgentFeature, AgentGuide } from "./types";
 

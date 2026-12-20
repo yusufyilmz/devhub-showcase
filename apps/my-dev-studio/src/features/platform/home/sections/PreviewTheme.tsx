@@ -17,8 +17,8 @@ import {
   getPreviewAccent,
   type PortfolioAccentId,
   type PortfolioTheme,
-} from "@shared/types";
-import { cn } from "@shared/ui/cn";
+} from "@internal/types";
+import { cn } from "@mydevstudio/ui/cn";
 
 type PreviewTheme = {
   accent: PortfolioAccentId;

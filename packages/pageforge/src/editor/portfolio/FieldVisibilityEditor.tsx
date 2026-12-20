@@ -1,7 +1,7 @@
 "use client";
-import { type ContactField, contactFields, type PortfolioProfile } from "@shared/types";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Label } from "@shared/ui/label";
+import { type ContactField, contactFields, type PortfolioProfile } from "@internal/types";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Label } from "@mydevstudio/ui/label";
 
 import { SelectField } from "./PortfolioFields";
 import { fieldVisibilityStyles } from "./styles";

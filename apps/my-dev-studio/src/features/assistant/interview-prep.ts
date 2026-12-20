@@ -1,11 +1,11 @@
 import { z } from "zod";
 
-import { proposeInterviewPrep } from "@shared/assistant/jobs";
-import { premiumAiConfigured, runBilledOperation } from "@shared/billing/server";
-import { ProfileAccessError } from "@shared/lib/services/profile";
-import { allowStudioAssistant } from "@shared/lib/services/rate-limits";
+import { proposeInterviewPrep } from "@internal/assistant/jobs";
+import { ProfileAccessError } from "@internal/lib/services/profile";
 
+import { runStudioOperation, StudioAttemptLimit } from "@/features/assistant/studio-operation";
 import { requireWorkspace } from "@/features/auth/get-auth";
+import { premiumAiConfigured } from "@/features/billing/server";
 
 const maxRequestBytes = 75_000;
 const providerTimeoutMs = 45_000;
@@ -34,17 +34,15 @@ export async function prepareInterview(input: unknown): Promise<InterviewPrepRes
     if (JSON.stringify(input)?.length > maxRequestBytes)
       return { error: "Choose less CV evidence and try again.", ok: false, status: 413 };
     const { requestId, ...context } = requestSchema.parse(input);
-    if (!(await allowStudioAssistant(user.id)))
-      return { error: "Assistant attempt limit reached.", ok: false, status: 429 };
-    const prep = await runBilledOperation(
+    const signal = AbortSignal.timeout(providerTimeoutMs);
+    const prep = await runStudioOperation(
       {
         accountId: user.id,
-        feature: "studio_assistant",
-        profileId: snapshot.id,
         requestId,
-        signal: AbortSignal.timeout(providerTimeoutMs),
+        resourceId: snapshot.id,
+        signal,
       },
-      () => proposeInterviewPrep(context, AbortSignal.timeout(providerTimeoutMs)),
+      () => proposeInterviewPrep(context, signal),
     );
     return { ok: true, prep };
   } catch (error) {
@@ -53,6 +51,8 @@ export async function prepareInterview(input: unknown): Promise<InterviewPrepRes
 }
 
 function failure(error: unknown): InterviewPrepResult {
+  if (error instanceof StudioAttemptLimit)
+    return { error: "Assistant attempt limit reached.", ok: false, status: 429 };
   if (error instanceof ProfileAccessError)
     return { error: "Sign in to prepare for an interview.", ok: false, status: 403 };
   if (error instanceof z.ZodError || error instanceof SyntaxError)

@@ -1,4 +1,4 @@
-import { createJobResearchImporter } from "@shared/lib/services/job-research";
+import { createJobResearchImporter } from "@internal/lib/services/job-research";
 
 import { jobStorageSettings } from "@/features/jobs/get-config";
 

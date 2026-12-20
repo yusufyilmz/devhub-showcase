@@ -4,13 +4,13 @@ import { type ReactNode, useState } from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
-import type { PageForgeSectionNode } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Card, CardContent, CardProject } from "@shared/ui/card";
-import { CardTextReveal } from "@shared/ui/card-text-reveal";
-import { type CardTool, CardTools } from "@shared/ui/card-tools";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@shared/ui/hover-card";
-import { RevealCard } from "@shared/ui/reveal-card";
+import type { PageForgeSectionNode } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Card, CardContent, CardProject } from "@mydevstudio/ui/card";
+import { CardTextReveal } from "@mydevstudio/ui/card-text-reveal";
+import { type CardTool, CardTools } from "@mydevstudio/ui/card-tools";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@mydevstudio/ui/hover-card";
+import { RevealCard } from "@mydevstudio/ui/reveal-card";
 
 type Node = Extract<PageForgeSectionNode, { kind: "card" | "service" }>;
 type Props = {

@@ -1,5 +1,5 @@
-import { managedPortfolioWorkspace } from "@shared/lib/services/managed-portfolios";
-import { createPublicationHandlers } from "@shared/lib/services/portfolio-publication";
+import { managedPortfolioWorkspace } from "@internal/lib/services/managed-portfolios";
+import { createPublicationHandlers } from "@internal/lib/services/portfolio-publication";
 
 import { requireWorkspace } from "@/features/auth/get-auth";
 import { portfolioAccessConfiguration } from "@/features/pageforge/portfolios/public/get-access-session";

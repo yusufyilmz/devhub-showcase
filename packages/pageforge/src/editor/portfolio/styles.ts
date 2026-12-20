@@ -1,4 +1,4 @@
-import { eyebrowClass } from "@shared/ui/eyebrow";
+import { eyebrowClass } from "@mydevstudio/ui/eyebrow";
 
 export const languageSettingsEditorStyles = {
   description: "full-width col-span-full max-w-prose text-sm leading-relaxed text-muted-foreground",

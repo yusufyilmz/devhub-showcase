@@ -4,8 +4,8 @@ import {
   cvLayouts,
   normalizeCvProfile,
   type PortfolioLanguage,
-} from "@shared/types";
-import { Button } from "@shared/ui/button";
+} from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 
 import { FieldVisibilityEditor } from "../FieldVisibilityEditor";
 import { EditorField, SelectField } from "../PortfolioFields";

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ComponentProps } from "react";
 
-import { portfolioGuide } from "@shared/assistant/companion";
-import { GuidedCompanion } from "@shared/assistant/companion/ui";
-import { PortfolioLayout } from "@shared/pageforge/portfolio/ui";
-import { builderSnapshotIsPublic } from "@shared/types";
+import { portfolioGuide } from "@internal/assistant/companion";
+import { GuidedCompanion } from "@internal/assistant/companion/ui";
+import { PortfolioLayout } from "@internal/pageforge/portfolio/ui";
+import { builderSnapshotIsPublic } from "@internal/types";
 
 import { premiumChatAvailable } from "@/features/assistant/visitor-chat/get-access";
 import { OwnerEditLink } from "@/features/pageforge/portfolios/OwnerEditLink";

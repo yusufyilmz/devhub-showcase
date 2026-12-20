@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { chatStorage } from "@shared/runtime/storage";
+import { chatStorage } from "@internal/runtime/storage";
 
 import { PortfolioVisitorChat } from "./PortfolioVisitorChat";
 

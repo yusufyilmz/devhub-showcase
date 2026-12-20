@@ -1,4 +1,4 @@
-import type { PlannedMeal } from "@shared/types";
+import type { PlannedMeal } from "@internal/types";
 export interface ShoppingItem {
   key: string;
   max: number | null;

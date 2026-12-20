@@ -1,8 +1,8 @@
 import "./home.css";
 
-import { getMessages } from "@shared/i18n";
-import { Button } from "@shared/ui/button";
-import { CTABlock } from "@shared/ui/cta-block";
+import { getMessages } from "@internal/config/i18n";
+import { Button } from "@mydevstudio/ui/button";
+import { CTABlock } from "@mydevstudio/ui/cta-block";
 
 import type { HomeActionProps } from "./types";
 

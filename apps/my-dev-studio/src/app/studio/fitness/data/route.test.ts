@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createTask, validateWorkspace, type Workspace, workspaceSchema } from "@shared/types";
-import { dateKey } from "@shared/utils/date";
+import { createTask, validateWorkspace, type Workspace, workspaceSchema } from "@internal/types";
+import { dateKey } from "@internal/utils/date";
 
 import { GET, POST } from "./route";
 
@@ -12,10 +12,13 @@ const doubles = vi.hoisted(() => ({
   save: vi.fn(),
   user: vi.fn(),
 }));
-vi.mock("@shared/auth", () => ({ requireConfirmedUser: doubles.user, sameOrigin: doubles.origin }));
-vi.mock("@shared/auth/server", () => ({ createClient: async () => ({}) }));
-vi.mock("@shared/lib/services/fitness", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shared/lib/services/fitness")>()),
+vi.mock("@mydevstudio/services/auth", () => ({
+  requireConfirmedUser: doubles.user,
+  sameOrigin: doubles.origin,
+}));
+vi.mock("@mydevstudio/services/auth/server", () => ({ createClient: async () => ({}) }));
+vi.mock("@internal/lib/services/fitness", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@internal/lib/services/fitness")>()),
   createFitnessWorkspaceService: doubles.open,
 }));
 const date = dateKey("UTC");
@@ -135,7 +138,7 @@ describe("Owner fitness agenda", () => {
     expect(next.reminders[0].enabled).toBe(false);
   });
   it("reports concurrent writes and storage failures without leaking data", async () => {
-    const { RevisionConflictError } = await import("@shared/lib/services/fitness");
+    const { RevisionConflictError } = await import("@internal/lib/services/fitness");
     doubles.save.mockRejectedValueOnce(new RevisionConflictError());
     expect((await POST(request(add))).status).toBe(409);
     doubles.load.mockRejectedValueOnce(new Error("private diagnostic"));

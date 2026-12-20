@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
-import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
-import { SiteImages } from "@shared/pageforge/site-builder";
-import { pageForgeIdSchema } from "@shared/types";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
+import { SiteImages } from "@internal/pageforge/site-builder";
+import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { customDomainsEnabled } from "@/features/pageforge/publishing/domain-routing";

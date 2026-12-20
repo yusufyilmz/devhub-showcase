@@ -15,12 +15,12 @@ const mock = vi.hoisted(() => ({
 }));
 vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mock.workspace }));
 vi.mock("@/env", () => ({ env: { PAGEFORGE_BUILDER: "true", SUPABASE_SERVICE_ROLE_KEY: "test" } }));
-vi.mock("@shared/billing/server", () => ({ readAccountBillingSummary: mock.billing }));
-vi.mock("@shared/lib/services/account-preferences", () => ({
+vi.mock("@/features/billing/server", () => ({ readAccountBillingSummary: mock.billing }));
+vi.mock("@internal/lib/services/account-preferences", () => ({
   readAccountPreferenceRows: mock.account,
   writeAccountPreferences: mock.save,
 }));
-vi.mock("@shared/lib/services/pageforge-drafts", () => ({
+vi.mock("@internal/lib/services/pageforge-drafts", () => ({
   getPageForgeDrafts: async () => ({
     listPages: async () => [{ id: "page", slug: "work", title: "Work" }],
     listSites: async () => [

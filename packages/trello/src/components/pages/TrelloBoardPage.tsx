@@ -4,11 +4,11 @@ import { type FC, type ReactNode, useEffect, useState } from "react";
 
 import { shallow } from "zustand/shallow";
 
-import { useNotification } from "@shared/runtime/notifications";
-import { cn } from "@shared/ui/cn";
-import { Flex } from "@shared/ui/flex";
-import { Typography } from "@shared/ui/typography";
-import { logger } from "@shared/utils/client-logger";
+import { useNotification } from "@internal/runtime/notifications";
+import { logger } from "@internal/utils/client-logger";
+import { cn } from "@mydevstudio/ui/cn";
+import { Flex } from "@mydevstudio/ui/flex";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import {
   initializeApiService,

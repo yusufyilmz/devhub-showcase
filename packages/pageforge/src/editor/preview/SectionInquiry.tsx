@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import { pageForgeSectionBlocks } from "@shared/types/page";
+import { pageForgeSectionBlocks } from "@internal/types/page";
 
 import { ContactForm } from "../portfolio/sections/contact-form/fields/ContactForm";
 

@@ -1,4 +1,4 @@
-import { type PageForgeAsset, pageForgeSectionDraftSchema } from "@shared/types/page";
+import { type PageForgeAsset, pageForgeSectionDraftSchema } from "@internal/types/page";
 
 import { sectionContent } from "./section-content";
 

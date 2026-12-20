@@ -2,13 +2,13 @@ import styles from "./imageEditor.module.css";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 
-import { type PageForgeSectionNode, pageForgeGalleryLimits } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@shared/ui/dialog";
-import { FileUpload } from "@shared/ui/file-upload";
-import { Check, Pencil, RotateCcw } from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
-import { Slider } from "@shared/ui/slider";
+import { type PageForgeSectionNode, pageForgeGalleryLimits } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
+import { FileUpload } from "@mydevstudio/ui/file-upload";
+import { Check, Pencil, RotateCcw } from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
+import { Slider } from "@mydevstudio/ui/slider";
 
 import { allocate, artwork, images, type Photo, type Sheet } from "./fixtures";
 import type { Picking } from "./InlineText";

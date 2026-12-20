@@ -2,12 +2,12 @@
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
-import { useMessages } from "@shared/i18n/react";
-import type { PageForgeAsset, PageForgeSectionDraft } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { ArrowLeft, Plus } from "@shared/ui/icons";
-import { Label } from "@shared/ui/label";
-import { Textarea } from "@shared/ui/textarea";
+import { useMessages } from "@internal/config/i18n/react";
+import type { PageForgeAsset, PageForgeSectionDraft } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { ArrowLeft, Plus } from "@mydevstudio/ui/icons";
+import { Label } from "@mydevstudio/ui/label";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import { sectionReferences } from "../../sections/identity";
 import { importSection } from "../../sections/import-section";

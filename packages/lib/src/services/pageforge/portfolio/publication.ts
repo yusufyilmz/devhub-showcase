@@ -4,8 +4,8 @@ import type {
   PortfolioWorkspace,
   PublicationChangeResult,
   PublicationStatusResult,
-} from "@shared/types";
-import { validatePublicProfile } from "@shared/types";
+} from "@internal/types";
+import { validatePublicProfile } from "@internal/types";
 
 import {
   createPortfolioAccessServer,

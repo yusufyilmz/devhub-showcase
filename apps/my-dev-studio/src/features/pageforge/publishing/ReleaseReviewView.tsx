@@ -1,6 +1,6 @@
-import { ReleaseForm } from "@shared/pageforge/site-builder";
-import type { PageForgeReview } from "@shared/types";
-import { Button } from "@shared/ui/button";
+import { ReleaseForm } from "@internal/pageforge/site-builder";
+import type { PageForgeReview } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 
 import {
   collectionsPath,

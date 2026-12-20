@@ -8,5 +8,6 @@ Open a record to see what was done on a past date. Records are not current instr
 | --- | --- |
 | [Publication rollout, 2026-11-04](2026-11-04-publication-rollout.md) | Publication migrations and the scheduled worker applied to production |
 | [Notion testing handoff, 2026-12-06](2026-12-06-notion-testing-handoff.md) | Notion tasks still waiting for their **How to test** section |
+| [Shared services security review, 2026-12-20](2026-12-20-shared-services-security.md) | Local fixes for 14 findings, verification results and remaining checks |
 
 Name new records `YYYY-MM-DD-topic.md`. Keep a record only if it holds something that git, CI or the [manual checklists](../testing/manual-testing.md#contents) do not. Delete it once it is superseded.

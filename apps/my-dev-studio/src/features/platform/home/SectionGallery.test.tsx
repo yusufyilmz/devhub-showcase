@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { sectionExamples } from "@shared/pageforge/portfolio/section-catalog";
+import { sectionExamples } from "@internal/pageforge/portfolio/section-catalog";
 
 import { SectionGallery } from "./SectionGallery";
 

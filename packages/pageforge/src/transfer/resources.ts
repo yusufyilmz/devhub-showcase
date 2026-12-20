@@ -2,7 +2,7 @@ import type {
   PageForgeBinding,
   PageForgeTransferDraft,
   PageForgeTransferResources,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 type Pages = PageForgeTransferDraft["pages"];
 function isAsset(key: string) {

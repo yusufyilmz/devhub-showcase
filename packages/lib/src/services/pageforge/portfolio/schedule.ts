@@ -1,8 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { ZodError, z } from "zod";
 
-import type { PortfolioWorkspace } from "@shared/types";
-import type { Database, SupabaseDbClient } from "@shared/types/supabase";
+import type { PortfolioWorkspace } from "@internal/types";
+import type { Database, SupabaseDbClient } from "@internal/types/supabase";
 
 import { ProfileAccessError } from "../../profile/index";
 import { getProfileWorkspaceClient } from "../../profile/workspace-client";

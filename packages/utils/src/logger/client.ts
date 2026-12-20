@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: todo */
-import { env } from "@shared/env";
+import { env } from "@internal/config/env";
 
 /**
  * Structured Logging System
@@ -20,7 +20,7 @@ import { env } from "@shared/env";
  *
  * Usage:
  * ```typescript
- * import { logger } from '@shared/utils/logger'
+ * import { logger } from '@internal/utils/logger'
 
  *
  * // Basic logging

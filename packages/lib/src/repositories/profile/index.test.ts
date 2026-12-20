@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/types";
-import type { SupabaseDbClient } from "@shared/types/supabase";
+import { profile } from "@internal/types";
+import type { SupabaseDbClient } from "@internal/types/supabase";
 
 import { SupabaseProfileRepository } from "./index";
 

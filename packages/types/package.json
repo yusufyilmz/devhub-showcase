@@ -1,5 +1,5 @@
 {
-  "name": "@shared/types",
+  "name": "@internal/types",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -35,13 +35,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@shared/ui": "workspace:*",
+    "@mydevstudio/ui": "workspace:*",
     "@supabase/supabase-js": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@shared/typescript-config": "workspace:*",
+    "@mydevstudio/dev-tools": "workspace:*",
     "@types/node": "catalog:",
+    "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

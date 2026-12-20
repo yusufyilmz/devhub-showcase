@@ -27,6 +27,7 @@ The description is all an agent sees when choosing a skill. Say what the skill d
 
 - `SKILL.md` covers the common case: goal, steps, how to verify and when to stop. Keep it within 500 lines and aim for fewer than 5,000 body tokens.
 - `references/` holds facts needed for some tasks. `workflows/` holds longer procedures. Say in `SKILL.md` when to open each one. A short skill needs neither.
+- For workflows that modify files or external data, specify the required authorization, when to stop and how to recover the affected work without overwriting other edits.
 - `scripts/` holds deterministic work that agents would otherwise rewrite. Document inputs and failures, and colocate a test. Check `pnpm skills` for an existing command first.
 - `assets/` holds templates and fixtures used in the output. Keep secrets, customer content and compiled binaries out.
 
@@ -41,4 +42,4 @@ The description is all an agent sees when choosing a skill. Say what the skill d
 
 ## What the checks prove
 
-`pnpm check:skills` validates frontmatter, links, size and placeholders and runs the helper tests. It also warns above 800 lines or 65,536 bytes. It cannot show that a skill triggers, works in every runtime or gives correct advice.
+`pnpm check:skills` validates frontmatter, links, size and placeholders and runs the tests listed in `test:agent-authoring`. It also warns above 800 lines or 65,536 bytes. It cannot show that a skill triggers, works in every runtime or gives correct advice.

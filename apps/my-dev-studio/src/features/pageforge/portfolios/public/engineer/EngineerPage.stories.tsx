@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { getPortfolioResources } from "@shared/pageforge/portfolio";
-import { EngineerPage } from "@shared/pageforge/portfolio/ui";
-import { pageProfile } from "@shared/test/fixtures/page-profile";
-import type { PortfolioProfile } from "@shared/types";
+import { getPortfolioResources } from "@internal/pageforge/portfolio";
+import { EngineerPage } from "@internal/pageforge/portfolio/ui";
+import { pageProfile } from "@internal/test/fixtures/page-profile";
+import type { PortfolioProfile } from "@internal/types";
 
 const meta = {
   args: {

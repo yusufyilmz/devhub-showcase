@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { isLocale, localeNames } from "@shared/i18n";
-import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
-import { PageForgeCollectionList } from "@shared/pageforge/original";
-import { PageDocument } from "@shared/pageforge/preview";
-import { ReportPageForgeSite } from "@shared/pageforge/site-builder";
-import { Button } from "@shared/ui/button";
+import { isLocale, localeNames } from "@internal/config/i18n";
+import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
+import { PageForgeCollectionList } from "@internal/pageforge/original";
+import { PageDocument } from "@internal/pageforge/preview";
+import { ReportPageForgeSite } from "@internal/pageforge/site-builder";
+import { Button } from "@mydevstudio/ui/button";
 
 import {
   type CollectionQuery,

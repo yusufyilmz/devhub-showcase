@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 
-import { pageForgeHandleSchema } from "@shared/types";
+import { pageForgeHandleSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { getPublicRelease } from "@/features/pageforge/public-site/public-release";

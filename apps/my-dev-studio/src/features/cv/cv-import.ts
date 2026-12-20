@@ -1,9 +1,13 @@
-import { CvImportModel } from "@shared/assistant";
-import { requireConfirmedUser } from "@shared/auth";
-import { createClient as createServerClient } from "@shared/auth/server";
-import { CV_PROCESS_TIMEOUT_MS, CvImportError, validateCvFile } from "@shared/lib/services/cv-file";
-import { ProfileAccessError } from "@shared/lib/services/profile";
-import { allowCvImport } from "@shared/lib/services/rate-limits";
+import { CvImportModel } from "@internal/assistant";
+import {
+  CV_PROCESS_TIMEOUT_MS,
+  CvImportError,
+  validateCvFile,
+} from "@internal/lib/services/cv-file";
+import { ProfileAccessError } from "@internal/lib/services/profile";
+import { allowCvImport } from "@internal/lib/services/rate-limits";
+import { requireConfirmedUser } from "@mydevstudio/services/auth";
+import { createClient as createServerClient } from "@mydevstudio/services/auth/server";
 
 import { env } from "@/env";
 
@@ -17,7 +21,7 @@ function configured() {
 }
 
 async function identity() {
-  return requireConfirmedUser(await createServerClient(), () => new ProfileAccessError());
+  return requireConfirmedUser(await createServerClient(env), () => new ProfileAccessError());
 }
 
 /** Whether CV import is available for the signed-in user. Never reveals configuration values. */

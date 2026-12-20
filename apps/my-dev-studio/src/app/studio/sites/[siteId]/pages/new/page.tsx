@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { CreatePageForm } from "@shared/pageforge/site-builder";
-import { pageForgeIdSchema } from "@shared/types";
+import { CreatePageForm } from "@internal/pageforge/site-builder";
+import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { newPagePath, sitePath } from "@/features/pageforge/routes";

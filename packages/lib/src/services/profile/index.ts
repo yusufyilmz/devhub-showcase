@@ -1,6 +1,6 @@
-import { requireConfirmedUser } from "@shared/auth";
-import { saveProfileSchema } from "@shared/types";
-import type { SupabaseDbClient } from "@shared/types/supabase";
+import { saveProfileSchema } from "@internal/types";
+import type { SupabaseDbClient } from "@internal/types/supabase";
+import { requireConfirmedUser } from "@mydevstudio/services/auth";
 
 import { createClient } from "../../db/clients/server";
 import { isPortfolioAdmin } from "../../repositories/management/index";

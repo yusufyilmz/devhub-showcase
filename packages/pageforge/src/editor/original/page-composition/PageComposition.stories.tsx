@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { movePageForgeLayout, type PageForgePageContent } from "@shared/types";
+import { movePageForgeLayout, type PageForgePageContent } from "@internal/types";
 
 import { PageForgeLayoutPicker } from "../layout-picker/LayoutPicker";
 import { PageForgePageComposition, type PageForgePageCompositionProps } from "./PageComposition";
@@ -116,6 +116,13 @@ export const Narrow: Story = {
       </div>
     ),
   ],
+  play: async ({ canvas }) => {
+    const main = canvas.getByRole("main");
+    await expect(main).toHaveTextContent(
+      "PaperAndFormIndependentPrintStudioSmallEditionCatalogueSpring",
+    );
+    await expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
+  },
 };
 export const Empty: Story = {
   args: {

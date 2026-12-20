@@ -2,9 +2,9 @@
 
 import { cn } from "cn";
 
-import { portfolioTypes } from "@shared/types";
-import { Label } from "@shared/ui/label";
-import { RadioGroup, RadioGroupItem } from "@shared/ui/radio-group";
+import { portfolioTypes } from "@internal/types";
+import { Label } from "@mydevstudio/ui/label";
+import { RadioGroup, RadioGroupItem } from "@mydevstudio/ui/radio-group";
 
 import { portfolioTypePickerStyles } from "./styles";
 import type { PortfolioTypePickerOptions } from "./types";

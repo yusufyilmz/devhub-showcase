@@ -2,9 +2,9 @@ import "./cta-section.css";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { getPortfolioCopy, getSocialWork } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { CTABlock } from "@shared/ui/cta-block";
+import { getPortfolioCopy, getSocialWork } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { CTABlock } from "@mydevstudio/ui/cta-block";
 
 import { isWebLink } from "../../is-web-link";
 import { ItemCollections } from "../content/ItemCollections";

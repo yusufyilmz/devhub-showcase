@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import type { PageForgePage } from "@shared/types";
+import type { PageForgePage } from "@internal/types";
 
 import { PageForgeLayoutPicker } from "./LayoutPicker";
 

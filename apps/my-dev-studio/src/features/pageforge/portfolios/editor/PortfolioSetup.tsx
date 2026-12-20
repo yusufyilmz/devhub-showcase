@@ -2,8 +2,8 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import type { PortfolioProfile, PortfolioType } from "@shared/types";
-import { Dialog, DialogPanel } from "@shared/ui/dialog";
+import type { PortfolioProfile, PortfolioType } from "@internal/types";
+import { Dialog, DialogPanel } from "@mydevstudio/ui/dialog";
 
 import { SetupActions } from "./portfolio-setup/Actions";
 import { SetupHeader } from "./portfolio-setup/Header";

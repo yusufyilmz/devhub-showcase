@@ -1,11 +1,11 @@
 import { z } from "zod";
 
-import { answerStudioQuestion } from "@shared/assistant/studio";
-import { readAccountBillingSummary } from "@shared/billing/server";
-import { freeChatAllowance } from "@shared/lib/services/rate-limits";
-import type { AssistantActions } from "@shared/runtime/studio";
+import { answerStudioQuestion } from "@internal/assistant/studio";
+import { freeChatAllowance } from "@internal/lib/services/rate-limits";
+import type { AssistantActions } from "@internal/runtime/studio";
 
 import { requireWorkspace } from "@/features/auth/get-auth";
+import { readAccountBillingSummary } from "@/features/billing/server";
 
 const question = z.strictObject({
   message: z.string().trim().min(1).max(4000),

@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 
-import type { Task } from "@shared/types";
-import { taskSchema } from "@shared/types";
+import type { Task } from "@internal/types";
+import { taskSchema } from "@internal/types";
 
 import type { Transaction } from "../../db/client";
 import { tasks as table } from "../../db/schema";

@@ -1,11 +1,14 @@
 import { z } from "zod";
 
-import { subscriptionFingerprint, validatePushSubscription } from "@shared/notifications/server";
-import { applicationDraft, type PortfolioWorkspace } from "@shared/types";
-import type { Json, SupabaseDbClient } from "@shared/types/supabase";
+import { applicationDraft, type PortfolioWorkspace } from "@internal/types";
+import type { Json, SupabaseDbClient } from "@internal/types/supabase";
+import {
+  subscriptionFingerprint,
+  validatePushSubscription,
+} from "@mydevstudio/services/notifications/server";
 
 import { getProfileWorkspaceClient } from "../profile/workspace-client";
-import { allowStudioAssistant } from "../rate-limiter/studio-assistant-limit";
+import { allowJobAssistant } from "../rate-limiter/studio-assistant-limit";
 import type { JobMatchScorer } from "./contracts";
 import { cvEvidence } from "./cv-evidence";
 import { applicationStatuses, jobFilters, listingSchema, savedJobSearch } from "./schema";
@@ -145,7 +148,7 @@ export function createJobWorkspaceService({
       missingRequirements: [],
       reason: "Saved from a forwarded LinkedIn alert.",
     };
-    if (cv && (await allowStudioAssistant(user.id).catch(() => false))) {
+    if (cv && (await allowJobAssistant(user.id).catch(() => false))) {
       const response = await assessJobMatches({ cv, jobs: [{ id, listing: job }] }, signal).catch(
         () => null,
       );
@@ -331,7 +334,7 @@ export function createJobWorkspaceService({
     ]);
     const cv = snapshot && cvEvidence(snapshot.profile);
     if (!snapshot || !cv) throw new JobsError("Add CV experience or skills before drafting.", 422);
-    if (!(await allowStudioAssistant(workspace.user.id)))
+    if (!(await allowJobAssistant(workspace.user.id)))
       throw new JobsError("Assistant attempt limit reached.", 429);
     const draft = await prepareJobApplication(
       {

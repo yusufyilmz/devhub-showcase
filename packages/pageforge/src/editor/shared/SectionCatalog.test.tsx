@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { pageForgeSectionDraftSchema, pageForgeSectionLimits } from "@shared/types/page";
+import { pageForgeSectionDraftSchema, pageForgeSectionLimits } from "@internal/types/page";
 
 import { createSection, sectionReferences } from "../../sections";
 import { readSection, serializeSection } from "../../sections/documents";

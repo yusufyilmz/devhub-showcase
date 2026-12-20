@@ -4,13 +4,13 @@ import { type ReactNode, useEffect, useRef } from "react";
 
 import { ArrowLeft, Plus, SquarePen } from "lucide-react";
 
-import { format, getMessages, type Locale } from "@shared/i18n";
-import { Brand } from "@shared/ui/brand";
-import { Button } from "@shared/ui/button";
-import { ChatContextBadge } from "@shared/ui/chat-context-badge";
-import { ChatWindow } from "@shared/ui/chat-window";
-import { Header } from "@shared/ui/header";
-import { ThemeToggle } from "@shared/ui/theme-toggle";
+import { format, getMessages, type Locale } from "@internal/config/i18n";
+import { Brand } from "@mydevstudio/ui/brand";
+import { Button } from "@mydevstudio/ui/button";
+import { ChatContextBadge } from "@mydevstudio/ui/chat-context-badge";
+import { ChatWindow } from "@mydevstudio/ui/chat-window";
+import { Header } from "@mydevstudio/ui/header";
+import { ThemeToggle } from "@mydevstudio/ui/theme-toggle";
 
 import { Conversation, ConversationError } from "./Conversation";
 import { chatWindowCopy } from "./copy";

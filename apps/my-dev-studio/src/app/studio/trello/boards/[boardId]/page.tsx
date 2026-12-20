@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
-import { TrelloBoardWorkspace } from "@shared/trello/pages";
-import { Button } from "@shared/ui/button";
-import { Toast } from "@shared/ui/toast";
+import { TrelloBoardWorkspace } from "@internal/trello/pages";
+import { Button } from "@mydevstudio/ui/button";
+import { Toast } from "@mydevstudio/ui/toast";
 
 import { openBoard } from "@/features/boards/get-board-access";
 

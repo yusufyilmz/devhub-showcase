@@ -3,11 +3,11 @@ import "./examples.css";
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
-import { type PortfolioType, portfolioTypes } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Lightbox } from "@shared/ui/lightbox";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { type PortfolioType, portfolioTypes } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Lightbox } from "@mydevstudio/ui/lightbox";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { examplePath, type PortfolioExample } from "@/features/platform/examples/data";
 

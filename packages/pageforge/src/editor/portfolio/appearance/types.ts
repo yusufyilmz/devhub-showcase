@@ -1,4 +1,4 @@
-import type { ColorMode, PortfolioProfile } from "@shared/types";
+import type { ColorMode, PortfolioProfile } from "@internal/types";
 
 export type ThemePreviewOptions = { profile: PortfolioProfile; mode: ColorMode };
 

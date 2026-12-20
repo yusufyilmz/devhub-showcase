@@ -16,12 +16,12 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@shared/lib/services/managed-portfolios", () => ({
+vi.mock("@internal/lib/services/managed-portfolios", () => ({
   managedPortfolioWorkspace: mocks.managedPortfolioWorkspace,
   requirePortfolioAdmin: mocks.requirePortfolioAdmin,
   saveManaged: mocks.saveManaged,
 }));
-vi.mock("@shared/lib/services/published-profile", () => ({
+vi.mock("@internal/lib/services/published-profile", () => ({
   readPublicProfile: mocks.readPublicProfile,
 }));
 
@@ -29,7 +29,7 @@ import {
   ProfileAccessError,
   ProfileConflictError,
   ProfileUsernameError,
-} from "@shared/lib/services/profile";
+} from "@internal/lib/services/profile";
 
 import { readProfileKnowledge, readProfileStatus, saveProfile } from "./profile-save";
 

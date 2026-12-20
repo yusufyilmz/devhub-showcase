@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 
-import { Card } from "@shared/ui/card";
+import { Card } from "@mydevstudio/ui/card";
 
 import type { SectionItemCardOptions } from "./types";
 

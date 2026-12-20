@@ -1,40 +1,19 @@
-<!-- Generated from the catalog template, package manifest and declared public exports. Edit the sources and regenerate this catalog. -->
+<!-- Generated catalog. Edit catalog.guide.md and regenerate. -->
 
 # Config catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent lookup "config" --package @shared/config --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup '<ExportName>' --package @shared/config`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
+<!-- BEGIN:catalog-lookup -->
+Search by exact export name or keyword from the repository root.
 
-`@shared/config` contains app URLs, page and companion copy, and portfolio templates. Shared document contracts and their validation rules are in [`@shared/types`](../types/CATALOG.md).
+```sh
+pnpm --silent lookup "defaultLocale" --package @internal/config --limit 2
+```
 
-## Generated package reference
+Pass a result ID as the next query for details. See [lookup options](../../shared/dev-tools/README.md#token-bounded-repository-lookup).
 
-| Import                      | Source / condition         | Declared symbols                                                                                                                                                                                                                        |
-| --------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@shared/config`            | `./src/index.ts`           | `BASE_URLS`, `CHATSIZE`, `applyPortfolioTemplate`, `dataStyle`, `effects`, `environment`, `fitnessCompanionFeatures`, `portfolioTemplates`, `portfolioVisitorFeatures`, `site`, `studioCompanionFeatures`, `style`, `type Urls`, `urls` |
-| `@shared/config/copy`       | `./src/copy/index.ts`      | `fitnessCompanionFeatures`, `portfolioVisitorFeatures`, `studioCompanionFeatures`                                                                                                                                                       |
-| `@shared/config/portfolios` | `./src/portfolio/index.ts` | `applyPortfolioTemplate`, `portfolioTemplates`                                                                                                                                                                                          |
-| `@shared/config/urls`       | `./src/urls/index.ts`      | `BASE_URLS`, `type Urls`, `urls`                                                                                                                                                                                                        |
-| `@shared/config/variables`  | `./src/variables/index.ts` | `environment`, `site`                                                                                                                                                                                                                   |
+See [package.json](package.json) for exports, scripts and dependencies.
+<!-- END:catalog-lookup -->
 
-Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
+`@internal/config` contains environment validation, English and Turkish messages, app URLs, page and companion copy, and portfolio templates. Shared document contracts and their validation rules are in [`@internal/types`](../types/CATALOG.md).
 
-| Script         | Command                                       |
-| -------------- | --------------------------------------------- |
-| `build`        | `tsdown`                                      |
-| `depcheck`     | `dev-tools check-depcheck --workspace "$PWD"` |
-| `format`       | `biome format --write .`                      |
-| `format:check` | `biome format .`                              |
-| `lint`         | `biome lint .`                                |
-| `lint:check`   | `biome lint .`                                |
-| `lint:fix`     | `biome lint --write .`                        |
-| `test`         | `vitest run`                                  |
-| `typecheck`    | `tsc --noEmit`                                |
-
-| Dependency                  | Declared version | Kind            |
-| --------------------------- | ---------------- | --------------- |
-| `@shared/env`               | `workspace:*`    | devDependencies |
-| `@shared/types`             | `workspace:*`    | devDependencies |
-| `@shared/typescript-config` | `workspace:*`    | devDependencies |
-| `@shared/utils`             | `workspace:*`    | devDependencies |
-| `typescript`                | `7.1.2`          | devDependencies |
-| `vitest`                    | `5.1.2`          | devDependencies |
+Use `@internal/config/env` for validated environment settings, `@internal/config/i18n` for messages and formatting, and `@internal/config/i18n/react` for the locale provider and hooks. Import the subpath directly to load only the features you need.

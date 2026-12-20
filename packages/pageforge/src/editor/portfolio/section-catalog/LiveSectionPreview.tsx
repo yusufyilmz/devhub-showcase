@@ -2,7 +2,7 @@
 
 import { type ReactNode, useId } from "react";
 
-import type { CustomSection, SectionOptions } from "@shared/types";
+import type { CustomSection, SectionOptions } from "@internal/types";
 
 import { AboutMeSection } from "../sections/about/AboutMeSection";
 import { CustomPortfolioSection } from "../sections/configured/CustomPortfolioSection";

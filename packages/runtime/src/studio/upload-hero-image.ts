@@ -1,4 +1,5 @@
-import { createClient } from "@shared/auth/client";
+import { env } from "@internal/config/env";
+import { createClient } from "@mydevstudio/services/auth/client";
 
 import { isAllowedHeroImage } from "./hero-image-upload";
 
@@ -16,7 +17,7 @@ export async function uploadHeroImage(file: File): Promise<string> {
   if (!extension || !isAllowedHeroImage(file)) {
     throw new Error("Use a PNG, JPEG or WebP under 2 MB.");
   }
-  const supabase = createClient();
+  const supabase = createClient(env);
   const { data, error: userError } = await supabase.auth.getUser();
   if (userError || !data.user) throw new Error("Sign in again to upload a photo.");
   const path = `${data.user.id}/${crypto.randomUUID()}.${extension}`;

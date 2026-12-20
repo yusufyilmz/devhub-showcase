@@ -2,12 +2,12 @@
 
 import { useId, useState } from "react";
 
-import { useMessages } from "@shared/i18n/react";
-import { type PageForgeSectionNode as Node, pageForgeSectionBlocks } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { Switch } from "@shared/ui/switch";
+import { useMessages } from "@internal/config/i18n/react";
+import { type PageForgeSectionNode as Node, pageForgeSectionBlocks } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { Switch } from "@mydevstudio/ui/switch";
 
 type TextNode = Extract<Node, { kind: "text" }>;
 type Settings = NonNullable<TextNode["countdown"]>;

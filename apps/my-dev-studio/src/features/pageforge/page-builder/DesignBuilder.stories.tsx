@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { createSection } from "@shared/pageforge/sections";
+import { createSection } from "@internal/pageforge/sections";
 
 import { DesignBuilder } from "./DesignBuilder";
 import { journalDesign } from "./DesignBuilder.fixture";

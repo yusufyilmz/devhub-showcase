@@ -12,7 +12,7 @@ import {
   pageForgeSectionSchema,
   pageLimits,
   pageRegionIds,
-} from "@shared/types";
+} from "@internal/types";
 
 const placementId = pageForgeIdSchema;
 const index = z.number().int().min(0).max(pageLimits.placementsPerPage);

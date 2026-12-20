@@ -13,7 +13,7 @@ node packages/pageforge/docs/section-builder-inventory.mjs
 node packages/pageforge/docs/section-builder-inventory.mjs --json > /tmp/section-builder-inventory.json
 ```
 
-The check compares sorted path lists with SHA-256 digests from GitHub and the [Notion source inventory](https://app.notion.com/p/43131f7bdb5681f280efcb44f02ab5db). It reads each [pinned category](https://github.com/yusufyilmz/devhub-showcase/tree/d940422f0ab7485ef046df422ce9f1a57ee58cb9/.agents/plans/figma-section-catalog), joins the master ID to its local mapping and uses the mapping's explicit source. Look up a family's `sources` or a master's `file` in `paths`. Each mapping's historical blob contains the original variant and property definitions. A path retained by Git can still have changed behavior.
+The check compares sorted path lists with SHA-256 digests from GitHub and the [Notion source inventory](https://app.notion.com/p/43131f7bdb5681f280efcb44f02ab5db). It reads each [pinned category](https://github.com/yusufyilmz/mydevstudio/tree/d940422f0ab7485ef046df422ce9f1a57ee58cb9/.agents/plans/figma-section-catalog), joins the master ID to its local mapping and uses the mapping's explicit source. Look up a family's `sources` or a master's `file` in `paths`. Each mapping's historical blob contains the original variant and property definitions. A path retained by Git can still have changed behavior.
 
 The report follows committed renames and tracks local moves that Git recognizes relative to `HEAD`. Local entries in `lineage` have `workingTree: true` instead of a commit ID. An untracked file cannot be matched this way. Investigate any `missing in checkout` entries before treating a component as removed.
 
@@ -62,7 +62,7 @@ The 85 boolean reads, named stories and non-variant components are tracked separ
 
 ## Which revision counts
 
-[PR #233](https://github.com/yusufyilmz/devhub-showcase/pull/233) used base `a33ccfe5`. The [migration register](https://app.notion.com/p/43131f7bdb568159a413fbaa0376dd99) captured the draft at `d940422f`. The [second commit](https://github.com/yusufyilmz/devhub-showcase/commit/6131d196ee6b4f9bb6c83f30af8e6264f97c07bd) touched 31 paths, including three already in the draft. The final diff matches all 849 filenames returned by GitHub. Both diffs have 447 renames at 50% similarity.
+[PR #233](https://github.com/yusufyilmz/mydevstudio/pull/233) used base `a33ccfe5`. The [migration register](https://app.notion.com/p/43131f7bdb568159a413fbaa0376dd99) captured the draft at `d940422f`. The [second commit](https://github.com/yusufyilmz/mydevstudio/commit/6131d196ee6b4f9bb6c83f30af8e6264f97c07bd) touched 31 paths, including three already in the draft. The final diff matches all 849 filenames returned by GitHub. Both diffs have 447 renames at 50% similarity.
 
 | Compared with base     | All paths | Section tree | Other paths | Surviving section mappings |
 | ---------------------- | --------: | -----------: | ----------: | -------------------------: |
@@ -130,16 +130,16 @@ The PR supplied same-name candidates for all eight paths. [StepList](../src/edit
 
 | Original file | Current consumer or candidate | Remaining review |
 | --- | --- | --- |
-| `home-section/faq.tsx` | [HomeFAQSection](../../../apps/my-dev-studio/src/features/platform/home/sections/HomeFAQSection.tsx) using `@shared/ui/faq-list` | Compare prior semantics and localized answers. |
+| `home-section/faq.tsx` | [HomeFAQSection](../../../apps/my-dev-studio/src/features/platform/home/sections/HomeFAQSection.tsx) using `@mydevstudio/ui/faq-list` | Compare prior semantics and localized answers. |
 | `home-section/hero.tsx` | [HomeHeroSection](../../../apps/my-dev-studio/src/features/platform/home/sections/HomeHeroSection.tsx) in [HomePage](../../../apps/my-dev-studio/src/features/platform/home/HomePage.tsx) | Compare responsive media and actions. |
-| `live-section-preview/live-section-preview.tsx` | [SectionGallery](../../../apps/my-dev-studio/src/features/platform/home/SectionGallery.tsx) via `@shared/pageforge/portfolio/section-catalog` | Check editor selection for every migrated variant. |
+| `live-section-preview/live-section-preview.tsx` | [SectionGallery](../../../apps/my-dev-studio/src/features/platform/home/SectionGallery.tsx) via `@internal/pageforge/portfolio/section-catalog` | Check editor selection for every migrated variant. |
 | `renderers/renderers.tsx` | [RenderSection](../src/editor/portfolio/sections/RenderSection.tsx) | Compare saved renderer aliases and visibility. |
 | `section/section-content-frame.tsx` | [Portfolio SectionFrame](../src/editor/portfolio/sections/frame/section-frame.tsx) and [composed sections](../src/editor/preview/ComposedSection.tsx) | Compare heading variants, landmarks and optional backgrounds. |
-| `studio/configured-section.tsx` | [ConfiguredSection](../src/editor/portfolio/sections/configured/configured-section.tsx) via `@shared/pageforge/portfolio/ui` | Recheck selection identity, filters and anchors across old documents. |
+| `studio/configured-section.tsx` | [ConfiguredSection](../src/editor/portfolio/sections/configured/configured-section.tsx) via `@internal/pageforge/portfolio/ui` | Recheck selection identity, filters and anchors across old documents. |
 
 ## Private controls
 
-[Task and reminder controls](../src/editor/preview/planning/index.ts) and [fitness views](../src/editor/preview/fitness/index.ts) are available through `@shared/pageforge/preview`. Their stories supply fictional data and callbacks. The [calendar](../../../apps/my-dev-studio/src/features/calendar/CalendarWorkspace.tsx) and [fitness agenda](../../../apps/my-dev-studio/src/features/fitness/FitnessWorkspace.tsx) connect these controls to signed-in accounts. The server verifies ownership and checks revisions on save. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
+[Task and reminder controls](../src/editor/preview/planning/index.ts) and [fitness views](../src/editor/preview/fitness/index.ts) are available through `@internal/pageforge/preview`. Their stories supply fictional data and callbacks. The [calendar](../../../apps/my-dev-studio/src/features/calendar/CalendarWorkspace.tsx) and [fitness agenda](../../../apps/my-dev-studio/src/features/fitness/FitnessWorkspace.tsx) connect these controls to signed-in accounts. The server verifies ownership and checks revisions on save. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
 
 ## Verification boundary
 

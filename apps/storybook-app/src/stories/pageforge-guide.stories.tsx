@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { FileText, Globe, Layers } from "@shared/ui/icons";
+import { FileText, Globe, Layers } from "@mydevstudio/ui/icons";
 
 import { GuidePage, guideParameters, StoryLink } from "../guide/guide";
 import { storyHref } from "../links";

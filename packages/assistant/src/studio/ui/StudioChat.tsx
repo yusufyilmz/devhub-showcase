@@ -8,11 +8,11 @@ import type {
   AssistantActions,
   ProfileActionResult,
   ProfileSaveInput,
-} from "@shared/runtime/studio";
-import { AssistantActionsProvider } from "@shared/runtime/studio";
-import type { ProfileSnapshot } from "@shared/types";
-import { editCvPath } from "@shared/types";
-import { Button } from "@shared/ui/button";
+} from "@internal/runtime/studio";
+import { AssistantActionsProvider } from "@internal/runtime/studio";
+import type { ProfileSnapshot } from "@internal/types";
+import { editCvPath } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 
 import { AiAssistantEditor } from "./AiAssistantEditor";
 

@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { googleProfileCategories } from "@shared/auth/providers";
-import { readGoogleProfile } from "@shared/lib/services/google-profile";
-import { ProfileAccessError } from "@shared/lib/services/profile";
+import { readGoogleProfile } from "@internal/lib/services/google-profile";
+import { ProfileAccessError } from "@internal/lib/services/profile";
+import { googleProfileCategories } from "@mydevstudio/services/auth/providers";
 
 import { requireWorkspace } from "@/features/auth/get-auth";
 import { googleProfileClientId } from "@/features/pageforge/portfolios/google-import/get-google-profile";

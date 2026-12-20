@@ -1,7 +1,7 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: TODO: convert to generic */
 import { useCallback, useEffect, useRef } from "react";
 
-import { logger } from "@shared/utils/client-logger";
+import { logger } from "@internal/utils/client-logger";
 
 import {
   type FetchMethodReturn,

@@ -4,11 +4,11 @@ import { useId } from "react";
 
 import { Mail } from "lucide-react";
 
-import { getPortfolioCopy } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label as LibraryLabel } from "@shared/ui/label";
-import { Textarea } from "@shared/ui/textarea";
+import { getPortfolioCopy } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label as LibraryLabel } from "@mydevstudio/ui/label";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import { contactFormStyles } from "./styles";
 import type { ContactFormOptions } from "./types";

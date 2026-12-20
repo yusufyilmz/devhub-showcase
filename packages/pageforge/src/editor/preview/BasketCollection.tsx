@@ -2,9 +2,9 @@
 
 import type { ReactNode } from "react";
 
-import { getMessages } from "@shared/i18n";
-import type { PageForgeSectionNode } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
+import { getMessages } from "@internal/config/i18n";
+import type { PageForgeSectionNode } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
 
 import { useVisibleEntries } from "./useVisibleEntries";
 

@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { cache } from "react";
 
-import { ProfileNotFoundError } from "@shared/lib/services/profile";
-import { readPublishedProfile } from "@shared/lib/services/published-profile";
-import type { ProfileSnapshot } from "@shared/types";
+import { ProfileNotFoundError } from "@internal/lib/services/profile";
+import { readPublishedProfile } from "@internal/lib/services/published-profile";
+import type { ProfileSnapshot } from "@internal/types";
 
 import { env } from "@/env";
 import { readProtectedProfile } from "@/features/pageforge/portfolios/public/get-access-session";

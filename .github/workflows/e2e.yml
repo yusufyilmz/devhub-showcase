@@ -170,7 +170,9 @@ jobs:
       - name: Summarize results
         id: summary
         if: ${{ !cancelled() }}
-        run: node tools/dev-tools/ci/playwright-summary.ts "Studio e2e" apps/my-dev-studio/e2e-results.json
+        run: >-
+          pnpm ci:playwright-summary "Studio e2e" apps/my-dev-studio/e2e-results.json
+          --step-summary "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT"
       - name: Upload HTML report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -224,11 +226,13 @@ jobs:
       - name: Summarize results
         id: summary
         if: ${{ !cancelled() }}
-        run: node tools/dev-tools/ci/playwright-summary.ts "Studio visual" apps/my-dev-studio/visual-results.json
+        run: >-
+          pnpm ci:playwright-summary "Studio visual" apps/my-dev-studio/visual-results.json
+          --step-summary "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT"
       - name: Build visual report page
         if: ${{ !cancelled() }}
         run: >-
-          node tools/dev-tools/ci/visual-report.ts apps/my-dev-studio/visual-results.json
+          pnpm ci:visual-report apps/my-dev-studio/visual-results.json
           apps/my-dev-studio/uitests/visual/__screenshots__
           visual-report-attempt-${{ github.run_attempt }}.html
       # Unzipped, so the page opens in the browser.

@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-import { premiumChatAccount, runBilledOperation } from "@shared/billing/server";
-import { readPublicProfileByUsername } from "@shared/lib/services/published-profile";
-import { allowPortfolioChat } from "@shared/lib/services/rate-limits";
-import { buildPublicPortfolioKnowledge, usernameSchema } from "@shared/types";
+import { readPublicProfileByUsername } from "@internal/lib/services/published-profile";
+import { allowPortfolioChat } from "@internal/lib/services/rate-limits";
+import { buildPublicPortfolioKnowledge, usernameSchema } from "@internal/types";
+import type { PremiumOperation } from "@mydevstudio/services/billing";
 
 import { PortfolioChatModel } from "./portfolio-chat-model";
 
@@ -15,7 +15,23 @@ export const premiumChatInput = z
     username: usernameSchema,
   })
   .strict();
-export function createPremiumPortfolioChat({ configured }: { configured: () => boolean }) {
+
+type PremiumChatAccess = {
+  configured: () => boolean;
+  visitorAddress: () => Promise<string>;
+  premiumChatAccount: (profileId: string) => Promise<string | null>;
+  runBilledOperation: <T>(
+    input: PremiumOperation<"portfolio_chat">,
+    operation: () => Promise<T>,
+  ) => Promise<T>;
+};
+
+export function createPremiumPortfolioChat({
+  configured,
+  visitorAddress,
+  premiumChatAccount,
+  runBilledOperation,
+}: PremiumChatAccess) {
   async function premiumChatAvailable(profileId: string) {
     if (profileId === "main" || !configured()) return false;
     try {
@@ -32,13 +48,14 @@ export function createPremiumPortfolioChat({ configured }: { configured: () => b
     const knowledge = buildPublicPortfolioKnowledge(snapshot);
     const account = await premiumChatAccount(snapshot.id);
     if (!knowledge || !account || !configured()) throw new Error("Unavailable");
-    if (!(await allowPortfolioChat(snapshot.id, input.sessionId))) throw new Error("Limit reached");
+    if (!(await allowPortfolioChat(snapshot.id, await visitorAddress())))
+      throw new Error("Limit reached");
     const answer = await runBilledOperation(
       {
         accountId: account,
         feature: "portfolio_chat",
-        profileId: snapshot.id,
         requestId: input.requestId,
+        resourceId: snapshot.id,
         signal,
       },
       () => new PortfolioChatModel().answer(knowledge, input.message, signal),

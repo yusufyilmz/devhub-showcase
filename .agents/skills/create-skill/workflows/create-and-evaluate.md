@@ -34,6 +34,8 @@ pnpm audit:skills
 pnpm skills symlink --dry-run
 ```
 
+Run each changed helper’s tests directly, including any outside the [root test list](../../../../package.json). Exercise the actual command on a fixture and check both its output and side effects.
+
 `audit:skills` compares sizes and suggests overlaps. Read both passages before merging them, since some repetition is deliberate routing. Preview frontmatter formatting with `pnpm fix:skills --dry-run`.
 
 ## 5. Test the behavior

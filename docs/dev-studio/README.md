@@ -11,6 +11,7 @@ Read this when the change is about the portfolio studio: accounts, publication, 
 | [PageForge](../../packages/pageforge/README.md#where-to-make-changes) | Site, page and section builders, saving, publication and [where code belongs](../conventions.md#pageforge) |
 | [Page Builder layouts](../../packages/pageforge/README.md#arrange-sections-in-page-builder) | Move sections, combine columns and [build a full-width hero](../../packages/pageforge/README.md#build-a-full-width-hero) |
 | [Personal workspaces](multiuser-cvs.md) | Profile setup, publication, and private downloads |
+| [Fitness reminders](fitness-reminders.md) | Device registration, Web Push and scheduled delivery |
 | [Google login](google-login.md) | Supabase Google sign-in and workspace access |
 | [Google profile import](google-profile-import.md) | Optional import of a Google profile |
 | [Editor workflow](editor-workflow.md) | Guided setup, tab-local recovery, and AI field review |

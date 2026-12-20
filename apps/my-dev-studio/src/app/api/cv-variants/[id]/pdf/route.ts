@@ -1,7 +1,7 @@
-import { renderCv } from "@shared/assistant/cv";
-import template from "@shared/assistant/cv.hbs";
-import { AuthAccessError } from "@shared/auth";
-import { readCvVariant } from "@shared/lib/services/cv-library";
+import { renderCv } from "@internal/assistant/cv";
+import template from "@internal/assistant/cv.hbs";
+import { readCvVariant } from "@internal/lib/services/cv-library";
+import { AuthAccessError } from "@mydevstudio/services/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

@@ -3,8 +3,10 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { useThemeStore } from "@shared/runtime/user";
-import { useThemeControls } from "@shared/ui/theme/context";
+import { useThemeStore } from "@internal/runtime/user";
+import { Dialog } from "@mydevstudio/ui/dialog";
+import { useThemeControls } from "@mydevstudio/ui/theme/context";
+import { PortfolioAppearanceDialogContent } from "@mydevstudio/ui/theme-toggle";
 
 import { PageProviders } from "./PageProviders";
 
@@ -26,6 +28,32 @@ describe("PageProviders", () => {
       delete document.documentElement.dataset[key];
     }
     vi.unstubAllGlobals();
+  });
+
+  it("resets the dialog to system mode and page defaults in one action", () => {
+    vi.stubGlobal("matchMedia", () => ({
+      addEventListener: vi.fn(),
+      matches: false,
+      removeEventListener: vi.fn(),
+    }));
+    useThemeStore.setState({
+      activeMode: "dark",
+      themePreferences: { brand: "aqua", spacing: "spacious" },
+    });
+
+    render(
+      <PageProviders accent="cyan" defaultMode="dark" defaultTheme="platform">
+        <Dialog defaultOpen>
+          <PortfolioAppearanceDialogContent />
+        </Dialog>
+      </PageProviders>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset appearance" }));
+    expect(useThemeStore.getState()).toMatchObject({ activeMode: "system", themePreferences: {} });
+    expect(document.documentElement.dataset.mode).toBe("light");
+    expect(document.documentElement.dataset.accent).toBe("cyan");
+    expect(document.documentElement.dataset.spacing).toBeUndefined();
   });
 
   it("applies runtime appearance on the root and exposes its live mode toggle", () => {

@@ -3,9 +3,9 @@ import { cache } from "react";
 import {
   requireMainProfileWorkspace,
   requireUserProfileWorkspace,
-} from "@shared/lib/services/profile";
+} from "@internal/lib/services/profile";
 
-export { sameOrigin } from "@shared/auth";
+export { sameOrigin } from "@mydevstudio/services/auth";
 
 export const requireAdmin = requireMainProfileWorkspace;
 

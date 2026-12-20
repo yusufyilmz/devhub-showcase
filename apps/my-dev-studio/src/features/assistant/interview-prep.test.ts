@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  cancel: vi.fn(),
   finish: vi.fn(),
   prep: vi.fn(),
   rate: vi.fn(),
@@ -10,23 +11,20 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@shared/lib/services/rate-limits", () => ({ allowStudioAssistant: mocks.rate }));
-vi.mock("@shared/assistant/jobs", () => ({ proposeInterviewPrep: mocks.prep }));
-vi.mock("@shared/billing/server", async () => {
-  const { runPremiumOperation } = await import("@shared/billing");
+vi.mock("@internal/lib/services/rate-limits", () => ({ allowStudioAssistant: mocks.rate }));
+vi.mock("@internal/assistant/jobs", () => ({ proposeInterviewPrep: mocks.prep }));
+vi.mock("@/features/billing/server", () => {
   return {
+    createPremiumUsage: () => ({
+      cancel: mocks.cancel,
+      finish: mocks.finish,
+      reserve: mocks.reserve,
+    }),
     premiumAiConfigured: () => Boolean(process.env.OPENAI_API_KEY),
-    runBilledOperation: (() => {
-      const usage = { finish: mocks.finish, reserve: mocks.reserve };
-      return (
-        input: Parameters<typeof runPremiumOperation>[1],
-        operation: () => Promise<unknown>,
-      ) => runPremiumOperation(usage, input, operation);
-    })(),
   };
 });
 
-import { ProfileAccessError } from "@shared/lib/services/profile";
+import { ProfileAccessError } from "@internal/lib/services/profile";
 
 import { prepareInterview } from "./interview-prep";
 
@@ -87,9 +85,20 @@ describe("interview prep service", () => {
     expect(mocks.rate).not.toHaveBeenCalled();
   });
 
+  it("does not spend shared attempts on a denied Pro reservation", async () => {
+    mocks.reserve.mockResolvedValueOnce(false);
+    expect(await prepareInterview(input)).toMatchObject({ ok: false, status: 503 });
+    expect(mocks.rate).not.toHaveBeenCalled();
+    expect(mocks.prep).not.toHaveBeenCalled();
+  });
+
   it("returns a limit result when the attempt limit is reached", async () => {
     mocks.rate.mockResolvedValue(false);
     expect(await prepareInterview(input)).toMatchObject({ ok: false, status: 429 });
+    expect(mocks.cancel).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ feature: "studio_assistant", requestId, resourceId: "profile-1" }),
+    );
+    expect(mocks.finish).not.toHaveBeenCalled();
     expect(mocks.prep).not.toHaveBeenCalled();
   });
 
@@ -99,10 +108,19 @@ describe("interview prep service", () => {
     expect(mocks.prep).not.toHaveBeenCalled();
   });
 
+  it("cancels the reservation when the attempt store is unavailable", async () => {
+    mocks.rate.mockRejectedValueOnce(new Error("offline"));
+    expect(await prepareInterview(input)).toMatchObject({ ok: false, status: 503 });
+    expect(mocks.cancel).toHaveBeenCalledOnce();
+    expect(mocks.prep).not.toHaveBeenCalled();
+  });
+
   it("does not echo a provider error", async () => {
     mocks.prep.mockRejectedValueOnce(new Error("provider said secret-detail"));
     const result = await prepareInterview(input);
     expect(result).toMatchObject({ ok: false, status: 503 });
+    expect(mocks.cancel).not.toHaveBeenCalled();
+    expect(mocks.finish).toHaveBeenCalledWith(requestId, "failed");
     expect(JSON.stringify(result)).not.toContain("secret-detail");
   });
 });

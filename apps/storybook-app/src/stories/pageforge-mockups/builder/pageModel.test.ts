@@ -1,13 +1,13 @@
 import { assert, describe, expect, it } from "vitest";
 
-import { readPage, serializePage } from "@shared/pageforge/pages";
+import { readPage, serializePage } from "@internal/pageforge/pages";
 import {
   createHistory,
   recordChange,
   redo,
   splitLayoutCell,
   undo,
-} from "@shared/pageforge/sections";
+} from "@internal/pageforge/sections";
 
 import { allocate, editHeading, examples, place, slots } from "./fixtures";
 import {

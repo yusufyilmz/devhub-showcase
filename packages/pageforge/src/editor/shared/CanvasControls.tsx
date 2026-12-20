@@ -2,8 +2,8 @@
 
 import { useRef } from "react";
 
-import { Button } from "@shared/ui/button";
-import { EyeOff, Plus, Trash2 } from "@shared/ui/icons";
+import { Button } from "@mydevstudio/ui/button";
+import { EyeOff, Plus, Trash2 } from "@mydevstudio/ui/icons";
 
 import type { Side } from "../../sections/block-layout";
 import { columns as tracks } from "../preview/canvas-layout";

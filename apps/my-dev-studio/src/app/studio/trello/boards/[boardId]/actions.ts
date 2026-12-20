@@ -5,8 +5,8 @@ import { redirect } from "next/navigation";
 
 import { z } from "zod";
 
-import type { BoardCommand, BoardCommandResult, BoardCommentsResult } from "@shared/trello/pages";
-import type { TrelloService } from "@shared/trello/service";
+import type { BoardCommand, BoardCommandResult, BoardCommentsResult } from "@internal/trello/pages";
+import type { TrelloService } from "@internal/trello/service";
 
 import { boardIdPattern, openBoard } from "@/features/boards/get-board-access";
 

@@ -1,8 +1,8 @@
 import OpenAI from "openai";
 import type { Logger } from "pino";
 
-import { env } from "@shared/env";
-import type { ChatMessage } from "@shared/types";
+import { env } from "@internal/config/env";
+import type { ChatMessage } from "@internal/types";
 
 import { AssistantService } from "../../generation/provider";
 import { summarizeQuestions } from "./summarizer";

@@ -1,7 +1,7 @@
 import styles from "./playground.module.css";
 
-import { Button } from "@shared/ui/button";
-import { EyeOff, Plus, Trash2 } from "@shared/ui/icons";
+import { Button } from "@mydevstudio/ui/button";
+import { EyeOff, Plus, Trash2 } from "@mydevstudio/ui/icons";
 
 export const edges = {
   above: { axis: "rows", label: "Add row above", position: "before" },
