@@ -2,10 +2,10 @@ import { notFound } from "next/navigation";
 
 import { z } from "zod";
 
-import { getPageForgeCollections } from "@shared/lib/services/pageforge-collections";
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
-import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
-import { type PageForgeCollectionProjection, pageForgeIdSchema } from "@shared/types";
+import { getPageForgeCollections } from "@internal/lib/services/pageforge-collections";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
+import { type PageForgeCollectionProjection, pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "../access/builder-access";
 

@@ -5,7 +5,7 @@ import {
   type PortfolioSection,
   sectionRendererViews,
   selectPortfolioContent,
-} from "@shared/types";
+} from "@internal/types";
 
 import { SectionAccordion } from "../frame/SectionAccordion";
 import { SectionCarousel } from "../frame/SectionCarousel";

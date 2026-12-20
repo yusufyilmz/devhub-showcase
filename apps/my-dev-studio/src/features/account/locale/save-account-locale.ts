@@ -3,8 +3,8 @@
 import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 
-import { isLocale, localeCookieName } from "@shared/i18n";
-import { writeAccountPreferences } from "@shared/lib/services/account-preferences";
+import { isLocale, localeCookieName } from "@internal/config/i18n";
+import { writeAccountPreferences } from "@internal/lib/services/account-preferences";
 
 export type LocaleSaveState = { error?: "invalid" | "save" | "signin"; saved?: boolean };
 

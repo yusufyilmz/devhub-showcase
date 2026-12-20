@@ -9,8 +9,8 @@ import {
   localeCookieName,
   localeNames,
   locales,
-} from "@shared/i18n";
-import { LanguageSelector } from "@shared/ui/language-selector";
+} from "@internal/config/i18n";
+import { LanguageSelector } from "@mydevstudio/ui/language-selector";
 
 import type { LocaleSaveState } from "@/features/account/locale/save-account-locale";
 

@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 
-import type { ThemeMode, ThemeOverrides } from "@shared/runtime/storage";
-import type { StudioRequest } from "@shared/runtime/studio";
-import type { PortfolioProfile, PortfolioTheme } from "@shared/types";
-import type { AppearanceValue } from "@shared/ui/theme/appearance";
+import type { ThemeMode, ThemeOverrides } from "@internal/runtime/storage";
+import type { StudioRequest } from "@internal/runtime/studio";
+import type { PortfolioProfile, PortfolioTheme } from "@internal/types";
+import type { AppearanceValue } from "@mydevstudio/ui/theme/appearance";
 
 type InterfaceTheme = AppearanceValue<"theme">;
 

@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 
-import { AuthAccessError } from "@shared/auth";
-import { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
+import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
+import { AuthAccessError } from "@mydevstudio/services/auth";
 
 import { env } from "@/env";
 

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { draftStorage } from "@shared/runtime/storage";
+import { draftStorage } from "@internal/runtime/storage";
 
 import { readRecovery } from "./storage";
 import type { RecoveryOptions, RecoveryRecord, RecoveryStatus } from "./types";

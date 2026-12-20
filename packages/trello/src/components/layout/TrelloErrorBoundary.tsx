@@ -3,15 +3,20 @@
 import type { FC, ReactNode } from "react";
 import { Component, type ErrorInfo, useMemo, useState } from "react";
 
-import { useNotification } from "@shared/runtime/notifications";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@shared/ui/accordion";
-import { Alert } from "@shared/ui/alert";
-import { Button } from "@shared/ui/button";
-import { cn } from "@shared/ui/cn";
-import { Dialog, DialogContent } from "@shared/ui/dialog";
-import { Flex } from "@shared/ui/flex";
-import { Typography } from "@shared/ui/typography";
-import { logger } from "@shared/utils/client-logger";
+import { useNotification } from "@internal/runtime/notifications";
+import { logger } from "@internal/utils/client-logger";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@mydevstudio/ui/accordion";
+import { Alert } from "@mydevstudio/ui/alert";
+import { Button } from "@mydevstudio/ui/button";
+import { cn } from "@mydevstudio/ui/cn";
+import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
+import { Flex } from "@mydevstudio/ui/flex";
+import { Typography } from "@mydevstudio/ui/typography";
 
 interface TrelloErrorBoundaryState {
   error?: Error;

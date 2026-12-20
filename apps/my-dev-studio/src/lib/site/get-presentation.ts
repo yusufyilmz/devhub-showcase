@@ -1,6 +1,6 @@
-import type { Locale } from "@shared/i18n";
-import { storage } from "@shared/runtime/storage";
-import type { ProfileSnapshot } from "@shared/types";
+import type { Locale } from "@internal/config/i18n";
+import { storage } from "@internal/runtime/storage";
+import type { ProfileSnapshot } from "@internal/types";
 
 import { getExampleForPath } from "@/features/platform/examples/data";
 import { getRouteAppearance, isStudioPath } from "@/lib/site/site-paths";

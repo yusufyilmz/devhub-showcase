@@ -1,7 +1,7 @@
 import { domainToASCII } from "node:url";
 
-import { urls } from "@shared/config";
-import { readPageForgeDomainRoute } from "@shared/lib/services/pageforge-domains";
+import { urls } from "@internal/config";
+import { readPageForgeDomainRoute } from "@internal/lib/services/pageforge-domains";
 
 import { env } from "@/env";
 

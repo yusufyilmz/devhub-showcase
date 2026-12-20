@@ -4,7 +4,7 @@ import styles from "./design-builder.module.css";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-import { useMessages } from "@shared/i18n/react";
+import { useMessages } from "@internal/config/i18n/react";
 import {
   type PageForgeAsset,
   type PageForgeCollectionProjection,
@@ -15,8 +15,8 @@ import {
   type PageForgeSectionTheme,
   type PageForgeSettings,
   pageForgePageDraftSchema,
-} from "@shared/types/page";
-import { Button } from "@shared/ui/button";
+} from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
 import {
   ArrowLeft,
   ChevronDown,
@@ -37,14 +37,14 @@ import {
   Trash2,
   Type,
   Undo2,
-} from "@shared/ui/icons";
+} from "@mydevstudio/ui/icons";
 import {
   type PreviewAppearance,
   type PreviewDevice,
   PreviewToolbar,
-} from "@shared/ui/preview-toolbar";
-import { Slider } from "@shared/ui/slider";
-import { Switch } from "@shared/ui/switch";
+} from "@mydevstudio/ui/preview-toolbar";
+import { Slider } from "@mydevstudio/ui/slider";
+import { Switch } from "@mydevstudio/ui/switch";
 
 import { pageEditor as model } from "../../pages/editor";
 import type { GroupEdit, InsertTarget as Target } from "../../pages/group-edits";

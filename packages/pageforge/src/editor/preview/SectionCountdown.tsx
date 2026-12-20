@@ -2,10 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-import { getMessages } from "@shared/i18n";
-import type { PageForgeSectionNode } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { useMotionPreference } from "@shared/ui/motion-preference";
+import { getMessages } from "@internal/config/i18n";
+import type { PageForgeSectionNode } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { useMotionPreference } from "@mydevstudio/ui/motion-preference";
 
 type Settings = NonNullable<Extract<PageForgeSectionNode, { kind: "text" }>["countdown"]>;
 

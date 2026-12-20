@@ -1,4 +1,4 @@
-import { urls } from "@shared/config/urls";
+import { urls } from "@internal/config/urls";
 
 import { TRELLO_ERRORS, TRELLO_SUCCESS_MESSAGES } from "../constants";
 // Trello Card Operations

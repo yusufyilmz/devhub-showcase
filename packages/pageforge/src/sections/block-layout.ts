@@ -1,4 +1,4 @@
-import { type PageForgeSectionNode as Block, pageForgeSectionLimits } from "@shared/types/page";
+import { type PageForgeSectionNode as Block, pageForgeSectionLimits } from "@internal/types/page";
 
 export type Side = "above" | "below" | "left" | "right";
 

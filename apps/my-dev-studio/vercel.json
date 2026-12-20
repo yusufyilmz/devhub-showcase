@@ -7,6 +7,6 @@
       "main": false
     }
   },
-  "ignoreCommand": "sh ../../tools/dev-tools/ci/ignore-build.sh",
+  "ignoreCommand": "sh ../../shared/dev-tools/mydevstudio/ci/ignore-build.sh --previous-sha \"$VERCEL_GIT_PREVIOUS_SHA\"",
   "installCommand": "pnpm install --frozen-lockfile"
 }

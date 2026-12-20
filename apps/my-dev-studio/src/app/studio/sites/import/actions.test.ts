@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { instantiatePageForgeTemplate } from "@shared/pageforge/templates";
-import { createPageForgeTransfer } from "@shared/pageforge/transfer";
+import { instantiatePageForgeTemplate } from "@internal/pageforge/templates";
+import { createPageForgeTransfer } from "@internal/pageforge/transfer";
 
 import { applySiteImport, reviewSiteImport } from "./actions";
 
@@ -9,7 +9,7 @@ const drafts = vi.hoisted(() => ({ applyTemplate: vi.fn(), usage: vi.fn() }));
 vi.mock("@/features/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => drafts,
 }));
-vi.mock("@shared/lib/services/profile", () => ({ readOwnedPortfolioTransferSource: vi.fn() }));
+vi.mock("@internal/lib/services/profile", () => ({ readOwnedPortfolioTransferSource: vi.fn() }));
 vi.mock("next/navigation", () => ({
   redirect: (url: string) => {
     throw new Error(url);

@@ -1,7 +1,9 @@
 {
   "codeConnect": {
-    "include": ["packages/ui/src/**/*.figma.ts", "packages/ui/src/**/*.figma.batch.json"],
+    "defaultBranch": "main",
+    "include": ["shared/ui/src/**/*.figma.{ts,batch.json}"],
     "label": "React",
-    "language": "jsx"
+    "language": "jsx",
+    "parser": "react"
   }
 }

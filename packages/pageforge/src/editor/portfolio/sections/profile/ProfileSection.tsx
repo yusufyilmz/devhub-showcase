@@ -2,10 +2,10 @@ import "./profile-section.css";
 
 import { cn } from "cn";
 
-import { getNameInitials } from "@shared/types/portfolio";
-import { Avatar } from "@shared/ui/avatar";
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { getNameInitials } from "@internal/types/portfolio";
+import { Avatar } from "@mydevstudio/ui/avatar";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { ItemCollections } from "../content/ItemCollections";
 import { ItemContent } from "../content/ItemContent";

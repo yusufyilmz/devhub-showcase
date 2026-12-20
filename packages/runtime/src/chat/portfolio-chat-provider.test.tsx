@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { ChatRole } from "@shared/types";
+import { ChatRole } from "@internal/types";
 
 import { chatStorage } from "../storage/chatStorage";
 import { createChatStore, useAddMessage, useChatMessages } from "./chat-store";

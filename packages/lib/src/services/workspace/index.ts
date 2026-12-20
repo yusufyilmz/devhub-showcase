@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { updateWorkspaceSchema, validateWorkspace } from "@shared/types";
+import { updateWorkspaceSchema, validateWorkspace } from "@internal/types";
 
 import { database } from "../../db/client";
 import { loadV1Workspace } from "../../db/migrations/load-v1-workspace";

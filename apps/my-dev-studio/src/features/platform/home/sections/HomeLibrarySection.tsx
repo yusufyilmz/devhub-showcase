@@ -2,11 +2,11 @@ import "./home.css";
 
 import type { ReactNode } from "react";
 
-import { format, getMessages, type Locale } from "@shared/i18n";
-import type { PageAction } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Section } from "@shared/ui/section";
+import { format, getMessages, type Locale } from "@internal/config/i18n";
+import type { PageAction } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Section } from "@mydevstudio/ui/section";
 
 type HomeLibrarySectionProps = {
   action: PageAction;

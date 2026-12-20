@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 
+import { applyGoogleProfile, type GoogleImportField } from "@internal/types";
 import {
   type GoogleProfileCategory,
   googleProfileCategories,
   googleProfilePermissions,
-} from "@shared/auth/providers";
-import { applyGoogleProfile, type GoogleImportField } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Label } from "@shared/ui/label";
-import { SectionHeading } from "@shared/ui/section-heading";
+} from "@mydevstudio/services/auth/providers";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Label } from "@mydevstudio/ui/label";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { GoogleImportReview } from "./GoogleImportReview";
 import type { GoogleImportEditorOptions, GoogleImportWorkspaceOptions } from "./types";

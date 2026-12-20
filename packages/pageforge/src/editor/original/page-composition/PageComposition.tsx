@@ -6,13 +6,13 @@ import type {
   PageForgePlacement,
   PageForgeSection,
   PageForgeSettings,
-} from "@shared/types";
-import { getPortfolioCopy, type PageRegionId } from "@shared/types";
-import type { PageForgePageDraft } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { cn } from "@shared/ui/cn";
-import { Footer } from "@shared/ui/footer";
-import { Section } from "@shared/ui/section";
+} from "@internal/types";
+import { getPortfolioCopy, type PageRegionId } from "@internal/types";
+import type { PageForgePageDraft } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { cn } from "@mydevstudio/ui/cn";
+import { Footer } from "@mydevstudio/ui/footer";
+import { Section } from "@mydevstudio/ui/section";
 
 import { PageForgeGalleryContent } from "../gallery/GalleryContent";
 import { PageForgeGalleryPhoto } from "../gallery/PageForgeGalleryPhoto";
@@ -40,7 +40,7 @@ export type PageForgePageCompositionProps = {
 export const shellWidth = "mx-auto w-full max-w-6xl px-md @min-[40rem]:px-xl";
 const focusLink =
   "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
-const bodyText = "whitespace-pre-wrap wrap-break-word leading-relaxed";
+const bodyText = "whitespace-pre-wrap wrap-anywhere leading-relaxed";
 
 const sectionRenderers = {
   cta: (

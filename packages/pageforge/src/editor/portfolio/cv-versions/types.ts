@@ -1,4 +1,4 @@
-import type { CvVariant, PortfolioProfile } from "@shared/types";
+import type { CvVariant, PortfolioProfile } from "@internal/types";
 export type CvLibrary = { variants: CvVariant[]; revision: number };
 export type InterviewPrepRequest = { job: string; evidence: { title: string; facts: string[] }[] };
 export type InterviewPrep = { gaps: string[]; questions: string[]; summary: string };

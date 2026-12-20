@@ -3,10 +3,10 @@ import "./workflow.css";
 
 import { Bot, FileUp, PenLine, UserRound } from "lucide-react";
 
-import { portfolioTypes } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Eyebrow } from "@shared/ui/eyebrow";
-import { Flex } from "@shared/ui/flex";
+import { portfolioTypes } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Eyebrow } from "@mydevstudio/ui/eyebrow";
+import { Flex } from "@mydevstudio/ui/flex";
 
 import { SelectField } from "./PortfolioFields";
 import { PortfolioTypePicker } from "./PortfolioTypePicker";

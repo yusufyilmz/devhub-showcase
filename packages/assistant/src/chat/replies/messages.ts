@@ -1,5 +1,5 @@
-import { getMessages } from "@shared/i18n";
-import { type ChatMessage, ChatRole, type ReferralMessage } from "@shared/types";
+import { getMessages } from "@internal/config/i18n";
+import { type ChatMessage, ChatRole, type ReferralMessage } from "@internal/types";
 
 // Fixed replies are English until the visitor chat's locale is chosen (see the i18n plan).
 const text = getMessages("en").chat.chatMessages;

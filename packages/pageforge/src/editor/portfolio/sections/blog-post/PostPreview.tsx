@@ -1,8 +1,8 @@
 import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 
-import { getSocialWork } from "@shared/types";
-import { Card } from "@shared/ui/card";
+import { getSocialWork } from "@internal/types";
+import { Card } from "@mydevstudio/ui/card";
 
 import { isWebLink } from "../../is-web-link";
 import { ItemContent } from "../content/ItemContent";

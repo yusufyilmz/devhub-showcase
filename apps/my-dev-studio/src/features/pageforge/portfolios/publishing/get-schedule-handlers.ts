@@ -1,5 +1,5 @@
-import { managedPortfolioWorkspace } from "@shared/lib/services/managed-portfolios";
-import { createPublicationSchedule } from "@shared/lib/services/publication-schedule";
+import { managedPortfolioWorkspace } from "@internal/lib/services/managed-portfolios";
+import { createPublicationSchedule } from "@internal/lib/services/publication-schedule";
 
 import { env } from "@/env";
 import { requireWorkspace } from "@/features/auth/get-auth";

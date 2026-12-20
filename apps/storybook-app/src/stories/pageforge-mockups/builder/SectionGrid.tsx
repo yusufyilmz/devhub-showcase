@@ -2,7 +2,7 @@ import styles from "./playground.module.css";
 
 import type { ReactNode } from "react";
 
-import type { PageForgeLayoutAxis, PageForgeLayoutCell } from "@shared/types/page";
+import type { PageForgeLayoutAxis, PageForgeLayoutCell } from "@internal/types/page";
 
 export function SectionGrid({
   axis,

@@ -1,6 +1,6 @@
 import type React from "react";
 
-import { getPortfolioCopy } from "@shared/types";
+import { getPortfolioCopy } from "@internal/types";
 
 import { Section } from "../frame/Section";
 import { SkillCategoryItem } from "./SkillCategoryItem";

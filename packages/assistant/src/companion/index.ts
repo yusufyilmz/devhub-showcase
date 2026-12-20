@@ -2,7 +2,7 @@ export {
   fitnessCompanionFeatures,
   portfolioVisitorFeatures,
   studioCompanionFeatures,
-} from "@shared/config";
+} from "@internal/config";
 
 export { fitnessGuide } from "./fitness-guide";
 export { portfolioGuide, studioEditorGuide, studioHomeGuide, studioPublicGuide } from "./guides";

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import type { Activity } from "@shared/lib/services/fitness";
+import type { Activity } from "@internal/lib/services/fitness";
 
 import { FitnessDay } from "./FitnessDay";
 

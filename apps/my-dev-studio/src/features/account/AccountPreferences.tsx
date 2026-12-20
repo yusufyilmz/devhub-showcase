@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { accountPreferenceSession, cleanThemePreferences } from "@shared/runtime/storage";
-import { useThemeStore } from "@shared/runtime/user";
+import { accountPreferenceSession, cleanThemePreferences } from "@internal/runtime/storage";
+import { useThemeStore } from "@internal/runtime/user";
 
 import { readAccountPreferencesAction } from "@/features/account/preferences/account-preferences-action";
 import type { AccountPreferencesData } from "@/features/account/preferences/account-preferences-data";

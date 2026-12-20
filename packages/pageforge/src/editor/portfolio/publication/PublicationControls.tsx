@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 
-import { projectPublicProfile } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { TextField } from "@shared/ui/text-field";
+import { projectPublicProfile } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { TextField } from "@mydevstudio/ui/text-field";
 
 import { ProposalComparison } from "../ProposalComparison";
 import { PublicationSchedule } from "./PublicationSchedule";

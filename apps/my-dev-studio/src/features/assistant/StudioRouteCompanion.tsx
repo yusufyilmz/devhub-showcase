@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
-import { StudioCompanion } from "@shared/assistant/companion/ui";
-import type { Locale } from "@shared/i18n";
+import { StudioCompanion } from "@internal/assistant/companion/ui";
+import type { Locale } from "@internal/config/i18n";
 
 import { sitesPath } from "@/features/pageforge/routes";
 

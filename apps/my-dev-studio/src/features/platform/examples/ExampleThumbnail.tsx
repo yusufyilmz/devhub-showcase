@@ -3,7 +3,7 @@ import "./examples.css";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-import { getPortfolioThemeVariables, getPreviewAccent } from "@shared/types";
+import { getPortfolioThemeVariables, getPreviewAccent } from "@internal/types";
 
 import type { PortfolioExample } from "./data";
 

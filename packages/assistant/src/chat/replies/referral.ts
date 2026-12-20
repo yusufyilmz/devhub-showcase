@@ -5,7 +5,7 @@ import {
   type ReferralMessage,
   type ReferralQuestionCategory,
   validReferralCategories,
-} from "@shared/types";
+} from "@internal/types";
 
 import { failureMessage, referralFinishMessage } from "./messages";
 import { REFERRAL_MODAL } from "./referral-modal";

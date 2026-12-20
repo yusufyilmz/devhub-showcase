@@ -26,14 +26,14 @@ See [theming](theming.md) for scopes, tokens and appearance controls.
 - Platform surfaces use semantic tokens (`--background`, `--card`, `--foreground`, `--muted-foreground`, `--border`, `--primary`) and follow light/dark/system, palette, density and radius settings.
 - Sample site and theme previews use `getPortfolioThemeVariables(theme)` and `getPreviewAccent(accent)` inside `.home-preview-browser[data-portfolio-theme]`, so they follow the page's light/dark mode too.
 - Published sites follow the site's own published theme, independent of the Studio theme.
-- Raw palette values live only in the token layer (`packages/ui/src/styles/tokens`, `packages/types/src/portfolio/themes.ts`). Fictional media files (SVG/photos) may contain their own colors.
+- Raw palette values live only in the token layer (`shared/ui/src/styles/tokens`, `packages/types/src/portfolio/themes.ts`). Fictional media files (SVG/photos) may contain their own colors.
 
 ## Anti-patterns (seen in review, do not repeat)
 
 - Replacing a styled composition with new bare markup plus an ad-hoc stylesheet. Result: "basic and ugly" sections next to a polished page.
 - A second hex palette in a component stylesheet instead of the theme functions. Result: previews ignore the visitor's theme.
 - "Previews" that are only a heading and a few text lines, or color panels with a label. Every preview needs navigation, representative content and media.
-- Native `<button>`, `<input>`, `<details>` controls. Reuse the matching `@shared/ui` control such as `Button`, `Input`, `Toggle`, `RevealCard` or `Accordion`.
+- Native `<button>`, `<input>`, `<details>` controls. Reuse the matching `@mydevstudio/ui` control such as `Button`, `Input`, `Toggle`, `RevealCard` or `Accordion`.
 - Removing existing sections or features without saying so.
 
 ## Evidence

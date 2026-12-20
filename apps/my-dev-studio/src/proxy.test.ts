@@ -2,14 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { env } from "@/env";
+
 import { proxy } from "./proxy";
 
 const mocks = vi.hoisted(() => ({ resolveHost: vi.fn(), updateSession: vi.fn() }));
 vi.mock("@/env", () => ({ env: { PAGEFORGE_BUILDER: "true", PAGEFORGE_CUSTOM_DOMAINS: "true" } }));
-vi.mock("@shared/lib/services/pageforge-domains", () => ({
+vi.mock("@internal/lib/services/pageforge-domains", () => ({
   readPageForgeDomainRoute: mocks.resolveHost,
 }));
-vi.mock("@shared/auth/middleware", () => ({ updateSession: mocks.updateSession }));
+vi.mock("@mydevstudio/services/auth/middleware", () => ({ updateSession: mocks.updateSession }));
 
 describe("PageForge custom hostname routing", () => {
   beforeEach(() => {
@@ -66,7 +68,7 @@ describe("PageForge custom hostname routing", () => {
     });
     await proxy(request);
     expect(mocks.resolveHost).not.toHaveBeenCalled();
-    expect(mocks.updateSession).toHaveBeenCalledWith(request);
+    expect(mocks.updateSession).toHaveBeenCalledWith(request, env);
     expect(request.headers.get("x-profile-path")).toBe("/studio/sites");
   });
 });

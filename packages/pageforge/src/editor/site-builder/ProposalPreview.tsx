@@ -1,4 +1,4 @@
-import type { PageForgeSection } from "@shared/types";
+import type { PageForgeSection } from "@internal/types";
 
 import type { PageForgeAssistantProposal } from "../../pages/assistant-contract";
 

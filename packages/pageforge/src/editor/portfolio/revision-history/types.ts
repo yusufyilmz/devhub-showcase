@@ -1,4 +1,4 @@
-import type { PortfolioProfile } from "@shared/types";
+import type { PortfolioProfile } from "@internal/types";
 export type HistoryEntry = { revision: number; created_at: string };
 export type HistoryList = {
   currentRevision: number;

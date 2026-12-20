@@ -3,9 +3,9 @@ import { cache } from "react";
 
 import { ZodError } from "zod";
 
-import { isLocale } from "@shared/i18n";
-import { readPageForgeRelease } from "@shared/lib/services/pageforge-releases";
-import { pageForgeHandleSchema, pageForgeSlugSchema } from "@shared/types";
+import { isLocale } from "@internal/config/i18n";
+import { readPageForgeRelease } from "@internal/lib/services/pageforge-releases";
+import { pageForgeHandleSchema, pageForgeSlugSchema } from "@internal/types";
 
 import { isPageForgeEnabled } from "../access/builder-access";
 

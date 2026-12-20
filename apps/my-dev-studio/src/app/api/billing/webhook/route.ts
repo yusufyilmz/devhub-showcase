@@ -1,20 +1,23 @@
-import { billingGateway, synchronize } from "@shared/billing/server";
+import { billingGateway, synchronize } from "@mydevstudio/services/billing/stripe";
+import { readBoundedBody } from "@mydevstudio/services/http";
+
+import { gatewaySettings } from "@/features/billing/settings";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   let gateway: ReturnType<typeof billingGateway>;
   try {
-    gateway = billingGateway();
+    gateway = billingGateway(gatewaySettings());
   } catch {
     return new Response("Billing unavailable", { status: 503 });
   }
-  const raw = await request.text();
-  if (raw.length > 1000000) return new Response("Payload too large", { status: 413 });
-  let event: import("@shared/billing/server").StripeEvent;
+  let event: import("@mydevstudio/services/billing/stripe").StripeEvent;
   try {
+    const raw = await readBoundedBody(request, 1_000_000);
+    if (!raw) return new Response("Payload too large", { status: 413 });
     event = gateway.stripe.webhooks.constructEvent(
-      raw,
+      Buffer.from(raw),
       request.headers.get("stripe-signature") || "",
       gateway.config.webhook,
     );
@@ -36,7 +39,7 @@ export async function POST(request: Request) {
   const customerId = typeof customer === "string" ? customer : customer?.id;
   if (!customerId) return new Response("Invalid customer", { status: 400 });
   try {
-    await synchronize(customerId, event.id);
+    await synchronize(gateway, customerId, event.id);
     return new Response("Received");
   } catch {
     return new Response("Retry billing synchronization", { status: 503 });

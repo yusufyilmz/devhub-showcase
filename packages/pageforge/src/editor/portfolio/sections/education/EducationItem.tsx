@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-import { formatPortfolioPeriod as formatDateRange, getPortfolioCopy } from "@shared/types";
-import { RevealCard } from "@shared/ui/reveal-card";
-import { TimelineBody, TimelineHeader, TimelineItem } from "@shared/ui/timeline";
-import { Typography } from "@shared/ui/typography";
+import { formatPortfolioPeriod as formatDateRange, getPortfolioCopy } from "@internal/types";
+import { RevealCard } from "@mydevstudio/ui/reveal-card";
+import { TimelineBody, TimelineHeader, TimelineItem } from "@mydevstudio/ui/timeline";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { educationItemStyles } from "./styles";
 import type { EducationItemOptions } from "./types";

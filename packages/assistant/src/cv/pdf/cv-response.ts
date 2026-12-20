@@ -1,4 +1,4 @@
-import type { ProfileSnapshot } from "@shared/types";
+import type { ProfileSnapshot } from "@internal/types";
 
 import { renderCv } from "./render";
 

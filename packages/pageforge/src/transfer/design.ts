@@ -2,7 +2,7 @@ import {
   type PageForgePageDraft,
   type PageForgeSectionNode,
   pageForgePageDraftSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 const labels = new Set([
   "caption",

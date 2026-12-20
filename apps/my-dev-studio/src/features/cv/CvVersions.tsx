@@ -1,10 +1,10 @@
 "use client";
 import { useCallback } from "react";
 
-import { urls } from "@shared/config/urls";
-import { CvVersionsEditor } from "@shared/pageforge/portfolio/cv-versions";
-import { useAssistantActions, useCvLibrary } from "@shared/runtime/studio";
-import type { CvVariant, PortfolioProfile } from "@shared/types";
+import { urls } from "@internal/config/urls";
+import { CvVersionsEditor } from "@internal/pageforge/portfolio/cv-versions";
+import { useAssistantActions, useCvLibrary } from "@internal/runtime/studio";
+import type { CvVariant, PortfolioProfile } from "@internal/types";
 
 const downloadHref = (id: string) => `${urls.studio.cvVariants()}/${encodeURIComponent(id)}/pdf`;
 export function PrivateCvVersions({

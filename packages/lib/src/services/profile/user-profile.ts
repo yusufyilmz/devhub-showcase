@@ -1,5 +1,5 @@
-import { createEmptyProfile } from "@shared/types";
-import type { Json, SupabaseDbClient } from "@shared/types/supabase";
+import { createEmptyProfile } from "@internal/types";
+import type { Json, SupabaseDbClient } from "@internal/types/supabase";
 
 import { ProfileSetupError } from "../../repositories/profile/contract";
 import { SupabaseProfileRepository } from "../../repositories/profile/index";

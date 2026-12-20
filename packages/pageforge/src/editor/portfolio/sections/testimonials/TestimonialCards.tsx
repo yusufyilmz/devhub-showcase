@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 import { Quote } from "lucide-react";
 
-import { Card } from "@shared/ui/card";
+import { Card } from "@mydevstudio/ui/card";
 
 import { isWebLink } from "../../is-web-link";
 import { isSectionImage } from "../content/section-image";

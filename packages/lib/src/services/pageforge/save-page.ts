@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { applyPageForgeEdits, type PageForgeEditRequest } from "@shared/pageforge/pages/edits";
-import type { PageForgePageScope } from "@shared/types";
+import { applyPageForgeEdits, type PageForgeEditRequest } from "@internal/pageforge/pages/edits";
+import type { PageForgePageScope } from "@internal/types";
 
 import type { PageForgeDraftRepository } from "../../repositories/pageforge/drafts";
 import { PageForgePersistenceError } from "./errors";

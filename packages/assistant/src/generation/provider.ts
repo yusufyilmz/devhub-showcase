@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import type { ResponseCreateParamsNonStreaming } from "openai/resources/responses/responses";
 
-import { env } from "@shared/env";
+import { env } from "@internal/config/env";
 
 import { assertTextInputBudget } from "./token-budget";
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { createEmptyProfile } from "@shared/types";
+import { createEmptyProfile } from "@internal/types";
 
 import { getPortfolioResources } from "../../portfolio";
 import { EngineerPage } from "./EngineerPage";

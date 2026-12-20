@@ -9,14 +9,14 @@ import {
   sectionFits,
   sectionMinimumSize,
   setLayoutPlacement,
-} from "@shared/pageforge/sections";
+} from "@internal/pageforge/sections";
 import type {
   PageForgeLayoutAxis,
   PageForgeLayoutCell,
   PageForgeSectionDraft,
   PageForgeSectionLayout,
-} from "@shared/types/page";
-import type { AppearanceValues } from "@shared/ui/theme/appearance";
+} from "@internal/types/page";
+import type { AppearanceValues } from "@mydevstudio/ui/theme/appearance";
 
 // Files and crop positions belong to this local playground, outside the saved site schema.
 export type Photo = {

@@ -3,13 +3,13 @@ import {
   pageForgeStarter,
   pageForgeStarters,
   pageForgeTemplateKey,
-} from "@shared/pageforge/templates";
+} from "@internal/pageforge/templates";
 import {
   StarterApplyForm,
   StarterGallery,
   TemplateLivePreview,
-} from "@shared/pageforge/templates/ui";
-import { pageForgePageContentSchema } from "@shared/types";
+} from "@internal/pageforge/templates/ui";
+import { pageForgePageContentSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { sitesPath } from "@/features/pageforge/routes";

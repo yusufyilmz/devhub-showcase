@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { getMessages } from "@shared/i18n";
+import { getMessages } from "@internal/config/i18n";
 import type {
   PageForgeCollectionProjection,
   PageForgeDevice,
@@ -8,18 +8,18 @@ import type {
   PageForgeSectionNode,
   PageForgeSectionTheme,
   PlacementWidth,
-} from "@shared/types/page";
-import { getPortfolioThemeAppearance } from "@shared/types/portfolio/themes";
-import { AccordionCollection } from "@shared/ui/accordion";
-import { ContentGroup } from "@shared/ui/content-group";
-import { Gallery, GalleryItem } from "@shared/ui/gallery";
-import { ItemCollections, ItemContent } from "@shared/ui/item-collections";
-import { Media } from "@shared/ui/media";
-import { Section } from "@shared/ui/section";
-import { SectionBackground } from "@shared/ui/section-background";
-import { SectionContent } from "@shared/ui/section-content";
-import { ContentTabs } from "@shared/ui/tabs";
-import { ThemeScope } from "@shared/ui/theme-scope";
+} from "@internal/types/page";
+import { getPortfolioThemeAppearance } from "@internal/types/portfolio/themes";
+import { AccordionCollection } from "@mydevstudio/ui/accordion";
+import { ContentGroup } from "@mydevstudio/ui/content-group";
+import { Gallery, GalleryItem } from "@mydevstudio/ui/gallery";
+import { ItemCollections, ItemContent } from "@mydevstudio/ui/item-collections";
+import { Media } from "@mydevstudio/ui/media";
+import { Section } from "@mydevstudio/ui/section";
+import { SectionBackground } from "@mydevstudio/ui/section-background";
+import { SectionContent } from "@mydevstudio/ui/section-content";
+import { ContentTabs } from "@mydevstudio/ui/tabs";
+import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 import { resolveBoundText } from "../../pages";
 import { isSearchCollection } from "../../sections/block-layout";

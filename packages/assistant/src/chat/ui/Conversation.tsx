@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-import { getMessages, type Locale } from "@shared/i18n";
-import { Button } from "@shared/ui/button";
-import { ChatBubble } from "@shared/ui/chat-bubble";
-import { ChatTyping } from "@shared/ui/chat-typing";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import { Button } from "@mydevstudio/ui/button";
+import { ChatBubble } from "@mydevstudio/ui/chat-bubble";
+import { ChatTyping } from "@mydevstudio/ui/chat-typing";
 
 export type ConversationMessage = {
   id: string | number;

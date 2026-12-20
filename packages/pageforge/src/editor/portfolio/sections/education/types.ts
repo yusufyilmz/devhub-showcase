@@ -1,4 +1,4 @@
-import type { Education, PortfolioLanguage } from "@shared/types";
+import type { Education, PortfolioLanguage } from "@internal/types";
 
 export interface EducationsSectionProps {
   educations: Education[];

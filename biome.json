@@ -16,9 +16,15 @@
               ":BLANK_LINE:",
               ["vitest", "vitest/**", "@testing-library", "@testing-library/**"],
               ":BLANK_LINE:",
-              [":PACKAGE:", ":PACKAGE_WITH_PROTOCOL:", "!@shared/**"],
+              [
+                ":PACKAGE:",
+                ":PACKAGE_WITH_PROTOCOL:",
+                "!@internal/**",
+                "!@mydevstudio/**",
+                "!@shared/**"
+              ],
               ":BLANK_LINE:",
-              "@shared/**",
+              ["@internal/**", "@mydevstudio/**", "@shared/**"],
               ":BLANK_LINE:",
               ":ALIAS:",
               ":BLANK_LINE:",
@@ -322,6 +328,38 @@
   },
   "overrides": [
     {
+      "includes": ["shared/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@internal/**",
+                      "@/**",
+                      "my-dev-studio",
+                      "my-dev-studio/**",
+                      "storybook-app",
+                      "storybook-app/**",
+                      "apps/**",
+                      "packages/**",
+                      "**/../apps/**",
+                      "**/../packages/**",
+                      "**/../tools/**"
+                    ],
+                    "message": "Keep shared packages independent. Pass app and internal dependencies in from the host."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "includes": ["apps/storybook-app/**/*.css"],
       "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } }
     },
@@ -410,7 +448,7 @@
       }
     },
     {
-      "includes": ["tools/**"],
+      "includes": ["packages/test/**", "shared/dev-tools/**"],
       "linter": {
         "rules": {
           "complexity": {

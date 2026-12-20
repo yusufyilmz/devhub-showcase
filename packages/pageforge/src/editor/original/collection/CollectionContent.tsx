@@ -1,6 +1,6 @@
-import type { PageForgeCollectionProjection, PageForgePage } from "@shared/types";
-import { Card } from "@shared/ui/card";
-import { cn } from "@shared/ui/cn";
+import type { PageForgeCollectionProjection, PageForgePage } from "@internal/types";
+import { Card } from "@mydevstudio/ui/card";
+import { cn } from "@mydevstudio/ui/cn";
 
 type Entry = PageForgeCollectionProjection["entries"][number];
 

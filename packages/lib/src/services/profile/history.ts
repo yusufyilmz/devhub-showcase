@@ -4,8 +4,8 @@ import type {
   PortfolioWorkspace,
   ProfileHistoryListResult,
   ProfileHistoryReadResult,
-} from "@shared/types";
-import { validateProfile } from "@shared/types";
+} from "@internal/types";
+import { validateProfile } from "@internal/types";
 
 import { ProfileAccessError } from "./index";
 import { getProfileWorkspaceClient } from "./workspace-client";

@@ -6,10 +6,13 @@ import {
   accountPreferenceSession,
   cleanThemePreferences,
   companionStorage,
-} from "@shared/runtime/storage";
-import { ThemeContext as RuntimeThemeContext, useThemeStore } from "@shared/runtime/user";
-import { CompanionLayoutContext, type CompanionLayoutStorage } from "@shared/ui/agent-companion";
-import { ThemeContext } from "@shared/ui/theme/context";
+} from "@internal/runtime/storage";
+import { ThemeContext as RuntimeThemeContext, useThemeStore } from "@internal/runtime/user";
+import {
+  CompanionLayoutContext,
+  type CompanionLayoutStorage,
+} from "@mydevstudio/ui/agent-companion";
+import { ThemeContext } from "@mydevstudio/ui/theme/context";
 
 const layouts: CompanionLayoutStorage = {
   readLayout: companionStorage.readLayout,
@@ -26,7 +29,7 @@ export function UiPreferences({ children }: { children: ReactNode }) {
         ...theme,
         preferences: {
           activeMode,
-          reset: () => useThemeStore.setState({ activeMode: null, themePreferences: {} }),
+          reset: () => useThemeStore.setState({ activeMode: "system", themePreferences: {} }),
           setMode: setActiveMode,
           setValues: (values) => useThemeStore.setState({ themePreferences: values }),
           values: cleanThemePreferences(themePreferences),

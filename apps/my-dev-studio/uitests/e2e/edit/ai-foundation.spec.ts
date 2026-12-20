@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { urls } from "@shared/config/urls";
+import { urls } from "@internal/config/urls";
 
 import { openEditor, selectEditorSection } from "../support/editor";
 import { confirmPublication } from "../support/publication";

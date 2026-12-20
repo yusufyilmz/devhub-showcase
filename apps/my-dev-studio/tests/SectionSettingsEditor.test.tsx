@@ -9,22 +9,22 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   EducationEditor,
   SectionSettingsEditor,
-} from "@shared/pageforge/portfolio/section-editors";
-import { ConfiguredSection, RegisteredSections } from "@shared/pageforge/portfolio/ui";
+} from "@internal/pageforge/portfolio/section-editors";
+import { ConfiguredSection, RegisteredSections } from "@internal/pageforge/portfolio/ui";
 import type {
   CvLibrary,
   PortfolioActions,
   ProfileActionResult,
   ProfileSaveInput,
   SectionLibrary,
-} from "@shared/runtime/studio";
+} from "@internal/runtime/studio";
 import {
   getPortfolioSections,
   type PortfolioProfile,
   profile,
   profileSchema,
   selectPortfolioContent,
-} from "@shared/types";
+} from "@internal/types";
 
 import { StudioProfileEditor as ProfileEditor } from "@/features/pageforge/portfolios/editor/StudioProfileEditor";
 

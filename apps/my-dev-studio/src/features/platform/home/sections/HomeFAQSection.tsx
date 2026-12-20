@@ -1,8 +1,8 @@
 import "./home.css";
 
-import { getMessages, type Locale } from "@shared/i18n";
-import { FAQList } from "@shared/ui/faq-list";
-import { Section } from "@shared/ui/section";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import { FAQList } from "@mydevstudio/ui/faq-list";
+import { Section } from "@mydevstudio/ui/section";
 
 export function HomeFAQSection({ locale = "en" }: { locale?: Locale }) {
   const { homeFAQSection: copy } = getMessages(locale).home;

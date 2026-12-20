@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { StudioPageHeading } from "@shared/ui/studio";
+import { StudioPageHeading } from "@mydevstudio/ui/studio";
 
 import { ReviewSection } from "@/features/pageforge/portfolios/review-section";
 import {

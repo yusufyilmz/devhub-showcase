@@ -2,8 +2,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { LocaleProvider } from "@shared/i18n/react";
-import type { Activity } from "@shared/lib/services/fitness";
+import { LocaleProvider } from "@internal/config/i18n/react";
+import type { Activity } from "@internal/lib/services/fitness";
 
 import { FitnessDay } from "./FitnessDay";
 

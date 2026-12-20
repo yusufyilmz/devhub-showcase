@@ -2,10 +2,10 @@ import { useEffect, useRef } from "react";
 
 import { X } from "lucide-react";
 
-import { getMessages } from "@shared/i18n";
-import { useLocale } from "@shared/i18n/react";
-import { Button } from "@shared/ui/button";
-import { ChatInput } from "@shared/ui/chat-input";
+import { getMessages } from "@internal/config/i18n";
+import { useLocale } from "@internal/config/i18n/react";
+import { Button } from "@mydevstudio/ui/button";
+import { ChatInput } from "@mydevstudio/ui/chat-input";
 
 import { Conversation, ConversationError, type ConversationMessage } from "./Conversation";
 

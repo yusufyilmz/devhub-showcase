@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/types";
+import { profile } from "@internal/types";
 
 const mocks = vi.hoisted(() => ({
   finish: vi.fn(),
@@ -15,15 +15,15 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@shared/lib/services/rate-limits", () => ({ allowStudioAssistant: mocks.rate }));
-vi.mock("@shared/assistant/studio", () => ({
+vi.mock("@internal/lib/services/rate-limits", () => ({ allowStudioAssistant: mocks.rate }));
+vi.mock("@internal/assistant/studio", () => ({
   PortfolioEditModel: class {
     propose = mocks.propose;
   },
 }));
-vi.mock("@shared/billing/server", async () => {
-  const { runPremiumOperation } = await import("@shared/billing");
+vi.mock("@/features/billing/server", () => {
   return {
+    createPremiumUsage: () => ({ cancel: vi.fn(), finish: mocks.finish, reserve: mocks.reserve }),
     premiumAiConfigured: () =>
       Boolean(
         process.env.OPENAI_API_KEY &&
@@ -32,17 +32,10 @@ vi.mock("@shared/billing/server", async () => {
           process.env.SUPABASE_SERVICE_ROLE_KEY,
       ),
     readAccountBillingSummary: (id: string) => mocks.summary(id),
-    runBilledOperation: (() => {
-      const usage = { finish: mocks.finish, reserve: mocks.reserve };
-      return (
-        input: Parameters<typeof runPremiumOperation>[1],
-        operation: () => Promise<unknown>,
-      ) => runPremiumOperation(usage, input, operation);
-    })(),
   };
 });
 
-import { ProfileAccessError } from "@shared/lib/services/profile";
+import { ProfileAccessError } from "@internal/lib/services/profile";
 
 import { assistantStatus, proposeStudioEdit } from "./studio-assistant";
 
@@ -150,6 +143,7 @@ describe("studio assistant service", () => {
       });
       mocks.reserve.mockResolvedValue(false);
       expect(await proposeStudioEdit(input)).toMatchObject({ ok: false, status: 503 });
+      expect(mocks.rate).not.toHaveBeenCalled();
       expect(mocks.propose).not.toHaveBeenCalled();
       vi.stubEnv("OPENAI_API_KEY", "");
       expect(await proposeStudioEdit(input)).toMatchObject({ ok: false, status: 503 });
@@ -179,7 +173,7 @@ describe("studio assistant service", () => {
       expect(mocks.reserve).not.toHaveBeenCalled();
     });
 
-    it("returns a limit result when the per-minute attempt limit is reached", async () => {
+    it("returns a limit result when the hourly attempt limit is reached", async () => {
       mocks.rate.mockResolvedValue(false);
       expect(await proposeStudioEdit(input)).toMatchObject({ ok: false, status: 429 });
       expect(mocks.propose).not.toHaveBeenCalled();

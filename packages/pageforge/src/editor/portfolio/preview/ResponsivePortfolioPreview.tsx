@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { useIsMobile } from "@shared/runtime/browser";
-import { Button } from "@shared/ui/button";
+import { useIsMobile } from "@internal/runtime/browser";
+import { Button } from "@mydevstudio/ui/button";
 
 import { preparePreviewFrame } from "./frame";
 import { previewDocument, previewSizeLabels, previewSizes, previewWidthStyle } from "./styles";

@@ -1,7 +1,7 @@
-import { getPortfolioCopy, type PortfolioProfile, selectPortfolioContent } from "@shared/types";
-import { getNameInitials } from "@shared/types/portfolio";
-import { Button } from "@shared/ui/button";
-import { SkipLink } from "@shared/ui/skip-link";
+import { getPortfolioCopy, type PortfolioProfile, selectPortfolioContent } from "@internal/types";
+import { getNameInitials } from "@internal/types/portfolio";
+import { Button } from "@mydevstudio/ui/button";
+import { SkipLink } from "@mydevstudio/ui/skip-link";
 
 import { HeroSurface } from "./chrome/hero/hero-surface";
 import { PortfolioFooter, PortfolioFooterPlatform } from "./chrome/PortfolioFooter";

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { getMessages } from "@shared/i18n";
+import { getMessages } from "@internal/config/i18n";
 
 import { LegalPage } from "@/features/platform/legal/LegalPage";
 import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";

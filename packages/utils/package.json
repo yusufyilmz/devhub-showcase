@@ -1,5 +1,5 @@
 {
-  "name": "@shared/utils",
+  "name": "@internal/utils",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -42,7 +42,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@shared/env": "workspace:*",
+    "@internal/config": "workspace:*",
     "axios": "catalog:",
     "flat": "catalog:",
     "pino": "catalog:",
@@ -51,7 +51,7 @@
     "short-uuid": "catalog:"
   },
   "devDependencies": {
-    "@shared/typescript-config": "workspace:*",
+    "@mydevstudio/dev-tools": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "beautify-console-log": "catalog:",
@@ -60,6 +60,7 @@
     "remark-html": "catalog:",
     "remark-math": "catalog:",
     "remark-parse": "catalog:",
+    "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

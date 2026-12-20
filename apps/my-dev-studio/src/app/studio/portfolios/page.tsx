@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
-import { listManagedPortfolios } from "@shared/lib/services/managed-portfolios";
-import { Button } from "@shared/ui/button";
-import { StudioPageHeading } from "@shared/ui/studio";
+import { listManagedPortfolios } from "@internal/lib/services/managed-portfolios";
+import { Button } from "@mydevstudio/ui/button";
+import { StudioPageHeading } from "@mydevstudio/ui/studio";
 
 import { CreatePortfolioDialog } from "@/features/pageforge/portfolios/public/create/CreatePortfolioDialog";
 

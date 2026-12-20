@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { managedPortfolioWorkspace } from "@shared/lib/services/managed-portfolios";
+import { managedPortfolioWorkspace } from "@internal/lib/services/managed-portfolios";
 
 import { ManagedStudioWorkspace } from "@/features/pageforge/portfolios/managed-portfolios/ManagedStudioWorkspace";
 

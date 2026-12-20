@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { type PageForgePageDraft, pageForgePageDraftSchema } from "@shared/types/page";
+import { type PageForgePageDraft, pageForgePageDraftSchema } from "@internal/types/page";
 
 import {
   createStarterSection,

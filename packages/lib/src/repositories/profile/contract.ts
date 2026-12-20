@@ -1,4 +1,4 @@
-import type { PortfolioProfile, ProfileSnapshot } from "@shared/types";
+import type { PortfolioProfile, ProfileSnapshot } from "@internal/types";
 
 export type { ProfileSnapshot };
 export interface ProfileRepository {

@@ -22,7 +22,7 @@ Choose a subagent when a bounded task benefits from its own context, fewer tools
    `review` grants Read, Grep and Glob. Use `--mode implementation` only when edits and shell commands are authorized.
 
 4. Tailor the generated file. Replace general steps with the files, risks, checks and report fields for this mission.
-5. Run `pnpm agents` to add the agent to the root guide, which lists every file in `.agents/agents`.
+5. Run `pnpm generate:agents-md` to add the agent to the root guide, which lists every file in `.agents/agents`.
 6. Run `pnpm check:skills`, which includes the scaffolder tests, and `pnpm check:docs`. Then [review its behavior](workflows/create-and-review.md).
 
 Tool access is not permission to merge, deploy, change production data or approve work. Those need an explicit request from the user.

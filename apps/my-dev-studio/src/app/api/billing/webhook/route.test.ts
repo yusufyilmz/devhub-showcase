@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createStripe } from "@shared/billing/server";
+import { createStripe } from "@mydevstudio/services/billing/stripe";
+
+import { stripeSettings } from "@/features/billing/settings";
 
 const mocks = vi.hoisted(() => ({ gateway: vi.fn(), sync: vi.fn() }));
-vi.mock("@shared/billing/server", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@shared/billing/server")>();
+vi.mock("@mydevstudio/services/billing/stripe", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@mydevstudio/services/billing/stripe")>();
   return {
     ...actual,
     billingGateway: mocks.gateway,
@@ -26,7 +28,10 @@ describe("Webhook", () => {
       STRIPE_WEBHOOK_SECRET: "whsec_test",
     }))
       vi.stubEnv(name, value);
-    mocks.gateway.mockReturnValue({ config: { webhook: "whsec_test" }, stripe: createStripe() });
+    mocks.gateway.mockReturnValue({
+      config: { webhook: "whsec_test" },
+      stripe: createStripe(stripeSettings()),
+    });
     mocks.sync.mockResolvedValue(undefined);
   });
   function request(body: string, signature: string) {
@@ -38,6 +43,17 @@ describe("Webhook", () => {
       }),
     );
   }
+  it("enforces the raw byte limit before signature checks", async () => {
+    expect((await request("é".repeat(500001), "invalid")).status).toBe(413);
+    const large = new Request("https://example.test", {
+      body: "{}",
+      headers: { "content-length": "1000001" },
+      method: "POST",
+    });
+    expect((await POST(large)).status).toBe(413);
+    expect(large.bodyUsed).toBe(false);
+    expect(mocks.sync).not.toHaveBeenCalled();
+  });
   it("rejects unsigned and tampered payloads before synchronization", async () => {
     expect((await request("{}", "invalid")).status).toBe(400);
     expect(mocks.sync).not.toHaveBeenCalled();
@@ -49,16 +65,20 @@ describe("Webhook", () => {
       livemode: false,
       type: "customer.subscription.updated",
     });
-    const signature = createStripe().webhooks.generateTestHeaderString({
+    const signature = createStripe(stripeSettings()).webhooks.generateTestHeaderString({
       payload: body,
       secret: "whsec_test",
     });
     expect((await request(body, signature)).status).toBe(200);
-    expect(mocks.sync).toHaveBeenCalledWith("cus_test", "evt_test");
+    expect(mocks.sync).toHaveBeenCalledWith(
+      expect.objectContaining({ stripe: expect.anything() }),
+      "cus_test",
+      "evt_test",
+    );
     mocks.sync.mockRejectedValue(new Error("busy"));
     expect((await request(body, signature)).status).toBe(503);
   });
 });
 
 // Keep per-test configuration mutable; production schemas are validated separately.
-vi.mock("../../../../lib/env", () => ({ env: process.env }));
+vi.mock("@/env", () => ({ env: process.env }));

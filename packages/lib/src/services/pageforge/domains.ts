@@ -1,4 +1,4 @@
-import type { PageForgeDomainClaim } from "@shared/types";
+import type { PageForgeDomainClaim } from "@internal/types";
 
 import { discoveryClient } from "../../db/supabase";
 import {

@@ -2,11 +2,11 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { NotificationClient } from "@shared/notifications/client";
+import { NotificationClient } from "@mydevstudio/services/notifications/client";
 
 import { JobNotifications } from "./JobNotifications";
 
-vi.mock("@shared/notifications", () => ({
+vi.mock("@mydevstudio/services/notifications", () => ({
   notificationCapabilities: () => ({
     installed: false,
     notifications: true,

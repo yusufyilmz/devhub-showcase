@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-import { urls } from "@shared/config/urls";
-import { extractedCv } from "@shared/test/fixtures/cv-import-fixture";
+import { urls } from "@internal/config/urls";
+import { extractedCv } from "@internal/test/fixtures/cv-import-fixture";
 
 import { openEditor, selectEditorSection } from "../support/editor";
 import { test as fixtureTest } from "../support/fixture-owners";

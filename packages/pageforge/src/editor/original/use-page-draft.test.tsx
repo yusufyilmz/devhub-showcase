@@ -2,7 +2,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { PageForgeDraft } from "@shared/types";
+import type { PageForgeDraft } from "@internal/types";
 
 import { type PageEdit, usePageDraft } from "./use-page-draft";
 

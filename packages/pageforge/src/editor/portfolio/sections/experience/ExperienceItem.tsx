@@ -1,7 +1,7 @@
 import "./experience-folders.css";
 
-import { formatPortfolioPeriod, getPortfolioCopy } from "@shared/types";
-import type { FolderStackEntry } from "@shared/ui/folder-stack";
+import { formatPortfolioPeriod, getPortfolioCopy } from "@internal/types";
+import type { FolderStackEntry } from "@mydevstudio/ui/folder-stack";
 
 import { SkillItem } from "../skills/SkillItem";
 import type { ExperienceProps } from "./types";

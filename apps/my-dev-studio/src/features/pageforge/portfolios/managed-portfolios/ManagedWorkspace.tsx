@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { type ComponentProps, type ComponentType, useState } from "react";
 
-import type { ProfileSnapshot } from "@shared/types";
+import type { ProfileSnapshot } from "@internal/types";
 
 import { ProfileEditor, type StudioPreviewProps } from "../editor/index";
 import { TransferPortfolio } from "./transfer-portfolio";

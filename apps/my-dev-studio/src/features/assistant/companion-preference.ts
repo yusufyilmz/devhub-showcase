@@ -1,4 +1,4 @@
-import type { Json } from "@shared/types/supabase";
+import type { Json } from "@internal/types/supabase";
 
 import { validAccountPreference } from "@/features/account/preferences/account-preferences-data";
 

@@ -1,0 +1,15 @@
+# {{title}}
+
+<!-- BEGIN:catalog-lookup -->
+Search by {{#if publicApi}}exact export name or {{/if}}keyword from the repository root.
+
+```sh
+{{lookupCommand}} "{{query}}" --package {{name}} --limit 2
+```
+
+Pass a result ID as the next query for details.{{#if cliReadme}} See [lookup options]({{cliReadme}}).{{/if}}
+
+See [package.json](package.json) for {{#if publicApi}}exports, {{/if}}scripts and dependencies.
+<!-- END:catalog-lookup -->{{#if guidance}}
+
+{{{guidance}}}{{/if}}

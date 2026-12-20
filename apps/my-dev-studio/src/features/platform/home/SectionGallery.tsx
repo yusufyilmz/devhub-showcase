@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import { LiveSectionPreview, sectionExamples } from "@shared/pageforge/portfolio/section-catalog";
-import { Button } from "@shared/ui/button";
-import { Lightbox } from "@shared/ui/lightbox";
+import { LiveSectionPreview, sectionExamples } from "@internal/pageforge/portfolio/section-catalog";
+import { Button } from "@mydevstudio/ui/button";
+import { Lightbox } from "@mydevstudio/ui/lightbox";
 
 export function SectionGallery() {
   const [index, setIndex] = useState<number | null>(null);

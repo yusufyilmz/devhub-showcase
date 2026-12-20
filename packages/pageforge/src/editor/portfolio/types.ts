@@ -1,4 +1,4 @@
-import type { AssistantTaskOptions, PortfolioProfile, PortfolioType } from "@shared/types";
+import type { AssistantTaskOptions, PortfolioProfile, PortfolioType } from "@internal/types";
 
 export type LanguageSettingsEditorOptions = PortfolioEditorProps;
 
@@ -86,7 +86,7 @@ export type AssistantToolsProps = {
 };
 
 export type AssistantFeedbackProps = {
-  feedback: NonNullable<import("@shared/types").AiEditProposal["feedback"]>;
+  feedback: NonNullable<import("@internal/types").AiEditProposal["feedback"]>;
   onNavigate?: (tab: string) => void;
   editorHref?: string;
 };

@@ -3,7 +3,7 @@ import {
   reminderProposalSchema,
   taskEditProposalSchema,
   workoutProposalSchema,
-} from "@shared/types/fitness";
+} from "@internal/types/fitness";
 
 import { generateStructuredProposal } from "../generation/structured-proposal";
 

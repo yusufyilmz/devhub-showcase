@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 
-import { subscriptionFingerprint } from "@shared/notifications/server";
+import { subscriptionFingerprint } from "@mydevstudio/services/notifications/server";
 
 import {
   deviceEnabled,
@@ -23,7 +23,7 @@ vi.mock("../../db/client", () => ({
 
 const studio = "studio-fitness";
 const owner = "00000000-0000-4000-8000-000000000001";
-const endpoint = "https://fcm.googleapis.com/fixture";
+const endpoint = "https://fcm.googleapis.com/fcm/send/fixture";
 function statement() {
   const query: SQL = execute.mock.calls.at(-1)?.[0];
   return new PgDialect().sqlToQuery(query);

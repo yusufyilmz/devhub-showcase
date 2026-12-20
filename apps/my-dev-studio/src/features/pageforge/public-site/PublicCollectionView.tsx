@@ -2,11 +2,11 @@ import {
   PageForgeCollectionDetail,
   PageForgeCollectionList,
   PageForgePageComposition,
-} from "@shared/pageforge/original";
-import type { PageForgeCollectionProjection, PageForgeSettings } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
+} from "@internal/pageforge/original";
+import type { PageForgeCollectionProjection, PageForgeSettings } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 import { pageForgePublicUrl } from "@/features/pageforge/publishing/domain-routing";
 import { publicSitePath } from "@/features/pageforge/routes";

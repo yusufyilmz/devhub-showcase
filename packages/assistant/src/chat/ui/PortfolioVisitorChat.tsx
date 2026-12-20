@@ -2,8 +2,8 @@
 
 import type { ReactNode } from "react";
 
-import type { ChatIdentity } from "@shared/runtime/chat";
-import { chatStorage } from "@shared/runtime/storage";
+import type { ChatIdentity } from "@internal/runtime/chat";
+import { chatStorage } from "@internal/runtime/storage";
 
 import { streamPortfolioAnswer } from "../portfolio-stream";
 import { ChatScreen } from "./ChatScreen";

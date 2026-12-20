@@ -1,6 +1,6 @@
-import { urls } from "@shared/config";
-import type { PortfolioProfile } from "@shared/types";
-import { createPageMetadata } from "@shared/ui/seo";
+import { urls } from "@internal/config";
+import type { PortfolioProfile } from "@internal/types";
+import { createPageMetadata } from "@mydevstudio/ui/seo";
 
 export function createPortfolioMetadata(
   profile: PortfolioProfile,

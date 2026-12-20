@@ -44,11 +44,11 @@ jobs:
       - name: Repository health
         id: health
         continue-on-error: true
-        run: pnpm check:health --pr
+        run: pnpm check:health --pr --github-output "$GITHUB_OUTPUT"
       - name: Quality audit
         id: audit
         continue-on-error: true
-        run: pnpm quality:audit --pr
+        run: pnpm quality:audit --pr --github-output "$GITHUB_OUTPUT"
 
   comment:
     name: Report health and quality

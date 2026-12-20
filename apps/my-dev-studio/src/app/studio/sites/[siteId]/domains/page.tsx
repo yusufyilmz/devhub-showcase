@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { getPageForgeDomains } from "@shared/lib/services/pageforge-domains";
-import { pageForgeIdSchema } from "@shared/types";
+import { getPageForgeDomains } from "@internal/lib/services/pageforge-domains";
+import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { DomainView } from "@/features/pageforge/publishing/DomainView";

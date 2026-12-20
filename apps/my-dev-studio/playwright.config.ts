@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-import { env } from "@shared/env";
+import { env } from "@internal/config/env";
 
 import { fixtureServerEnv } from "./uitests/fixture-env.mjs";
 

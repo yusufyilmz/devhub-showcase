@@ -1,5 +1,5 @@
-import { createTask, defaultDetails, type Task, type Workspace } from "@shared/types";
-import { type WorkoutProposal, workoutProposalSchema } from "@shared/types/fitness";
+import { createTask, defaultDetails, type Task, type Workspace } from "@internal/types";
+import { type WorkoutProposal, workoutProposalSchema } from "@internal/types/fitness";
 
 import { TaskService } from "../task/index";
 

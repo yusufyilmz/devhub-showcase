@@ -1,4 +1,4 @@
-import { buttonVariants } from "@shared/ui/button";
+import { buttonVariants } from "@mydevstudio/ui/button";
 
 export const summarySectionStyles = {
   element1: "portfolio-hero",

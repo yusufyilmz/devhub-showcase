@@ -2,12 +2,12 @@
 
 import { type FC, type MouseEvent, useState } from "react";
 
-import { Badge } from "@shared/ui/badge";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Dialog, DialogContent } from "@shared/ui/dialog";
-import { Flex } from "@shared/ui/flex";
-import { Typography } from "@shared/ui/typography";
+import { Badge } from "@mydevstudio/ui/badge";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
+import { Flex } from "@mydevstudio/ui/flex";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { TRELLO_LABEL_COLORS } from "../../constants";
 import type { TrelloBoardCardProps } from "../../types";

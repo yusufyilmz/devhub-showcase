@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { requireConfirmedUser } from "@shared/auth";
-import type { PortfolioProfile } from "@shared/types";
-import { saveProfileSchema } from "@shared/types";
+import type { PortfolioProfile } from "@internal/types";
+import { saveProfileSchema } from "@internal/types";
+import { requireConfirmedUser } from "@mydevstudio/services/auth";
 
 import { createClient } from "../../db/clients/server";
 import {

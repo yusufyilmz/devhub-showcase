@@ -1,6 +1,6 @@
-import type { ProjectWithCompanyAndSkills, ResourceService } from "@shared/types";
-import type { SupabaseDbClient } from "@shared/types/supabase";
-import { keysToCamelCase } from "@shared/utils";
+import type { ProjectWithCompanyAndSkills, ResourceService } from "@internal/types";
+import type { SupabaseDbClient } from "@internal/types/supabase";
+import { keysToCamelCase } from "@internal/utils";
 
 export class ProjectService implements ResourceService<ProjectWithCompanyAndSkills> {
   private readonly dbClient: SupabaseDbClient;

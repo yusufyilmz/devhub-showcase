@@ -1,4 +1,4 @@
-import { buttonVariants } from "@shared/ui/button";
+import { buttonVariants } from "@mydevstudio/ui/button";
 
 const editorPanel =
   "editor-card mb-md min-w-0 rounded-xl border border-border/75 bg-card p-md sm:p-lg";

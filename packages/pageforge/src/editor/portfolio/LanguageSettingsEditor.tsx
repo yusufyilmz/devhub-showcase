@@ -1,7 +1,7 @@
 "use client";
 
-import { languages, type PortfolioLanguage } from "@shared/types";
-import { Card } from "@shared/ui/card";
+import { languages, type PortfolioLanguage } from "@internal/types";
+import { Card } from "@mydevstudio/ui/card";
 
 import { SelectField } from "./PortfolioFields";
 import { languageSettingsEditorStyles } from "./styles";

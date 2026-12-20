@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-import { urls } from "@shared/config";
-import type { Locale } from "@shared/i18n";
-import type { PageAction } from "@shared/types";
-import { PlatformLayout } from "@shared/ui/platform-layout";
+import { urls } from "@internal/config";
+import type { Locale } from "@internal/config/i18n";
+import type { PageAction } from "@internal/types";
+import { PlatformLayout } from "@mydevstudio/ui/platform-layout";
 
 import { PageLanguage } from "@/components/i18n/PageLanguage";
 import type { LocaleSaveState } from "@/features/account/locale/save-account-locale";

@@ -4,7 +4,7 @@
 
 ## Project Overview
 
-[devhub-showcase](package.json) — DevHub Showcase contains the MyDevStudio Next.js app and a Storybook workspace for shared UI.
+[mydevstudio](package.json) — DevHub Showcase contains the MyDevStudio Next.js app and a Storybook workspace for shared UI.
 
 PageForge builds sites, including portfolios. Studio is the signed-in workspace at `/studio`. These instructions apply across the repository.
 
@@ -14,25 +14,19 @@ PageForge builds sites, including portfolios. Studio is the signed-in workspace 
   - [`my-dev-studio/`](apps/my-dev-studio/package.json) ([instructions](apps/my-dev-studio/AGENTS.md)) ([guide](apps/my-dev-studio/README.md))
   - [`storybook-app/`](apps/storybook-app/package.json) ([guide](apps/storybook-app/README.md))
 - `packages/` ([guide](packages/README.md))
-  - [`assistant/`](packages/assistant/package.json) — `@shared/assistant` ([guide](packages/assistant/README.md))
-  - [`auth/`](packages/auth/package.json) — `@shared/auth`
-  - [`billing/`](packages/billing/package.json) — `@shared/billing`
-  - [`config/`](packages/config/package.json) — `@shared/config` ([guide](packages/config/README.md))
-  - [`env/`](packages/env/package.json) — `@shared/env`
-  - [`i18n/`](packages/i18n/package.json) — `@shared/i18n`
-  - [`lib/`](packages/lib/package.json) — `@shared/lib`
-  - [`notifications/`](packages/notifications/package.json) — `@shared/notifications` ([guide](packages/notifications/README.md))
-  - [`pageforge/`](packages/pageforge/package.json) — `@shared/pageforge` ([guide](packages/pageforge/README.md))
-  - [`runtime/`](packages/runtime/package.json) — `@shared/runtime`
-  - [`trello/`](packages/trello/package.json) — `@shared/trello` ([guide](packages/trello/README.md))
-  - [`types/`](packages/types/package.json) — `@shared/types` ([guide](packages/types/README.md))
-  - [`ui/`](packages/ui/package.json) — `@shared/ui` ([guide](packages/ui/README.md))
-  - [`utils/`](packages/utils/package.json) — `@shared/utils` ([guide](packages/utils/README.md))
-- `tools/`
-  - [`biome/`](tools/biome/package.json) — `@shared/biome-config` ([guide](tools/biome/README.md))
-  - [`dev-tools/`](tools/dev-tools/package.json) — `@shared/dev-tools` ([guide](tools/dev-tools/README.md))
-  - [`test/`](tools/test/package.json) — `@shared/test` ([guide](tools/test/README.md))
-  - [`typescript-config/`](tools/typescript-config/package.json) — `@shared/typescript-config`
+  - [`assistant/`](packages/assistant/package.json) — `@internal/assistant` ([guide](packages/assistant/README.md))
+  - [`config/`](packages/config/package.json) — `@internal/config` ([guide](packages/config/README.md))
+  - [`lib/`](packages/lib/package.json) — `@internal/lib`
+  - [`pageforge/`](packages/pageforge/package.json) — `@internal/pageforge` ([guide](packages/pageforge/README.md))
+  - [`runtime/`](packages/runtime/package.json) — `@internal/runtime`
+  - [`test/`](packages/test/package.json) — `@internal/test` ([guide](packages/test/README.md))
+  - [`trello/`](packages/trello/package.json) — `@internal/trello` ([guide](packages/trello/README.md))
+  - [`types/`](packages/types/package.json) — `@internal/types` ([guide](packages/types/README.md))
+  - [`utils/`](packages/utils/package.json) — `@internal/utils` ([guide](packages/utils/README.md))
+- `shared/`
+  - [`dev-tools/`](shared/dev-tools/package.json) — `@mydevstudio/dev-tools` ([guide](shared/dev-tools/README.md))
+  - [`services/`](shared/services/package.json) — `@mydevstudio/services` ([guide](shared/services/README.md))
+  - [`ui/`](shared/ui/package.json) — `@mydevstudio/ui` ([guide](shared/ui/README.md))
 
 Use the [workspace map](.agents/skills/repo-architecture/references/workspace.md) to choose an owner. Check the owning manifest, catalog and implementation before changing an interface.
 
@@ -47,7 +41,7 @@ Use the pins in `.nvmrc` and the root `packageManager`. Align workflow pins with
 
 1. Run `pwd`, `git rev-parse --show-toplevel` and `git status --short`. Read files before editing, preserve staged and unstaged work, and compare before copying between checkouts.
 2. Read the [Studio app workflow](.agents/skills/repo-development/workflows/studio.md) before app edits and the relevant [skills](#skill-map). For a known file, go directly to the needed heading, prerequisites and source lines.
-3. For discovery, use lookup before `grep`, `rg` or `find` across `apps` or `packages`. Start with `pnpm --silent lookup "Button" --package @shared/ui --limit 1 --max-tokens 1000`. Replace the query and omit the package if unknown. Search exact export names, check every plausible owner against source and pass a result ID as the next query for details. See [lookup](.agents/skills/repository-lookup/SKILL.md) for cursors and budgets.
+3. For discovery, use lookup before `grep`, `rg` or `find` across `apps`, `packages` or `shared`. Start with `pnpm --silent lookup "Button" --package @mydevstudio/ui --limit 1 --max-tokens 1000`. Replace the query and omit the package if unknown. Search exact export names, check every plausible owner against source and pass a result ID as the next query for details. See [lookup](.agents/skills/repository-lookup/SKILL.md) for cursors and budgets.
 4. Keep reads of large catalogs and `DESIGN.md` bounded. For a skill symlink error, run `rg -n --glob SKILL.md "<keyword>" .agents/skills`. Check `git status` again before debugging failing tests, especially when shared UI has local edits.
 
 ## Quick Start
@@ -58,16 +52,16 @@ For a first run, use `pnpm dev:setup` to create the app's local environment file
 
 ## Daily Commands
 
-- `pnpm agents` — Regenerate this guide after changing its inputs
 - `pnpm build:studio` — Build MyDevStudio for production
 - `pnpm check` — Check staged changes without writing
 - `pnpm check:agents` — Check AGENTS.md without writing
+- `pnpm check:health` — Run maintenance checks and save the report
 - `pnpm check:quick` — Check lint, complexity and package exports
 - `pnpm dev:studio` — Start MyDevStudio on port 3001
 - `pnpm figma:diff` — For published Figma comparisons or syncs into code, use [Design Director](.agents/skills/design-director/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)
+- `pnpm generate:agents-md` — Regenerate this guide after changing its inputs
 - `pnpm generate:artifacts` — Regenerate package catalogs and this guide
 - `pnpm generate:catalogs` — Regenerate package catalogs
-- `pnpm health` — Run maintenance checks and save the report
 - `pnpm lookup` — Add a query to search all repository references
 - `pnpm storybook` — Start Storybook on port 6006
 - `pnpm supabase:start` — Start the local Studio database
@@ -88,7 +82,7 @@ For one test, run `pnpm exec vitest run --project <workspace-name> <file>` from 
 - Enforce identity, authorization, RLS and ownership on the server. App adapters supply verified identity, validated configuration, cookies and responses. Preserve owner filters, publication, origin and attempt checks, and revision guards. Private or missing profiles never fall back to another owner.
 - Keep secrets, private data, CV content, raw prompts and request bodies out of logs and commits. Preserve local environment files. Keep TypeScript, lint, test and security checks enforced. See [security](SECURITY.md).
 - For persisted fields, cover types, validation, imports, saves and rendering for older documents. Every new site image field must pass through `private.pageforge_section_asset_ids` for publication approval and public image access.
-- Edit the sources of generated files. For this guide, edit [project rules](.agents/rules.yaml), [project settings](repo-cli.json) or the relevant metadata. Run `pnpm agents` and review the diff. Leave the Turbo and Storybook managed blocks intact.
+- Edit the sources of generated files. For this guide, edit [project rules](.agents/rules.yaml), [project settings](repo-cli.json) or the relevant metadata. Run `pnpm generate:agents-md` and review the diff. Leave the Turbo and Storybook managed blocks intact.
 
 ## Skill Map
 
@@ -110,7 +104,7 @@ When the Superpowers skills are installed, use `brainstorming` for open design c
 | Implement or debug Studio features and shared packages | [repo-development](.agents/skills/repo-development/SKILL.md) |
 | Build UI and document its states | [repo-ui](.agents/skills/repo-ui/SKILL.md) → [repo-storybook](.agents/skills/repo-storybook/SKILL.md) |
 | Change site sections or PageForge blocks | [repo-sections](.agents/skills/repo-sections/SKILL.md) |
-| Plan, review, organize or refine designs and Figma handoffs | [design-director](.agents/skills/design-director/SKILL.md) |
+| Plan, design, review or organize Figma work and compare releases with code | [design-director](.agents/skills/design-director/SKILL.md) |
 | Review an interface in the browser | [repo-ui](.agents/skills/repo-ui/SKILL.md) |
 | Write a manual testing checklist | [manual-feature-guide](.agents/skills/manual-feature-guide/SKILL.md) |
 | Select checks and prepare a pull request | [repo-workflow](.agents/skills/repo-workflow/SKILL.md) → [repo-pr](.agents/skills/repo-pr/SKILL.md) |
@@ -131,11 +125,12 @@ Read [engineering conventions](docs/conventions.md) before changing code or pack
 
 ### Placement and Public Interfaces
 
-- Keep Next.js entry points and route-bound Server Actions in `apps/my-dev-studio/src/app`. Pass fetched data, navigation and actions into screens. Group screens, server bindings and tests by domain under `src/features/<domain>`. Use `src/components` and `src/lib` across app features. Cache server-confirmed display fields with `useUserStorageSync` from `@shared/runtime/user`.
-- Keep packages independent of apps. Import declared subpaths with at most two segments after the package name, such as `@shared/lib/services/profile`. Avoid forwarding modules, sibling source imports and deep aliases. Move exports, dependencies and callers together.
-- `lib` owns domain services and repositories, internal database clients in `src/db` and Redis in `src/cache`. Group tests by domain. Keep schemas and document models in `types` independently of config. Import `Database` and `Json` from `@shared/types/supabase`. Generic helpers belong in `utils`. Use `@shared/lib/services/calendar` with Studio calendar service bindings.
-- Keep shared hooks, contexts, stores and state providers together in `packages/runtime/src/<domain>`. Import them from `@shared/runtime/<domain>`. Keep portable visual components and their presentation contracts in `packages/ui/src`.
-- Keep `@shared/ui` and `@shared/dev-tools` free of workspace dependencies. Hosts supply routes, translations, storage and data. Keep commands under `tools/dev-tools`. Each standalone check has a Commander entry in `checks/check-<name>.ts`. Configure command groups in `turbo.json` and project settings in `repo-cli.json`. See [package integration](docs/reference/shared-packages.md) and [CLI tools](tools/dev-tools/README.md).
+- Keep Next.js entry points and route-bound Server Actions in `apps/my-dev-studio/src/app`. Pass fetched data, navigation and actions into screens. Group screens, server bindings and tests by domain under `src/features/<domain>`. Use `src/components` and `src/lib` across app features. Cache server-confirmed display fields with `useUserStorageSync` from `@internal/runtime/user`.
+- Keep packages independent of apps. Import declared subpaths with at most two segments after the package name, such as `@internal/lib/services/profile`. Avoid forwarding modules, sibling source imports and deep aliases. Move exports, dependencies and callers together.
+- `lib` owns domain services, repositories, private database clients in `src/db` and Studio quota policies. Use `@mydevstudio/services` subpaths for auth, billing, Redis cache, fixed-window rate limiting and notifications. Keep services in flat domain folders with export-only index files and colocated tests. Keep billing presentation in `@mydevstudio/ui/billing` and app-specific plans, storage and actions in Studio’s `src/features/billing`. Never import `@internal/*` or app code from `shared/`. Group tests by domain. Keep schemas and document models in `types` independently of config. Import `Database` and `Json` from `@internal/types/supabase`. Generic helpers belong in `utils`. Use `@internal/lib/services/calendar` with Studio calendar service bindings.
+- Keep shared hooks, contexts, stores and state providers together in `packages/runtime/src/<domain>`. Import them from `@internal/runtime/<domain>`. Keep portable visual components and their presentation contracts in `shared/ui/src`.
+- Use `@internal/*` for private libraries and tools. Keep npm candidates under `shared/` with the `@mydevstudio` scope. Import UI through the public subpaths of `@mydevstudio/ui` in `shared/ui`.
+- Keep `@mydevstudio/services`, `@mydevstudio/ui` and `@mydevstudio/dev-tools` free of workspace dependencies. Hosts supply routes, translations, storage and data. Keep commands under `shared/dev-tools` and reusable presets in `shared/dev-tools/configs`. Keep host overrides and Figma snapshots in `tools/configs`. Each standalone check has a Commander entry in `checks/check-<name>.ts`. Configure command groups in `turbo.json` and project settings in `repo-cli.json`. See [package integration](docs/reference/shared-packages.md) and [CLI tools](shared/dev-tools/README.md).
 - Consult the owning catalog before changing exports. Edit package guidance in `catalog.guide.md`, the manifest and source exports as needed. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
 
 ### MyDevStudio Page Domains
@@ -152,15 +147,15 @@ Keep App and Workspace within Studio. Use one root `PageShell` for providers and
 
 ### Shared UI and PageForge
 
-- Search the [component catalog](packages/ui/CATALOG.md#component-index) and confirm [public exports](packages/ui/package.json). Use subpaths such as `@shared/ui/button` and `@shared/ui/card`. Read the [variant guide](DESIGN.md#card) for cards. Preserve legacy consumers until their screens migrate.
-- Extend existing styled compositions with [semantic tokens](packages/ui/src/styles/tokens/index.css). Compare light, dark and one alternate theme with the [live site](https://mydevstudio.vercel.app/). Use `gap-x-(--spacing-lg)` because `gap-x-lg` and `gap-y-sm` are absent from `spacing-utilities.css`. Storybook's `next/image` stand-in needs `absolute inset-0 size-full` for `fill`. Use generic glyphs with brand names in Lucide 1.x.
+- Search the [component catalog](shared/ui/CATALOG.md#component-index) and confirm [public exports](shared/ui/package.json). Use subpaths such as `@mydevstudio/ui/button` and `@mydevstudio/ui/card`. Read the [variant guide](DESIGN.md#card) for cards. Preserve legacy consumers until their screens migrate.
+- Extend existing styled compositions with [semantic tokens](shared/ui/src/styles/tokens/index.css). Compare light, dark and one alternate theme with the [live site](https://mydevstudio.vercel.app/). Use `gap-x-(--spacing-lg)` because `gap-x-lg` and `gap-y-sm` are absent from `spacing-utilities.css`. Storybook's `next/image` stand-in needs `absolute inset-0 size-full` for `fill`. Use generic glyphs with brand names in Lucide 1.x.
 - Put reusable sections, chat presentation and portable controls in UI. Keep homepage sections, preview data and styles in `apps/my-dev-studio/src/features/platform/home`. Assistant workflows and PDF rendering belong in `assistant`. Keep routes, credentials and data access with their owners.
-- Build shared primitives in [UI sections](packages/ui/src/sections). Keep PageForge components in [the editor](packages/pageforge/src/editor). Align the [schema](packages/types/src/page/pageforge/schema.ts), SQL `site_sections_document_check`, `save_site_page` variant checks and [renderer](packages/pageforge/src/editor/original/page-composition). Starters use `starter-kit.ts` from `packages/pageforge/src/templates/block-templates.ts`.
-- Check `isPlaceholderUsername()` before linking public profiles with a default `cv-<uuid>` username. Match homepage and README claims to the [feature inventory](docs/features.md), including setup requirements. Keep both `packages/i18n/src/messages/{en,tr}/home.ts` FAQs aligned with visible feature cards.
+- Build shared primitives in [UI sections](shared/ui/src/sections). Keep PageForge components in [the editor](packages/pageforge/src/editor). Align the [schema](packages/types/src/page/pageforge/schema.ts), SQL `site_sections_document_check`, `save_site_page` variant checks and [renderer](packages/pageforge/src/editor/original/page-composition). Starters use `starter-kit.ts` from `packages/pageforge/src/templates/block-templates.ts`.
+- Check `isPlaceholderUsername()` before linking public profiles with a default `cv-<uuid>` username. Match homepage and README claims to the [feature inventory](docs/features.md), including setup requirements. Keep both `packages/config/src/i18n/messages/{en,tr}/home.ts` FAQs aligned with visible feature cards.
 
 ### Environment and Database
 
-Studio binds `@shared/env` in `apps/my-dev-studio/src/lib/env.ts`. Update the owning schema and environment example together. Studio uses `packages/env/src/index.ts`. Expose public keys through `experimental__runtimeEnv` and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
+Studio binds `@internal/config/env` in `apps/my-dev-studio/src/lib/env.ts`. Update the owning schema and environment example together. Studio uses `packages/config/src/env/index.ts`. Expose public keys through `experimental__runtimeEnv` and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
 
 Each app owns Supabase configuration and migrations in its `supabase/` directory. Add migrations under `supabase/migrations` and run the [app-specific local helpers](README.md#local-database-commands) from the root.
 
@@ -202,7 +197,7 @@ Before a PR run `pnpm verify:full`. Report actual results, skipped checks and bl
 
 ## Topic Docs and When to Read
 
-Use the [workflow index](docs/README.md#current-studio-workflows) to locate a manual checklist and the [design system](DESIGN.md) for visual decisions. For package moves, read [placement rules](docs/conventions.md#where-code-goes) and [boundaries](docs/architecture.md#enforced-workspace-boundaries).
+Use the [workflow index](docs/README.md#current-studio-workflows) to locate a manual checklist and the [design system](DESIGN.md) for visual decisions. For package moves, read [placement rules](docs/conventions.md#where-code-goes) and [boundaries](docs/architecture.md#enforced-workspace-boundaries). When testing Design Director, use its [evaluation scenarios](.agents/skills/design-director/references/evaluation.md).
 
 - [Documentation](docs/README.md) — Use this index when the owning guide is unclear.
 - [Architecture](docs/architecture.md) — Use this guide for package ownership, request boundaries and data flow.
@@ -216,8 +211,23 @@ Use the [workflow index](docs/README.md#current-studio-workflows) to locate a ma
 - [Portfolio table RLS review](docs/reference/portfolio-table-rls-review.md) — Historical review.
 - [Shared packages in MyDevStudio](docs/reference/shared-packages.md) — Use this guide to connect packages to a MyDevStudio app.
 - [Testing and verification](docs/testing.md) — Use this guide to choose a check, run one suite or interpret CI.
-- [Design Director evaluation scenarios](docs/testing/design-director.md) — Use these cases when you change or test the Design Director skill.
 - [Manual testing](docs/testing/manual-testing.md) — For a feature review, read the shared prerequisites and its checklist below.
+
+### Workspace guides
+
+- [Shared configuration](packages/config/README.md) — Find validated environment settings, English and Turkish messages, app URLs, site details, companion copy and portfolio templates.
+- [PageForge](packages/pageforge/README.md) — Find which builder owns an edit, trace a draft save or compare a site preview with its published page. [Browse docs](packages/pageforge/docs)
+  - [Portfolio presentation](packages/pageforge/docs/portfolio-presentation.md)
+  - [Section Builder inventory and migration evidence](packages/pageforge/docs/section-builder-inventory.md)
+  - [PageForge section composition contract](packages/pageforge/docs/section-contract.md)
+  - [Section support and removed implementations](packages/pageforge/docs/section-support.md)
+  - [PageForge section backgrounds and cards](packages/pageforge/docs/section-surfaces.md)
+- [Trello boards](packages/trello/README.md) — Connect Trello to Studio, change board actions or troubleshoot access to cards, lists and comments.
+- [Shared contracts](packages/types/README.md) — Find a shared type, validate a saved document or check compatibility with older data.
+- [Shared UI](shared/ui/README.md) — Find a reusable React component, load its styles or check how it works across themes. [Browse docs](shared/ui/docs)
+  - [@mydevstudio/ui](shared/ui/docs/npm.md)
+  - [UI Storybook and Code Connect QA](shared/ui/docs/storybook.md)
+  - [Styling and themes](shared/ui/docs/styling.md)
 
 <!-- END:generated-agents -->
 

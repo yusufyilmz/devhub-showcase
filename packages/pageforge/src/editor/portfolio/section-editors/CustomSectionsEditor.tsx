@@ -15,10 +15,10 @@ import {
   resolveSectionSource,
   type SectionComposition,
   type SectionOptions,
-} from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Label } from "@shared/ui/label";
+} from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Label } from "@mydevstudio/ui/label";
 
 import { EditorField, SelectField } from "../PortfolioFields";
 import { LiveSectionPreview } from "../section-catalog/LiveSectionPreview";

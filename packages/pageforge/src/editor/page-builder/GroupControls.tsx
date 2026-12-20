@@ -2,16 +2,16 @@
 
 import { type DragEvent, useState } from "react";
 
-import { useMessages } from "@shared/i18n/react";
+import { useMessages } from "@internal/config/i18n/react";
 import type {
   PageForgePageDraft as Page,
   PageForgeSectionPlacement as Placement,
   PageForgePageGroup as Row,
   PageForgePageSlot as Slot,
-} from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@shared/ui/dialog";
-import { Move } from "@shared/ui/icons";
+} from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
+import { Move } from "@mydevstudio/ui/icons";
 
 import { pageEditor } from "../../pages/editor";
 import type { GroupEdit } from "../../pages/group-edits";

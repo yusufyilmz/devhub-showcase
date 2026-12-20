@@ -1,6 +1,6 @@
 # Section support and removed implementations
 
-The [migration register](section-builder-inventory.md) tracks paths from [PR #233](https://github.com/yusufyilmz/devhub-showcase/pull/233). Old paths below start at `packages/ui/src/sections/` in `a33ccfe5`. **Moved** means a retained implementation has a current consumer. **Replaced** means another component handles the responsibility. Keep the historical references until the listed checks are resolved.
+The [migration register](section-builder-inventory.md) tracks paths from [PR #233](https://github.com/yusufyilmz/mydevstudio/pull/233). Old paths below start at `shared/ui/src/sections/` in `a33ccfe5`. **Moved** means a retained implementation has a current consumer. **Replaced** means another component handles the responsibility. Keep the historical references until the listed checks are resolved.
 
 ## Six shared outcomes
 
@@ -32,7 +32,7 @@ The PR supplied same-name candidates for all eight paths. Two remain in use. The
 
 The [Studio checklist](../../../docs/testing/manual-testing.md#pageforge-section-authoring) covers the six replacements. Desktop and phone fixtures exercise [shop and event publication](../../../apps/my-dev-studio/uitests/e2e/studio/pageforge/section-import.spec.ts), [job tracking](../../../apps/my-dev-studio/uitests/e2e/studio/jobs/job-hunter.spec.ts), [visitor retry](../../../apps/my-dev-studio/uitests/e2e/portfolio/chat.spec.ts), [owner review](../../../apps/my-dev-studio/uitests/e2e/edit/studio-chat.spec.ts), Calendar and Fitness. All 32 cases passed, including a check that a fixture cannot inherit an external fitness database. The configured Trello connection returned an open-board list in a read-only check. [Directory tests](../../trello/src/components/pages/TrelloBoardDirectory.test.tsx) exercise creation permissions without provider writes.
 
-The signed-in apps keep account records separate from public templates. [Calendar](../../../apps/my-dev-studio/src/features/calendar/DayTasks.tsx) uses task revisions. [Fitness](../../../apps/my-dev-studio/src/features/fitness/FitnessWorkspace.tsx) loads the confirmed owner's day, meal checklist, sets, scheduled reminders and notification panel. The [route](../../../apps/my-dev-studio/src/app/studio/fitness/data/route.ts) rejects a mismatched account, origin, date or revision. [Device enrollment](../../notifications/README.md#studio-fitness-reminders) is optional. No external order, booking, application, paid conversation or push delivery was sent.
+The signed-in apps keep account records separate from public templates. [Calendar](../../../apps/my-dev-studio/src/features/calendar/DayTasks.tsx) uses task revisions. [Fitness](../../../apps/my-dev-studio/src/features/fitness/FitnessWorkspace.tsx) loads the confirmed owner's day, meal checklist, sets, scheduled reminders and notification panel. The [route](../../../apps/my-dev-studio/src/app/studio/fitness/data/route.ts) rejects a mismatched account, origin, date or revision. [Device enrollment](../../../docs/dev-studio/fitness-reminders.md) is optional. No external order, booking, application, paid conversation or push delivery was sent.
 
 ## Earlier local evidence
 

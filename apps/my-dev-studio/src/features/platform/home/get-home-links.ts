@@ -1,9 +1,9 @@
 import { cache } from "react";
 
-import { readProfileNavigation } from "@shared/lib/services/profile";
-import { readPublicProfile } from "@shared/lib/services/published-profile";
-import type { PageAction } from "@shared/types";
-import { cvPath, editCvPath, isPlaceholderUsername } from "@shared/types";
+import { readProfileNavigation } from "@internal/lib/services/profile";
+import { readPublicProfile } from "@internal/lib/services/published-profile";
+import type { PageAction } from "@internal/types";
+import { cvPath, editCvPath, isPlaceholderUsername } from "@internal/types";
 
 export type { PageAction };
 

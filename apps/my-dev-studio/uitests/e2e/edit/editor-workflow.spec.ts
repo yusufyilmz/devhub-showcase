@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { urls } from "@shared/config/urls";
+import { urls } from "@internal/config/urls";
 
 import { openDraftTools, openEditor } from "../support/editor";
 

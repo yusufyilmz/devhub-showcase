@@ -1,8 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-import { updateSession } from "@shared/auth/middleware";
-import { urls } from "@shared/config";
+import { urls } from "@internal/config";
+import { updateSession } from "@mydevstudio/services/auth/middleware";
 
+import { env } from "@/env";
 import {
   customDomainsEnabled,
   customPageForgePath,
@@ -44,7 +45,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   }
   // Always overwrite incoming values; only the actual URL selects a profile.
   request.headers.set("x-profile-path", request.nextUrl.pathname);
-  return updateSession(request);
+  return updateSession(request, env);
 }
 
 export const config = {

@@ -2,8 +2,8 @@ import { timingSafeEqual } from "node:crypto";
 
 import { z } from "zod";
 
-import { enqueueLinkedInAlert } from "@shared/lib/services/job-inbox";
-import { extractLinkedInAlert } from "@shared/lib/services/jobs";
+import { enqueueLinkedInAlert } from "@internal/lib/services/job-inbox";
+import { extractLinkedInAlert } from "@internal/lib/services/jobs";
 
 import { jobAlertConfig, jobStorageSettings } from "@/features/jobs/get-config";
 

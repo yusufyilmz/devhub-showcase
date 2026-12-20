@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { pageForgePageContentSchema, pageForgePageDraftSchema } from "@shared/types/page";
+import { pageForgePageContentSchema, pageForgePageDraftSchema } from "@internal/types/page";
 
 import { id, services } from "../__mocks__/fixtures";
 import {

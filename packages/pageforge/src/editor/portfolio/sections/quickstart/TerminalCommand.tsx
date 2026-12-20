@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { CodeBlock } from "@shared/ui/code";
+import { Button } from "@mydevstudio/ui/button";
+import { CodeBlock } from "@mydevstudio/ui/code";
 
 import type { SectionProps } from "../types";
 

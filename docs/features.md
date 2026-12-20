@@ -35,11 +35,11 @@ The signed-in [profile menu](testing/manual-testing.md#profile-menu) provides ac
 
 [Agent Companion](testing/manual-testing.md#agent-companion) offers public help on the homepage. Members can open Studio chat and review their own new Job Hunter alerts. Hide, restore, recolor or resize the robot from Appearance. Tips and alerts run without a model. Free chat uses Redis and the editor model for up to two successful replies per UTC day (80 words in, 150 out). Pro owners can preview account settings and private PageForge edits, then cancel or confirm. Page edits require PageForge and its local migrations. Publishing remains separate.
 
-Code: portfolio setup and the companion are shared Studio compositions in `@shared/assistant`. Studio account preferences use `/api/account-preferences` and are stored separately from saved portfolio appearance.
+Code: portfolio setup and the companion are shared Studio compositions in `@internal/assistant`. Studio account preferences use `/api/account-preferences` and are stored separately from saved portfolio appearance.
 
 ## Private tools and Site imports
 
-Use Quick edits on `/studio/calendar` for the selected day's tasks. Fitness agenda opens `/studio/fitness` for scheduled workouts, meal checklists and reminders. Fitness requires the Supabase database connection and task tables. [Device notifications](../packages/notifications/README.md#studio-fitness-reminders) also require explicit enrollment, push keys and a scheduler. The [Trello directory](testing/manual-testing.md#trello) uses the administrator's configured account.
+Use Quick edits on `/studio/calendar` for the selected day's tasks. Fitness agenda opens `/studio/fitness` for scheduled workouts, meal checklists and reminders. Fitness requires the Supabase database connection and task tables. [Device notifications](dev-studio/fitness-reminders.md) also require explicit enrollment, push keys and a scheduler. The [Trello directory](testing/manual-testing.md#trello) uses the administrator's configured account.
 
 In Page Builder, Catalog → Import shop or event converts reviewed source data into editable cards, filters and links. Sellers and organizers handle checkout and registration. Private Studio data stays outside Site documents.
 
@@ -149,7 +149,7 @@ The theme preview (Portfolio/CV tabs, eight themes, accents) and the section exp
 
 Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/my-dev-studio/src/features/platform/examples/data.ts` and assets in `apps/my-dev-studio/public/examples`.
 
-Homepage routes and metadata live under `apps/my-dev-studio/src/app`. Update the [English](../packages/i18n/src/messages/en/home.ts) and [Turkish](../packages/i18n/src/messages/tr/home.ts) homepage catalogs together when changing visible feature cards, calls to action, or FAQ copy.
+Homepage routes and metadata live under `apps/my-dev-studio/src/app`. Update the [English](../packages/config/src/i18n/messages/en/home.ts) and [Turkish](../packages/config/src/i18n/messages/tr/home.ts) homepage catalogs together when changing visible feature cards, calls to action, or FAQ copy.
 
 ## Search and public branding
 

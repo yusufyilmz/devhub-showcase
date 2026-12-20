@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
 import { acceptSectionAction, proposeSectionAction } from "./section-actions";
 

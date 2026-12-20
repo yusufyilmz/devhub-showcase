@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Input as LibraryInput } from "@shared/ui/input";
-import { Label as LibraryLabel } from "@shared/ui/label";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Input as LibraryInput } from "@mydevstudio/ui/input";
+import { Label as LibraryLabel } from "@mydevstudio/ui/label";
 
 import { LinesField } from "../../PortfolioFields";
 import { skillsEditorStyles } from "./styles";

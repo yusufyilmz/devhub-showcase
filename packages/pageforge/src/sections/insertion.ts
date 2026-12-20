@@ -9,7 +9,7 @@ import {
   pageForgeSectionDraftSchema,
   pageLimits,
   pageRegionIds,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { checkSectionReferences, type SectionResources, sectionReferences } from "./identity";
 import { childrenOf } from "./tree";

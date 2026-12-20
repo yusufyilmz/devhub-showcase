@@ -9,8 +9,8 @@
           "options": {
             "patterns": [
               {
-                "group": ["@shared/trello", "@shared/trello/**"],
-                "message": "Use relative imports within @shared/trello instead of the package alias."
+                "group": ["@internal/trello", "@internal/trello/**"],
+                "message": "Use relative imports within @internal/trello instead of the package alias."
               }
             ]
           }

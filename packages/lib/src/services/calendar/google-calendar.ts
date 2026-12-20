@@ -1,5 +1,5 @@
-import type { CalendarItem } from "@shared/types";
-import { shiftDate } from "@shared/utils/date";
+import type { CalendarItem } from "@internal/types";
+import { shiftDate } from "@internal/utils/date";
 
 export interface GoogleConfig {
   clientId: string;

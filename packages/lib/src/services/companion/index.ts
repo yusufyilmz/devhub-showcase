@@ -1,5 +1,5 @@
-import { sameOrigin } from "@shared/auth";
-import type { SupabaseDbClient } from "@shared/types/supabase";
+import type { SupabaseDbClient } from "@internal/types/supabase";
+import { sameOrigin } from "@mydevstudio/services/auth";
 
 import { createClient } from "../../db/clients/server";
 import { readCompanionEvents } from "./events";

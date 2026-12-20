@@ -1,10 +1,10 @@
 import { z } from "zod";
 
-import { AuthAccessError, sameOrigin } from "@shared/auth";
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
-import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
-import { pageForgeIdSchema } from "@shared/types";
-import { logger } from "@shared/utils/logger";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
+import { pageForgeIdSchema } from "@internal/types";
+import { logger } from "@internal/utils/logger";
+import { AuthAccessError, sameOrigin } from "@mydevstudio/services/auth";
 
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import {

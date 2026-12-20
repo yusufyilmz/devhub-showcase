@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { sendNotification } from "web-push";
+
 const mocks = vi.hoisted(() => ({
   accounts: vi.fn(),
   claim: vi.fn(),
@@ -14,7 +16,6 @@ const mocks = vi.hoisted(() => ({
   identity: vi.fn(),
   origin: vi.fn(),
   saveDevice: vi.fn(),
-  send: vi.fn(),
 }));
 vi.mock("../../db/client", () => ({ database: () => ({ execute: mocks.execute }) }));
 vi.mock("../../repositories/workspace/index", () => ({
@@ -32,7 +33,7 @@ vi.mock("../../repositories/notifications/index", () => ({
   saveDevice: mocks.saveDevice,
 }));
 vi.mock("./reminders", () => ({ dueFitnessReminders: mocks.due }));
-vi.mock("web-push", () => ({ sendNotification: mocks.send }));
+vi.mock("web-push", () => ({ sendNotification: vi.fn() }));
 
 import { createFitnessNotificationHandlers } from "./index";
 
@@ -74,7 +75,7 @@ describe("Fitness notification service", () => {
   it("isolates Studio subscriptions and uses a fixed private destination for tests and reminders", async () => {
     const app = "studio-fitness";
     const url = "/studio/fitness";
-    const endpoint = "https://fcm.googleapis.com/device";
+    const endpoint = "https://fcm.googleapis.com/fcm/send/device";
     const studio = createFitnessNotificationHandlers({
       application: { id: app, url },
       configuration: () => configuration,
@@ -130,8 +131,11 @@ describe("Fitness notification service", () => {
   it("rejects cross-origin changes, oversized input, invalid endpoints and unavailable setup", async () => {
     mocks.origin.mockReturnValue(false);
     expect(
-      (await notificationRequest(request("DELETE", { endpoint: "https://fcm.googleapis.com/x" })))
-        .status,
+      (
+        await notificationRequest(
+          request("DELETE", { endpoint: "https://fcm.googleapis.com/fcm/send/x" }),
+        )
+      ).status,
     ).toBe(403);
     mocks.origin.mockReturnValue(true);
     expect(
@@ -151,21 +155,25 @@ describe("Fitness notification service", () => {
     expect(
       (
         await testNotification(
-          request("POST", { endpoint: "https://fcm.googleapis.com/fixture", title: "attacker" }),
+          request("POST", {
+            endpoint: "https://fcm.googleapis.com/fcm/send/fixture",
+            title: "attacker",
+          }),
         )
       ).status,
     ).toBe(503);
     expect(mocks.enqueueReminder).not.toHaveBeenCalled();
     const result = await testNotification(
-      request("POST", { endpoint: "https://fcm.googleapis.com/fixture" }),
+      request("POST", { endpoint: "https://fcm.googleapis.com/fcm/send/fixture" }),
     );
     expect(result.status).toBe(503); // No subscribed delivery: never claim success.
+    expect(sendNotification).not.toHaveBeenCalled();
     expect(mocks.enqueueReminder).toHaveBeenCalledWith(
       "fitness-os",
       owner,
       expect.any(String),
       expect.objectContaining({ title: "My Fitness Studio" }),
-      "https://fcm.googleapis.com/fixture",
+      "https://fcm.googleapis.com/fcm/send/fixture",
     );
   });
   it("guards the worker, processes devices across accounts and avoids sensitive reminder text", async () => {

@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
-import { env } from "@shared/env";
-import type { Database } from "@shared/types/supabase";
+import { env } from "@internal/config/env";
+import type { Database } from "@internal/types/supabase";
 
 import { ProfileSetupError } from "../repositories/profile/contract";
 

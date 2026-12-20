@@ -1,6 +1,6 @@
 import { Redis } from "@upstash/redis";
 
-import { env } from "@shared/env";
+import { env } from "@internal/config/env";
 
 // Holds expire if a worker disappears. Committed request IDs last through the UTC day.
 // Redis stores counters and opaque request IDs only, never prompts or replies.
@@ -15,6 +15,9 @@ if op=='read' then return left end
 if op=='reserve' then
  if existing then return -2 end
  if left<=0 then return -1 end
+ local personal=redis.call('INCR',KEYS[3])
+ if personal==1 then redis.call('EXPIRE',KEYS[3],86400) end
+ if personal>10 then return -2 end
  local attempts=redis.call('INCR',KEYS[2])
  if attempts==1 then redis.call('EXPIRE',KEYS[2],86400) end
  if attempts>500 then return -2 end
@@ -38,7 +41,7 @@ export async function freeChatAllowance(
   const key = `mydevstudio:free-chat:${day}`;
   const value = await redis.eval(
     script,
-    [`${key}:${account}`, `${key}:global`],
+    [`${key}:${account}`, `${key}:global`, `${key}:attempts:${account}`],
     [op, id, Date.now()],
   );
   if (typeof value !== "number" || !Number.isInteger(value) || value > 2)

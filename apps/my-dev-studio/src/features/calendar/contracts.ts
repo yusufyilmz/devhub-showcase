@@ -1,5 +1,5 @@
-import type { StudioTask } from "@shared/lib/services/studio-calendar";
-import type { CalendarItem } from "@shared/types";
+import type { StudioTask } from "@internal/lib/services/studio-calendar";
+import type { CalendarItem } from "@internal/types";
 
 export type { StudioTask };
 

@@ -1,4 +1,4 @@
-import type { CVModel, PortfolioProfile } from "@shared/types";
+import type { CVModel, PortfolioProfile } from "@internal/types";
 
 const skills = (names: string[]) =>
   names.map((technology) => ({ technology, yearsOfExperience: "" }));

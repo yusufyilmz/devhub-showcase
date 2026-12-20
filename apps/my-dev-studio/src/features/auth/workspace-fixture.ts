@@ -1,6 +1,6 @@
-import { requireMainProfileWorkspace } from "@shared/lib/services/profile";
-import type { PortfolioWorkspace, ProfileSnapshot } from "@shared/types";
-import type { SupabaseDbClient } from "@shared/types/supabase";
+import { requireMainProfileWorkspace } from "@internal/lib/services/profile";
+import type { PortfolioWorkspace, ProfileSnapshot } from "@internal/types";
+import type { SupabaseDbClient } from "@internal/types/supabase";
 
 export async function mockProfileWorkspace(
   readProfile: () => Promise<unknown>,

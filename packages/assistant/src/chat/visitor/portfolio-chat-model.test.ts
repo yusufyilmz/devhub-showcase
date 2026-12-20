@@ -5,7 +5,7 @@ import {
   buildPublicPortfolioKnowledge,
   type PublicPortfolioKnowledge,
   profile,
-} from "@shared/types";
+} from "@internal/types";
 
 import { createCVModel } from "../../cv/model/cv-model";
 import { PortfolioChatModel } from "./portfolio-chat-model";

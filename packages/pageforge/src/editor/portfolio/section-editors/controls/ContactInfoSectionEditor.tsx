@@ -1,6 +1,6 @@
 "use client";
 
-import type { SectionOptions } from "@shared/types";
+import type { SectionOptions } from "@internal/types";
 
 import { EditorField } from "../../PortfolioFields";
 import type { SectionEditorProps } from "../../sections/types";

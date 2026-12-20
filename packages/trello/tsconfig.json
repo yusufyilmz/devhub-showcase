@@ -1,13 +1,13 @@
 {
   "compilerOptions": {
     "paths": {
-      "@shared/config": ["../config/src/index.ts"],
-      "@shared/runtime": ["../runtime/src/index.ts"],
-      "@shared/utils": ["../utils/src/index.ts"]
+      "@internal/config": ["../config/src/index.ts"],
+      "@internal/runtime": ["../runtime/src/index.ts"],
+      "@internal/utils": ["../utils/src/index.ts"]
     },
     "types": ["node"]
   },
   "exclude": ["node_modules", "dist"],
-  "extends": "@shared/typescript-config/react-library.json",
+  "extends": "@mydevstudio/dev-tools/typescript/react-library.json",
   "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

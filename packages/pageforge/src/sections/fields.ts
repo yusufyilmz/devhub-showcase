@@ -6,7 +6,7 @@ import {
   pageForgeSectionBlocks,
   pageForgeSectionCardSchema,
   pageForgeSectionThemeSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import type { SectionCommand } from "./command-schema";
 

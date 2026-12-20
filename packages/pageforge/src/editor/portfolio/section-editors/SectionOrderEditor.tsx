@@ -1,9 +1,13 @@
 "use client";
 
-import { getPortfolioEntries, type PortfolioEntryId, portfolioSectionLabels } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { SortableList } from "@shared/ui/sortable-list";
+import {
+  getPortfolioEntries,
+  type PortfolioEntryId,
+  portfolioSectionLabels,
+} from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { SortableList } from "@mydevstudio/ui/sortable-list";
 
 import { sectionOrderEditorStyles } from "./styles";
 import type { SectionOrderEditorOptions } from "./types";

@@ -2,8 +2,8 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { applyPortfolioTemplate, portfolioTemplates } from "@shared/config";
-import { profile } from "@shared/types";
+import { applyPortfolioTemplate, portfolioTemplates } from "@internal/config";
+import { profile } from "@internal/types";
 
 import { PortfolioLayoutEditor, TemplatePicker } from "./TemplatePicker";
 

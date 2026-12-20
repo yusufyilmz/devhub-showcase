@@ -1,7 +1,7 @@
-import type { PageForgeDomainClaim } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+import type { PageForgeDomainClaim } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 import { publicSitePath, sitePath } from "@/features/pageforge/routes";
 

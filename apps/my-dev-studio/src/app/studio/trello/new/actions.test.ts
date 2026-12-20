@@ -8,11 +8,11 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidate }));
-vi.mock("@shared/lib/services/managed-portfolios", () => ({
+vi.mock("@internal/lib/services/managed-portfolios", () => ({
   requirePortfolioAdmin: mocks.guard,
 }));
 vi.mock("@/features/boards/get-config", () => ({ trelloConfig: mocks.config }));
-vi.mock("@shared/trello/service", () => ({
+vi.mock("@internal/trello/service", () => ({
   TrelloService: class {
     boardService = { createBoard: mocks.create };
   },

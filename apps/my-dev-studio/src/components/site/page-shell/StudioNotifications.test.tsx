@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { NotificationProvider, useNotification } from "@shared/runtime/notifications";
+import { NotificationProvider, useNotification } from "@internal/runtime/notifications";
 
 import { StudioNotifications } from "./PageProviders";
 

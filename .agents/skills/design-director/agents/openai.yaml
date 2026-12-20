@@ -1,4 +1,4 @@
 interface:
   display_name: "Design Director"
-  short_description: "Review and design UI using the project's design system"
-  default_prompt: "Use $design-director to review this screen against the project's design guide and shared components. Prioritize issues by impact and leave the design unchanged."
+  short_description: "Design editable pages and audit Figma, tokens and React"
+  default_prompt: "Use $design-director to review this MyDevStudio or PageForge target against its approved reference. Give a visual decision, evidence and the smallest fix per issue. Leave Figma, source and tickets unchanged."

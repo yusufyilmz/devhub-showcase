@@ -1,5 +1,5 @@
-import { requireConfirmedUser } from "@shared/auth";
-import type { Json } from "@shared/types/supabase";
+import type { Json } from "@internal/types/supabase";
+import { requireConfirmedUser } from "@mydevstudio/services/auth";
 
 import { createClient } from "../../db/clients/server";
 

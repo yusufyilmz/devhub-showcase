@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { profile } from "@shared/types";
+import { profile } from "@internal/types";
 
 import { createCvData } from "./data";
 import { createCvDefinition } from "./definition";

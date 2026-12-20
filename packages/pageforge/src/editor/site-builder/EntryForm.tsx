@@ -1,9 +1,9 @@
-import type { PageForgeCollectionDraft } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
-import { Textarea } from "@shared/ui/textarea";
+import type { PageForgeCollectionDraft } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 type Entry = PageForgeCollectionDraft["entries"][number];
 

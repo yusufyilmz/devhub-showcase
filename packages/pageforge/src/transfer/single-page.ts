@@ -1,4 +1,8 @@
-import { type PageForgePlacement, type PageForgeSection, pageForgeSiteSchema } from "@shared/types";
+import {
+  type PageForgePlacement,
+  type PageForgeSection,
+  pageForgeSiteSchema,
+} from "@internal/types";
 
 export type Slot = {
   section: PageForgeSection;

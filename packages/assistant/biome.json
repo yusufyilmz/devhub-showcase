@@ -9,8 +9,8 @@
           "options": {
             "patterns": [
               {
-                "group": ["@shared/assistant", "@shared/assistant/**"],
-                "message": "Use relative imports within @shared/assistant instead of the package alias."
+                "group": ["@internal/assistant", "@internal/assistant/**"],
+                "message": "Use relative imports within @internal/assistant instead of the package alias."
               }
             ]
           }

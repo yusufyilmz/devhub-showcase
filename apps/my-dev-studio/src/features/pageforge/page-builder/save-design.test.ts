@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
 import { journalDesign } from "./DesignBuilder.fixture";
 import { saveDesign } from "./save-design";
@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   saveBuilderRecord: vi.fn(),
 }));
 vi.mock("../access/builder-access", () => ({ requirePageForgeBuilder: async () => mocks }));
-vi.mock("@shared/lib/services/pageforge-releases", () => ({
+vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => mocks,
 }));
 

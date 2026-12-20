@@ -13,7 +13,7 @@ import {
   profileSchema,
   sectionRegistry,
   sectionTemplateFileSchema,
-} from "@shared/types";
+} from "@internal/types";
 
 import { importPageForge, parseSectionFile } from "../../portfolio/import-sections";
 import { RegisteredSections } from "./RegisteredSections";
@@ -22,7 +22,7 @@ import { ConfiguredSection } from "./sections/configured/configured-section";
 
 const profile = createEmptyProfile({ email: "studio@example.test" });
 const legacyFile = readFileSync(
-  new URL("../../../../../tools/test/fixtures/pageforge-sections.json", import.meta.url),
+  new URL("../../../../test/fixtures/pageforge-sections.json", import.meta.url),
   "utf8",
 );
 const sample: CustomSection = {

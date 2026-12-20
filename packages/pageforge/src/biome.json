@@ -9,8 +9,8 @@
           "options": {
             "patterns": [
               {
-                "group": ["@shared/pageforge", "@shared/pageforge/**"],
-                "message": "Use relative imports within @shared/pageforge instead of the package alias."
+                "group": ["@internal/pageforge", "@internal/pageforge/**"],
+                "message": "Use relative imports within @internal/pageforge instead of the package alias."
               }
             ]
           }

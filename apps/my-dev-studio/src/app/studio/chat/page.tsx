@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
-import { StudioChat } from "@shared/assistant/studio/ui";
-import { Background } from "@shared/ui/background";
+import { StudioChat } from "@internal/assistant/studio/ui";
+import { Background } from "@mydevstudio/ui/background";
 
 import { getAccountMenu } from "@/components/account-menu/GetAccountMenu";
 import { requireWorkspace } from "@/features/auth/get-auth";

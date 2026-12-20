@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DELETE, GET, POST } from "./route";
 
 const user = vi.hoisted(() => vi.fn());
-vi.mock("@shared/auth/server", () => ({ createClient: async () => ({}) }));
-vi.mock("@shared/auth", () => ({
+vi.mock("@mydevstudio/services/auth/server", () => ({ createClient: async () => ({}) }));
+vi.mock("@mydevstudio/services/auth", () => ({
   requireConfirmedUser: user,
   sameOrigin: (request: Request) => request.headers.get("origin") === "https://studio.example",
 }));

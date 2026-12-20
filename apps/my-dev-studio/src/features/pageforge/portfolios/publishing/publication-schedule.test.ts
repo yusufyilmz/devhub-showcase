@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ProfileAccessError } from "@shared/lib/services/profile";
+import { ProfileAccessError } from "@internal/lib/services/profile";
 
 const mocks = vi.hoisted(() => ({
   managed: vi.fn(),
@@ -11,7 +11,7 @@ vi.mock("@/features/auth/get-auth", () => ({
   requireWorkspace: mocks.workspace,
   sameOrigin: () => true,
 }));
-vi.mock("@shared/lib/services/managed-portfolios", () => ({
+vi.mock("@internal/lib/services/managed-portfolios", () => ({
   managedPortfolioWorkspace: mocks.managed,
 }));
 vi.mock("@/env", () => ({ env: process.env }));

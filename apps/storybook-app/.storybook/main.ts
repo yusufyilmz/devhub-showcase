@@ -9,9 +9,7 @@ import { getMonorepoAliases } from "./tooling/monorepo-aliases.ts";
 
 const storybookDir = fileURLToPath(new URL("./", import.meta.url));
 const studioDir = fileURLToPath(new URL("../../my-dev-studio/", import.meta.url));
-const artworkDir = fileURLToPath(
-  new URL("../../../packages/ui/src/assets/artwork", import.meta.url),
-);
+const artworkDir = fileURLToPath(new URL("../../../shared/ui/src/assets/artwork", import.meta.url));
 const nextFontGoogle = `${storybookDir}next/next-font-google.ts`;
 const nextImage = `${storybookDir}next/next-image.tsx`;
 const nextLink = `${storybookDir}next/next-link.tsx`;
@@ -53,7 +51,7 @@ const config: StorybookConfig = {
   framework: getAbsolutePath("@storybook/react-vite"),
   previewAnnotations: scope === "combined" ? [`${storybookDir}providers.tsx`] : [],
   staticDirs: [
-    { from: "../../../packages/ui/src/assets/examples", to: "/examples" },
+    { from: "../../../shared/ui/src/assets/examples", to: "/examples" },
     { from: artworkDir, to: "/artwork" },
   ],
   stories: storyGlobs(scope),

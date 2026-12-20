@@ -1,8 +1,8 @@
 "use client";
 
-import { useMessages } from "@shared/i18n/react";
-import type { PageForgePageDraft as Page, PageForgeAsset } from "@shared/types/page";
-import { SelectField, SelectItem } from "@shared/ui/select";
+import { useMessages } from "@internal/config/i18n/react";
+import type { PageForgePageDraft as Page, PageForgeAsset } from "@internal/types/page";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 import type { GroupEdit } from "../../pages/group-edits";
 import { sectionName } from "../shared/DesignFields";

@@ -2,10 +2,10 @@
 
 import { useActionState } from "react";
 
-import { ReviewDraft } from "@shared/pageforge/site-builder";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+import { ReviewDraft } from "@internal/pageforge/site-builder";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 import { sitesPath } from "@/features/pageforge/routes";
 import type { TransferReview } from "@/features/pageforge/site-builder/transfer-source";

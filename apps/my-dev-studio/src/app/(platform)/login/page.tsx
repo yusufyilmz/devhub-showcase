@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
-import { supabaseConfigured } from "@shared/auth/config";
-import { localTestLoginEnabled } from "@shared/auth/login";
-import { googleAuthOrigin } from "@shared/auth/oauth";
-import { urls } from "@shared/config/urls";
-import { getMessages } from "@shared/i18n";
-import { SiteLoginScreen } from "@shared/ui/site-login";
-import { ThemeToggle } from "@shared/ui/theme-toggle";
+import { getMessages } from "@internal/config/i18n";
+import { urls } from "@internal/config/urls";
+import { supabaseConfigured } from "@mydevstudio/services/auth/config";
+import { localTestLoginEnabled } from "@mydevstudio/services/auth/login";
+import { googleAuthOrigin } from "@mydevstudio/services/auth/oauth";
+import { SiteLoginScreen } from "@mydevstudio/ui/site-login";
+import { ThemeToggle } from "@mydevstudio/ui/theme-toggle";
 
 import { env } from "@/env";
 import { pageForgeCreationReturn } from "@/features/pageforge/access/creation-return";
@@ -27,7 +27,9 @@ export default async function LoginPage({
   const { login, legal, chat, home } = getMessages(await getInterfaceLocale("/login"));
   const { hide, show, settings } = chat.companion;
   const site = "my-dev-studio";
-  const googleEnabled = supabaseConfigured() && (!env.GOOGLE_AUTH_ORIGIN || !!googleAuthOrigin());
+  const googleEnabled =
+    supabaseConfigured(env) &&
+    (!env.GOOGLE_AUTH_ORIGIN || !!googleAuthOrigin(env.GOOGLE_AUTH_ORIGIN));
 
   return (
     <SiteLoginScreen
@@ -53,7 +55,7 @@ export default async function LoginPage({
       }}
       routes={{
         backHref: "/",
-        localTestEndpoint: localTestLoginEnabled() ? "/api/auth/local-test" : undefined,
+        localTestEndpoint: localTestLoginEnabled(env) ? "/api/auth/local-test" : undefined,
         privacyHref: "/auth/privacy",
         sessionEndpoint: urls.auth.session(),
         successPath: "/studio",

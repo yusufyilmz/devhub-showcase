@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 
-import { createCvVariant } from "@shared/types";
-import { Button } from "@shared/ui/button";
+import { createCvVariant } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 
 import { SelectField } from "../PortfolioFields";
 import { CvJobReview } from "./CvJobReview";

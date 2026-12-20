@@ -1,5 +1,5 @@
-import { createPortfolioReviewService } from "@shared/lib/services/portfolio-reviews";
-import { logger } from "@shared/utils/logger";
+import { createPortfolioReviewService } from "@internal/lib/services/portfolio-reviews";
+import { logger } from "@internal/utils/logger";
 
 import { requireAdmin } from "@/features/auth/get-auth";
 import { portfolioAccessConfiguration } from "@/features/pageforge/portfolios/public/get-access-session";

@@ -1,4 +1,4 @@
-import { createTask, defaultDetails, type Task, type Workspace } from "@shared/types";
+import { createTask, defaultDetails, type Task, type Workspace } from "@internal/types";
 
 import { reminderInstant } from "../notifications/reminders";
 import type { Day, Reminder } from "./day-contracts";

@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-import { getMessages, type Locale } from "@shared/i18n";
-import { chatStorage } from "@shared/runtime/storage";
-import { Button } from "@shared/ui/button";
+import { getMessages, type Locale } from "@internal/config/i18n";
+import { chatStorage } from "@internal/runtime/storage";
+import { Button } from "@mydevstudio/ui/button";
 
 import { ChatScreen, type ChatScreenProps } from "./ChatScreen";
 

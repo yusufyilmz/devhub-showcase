@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 
-import { getPortfolioCopy, getPortfolioThemeVariables, getPreviewAccent } from "@shared/types";
+import { getPortfolioCopy, getPortfolioThemeVariables, getPreviewAccent } from "@internal/types";
 
 import type { ThemePreviewOptions } from "./types";
 

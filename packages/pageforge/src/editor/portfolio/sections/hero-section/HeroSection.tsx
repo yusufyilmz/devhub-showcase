@@ -1,8 +1,8 @@
 import { cn } from "cn";
 
-import { getPortfolioCopy, type SectionOptions } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Media } from "@shared/ui/media";
+import { getPortfolioCopy, type SectionOptions } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Media } from "@mydevstudio/ui/media";
 
 import { isWebLink } from "../../is-web-link";
 import { ItemCollections } from "../content/ItemCollections";

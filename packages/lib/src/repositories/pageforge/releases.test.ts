@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { readPage, serializePage } from "@shared/pageforge/pages";
-import { instantiatePageForgeTemplate } from "@shared/pageforge/templates";
-import type { SupabaseDbClient } from "@shared/types/supabase";
+import { readPage, serializePage } from "@internal/pageforge/pages";
+import { instantiatePageForgeTemplate } from "@internal/pageforge/templates";
+import type { SupabaseDbClient } from "@internal/types/supabase";
 
 import { readPageForgeRelease } from "./releases";
 

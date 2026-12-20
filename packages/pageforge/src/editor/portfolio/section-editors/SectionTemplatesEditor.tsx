@@ -4,7 +4,7 @@ import "./section-templates-editor.css";
 
 import { useEffect, useState } from "react";
 
-import { useSectionLibrary } from "@shared/runtime/studio";
+import { useSectionLibrary } from "@internal/runtime/studio";
 import {
   applySectionTemplate,
   createSectionTemplate,
@@ -12,12 +12,12 @@ import {
   type SavedSectionTemplate,
   type SectionTemplateFile,
   sectionTemplateFileSchema,
-} from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Input as LibraryInput } from "@shared/ui/input";
-import { Label as LibraryLabel } from "@shared/ui/label";
+} from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Input as LibraryInput } from "@mydevstudio/ui/input";
+import { Label as LibraryLabel } from "@mydevstudio/ui/label";
 
 import { importPageForge, parseSectionFile } from "../../../portfolio/index";
 import { EditorField, SelectField } from "../PortfolioFields";

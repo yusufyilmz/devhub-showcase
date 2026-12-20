@@ -8,7 +8,7 @@ import {
   type PageForgeSectionTheme,
   pageForgePageReaderSchema,
   pageLimits,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { checkSectionReferences, type SectionResources } from "../sections/identity";
 

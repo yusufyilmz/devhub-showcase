@@ -1,35 +1,39 @@
+---
+query: readPage
+---
+
 # PageForge
 
 See the [visual guide](README.md) for the page and section hierarchy, preview controls and storage boundaries.
 
-Use `@shared/pageforge/templates` for the shared v1 site and page starters, section presets and template keys. Studio and the preview stories use the same definitions. Use `@shared/pageforge/portfolio` for portfolio data mapping and imports and `@shared/pageforge/portfolio/ui` for the portfolio layouts, creation form, section rendering and source links. Use `@shared/pageforge/transfer` for site cloning and file transfers. Draft persistence stays in `@shared/lib`.
+Use `@internal/pageforge/templates` for the shared v1 site and page starters, section presets and template keys. Studio and the preview stories use the same definitions. Use `@internal/pageforge/portfolio` for portfolio data mapping and imports and `@internal/pageforge/portfolio/ui` for the portfolio layouts, creation form, section rendering and source links. Use `@internal/pageforge/transfer` for site cloning and file transfers. Draft persistence stays in `@internal/lib`.
 
-Use `@shared/pageforge/sections` for the portable section builder, catalog entries and block layout operations. The strict document and block types live in `@shared/types/page`. The private builder service stores v2 drafts separately from v1 saves and releases.
+Use `@internal/pageforge/sections` for the portable section builder, catalog entries and block layout operations. The strict document and block types live in `@internal/types/page`. The private builder service stores v2 drafts separately from v1 saves and releases.
 
-Use `@shared/pageforge/pages` to edit, validate and render draft pages and resolve inherited theme values. `readPage` and `serializePage` support existing pages and v2 groups with ordered slots. `renderPage` delegates v1 pages to their original renderer and resolves each visible v2 placement by ID. The host owns access, asset approval and persistence.
+Use `@internal/pageforge/pages` to edit, validate and render draft pages and resolve inherited theme values. `readPage` and `serializePage` support existing pages and v2 groups with ordered slots. `renderPage` delegates v1 pages to their original renderer and resolves each visible v2 placement by ID. The host owns access, asset approval and persistence.
 
-Use `@shared/pageforge/portfolio/fields` for text and multiline inputs. Load `@shared/pageforge/portfolio/section-editors` for profile editing and `@shared/pageforge/portfolio/section-catalog` for browsing examples. Published layouts resolve saved portfolio sections through `@shared/pageforge/portfolio/ui`.
+Use `@internal/pageforge/portfolio/fields` for text and multiline inputs. Load `@internal/pageforge/portfolio/section-editors` for profile editing and `@internal/pageforge/portfolio/section-catalog` for browsing examples. Published layouts resolve saved portfolio sections through `@internal/pageforge/portfolio/ui`.
 
 ## Editor components
 
 | Task | Import | Source |
 | --- | --- | --- |
-| Edit profile fields, undo changes and recover drafts | `@shared/pageforge/portfolio/editor` | [Workspace](src/editor/portfolio/editor-workspace/EditorWorkspace.tsx) |
-| Choose a portfolio theme, accent and hero background | `@shared/pageforge/portfolio/appearance` | [Appearance editor](src/editor/portfolio/appearance/AppearanceEditor.tsx) |
-| Apply portfolio presets and palette variables | `@shared/pageforge/portfolio/styles.css` | [Portfolio styles](src/editor/portfolio/portfolio.css) |
-| Preview a private draft at different widths | `@shared/pageforge/portfolio/preview` | [Responsive preview](src/editor/portfolio/preview/ResponsivePortfolioPreview.tsx) |
-| Review publication and schedule changes | `@shared/pageforge/portfolio/publication` | [Publication controls](src/editor/portfolio/publication/PublicationControls.tsx) |
-| Review and restore earlier drafts | `@shared/pageforge/portfolio/revision-history` | [Revision history](src/editor/portfolio/revision-history/RevisionHistory.tsx) |
-| Edit private CV versions | `@shared/pageforge/portfolio/cv-versions` | [CV versions](src/editor/portfolio/cv-versions/CvVersionsEditor.tsx) |
-| Manage saved searches and applications | `@shared/pageforge/portfolio/jobs` | [Job Hunter](src/editor/portfolio/jobs/JobsDashboard.tsx) |
-| Manage pages, site defaults and settings | `@shared/pageforge/site-builder` | [Site Editor](src/editor/site-builder/SiteEditor.tsx) |
-| Edit a page, open the section catalog and resize columns | `@shared/pageforge/page-builder` | [Page Builder](src/editor/page-builder/PageBuilder.tsx) |
-| Edit a section or a block | `@shared/pageforge/section-builder` | [Section Builder](src/editor/section-builder/SectionBuilder.tsx) |
-| Preview original and grouped documents | `@shared/pageforge/preview` | [Page document](src/editor/preview/PageDocument.tsx) |
-| Edit existing original drafts | `@shared/pageforge/original` | [Original editor](src/editor/original/OriginalPageBuilder.tsx) |
-| Choose and apply a starter | `@shared/pageforge/templates/ui` | [Template gallery](src/editor/templates/StarterGallery.tsx) |
+| Edit profile fields, undo changes and recover drafts | `@internal/pageforge/portfolio/editor` | [Workspace](src/editor/portfolio/editor-workspace/EditorWorkspace.tsx) |
+| Choose a portfolio theme, accent and hero background | `@internal/pageforge/portfolio/appearance` | [Appearance editor](src/editor/portfolio/appearance/AppearanceEditor.tsx) |
+| Apply portfolio presets and palette variables | `@internal/pageforge/portfolio/styles.css` | [Portfolio styles](src/editor/portfolio/portfolio.css) |
+| Preview a private draft at different widths | `@internal/pageforge/portfolio/preview` | [Responsive preview](src/editor/portfolio/preview/ResponsivePortfolioPreview.tsx) |
+| Review publication and schedule changes | `@internal/pageforge/portfolio/publication` | [Publication controls](src/editor/portfolio/publication/PublicationControls.tsx) |
+| Review and restore earlier drafts | `@internal/pageforge/portfolio/revision-history` | [Revision history](src/editor/portfolio/revision-history/RevisionHistory.tsx) |
+| Edit private CV versions | `@internal/pageforge/portfolio/cv-versions` | [CV versions](src/editor/portfolio/cv-versions/CvVersionsEditor.tsx) |
+| Manage saved searches and applications | `@internal/pageforge/portfolio/jobs` | [Job Hunter](src/editor/portfolio/jobs/JobsDashboard.tsx) |
+| Manage pages, site defaults and settings | `@internal/pageforge/site-builder` | [Site Editor](src/editor/site-builder/SiteEditor.tsx) |
+| Edit a page, open the section catalog and resize columns | `@internal/pageforge/page-builder` | [Page Builder](src/editor/page-builder/PageBuilder.tsx) |
+| Edit a section or a block | `@internal/pageforge/section-builder` | [Section Builder](src/editor/section-builder/SectionBuilder.tsx) |
+| Preview original and grouped documents | `@internal/pageforge/preview` | [Page document](src/editor/preview/PageDocument.tsx) |
+| Edit existing original drafts | `@internal/pageforge/original` | [Original editor](src/editor/original/OriginalPageBuilder.tsx) |
+| Choose and apply a starter | `@internal/pageforge/templates/ui` | [Template gallery](src/editor/templates/StarterGallery.tsx) |
 
-The server uses `@shared/pageforge/pages/edits` for validated edits and `@shared/pageforge/pages/assistant` for proposal schemas. These modules work without React.
+The server uses `@internal/pageforge/pages/edits` for validated edits and `@internal/pageforge/pages/assistant` for proposal schemas. These modules work without React.
 
 ## Authoring
 

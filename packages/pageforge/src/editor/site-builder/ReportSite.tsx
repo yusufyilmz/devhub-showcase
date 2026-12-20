@@ -1,6 +1,6 @@
-import { Button } from "@shared/ui/button";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
+import { Button } from "@mydevstudio/ui/button";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 export function ReportPageForgeSite({ action }: { action: string }) {
   return (

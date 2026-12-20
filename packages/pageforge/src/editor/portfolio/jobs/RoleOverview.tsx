@@ -1,9 +1,9 @@
 import { useId } from "react";
 
-import { useMessages } from "@shared/i18n/react";
-import { Badge } from "@shared/ui/badge";
-import { Button } from "@shared/ui/button";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { useMessages } from "@internal/config/i18n/react";
+import { Badge } from "@mydevstudio/ui/badge";
+import { Button } from "@mydevstudio/ui/button";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import type { Listing } from "./types";
 

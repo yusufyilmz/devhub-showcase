@@ -2,21 +2,26 @@ import styles from "./playground.module.css";
 
 import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 
-import { renderSectionBody } from "@shared/pageforge/sections";
-import type { PageForgeSectionDraft, PageForgeSectionNode } from "@shared/types/page";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@shared/ui/accordion";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { ContentGroup } from "@shared/ui/content-group";
-import { Gallery, GalleryItem } from "@shared/ui/gallery";
-import { Media } from "@shared/ui/media";
-import { Section } from "@shared/ui/section";
-import { SectionBackground } from "@shared/ui/section-background";
-import { SectionContent } from "@shared/ui/section-content";
-import { SectionFooter } from "@shared/ui/section-footer";
-import { SectionHeader } from "@shared/ui/section-header";
-import { ContentTabs } from "@shared/ui/tabs";
-import { ThemeScope } from "@shared/ui/theme-scope";
+import { renderSectionBody } from "@internal/pageforge/sections";
+import type { PageForgeSectionDraft, PageForgeSectionNode } from "@internal/types/page";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@mydevstudio/ui/accordion";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { ContentGroup } from "@mydevstudio/ui/content-group";
+import { Gallery, GalleryItem } from "@mydevstudio/ui/gallery";
+import { Media } from "@mydevstudio/ui/media";
+import { Section } from "@mydevstudio/ui/section";
+import { SectionBackground } from "@mydevstudio/ui/section-background";
+import { SectionContent } from "@mydevstudio/ui/section-content";
+import { SectionFooter } from "@mydevstudio/ui/section-footer";
+import { SectionHeader } from "@mydevstudio/ui/section-header";
+import { ContentTabs } from "@mydevstudio/ui/tabs";
+import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 import { blockFields, headingFields, regionFields } from "./copyFields";
 import { artwork } from "./fixtures";

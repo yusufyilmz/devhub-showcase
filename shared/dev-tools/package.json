@@ -1,0 +1,110 @@
+{
+  "name": "@mydevstudio/dev-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Repository CLI, code generators and reusable TypeScript, Biome and tsdown presets.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yusufyilmz/mydevstudio.git",
+    "directory": "shared/dev-tools"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./generators": "./generators/config.ts",
+    "./lookup": "./lookup/index.ts",
+    "./storybook": "./storybook/index.ts",
+    "./catalog": "./catalog/cli.ts",
+    "./catalog-table": "./catalog/table.ts",
+    "./logger": "./shared/logger/index.ts",
+    "./repository": "./shared/repository.ts",
+    "./typescript/base.json": "./tsconfig/base.json",
+    "./typescript/build.json": "./tsconfig/build.json",
+    "./typescript/library.json": "./tsconfig/library.json",
+    "./typescript/nextjs.json": "./tsconfig/nextjs.json",
+    "./typescript/node.json": "./tsconfig/node.json",
+    "./typescript/react-library.json": "./tsconfig/react-library.json",
+    "./biome/node.json": "./biome/node.json",
+    "./biome/ui.json": "./biome/ui.json",
+    "./biome/nextjs.json": "./biome/nextjs.json",
+    "./biome/no-self-import.template.json": "./biome/no-self-import.template.json",
+    "./tsdown": "./tsdown/library.ts",
+    "./checks/dependency-cruiser.cjs": "./checks/configs/.dependency-cruiser.cjs"
+  },
+  "bin": {
+    "dev-tools": "./mydevstudio/cli.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node pack/pack-templates.ts && tsc -p tsconfig.build.json",
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
+    "prepack": "pnpm run build",
+    "test": "vitest run",
+    "test:lookup": "vitest run --config lookup/vitest.config.ts",
+    "test:pack": "node --test pack/npm-packages.node-test.mjs",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "typecheck:lookup": "tsc --project lookup/tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@babel/parser": "catalog:",
+    "@turbo/gen": "catalog:",
+    "commander": "catalog:",
+    "glob": "catalog:",
+    "js-tiktoken": "catalog:",
+    "js-yaml": "catalog:",
+    "remark-gfm": "catalog:",
+    "remark-parse": "catalog:",
+    "unified": "catalog:",
+    "yaml": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "catalog:",
+    "@types/node": "catalog:",
+    "tsdown": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "tsdown": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "tsdown": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "publishConfig": {
+    "bin": {
+      "dev-tools": "./dist/cli.js",
+      "cli-agents": "./dist/agents/cli.js",
+      "cli-lookup": "./dist/lookup/cli.js"
+    },
+    "exports": {
+      "./generators": "./dist/generators/config.js",
+      "./lookup": "./dist/lookup/index.js",
+      "./storybook": "./dist/storybook/index.js",
+      "./catalog": "./dist/catalog/cli.js",
+      "./catalog-table": "./dist/catalog/table.js",
+      "./logger": "./dist/shared/logger/index.js",
+      "./repository": "./dist/shared/repository.js",
+      "./typescript/base.json": "./dist/tsconfig/base.json",
+      "./typescript/build.json": "./dist/tsconfig/build.json",
+      "./typescript/library.json": "./dist/tsconfig/library.json",
+      "./typescript/nextjs.json": "./dist/tsconfig/nextjs.json",
+      "./typescript/node.json": "./dist/tsconfig/node.json",
+      "./typescript/react-library.json": "./dist/tsconfig/react-library.json",
+      "./biome/node.json": "./dist/biome/node.json",
+      "./biome/ui.json": "./dist/biome/ui.json",
+      "./biome/nextjs.json": "./dist/biome/nextjs.json",
+      "./biome/no-self-import.template.json": "./dist/biome/no-self-import.template.json",
+      "./tsdown": "./dist/tsdown/library.js",
+      "./checks/dependency-cruiser.cjs": "./dist/checks/configs/.dependency-cruiser.cjs"
+    }
+  }
+}

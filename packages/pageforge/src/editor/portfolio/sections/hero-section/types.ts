@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import type { PortfolioProfile } from "@shared/types";
+import type { PortfolioProfile } from "@internal/types";
 
 import type { HeroSurfaceOptions } from "../../chrome/hero/types";
 

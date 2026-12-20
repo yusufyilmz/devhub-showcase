@@ -1,4 +1,4 @@
-import { requireConfirmedUser } from "@shared/auth";
+import { requireConfirmedUser } from "@mydevstudio/services/auth";
 
 import { createClient } from "../../db/clients/server";
 

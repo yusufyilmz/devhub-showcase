@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { pageForgePageContentSchema } from "@shared/types";
+import { pageForgePageContentSchema } from "@internal/types";
 
 import { pageForgePilotStarters } from "../../../templates/templates";
 import { PageForgePageComposition, type PageForgePageCompositionProps } from "./PageComposition";

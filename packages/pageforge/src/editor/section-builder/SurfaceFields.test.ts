@@ -5,9 +5,9 @@ import { z } from "zod";
 import {
   pageForgeSectionBackgroundSchema as background,
   pageForgeSectionCardSchema as card,
-} from "@shared/types/page";
-import type { BackgroundProps } from "@shared/ui/background";
-import type { CardContentProps, CardProps } from "@shared/ui/card";
+} from "@internal/types/page";
+import type { BackgroundProps } from "@mydevstudio/ui/background";
+import type { CardContentProps, CardProps } from "@mydevstudio/ui/card";
 
 type Paint = z.output<typeof background>;
 type Surface = z.output<typeof card>;

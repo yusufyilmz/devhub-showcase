@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { Lightbox } from "@shared/ui/lightbox";
+import { Button } from "@mydevstudio/ui/button";
+import { Lightbox } from "@mydevstudio/ui/lightbox";
 
 import { isSectionImage } from "../content/section-image";
 import { galleryCollectionStyles } from "./styles";

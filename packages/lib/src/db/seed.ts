@@ -1,4 +1,4 @@
-import { validateWorkspace } from "@shared/types";
+import { validateWorkspace } from "@internal/types";
 
 import { convertV1Workspace } from "./migrations/convert-v1-workspace";
 import { seed as v1Seed } from "./migrations/v1-seed";

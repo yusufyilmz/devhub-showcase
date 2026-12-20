@@ -2,17 +2,17 @@
 
 import { useEffect, useState } from "react";
 
-import { usePortfolioActions } from "@shared/runtime/studio";
+import { usePortfolioActions } from "@internal/runtime/studio";
 import {
   buildOwnerPortfolioKnowledge,
   buildPublicPortfolioKnowledge,
   type OwnerPortfolioKnowledge,
   type PublicPortfolioKnowledge,
-} from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Label as LibraryLabel } from "@shared/ui/label";
+} from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Label as LibraryLabel } from "@mydevstudio/ui/label";
 
 export function AiProfileEditor({ managedId }: { managedId?: string }) {
   const { knowledge } = usePortfolioActions().profile;

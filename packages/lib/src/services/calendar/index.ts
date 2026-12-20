@@ -1,4 +1,4 @@
-export * from "@shared/types/calendar";
+export * from "@internal/types/calendar";
 
 export {
   exchangeGoogleCode,

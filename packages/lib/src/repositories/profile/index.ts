@@ -1,6 +1,6 @@
-import type { PortfolioProfile } from "@shared/types";
-import { validateProfile } from "@shared/types";
-import type { Json, SupabaseDbClient } from "@shared/types/supabase";
+import type { PortfolioProfile } from "@internal/types";
+import { validateProfile } from "@internal/types";
+import type { Json, SupabaseDbClient } from "@internal/types/supabase";
 
 import {
   type ProfileRepository,

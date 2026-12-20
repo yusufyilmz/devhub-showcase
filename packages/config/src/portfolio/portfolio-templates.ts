@@ -3,7 +3,7 @@ import type {
   PortfolioSectionId,
   PortfolioSectionSettings,
   PortfolioType,
-} from "@shared/types";
+} from "@internal/types";
 
 type Template = {
   id: string;

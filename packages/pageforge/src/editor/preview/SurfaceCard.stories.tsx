@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import type { PageForgeSectionNode } from "@shared/types/page";
+import type { PageForgeSectionNode } from "@internal/types/page";
 
 import { id } from "../../__mocks__/fixtures";
 import { createSection, readSection, serializeSection } from "../../sections/documents";

@@ -4,11 +4,11 @@ import { type ReactNode, useId } from "react";
 
 import { ChevronDown } from "lucide-react";
 
-import { cvLayouts } from "@shared/types";
-import { Card } from "@shared/ui/card";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Label } from "@shared/ui/label";
-import { Typography } from "@shared/ui/typography";
+import { cvLayouts } from "@internal/types";
+import { Card } from "@mydevstudio/ui/card";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Label } from "@mydevstudio/ui/label";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import type { PortfolioEditorProps } from "../types";
 

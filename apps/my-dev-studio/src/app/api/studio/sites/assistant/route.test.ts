@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { AuthAccessError } from "@shared/auth";
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { AuthAccessError } from "@mydevstudio/services/auth";
 
 import { POST } from "./route";
 

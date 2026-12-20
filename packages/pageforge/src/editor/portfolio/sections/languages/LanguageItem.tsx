@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { Languages as LanguagesIcon } from "lucide-react";
 
-import { Card } from "@shared/ui/card";
+import { Card } from "@mydevstudio/ui/card";
 
 export function LanguageItem({ language, level }: { language: string; level?: ReactNode }) {
   return (

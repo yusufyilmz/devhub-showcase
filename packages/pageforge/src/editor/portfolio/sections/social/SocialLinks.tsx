@@ -1,6 +1,6 @@
-import { profile as fallback, getPortfolioCopy } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@shared/ui/tooltip";
+import { profile as fallback, getPortfolioCopy } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@mydevstudio/ui/tooltip";
 
 import { SocialIcon } from "./SocialIcon";
 import { socialLinksStyles } from "./styles";

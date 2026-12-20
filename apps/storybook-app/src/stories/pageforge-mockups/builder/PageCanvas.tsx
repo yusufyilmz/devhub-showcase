@@ -10,10 +10,10 @@ import {
   useState,
 } from "react";
 
-import type { PageForgeSectionLayout } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { ArrowUpRight, Asterisk, GripVertical, Pencil, Plus } from "@shared/ui/icons";
-import { ThemeScope } from "@shared/ui/theme-scope";
+import type { PageForgeSectionLayout } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { ArrowUpRight, Asterisk, GripVertical, Pencil, Plus } from "@mydevstudio/ui/icons";
+import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 import { previewTheme, readAppearance, spaceFor } from "./appearance";
 import { CanvasActions } from "./CanvasActions";

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { AuthAccessError } from "@shared/auth";
-import { createHistory, recordChange, redo, undo } from "@shared/pageforge/sections";
-import { instantiatePageForgeTemplate } from "@shared/pageforge/templates";
-import type { PageForgeBuilderRecord } from "@shared/types/page";
+import { createHistory, recordChange, redo, undo } from "@internal/pageforge/sections";
+import { instantiatePageForgeTemplate } from "@internal/pageforge/templates";
+import type { PageForgeBuilderRecord } from "@internal/types/page";
+import { AuthAccessError } from "@mydevstudio/services/auth";
 
 import { getPageForgeDrafts } from "./drafts";
 

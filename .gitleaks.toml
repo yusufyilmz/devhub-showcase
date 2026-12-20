@@ -1,4 +1,4 @@
-title = "devhub-showcase"
+title = "mydevstudio"
 
 [extend]
 useDefault = true
@@ -17,5 +17,5 @@ paths = [
 description = "Figma file key in UI effects snapshot"
 targetRules = ["generic-api-key"]
 paths = [
-  '''^tools/configs/UI-effects/figma-snapshot\.json$''',
+  '''^shared/dev-tools/mydevstudio/configs/ui-effects/figma-snapshot\.json$''',
 ]

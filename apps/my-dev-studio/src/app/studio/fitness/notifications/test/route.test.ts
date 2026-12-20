@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
 vi.mock("@/env", () => ({ env: {} }));
-vi.mock("@shared/auth", () => ({
+vi.mock("@mydevstudio/services/auth", () => ({
   sameOrigin: (r: Request) => r.headers.get("origin") === "https://studio.example",
 }));
 vi.mock("@/features/fitness/owner", () => ({

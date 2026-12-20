@@ -1,7 +1,10 @@
-import { getPageForgeCollections } from "@shared/lib/services/pageforge-collections";
-import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
-import { pageForgeTransferAssetIds, pageForgeTransferByteLimit } from "@shared/pageforge/transfer";
-import type { PageForgeTransferDraft, PageForgeTransferResources } from "@shared/types/page";
+import { getPageForgeCollections } from "@internal/lib/services/pageforge-collections";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
+import {
+  pageForgeTransferAssetIds,
+  pageForgeTransferByteLimit,
+} from "@internal/pageforge/transfer";
+import type { PageForgeTransferDraft, PageForgeTransferResources } from "@internal/types/page";
 
 export class MissingExportImage extends Error {}
 export class ExportTooLarge extends Error {}

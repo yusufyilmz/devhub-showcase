@@ -7,8 +7,8 @@ const mocks = vi.hoisted(() => ({
   setCookie: vi.fn(),
   upsert: vi.fn(),
 }));
-vi.mock("@shared/auth", () => ({ requireConfirmedUser: mocks.confirmed }));
-vi.mock("@shared/auth/server", () => ({
+vi.mock("@mydevstudio/services/auth", () => ({ requireConfirmedUser: mocks.confirmed }));
+vi.mock("@mydevstudio/services/auth/server", () => ({
   createClient: async () => ({ from: mocks.from }),
 }));
 vi.mock("next/cache", () => ({ refresh: mocks.refresh }));

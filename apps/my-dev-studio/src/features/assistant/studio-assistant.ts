@@ -1,20 +1,17 @@
 import { ZodError } from "zod";
 
-import { PortfolioEditModel } from "@shared/assistant/studio";
-import {
-  premiumAiConfigured,
-  readAccountBillingSummary,
-  runBilledOperation,
-} from "@shared/billing/server";
-import { ProfileAccessError, ProfileConflictError } from "@shared/lib/services/profile";
-import { allowStudioAssistant, freeChatAllowance } from "@shared/lib/services/rate-limits";
+import { PortfolioEditModel } from "@internal/assistant/studio";
+import { ProfileAccessError, ProfileConflictError } from "@internal/lib/services/profile";
+import { freeChatAllowance } from "@internal/lib/services/rate-limits";
 import {
   aiEditRequestSchema,
   buildOwnerPortfolioKnowledge,
   serializeAiEditContext,
-} from "@shared/types";
+} from "@internal/types";
 
+import { runStudioOperation, StudioAttemptLimit } from "@/features/assistant/studio-operation";
 import { requireWorkspace } from "@/features/auth/get-auth";
+import { premiumAiConfigured, readAccountBillingSummary } from "@/features/billing/server";
 
 const maxRequestBytes = 250_000;
 const providerTimeoutMs = 45_000;
@@ -87,19 +84,12 @@ export async function proposeStudioEdit(input: unknown): Promise<AssistantPropos
       billing.usage.studio_assistant >= billing.limits.studio_assistant
     )
       throw new Error("Premium access unavailable.");
-    if (!(await allowStudioAssistant(user.id)))
-      return {
-        error: "Assistant request limit reached. Please try later.",
-        ok: false,
-        status: 429,
-      };
     const signal = AbortSignal.timeout(providerTimeoutMs);
-    const proposal = await runBilledOperation(
+    const proposal = await runStudioOperation(
       {
         accountId: user.id,
-        feature: "studio_assistant",
-        profileId: snapshot.id,
         requestId: request.requestId,
+        resourceId: snapshot.id,
         signal,
       },
       () =>
@@ -120,6 +110,8 @@ export async function proposeStudioEdit(input: unknown): Promise<AssistantPropos
 }
 
 function failure(error: unknown): AssistantFailure {
+  if (error instanceof StudioAttemptLimit)
+    return { error: "Assistant request limit reached. Please try later.", ok: false, status: 429 };
   if (error instanceof RangeError)
     return { error: "Draft too large for the assistant.", ok: false, status: 413 };
   if (error instanceof ProfileAccessError)

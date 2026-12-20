@@ -1,6 +1,6 @@
 # Assistant rollout
 
-Build around the existing `@shared/assistant` provider. Each assistant has one job, a small context assembled by its app, and an output the app or user can review. The app chooses the assistant for its screen or action. This keeps public chat, private drafts, fitness records, and work data separate.
+Build around the existing `@internal/assistant` provider. Each assistant has one job, a small context assembled by its app, and an output the app or user can review. The app chooses the assistant for its screen or action. This keeps public chat, private drafts, fitness records, and work data separate.
 
 ## Implementation status
 

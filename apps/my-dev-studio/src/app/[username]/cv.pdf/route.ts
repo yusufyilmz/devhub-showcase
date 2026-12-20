@@ -2,7 +2,7 @@ import {
   readPortfolioAccessStatus,
   readPublicProfileByUsername,
   resolvePublishedUsername,
-} from "@shared/lib/services/published-profile";
+} from "@internal/lib/services/published-profile";
 
 import { cvResponse } from "@/features/cv/get-response";
 import { readProtectedProfile } from "@/features/pageforge/portfolios/public/get-access-session";

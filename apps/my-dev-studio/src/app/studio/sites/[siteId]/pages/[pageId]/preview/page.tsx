@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageDocument } from "@shared/pageforge/preview";
+import { PageDocument } from "@internal/pageforge/preview";
 
 import { DraftUnavailable } from "@/features/pageforge/page-builder/DraftUnavailable";
 import { readPageForgePreview } from "@/features/pageforge/page-builder/read-builder-page";

@@ -1,7 +1,7 @@
 import Handlebars from "handlebars";
 import type { TDocumentDefinitions } from "pdfmake/interfaces";
 
-import type { PortfolioProfile } from "@shared/types";
+import type { PortfolioProfile } from "@internal/types";
 
 import { atsContent } from "./ats-content";
 import { createCvData } from "./data";

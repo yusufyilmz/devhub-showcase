@@ -1,10 +1,10 @@
-import { applyPortfolioTemplate } from "@shared/config";
+import { applyPortfolioTemplate } from "@internal/config";
 import type {
   PortfolioLanguage,
   PortfolioProfile,
   PortfolioTheme,
   PortfolioType,
-} from "@shared/types";
+} from "@internal/types";
 
 type Seed = {
   slug: string;

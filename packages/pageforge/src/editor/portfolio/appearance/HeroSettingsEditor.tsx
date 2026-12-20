@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 
-import { heroImageLimits, isAllowedHeroImage, useHeroImageUpload } from "@shared/runtime/studio";
-import { getPortfolioCopy, type PortfolioProfile } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+import { heroImageLimits, isAllowedHeroImage, useHeroImageUpload } from "@internal/runtime/studio";
+import { getPortfolioCopy, type PortfolioProfile } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 import { HeroSurface } from "../chrome/hero/hero-surface";
 import { EditorField, SelectField } from "../PortfolioFields";

@@ -2,9 +2,9 @@
 
 import type { z } from "zod";
 
-import { useMessages } from "@shared/i18n/react";
-import type { taskMutation } from "@shared/lib/services/studio-calendar";
-import { DailyTasks } from "@shared/pageforge/preview";
+import { useMessages } from "@internal/config/i18n/react";
+import type { taskMutation } from "@internal/lib/services/studio-calendar";
+import { DailyTasks } from "@internal/pageforge/preview";
 
 import type { StudioTask } from "./contracts";
 

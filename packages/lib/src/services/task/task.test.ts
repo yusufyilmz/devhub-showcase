@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createTask, taskSchema, validateWorkspace, workspaceSchema } from "@shared/types";
+import { createTask, taskSchema, validateWorkspace, workspaceSchema } from "@internal/types";
 
 import { seedWorkspace } from "../../db/seed";
 import { canAddPlanSubtask, defaultChildTaskKind, resolvePlanTaskPath, TaskService } from "./index";

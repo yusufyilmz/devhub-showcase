@@ -4,13 +4,13 @@ import { useState } from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { useIsMobile } from "@shared/runtime/browser";
-import { profile } from "@shared/types";
+import { useIsMobile } from "@internal/runtime/browser";
+import { profile } from "@internal/types";
 
 import { DraftPreviewPane } from "./DraftPreviewPane";
 import { EditorWorkspace } from "./EditorWorkspace";
 
-vi.mock("@shared/runtime/browser", () => ({ useIsMobile: vi.fn(() => false) }));
+vi.mock("@internal/runtime/browser", () => ({ useIsMobile: vi.fn(() => false) }));
 
 const groups = [{ items: ["Profile", "Experience"], label: "Content" }];
 

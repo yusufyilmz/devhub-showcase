@@ -3,9 +3,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildPageForgeSiteProposal,
   editPageForgeSectionCopy,
-} from "@shared/assistant/pageforge-proposal";
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
-import { instantiatePageForgeTemplate } from "@shared/pageforge/templates";
+} from "@internal/assistant/pageforge-proposal";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { instantiatePageForgeTemplate } from "@internal/pageforge/templates";
 
 import { applyPageForgeProposal, generatePageForgeProposal } from "./assistant";
 
@@ -28,6 +28,7 @@ const target = {
 };
 
 const mocks = vi.hoisted(() => ({
+  allow: vi.fn(async () => true),
   applyTemplate: vi.fn(),
   finish: vi.fn(),
   generateSection: vi.fn(),
@@ -43,29 +44,22 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/env", () => ({ env: { SUPABASE_SERVICE_ROLE_KEY: "synthetic-fixture-key" } }));
 vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
-vi.mock("@shared/lib/services/rate-limits", () => ({
-  allowStudioAssistant: () => Promise.resolve(true),
+vi.mock("@internal/lib/services/rate-limits", () => ({
+  allowStudioAssistant: mocks.allow,
 }));
-vi.mock("@shared/utils/logger", () => ({ logger: { info: mocks.info } }));
-vi.mock("@shared/lib/services/pageforge-drafts", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shared/lib/services/pageforge-drafts")>()),
+vi.mock("@internal/utils/logger", () => ({ logger: { info: mocks.info } }));
+vi.mock("@internal/lib/services/pageforge-drafts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@internal/lib/services/pageforge-drafts")>()),
   getPageForgeDrafts: async () => mocks,
 }));
-vi.mock("@shared/billing/server", async () => {
-  const { runPremiumOperation } = await import("@shared/billing");
+vi.mock("@/features/billing/server", () => {
   return {
+    createPremiumUsage: () => ({ cancel: vi.fn(), finish: mocks.finish, reserve: mocks.reserve }),
     premiumAiConfigured: () => true,
-    runBilledOperation: (() => {
-      const usage = { finish: mocks.finish, reserve: mocks.reserve };
-      return (
-        input: Parameters<typeof runPremiumOperation>[1],
-        operation: () => Promise<unknown>,
-      ) => runPremiumOperation(usage, input, operation);
-    })(),
   };
 });
-vi.mock("@shared/assistant/pageforge-proposal", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shared/assistant/pageforge-proposal")>()),
+vi.mock("@internal/assistant/pageforge-proposal", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@internal/assistant/pageforge-proposal")>()),
   PageForgeProposalModel: class {
     section = mocks.generateSection;
     site = mocks.generateSite;
@@ -160,6 +154,7 @@ describe("PageForge assistant review and metering", () => {
     await expect(
       generatePageForgeProposal({ prompt, requestId, signal: controller().signal, target }),
     ).rejects.toThrow();
+    expect(mocks.allow).toHaveBeenCalledTimes(1);
     expect(mocks.generateSection).toHaveBeenCalledTimes(1);
     const abort = controller();
     const retry = "55555555-5555-4555-8555-555555555555";

@@ -3,13 +3,13 @@ import shared from "./playground.module.css";
 
 import { useId, useRef, useState } from "react";
 
-import { applySectionCommands } from "@shared/pageforge/sections";
-import { Button } from "@shared/ui/button";
-import { CatalogPicker } from "@shared/ui/catalog-picker";
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@shared/ui/dialog";
-import { Search } from "@shared/ui/icons";
-import type { AppearanceValues } from "@shared/ui/theme/appearance";
-import { ThemeScope } from "@shared/ui/theme-scope";
+import { applySectionCommands } from "@internal/pageforge/sections";
+import { Button } from "@mydevstudio/ui/button";
+import { CatalogPicker } from "@mydevstudio/ui/catalog-picker";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
+import { Search } from "@mydevstudio/ui/icons";
+import type { AppearanceValues } from "@mydevstudio/ui/theme/appearance";
+import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 import { previewTheme } from "./appearance";
 import { ComponentLayout } from "./ComponentCustomizer";

@@ -2,15 +2,15 @@
 
 import type { CSSProperties } from "react";
 
-import { getMessages, type Locale } from "@shared/i18n";
+import { getMessages, type Locale } from "@internal/config/i18n";
 import {
   getPortfolioThemeVariables,
   getThemePalette,
   type PortfolioAccentId,
   portfolioAccents,
   portfolioThemes,
-} from "@shared/types";
-import { ThemeChoices } from "@shared/ui/theme-choices";
+} from "@internal/types";
+import { ThemeChoices } from "@mydevstudio/ui/theme-choices";
 
 import { usePreviewTheme } from "./PreviewTheme";
 

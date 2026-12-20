@@ -1,7 +1,7 @@
 import { type DragEvent, useState } from "react";
 
-import { moveLayoutPlacement, type SectionSize } from "@shared/pageforge/sections";
-import type { PageForgeLayoutCell } from "@shared/types/page";
+import { moveLayoutPlacement, type SectionSize } from "@internal/pageforge/sections";
+import type { PageForgeLayoutCell } from "@internal/types/page";
 
 import type { Sheet } from "./fixtures";
 import { type Insert, insertion } from "./inserts";

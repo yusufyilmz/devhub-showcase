@@ -6,7 +6,7 @@ import {
   type PublicPortfolioKnowledge,
   profile,
   serializePublicKnowledge,
-} from "@shared/types";
+} from "@internal/types";
 
 const snapshot = {
   id: "person-a",

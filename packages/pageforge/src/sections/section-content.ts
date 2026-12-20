@@ -1,4 +1,4 @@
-import type { AuthorableSectionType, CustomSection } from "@shared/types";
+import type { AuthorableSectionType, CustomSection } from "@internal/types";
 
 type StoryItem = CustomSection["items"][number];
 export type StoryContent = {

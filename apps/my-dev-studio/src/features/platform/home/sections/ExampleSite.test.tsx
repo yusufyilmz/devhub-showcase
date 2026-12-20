@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { getMessages } from "@shared/i18n";
+import { getMessages } from "@internal/config/i18n";
 
 import { ExampleSite, siteLooks } from "./ExampleSite";
 import { HomeWebsitesSection } from "./HomeWebsitesSection";

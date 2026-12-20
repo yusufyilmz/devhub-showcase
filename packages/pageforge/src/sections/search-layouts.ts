@@ -4,7 +4,7 @@ import {
   type PageForgeSectionNode,
   pageForgeGalleryLimits,
   pageForgeSectionDraftSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import type { SearchLayout } from "./block-layout";
 

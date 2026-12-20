@@ -1,8 +1,8 @@
 import { headers } from "next/headers";
 
-import { urls } from "@shared/config";
-import { getMessages } from "@shared/i18n";
-import { PublicPageUnavailable } from "@shared/ui/public-page-unavailable";
+import { urls } from "@internal/config";
+import { getMessages } from "@internal/config/i18n";
+import { PublicPageUnavailable } from "@mydevstudio/ui/public-page-unavailable";
 
 import {
   customDomainsEnabled,

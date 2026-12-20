@@ -2,15 +2,15 @@
 
 import { type DragEvent, type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
-import { Alert } from "@shared/ui/alert";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Dialog, DialogContent } from "@shared/ui/dialog";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
-import { Textarea } from "@shared/ui/textarea";
-import { Typography } from "@shared/ui/typography";
+import { Alert } from "@mydevstudio/ui/alert";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Textarea } from "@mydevstudio/ui/textarea";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { BoardCommand, BoardCommandResult, BoardCommentsResult } from "../../board-workspace";

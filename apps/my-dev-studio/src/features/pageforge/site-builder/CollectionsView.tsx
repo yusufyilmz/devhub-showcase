@@ -1,9 +1,9 @@
-import { EntryForm, SlugInput, entryStatuses as statuses } from "@shared/pageforge/site-builder";
-import type { PageForgeCollectionDraft } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
+import { EntryForm, SlugInput, entryStatuses as statuses } from "@internal/pageforge/site-builder";
+import type { PageForgeCollectionDraft } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 import { collectionsPath, releasePath, sitePath } from "@/features/pageforge/routes";
 

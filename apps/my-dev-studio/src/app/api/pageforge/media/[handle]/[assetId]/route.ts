@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { readPageForgePublicAsset } from "@shared/lib/services/pageforge-releases";
-import { pageForgeHandleSchema, pageForgeIdSchema } from "@shared/types";
+import { readPageForgePublicAsset } from "@internal/lib/services/pageforge-releases";
+import { pageForgeHandleSchema, pageForgeIdSchema } from "@internal/types";
 
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import { pageForgeImageResponse } from "@/features/pageforge/media/image-rendition";

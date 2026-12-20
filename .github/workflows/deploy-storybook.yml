@@ -6,7 +6,7 @@ on:
     paths:
       - "apps/storybook-app/**"
       - "packages/**"
-      - "tools/**"
+      - "shared/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -90,7 +90,7 @@ jobs:
           apps/storybook-app/src/stories/welcome.stories.tsx
           apps/storybook-app/src/stories/foundations.stories.tsx
           apps/storybook-app/src/stories/migration-qa.stories.tsx
-          packages/ui/src/sections/section-heading/SectionHeading.stories.tsx
+          shared/ui/src/sections/section-heading/SectionHeading.stories.tsx
 
       - name: Publish Vercel preview
         if: github.event_name == 'pull_request'

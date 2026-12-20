@@ -3,7 +3,7 @@ import styles from "./starter-gallery.module.css";
 
 import { type ReactNode, useState } from "react";
 
-import { Button } from "@shared/ui/button";
+import { Button } from "@mydevstudio/ui/button";
 import {
   ArrowLeft,
   Check,
@@ -13,8 +13,8 @@ import {
   Lock,
   Search,
   Sparkles,
-} from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
+} from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
 
 import {
   type PageForgeStarter,

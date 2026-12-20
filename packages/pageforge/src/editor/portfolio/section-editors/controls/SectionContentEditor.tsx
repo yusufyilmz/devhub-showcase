@@ -5,7 +5,7 @@ import {
   type CustomSection,
   featureItemIcons,
   getSectionRenderers,
-} from "@shared/types";
+} from "@internal/types";
 
 import { EditorField, LinesField, SelectField } from "../../PortfolioFields";
 import { CollectionEditor } from "./CollectionEditor";

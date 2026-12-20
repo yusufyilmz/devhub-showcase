@@ -6,8 +6,8 @@ import {
   recordChange,
   redo,
   undo,
-} from "@shared/pageforge/sections";
-import type { PreviewAppearance } from "@shared/ui/preview-toolbar";
+} from "@internal/pageforge/sections";
+import type { PreviewAppearance } from "@mydevstudio/ui/preview-toolbar";
 
 import type { Sheet } from "./fixtures";
 import type { Picking } from "./InlineText";

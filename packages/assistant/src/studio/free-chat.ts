@@ -1,4 +1,4 @@
-import { env } from "@shared/env";
+import { env } from "@internal/config/env";
 
 import { AssistantService } from "../generation/provider";
 

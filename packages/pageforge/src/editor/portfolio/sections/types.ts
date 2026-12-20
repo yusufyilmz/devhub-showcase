@@ -3,7 +3,7 @@ import type {
   CustomSection,
   PortfolioLanguage,
   SectionSourceField,
-} from "@shared/types";
+} from "@internal/types";
 
 export type ItemMediaOptions = {
   item: CustomSection["items"][number];

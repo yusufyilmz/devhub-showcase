@@ -4,7 +4,7 @@ import type {
   PageForgePlacement,
   PageForgeSection,
   pageForgeSectionRegistry,
-} from "@shared/types";
+} from "@internal/types";
 
 /** Shared building blocks for code-defined PageForge starters. */
 export const starterIds = {

@@ -1,4 +1,4 @@
-import type { PageForgeSectionDraft, PageForgeSectionNode } from "@shared/types/page";
+import type { PageForgeSectionDraft, PageForgeSectionNode } from "@internal/types/page";
 
 type Node = PageForgeSectionNode;
 type Location = { siblings: Node[]; index: number; node: Node };

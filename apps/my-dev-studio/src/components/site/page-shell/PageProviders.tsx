@@ -1,10 +1,10 @@
 "use client";
 import type { ReactNode } from "react";
 
-import { NotificationProvider, useNotification } from "@shared/runtime/notifications";
-import { StudioRequestProvider } from "@shared/runtime/studio";
-import { ThemeProvider, type ThemeProviderOptions } from "@shared/runtime/user";
-import { NotificationViewport } from "@shared/ui/toast";
+import { NotificationProvider, useNotification } from "@internal/runtime/notifications";
+import { StudioRequestProvider } from "@internal/runtime/studio";
+import { ThemeProvider, type ThemeProviderOptions } from "@internal/runtime/user";
+import { NotificationViewport } from "@mydevstudio/ui/toast";
 
 import type { PageShellOptions } from "./types";
 import { UiPreferences } from "./UiPreferences";

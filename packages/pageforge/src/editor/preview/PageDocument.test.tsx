@@ -6,7 +6,7 @@ import {
   type PageForgePageContent,
   type PageForgePageDraft,
   pageForgeLayouts,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { readPage, serializePage } from "../../pages";
 import { createSectionPreset } from "../../sections";

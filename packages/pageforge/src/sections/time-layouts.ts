@@ -2,7 +2,7 @@ import {
   type PageForgeAsset,
   type PageForgeSectionDraft,
   pageForgeSectionDraftSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { sectionContent } from "./section-content";
 

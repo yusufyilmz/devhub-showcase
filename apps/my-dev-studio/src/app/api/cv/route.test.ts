@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ProfileAccessError } from "@shared/lib/services/profile";
+import { ProfileAccessError } from "@internal/lib/services/profile";
 
 const mocks = vi.hoisted(() => ({
   render: vi.fn(),

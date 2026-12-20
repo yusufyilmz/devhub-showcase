@@ -1,4 +1,4 @@
-import { Card } from "@shared/ui/card";
+import { Card } from "@mydevstudio/ui/card";
 
 export type MetricTileProps = {
   label: string;

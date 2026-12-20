@@ -1,8 +1,8 @@
 "use server";
 
-import { loadCvLibrary, saveCvLibrary } from "@shared/lib/services/cv-library";
-import { loadSectionLibrary, saveSectionLibrary } from "@shared/lib/services/section-library";
-import type { ReviewState } from "@shared/types";
+import { loadCvLibrary, saveCvLibrary } from "@internal/lib/services/cv-library";
+import { loadSectionLibrary, saveSectionLibrary } from "@internal/lib/services/section-library";
+import type { ReviewState } from "@internal/types";
 
 import { prepareInterview } from "@/features/assistant/interview-prep";
 import { assistantStatus, proposeStudioEdit } from "@/features/assistant/studio-assistant";

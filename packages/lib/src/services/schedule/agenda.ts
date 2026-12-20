@@ -1,5 +1,5 @@
-import type { CalendarItem, Task, Workspace } from "@shared/types";
-import { dateSchema, timeSchema, validateWorkspace } from "@shared/types";
+import type { CalendarItem, Task, Workspace } from "@internal/types";
+import { dateSchema, timeSchema, validateWorkspace } from "@internal/types";
 
 import { TaskService } from "../task/index";
 import { ScheduleService } from "./scheduling";

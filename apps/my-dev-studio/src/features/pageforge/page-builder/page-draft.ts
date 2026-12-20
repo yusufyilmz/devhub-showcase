@@ -1,12 +1,12 @@
 import { z } from "zod";
 
-import { AuthAccessError } from "@shared/auth";
 import {
   getPageForgeDrafts,
   PageForgePersistenceError,
-} from "@shared/lib/services/pageforge-drafts";
-import { PageForgeEditError, pageForgeEditRequestSchema } from "@shared/pageforge/pages/edits";
-import { pageForgeIdSchema, pageLimits } from "@shared/types";
+} from "@internal/lib/services/pageforge-drafts";
+import { PageForgeEditError, pageForgeEditRequestSchema } from "@internal/pageforge/pages/edits";
+import { pageForgeIdSchema, pageLimits } from "@internal/types";
+import { AuthAccessError } from "@mydevstudio/services/auth";
 
 import { isPageForgeEnabled } from "../access/builder-access";
 

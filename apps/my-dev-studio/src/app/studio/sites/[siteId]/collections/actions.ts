@@ -4,13 +4,13 @@ import { notFound, redirect } from "next/navigation";
 
 import { z } from "zod";
 
-import { getPageForgeCollections } from "@shared/lib/services/pageforge-collections";
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { getPageForgeCollections } from "@internal/lib/services/pageforge-collections";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 import {
   pageForgeCollectionKindSchema,
   pageForgeIdSchema,
   pageForgeSlugSchema,
-} from "@shared/types";
+} from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { collectionsPath } from "@/features/pageforge/routes";

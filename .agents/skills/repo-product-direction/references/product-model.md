@@ -36,7 +36,7 @@ Compatibility: keep `/s/{handle}`, `/p/{id}`, `/{username}/edit`, `/{username}/c
 - **Create page, then edit.** A title alone creates one private draft and opens it in the editor. Templates, layouts, section choices and apps are optional. Sign-in keeps the title and site context. Retries never create duplicates.
 - **Publish explicitly.** New pages start private. Publishing records a release snapshot; later draft edits go live only after the next explicit release. Visibility (public/private) and menu placement are independent.
 - **App pages.** Calendar ships first (Add → Configure → Preview as visitor → Review and publish → Visit). Tasks, Fitness, Board, Assistant and Jobs reuse that pattern. Connected private sources never become public; public pages read a curated, approved projection.
-- **Languages.** Studio interface language (`@shared/i18n`, EN/TR) is separate from authored content language. Never machine-translate customer text.
+- **Languages.** Studio interface language (`@internal/config/i18n`, EN/TR) is separate from authored content language. Never machine-translate customer text.
 
 ## Board structure
 

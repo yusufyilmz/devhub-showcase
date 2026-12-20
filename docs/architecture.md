@@ -11,31 +11,35 @@ Use this guide for package ownership, request boundaries and data flow. For a ne
 | `apps/my-dev-studio` | Next.js routes, Studio-only views, request/session bindings in domain services |
 | `apps/storybook-app` | Stories for shared UI |
 | [`packages/pageforge`](../packages/pageforge/README.md#where-to-make-changes) | Site, page and section builders, template selection, previews and document operations. Only `src/editor` depends on the UI. See [PageForge placement](conventions.md#pageforge) for Studio and lib responsibilities. |
-| `packages/ui`, `packages/i18n` | Reusable controls, layouts, theme tokens and foundation CSS in UI. English and Turkish interface messages in i18n. Keep authored portfolio content in the profile. |
-| `packages/config`, `packages/env` | Non-text defaults and portfolio templates in config. Environment access in env. Keep credentials server-side. |
+| `packages/config/src/i18n` | English and Turkish interface messages. Keep authored portfolio content in the profile. |
+| `packages/config` | Non-text defaults and portfolio templates in config. Read validated settings through `@internal/config/env`. Keep credentials server-side. |
 | `packages/types`, `packages/utils` | Shared validation and contracts in types. Domain-independent helpers in utils. |
-| `packages/lib`, `packages/auth` | Domain operations and private persistence in lib. Identity and session integration in auth. |
+| `packages/lib` | Domain operations, private persistence and Studio rate-limit policies |
+| [`shared/services`](../shared/services/README.md) | Authentication, billing, Redis cache, fixed-window rate limiting and notifications in one package with separate entry points |
 | `packages/assistant` | Chat screens, companion guides, model orchestration, proposals and PDF rendering. Domain services authorize persisted changes. |
 | `packages/runtime` | Browser hooks and stores. Exclude private payloads from telemetry. |
-| `packages/billing`, `packages/notifications`, `packages/trello` | Billing, notification and Trello integrations respectively |
-| [`tools/dev-tools`](../tools/dev-tools/README.md) | Reusable commands, checks, generators and deployment tools. Optional integrations resolve through the configured host. |
-| `tools/test` | Reusable test data, test setup and mocks |
+| `packages/trello` | Board integration |
+| [`shared/dev-tools`](../shared/dev-tools/README.md) | Reusable commands, generators, deployment tools and [TypeScript, Biome, tsdown and check presets](../shared/dev-tools/README.md#shared-presets). The [Studio tools](../shared/dev-tools/README.md#studio-tools) stay out of the npm build. [Design snapshots](../shared/dev-tools/mydevstudio/configs/ui-effects/) live with Studio’s check settings. |
+| [`shared/ui`](../shared/ui/README.md) | Reusable controls, layouts, theme tokens and foundation CSS. Import through the [`@mydevstudio/ui` subpaths](../shared/ui/package.json). |
+| [`packages/test`](../packages/test/README.md) | Reusable test data, test setup and mocks |
 | `apps/my-dev-studio/supabase` | Studio configuration, schema and access policies |
 
 See [placement examples](conventions.md#examples) for imports and [enforced boundaries](#enforced-workspace-boundaries) for dependency rules.
 
 ## Service and persistence boundary
 
-Studio and its shared packages call domain operations through `@shared/lib/services/*`, such as `@shared/lib/services/profile` and `@shared/lib/services/workspace`. App adapters bind the request, session, and app configuration. Domain services validate inputs and own the operation. Implementations and tests are grouped by domain within `packages/lib/src/services` and `packages/lib/src/repositories`. Services use the private implementations in `db/`, `repositories/`, and `cache/`.
+Studio and its internal packages call domain operations through `@internal/lib/services/*`, such as `@internal/lib/services/profile` and `@internal/lib/services/workspace`. App adapters bind the request, session, and app configuration. Domain services validate inputs and own the operation. Implementations and tests are grouped by domain within `packages/lib/src/services` and `packages/lib/src/repositories`. Services use private implementations in `db/` and `repositories/`. The host supplies validated settings to `@mydevstudio/services` for auth, billing, Redis and notifications. Studio supplies the session client for billing reads, service credentials for usage and webhook writes, and the Stripe return path. The [Studio billing feature](../apps/my-dev-studio/src/features/billing) owns plan rules, assignment and database queries. It supplies labels, usage values and callbacks to `@mydevstudio/ui/billing`.
 
-A service entry point can expose the types, schemas, and domain errors needed by its callers. Define shared contracts in `@shared/types` and re-export the relevant ones through the service when useful. [The lib export map](../packages/lib/package.json) lists supported imports, and [the services catalog](../packages/lib/CATALOG.md) lists the available operations.
+A service entry point can expose the types, schemas, and domain errors needed by its callers. Define shared contracts in `@internal/types` and re-export the relevant ones through the service when useful. [The lib export map](../packages/lib/package.json) lists supported imports, and [the services catalog](../packages/lib/CATALOG.md) lists the available operations.
 
-`@shared/assistant` owns model calls, chat orchestration, proposal generation, and PDF rendering. Its [client entry points](../packages/assistant/README.md#integration-boundaries) compose shared chat controls and receive verified data and actions from Studio. It calls lib services for persisted data and domain operations. For example, the assistant can propose a Fitness workout and the Fitness service in lib applies it. The shared CV extraction contract lives in `@shared/types`, the provider adapter in `@shared/assistant`, and reviewed draft transforms in `@shared/lib`.
+`@internal/assistant` owns model calls, chat orchestration, proposal generation, and PDF rendering. Its [client entry points](../packages/assistant/README.md#integration-boundaries) compose shared chat controls and receive verified data and actions from Studio. It calls lib services for persisted data and domain operations. For example, the assistant can propose a Fitness workout and the Fitness service in lib applies it. The shared CV extraction contract lives in `@internal/types`, the provider adapter in `@internal/assistant`, and reviewed draft transforms in `@internal/lib`.
 
 ## Enforced workspace boundaries
 
+Biome rejects imports from `@internal/*` and app code throughout `shared/`, including stories and tests. Dependency Cruiser also checks resolved paths into `packages/` and `apps/`.
+
 - `pnpm check:boundaries` checks that imports stay inside their workspace or use declared package dependencies. Turbo's `shared` and `app` tags also prevent shared packages from depending on apps, including through another package. [Turbo configuration](../turbo.json)
-- `pnpm check:architecture` runs `pnpm check:imports` and `pnpm check:circular`. `check:imports` checks source-level rules. Shared packages cannot import apps, `@shared/types` cannot import `@shared/config`, and only lib can import its database, repository, and cache implementations. [Dependency Cruiser configuration](../tools/configs/.dependency-cruiser.cjs)
+- `pnpm check:architecture` runs `pnpm check:imports` and `pnpm check:circular`. `check:imports` checks source-level rules. Shared packages cannot import apps, `@internal/types` cannot import `@internal/config`, and only lib can import its database and repository implementations. The shared services package is independent of every other workspace. [Studio import rules](../shared/dev-tools/mydevstudio/configs/.dependency-cruiser.cjs) extend the [shared rules](../shared/dev-tools/checks/configs/.dependency-cruiser.cjs).
 
 See [dependency conventions](conventions.md#tooling-and-dependencies) for declarations, test fixtures, and import examples.
 
@@ -65,18 +69,17 @@ Arrows mean **imports/declares a dependency on**. These views show selected inte
 
 ```mermaid
 flowchart TD
-  App["apps/my-dev-studio"] --> UI["packages/ui"]
+  App["apps/my-dev-studio"] --> UI["shared/ui"]
   App --> Assistant["packages/assistant"]
   App --> Config["packages/config"]
   App --> Runtime["packages/runtime"]
   App --> Types["packages/types"]
-  App --> I18n["packages/i18n"]
   Runtime --> Types
   Assistant --> Config
   Assistant --> Types
 ```
 
-PDF generation in `packages/assistant` uses profile and section contracts from `packages/types`. Studio's portfolio metadata and branding live in `apps/my-dev-studio/src/features/pageforge/portfolios/public` and use reusable SEO helpers from `packages/ui`.
+PDF generation in `packages/assistant` uses profile and section contracts from `packages/types`. Studio's portfolio metadata and branding live in `apps/my-dev-studio/src/features/pageforge/portfolios/public` and use reusable SEO helpers from `shared/ui`.
 
 ### Services and authorization packages
 
@@ -85,9 +88,11 @@ flowchart TD
   App["apps/my-dev-studio"] --> Assistant["packages/assistant"]
   App --> Services["packages/lib"]
   Assistant --> Services
-  Services --> Notifications["packages/notifications"]
-  Services --> Auth
-  App --> Auth["packages/auth"]
+  Services --> Shared["shared/services"]
+  App --> Shared
+  App --> Billing["features/billing"]
+  Billing --> Shared
+  Billing --> UI["shared/ui/billing"]
   Assistant --> Config["packages/config"]
   Services --> Config
   Services --> Types["packages/types"]

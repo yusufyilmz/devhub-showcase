@@ -1,0 +1,64 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreBinaries": ["supabase"],
+  "ignoreFiles": [
+    "packages/trello/**",
+    "shared/ui/src/**/*.figma.ts",
+    "packages/utils/**",
+    "**/.storybook/**",
+    "**/scripts/**",
+    ".agents/hooks/verification/**"
+  ],
+  "rules": {
+    "binaries": "warn",
+    "cycles": "error",
+    "dependencies": "error",
+    "devDependencies": "error",
+    "duplicates": "error",
+    "exports": "error",
+    "files": "error",
+    "nsExports": "warn",
+    "nsTypes": "warn",
+    "types": "error",
+    "unlisted": "error",
+    "unresolved": "error"
+  },
+  "tags": ["-lintignore"],
+  "workspaces": {
+    ".": {
+      "ignoreDependencies": ["dependency-cruiser", "jscpd", "markdownlint-cli2-formatter-pretty"]
+    },
+    "apps/*": {
+      "includeEntryExports": true
+    },
+    "apps/storybook-app": {
+      "entry": ["src/stories/*.stories.tsx"],
+      "includeEntryExports": true
+    },
+    "packages/*": {
+      "includeEntryExports": true
+    },
+    "packages/utils": {
+      "ignoreDependencies": [
+        "pino-pretty",
+        "remark",
+        "remark-gfm",
+        "remark-html",
+        "remark-math",
+        "remark-parse"
+      ],
+      "includeEntryExports": true
+    },
+    "shared/dev-tools": {
+      "entry": [
+        "checks/check-*.ts",
+        "*/cli.ts",
+        "mydevstudio/setup/cli.ts",
+        "mydevstudio/ci/changes.ts",
+        "mydevstudio/catalog/ui-registry.ts",
+        "mydevstudio/generators/cv.ts"
+      ],
+      "includeEntryExports": true
+    }
+  }
+}

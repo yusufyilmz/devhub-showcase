@@ -5,14 +5,14 @@ import { useState } from "react";
 import {
   LiveSectionPreview,
   type LiveSectionPreviewProps,
-} from "@shared/pageforge/portfolio/section-catalog";
+} from "@internal/pageforge/portfolio/section-catalog";
 import {
   type AuthorableSectionType,
   authorableSections,
   type CustomSection,
   getSectionRenderers,
-} from "@shared/types";
-import { ToggleGroup, ToggleGroupItem } from "@shared/ui/toggle-group";
+} from "@internal/types";
+import { ToggleGroup, ToggleGroupItem } from "@mydevstudio/ui/toggle-group";
 
 import { SharedPreviewThemeFrame } from "./sections/PreviewTheme";
 

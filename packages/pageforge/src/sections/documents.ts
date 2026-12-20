@@ -5,7 +5,7 @@ import {
   pageForgeSectionDraftSchema,
   pageForgeSectionLimits,
   pageForgeSectionThemeSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 export function createSection(id: string, name?: string): PageForgeSectionDraft {
   return pageForgeSectionDraftSchema.parse({

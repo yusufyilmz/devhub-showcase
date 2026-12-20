@@ -2,13 +2,13 @@
 
 import { type FC, useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { Dialog, DialogContent } from "@shared/ui/dialog";
-import { Flex } from "@shared/ui/flex";
-import { Input } from "@shared/ui/input";
-import { Spinner } from "@shared/ui/spinner";
-import { Textarea } from "@shared/ui/textarea";
-import { Typography } from "@shared/ui/typography";
+import { Button } from "@mydevstudio/ui/button";
+import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
+import { Flex } from "@mydevstudio/ui/flex";
+import { Input } from "@mydevstudio/ui/input";
+import { Spinner } from "@mydevstudio/ui/spinner";
+import { Textarea } from "@mydevstudio/ui/textarea";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { useTrelloBoards } from "../../hooks/useTrelloBoards";
 import type { BoardService } from "../../services/BoardService";

@@ -6,12 +6,12 @@ const mocks = vi.hoisted(() => ({
   header: vi.fn(),
   preference: vi.fn(),
 }));
-vi.mock("@shared/auth", () => ({ requireConfirmedUser: mocks.confirmed }));
+vi.mock("@mydevstudio/services/auth", () => ({ requireConfirmedUser: mocks.confirmed }));
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: mocks.cookie }),
   headers: async () => ({ get: mocks.header }),
 }));
-vi.mock("@shared/auth/server", () => ({
+vi.mock("@mydevstudio/services/auth/server", () => ({
   createClient: async () => ({
     from: () => ({
       select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: mocks.preference }) }) }),

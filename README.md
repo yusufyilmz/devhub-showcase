@@ -1,4 +1,4 @@
-# devhub-showcase
+# mydevstudio
 
 DevHub Showcase contains the MyDevStudio Next.js app and a Storybook workspace for shared UI.
 
@@ -34,8 +34,8 @@ The bundled public content works without service credentials. Authentication, pe
 Use Node `>= 26` and `pnpm@12.26.0`, as declared in [package.json](package.json). Install that pnpm version using your Node tooling before continuing.
 
 ```sh
-git clone https://github.com/yusufyilmz/devhub-showcase.git
-cd devhub-showcase
+git clone https://github.com/yusufyilmz/mydevstudio.git
+cd mydevstudio
 pnpm install --frozen-lockfile
 pnpm dev:setup
 pnpm --filter my-dev-studio dev
@@ -75,9 +75,9 @@ Use [.env.example](.env.example) for current defaults. Do not expose OpenAI, Red
 
 ## Everyday commands
 
-[Development tools](tools/dev-tools/README.md) live in one package, `@shared/dev-tools`. Run `pnpm exec dev-tools check-boundaries` or `pnpm exec dev-tools check-unused --docs`. Each category has a Commander entry under `tools/dev-tools/checks/check-<name>.ts`. Edit the command groups in [turbo.json](turbo.json) and project settings in [repo-cli.json](repo-cli.json). Run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` or `pnpm health --list` to see the configured tasks.
+[Development tools](shared/dev-tools/README.md) live in one package, `@mydevstudio/dev-tools`. Run `pnpm exec dev-tools check-boundaries` or `pnpm exec dev-tools check-unused --docs`. Each category has a Commander entry under `shared/dev-tools/checks/check-<name>.ts`. Edit the command groups in [turbo.json](turbo.json) and project settings in [repo-cli.json](repo-cli.json). Run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` or `pnpm check:health --list` to see the configured tasks.
 
-[Shared test tooling](tools/test/README.md) (`@shared/test`) provides fixtures, Storybook helpers, setup and framework mocks. See [tooling verification](docs/testing/manual-testing.md#shared-tooling).
+[Shared test tooling](packages/test/README.md) (`@internal/test`) provides fixtures, Storybook helpers, setup and framework mocks. See [tooling verification](docs/testing/manual-testing.md#shared-tooling).
 
 Run these from the repository root.
 
@@ -91,7 +91,7 @@ Run these from the repository root.
 | `pnpm --filter my-dev-studio dev` | MyDevStudio on port 3001 |
 | `pnpm check` | Before commit, check staged files and secrets without writing fixes |
 | `pnpm check:quick` | While editing, run Biome, complexity and export checks across the repository |
-| `pnpm health` | Write a [repository health report](#repository-health) with findings for review. |
+| `pnpm check:health` | Write a [repository health report](#repository-health) with findings for review. |
 | `pnpm verify:affected` | Quick checks, root and affected types, affected tests |
 | `pnpm check:project` | Full static checks, including architecture and cycles, then root and workspace types |
 | `pnpm verify` | Run static and security checks, then typecheck the root and affected workspaces and run affected tests |
@@ -113,7 +113,7 @@ See [testing](docs/testing.md) for browser prerequisites and coverage limitation
 
 ### Repository health
 
-Run `pnpm health` from the root. Open `reports/health/latest.md` for the summary and `reports/health/latest.json` for the full list of scan findings. Each run replaces both local files. Findings are advisory. A missing build is marked skipped. A failure to collect or write the report exits nonzero. Individual checks and `pnpm verify` keep their own exit codes.
+Run `pnpm check:health` from the root. Open `reports/health/latest.md` for the summary and `reports/health/latest.json` for the full list of scan findings. Each run replaces both local files. Findings are advisory. A missing build is marked skipped. A failure to collect or write the report exits nonzero. Individual checks and `pnpm verify` keep their own exit codes.
 
 The report covers the checks in `//#health:tasks` and its nested groups in [turbo.json](turbo.json). Turbo shares one source scan across unused CSS, large files and TODOs. Rerun a flagged command for details. The existing `pnpm check:health` alias also works.
 
@@ -130,23 +130,22 @@ The report covers the checks in `//#health:tasks` and its nested groups in [turb
 
 ## Architecture
 
-Next.js App Router and React run in a pnpm/Turborepo workspace. The app uses TypeScript, Biome and Tailwind CSS. External dependency versions live in [pnpm-workspace.yaml](pnpm-workspace.yaml); internal dependencies use `workspace:*`.
+Next.js App Router and React run in a pnpm/Turborepo workspace. The app uses TypeScript, Biome and Tailwind CSS. External dependency versions live in [pnpm-workspace.yaml](pnpm-workspace.yaml). Internal packages use `@internal/*` and local dependencies use `workspace:*`.
+
+Use [`@mydevstudio/ui`](shared/ui/README.md) for shared components and styles, [`@mydevstudio/services`](shared/services/README.md) for auth, billing, caching, rate limits and notifications, and [`@mydevstudio/dev-tools`](shared/dev-tools/README.md) for repository commands. All three packages remain private. Run `pnpm test:publish` to test the archives locally.
 
 | Location | Responsibility |
 | --- | --- |
 | `apps/my-dev-studio` | Portfolio routes, server adapters, metadata, and composition |
 | `apps/storybook-app` | Storybook for shared UI |
-| `packages/config` | Profile types, portfolio themes, section metadata, and page copy |
-| `packages/i18n` | English and Turkish message catalogs and locale helpers |
+| `packages/config` | Environment validation, profile types, portfolio themes, section metadata, and page copy |
+| `packages/config/src/i18n` | English and Turkish message catalogs and locale helpers |
 | `packages/lib` | Shared database access, repositories, validation, and Fitness persistence |
-| `packages/auth` | Shared sign-in helpers |
-| `packages/ui` | Controls, sections, layout, theme tokens, and global CSS |
+| `shared/services` | Authentication, billing, Redis cache, fixed-window rate limiting and notifications |
+| `shared/ui` | Controls, sections, layout, theme tokens, and global CSS |
 | `packages/runtime` | Browser hooks and client stores, including appearance preferences |
-| `packages/billing` | Stripe billing adapters, entitlements and premium access |
-| `@shared/lib/services/calendar` | Google Calendar integration |
+| `@internal/lib/services/calendar` | Google Calendar integration |
 | `packages/trello` | Trello board UI and client |
-| `packages/notifications` | Web push delivery helpers |
-| `packages/env` | Shared environment schema and validation |
 | `packages/assistant` | Studio, portfolio, and fitness assistant compositions, plus CV PDFs |
 | `packages/utils` | Logging and generic utilities |
 | `apps/my-dev-studio/supabase` | App-owned configuration and migration history |
@@ -184,10 +183,10 @@ See [docs/README.md](docs/README.md) for the full index, including [guided setup
 
 | Guide | Read it for |
 | --- | --- |
-| [UI](packages/ui/README.md) | Installation, theme setup, labels and routes |
+| [UI](shared/ui/README.md) | Installation, theme setup, labels and routes |
 | [PageForge](packages/pageforge/README.md) | [Page layouts](packages/pageforge/README.md#arrange-sections-in-page-builder), [full-width heroes](packages/pageforge/README.md#build-a-full-width-hero), [Section Builder and the family inventory](packages/pageforge/README.md#section-builder-reference) |
 | [Shared packages](docs/reference/shared-packages.md) | App integration and authentication |
-| [Tailwind](packages/ui/docs/styling.md) | Shared CSS pipeline and theme tokens |
+| [Tailwind](shared/ui/docs/styling.md) | Shared CSS pipeline and theme tokens |
 | [Portfolio table RLS review](docs/reference/portfolio-table-rls-review.md) | Historical security findings to revalidate |
 
 ## CV generation

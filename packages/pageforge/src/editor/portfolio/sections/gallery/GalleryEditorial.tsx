@@ -1,6 +1,6 @@
 import "./gallery-editorial.css";
 
-import { Media } from "@shared/ui/media";
+import { Media } from "@mydevstudio/ui/media";
 
 import { isWebLink } from "../../is-web-link";
 import { isSectionImage } from "../content/section-image";

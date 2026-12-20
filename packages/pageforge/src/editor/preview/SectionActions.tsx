@@ -1,9 +1,9 @@
-import type { PageForgeSectionDraft, PageForgeSectionNode } from "@shared/types/page";
-import { ActionGroup } from "@shared/ui/action-group";
-import { Button } from "@shared/ui/button";
-import { QuickLinkItem, QuickLinks } from "@shared/ui/quick-links";
-import { SectionFooter } from "@shared/ui/section-footer";
-import { SectionHeading } from "@shared/ui/section-heading";
+import type { PageForgeSectionDraft, PageForgeSectionNode } from "@internal/types/page";
+import { ActionGroup } from "@mydevstudio/ui/action-group";
+import { Button } from "@mydevstudio/ui/button";
+import { QuickLinkItem, QuickLinks } from "@mydevstudio/ui/quick-links";
+import { SectionFooter } from "@mydevstudio/ui/section-footer";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 type Body = PageForgeSectionDraft["document"];
 type Region = NonNullable<Body["header"]>;

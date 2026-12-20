@@ -10,9 +10,9 @@ vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }
 vi.mock("@/features/pageforge/portfolios/google-import/get-google-profile", () => ({
   googleProfileClientId: mocks.clientId,
 }));
-vi.mock("@shared/lib/services/google-profile", () => ({ readGoogleProfile: mocks.read }));
+vi.mock("@internal/lib/services/google-profile", () => ({ readGoogleProfile: mocks.read }));
 
-import { ProfileAccessError } from "@shared/lib/services/profile";
+import { ProfileAccessError } from "@internal/lib/services/profile";
 
 import { googleProfileSetup, importGoogleProfile } from "./google-profile";
 

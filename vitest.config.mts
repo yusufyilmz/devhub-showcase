@@ -6,7 +6,7 @@ import { defineConfig, mergeConfig } from "vitest/config";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 
-import { baseConfig } from "./tools/test/vitest/base";
+import { baseConfig } from "./packages/test/vitest/base";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -34,7 +34,7 @@ export default mergeConfig(
       projects: [
         "apps/*/vitest.config.mts",
         "packages/*/vitest.config.mts",
-        "tools/*/vitest.config.mts",
+        "shared/*/vitest.config.mts",
 
         // Real Chromium browser tests for Storybook.
         {

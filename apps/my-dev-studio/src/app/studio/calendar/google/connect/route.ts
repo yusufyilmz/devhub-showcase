@@ -1,8 +1,8 @@
 import { createHash, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 
-import { sameOrigin } from "@shared/auth";
-import { googleAuthorizationUrl } from "@shared/lib/services/calendar";
+import { googleAuthorizationUrl } from "@internal/lib/services/calendar";
+import { sameOrigin } from "@mydevstudio/services/auth";
 
 import { calendarJson, calendarSession } from "@/features/calendar/get-access";
 import {

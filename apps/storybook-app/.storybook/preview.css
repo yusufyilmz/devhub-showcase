@@ -1,9 +1,9 @@
-@import "@shared/ui/foundation.css";
-@import "@shared/pageforge/portfolio/styles.css";
+@import "@mydevstudio/ui/foundation.css";
+@import "@internal/pageforge/portfolio/styles.css";
 @import "./fonts.css";
 
 /* Vitest resolves imported CSS from the repo root. Scan the component sources explicitly. */
-@source "../../../packages/ui/src";
+@source "../../../shared/ui/src";
 @source "../../../packages/pageforge/src";
 @source "../../../packages/assistant/src";
 @source "../../../packages/trello/src";
@@ -11,5 +11,4 @@
 @source "./decorators";
 @source "../src/guide";
 @source "../src/stories";
-@source "../../../packages/billing/src";
 @source "../../my-dev-studio/src";

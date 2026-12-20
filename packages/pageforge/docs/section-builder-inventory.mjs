@@ -11,7 +11,7 @@ const base = "a33ccfe5437571806ff13a9ce8904a226191031d";
 const review = "d940422f0ab7485ef046df422ce9f1a57ee58cb9";
 const final = "6131d196ee6b4f9bb6c83f30af8e6264f97c07bd";
 const merge = "a14674ad32a9bea4099e0fffcc88d6e2b7b5003d";
-const root = "packages/ui/src/sections/";
+const root = "shared/ui/src/sections/";
 const portfolio = "packages/pageforge/src/editor/portfolio/";
 const read = (file) => readFileSync(file, "utf8");
 const git = (...args) =>
@@ -142,12 +142,12 @@ for (const line of git(
   if (line.startsWith("# 03.")) owner = line.slice(2);
   if (line.startsWith("### ")) name = line.slice(4);
   if (line.startsWith("[Figma family]")) {
-    const [, id, dir] = line.match(/node-id=([\d-]+).*?(packages\/ui\/src\/sections\/[^@]+\/)/);
+    const [, id, dir] = line.match(/node-id=([\d-]+).*?(shared\/ui\/src\/sections\/[^@]+\/)/);
     families.push({ dir, id, masters: [], name, owner });
   }
   if (!line.startsWith("| ")) continue;
   const [, label, id, file] = line.match(
-    /^\| \[(.*?)\].*?node-id=([\d-]+).*?\((?:\.\.\/)+(packages\/ui\/src\/sections\/[^)]+\.figma\.ts)\)/,
+    /^\| \[(.*?)\].*?node-id=([\d-]+).*?\((?:\.\.\/)+(shared\/ui\/src\/sections\/[^)]+\.figma\.ts)\)/,
   );
   const { url, source, component } = headers.get(file);
   ok(url.endsWith(`node-id=${id}`) && source.startsWith(families.at(-1).dir), file);
@@ -470,10 +470,10 @@ for (const row of sources) {
 }
 strictEqual(sources.filter((s) => s.class === "support").length, 6);
 const recipeGroups = {
-  "authored sample": "@shared/pageforge/sections",
-  "authored starter": "@shared/pageforge/sections",
-  "portfolio renderer": "@shared/pageforge/portfolio/ui",
-  "retained source": "@shared/pageforge/portfolio/section-catalog",
+  "authored sample": "@internal/pageforge/sections",
+  "authored starter": "@internal/pageforge/sections",
+  "portfolio renderer": "@internal/pageforge/portfolio/ui",
+  "retained source": "@internal/pageforge/portfolio/section-catalog",
 };
 for (const family of families) {
   const members = sources.filter((s) => s.family === family.id);
@@ -597,7 +597,7 @@ const examples = [
   ["Sections / Services / Index", "Service index"],
   ["Sections / Services / Package", "Service packages"],
 ];
-const manifest = JSON.parse(read("packages/ui/package.json"));
+const manifest = JSON.parse(read("shared/ui/package.json"));
 for (const line of read("packages/pageforge/docs/section-library-additions.tsv")
   .trimEnd()
   .split("\n")
@@ -608,7 +608,7 @@ for (const line of read("packages/pageforge/docs/section-library-additions.tsv")
   const example = examples.find(([prefix]) => name.startsWith(prefix))?.[1];
   const subpath = structure[name];
   const source = subpath
-    ? posix.join("packages/ui", manifest.exports[`./${subpath}`])
+    ? posix.join("shared/ui", manifest.exports[`./${subpath}`])
     : ["_Section content", "SectionFrame"].includes(name)
       ? support["section-content-frame.tsx"]
       : undefined;

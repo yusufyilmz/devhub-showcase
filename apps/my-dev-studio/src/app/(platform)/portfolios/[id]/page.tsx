@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import { cvPath } from "@shared/types";
+import { cvPath } from "@internal/types";
 
 import { getPublicProfile } from "@/features/pageforge/portfolios/public/get-profile";
 

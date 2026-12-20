@@ -2,12 +2,12 @@
 
 import { useId, useLayoutEffect, useRef, useState } from "react";
 
-import { useMessages } from "@shared/i18n/react";
-import type { PageForgeSectionDraft } from "@shared/types/page";
-import { AssistantProposal } from "@shared/ui/assistant-proposal";
-import { Button } from "@shared/ui/button";
-import { Label } from "@shared/ui/label";
-import { Textarea } from "@shared/ui/textarea";
+import { useMessages } from "@internal/config/i18n/react";
+import type { PageForgeSectionDraft } from "@internal/types/page";
+import { AssistantProposal } from "@mydevstudio/ui/assistant-proposal";
+import { Button } from "@mydevstudio/ui/button";
+import { Label } from "@mydevstudio/ui/label";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import { applySectionCommands } from "../../sections/commands";
 

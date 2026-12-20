@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { instantiatePageForgeTemplate } from "@shared/pageforge/templates";
-import { pageForgePageReaderSchema } from "@shared/types";
+import { instantiatePageForgeTemplate } from "@internal/pageforge/templates";
+import { pageForgePageReaderSchema } from "@internal/types";
 
 import { generatePublicSiteMetadata, hasPublicSite } from "./PublicSitePage";
 import { getPublicPageForgePresentation, getPublicRelease } from "./public-release";
 
 const { collection, read } = vi.hoisted(() => ({ collection: vi.fn(), read: vi.fn() }));
-vi.mock("@shared/lib/services/pageforge-releases", () => ({ readPageForgeRelease: read }));
+vi.mock("@internal/lib/services/pageforge-releases", () => ({ readPageForgeRelease: read }));
 vi.mock("./public-collection", () => ({ getPublicCollection: collection }));
 vi.mock("../access/builder-access", () => ({ isPageForgeEnabled: () => true }));
 vi.mock("next/navigation", () => ({

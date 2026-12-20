@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { createContext, useContext } from "react";
 
-import type { SavedSectionTemplate, SectionLibraryResult } from "@shared/types";
+import type { SavedSectionTemplate, SectionLibraryResult } from "@internal/types";
 
 /** Server-backed section library operations supplied by the app; the editor never calls URLs itself. */
 export type SectionLibrary = {

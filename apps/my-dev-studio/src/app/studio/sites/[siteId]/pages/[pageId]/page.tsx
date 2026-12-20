@@ -1,6 +1,6 @@
-import { premiumAiConfigured } from "@shared/billing/server";
-import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 
+import { premiumAiConfigured } from "@/features/billing/server";
 import { DesignBuilder } from "@/features/pageforge/page-builder/DesignBuilder";
 import { DraftUnavailable } from "@/features/pageforge/page-builder/DraftUnavailable";
 import { PageBuilder } from "@/features/pageforge/page-builder/PageBuilder";

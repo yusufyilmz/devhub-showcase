@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@shared/types";
+import { profile } from "@internal/types";
+import { runPremiumOperation } from "@mydevstudio/services/billing";
 
 const mocks = vi.hoisted(() => ({
   answer: vi.fn(),
@@ -12,32 +13,25 @@ const mocks = vi.hoisted(() => ({
   reserve: vi.fn(),
   status: "active",
 }));
-vi.mock("@shared/lib/services/rate-limits", () => ({ allowPortfolioChat: mocks.rate }));
+vi.mock("@internal/lib/services/rate-limits", () => ({ allowPortfolioChat: mocks.rate }));
 vi.mock("./portfolio-chat-model", () => ({
   PortfolioChatModel: class {
     answer = mocks.answer;
   },
 }));
-vi.mock("@shared/lib/services/published-profile", () => ({
+vi.mock("@internal/lib/services/published-profile", () => ({
   readPublicProfileByUsername: mocks.read,
 }));
-vi.mock("@shared/billing/server", async () => {
-  const { runPremiumOperation } = await import("@shared/billing");
-  return {
-    premiumChatAccount: async () =>
-      mocks.enabled && mocks.status === "active" ? mocks.owner : null,
-    runBilledOperation: (
-      input: Parameters<typeof runPremiumOperation>[1],
-      operation: () => Promise<unknown>,
-    ) => runPremiumOperation({ finish: mocks.finish, reserve: mocks.reserve }, input, operation),
-  };
-});
 
 import { createPremiumPortfolioChat } from "./premium-portfolio-chat";
 
 const { premiumChatAvailable, answerPremiumChat } = createPremiumPortfolioChat({
   configured: () =>
     Boolean(process.env.OPENAI_API_KEY && process.env.REDIS_URL && process.env.REDIS_TOKEN),
+  premiumChatAccount: async () => (mocks.enabled && mocks.status === "active" ? mocks.owner : null),
+  runBilledOperation: (input, operation) =>
+    runPremiumOperation({ finish: mocks.finish, reserve: mocks.reserve }, input, operation),
+  visitorAddress: async () => "192.0.2.1",
 });
 
 const input = {
@@ -70,6 +64,7 @@ describe("PremiumChat", () => {
     expect((await answerPremiumChat(input, new AbortController().signal)).answer).toBe(
       "Published skills",
     );
+    expect(mocks.rate).toHaveBeenCalledWith("22222222-2222-4222-8222-222222222222", "192.0.2.1");
     expect(mocks.reserve).toHaveBeenCalledWith(
       mocks.owner,
       "22222222-2222-4222-8222-222222222222",
@@ -139,4 +134,4 @@ describe("PremiumChat", () => {
 });
 
 // Keep per-test configuration mutable; production schemas are validated separately.
-vi.mock("@shared/env", () => ({ env: process.env }));
+vi.mock("@internal/config/env", () => ({ env: process.env }));

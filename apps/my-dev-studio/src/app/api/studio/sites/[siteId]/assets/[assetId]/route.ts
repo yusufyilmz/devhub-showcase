@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { AuthAccessError } from "@shared/auth";
-import { getPageForgeReleases } from "@shared/lib/services/pageforge-releases";
-import { pageForgeIdSchema } from "@shared/types";
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
+import { pageForgeIdSchema } from "@internal/types";
+import { AuthAccessError } from "@mydevstudio/services/auth";
 
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import { pageForgeImageResponse } from "@/features/pageforge/media/image-rendition";

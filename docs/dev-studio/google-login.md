@@ -72,7 +72,7 @@ The MyDevStudio login page can show **Continue as local test user** when the app
    LOCAL_TEST_PASSWORD=<test user's password>
    ```
 
-4. Restart the Next.js development server, navigate to `http://localhost:3001/login`, and select **Continue as local test user**. It opens the normal studio with a disposable local user's workspace.
+4. Restart with `pnpm dev:studio` to bind to `127.0.0.1`, navigate to `http://localhost:3001/login`, and select **Continue as local test user**. It opens the normal studio with a disposable local user's workspace.
 5. Sign out normally when finished. Disable the shortcut by changing `LOCAL_TEST_LOGIN=false` or stopping the local Supabase stack.
 
-The shortcut is unavailable in production/test builds, when Supabase points to a hosted or non-loopback URL, or when the request is not from an exact same-origin loopback HTTP origin. It has no service-role dependency. Never add these credentials to Vercel, commit them, or copy a real user's credentials into this local-only setup. If you want to test the full real OAuth flow, continue using **Continue with Google**.
+Never expose or forward the development port when the shortcut is enabled. The origin check protects browser requests. The loopback listener restricts network access. The shortcut is unavailable in production/test builds, when Supabase points to a hosted or non-loopback URL, or when the request is not from an exact same-origin loopback HTTP origin. It has no service-role dependency. Never add these credentials to Vercel, commit them, or copy a real user's credentials into this local-only setup. If you want to test the full real OAuth flow, continue using **Continue with Google**.

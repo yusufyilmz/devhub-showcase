@@ -1,9 +1,9 @@
 import "./home.css";
 
-import { getMessages } from "@shared/i18n";
-import { Background } from "@shared/ui/background";
-import { Button } from "@shared/ui/button";
-import { Section } from "@shared/ui/section";
+import { getMessages } from "@internal/config/i18n";
+import { Background } from "@mydevstudio/ui/background";
+import { Button } from "@mydevstudio/ui/button";
+import { Section } from "@mydevstudio/ui/section";
 
 import type { HomeActionProps } from "./types";
 

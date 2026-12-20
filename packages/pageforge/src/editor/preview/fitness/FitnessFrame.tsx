@@ -1,9 +1,9 @@
 "use client";
 import { type ReactNode, useId } from "react";
 
-import { Checkbox } from "@shared/ui/checkbox";
-import { Section } from "@shared/ui/section";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Section } from "@mydevstudio/ui/section";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 // The private app supplies authorized view data and verifies every write.
 // No fitness records or actions are part of the site document.

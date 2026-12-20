@@ -2,9 +2,9 @@ import "./timeline-section.css";
 
 import { cn } from "cn";
 
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
-import { Timeline } from "@shared/ui/timeline";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
+import { Timeline } from "@mydevstudio/ui/timeline";
 
 import { ItemCollections } from "../content/ItemCollections";
 import { ItemContent } from "../content/ItemContent";

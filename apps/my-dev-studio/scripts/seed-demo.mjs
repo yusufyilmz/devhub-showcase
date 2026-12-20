@@ -3,8 +3,8 @@ import { parseArgs } from "node:util";
 
 import { createClient } from "@supabase/supabase-js";
 
-import { env } from "@shared/env";
-import demoProfile from "@shared/types/profile/demo.json" with { type: "json" };
+import { env } from "@internal/config/env";
+import demoProfile from "@internal/types/profile/demo.json" with { type: "json" };
 
 export function assertEmptyDemoAccount(user, row, entitlement) {
   if (

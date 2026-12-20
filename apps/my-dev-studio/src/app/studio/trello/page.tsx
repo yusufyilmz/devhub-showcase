@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { format, formatDate, getMessages } from "@shared/i18n";
-import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
-import { TrelloBoardDirectory } from "@shared/trello/pages";
-import { TrelloService } from "@shared/trello/service";
-import { Button } from "@shared/ui/button";
-import { Skeleton } from "@shared/ui/skeleton";
-import { Toast } from "@shared/ui/toast";
+import { format, formatDate, getMessages } from "@internal/config/i18n";
+import { requirePortfolioAdmin } from "@internal/lib/services/managed-portfolios";
+import { TrelloBoardDirectory } from "@internal/trello/pages";
+import { TrelloService } from "@internal/trello/service";
+import { Button } from "@mydevstudio/ui/button";
+import { Skeleton } from "@mydevstudio/ui/skeleton";
+import { Toast } from "@mydevstudio/ui/toast";
 
 import { trelloConfig } from "@/features/boards/get-config";
 import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";

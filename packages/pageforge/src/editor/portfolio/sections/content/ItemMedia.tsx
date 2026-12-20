@@ -2,8 +2,8 @@
 
 import { useContext } from "react";
 
-import { getPortfolioCopy, getSocialWork } from "@shared/types";
-import { Media } from "@shared/ui/media";
+import { getPortfolioCopy, getSocialWork } from "@internal/types";
+import { Media } from "@mydevstudio/ui/media";
 
 import { isWebLink } from "../../is-web-link";
 import { presenterStyles } from "../styles";

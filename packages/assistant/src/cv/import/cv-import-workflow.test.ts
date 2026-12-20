@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 
 import { z } from "zod";
 
-import { MAX_CV_BYTES, validateCvFile } from "@shared/lib/services/cv-file";
-import { applyCvDraft, createCvDraft, cvReviewNotes } from "@shared/lib/services/cv-import";
-import { extractedCv } from "@shared/test/fixtures/cv-import-fixture";
-import { profile, validateProfile } from "@shared/types";
-import { cvExtractionSchema } from "@shared/types/cv";
+import { MAX_CV_BYTES, validateCvFile } from "@internal/lib/services/cv-file";
+import { applyCvDraft, createCvDraft, cvReviewNotes } from "@internal/lib/services/cv-import";
+import { extractedCv } from "@internal/test/fixtures/cv-import-fixture";
+import { profile, validateProfile } from "@internal/types";
+import { cvExtractionSchema } from "@internal/types/cv";
 
 import { CvImportModel } from "./cv-import-model";
 

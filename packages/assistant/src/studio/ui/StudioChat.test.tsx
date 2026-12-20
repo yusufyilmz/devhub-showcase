@@ -2,9 +2,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { LocaleProvider } from "@shared/i18n/react";
-import type { AssistantActions } from "@shared/runtime/studio";
-import { profile, validateProfile } from "@shared/types";
+import { LocaleProvider } from "@internal/config/i18n/react";
+import type { AssistantActions } from "@internal/runtime/studio";
+import { profile, validateProfile } from "@internal/types";
 
 import { StudioChat } from "./StudioChat";
 

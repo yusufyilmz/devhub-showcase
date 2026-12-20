@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@shared/types";
+import { profile } from "@internal/types";
 
 import { GuidedOnboarding, SetupNavigation } from "./GuidedOnboarding";
 import { ProfileFields } from "./ProfileFields";

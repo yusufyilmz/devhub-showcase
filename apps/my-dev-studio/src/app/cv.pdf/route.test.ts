@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createCvDefinition, renderCv } from "@shared/assistant/cv";
-import { profile } from "@shared/types";
+import { createCvDefinition, renderCv } from "@internal/assistant/cv";
+import { profile } from "@internal/types";
 
 const template = readFileSync(
   new URL("../../../../../packages/assistant/templates/cv.json.hbs", import.meta.url),

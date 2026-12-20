@@ -1,4 +1,4 @@
-import type { PortfolioProfile } from "@shared/types";
+import type { PortfolioProfile } from "@internal/types";
 
 export function cvEvidence(profile: PortfolioProfile) {
   const summary = profile.summary.slice(0, 900);

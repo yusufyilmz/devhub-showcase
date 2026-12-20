@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 
-import { pageForgeHandleSchema } from "@shared/types";
+import { pageForgeHandleSchema } from "@internal/types";
 
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import { applyPageForgeProposal } from "@/features/pageforge/assistant/assistant";

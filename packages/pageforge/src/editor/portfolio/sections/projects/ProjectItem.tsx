@@ -1,8 +1,8 @@
 import Link from "next/link";
 
-import { getPortfolioCopy } from "@shared/types";
-import { Media as WorkMedia } from "@shared/ui/media";
-import { RevealCard } from "@shared/ui/reveal-card";
+import { getPortfolioCopy } from "@internal/types";
+import { Media as WorkMedia } from "@mydevstudio/ui/media";
+import { RevealCard } from "@mydevstudio/ui/reveal-card";
 
 import { SkillItem } from "../skills/SkillItem";
 import { projectItemStyles } from "./styles";

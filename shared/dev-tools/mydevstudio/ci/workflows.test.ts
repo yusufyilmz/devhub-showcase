@@ -1,0 +1,123 @@
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { parse } from "yaml";
+
+import { repoRoot } from "../../shared/repository.ts";
+import { deploymentSelection } from "./changes.ts";
+
+function yaml(path: string) {
+  return parse(readFileSync(join(repoRoot, path), "utf8"));
+}
+
+describe("GitHub workflows", () => {
+  it("keeps the package dry run paused without publishing or using credentials", () => {
+    const workflow = yaml(".github/workflows/publish.yml");
+    expect(workflow.permissions).toEqual({ contents: "read" });
+    expect(Object.keys(workflow.on)).toEqual(["push"]);
+    expect(workflow.on.push.branches).toEqual(["master"]);
+    expect(workflow.on.push.paths).toContain("shared/**");
+    const job = workflow.jobs.packages;
+    expect(job.if).toBe(false);
+    expect(job.steps).toContainEqual(
+      expect.objectContaining({
+        name: expect.stringMatching(/dry run/i),
+        run: "pnpm test:publish",
+      }),
+    );
+    expect(job.steps[0].with["persist-credentials"]).toBe(false);
+    const actions = JSON.stringify(workflow.jobs).replaceAll('"pnpm test:publish"', '""');
+    expect(actions).not.toMatch(/\bpublish\b/);
+    expect(JSON.stringify(workflow)).not.toMatch(/secrets\.|id-token|NPM_TOKEN/);
+  });
+
+  it("builds production and Storybook together and requires both builds and unit tests", () => {
+    const { jobs } = yaml(".github/workflows/ci.yml");
+    expect(jobs.build.steps).toContainEqual(expect.objectContaining({ run: "pnpm build:verify" }));
+    expect(jobs.storybook).toBeUndefined();
+    expect(jobs.verify.needs).toEqual(["unit", "build"]);
+    const gate = jobs.verify.steps[0];
+    expect(gate.env).toEqual({
+      BUILD_RESULT: expect.stringContaining("needs.build.result"),
+      UNIT_RESULT: expect.stringContaining("needs.unit.result"),
+    });
+    const verify = (unit: string, build: string) =>
+      spawnSync("bash", ["-e", "-c", gate.run], {
+        env: { ...process.env, BUILD_RESULT: build, UNIT_RESULT: unit },
+      }).status;
+    expect(verify("success", "success")).toBe(0);
+    expect(verify("failure", "success")).toBe(1);
+    expect(verify("success", "failure")).toBe(1);
+  });
+
+  it("reports both advisory checks in one commit-linked comment and keeps secret scanning strict", () => {
+    const { jobs, permissions } = yaml(".github/workflows/pr-health.yml");
+    expect(permissions).toEqual({ contents: "read" });
+    expect(jobs.checks.if).toContain("!github.event.pull_request.draft");
+    expect(jobs.checks["continue-on-error"]).toBe(true);
+    for (const [id, run] of [
+      ["health", 'pnpm check:health --pr --github-output "$GITHUB_OUTPUT"'],
+      ["audit", 'pnpm quality:audit --pr --github-output "$GITHUB_OUTPUT"'],
+    ] as const) {
+      expect(jobs.checks.steps).toContainEqual(
+        expect.objectContaining({ "continue-on-error": true, id, run }),
+      );
+      expect(jobs.checks.outputs[id]).toContain(`steps.${id}.outputs.summary`);
+      expect(jobs.comment.env.REPORT).toContain(`needs.checks.outputs.${id} || 'Incomplete`);
+    }
+    expect(jobs.comment["continue-on-error"]).toBe(true);
+    expect(jobs.comment.env.REPORT).toContain("github.event.pull_request.head.sha");
+    expect(jobs.comment.steps).toContainEqual(
+      expect.objectContaining({
+        uses: "./.github/actions/pr-comment",
+        with: { body: expect.stringContaining("env.REPORT"), id: "pr-quality" },
+      }),
+    );
+    const { secrets } = yaml(".github/workflows/ci.yml").jobs;
+    expect(secrets["continue-on-error"]).toBeFalsy();
+    expect(secrets.steps).toContainEqual(
+      expect.objectContaining({ uses: expect.stringMatching(/^gitleaks\//) }),
+    );
+  });
+
+  it("offers only manual deployments that have a deploy job", () => {
+    const { on, jobs } = yaml(".github/workflows/ci.yml");
+    for (const application of on.workflow_dispatch.inputs.application.options) {
+      const selected = deploymentSelection(
+        "workflow_dispatch",
+        { inputs: { application } },
+        "",
+        ".",
+      );
+      const targets = Object.entries(selected).filter(([, value]) => value === true);
+      expect(targets.length).toBeGreaterThan(0);
+      for (const [target] of targets) expect(jobs[`deploy-${target}`]).toBeDefined();
+    }
+  });
+
+  it("uses the workspace Playwright version for visual tests", () => {
+    const version = yaml("pnpm-workspace.yaml").catalog["@playwright/test"];
+    const { visual } = yaml(".github/workflows/e2e.yml").jobs;
+    expect(visual.container.image).toBe(`mcr.microsoft.com/playwright:v${version}-noble`);
+  });
+
+  it("passes weekly checks only when every required step succeeded", () => {
+    const { steps } = yaml(".github/workflows/weekly.yml").jobs.analysis;
+    const gate = steps.find((step: { id?: string }) => step.id === "findings");
+    const active = new Set(steps.map((step: { id?: string }) => step.id));
+    const env: Record<string, string> = {};
+    for (const [name, expression] of Object.entries<string>(gate.env)) {
+      const id = /steps\.(\w+)\.outcome/.exec(expression)?.[1];
+      env[name] = id && active.has(id) ? "success" : "";
+    }
+    const run = (outcomes: Record<string, string>) =>
+      spawnSync("bash", ["-eo", "pipefail", "-c", gate.run], {
+        env: { ...process.env, GITHUB_OUTPUT: "/dev/null", ...outcomes },
+      }).status;
+    expect(run(env)).toBe(0);
+    expect(run({ ...env, COVERAGE: "failure" })).toBe(1);
+  });
+});

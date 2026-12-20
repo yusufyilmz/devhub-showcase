@@ -1,5 +1,5 @@
 "use client";
-import type { Workspace } from "@shared/types";
+import type { Workspace } from "@internal/types";
 
 import { fitnessGuide } from "../fitness-guide";
 import { GuidedCompanion } from "./GuidedCompanion";

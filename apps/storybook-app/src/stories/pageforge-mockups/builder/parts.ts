@@ -1,5 +1,5 @@
-import type { DraftHistory, SectionCommand } from "@shared/pageforge/sections";
-import type { PageForgeSectionNode } from "@shared/types/page";
+import type { DraftHistory, SectionCommand } from "@internal/pageforge/sections";
+import type { PageForgeSectionNode } from "@internal/types/page";
 
 import type { Sheet } from "./fixtures";
 

@@ -2,7 +2,7 @@ import css from "./pageBuilder.module.css";
 
 import { useState } from "react";
 
-import { Button } from "@shared/ui/button";
+import { Button } from "@mydevstudio/ui/button";
 import {
   ArrowDown,
   ArrowLeft,
@@ -28,10 +28,10 @@ import {
   Trash2,
   Type,
   UserRound,
-} from "@shared/ui/icons";
-import { Link } from "@shared/ui/link";
-import { Switch } from "@shared/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shared/ui/tabs";
+} from "@mydevstudio/ui/icons";
+import { Link } from "@mydevstudio/ui/link";
+import { Switch } from "@mydevstudio/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mydevstudio/ui/tabs";
 
 import { readAppearance, setSectionAppearance, spaceFor, spacingOptions } from "./appearance";
 import { Choices } from "./Choices";

@@ -6,6 +6,15 @@ const nextConfig = {
     serverActions: { bodySizeLimit: "4mb" },
     useTypeScriptCli: true,
   },
+  async headers() {
+    if (process.env.NODE_ENV !== "production") return [];
+    return [
+      {
+        headers: [{ key: "Strict-Transport-Security", value: "max-age=31536000" }],
+        source: "/:path*",
+      },
+    ];
+  },
   reactStrictMode: true,
   async redirects() {
     return [
@@ -24,19 +33,16 @@ const nextConfig = {
   },
   serverExternalPackages: ["openai", "pino", "pdfmake", "sharp"],
   transpilePackages: [
-    "@shared/env",
-    "@shared/i18n",
-    "@shared/ui",
-    "@shared/auth",
-    "@shared/config",
-    "@shared/types",
-    "@shared/lib",
-    "@shared/pageforge",
-    "@shared/assistant",
-    "@shared/runtime",
-    "@shared/utils",
-    "@shared/billing",
-    "@shared/trello",
+    "@mydevstudio/ui",
+    "@mydevstudio/services",
+    "@internal/config",
+    "@internal/types",
+    "@internal/lib",
+    "@internal/pageforge",
+    "@internal/assistant",
+    "@internal/runtime",
+    "@internal/utils",
+    "@internal/trello",
   ],
   turbopack: {
     // Use the compiler entry without Handlebars' Node require.extensions hook.

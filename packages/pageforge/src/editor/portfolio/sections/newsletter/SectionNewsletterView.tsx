@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { getPortfolioCopy } from "@shared/types";
-import { Button } from "@shared/ui/button";
+import { getPortfolioCopy } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 
 import { isWebLink } from "../../is-web-link";
 import type { SpecialViewOptions } from "../types";

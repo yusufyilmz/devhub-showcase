@@ -1,7 +1,7 @@
 import "./newsletter-section.css";
 
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import type { SectionProps } from "../types";
 import { SectionNewsletterView } from "./SectionNewsletterView";

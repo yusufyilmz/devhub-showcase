@@ -4,12 +4,18 @@ import type { CSSProperties, FC } from "react";
 
 import { shallow } from "zustand/shallow";
 
-import { Avatar } from "@shared/ui/avatar";
-import { Button } from "@shared/ui/button";
-import { cn } from "@shared/ui/cn";
-import { Flex } from "@shared/ui/flex";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
-import { Typography } from "@shared/ui/typography";
+import { Avatar } from "@mydevstudio/ui/avatar";
+import { Button } from "@mydevstudio/ui/button";
+import { cn } from "@mydevstudio/ui/cn";
+import { Flex } from "@mydevstudio/ui/flex";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@mydevstudio/ui/select";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
 import type { TrelloBoard } from "../../types";

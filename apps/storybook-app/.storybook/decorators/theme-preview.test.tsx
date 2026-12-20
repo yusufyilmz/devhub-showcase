@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { Mail } from "@shared/ui/icons";
+import { Mail } from "@mydevstudio/ui/icons";
 
 import { ThemePreview } from "./theme-preview";
 

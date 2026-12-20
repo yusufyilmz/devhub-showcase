@@ -1,4 +1,4 @@
-import type { PortfolioProfile } from "@shared/types";
+import type { PortfolioProfile } from "@internal/types";
 
 export type SkillGroupOptions = {
   name: string;
@@ -13,7 +13,7 @@ export type SkillsEditorOptions = {
   onChange: (profile: PortfolioProfile) => void;
 };
 
-import type { PortfolioLanguage, Skill } from "@shared/types";
+import type { PortfolioLanguage, Skill } from "@internal/types";
 
 export interface SkillItemProps {
   experienceYear?: string;

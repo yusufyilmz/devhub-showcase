@@ -3,7 +3,7 @@ import shared from "./playground.module.css";
 
 import { useEffect, useState } from "react";
 
-import { Button } from "@shared/ui/button";
+import { Button } from "@mydevstudio/ui/button";
 import {
   ArrowLeft,
   Check,
@@ -14,14 +14,14 @@ import {
   Plus,
   Redo2,
   Undo2,
-} from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
-import { PreviewFrame } from "@shared/ui/preview-frame";
-import { PreviewToolbar } from "@shared/ui/preview-toolbar";
-import { Sidebar } from "@shared/ui/sidebar";
-import { ThemeScope } from "@shared/ui/theme-scope";
-import { Toolbar } from "@shared/ui/toolbar";
+} from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
+import { Popover, PopoverContent, PopoverTrigger } from "@mydevstudio/ui/popover";
+import { PreviewFrame } from "@mydevstudio/ui/preview-frame";
+import { PreviewToolbar } from "@mydevstudio/ui/preview-toolbar";
+import { Sidebar } from "@mydevstudio/ui/sidebar";
+import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+import { Toolbar } from "@mydevstudio/ui/toolbar";
 
 import { Choices } from "./Choices";
 import { FloatingTools, ToolPanel, toolGroups, usePanels } from "./FloatingTools";

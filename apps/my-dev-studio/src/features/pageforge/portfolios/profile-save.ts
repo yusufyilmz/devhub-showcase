@@ -4,15 +4,15 @@ import {
   managedPortfolioWorkspace,
   requirePortfolioAdmin,
   saveManaged,
-} from "@shared/lib/services/managed-portfolios";
+} from "@internal/lib/services/managed-portfolios";
 import {
   ProfileAccessError,
   ProfileConflictError,
   ProfileSetupError,
   ProfileUsernameError,
-} from "@shared/lib/services/profile";
-import { readPublicProfile } from "@shared/lib/services/published-profile";
-import type { ProfileSnapshot } from "@shared/types";
+} from "@internal/lib/services/profile";
+import { readPublicProfile } from "@internal/lib/services/published-profile";
+import type { ProfileSnapshot } from "@internal/types";
 
 import { requireWorkspace } from "@/features/auth/get-auth";
 

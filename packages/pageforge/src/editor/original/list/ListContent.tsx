@@ -37,11 +37,16 @@ import type {
   PageForgeListItem,
   PageForgeListSection,
   pageForgeSectionRegistry,
-} from "@shared/types";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@shared/ui/accordion";
-import { Badge } from "@shared/ui/badge";
-import { Button } from "@shared/ui/button";
-import { cn } from "@shared/ui/cn";
+} from "@internal/types";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@mydevstudio/ui/accordion";
+import { Badge } from "@mydevstudio/ui/badge";
+import { Button } from "@mydevstudio/ui/button";
+import { cn } from "@mydevstudio/ui/cn";
 
 type Icon = NonNullable<PageForgeListItem["icon"]>;
 

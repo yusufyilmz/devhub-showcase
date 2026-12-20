@@ -1,6 +1,6 @@
-import type { PageResources } from "@shared/types";
-import type { SupabaseDbClient } from "@shared/types/supabase";
-import type { Logger } from "@shared/utils/logger";
+import type { PageResources } from "@internal/types";
+import type { SupabaseDbClient } from "@internal/types/supabase";
+import type { Logger } from "@internal/utils/logger";
 
 import { EducationService } from "../../../repositories/pageforge/portfolio/education";
 import { ExperienceService } from "../../../repositories/pageforge/portfolio/experience";

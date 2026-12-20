@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { useMessages } from "@shared/i18n/react";
+import { useMessages } from "@internal/config/i18n/react";
 import type {
   PageForgeAsset,
   PageForgeCollectionProjection,
@@ -10,9 +10,9 @@ import type {
   PageForgeSectionDraft,
   PageForgeSectionNode,
   PageForgeSectionTheme,
-} from "@shared/types/page";
-import { pageForgeSectionBlocks, pageForgeSectionLimits } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
+} from "@internal/types/page";
+import { pageForgeSectionBlocks, pageForgeSectionLimits } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
 import {
   ChevronRight,
   Eye,
@@ -22,11 +22,11 @@ import {
   LayoutGrid,
   Trash2,
   Type,
-} from "@shared/ui/icons";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
-import { Switch } from "@shared/ui/switch";
-import { Textarea } from "@shared/ui/textarea";
+} from "@mydevstudio/ui/icons";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Switch } from "@mydevstudio/ui/switch";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import { type BlockTarget, canNest, insertBlock, locate } from "../../sections/block-layout";
 import { applySectionCommands } from "../../sections/commands";

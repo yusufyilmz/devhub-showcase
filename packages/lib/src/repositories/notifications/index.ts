@@ -2,15 +2,15 @@ import { randomUUID } from "node:crypto";
 
 import { sql } from "drizzle-orm";
 
-import type { NotificationMessage } from "@shared/notifications";
-import { notificationSchema } from "@shared/notifications";
+import type { NotificationMessage } from "@mydevstudio/services/notifications";
+import { notificationSchema } from "@mydevstudio/services/notifications";
 import {
   type DeliveryQueue,
   type PushDelivery,
   type StoredSubscription,
   subscriptionFingerprint,
   validatePushSubscription,
-} from "@shared/notifications/server";
+} from "@mydevstudio/services/notifications/server";
 
 import { database } from "../../db/client";
 

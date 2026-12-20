@@ -1,9 +1,9 @@
 import OpenAI from "openai";
 import { z } from "zod";
 
-import { env } from "@shared/env";
-import { CV_PROCESS_TIMEOUT_MS, type CvFile, CvImportError } from "@shared/lib/services/cv-file";
-import { cvExtractionSchema } from "@shared/types/cv";
+import { env } from "@internal/config/env";
+import { CV_PROCESS_TIMEOUT_MS, type CvFile, CvImportError } from "@internal/lib/services/cv-file";
+import { cvExtractionSchema } from "@internal/types/cv";
 
 import { AssistantService } from "../../generation/provider";
 

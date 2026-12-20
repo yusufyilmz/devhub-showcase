@@ -11,7 +11,7 @@ Commit, push, open, edit, mark ready or merge only what the request names. "Prep
 
 ## Prepare
 
-1. **Settle the scope.** Read `git status --short`, `git log --oneline origin/main..HEAD` and `git diff --stat origin/main...HEAD`. Work on a branch other than `main`. Other agents may share this checkout, so list uncommitted files you did not change and do not stage, format or stash them. Look for secrets, private content and debug code.
+1. **Settle the scope.** Read `git status --short`, `git log --oneline origin/main..HEAD` and `git diff --stat origin/main...HEAD`. Work on a branch other than `main`. Other agents may share this checkout, so list uncommitted files you did not change and do not stage, format or stash them. Look for secrets, private content and debug code. Read the full `git diff origin/main...HEAD`, then `git diff HEAD` and relevant untracked files. Check the actual patch against the requested scope before preparing the description.
 2. **Update the [manual testing section](../manual-feature-guide/SKILL.md)** of each new or changed feature.
 3. **Verify** with `pnpm verify:full` and the [gates](../../../AGENTS.md#verification-gates) for the change. `pnpm pr:new` runs `verify:full` itself. While `browser-studio` in [ci.yml](../../../.github/workflows/ci.yml) is `if: false`, no PR runs browser tests, so run the affected Playwright specs [locally](../../../docs/testing.md#focused-runs). If a check fails, see whether `origin/main` fails too. Fix what the branch broke and report the rest.
 4. **Write the description** from the [PR template](../../../.github/pull_request_template.md) in a file outside the repository. Delete its comments, example rows and unused sections.
@@ -32,7 +32,7 @@ Commit, push, open, edit, mark ready or merge only what the request names. "Prep
 
 ## Read CI
 
-Drafts run only lint, types and unit tests. Marking a PR ready starts the builds, the quality checks and **Verify**, so a green draft is not a verified PR.
+Check the current [CI](../../../.github/workflows/ci.yml) and [PR health](../../../.github/workflows/pr-health.yml) conditions. Repository visibility, event and draft status can skip jobs. Confirm actual results before claiming verification. Mark ready only on request.
 
 Use `gh pr checks <number>`, then `gh run view <run-id> --log-failed`. Reproduce a failure locally before changing code. Report skipped jobs as skipped.
 

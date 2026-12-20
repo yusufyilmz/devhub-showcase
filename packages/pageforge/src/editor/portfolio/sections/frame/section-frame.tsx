@@ -1,7 +1,7 @@
 import { isValidElement, type ReactNode } from "react";
 
-import { Background } from "@shared/ui/background";
-import { cn } from "@shared/ui/cn";
+import { Background } from "@mydevstudio/ui/background";
+import { cn } from "@mydevstudio/ui/cn";
 
 import type { SectionFrameProps } from "./types";
 

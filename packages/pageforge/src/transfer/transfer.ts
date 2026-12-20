@@ -8,7 +8,7 @@ import {
   pageForgeTransferDraftSchema,
   pageForgeTransferResourcesSchema,
   pageLimits,
-} from "@shared/types";
+} from "@internal/types";
 
 import { importPageForge, parseSectionFile } from "../portfolio/import-sections";
 import { transferDesign } from "./design";

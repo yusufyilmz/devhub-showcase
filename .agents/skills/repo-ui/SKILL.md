@@ -1,21 +1,23 @@
 ---
 name: repo-ui
-description: Use when building or reviewing MyDevStudio layouts or @shared/ui
+description: Use when building or reviewing MyDevStudio layouts or @mydevstudio/ui
   controls, themes, CSS, providers, sections and editors in the browser or Storybook.
 ---
 
 # MyDevStudio UI
 
-Find the closest composition with `pnpm --silent lookup Button --package @shared/ui --limit 1 --max-tokens 1000`. Replace `Button` with the target export. Confirm props and imports in the [manifest](../../../packages/ui/package.json) and source. Check the [source map](references/map.md) if ownership is unclear.
+Find the closest composition with `pnpm --silent lookup Button --package @mydevstudio/ui --limit 1 --max-tokens 1000`. Replace `Button` with the target export. Confirm props and imports in the [manifest](../../../shared/ui/package.json) and source. Check the [source map](references/map.md) if ownership is unclear.
 
 ## Build or change UI
 
-- Keep portable components in `packages/ui/src`. The app supplies data, navigation, routes and callbacks. Preserve props, variants and type exports. Use relative imports within UI and public subpaths elsewhere.
+Before visual edits, check the [approved design and affected states](../../../DESIGN.md#ui-review) and complete the [Storybook prerequisites](../../../AGENTS.md#storybook). For design decisions or Figma work, start with [Design Director](../design-director/SKILL.md). For a [design and code comparison](../design-director/workflows/design-code-review.md), check the requested edit scope before changing a component.
+
+- Keep portable components in `shared/ui/src`. The app supplies data, navigation, routes and callbacks. Preserve props, variants and type exports. Use relative imports within UI and public subpaths elsewhere.
 - Keep contracts in `types.ts`, reusable variants in `styles.ts` and CSS beside the component. Keep style modules independent of implementations. Centralize tokens and resets. Follow [product theming](../repo-product-direction/references/theming.md) and update [DESIGN.md](../../../DESIGN.md) for changed sizes, variants or paths.
 - For sections, follow the [section workflow](../repo-sections/SKILL.md) and [section system](../../../docs/dev-studio/section-system.md). Check [business rules](../repo-business/SKILL.md) for publication or ownership changes.
 - For new subpaths, update the family barrel and export map, regenerate and check catalogs, then run `pnpm check:exports`.
 
-Run lint, typecheck and affected Vitest tests for the owner. Follow the [verification gates](../../../AGENTS.md#verification-gates).
+Run lint, typecheck and affected Vitest tests for the owner. Follow the [verification gates](../../../AGENTS.md#verification-gates). For visual changes, exercise the affected stories and [review the rendered result](#review-in-the-browser) in light, dark and an alternate theme.
 
 ## Review in the browser
 

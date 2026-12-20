@@ -1,10 +1,10 @@
-import type { getPageForgeDrafts } from "@shared/lib/services/pageforge-drafts";
-import { pageEditor } from "@shared/pageforge/pages";
+import type { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
+import { pageEditor } from "@internal/pageforge/pages";
 import {
   type PageForgePageDraft,
   type PageForgePageScope,
   pageForgePageDraftSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import type { Change, Clarification, Intent } from "./companion-edit";
 

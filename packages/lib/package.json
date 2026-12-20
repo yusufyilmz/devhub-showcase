@@ -1,5 +1,5 @@
 {
-  "name": "@shared/lib",
+  "name": "@internal/lib",
   "version": "0.0.0",
   "private": true,
   "exports": {
@@ -46,7 +46,6 @@
     "./services/fitness-notifications": "./src/services/notifications/index.ts",
     "./services/fitness-reminders": "./src/services/notifications/reminders.ts",
     "./services/companion-progress": "./src/services/companion/index.ts",
-    "./services/rate-limiter": "./src/services/rate-limiter/index.ts",
     "./services/fitness": "./src/services/fitness/index.ts",
     "./services/workout-draft": "./src/services/fitness/workout-draft.ts",
     "./services/calendar": "./src/services/calendar/index.ts",
@@ -67,22 +66,23 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@shared/auth": "workspace:*",
-    "@shared/config": "workspace:*",
-    "@shared/env": "workspace:*",
-    "@shared/notifications": "workspace:*",
-    "@shared/pageforge": "workspace:*",
-    "@shared/types": "workspace:*",
-    "@shared/utils": "workspace:*",
+    "@internal/config": "workspace:*",
+    "@internal/pageforge": "workspace:*",
+    "@internal/types": "workspace:*",
+    "@internal/utils": "workspace:*",
+    "@mydevstudio/services": "workspace:*",
     "@supabase/supabase-js": "catalog:",
     "@upstash/redis": "catalog:",
     "drizzle-orm": "catalog:",
     "postgres": "catalog:",
+    "web-push": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@shared/typescript-config": "workspace:*",
+    "@mydevstudio/dev-tools": "workspace:*",
     "@types/node": "catalog:",
+    "@types/web-push": "catalog:",
+    "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

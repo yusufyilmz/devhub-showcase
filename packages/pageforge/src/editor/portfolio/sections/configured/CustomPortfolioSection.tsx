@@ -1,6 +1,6 @@
-import { getPortfolioCopy, getSocialWork } from "@shared/types";
-import { Masonry } from "@shared/ui/masonry";
-import { Media } from "@shared/ui/media";
+import { getPortfolioCopy, getSocialWork } from "@internal/types";
+import { Masonry } from "@mydevstudio/ui/masonry";
+import { Media } from "@mydevstudio/ui/media";
 
 import { isWebLink } from "../../is-web-link";
 import { PreviewEmbed } from "../content/PreviewEmbed";

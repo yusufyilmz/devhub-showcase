@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { chatStorage } from "@shared/runtime/storage";
+import { chatStorage } from "@internal/runtime/storage";
 
 import { PortfolioChat } from "./PortfolioChatDialog";
 

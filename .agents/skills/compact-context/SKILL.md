@@ -6,9 +6,9 @@ description: "Compact context in two modes: write a handoff summary when the use
   constraints, commands and behavior."
 ---
 
-# Compact
+# Compact context
 
-Pick the mode from the request. An optional focus after the request (for example `/compact keep the Figma node IDs`) decides what the summary keeps first. If the host provides native compaction, follow the requested mode and still apply the rules below.
+For a session summary, follow the requested focus, such as “keep the Figma node IDs”. Respect the host’s native compaction mode. For a request to shorten a skill, use Mode 2.
 
 ## Mode 1: Conversation handoff
 
@@ -41,7 +41,7 @@ Rules:
 Review one skill at a time.
 
 1. Measure the entry file before editing. Use the same encoding before and after (the lookup CLI uses `cl100k_base`). Label byte counts from `wc -c` as bytes.
-2. Capture triggers, required steps, constraints, verification and linked resources. Confirm commands, paths and exports against the checkout.
+2. Before shortening or merging, make a checklist for each original trigger. Include required steps, permissions, stop conditions, checks, helper scripts and specialist references. Confirm commands, paths and exports against the checkout.
 3. Keep the common workflow in `SKILL.md`. Link an existing owner for repeated instructions. Move specialized examples out only when a clear trigger tells the reader to open them. Keep invocation metadata and check incoming links before removing a reference.
-4. Compare the edited workflow with the original requirements and a representative task, including the references that task needs. Run `pnpm check:skills`.
-5. Report before/after sizes and what was consolidated.
+4. Repeat one representative task per original trigger from the new entry point. Follow the links the task requires. Account for each checklist item as retained, moved (link its new location) or obsolete (cite the evidence). Restore missing steps or unreachable guidance before removing the old route.
+5. Follow the [checks and behavior tests](../create-skill/workflows/create-and-evaluate.md#4-check). Report sizes, the checklist results and which cases ran.

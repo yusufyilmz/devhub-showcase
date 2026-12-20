@@ -2,13 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 
-import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
+import { requirePortfolioAdmin } from "@internal/lib/services/managed-portfolios";
 import {
   type BoardCreationState,
   parseBoardCreation,
   trelloBoardHref,
-} from "@shared/trello/board-creation";
-import { TrelloService } from "@shared/trello/service";
+} from "@internal/trello/board-creation";
+import { TrelloService } from "@internal/trello/service";
 
 import { trelloConfig } from "@/features/boards/get-config";
 

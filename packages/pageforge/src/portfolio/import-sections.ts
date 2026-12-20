@@ -8,7 +8,7 @@ import {
   type SectionTemplateFile,
   sectionTemplateFileSchema,
   sectionTypeFromPageForge,
-} from "@shared/types";
+} from "@internal/types";
 
 type RecordValue = Record<string, unknown>;
 const object = (value: unknown): RecordValue =>

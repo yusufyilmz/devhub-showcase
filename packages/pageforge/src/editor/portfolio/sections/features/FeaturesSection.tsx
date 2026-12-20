@@ -2,9 +2,9 @@ import "./features-section.css";
 
 import { Bookmark, Filter, Link } from "lucide-react";
 
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
-import { Separator } from "@shared/ui/separator";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
+import { Separator } from "@mydevstudio/ui/separator";
 
 import { ItemCollections } from "../content/ItemCollections";
 import { ItemContent } from "../content/ItemContent";

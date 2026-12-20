@@ -5,11 +5,11 @@ import type {
   PageForgeDevice,
   PageForgePageDraft,
   PageForgeSectionTheme,
-} from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { cn } from "@shared/ui/cn";
-import { Pencil } from "@shared/ui/icons";
-import { ThemeScope } from "@shared/ui/theme-scope";
+} from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { cn } from "@mydevstudio/ui/cn";
+import { Pencil } from "@mydevstudio/ui/icons";
+import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 import { renderPage, resolveBuilderTheme } from "../../pages";
 import {

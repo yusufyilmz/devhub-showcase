@@ -3,7 +3,7 @@ import {
   type PageForgeSectionDraft,
   type PageForgeSectionNode,
   pageForgeSectionDraftSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 export type SectionPreset =
   | { kind: "services" | "faq" }

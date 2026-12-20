@@ -1,23 +1,23 @@
 import {
   PageForgeProposalModel,
   type PageForgeTokenUsage,
-} from "@shared/assistant/pageforge-proposal";
-import { premiumAiConfigured, runBilledOperation } from "@shared/billing/server";
+} from "@internal/assistant/pageforge-proposal";
 import {
   getPageForgeDrafts,
   PageForgePersistenceError,
-} from "@shared/lib/services/pageforge-drafts";
-import { allowStudioAssistant } from "@shared/lib/services/rate-limits";
+} from "@internal/lib/services/pageforge-drafts";
 import type {
   PageForgeAssistantProposal,
   PageForgeAssistantTarget,
-} from "@shared/pageforge/pages/assistant";
-import { clonePageForgeDraft } from "@shared/pageforge/transfer";
-import { pageLimits } from "@shared/types";
-import { logger } from "@shared/utils/logger";
+} from "@internal/pageforge/pages/assistant";
+import { clonePageForgeDraft } from "@internal/pageforge/transfer";
+import { pageLimits } from "@internal/types";
+import { logger } from "@internal/utils/logger";
 
 import { env } from "@/env";
+import { runStudioOperation } from "@/features/assistant/studio-operation";
 import { requireWorkspace } from "@/features/auth/get-auth";
+import { premiumAiConfigured } from "@/features/billing/server";
 
 import { pagePath, sitePath } from "../routes";
 import { readPageForgeProposal, sealPageForgeProposal } from "./assistant-ticket";
@@ -58,16 +58,14 @@ export async function generatePageForgeProposal(input: {
   const { target, signal, requestId, prompt } = input;
   const before = target && (await currentSection(drafts, target));
   const limit = target ? 0 : await newSiteCapacity(drafts);
-  if (!(await allowStudioAssistant(user.id))) throw new PageForgeAssistantUnavailable();
   const start = performance.now();
   let tokens: PageForgeTokenUsage | undefined;
   try {
-    const proposal = await runBilledOperation(
+    const proposal = await runStudioOperation(
       {
         accountId: user.id,
-        feature: "studio_assistant",
-        profileId: snapshot.id,
         requestId,
+        resourceId: snapshot.id,
         signal,
       },
       async (): Promise<PageForgeAssistantProposal> => {

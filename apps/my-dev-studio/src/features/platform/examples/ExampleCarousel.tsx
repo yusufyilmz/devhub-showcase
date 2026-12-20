@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
-import { PortfolioLayout } from "@shared/pageforge/portfolio/ui";
-import { getPortfolioThemeVariables, getPreviewAccent } from "@shared/types";
+import { PortfolioLayout } from "@internal/pageforge/portfolio/ui";
+import { getPortfolioThemeVariables, getPreviewAccent } from "@internal/types";
 
 import {
   examplePath,

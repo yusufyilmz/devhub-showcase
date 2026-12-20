@@ -1,5 +1,5 @@
-import { assessJobMatches } from "@shared/assistant";
-import { createJobDiscoveryWorker } from "@shared/lib/services/job-worker";
+import { assessJobMatches } from "@internal/assistant";
+import { createJobDiscoveryWorker } from "@internal/lib/services/job-worker";
 
 import {
   adzunaCacheEnabled,

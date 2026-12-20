@@ -6,12 +6,12 @@ import { type FormEvent, useRef, useState } from "react";
 import type {
   PageForgeAssistantProposal,
   PageForgeAssistantTarget,
-} from "@shared/pageforge/pages/assistant";
-import { ProposalPreview } from "@shared/pageforge/site-builder";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { Textarea } from "@shared/ui/textarea";
+} from "@internal/pageforge/pages/assistant";
+import { ProposalPreview } from "@internal/pageforge/site-builder";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 import { pageForgeAssistantPath, pagePath, sitesPath } from "@/features/pageforge/routes";
 

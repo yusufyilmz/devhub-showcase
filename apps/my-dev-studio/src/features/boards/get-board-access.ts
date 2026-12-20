@@ -1,5 +1,5 @@
-import { requirePortfolioAdmin } from "@shared/lib/services/managed-portfolios";
-import { TrelloService } from "@shared/trello/service";
+import { requirePortfolioAdmin } from "@internal/lib/services/managed-portfolios";
+import { TrelloService } from "@internal/trello/service";
 
 import { trelloConfig } from "@/features/boards/get-config";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { pageForgePageContentSchema } from "@shared/types";
+import { pageForgePageContentSchema } from "@internal/types";
 
 import {
   instantiatePageForgeTemplate,

@@ -1,7 +1,7 @@
 "use client";
 import type { ComponentProps } from "react";
 
-import type { ChatMessage } from "@shared/types";
+import type { ChatMessage } from "@internal/types";
 
 import { EngineerPortfolioView } from "./EngineerPortfolioView";
 
@@ -18,7 +18,7 @@ export function EngineerPortfolio({
       handleSendMessage={async (message, sessionId, onDelta) => {
         if (!username) return Promise.reject(new Error("Chat is unavailable"));
         if (message.type === "cv" && onDelta) {
-          const { streamPortfolioAnswer } = await import("@shared/assistant/stream-client");
+          const { streamPortfolioAnswer } = await import("@internal/assistant/stream-client");
           const content = await streamPortfolioAnswer(
             username,
             sessionId,

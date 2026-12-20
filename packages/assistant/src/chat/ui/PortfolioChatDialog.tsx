@@ -2,8 +2,8 @@
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
-import { chatStorage } from "@shared/runtime/storage";
-import { Button } from "@shared/ui/button";
+import { chatStorage } from "@internal/runtime/storage";
+import { Button } from "@mydevstudio/ui/button";
 
 import { ChatPanel } from "./ChatPanel";
 import { useVisitorChat } from "./use-visitor-chat";

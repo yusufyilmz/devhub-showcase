@@ -5,9 +5,9 @@ import { type ComponentProps, type ReactNode, useId } from "react";
 import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
 
-import { Label } from "@shared/ui/label";
-import { TextField } from "@shared/ui/text-field";
-import { Textarea } from "@shared/ui/textarea";
+import { Label } from "@mydevstudio/ui/label";
+import { TextField } from "@mydevstudio/ui/text-field";
+import { Textarea } from "@mydevstudio/ui/textarea";
 
 type EditorFieldProps = {
   label: string;

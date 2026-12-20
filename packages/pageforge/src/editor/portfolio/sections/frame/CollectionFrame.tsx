@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
 
-import { type AuthorableSectionType, authorableSections, type CustomSection } from "@shared/types";
+import {
+  type AuthorableSectionType,
+  authorableSections,
+  type CustomSection,
+} from "@internal/types";
 
 import { sectionPresentationClassName } from "../styles";
 

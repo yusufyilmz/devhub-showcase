@@ -2,7 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import { validAccountPreference } from "./account-preferences-data";
 
-vi.mock("@shared/lib/services/account-preferences", () => ({ readAccountPreferenceRows: vi.fn() }));
+vi.mock("@internal/lib/services/account-preferences", () => ({
+  readAccountPreferenceRows: vi.fn(),
+}));
 
 describe("account appearance preferences", () => {
   it("accepts bounded job activity without notification copy", () => {

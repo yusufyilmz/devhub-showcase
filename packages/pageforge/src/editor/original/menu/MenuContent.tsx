@@ -1,4 +1,4 @@
-import type { PageForgeSection } from "@shared/types";
+import type { PageForgeSection } from "@internal/types";
 
 export type PageForgeMenu = NonNullable<Extract<PageForgeSection, { kind: "text" }>["menu"]>;
 

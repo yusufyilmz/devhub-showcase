@@ -1,5 +1,4 @@
-import { env } from "@shared/env";
-import { stripTrailingSlash } from "@shared/utils";
+import { env } from "../env";
 
 function studioSiteUrl(): URL {
   return new URL(
@@ -17,10 +16,10 @@ function fitnessSiteUrl(): URL {
 // Base URLs (normalized, no trailing slash)
 export const BASE_URLS = {
   get fitnessPublic() {
-    return stripTrailingSlash(fitnessSiteUrl().origin);
+    return fitnessSiteUrl().origin;
   },
   get studioPublic() {
-    return stripTrailingSlash(studioSiteUrl().toString());
+    return studioSiteUrl().toString().replace(/\/+$/, "");
   },
 };
 

@@ -1,4 +1,4 @@
-import type { PageAction } from "@shared/types";
+import type { PageAction } from "@internal/types";
 
 import { ProfileMenu } from "@/components/account-menu/ProfileMenu";
 import { trelloConfig } from "@/features/boards/get-config";

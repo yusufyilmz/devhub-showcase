@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 
-import type { PageForgeSectionDraft, PageForgeSectionNode } from "@shared/types/page";
+import type { PageForgeSectionDraft, PageForgeSectionNode } from "@internal/types/page";
 
 import { id } from "../../__mocks__/fixtures";
 import { SurfaceFields } from "./SurfaceFields";

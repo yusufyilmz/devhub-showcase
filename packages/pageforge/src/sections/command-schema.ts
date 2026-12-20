@@ -11,7 +11,7 @@ import {
   pageForgeSectionCardSchema,
   pageForgeSectionThemeSchema,
   pageForgeGroupSettingsSchema as settings,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 const index = z.number().int().min(0).max(limits.children);
 const position = { index, parentId: id.nullable() };

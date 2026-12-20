@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { describe, expect, it } from "vitest";
 
-import { pageForgeSectionDraftSchema } from "@shared/types/page";
+import { pageForgeSectionDraftSchema } from "@internal/types/page";
 
 import { id } from "../../__mocks__/fixtures";
 import { readSection, serializeSection } from "../../sections/documents";

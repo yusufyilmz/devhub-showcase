@@ -20,8 +20,8 @@ import {
   pageForgeSettingsSchema,
   pageForgeTransferDraftSchema,
   pageForgeUsageSchema,
-} from "@shared/types";
-import type { Json, SupabaseDbClient } from "@shared/types/supabase";
+} from "@internal/types";
+import type { Json, SupabaseDbClient } from "@internal/types/supabase";
 
 import { PageForgePersistenceError } from "../../services/pageforge/errors";
 

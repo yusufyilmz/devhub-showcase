@@ -2,12 +2,12 @@ import type React from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { getPortfolioCopy } from "@shared/types";
-import type { ProjectWithCompanyAndSkills } from "@shared/types/portfolio";
-import { Button as StudioButton } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { cn } from "@shared/ui/cn";
-import { Media as WorkMedia } from "@shared/ui/media";
+import { getPortfolioCopy } from "@internal/types";
+import type { ProjectWithCompanyAndSkills } from "@internal/types/portfolio";
+import { Button as StudioButton } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { cn } from "@mydevstudio/ui/cn";
+import { Media as WorkMedia } from "@mydevstudio/ui/media";
 
 import { isWebLink } from "../../is-web-link";
 import { Section } from "../frame/Section";

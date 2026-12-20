@@ -1,4 +1,4 @@
-import type { CVModel } from "@shared/types";
+import type { CVModel } from "@internal/types";
 
 type Skill = CVModel["skills"]["frontend"][number];
 

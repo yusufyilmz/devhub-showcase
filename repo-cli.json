@@ -1,16 +1,16 @@
 {
   "agents": {
     "commands": {
-      "agents": "Regenerate this guide after changing its inputs",
       "build:studio": "Build MyDevStudio for production",
       "check": "Check staged changes without writing",
       "check:agents": "Check AGENTS.md without writing",
+      "check:health": "Run maintenance checks and save the report",
       "check:quick": "Check lint, complexity and package exports",
       "dev:studio": "Start MyDevStudio on port 3001",
       "figma:diff": "For published Figma comparisons or syncs into code, use [Design Director](.agents/skills/design-director/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)",
+      "generate:agents-md": "Regenerate this guide after changing its inputs",
       "generate:artifacts": "Regenerate package catalogs and this guide",
       "generate:catalogs": "Regenerate package catalogs",
-      "health": "Run maintenance checks and save the report",
       "lookup": "Add a query to search all repository references",
       "storybook": "Start Storybook on port 6006",
       "supabase:start": "Start the local Studio database",
@@ -24,44 +24,55 @@
       "verify:full": "Run static and security checks, all typechecks and tests, builds and maintenance audits"
     }
   },
+  "catalogRenderer": "shared/dev-tools/mydevstudio/catalog/ui-registry.ts",
+  "checkConfigDirectory": "shared/dev-tools/mydevstudio/configs",
   "checks": { "secrets": "check:secrets:worktree" },
   "exports": {
-    "@shared/lib": ["./src/index.ts", "./src/services/"]
+    "@internal/lib": ["./src/index.ts", "./src/services/"]
   },
   "figma": {
     "fileUrl": "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio",
     "pages": ["1174:1041", "1155:20897", "1155:20898", "1155:20899", "1155:20902", "2135:843"],
-    "register": "packages/ui/docs/figma/ui-migration-register.csv"
+    "register": "shared/ui/docs/figma/ui-migration-register.csv"
   },
   "generators": {
-    "componentDirectory": "packages/ui/src/core",
-    "configScope": "@shared",
-    "scope": "@shared"
+    "componentDirectory": "shared/ui/src/core",
+    "cvTemplate": "packages/assistant/templates/cv.json.hbs",
+    "devToolsVersion": "workspace:*",
+    "scope": "@internal"
   },
   "health": {
-    "accessibility": ["apps", "packages"],
+    "accessibility": ["apps", "packages", "shared/ui"],
     "buildDirectory": "apps/my-dev-studio/.next",
     "examples": [".env.example", "apps/my-dev-studio/.env.example"],
     "externalClasses": ["rdp-", "sb-"],
     "keptCss": [],
-    "schemas": ["packages/env/src/index.ts", "packages/env/src/supabase-public.ts"],
-    "sources": ["apps", "packages", "tools"]
+    "schemas": ["packages/config/src/env/index.ts", "packages/config/src/env/supabase-public.ts"],
+    "sources": ["apps", "packages", "shared"]
   },
   "hostManifest": "apps/my-dev-studio/package.json",
-  "i18n": { "files": ["packages/i18n/src/messages.test.ts"], "project": "@shared/i18n" },
+  "hostModules": {
+    "authorableSections": "@internal/types/section/authorable",
+    "cvRenderer": "@internal/assistant/cv",
+    "portfolioThemes": "@internal/types/portfolio/themes",
+    "publishedProfiles": "@internal/lib/services/published-profile",
+    "themeOptions": "@mydevstudio/ui/theme/appearance"
+  },
+  "i18n": { "files": ["packages/config/src/i18n/messages.test.ts"], "project": "@internal/config" },
   "skills": {
     "optionalAliases": [".cursor/skills"],
     "requiredAliases": [".claude/skills", ".codex/skills"],
     "retiredPackages": {
-      "@shared/ui_old": "@shared/ui",
-      "@shared/ui-v2": "@shared/ui"
+      "@shared/ui_old": "@mydevstudio/ui",
+      "@shared/ui-v2": "@mydevstudio/ui"
     }
   },
   "staged": {
     "skipAgents": [
       "apps/*/src/**/*.{js,jsx,ts,tsx,css}",
       "apps/*/uitests/**/*.{ts,tsx}",
-      "packages/*/src/**/*.{js,jsx,ts,tsx,css}"
+      "packages/*/src/**/*.{js,jsx,ts,tsx,css}",
+      "shared/ui/src/**/*.{js,jsx,ts,tsx,css}"
     ],
     "skipCatalogs": [
       "apps/*/src/**/*.{js,jsx,ts,tsx,css}",
@@ -90,6 +101,7 @@
       "ui": "UI"
     },
     "titles": {
+      "App/Billing/Billing Page": "Storybook/Billing Page",
       "App/Site/Page Shell": "UI/Layout/Page Shell",
       "PageForge/Page Builder": "PageForge/Original/Page Builder",
       "PageForge/Portfolio/CV Settings Editor": "Studio/cv-settings-editor/CvSettingsEditor",
@@ -104,5 +116,17 @@
       "PageForge/Trials/Page Forge": "PageForge/Trials/Builders"
     }
   },
-  "uiPackage": "@shared/ui"
+  "supabase": { "typesFile": "packages/types/src/supabase/database.generated.ts" },
+  "uiModels": {
+    "files": {
+      "displays/media/social-work.ts": "packages/types/src/section/social-work.ts",
+      "theme/model/portfolio-themes.ts": "packages/types/src/portfolio/themes.ts",
+      "theme/model/preferences.ts": "packages/runtime/src/storage/themePreferences.ts",
+      "utils/initials.ts": "packages/types/src/portfolio/branding.ts",
+      "utils/safe-link.ts": "packages/utils/src/helpers/safe-link.ts"
+    },
+    "imports": { "@mydevstudio/ui/theme/appearance": "./appearance" }
+  },
+  "uiPackage": "@mydevstudio/ui",
+  "uiSource": "shared/ui/src"
 }

@@ -1,7 +1,7 @@
-import { applySectionCommands, type SectionCommand } from "@shared/pageforge/sections";
-import { getPortfolioThemeAppearance } from "@shared/types";
-import { type PageForgeSectionDraft, pageForgeSectionThemeSchema } from "@shared/types/page";
-import { type AppearanceValues, interfaceThemePresets } from "@shared/ui/theme/appearance";
+import { applySectionCommands, type SectionCommand } from "@internal/pageforge/sections";
+import { getPortfolioThemeAppearance } from "@internal/types";
+import { type PageForgeSectionDraft, pageForgeSectionThemeSchema } from "@internal/types/page";
+import { type AppearanceValues, interfaceThemePresets } from "@mydevstudio/ui/theme/appearance";
 
 export function readAppearance(
   section: PageForgeSectionDraft,

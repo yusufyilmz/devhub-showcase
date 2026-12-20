@@ -2,11 +2,11 @@
 
 import { type FormEvent, useState } from "react";
 
-import { Alert } from "@shared/ui/alert";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { TextField } from "@shared/ui/text-field";
-import { Typography } from "@shared/ui/typography";
+import { Alert } from "@mydevstudio/ui/alert";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { TextField } from "@mydevstudio/ui/text-field";
+import { Typography } from "@mydevstudio/ui/typography";
 
 import type { TransferPortfolioProps } from "./types";
 

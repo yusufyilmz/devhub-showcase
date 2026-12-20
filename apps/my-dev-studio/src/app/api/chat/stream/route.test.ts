@@ -9,7 +9,7 @@ vi.mock("@/features/auth/get-auth", () => ({ sameOrigin }));
 vi.mock("@/features/assistant/visitor-chat/get-stream-access", () => ({
   requireMainPortfolioChat: access,
 }));
-vi.mock("@shared/assistant", () => ({
+vi.mock("@internal/assistant", () => ({
   PortfolioChatModel: class {
     answer = answer;
   },

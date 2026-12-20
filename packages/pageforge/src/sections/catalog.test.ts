@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { pageForgeSectionDraftSchema, visitPageForgeSectionIds } from "@shared/types/page";
+import { pageForgeSectionDraftSchema, visitPageForgeSectionIds } from "@internal/types/page";
 
 import { id, text } from "../__mocks__/fixtures";
 import { availableSides, locate } from "./block-layout";

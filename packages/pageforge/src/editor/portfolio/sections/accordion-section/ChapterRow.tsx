@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { AccordionContent, AccordionItem, AccordionTrigger } from "@shared/ui/accordion";
+import { AccordionContent, AccordionItem, AccordionTrigger } from "@mydevstudio/ui/accordion";
 
 export function ChapterRow({
   body,

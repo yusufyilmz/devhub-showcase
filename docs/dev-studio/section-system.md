@@ -14,7 +14,7 @@ This foundation introduces the composition concepts without copying PageForge im
 
 ## Shared model and boundaries
 
-The registry and JSON model live in @shared/config. The shared validator is exported from @shared/lib/section. The portfolio app composes the renderer dispatcher; reusable views live in @shared/ui and section renderer/editor pairs live in @shared/ui/sections. Shared content does not import React, Next.js, authentication or database clients.
+The registry and JSON model live in @internal/config. The shared validator is exported from @internal/lib/section. The portfolio app composes the renderer dispatcher; reusable views live in @mydevstudio/ui and section renderer/editor pairs live in @mydevstudio/ui/sections. Shared content does not import React, Next.js, authentication or database clients.
 
 A normalized section contains:
 
@@ -49,7 +49,7 @@ Public project filtering stays in the existing server rendering/resource adapter
 
 ## Shared view primitives
 
-The section-views entrypoint in @shared/ui provides SectionGrid (cards or gallery), SectionAccordion, SectionTabs and SectionCarousel. Each takes a label and stable, uniquely identified items with a title and React content. The existing @shared/ui timeline and cards remain available; they are not duplicated.
+The section-views entrypoint in @mydevstudio/ui provides SectionGrid (cards or gallery), SectionAccordion, SectionTabs and SectionCarousel. Each takes a label and stable, uniquely identified items with a title and React content. The existing @mydevstudio/ui timeline and cards remain available; they are not duplicated.
 
 Tabs support arrow keys, Home and End. Accordions use native details/summary. Carousels use scroll snap, swipe and manual controls without autoplay; arrow movement respects reduced motion and accepts localized control labels. These primitives contain no authentication, fetching or portfolio data access. Callers must supply only authorized content.
 
@@ -69,11 +69,11 @@ The Section order editor supports pointer/touch dragging, move buttons and handl
 
 An explicit order applies across all four portfolio layouts. The introduction, contact area, footer and original testimonials retain fixed positions; empty sections are skipped. Reset removes the override: Designer defaults to projects first, other layouts to About. Changing layout preserves an explicit order until reset. PDF order remains controlled by its own format.
 
-The reusable SortableList and moveItem exports in @shared/ui/sortable-list accept uniquely identified items and delegate persistence to the caller. They contain no portfolio/auth logic and announce position changes accessibly.
+The reusable SortableList and moveItem exports in @mydevstudio/ui/sortable-list accept uniquely identified items and delegate persistence to the caller. They contain no portfolio/auth logic and announce position changes accessibly.
 
 ## Custom sections
 
-The Custom sections editor creates named portfolio sections with list as the default view. Cards, accordion, tabs and carousel reuse @shared/ui. Each section has visibility and an ordered collection of titled plain-text items with optional HTTP or HTTPS links. HTML and executable component configuration are not accepted. Text is escaped by React; draft previews also omit unsafe links.
+The Custom sections editor creates named portfolio sections with list as the default view. Cards, accordion, tabs and carousel reuse @mydevstudio/ui. Each section has visibility and an ordered collection of titled plain-text items with optional HTTP or HTTPS links. HTML and executable component configuration are not accepted. Text is escaped by React; draft previews also omit unsafe links.
 
 Custom section IDs use a custom- prefix and a UUID. Item IDs are UUIDs. Duplicating creates independent section and item IDs while retaining content and display choices. Removing a section also removes its ordering reference. Normal save, discard, revision checks, portfolio ownership and managed editing apply.
 
@@ -95,15 +95,15 @@ References for YouTube behavior: [official embed guidance](https://support.googl
 
 ## Complete library and templates
 
-All 42 PageForge section families now have explicit renderer/editor folders in @shared/ui/sections, alongside native custom/services/social sections. New sectionType and compatible options/source fields extend custom sections without changing earlier instances.
+All 42 PageForge section families now have explicit renderer/editor folders in @mydevstudio/ui/sections, alongside native custom/services/social sections. New sectionType and compatible options/source fields extend custom sections without changing earlier instances.
 
 Templates are versioned JSON and are saved separately to an account-private library with owner RLS and optimistic revisions. Export defaults to configuration only. Native and compatible PageForge imports are reviewed before applying fresh section/item IDs to a draft; identity, sharing and CV content remain independent. Profile-source bindings are resolved from the current canonical document and public project filtering applies independently of the built-in project section selection.
 
 ## Component reuse and stories
 
-[MyDevStudio homepage sections](../../apps/my-dev-studio/src/features/platform/home/sections) own the page layout, styles, localized content, sample sites and preview theme. The homepage and the PageForge section settings editor both use `@shared/ui/library-picker`. The app supplies searchable example names, descriptions and thumbnails, and PageForge renders the selected layout. The editor supplies its settings panel and uses the picker without search.
+[MyDevStudio homepage sections](../../apps/my-dev-studio/src/features/platform/home/sections) own the page layout, styles, localized content, sample sites and preview theme. The homepage and the PageForge section settings editor both use `@mydevstudio/ui/library-picker`. The app supplies searchable example names, descriptions and thumbnails, and PageForge renders the selected layout. The editor supplies its settings panel and uses the picker without search.
 
-`@shared/ui/faq-list` renders the supplied questions and answers. `@shared/ui/theme-choices` displays theme tiles or accent swatches and reports selections to the caller. The homepage applies those choices to both previews without saving them. The published section schema and registry are unchanged.
+`@mydevstudio/ui/faq-list` renders the supplied questions and answers. `@mydevstudio/ui/theme-choices` displays theme tiles or accent swatches and reports selections to the caller. The homepage applies those choices to both previews without saving them. The published section schema and registry are unchanged.
 
 Each registered authorable section has colocated Default, Compact and Empty stories. Shared UI stories cover the controls and compositions independently. Use the Storybook brand and mode toolbar to review semantic controls. Homepage and section stories use a scoped portfolio palette; they do not load portfolio global CSS into primitive stories.
 

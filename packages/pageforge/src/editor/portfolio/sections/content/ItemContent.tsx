@@ -1,4 +1,4 @@
-import { getSocialWork } from "@shared/types";
+import { getSocialWork } from "@internal/types";
 
 import { isWebLink } from "../../is-web-link";
 import { presenterStyles } from "../styles";

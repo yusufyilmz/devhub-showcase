@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { exchangeGoogleCode } from "@shared/lib/services/calendar";
+import { exchangeGoogleCode } from "@internal/lib/services/calendar";
 
 import { openGoogleSession } from "@/features/calendar/google/get-google-session";
 
@@ -29,8 +29,8 @@ vi.mock("@/features/calendar/get-access", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/features/calendar/get-access")>()),
   calendarSession: async () => ({ user: { id: fixture.owner } }),
 }));
-vi.mock("@shared/lib/services/calendar", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shared/lib/services/calendar")>()),
+vi.mock("@internal/lib/services/calendar", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@internal/lib/services/calendar")>()),
   exchangeGoogleCode: vi.fn().mockResolvedValue("fixture-refresh-token"),
 }));
 

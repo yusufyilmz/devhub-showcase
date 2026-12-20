@@ -2,9 +2,9 @@
 
 import { FileText, PanelLeft } from "lucide-react";
 
-import { Button } from "@shared/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@shared/ui/sheet";
-import { Sidebar, SidebarNavRow } from "@shared/ui/sidebar";
+import { Button } from "@mydevstudio/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@mydevstudio/ui/sheet";
+import { Sidebar, SidebarNavRow } from "@mydevstudio/ui/sidebar";
 
 import type { EditorWorkspaceProps } from "./types";
 

@@ -1,5 +1,5 @@
-import type { PortfolioProfile } from "@shared/types";
-import { createStructuredData } from "@shared/ui/seo";
+import type { PortfolioProfile } from "@internal/types";
+import { createStructuredData } from "@mydevstudio/ui/seo";
 
 export function createProfileStructuredData(profile: PortfolioProfile, canonicalUrl?: string) {
   const currentRole = profile.experiences.find((item) => !item.end);

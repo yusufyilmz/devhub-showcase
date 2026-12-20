@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 
-import { urls } from "@shared/config/urls";
-import { useMessages } from "@shared/i18n/react";
-import { draftStorage } from "@shared/runtime/storage";
-import { useStudioRequest } from "@shared/runtime/studio";
-import { useUserConfigStore } from "@shared/runtime/user";
-import { cvPath, isPlaceholderUsername } from "@shared/types";
+import { useMessages } from "@internal/config/i18n/react";
+import { urls } from "@internal/config/urls";
+import { draftStorage } from "@internal/runtime/storage";
+import { useStudioRequest } from "@internal/runtime/studio";
+import { useUserConfigStore } from "@internal/runtime/user";
+import { cvPath, isPlaceholderUsername } from "@internal/types";
 import {
   BookmarkIcon,
   BriefcaseIcon,
@@ -19,8 +19,8 @@ import {
   MessageCircleIcon,
   PencilIcon,
   SettingsIcon,
-} from "@shared/ui/icons";
-import { ProfileMenu as ProfileMenuView } from "@shared/ui/profile-menu";
+} from "@mydevstudio/ui/icons";
+import { ProfileMenu as ProfileMenuView } from "@mydevstudio/ui/profile-menu";
 
 export function ProfileMenu({
   canAccessTrello,

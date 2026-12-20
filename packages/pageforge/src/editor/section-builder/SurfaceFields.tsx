@@ -1,15 +1,15 @@
 import { z } from "zod";
 
-import { useMessages } from "@shared/i18n/react";
+import { useMessages } from "@internal/config/i18n/react";
 import {
   pageForgeSectionBackgroundSchema as background,
   pageForgeSectionCardSchema as card,
   type PageForgeAsset,
-} from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
+} from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 import { Choice } from "./ContentControls";
 

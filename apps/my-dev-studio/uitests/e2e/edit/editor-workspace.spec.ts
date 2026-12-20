@@ -1,4 +1,4 @@
-import { urls } from "@shared/config/urls";
+import { urls } from "@internal/config/urls";
 
 import { openEditor, selectEditorSection, showEditorPreview } from "../support/editor";
 import { expect, test } from "../support/fixture-owners";

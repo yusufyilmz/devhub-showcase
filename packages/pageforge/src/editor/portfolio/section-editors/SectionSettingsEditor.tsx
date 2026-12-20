@@ -12,13 +12,13 @@ import {
   type SectionRendererId,
   sectionRegistry,
   sectionRendererViews,
-} from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Label as LibraryLabel } from "@shared/ui/label";
-import { LibraryPicker } from "@shared/ui/library-picker";
-import { SegmentedControl } from "@shared/ui/segmented-control";
+} from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Label as LibraryLabel } from "@mydevstudio/ui/label";
+import { LibraryPicker } from "@mydevstudio/ui/library-picker";
+import { SegmentedControl } from "@mydevstudio/ui/segmented-control";
 
 import { SectionPreviewSurface } from "../section-catalog/LiveSectionPreview";
 import { SectionCatalogPreview } from "../section-catalog/SectionCatalogPreview";

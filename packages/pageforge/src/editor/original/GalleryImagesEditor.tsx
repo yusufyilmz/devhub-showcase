@@ -3,16 +3,16 @@
 import Image from "next/image";
 import { useState, useTransition } from "react";
 
-import type { PageForgeAsset } from "@shared/types";
+import type { PageForgeAsset } from "@internal/types";
 import {
   type PageForgeGalleryImage,
   type PageForgeGallerySection,
   pageForgeGalleryLimits,
-} from "@shared/types";
-import { Badge } from "@shared/ui/badge";
-import { Button } from "@shared/ui/button";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+} from "@internal/types";
+import { Badge } from "@mydevstudio/ui/badge";
+import { Button } from "@mydevstudio/ui/button";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 export type GalleryActions = {
   assetUrl: (id: string) => string;

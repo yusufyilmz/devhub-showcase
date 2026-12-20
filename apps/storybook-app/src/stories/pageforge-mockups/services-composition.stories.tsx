@@ -8,17 +8,17 @@ import {
   type PageForgeListSection,
   type PageForgeSectionComposition,
   pageForgeSectionCompositionSchema,
-} from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { CollectionGrid } from "@shared/ui/collection-grid";
-import { ContentGroup } from "@shared/ui/content-group";
-import { Media } from "@shared/ui/media";
-import { Section } from "@shared/ui/section";
-import { SectionBackground } from "@shared/ui/section-background";
-import { SectionContent } from "@shared/ui/section-content";
-import { SectionHeader } from "@shared/ui/section-header";
-import { ThemeScope } from "@shared/ui/theme-scope";
+} from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { CollectionGrid } from "@mydevstudio/ui/collection-grid";
+import { ContentGroup } from "@mydevstudio/ui/content-group";
+import { Media } from "@mydevstudio/ui/media";
+import { Section } from "@mydevstudio/ui/section";
+import { SectionBackground } from "@mydevstudio/ui/section-background";
+import { SectionContent } from "@mydevstudio/ui/section-content";
+import { SectionHeader } from "@mydevstudio/ui/section-header";
+import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 const legacyServices = {
   body: "A focused set of services for teams building useful digital products.",

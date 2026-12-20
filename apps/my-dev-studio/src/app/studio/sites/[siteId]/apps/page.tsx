@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { pageForgeIdSchema } from "@shared/types";
+import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { sitePath } from "@/features/pageforge/routes";

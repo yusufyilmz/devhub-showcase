@@ -4,12 +4,12 @@ import { type FormEvent, useEffect, useId, useLayoutEffect, useRef, useState } f
 
 import { Plus } from "lucide-react";
 
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Input } from "@shared/ui/input";
-import { Section } from "@shared/ui/section";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Input } from "@mydevstudio/ui/input";
+import { Section } from "@mydevstudio/ui/section";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { type Submission, useSubmission } from "./useSubmission";
 

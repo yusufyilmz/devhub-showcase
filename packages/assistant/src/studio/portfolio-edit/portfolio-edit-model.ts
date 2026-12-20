@@ -1,8 +1,8 @@
 import OpenAI from "openai";
 
-import { env } from "@shared/env";
-import type { AssistantTaskOptions, OwnerPortfolioKnowledge } from "@shared/types";
-import { aiEditJsonSchema, serializeAiEditContext, validateAiEdit } from "@shared/types";
+import { env } from "@internal/config/env";
+import type { AssistantTaskOptions, OwnerPortfolioKnowledge } from "@internal/types";
+import { aiEditJsonSchema, serializeAiEditContext, validateAiEdit } from "@internal/types";
 
 import { AssistantService } from "../../generation/provider";
 import { focusedWriting } from "./focused-assistant";

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { type PageForgeSection, pageForgeSiteSchema } from "@shared/types";
+import { type PageForgeSection, pageForgeSiteSchema } from "@internal/types";
 
 import { editorialPortfolioStarter, portfolioStarter } from "../portfolio/starters";
 import { pageForgeBlockStarters } from "./block-templates";

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { urls } from "@shared/config";
+import { urls } from "@internal/config";
 
 export default function robots(): MetadataRoute.Robots {
   return {

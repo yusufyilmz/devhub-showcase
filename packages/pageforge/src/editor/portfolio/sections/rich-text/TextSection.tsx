@@ -1,7 +1,7 @@
 import { cn } from "cn";
 
-import { SectionHeading } from "@shared/ui/section-heading";
-import { Separator } from "@shared/ui/separator";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
+import { Separator } from "@mydevstudio/ui/separator";
 
 import { ItemCollections } from "../content/ItemCollections";
 import { ItemContent } from "../content/ItemContent";

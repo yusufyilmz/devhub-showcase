@@ -1,12 +1,12 @@
 import type { ComponentProps } from "react";
 
-import { FormError, SiteEditor } from "@shared/pageforge/site-builder";
-import { StartSite } from "@shared/pageforge/templates/ui";
-import type { PageForgeSettings, PageForgeUsage } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { ArrowRight } from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+import { FormError, SiteEditor } from "@internal/pageforge/site-builder";
+import { StartSite } from "@internal/pageforge/templates/ui";
+import type { PageForgeSettings, PageForgeUsage } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { ArrowRight } from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 import {
   collectionsPath,

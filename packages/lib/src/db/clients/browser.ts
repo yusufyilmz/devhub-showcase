@@ -1,4 +1,5 @@
-import { createClient as createAuthClient } from "@shared/auth/client";
-import type { Database } from "@shared/types/supabase";
+import { env } from "@internal/config/env";
+import type { Database } from "@internal/types/supabase";
+import { createClient as createAuthClient } from "@mydevstudio/services/auth/client";
 
-export const createClient = () => createAuthClient<Database>();
+export const createClient = () => createAuthClient<Database>(env);

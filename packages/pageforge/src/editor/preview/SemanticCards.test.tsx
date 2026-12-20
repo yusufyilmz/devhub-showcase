@@ -2,7 +2,7 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { PageForgeDevice } from "@shared/types/page";
+import type { PageForgeDevice } from "@internal/types/page";
 
 import { createSectionCatalog } from "../../sections/catalog";
 import { applySectionCommands } from "../../sections/commands";

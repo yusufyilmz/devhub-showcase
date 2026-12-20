@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
 } from "react";
 
-import { Button } from "@shared/ui/button";
+import { Button } from "@mydevstudio/ui/button";
 import {
   ChevronDown,
   Layers,
@@ -19,8 +19,8 @@ import {
   PanelRightClose,
   Plus,
   SlidersHorizontal,
-} from "@shared/ui/icons";
-import { Toolbar } from "@shared/ui/toolbar";
+} from "@mydevstudio/ui/icons";
+import { Toolbar } from "@mydevstudio/ui/toolbar";
 
 export const toolGroups = [
   {

@@ -9,7 +9,7 @@ import {
   type PageForgeDevice,
   type PageForgeSectionNode,
   pageForgeSectionDraftSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { id } from "../../__mocks__/fixtures";
 import { ComposedSection } from "./ComposedSection";

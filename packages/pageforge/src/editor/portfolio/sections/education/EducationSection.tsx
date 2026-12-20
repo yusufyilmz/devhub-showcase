@@ -1,7 +1,7 @@
 import type React from "react";
 
-import { getPortfolioCopy } from "@shared/types";
-import { Timeline } from "@shared/ui/timeline";
+import { getPortfolioCopy } from "@internal/types";
+import { Timeline } from "@mydevstudio/ui/timeline";
 
 import { Section } from "../frame/Section";
 import { EducationItem } from "./EducationItem";

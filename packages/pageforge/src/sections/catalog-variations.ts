@@ -4,7 +4,7 @@ import {
   type PageForgeSectionDraft,
   pageForgeGalleryLimits,
   pageForgeSectionDraftSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { publicEditorialExamples as editorial } from "./public-examples";
 import { sampleExamples as samples } from "./sample-content";

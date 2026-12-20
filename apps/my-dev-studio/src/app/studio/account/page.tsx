@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import { getMessages } from "@shared/i18n";
+import { getMessages } from "@internal/config/i18n";
 
 import { InterfaceLanguageForm } from "@/features/account/InterfaceLanguageForm";
 import { saveStudioLocaleAction } from "@/features/account/locale/save-account-locale";

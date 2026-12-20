@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { EmptyState } from "@shared/ui/empty-state";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { EmptyState } from "@mydevstudio/ui/empty-state";
 
 import { collectionEditorStyles } from "./styles";
 import type { CollectionEditorItem, CollectionEditorProps } from "./types";

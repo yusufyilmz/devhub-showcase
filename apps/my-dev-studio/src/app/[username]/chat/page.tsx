@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 
-import { PortfolioVisitorChat } from "@shared/assistant/chat/ui";
-import { readPublicProfileByUsername } from "@shared/lib/services/published-profile";
-import { PortfolioSources } from "@shared/pageforge/portfolio/ui";
-import { publicChatSources } from "@shared/types";
+import { PortfolioVisitorChat } from "@internal/assistant/chat/ui";
+import { readPublicProfileByUsername } from "@internal/lib/services/published-profile";
+import { PortfolioSources } from "@internal/pageforge/portfolio/ui";
+import { publicChatSources } from "@internal/types";
 
 import { premiumChatAvailable } from "@/features/assistant/visitor-chat/get-access";
 

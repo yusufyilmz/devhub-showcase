@@ -1,7 +1,7 @@
 "use client";
 
-import type { PortfolioProfile } from "@shared/types";
-import { Button } from "@shared/ui/button";
+import type { PortfolioProfile } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
 
 import { EditorField, LinesField } from "./PortfolioFields";
 import { profileFieldsStyles } from "./styles";

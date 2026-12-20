@@ -1,0 +1,32 @@
+import { join } from "node:path";
+
+import type { Command } from "commander";
+
+import { run } from "./run.ts";
+
+export const extension = import.meta.filename.endsWith(".ts") ? "ts" : "js";
+
+// Let each command own its options, help, output and exit status.
+export function forward(
+  parent: Command,
+  name: string,
+  description: string,
+  invoke: (args: string[]) => number,
+) {
+  parent
+    .command(name)
+    .description(description)
+    .argument("[args...]")
+    .allowUnknownOption()
+    .passThroughOptions()
+    .helpOption(false)
+    .action((args: string[]) => {
+      process.exitCode = invoke(args);
+    });
+}
+
+/** Only registered modules can become subprocesses, in source and installed builds. */
+export function entry(module: string, cwd?: string) {
+  const file = join(import.meta.dirname, "..", `${module}.${extension}`);
+  return (args: string[]) => run(process.execPath, [file, ...args], cwd);
+}

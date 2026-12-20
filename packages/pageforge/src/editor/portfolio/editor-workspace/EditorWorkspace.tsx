@@ -2,8 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
-import { useIsMobile } from "@shared/runtime/browser";
-import { Button } from "@shared/ui/button";
+import { useIsMobile } from "@internal/runtime/browser";
+import { Button } from "@mydevstudio/ui/button";
 
 import { NativeSelect } from "../PortfolioFields";
 import { EditorSidebar, MobileEditorSidebar } from "./EditorSidebar";

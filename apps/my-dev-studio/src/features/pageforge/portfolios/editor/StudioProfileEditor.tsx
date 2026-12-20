@@ -7,7 +7,7 @@ import type {
   CvLibrary,
   PortfolioActions,
   SectionLibrary,
-} from "@shared/runtime/studio";
+} from "@internal/runtime/studio";
 import {
   AssistantActionsProvider,
   CvLibraryProvider,
@@ -15,7 +15,7 @@ import {
   PortfolioActionsProvider,
   SectionLibraryProvider,
   uploadHeroImage,
-} from "@shared/runtime/studio";
+} from "@internal/runtime/studio";
 
 import { PreviewContent } from "./PreviewContent";
 import { ProfileEditor } from "./ProfileEditor";

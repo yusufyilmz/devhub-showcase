@@ -1,9 +1,9 @@
 "use client";
 import { useId } from "react";
 
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Label } from "@shared/ui/label";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Label } from "@mydevstudio/ui/label";
 
 import {
   type Completion,

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { PGlite } from "@electric-sql/pglite";
 
-import { PageDocument } from "@shared/pageforge/preview";
+import { PageDocument } from "@internal/pageforge/preview";
 import {
   acceptSectionProposal,
   applySectionCommands,
@@ -25,7 +25,7 @@ import {
   sectionReferences,
   serializeSection,
   undo,
-} from "@shared/pageforge/sections";
+} from "@internal/pageforge/sections";
 import {
   type PageForgeSectionDraft,
   pageForgeBuilderRecordSchema,
@@ -34,7 +34,7 @@ import {
   pageForgePageReaderSchema,
   pageForgeReviewSchema,
   pageForgeSettingsSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 const owner = "10000000-0000-4000-8000-000000000001";
 const other = "10000000-0000-4000-8000-000000000002";

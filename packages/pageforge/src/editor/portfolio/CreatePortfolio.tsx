@@ -7,11 +7,11 @@ import {
   type PortfolioProfile,
   type PortfolioType,
   portfolioTypes,
-} from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Input as LibraryInput } from "@shared/ui/input";
-import { Label as LibraryLabel } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
+} from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Input as LibraryInput } from "@mydevstudio/ui/input";
+import { Label as LibraryLabel } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 function errorMessage(reason: unknown) {
   return reason instanceof Error ? reason.message : "Could not process the portfolio.";

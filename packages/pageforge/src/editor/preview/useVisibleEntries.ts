@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import type { PageForgeDevice, PageForgeSectionNode } from "@shared/types/page";
+import type { PageForgeDevice, PageForgeSectionNode } from "@internal/types/page";
 
 // Match the public visibility classes. A hidden panel must not be selectable by
 // its tab, accordion trigger, index link or carousel navigation after a resize.

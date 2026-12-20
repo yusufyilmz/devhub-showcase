@@ -2,23 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { MAX_CV_BYTES } from "@shared/lib/services/cv-file";
+import { MAX_CV_BYTES } from "@internal/lib/services/cv-file";
 import {
   applyCvDraft,
   type CvImportGroup,
   createCvDraft,
   cvImportGroups,
   cvReviewNotes,
-} from "@shared/lib/services/cv-import";
-import { type CvImportExtractActionResult, usePortfolioActions } from "@shared/runtime/studio";
-import type { PortfolioProfile } from "@shared/types";
-import { cvExtractionSchema } from "@shared/types/cv";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Eyebrow } from "@shared/ui/eyebrow";
-import { Input as LibraryInput } from "@shared/ui/input";
-import { Label as LibraryLabel } from "@shared/ui/label";
+} from "@internal/lib/services/cv-import";
+import { type CvImportExtractActionResult, usePortfolioActions } from "@internal/runtime/studio";
+import type { PortfolioProfile } from "@internal/types";
+import { cvExtractionSchema } from "@internal/types/cv";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Eyebrow } from "@mydevstudio/ui/eyebrow";
+import { Input as LibraryInput } from "@mydevstudio/ui/input";
+import { Label as LibraryLabel } from "@mydevstudio/ui/label";
 
 import { CvImportReview } from "./CvImportReview";
 

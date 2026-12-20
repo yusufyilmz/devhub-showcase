@@ -1,4 +1,4 @@
-import type { PortfolioProfile } from "@shared/types";
+import type { PortfolioProfile } from "@internal/types";
 
 import type { CompletionItem } from "./types";
 

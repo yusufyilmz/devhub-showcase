@@ -2,14 +2,14 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { format } from "@shared/i18n";
-import { useMessages } from "@shared/i18n/react";
-import type { Day, FitnessChange, Reminder } from "@shared/lib/services/fitness";
-import { Reminders } from "@shared/pageforge/preview";
-import { Button } from "@shared/ui/button";
-import { Label } from "@shared/ui/label";
-import { Notifications } from "@shared/ui/notifications";
-import { Switch } from "@shared/ui/switch";
+import { format } from "@internal/config/i18n";
+import { useMessages } from "@internal/config/i18n/react";
+import type { Day, FitnessChange, Reminder } from "@internal/lib/services/fitness";
+import { Reminders } from "@internal/pageforge/preview";
+import { Button } from "@mydevstudio/ui/button";
+import { Label } from "@mydevstudio/ui/label";
+import { Notifications } from "@mydevstudio/ui/notifications";
+import { Switch } from "@mydevstudio/ui/switch";
 
 import { FitnessDay } from "./FitnessDay";
 

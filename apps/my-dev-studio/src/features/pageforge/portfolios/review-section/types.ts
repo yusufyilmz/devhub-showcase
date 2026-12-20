@@ -1,4 +1,4 @@
-import type { ReviewState, ReviewWithReferrals } from "@shared/types/portfolio";
+import type { ReviewState, ReviewWithReferrals } from "@internal/types/portfolio";
 
 export type ReviewSectionProps = {
   reviews: ReviewWithReferrals[] | null;

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 import { describe, test } from "vitest";
 
-import { validateWorkspace, workspaceSchema } from "@shared/types";
+import { validateWorkspace, workspaceSchema } from "@internal/types";
 
 import { seedWorkspace } from "../../db/seed";
 import { MealPlanningService, WeeklyPlanningService } from "../meal/index";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { profile } from "@shared/types";
+import { profile } from "@internal/types";
 
 import { applyPortfolioTemplate, portfolioTemplates } from "./portfolio-templates";
 

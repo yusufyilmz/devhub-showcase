@@ -1,9 +1,9 @@
 import { headers } from "next/headers";
 import { cache } from "react";
 
-import { urls } from "@shared/config";
-import type { PortfolioProfile } from "@shared/types";
-import { createPageMetadata, createStructuredData } from "@shared/ui/seo";
+import { urls } from "@internal/config";
+import type { PortfolioProfile } from "@internal/types";
+import { createPageMetadata, createStructuredData } from "@mydevstudio/ui/seo";
 
 import { createProfileStructuredData } from "@/features/pageforge/portfolios/public/profile-structured-data";
 

@@ -29,17 +29,11 @@
     "envMode": "strict",
     "inputs": [
       "pnpm-workspace.yaml",
-      "tools/typescript-config/*.json",
-      "tools/typescript-config/*.d.ts"
+      "shared/dev-tools/tsconfig/*.json",
+      "shared/dev-tools/tsconfig/*.d.ts",
+      "shared/dev-tools/tsdown/*.ts"
     ],
-    "passThroughEnv": [
-      "GITHUB_EVENT_NAME",
-      "GITHUB_EVENT_PATH",
-      "GITHUB_OUTPUT",
-      "GITHUB_SHA",
-      "GITHUB_STEP_SUMMARY",
-      "NODE_OPTIONS"
-    ],
+    "passThroughEnv": ["NODE_OPTIONS"],
     "remoteCache": {
       "enabled": true,
       "signature": true
@@ -327,8 +321,8 @@
       "env": ["CI", "STORYBOOK_SCOPE"],
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/tools/test/package.json",
-        "$TURBO_ROOT$/tools/test/{fixtures,mocks,support,vitest}/**",
+        "$TURBO_ROOT$/packages/test/package.json",
+        "$TURBO_ROOT$/packages/test/{fixtures,mocks,support,vitest}/**",
         ".env",
         ".env.*"
       ],

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
-import type { PageForgeDevice, PageForgeSectionNode } from "@shared/types/page";
-import { CodeBlock } from "@shared/ui/code-block";
-import { KeyValue } from "@shared/ui/key-value";
-import { MetricCard } from "@shared/ui/metric-card";
-import { Timeline, TimelineItem } from "@shared/ui/timeline";
+import type { PageForgeDevice, PageForgeSectionNode } from "@internal/types/page";
+import { CodeBlock } from "@mydevstudio/ui/code-block";
+import { KeyValue } from "@mydevstudio/ui/key-value";
+import { MetricCard } from "@mydevstudio/ui/metric-card";
+import { Timeline, TimelineItem } from "@mydevstudio/ui/timeline";
 
 import { ResponsiveMilestones } from "./ResponsiveMilestones";
 import { visibilityClasses } from "./visibility";

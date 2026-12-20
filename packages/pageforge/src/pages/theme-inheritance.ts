@@ -2,7 +2,7 @@ import type {
   PageForgePageDraft,
   PageForgeSectionNode,
   PageForgeSectionTheme as Theme,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 type Section = PageForgePageDraft["sections"][number];
 export type ThemeContext = {

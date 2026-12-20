@@ -1,7 +1,7 @@
 import { expect, type Locator, test } from "@playwright/test";
 
-import { storage, themePreferenceAliases, themeStorage } from "@shared/runtime/storage";
-import { appearanceOptions, effectOptions } from "@shared/ui/theme/appearance";
+import { storage, themePreferenceAliases, themeStorage } from "@internal/runtime/storage";
+import { appearanceOptions, effectOptions } from "@mydevstudio/ui/theme/appearance";
 
 test("keeps saved guest appearance across reloads and tabs", async ({ page }) => {
   await page.addInitScript(
@@ -102,9 +102,51 @@ test("appearance settings persist across reloads and mode changes", async ({ pag
   await expect(
     dialog.getByRole("button", { exact: true, name: "Spacing: Spacious" }),
   ).toHaveAttribute("aria-pressed", "true");
-  await dialog.getByText("Reset appearance", { exact: true }).click();
+  await dialog.getByRole("button", { exact: true, name: "Reset appearance" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-accent", "cyan");
   await expect(page.locator("html")).not.toHaveAttribute("data-portfolio-theme");
+  await expect(page.locator("html")).not.toHaveAttribute("data-spacing");
+});
+
+test("resets saved interface themes to the page theme and follows the device mode", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const root = page.locator("html");
+  const dialog = page.getByRole("dialog");
+  const openSettings = async () => {
+    await page.getByRole("button", { name: "Appearance controls" }).hover();
+    await page.getByRole("button", { exact: true, name: "Theme settings" }).click();
+  };
+  await openSettings();
+  await dialog.getByRole("button", { name: "Mode: dark" }).click();
+  for (const [label, key] of [
+    ["Winter", "winter"],
+    ["Royal Indigo", "royal-indigo"],
+  ] as const) {
+    await dialog.getByRole("button", { exact: true, name: `Interface theme: ${label}` }).click();
+    await expect(root).toHaveAttribute("data-theme", key);
+    await page.reload();
+    await expect(root).toHaveAttribute("data-theme", key);
+    await openSettings();
+  }
+  await expect(root).toHaveAttribute("data-mode", "dark");
+  await dialog.getByRole("button", { exact: true, name: "Reset appearance" }).click();
+  const system = dialog.getByRole("button", { name: "Mode: system" });
+  const inherited = dialog.getByRole("button", { name: "Interface theme: Page default" });
+  await expect(system).toHaveAttribute("aria-pressed", "true");
+  await expect(inherited).toHaveAttribute("aria-pressed", "true");
+  await expect(root).toHaveAttribute("data-mode", "light");
+  await expect(root).toHaveAttribute("data-theme", "platform");
+  await page.reload();
+  await expect(root).toHaveAttribute("data-mode", "light");
+  await expect(root).toHaveAttribute("data-theme", "platform");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(root).toHaveAttribute("data-mode", "dark");
+  await openSettings();
+  await expect(system).toHaveAttribute("aria-pressed", "true");
+  await expect(inherited).toHaveAttribute("aria-pressed", "true");
 });
 
 for (const mode of ["light", "dark"]) {

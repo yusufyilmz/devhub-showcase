@@ -1,8 +1,8 @@
 import { cookies, headers } from "next/headers";
 import { cache } from "react";
 
-import { type Locale, localeCookieName, resolveLocale } from "@shared/i18n";
-import { readAccountLocale } from "@shared/lib/services/account-preferences";
+import { type Locale, localeCookieName, resolveLocale } from "@internal/config/i18n";
+import { readAccountLocale } from "@internal/lib/services/account-preferences";
 
 /** `/tr` is Turkish and `/` is English; other paths have no route choice. */
 export function routeLocale(path: string): Locale | undefined {

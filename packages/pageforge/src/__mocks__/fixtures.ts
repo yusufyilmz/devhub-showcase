@@ -1,4 +1,4 @@
-import { createPageForgeServicesComposition } from "@shared/types/page";
+import { createPageForgeServicesComposition } from "@internal/types/page";
 
 import { importServicesComposition } from "../sections/documents";
 

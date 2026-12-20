@@ -1,8 +1,8 @@
 "use client";
-import { Badge } from "@shared/ui/badge";
-import { Card } from "@shared/ui/card";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+import { Badge } from "@mydevstudio/ui/badge";
+import { Card } from "@mydevstudio/ui/card";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 import { editable, type FitnessAccess } from "./FitnessFrame";
 

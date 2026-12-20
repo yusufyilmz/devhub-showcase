@@ -9,12 +9,12 @@ vi.mock("../../../db/clients/server", () => ({
   createClient: async () => mocks.client,
 }));
 
-vi.mock("@shared/auth", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shared/auth")>()),
+vi.mock("@mydevstudio/services/auth", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@mydevstudio/services/auth")>()),
   requireConfirmedUser: mocks.requireConfirmedUser,
 }));
 
-import { AuthAccessError } from "@shared/auth";
+import { AuthAccessError } from "@mydevstudio/services/auth";
 
 import { loadSectionLibrary, saveSectionLibrary } from "./section-library";
 

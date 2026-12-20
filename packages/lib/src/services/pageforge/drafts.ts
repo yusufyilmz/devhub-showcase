@@ -1,5 +1,5 @@
-import type { PageForgeEditRequest } from "@shared/pageforge/pages/edits";
-import type { PageForgePageScope } from "@shared/types";
+import type { PageForgeEditRequest } from "@internal/pageforge/pages/edits";
+import type { PageForgePageScope } from "@internal/types";
 
 import { PageForgeDraftRepository } from "../../repositories/pageforge/drafts";
 import { savePageForgeEdits } from "./save-page";

@@ -11,16 +11,16 @@ vi.mock("@/features/pageforge/access/builder-access", () => ({
   isPageForgeEnabled: mocks.enabled,
 }));
 
-vi.mock("@shared/lib/services/pageforge-drafts", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shared/lib/services/pageforge-drafts")>()),
+vi.mock("@internal/lib/services/pageforge-drafts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@internal/lib/services/pageforge-drafts")>()),
   getPageForgeDrafts: async () => {
     await mocks.confirm();
     return { readPage: mocks.read, saveEdits: mocks.save };
   },
 }));
 
-import { AuthAccessError } from "@shared/auth";
-import { PageForgePersistenceError } from "@shared/lib/services/pageforge-drafts";
+import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
+import { AuthAccessError } from "@mydevstudio/services/auth";
 
 import { loadPageDraftAction, savePageDraftAction } from "./actions";
 

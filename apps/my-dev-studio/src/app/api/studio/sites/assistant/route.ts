@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { sameOrigin } from "@shared/auth";
-import { pageForgeAssistantTarget } from "@shared/pageforge/pages/assistant";
-import { pageForgeIdSchema } from "@shared/types";
+import { pageForgeAssistantTarget } from "@internal/pageforge/pages/assistant";
+import { pageForgeIdSchema } from "@internal/types";
+import { sameOrigin } from "@mydevstudio/services/auth";
 
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import { generatePageForgeProposal } from "@/features/pageforge/assistant/assistant";

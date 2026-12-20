@@ -1,5 +1,5 @@
-import type { PortfolioProfile } from "@shared/types";
-import type { CvExtraction } from "@shared/types/cv";
+import type { PortfolioProfile } from "@internal/types";
+import type { CvExtraction } from "@internal/types/cv";
 
 export const cvImportGroups = [
   "personal",

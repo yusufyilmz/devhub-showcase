@@ -4,7 +4,7 @@ import {
   type PageForgeSectionDraft,
   pageForgeGalleryLimits,
   pageForgeSectionDraftSchema,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { archivedExamples } from "./catalog-examples";
 import { portfolioExamples } from "./portfolio-examples";

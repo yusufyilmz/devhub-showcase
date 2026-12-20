@@ -1,13 +1,13 @@
 import { useId } from "react";
 
-import { getPortfolioCopy, type PortfolioProfile } from "@shared/types";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Label } from "@shared/ui/label";
-import { SortableList } from "@shared/ui/sortable-list";
-import { TextField } from "@shared/ui/text-field";
-import { Textarea } from "@shared/ui/textarea";
-import { Typography } from "@shared/ui/typography";
+import { getPortfolioCopy, type PortfolioProfile } from "@internal/types";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { Label } from "@mydevstudio/ui/label";
+import { SortableList } from "@mydevstudio/ui/sortable-list";
+import { TextField } from "@mydevstudio/ui/text-field";
+import { Textarea } from "@mydevstudio/ui/textarea";
+import { Typography } from "@mydevstudio/ui/typography";
 
 type PortfolioFooter = NonNullable<PortfolioProfile["footer"]>;
 type FooterLink = NonNullable<PortfolioFooter["links"]>[number];

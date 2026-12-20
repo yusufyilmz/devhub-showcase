@@ -2,10 +2,10 @@ import { createHash } from "node:crypto";
 
 import { z } from "zod";
 
-import { readOwnedPortfolioTransferSource } from "@shared/lib/services/profile";
-import { importPortfolioDraft, portfolioTransferFields } from "@shared/pageforge/portfolio";
-import { pageForgeTransferByteLimit, readPageForgeTransfer } from "@shared/pageforge/transfer";
-import type { PageForgeTransferDraft } from "@shared/types/page";
+import { readOwnedPortfolioTransferSource } from "@internal/lib/services/profile";
+import { importPortfolioDraft, portfolioTransferFields } from "@internal/pageforge/portfolio";
+import { pageForgeTransferByteLimit, readPageForgeTransfer } from "@internal/pageforge/transfer";
+import type { PageForgeTransferDraft } from "@internal/types/page";
 
 import { makePageForgeRendition } from "@/features/pageforge/media/image-rendition";
 

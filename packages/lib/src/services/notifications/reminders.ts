@@ -1,5 +1,5 @@
-import type { Workspace } from "@shared/types";
-import { dateKey } from "@shared/utils/date";
+import type { Workspace } from "@internal/types";
+import { dateKey } from "@internal/utils/date";
 
 import { ScheduleService } from "../schedule/index";
 

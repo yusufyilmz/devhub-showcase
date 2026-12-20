@@ -1,4 +1,4 @@
-export * from "@shared/types/fitness";
+export * from "@internal/types/fitness";
 
 export * from "./fitness-assistant";
 export * from "./fitness-context";

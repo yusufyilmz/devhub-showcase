@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { createEmptyProfile } from "@shared/types";
-import type { SupabaseDbClient } from "@shared/types/supabase";
+import { createEmptyProfile } from "@internal/types";
+import type { SupabaseDbClient } from "@internal/types/supabase";
 
 import { ensureUserProfile } from "./user-profile";
 

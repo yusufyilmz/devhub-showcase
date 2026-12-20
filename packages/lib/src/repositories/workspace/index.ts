@@ -1,7 +1,7 @@
 import { and, eq, sql } from "drizzle-orm";
 
-import { workspaceSchema } from "@shared/types";
-import type { Workspace } from "@shared/types/workspace";
+import { workspaceSchema } from "@internal/types";
+import type { Workspace } from "@internal/types/workspace";
 
 import type { Database, Transaction } from "../../db/client";
 import {

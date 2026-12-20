@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { Workspace } from "@shared/types";
+import type { Workspace } from "@internal/types";
 
 import { starterWorkspace } from "./defaults";
 import {

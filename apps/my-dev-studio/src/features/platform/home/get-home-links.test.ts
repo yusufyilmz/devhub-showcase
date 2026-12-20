@@ -8,13 +8,13 @@ const mocks = vi.hoisted(() => ({
   publicProfile: vi.fn(),
   select: vi.fn(),
 }));
-vi.mock("@shared/auth/server", () => ({
+vi.mock("@mydevstudio/services/auth/server", () => ({
   createClient: async () => ({
     auth: { getUser: mocks.getUser },
     from: mocks.from,
   }),
 }));
-vi.mock("@shared/lib/services/published-profile", () => ({
+vi.mock("@internal/lib/services/published-profile", () => ({
   readPublicProfile: mocks.publicProfile,
 }));
 

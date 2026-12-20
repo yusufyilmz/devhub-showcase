@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 
-import { executePortfolioSchedules } from "@shared/lib/services/publication-schedule";
+import { executePortfolioSchedules } from "@internal/lib/services/publication-schedule";
 
 import { env } from "@/env";
 

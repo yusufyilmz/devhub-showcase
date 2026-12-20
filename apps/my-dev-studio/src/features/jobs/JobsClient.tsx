@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 
-import { JobsDashboard } from "@shared/pageforge/portfolio/jobs";
+import { JobsDashboard } from "@internal/pageforge/portfolio/jobs";
 
 import type { submitJobResearch } from "@/features/jobs/research/job-research";
 import type { submitJobCommand } from "@/features/jobs/workspace/job-command";

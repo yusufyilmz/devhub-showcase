@@ -1,5 +1,5 @@
-import type { PortfolioWorkspace } from "@shared/types";
-import type { SupabaseDbClient } from "@shared/types/supabase";
+import type { PortfolioWorkspace } from "@internal/types";
+import type { SupabaseDbClient } from "@internal/types/supabase";
 
 import { ProfileAccessError } from "../../repositories/profile/contract";
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import type { PageForgeDraft } from "@shared/types";
+import type { PageForgeDraft } from "@internal/types";
 
 import { DesignBuilder } from "./DesignBuilder";
 import { PageBuilder } from "./PageBuilder";

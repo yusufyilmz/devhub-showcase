@@ -1,10 +1,13 @@
 import { redirect } from "next/navigation";
 
-import { requireConfirmedUser } from "@shared/auth";
-import { createClient as createServerClient } from "@shared/auth/server";
-import { BillingSettings } from "@shared/billing/components";
-import { StudioPageHeading } from "@shared/ui/studio";
+import { requireConfirmedUser } from "@mydevstudio/services/auth";
+import { createClient as createServerClient } from "@mydevstudio/services/auth/server";
+import { StudioPageHeading } from "@mydevstudio/ui/studio";
 
+import { env } from "@/env";
+import { BillingSettings } from "@/features/billing/billing-settings";
+
+import { assignBillingProfileAction, readBillingSummaryAction } from "./account-actions";
 import { readBillingProfileAction } from "./actions";
 
 export default async function BillingPage({
@@ -13,13 +16,14 @@ export default async function BillingPage({
   searchParams: Promise<{ checkout?: string }>;
 }) {
   try {
-    await requireConfirmedUser(await createServerClient());
+    await requireConfirmedUser(await createServerClient(env));
   } catch {
     redirect("/login");
   }
   const returned = (await searchParams).checkout === "returned";
   return (
     <BillingSettings
+      assignAction={assignBillingProfileAction}
       heading={
         <StudioPageHeading
           description="Review your plan and usage. Pro adds optional visitor chat and private editing proposals."
@@ -27,7 +31,8 @@ export default async function BillingPage({
           title="Subscription settings"
         />
       }
-      readProfile={readBillingProfileAction}
+      readProfileAction={readBillingProfileAction}
+      readSummaryAction={readBillingSummaryAction}
       returned={returned}
     />
   );

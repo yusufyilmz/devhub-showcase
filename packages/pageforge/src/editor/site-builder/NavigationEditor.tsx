@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import { FileText } from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
-import { Switch } from "@shared/ui/switch";
+import { FileText } from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
+import { Switch } from "@mydevstudio/ui/switch";
 
 import { MoveButtons } from "../shared/BuilderDock";
 

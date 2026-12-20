@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 
 import { describe, test } from "vitest";
 
-import { createTask, validateWorkspace, workspaceSchema } from "@shared/types";
-import { dateKey, monday } from "@shared/utils/date";
+import { createTask, validateWorkspace, workspaceSchema } from "@internal/types";
+import { dateKey, monday } from "@internal/utils/date";
 
 import { seedWorkspace } from "../../db/seed";
 import { MealPlanningService, ShoppingListService, WeeklyPlanningService } from "../meal/index";

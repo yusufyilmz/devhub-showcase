@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { pageEditor } from "@shared/pageforge/pages";
-import { instantiatePageForgeTemplate } from "@shared/pageforge/templates";
-import { readPageForgeTransfer } from "@shared/pageforge/transfer";
+import { pageEditor } from "@internal/pageforge/pages";
+import { instantiatePageForgeTemplate } from "@internal/pageforge/templates";
+import { readPageForgeTransfer } from "@internal/pageforge/transfer";
 
 import { GET, POST } from "./route";
 
@@ -11,10 +11,10 @@ const resources = vi.hoisted(() => ({
   listAssets: vi.fn(),
   readDraftAsset: vi.fn(),
 }));
-vi.mock("@shared/lib/services/pageforge-collections", () => ({
+vi.mock("@internal/lib/services/pageforge-collections", () => ({
   getPageForgeCollections: async () => resources,
 }));
-vi.mock("@shared/lib/services/pageforge-releases", () => ({
+vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => resources,
 }));
 const drafts = vi.hoisted(() => ({
@@ -26,7 +26,7 @@ const drafts = vi.hoisted(() => ({
 vi.mock("@/features/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => drafts,
 }));
-vi.mock("@shared/auth", () => ({
+vi.mock("@mydevstudio/services/auth", () => ({
   sameOrigin: (r: Request) => r.headers.get("origin") === "https://studio.test",
 }));
 const siteId = "11111111-1111-4111-8111-111111111111";

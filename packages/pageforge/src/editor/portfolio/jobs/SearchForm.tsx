@@ -1,9 +1,9 @@
 import { useId, useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { Checkbox } from "@shared/ui/checkbox";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
+import { Button } from "@mydevstudio/ui/button";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
 
 import { NativeSelect } from "../PortfolioFields";
 import type { RunJobAction, Search, SearchFilters } from "./types";

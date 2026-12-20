@@ -1,4 +1,4 @@
-import { notificationWorker } from "@shared/notifications/worker";
+import { notificationWorker } from "@mydevstudio/services/notifications/worker";
 
 export function GET() {
   return new Response(

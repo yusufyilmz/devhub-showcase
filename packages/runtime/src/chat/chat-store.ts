@@ -5,7 +5,7 @@ import { createContext, useContext } from "react";
 import { createStore, useStore } from "zustand";
 import { persist } from "zustand/middleware";
 
-import { type ChatMessage, ChatRole, type ChatType } from "@shared/types";
+import { type ChatMessage, ChatRole, type ChatType } from "@internal/types";
 
 import { chatStorage } from "../storage/chatStorage";
 

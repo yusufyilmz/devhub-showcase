@@ -3,8 +3,8 @@ import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, mocked, waitFor } from "storybook/test";
 
-import type { AssistantActions } from "@shared/runtime/studio";
-import { profile, validateProfile } from "@shared/types";
+import type { AssistantActions } from "@internal/runtime/studio";
+import { profile, validateProfile } from "@internal/types";
 
 import { StudioChat } from "./StudioChat";
 

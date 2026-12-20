@@ -1,6 +1,6 @@
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shared/ui/tabs";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mydevstudio/ui/tabs";
 
 import { ItemCollections } from "../content/ItemCollections";
 import { ItemContent } from "../content/ItemContent";

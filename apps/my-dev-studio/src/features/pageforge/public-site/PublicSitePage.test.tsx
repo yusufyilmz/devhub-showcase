@@ -14,7 +14,7 @@ vi.mock("../publishing/domain-routing", () => ({
   getPageForgeCustomOrigin: async () => "https://new.example",
   pageForgePublicUrl: (_handle: string, path: string, origin: string) => new URL(path, origin).href,
 }));
-vi.mock("@shared/lib/services/pageforge-collections", () => ({
+vi.mock("@internal/lib/services/pageforge-collections", () => ({
   readPageForgeCollection: async (
     _handle: string,
     slug: string,

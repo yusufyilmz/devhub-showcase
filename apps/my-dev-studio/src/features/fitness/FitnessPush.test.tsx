@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { LocaleProvider } from "@shared/i18n/react";
+import { LocaleProvider } from "@internal/config/i18n/react";
 
 import { FitnessPush } from "./FitnessPush";
 
@@ -10,8 +10,10 @@ const path = "/studio/fitness/notifications";
 const endpoint = "https://fcm.googleapis.com/private";
 const subscription = { endpoint, keys: { auth: "private", p256dh: "key" } };
 const push = vi.hoisted(() => ({ capabilities: vi.fn(), enable: vi.fn() }));
-vi.mock("@shared/notifications", () => ({ notificationCapabilities: push.capabilities }));
-vi.mock("@shared/notifications/client", () => ({
+vi.mock("@mydevstudio/services/notifications", () => ({
+  notificationCapabilities: push.capabilities,
+}));
+vi.mock("@mydevstudio/services/notifications/client", () => ({
   NotificationClient: class {
     enablePush = push.enable;
   },

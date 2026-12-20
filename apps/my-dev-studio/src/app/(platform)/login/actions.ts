@@ -3,7 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { googleAuthOrigin } from "@shared/auth/oauth";
+import { googleAuthOrigin } from "@mydevstudio/services/auth/oauth";
 
 import { env } from "@/env";
 import { authHandlers } from "@/features/auth/get-auth-handlers";
@@ -23,7 +23,7 @@ export async function signInWithGoogle(next?: string) {
   if (
     !origin ||
     new URL(origin).host !== host ||
-    (env.GOOGLE_AUTH_ORIGIN && googleAuthOrigin() !== origin)
+    (env.GOOGLE_AUTH_ORIGIN && googleAuthOrigin(env.GOOGLE_AUTH_ORIGIN) !== origin)
   ) {
     redirect(failure);
   }

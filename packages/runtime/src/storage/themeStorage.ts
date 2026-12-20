@@ -1,9 +1,9 @@
-import { getPortfolioThemeVariables, portfolioThemes } from "@shared/types";
+import { getPortfolioThemeVariables, portfolioThemes } from "@internal/types";
 import {
   type AppearanceMode,
   appearanceOptions,
   interfaceThemePresets,
-} from "@shared/ui/theme/appearance";
+} from "@mydevstudio/ui/theme/appearance";
 
 import { accountPreferenceSession } from "./accountPreferenceSession";
 import { localStorageBase, versionedStorage } from "./browserStorage";

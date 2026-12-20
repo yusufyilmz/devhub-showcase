@@ -1,5 +1,5 @@
-import type { ExperienceWithCompanyProjectAndSkills, PortfolioLanguage } from "@shared/types";
-import type { FolderStackDirection } from "@shared/ui/folder-stack";
+import type { ExperienceWithCompanyProjectAndSkills, PortfolioLanguage } from "@internal/types";
+import type { FolderStackDirection } from "@mydevstudio/ui/folder-stack";
 
 export type ExperienceDirection = FolderStackDirection;
 

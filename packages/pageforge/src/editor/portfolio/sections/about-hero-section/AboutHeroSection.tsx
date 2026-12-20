@@ -2,7 +2,7 @@ import "./about-hero-section.css";
 
 import { cn } from "cn";
 
-import { SectionHeading } from "@shared/ui/section-heading";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { HeroSurface } from "../../chrome/hero/hero-surface";
 import { ItemCollections } from "../content/ItemCollections";

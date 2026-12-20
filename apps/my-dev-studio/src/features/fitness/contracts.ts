@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { fitnessChange } from "@shared/lib/services/fitness";
+import { fitnessChange } from "@internal/lib/services/fitness";
 
 export const updateDay = z.strictObject({
   change: fitnessChange,

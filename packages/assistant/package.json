@@ -1,5 +1,5 @@
 {
-  "name": "@shared/assistant",
+  "name": "@internal/assistant",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -35,15 +35,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@shared/billing": "workspace:*",
-    "@shared/config": "workspace:*",
-    "@shared/env": "workspace:*",
-    "@shared/i18n": "workspace:*",
-    "@shared/lib": "workspace:*",
-    "@shared/pageforge": "workspace:*",
-    "@shared/runtime": "workspace:*",
-    "@shared/types": "workspace:*",
-    "@shared/ui": "workspace:*",
+    "@internal/config": "workspace:*",
+    "@internal/lib": "workspace:*",
+    "@internal/pageforge": "workspace:*",
+    "@internal/runtime": "workspace:*",
+    "@internal/types": "workspace:*",
+    "@mydevstudio/services": "workspace:*",
+    "@mydevstudio/ui": "workspace:*",
     "compromise": "catalog:",
     "handlebars": "catalog:",
     "js-tiktoken": "catalog:",
@@ -55,8 +53,8 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@shared/test": "workspace:*",
-    "@shared/typescript-config": "workspace:*",
+    "@internal/test": "workspace:*",
+    "@mydevstudio/dev-tools": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
@@ -66,6 +64,7 @@
     "jsdom": "catalog:",
     "react-dom": "catalog:",
     "storybook": "catalog:",
+    "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

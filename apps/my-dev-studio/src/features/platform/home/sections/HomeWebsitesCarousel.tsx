@@ -4,10 +4,15 @@ import { useEffect, useState } from "react";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { Carousel, type CarouselApi, CarouselContent, CarouselItem } from "@shared/ui/carousel";
-import { Lightbox } from "@shared/ui/lightbox";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import {
+  Carousel,
+  type CarouselApi,
+  CarouselContent,
+  CarouselItem,
+} from "@mydevstudio/ui/carousel";
+import { Lightbox } from "@mydevstudio/ui/lightbox";
 
 import { ExampleSite, type SiteCard, type SiteKind } from "./ExampleSite";
 

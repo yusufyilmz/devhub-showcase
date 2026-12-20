@@ -17,7 +17,7 @@ export type {
   Skill,
   Skills,
   TechnicalChallenge,
-} from "@shared/types/cv";
+} from "@internal/types/cv";
 
 export * from "./pdf/cv-response";
 export { createCvData } from "./pdf/data";

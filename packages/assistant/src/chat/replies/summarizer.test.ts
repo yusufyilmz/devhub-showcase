@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { ChatRole } from "@shared/types";
+import { ChatRole } from "@internal/types";
 
 import { summarizeQuestions } from "./summarizer";
 

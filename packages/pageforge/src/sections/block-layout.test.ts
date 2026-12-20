@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { PageForgeSectionNode } from "@shared/types/page";
+import type { PageForgeSectionNode } from "@internal/types/page";
 
 import { id, text } from "../__mocks__/fixtures";
 import { canNest, insertBlock, locate, removeBlock } from "./block-layout";

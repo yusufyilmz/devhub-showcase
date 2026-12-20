@@ -1,0 +1,17 @@
+{
+  "components": [
+    {
+      "component": "ActivityItem",
+      "module": "activity-item",
+      "source": "shared/ui/src/socials/activity/ActivityItem.tsx",
+      "url": "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=709-5420"
+    },
+    {
+      "component": "ActivityItemLoading",
+      "module": "activity-item-loading",
+      "source": "shared/ui/src/socials/activity/ActivityItemLoading.tsx",
+      "url": "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=712-5407"
+    }
+  ],
+  "templateFile": "./Activity.figma.batch.ts"
+}

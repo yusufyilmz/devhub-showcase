@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { pageForgeSectionBackgroundSchema } from "@shared/types/page";
+import { pageForgeSectionBackgroundSchema } from "@internal/types/page";
 
 import { id } from "../__mocks__/fixtures";
 import { applySectionCommands } from "./commands";

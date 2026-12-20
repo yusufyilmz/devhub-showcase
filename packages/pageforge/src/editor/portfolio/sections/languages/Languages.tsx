@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
 
-import { cn } from "@shared/ui/cn";
+import { cn } from "@mydevstudio/ui/cn";
 
 import { Section } from "../frame/Section";
 import { LanguageItem } from "./LanguageItem";

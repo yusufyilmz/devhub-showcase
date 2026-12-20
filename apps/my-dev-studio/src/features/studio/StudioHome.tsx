@@ -1,5 +1,5 @@
-import { format, getMessages, type Locale } from "@shared/i18n";
-import { Button } from "@shared/ui/button";
+import { format, getMessages, type Locale } from "@internal/config/i18n";
+import { Button } from "@mydevstudio/ui/button";
 
 import { newPagePath, sitePath, sitesPath } from "@/features/pageforge/routes";
 

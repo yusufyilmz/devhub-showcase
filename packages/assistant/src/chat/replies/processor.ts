@@ -1,7 +1,7 @@
 import type { Logger } from "pino";
 
-import type { ChatMessage, CVModel } from "@shared/types";
-import { ChatRole } from "@shared/types";
+import type { ChatMessage, CVModel } from "@internal/types";
+import { ChatRole } from "@internal/types";
 
 import { formatAllCV, formatCVCategory } from "../../cv/model/formatter";
 import { ClassifierService } from "./classifier";

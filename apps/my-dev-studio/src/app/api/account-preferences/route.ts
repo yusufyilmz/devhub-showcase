@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { sameOrigin } from "@shared/auth";
-import { writeAccountPreferences } from "@shared/lib/services/account-preferences";
+import { writeAccountPreferences } from "@internal/lib/services/account-preferences";
+import { sameOrigin } from "@mydevstudio/services/auth";
 
 import { validAccountPreference } from "@/features/account/preferences/account-preferences-data";
 

@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { usePortfolioActions } from "@internal/runtime/studio";
+import type { GoogleProfileReview } from "@internal/types";
 import {
   type GoogleConsent,
   type GoogleProfileCategory,
   loadGoogleConsent,
   requestGoogleProfileConsent,
-} from "@shared/auth/providers";
-import { usePortfolioActions } from "@shared/runtime/studio";
-import type { GoogleProfileReview } from "@shared/types";
+} from "@mydevstudio/services/auth/providers";
 
 export function useGoogleImport() {
   const { importProfile, setup } = usePortfolioActions().google;

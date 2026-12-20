@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
-import { sameOrigin } from "@shared/auth";
-import { revokeGoogleToken } from "@shared/lib/services/calendar";
+import { revokeGoogleToken } from "@internal/lib/services/calendar";
+import { sameOrigin } from "@mydevstudio/services/auth";
 
 import { calendarJson, calendarSession } from "@/features/calendar/get-access";
 import {

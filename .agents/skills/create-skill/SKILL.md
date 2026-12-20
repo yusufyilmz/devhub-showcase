@@ -13,6 +13,6 @@ A skill earns its place when the task recurs and an agent would get it wrong wit
 2. Follow the [workflow](workflows/create-and-evaluate.md) to define the trigger, write and test. Scaffold new skills with `pnpm skills scaffold <name> --description "<trigger>"`. Edit existing ones in place.
 3. Use the [standards](references/authoring-standards.md) for frontmatter limits, file layout and writing.
 4. Check every path, command, export and link against the current source. Stale facts do more harm than missing ones because agents trust them.
-5. Run `pnpm check:skills`, `pnpm check:docs` and `pnpm check:links`. After adding, renaming or removing a skill, update the routes in [rules.yaml](../../rules.yaml) and run `pnpm agents`.
+5. Run `pnpm check:skills`, `pnpm check:docs` and `pnpm check:links`. After adding, renaming or removing a skill, update the routes in [rules.yaml](../../rules.yaml) and run `pnpm generate:agents-md`.
 
-To only shorten an entry file, use [compact](../compact-context/SKILL.md). Report which trigger cases you ran and which you only read through.
+For shortening or merging skills, use the [compact-context checklist](../compact-context/SKILL.md#mode-2-compact-a-project-skill) before editing. Report which trigger cases you ran and which you only read through.

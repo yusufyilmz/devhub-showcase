@@ -5,7 +5,7 @@ import type {
   PageForgeSectionDraft,
   PageForgeSectionNode,
   PageForgeSectionTheme,
-} from "@shared/types/page";
+} from "@internal/types/page";
 
 import { availableSides, insertBlock, locate, removeBlock } from "../sections/block-layout";
 import { createSection } from "../sections/documents";

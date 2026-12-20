@@ -2,10 +2,10 @@
 
 import type { ReactNode } from "react";
 
-import { getMessages } from "@shared/i18n";
-import type { PageForgeSectionNode } from "@shared/types/page";
-import { ItemCollections } from "@shared/ui/item-collections";
-import { ContentTabs } from "@shared/ui/tabs";
+import { getMessages } from "@internal/config/i18n";
+import type { PageForgeSectionNode } from "@internal/types/page";
+import { ItemCollections } from "@mydevstudio/ui/item-collections";
+import { ContentTabs } from "@mydevstudio/ui/tabs";
 
 import { PricingComparison } from "./PricingComparison";
 import { useVisibleEntries } from "./useVisibleEntries";

@@ -9,8 +9,8 @@
           "options": {
             "patterns": [
               {
-                "group": ["@shared/runtime", "@shared/runtime/**"],
-                "message": "Use relative imports within @shared/runtime instead of the package alias."
+                "group": ["@internal/runtime", "@internal/runtime/**"],
+                "message": "Use relative imports within @internal/runtime instead of the package alias."
               }
             ]
           }

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { buildOwnerPortfolioKnowledge, profile } from "@shared/types";
+import { buildOwnerPortfolioKnowledge, profile } from "@internal/types";
 
 import { PortfolioEditModel } from "./portfolio-edit-model";
 import { studioAgentInstructions } from "./studio-agent-prompt";

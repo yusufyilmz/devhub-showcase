@@ -1,10 +1,10 @@
 import { useId } from "react";
 
-import { useMessages } from "@shared/i18n/react";
-import { Badge } from "@shared/ui/badge";
-import { Button } from "@shared/ui/button";
-import { Card } from "@shared/ui/card";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { useMessages } from "@internal/config/i18n/react";
+import { Badge } from "@mydevstudio/ui/badge";
+import { Button } from "@mydevstudio/ui/button";
+import { Card } from "@mydevstudio/ui/card";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import type { JobsData, RunJobAction } from "./types";
 

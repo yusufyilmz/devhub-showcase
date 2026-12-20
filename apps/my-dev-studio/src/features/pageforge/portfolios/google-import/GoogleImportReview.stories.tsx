@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { type GoogleImportField, type GoogleProfileReview, profile } from "@shared/types";
+import { type GoogleImportField, type GoogleProfileReview, profile } from "@internal/types";
 
 import { GoogleImportReview } from "./GoogleImportReview";
 

@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
-import { sameOrigin } from "@shared/auth";
-import { createPageForgeTransfer, pageForgeTransferByteLimit } from "@shared/pageforge/transfer";
-import { pageForgeIdSchema } from "@shared/types";
+import { createPageForgeTransfer, pageForgeTransferByteLimit } from "@internal/pageforge/transfer";
+import { pageForgeIdSchema } from "@internal/types";
+import { sameOrigin } from "@mydevstudio/services/auth";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import {

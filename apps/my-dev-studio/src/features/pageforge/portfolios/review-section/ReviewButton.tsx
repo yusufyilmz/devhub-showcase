@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { useNotification } from "@shared/runtime/notifications";
-import { ReviewState } from "@shared/types/portfolio";
-import { Button } from "@shared/ui/button";
+import { useNotification } from "@internal/runtime/notifications";
+import { ReviewState } from "@internal/types/portfolio";
+import { Button } from "@mydevstudio/ui/button";
 
 import type { ReviewButtonOptions } from "./types";
 

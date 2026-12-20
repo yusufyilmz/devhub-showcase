@@ -7,7 +7,7 @@ import {
   usernameSchema,
   validateProfile,
   validatePublicProfile,
-} from "@shared/types";
+} from "@internal/types";
 
 import { discoveryClient } from "../../db/supabase";
 import { ProfileNotFoundError, ProfileSetupError } from "../../repositories/profile/contract";

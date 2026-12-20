@@ -2,12 +2,12 @@
 
 import { type FormEvent, startTransition, useActionState, useState } from "react";
 
-import { Button } from "@shared/ui/button";
-import { Checkbox } from "@shared/ui/checkbox";
-import { ArrowRight, FileText, Lock } from "@shared/ui/icons";
-import { Input } from "@shared/ui/input";
-import { Label } from "@shared/ui/label";
-import { SelectField, SelectItem } from "@shared/ui/select";
+import { Button } from "@mydevstudio/ui/button";
+import { Checkbox } from "@mydevstudio/ui/checkbox";
+import { ArrowRight, FileText, Lock } from "@mydevstudio/ui/icons";
+import { Input } from "@mydevstudio/ui/input";
+import { Label } from "@mydevstudio/ui/label";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 export type StarterApplyIssue =
   | "title"

@@ -4,12 +4,12 @@ import { useState } from "react";
 
 import { cn } from "cn";
 
-import { getSocialWork } from "@shared/types";
-import { Card } from "@shared/ui/card";
-import { Chip } from "@shared/ui/chip";
-import { Eyebrow } from "@shared/ui/eyebrow";
-import { Media } from "@shared/ui/media";
-import { SectionHeading } from "@shared/ui/section-heading";
+import { getSocialWork } from "@internal/types";
+import { Card } from "@mydevstudio/ui/card";
+import { Chip } from "@mydevstudio/ui/chip";
+import { Eyebrow } from "@mydevstudio/ui/eyebrow";
+import { Media } from "@mydevstudio/ui/media";
+import { SectionHeading } from "@mydevstudio/ui/section-heading";
 
 import { isWebLink } from "../../is-web-link";
 import { isSectionImage } from "../content/section-image";

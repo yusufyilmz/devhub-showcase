@@ -1,9 +1,9 @@
 "use client";
 
-import { useMessages } from "@shared/i18n/react";
-import type { PageForgePageDraft } from "@shared/types/page";
-import { Button } from "@shared/ui/button";
-import { Dialog, DialogContent } from "@shared/ui/dialog";
+import { useMessages } from "@internal/config/i18n/react";
+import type { PageForgePageDraft } from "@internal/types/page";
+import { Button } from "@mydevstudio/ui/button";
+import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
 
 import { sectionName } from "../shared/DesignFields";
 

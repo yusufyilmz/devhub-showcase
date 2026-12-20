@@ -1,5 +1,5 @@
-import { format, getMessages, type Locale } from "@shared/i18n";
-import { getPortfolioCopy } from "@shared/types";
+import { format, getMessages, type Locale } from "@internal/config/i18n";
+import { getPortfolioCopy } from "@internal/types";
 
 type LayoutAction = { href: string; signedIn: boolean };
 
@@ -36,7 +36,7 @@ function sharedLayout(locale: Locale, action: LayoutAction) {
           { href: "/auth/terms", label: legal.terms.title },
           {
             external: true,
-            href: "https://github.com/yusufyilmz/devhub-showcase",
+            href: "https://github.com/yusufyilmz/mydevstudio",
             label: homeFooter.sourceOnGitHub,
           },
         ],

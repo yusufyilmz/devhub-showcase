@@ -1,4 +1,4 @@
-import { Badge } from "@shared/ui/badge";
+import { Badge } from "@mydevstudio/ui/badge";
 
 import { ItemContent } from "../content/ItemContent";
 import { ItemMedia } from "../content/ItemMedia";
