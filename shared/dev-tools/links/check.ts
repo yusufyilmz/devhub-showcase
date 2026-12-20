@@ -36,6 +36,8 @@ function httpLinks(files: string[]): Map<string, { file: string; line: number; u
 }
 
 async function checkUrl(url: string): Promise<string | undefined> {
+  const host = URL.parse(url)?.host;
+  if (!host) return "Invalid external URL";
   try {
     const response = await fetch(url, {
       method: "GET",
@@ -43,9 +45,10 @@ async function checkUrl(url: string): Promise<string | undefined> {
       signal: AbortSignal.timeout(15_000),
     });
     if (response.ok) return undefined;
-    return `HTTP ${response.status}`;
-  } catch (error) {
-    return error instanceof Error ? error.message : String(error);
+    return `${host}: HTTP ${response.status}`;
+  } catch {
+    // Both the URL and provider errors can contain private link parameters.
+    return `${host}: Network error`;
   }
 }
 
@@ -70,10 +73,9 @@ export async function checkLinks(options: CheckLinksOptions = {}): Promise<DocIs
       issuesWithNetwork.push({
         file: path.relative(root, link.file).split(path.sep).join("/"),
         line: link.line,
-        message: `${link.url}: ${message}`,
+        message,
         rule: "external-link",
         severity: "error",
-        url: link.url,
       });
     }
     await next();

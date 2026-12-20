@@ -18,9 +18,29 @@ The [change selector](../shared/dev-tools/mydevstudio/ci/changes.ts) compares th
 
 ## npm package checks
 
-[Check npm packages](../.github/workflows/publish.yml) is paused. Once re-enabled, the job runs only on pushes to `master` that match the workflow's path filters in a public repository. Run `pnpm test:publish` locally for the same checks. The workflow has read access and needs no npm credentials.
+[Publish npm packages](../.github/workflows/publish.yml) validates pull requests that touch shared packages or release inputs. The validation job has read access and receives no npm publishing credentials. It runs the dependency audit, typechecks and tests all three packages, builds candidate archives, and checks them in fresh consumer projects.
 
-The CLI and services checks run `npm publish --dry-run` offline against a disabled registry address. They compare the reported name, version and checksum with each archive before installing it in a temporary project. Services tests cover imports with and without optional providers. The TypeScript check compares the provider-enabled install against the same Next.js and Supabase versions alone. The [UI check](../shared/dev-tools/pack/npm-packages.node-test.mjs) installs the private `@mydevstudio/ui` archive in a separate project, resolves every subpath and typechecks imports including stylesheets. The checks run locally without uploading a package or verifying registry access.
+**Release trigger.** To release `@mydevstudio/dev-tools`, `@mydevstudio/services` and `@mydevstudio/ui` together, increase the stable version in [shared/release.json](../shared/release.json). The workflow compares it with the version on `main` before the entire push. The workspace manifests stay private.
+
+Adding the file records the existing `0.1.0` release. The first addition, formatting changes and lower versions still run validation but skip artifact upload and publication. Invalid versions or unavailable Git history fail the check. To preview the decision from a branch with an up-to-date `origin/main`, run `node shared/dev-tools/pack/release.mjs --check-version "$(git rev-parse origin/main)"`. This prints `publish=true` or `publish=false` without contacting npm.
+
+### Before an automated release
+
+1. Confirm publishing rights for the `@mydevstudio` scope and check each package's current version. Configure the GitHub `npm` environment for `main` and set any required reviewers.
+2. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for each package using owner `yusufyilmz`, repository `mydevstudio`, workflow `publish.yml` and environment `npm`. Allow direct publication. If a new package needs an initial authenticated publish, put a short-lived granular token with the required package or scope write permissions in the environment secret `NPM_TOKEN`. Remove the secret after switching to trusted publishing.
+3. Run `pnpm test:publish` to rehearse locally. The npm dry run uses an offline, disabled registry. The consumer installs need registry access or a populated pnpm store. Set `NPM_RELEASE_DIR` to a new temporary directory to keep the tested tarballs. Local rehearsal does not publish.
+
+### What gets published
+
+| Package | Contents verified in the consumer |
+| --- | --- |
+| [Dev tools](../shared/dev-tools/docs/npm.md) | Compiled CLI, declarations, templates and presets. The three commands run in a standalone app. |
+| [Services](../shared/services/README.md) | Compiled modules and declarations. Tests cover portable imports and optional providers separately. |
+| [UI](../shared/ui/docs/npm.md) | React, TypeScript and CSS sources plus styling guidance. All subpaths resolve without stories, tests or app media. |
+
+On the release push, the validation job retains the exact archives that passed the [consumer tests](../shared/dev-tools/pack/npm-packages.node-test.mjs). A separate job verifies their checksums, then checks all three manifests and registry versions before publishing with provenance. Only this job can request an OIDC token.
+
+npm publishes packages individually. If a run stops after a partial release, rerun the failed job with the original artifacts. The [release script](../shared/dev-tools/pack/release.mjs) skips an existing version with matching integrity and stops on different bytes. For a conflicting version, investigate the existing release and choose a new version for the next release PR. Confirm all three versions and provenance on npm after publication.
 
 ## Existing deployment target and configuration
 

@@ -43,7 +43,7 @@
 - [Assistant chat, proposal review and companion guides](#assistant-package)
 - [Assistant token budgeting](#assistant-token-budget)
 - [Public policies and Google consent branding](#auth-policies)
-- [Sign-in, owner workspace and access boundaries](#authentication)
+- [Password submission, sign-in and workspace access](#authentication)
 - [Layered backgrounds and spotlight](#background-layers)
 - [Sandbox billing, plan refresh, assignment and allowances](#billing)
 - [Built-in sections, item selection and order](#built-in-sections)
@@ -137,7 +137,7 @@
 - [Actions selection and CTA](#actions-selection-and-cta)
 - [Shared environment validation](#shared-environment)
 - [Shared public footer and saved portfolio links](#shared-footer)
-- [Shared CLI, npm packages and workspace cleanup](#shared-tooling)
+- [CLI safety, npm version checks and workspace cleanup](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Banner tones, status labels and avatar fallback](#ui-feedback-review-checks)
 - [Socials threads, composer and notification preferences](#ui-socials-review-checks)
@@ -178,7 +178,7 @@ Route structure: [App route colocation](#route-colocation).
 
 See [workspace catalog generation and lookup](#catalog-generation) for local checks.
 
-Workspace tooling includes [Shared CLI, test packages and workspace cleanup](#shared-tooling), [Generated agent instructions](#agent-instructions), [Skill validation](#skill-validation), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
+Workspace tooling includes [CLI safety, npm version checks and workspace cleanup](#shared-tooling), [Generated agent instructions](#agent-instructions), [Skill validation](#skill-validation), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
 
 Storybook tooling: [Storybook title rewriting](#storybook-title-rewriting).
 
@@ -246,7 +246,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | PageForge assistant | Metered proposal generation and explicit approval through a Server Action | [Open guide](#pageforge-assistant) |
 | PageForge custom domains | Premium domain ownership, public routing and hosted fallback | [Open guide](#pageforge-domains) |
 | PageForge platform expansion | Pilot evidence, cost scenarios and independent acceptance criteria for integrations | [Open guide](#pageforge-expansion) |
-| Sign-in screen, owner workspace and access boundaries | Implemented; live OAuth needs provider configuration | [Open guide](#authentication) |
+| Password submission, sign-in and workspace access | Implemented. Live OAuth requires provider configuration. | [Open guide](#authentication) |
 | Guided portfolio setup, CV import and section-by-section details | Implemented | [Open guide](#onboarding) |
 | Completion checklist — task 06 | Implemented | [Open guide](#completion) |
 | Draft undo/redo and reorder focus — task 09 | Implemented | [Open guide](#undo-redo) |
@@ -687,7 +687,7 @@ Run on 5 December 2026 in the selected `mydevstudio` checkout. Component and fix
 
 ## authentication
 
-**Sign-in, owner workspace and access boundaries**
+**Password submission, sign-in and workspace access**
 
 **Scope/status:** Implemented; live OAuth needs provider configuration.
 
@@ -705,6 +705,8 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 4 | [Open](https://mydevstudio.vercel.app/missing-portfolio) | `/missing-portfolio` | Open an unknown username and a known private test username. | Both remain unavailable publicly; there is no fallback to the site owner's portfolio. | Not run |
 | 5 | [Open MyDevStudio login](https://mydevstudio.vercel.app/login) | `/login` | Open the signed-out page on desktop. Repeat with reduced motion and at phone width. | The right panel shows a portfolio and CV illustration that plays once on load. Reduced motion shows the static illustration. The sign-in form is visible on mobile. | Not run |
 | 6 | [Open a previous studio link](https://mydevstudio.vercel.app/admin/jobs) | `/admin/jobs` | While signed in, open a saved `/admin` address. | The browser lands on `/studio/jobs` and shows that account's Job Hunter. | Not run |
+| 7 | [Sign in](https://mydevstudio.vercel.app/login) | `/login` | In a signed-out preview, disable JavaScript and reload. Inspect the form containing the **Password** field without entering any credentials. | The form has `method="post"` and `action="/api/auth/session"`. The endpoint expects JSON, so completing sign-in requires JavaScript. | Not run |
+| 8 | [Sign in](https://mydevstudio.vercel.app/login) | `/login` | Re-enable JavaScript, reload and select **Open studio →** with a disposable confirmed account. In the network panel check only the request method, URL and content type. | The form sends a JSON POST to `/api/auth/session` with no credentials in the URL. The account opens its own workspace. | Not run |
 
 ### Related evidence and detail
 
@@ -3452,7 +3454,7 @@ Return to the [manual testing index](#index).
 
 ## shared-tooling
 
-**Shared CLI, npm packages and workspace cleanup**
+**CLI safety, npm version checks and workspace cleanup**
 
 This section covers the [development commands](../../shared/dev-tools/README.md) and [shared test tools](../../packages/test/README.md), including cleanup of generated files.
 
@@ -3470,8 +3472,13 @@ Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run 
 | 4 | [Local login](http://localhost:3001/login) | `/login` | Run pnpm exec turbo run build --dry=json and rerun pnpm dev:setup with an existing local file. | Build graph resolves CLI dependency without cycles; local configuration persists. | See PR for command evidence |
 | 5 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/` (local CLI) | After a build and test run, add `--dry-run` to `pnpm clean`, `pnpm clean:artifacts`, `pnpm clean:cache` and `pnpm clean:all`. | Each lists only its own paths: builds, test output, caches, then all three. Nothing is deleted. | Previews on a checkout without a fresh build listed 2, 0, 25 and 27 paths. After a build: Not run |
 | 6 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/` (local CLI) | In a disposable checkout, stop dev servers and run `pnpm clean:all` twice. | The first run removes the listed artifacts and the second finds none. Dependencies, settings and screenshot baselines remain. | Passed in a temporary test fixture. Manual checkout cleanup not run. |
-| 7 | [Package workflow](../../.github/workflows/publish.yml) | `/` (local CLI) | Run `pnpm test:publish` from the root. | The offline npm dry runs match the installed CLI and services archives by name, version and checksum. All three CLI commands and the helper exports work without tsdown. The TypeScript and Biome presets resolve, and the build helper loads when tsdown is installed. Services imports work with providers installed. Portable paths, including billing contracts, work without Stripe, Supabase or Next.js. The UI archive excludes app media and development fixtures. All component and stylesheet imports resolve in a fresh project. | Preset migration **Not run**. The local UI install passed with 238 exports. Services after the billing move and GitHub Actions are unverified. |
+| 7 | [Package workflow](../../.github/workflows/publish.yml) | Local CLI | Run `pnpm test:publish` with a populated store or registry access. | All three archives pass checksum and consumer checks. CLI commands and presets work. Services expose portable HTTP helpers and optional providers. UI component and CSS imports resolve. | Passed offline for [all three candidates](../evidence/2026-12-20-shared-dev-tools-security.md#release-rehearsal). |
 | 8 | [CI reports](../../shared/dev-tools/README.md#ci-reports) | Local CLI | From a directory with Playwright results and PNG baselines, run `pnpm exec dev-tools ci playwright-summary "Browser" results.json` and `pnpm exec dev-tools ci visual-report results.json screenshots/`. Open `visual-report.html`. | The Markdown counts match the JSON. The HTML embeds the baselines and any differences. | Not run |
+| 9 | [Link diagnostics](../../shared/dev-tools/links/check.test.ts) | Local CLI | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/links/check.test.ts`. | Mocked failures identify the file, line and host without printing private URL values or provider errors. | Passed locally |
+| 10 | [Worktree scans](../../shared/dev-tools/shared/secret-scan.test.ts) | Local CLI | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/shared/secret-scan.test.ts`. | An unreadable path gives exit code 2, the scan continues and no clean result is reported. | Passed locally |
+| 11 | [Release check](https://github.com/yusufyilmz/mydevstudio/pull/270/files) | `/yusufyilmz/mydevstudio/pull/270/files` | On the PR branch with current Git history, run `node shared/dev-tools/pack/release.mjs --check-version "$(git rev-parse origin/main)"`. | Adding the manifest prints `publish=false`. Only a higher stable version prints `publish=true`. No package is uploaded. | The local check printed `publish=false` against `9912e7a1`. A temporary Git fixture confirmed that `0.1.9` to `0.1.10` prints `publish=true`. |
+| 12 | [Package workflow runs](https://github.com/yusufyilmz/mydevstudio/actions/workflows/publish.yml) | `/yusufyilmz/mydevstudio/actions/workflows/publish.yml` | Inspect the PR run and the first push adding the manifest on `main`. | Both runs validate archives and skip artifact upload and the publish job. | **Not run** |
+| 13 | [Package workflow runs](https://github.com/yusufyilmz/mydevstudio/actions/workflows/publish.yml) | `/yusufyilmz/mydevstudio/actions/workflows/publish.yml` | After the next approved version increase on `main`, follow the [release procedure](../deployments.md#npm-package-checks) and compare npm integrity with the validated archives. | All three packages have the intended version and matching checksums. | **Not run** |
 
 Package and component generators use `shared/dev-tools/generators/config.ts`. CV generation uses `shared/dev-tools/mydevstudio/generators/cv.ts`. Library configs import `@mydevstudio/dev-tools/tsdown` and extend [shared TypeScript presets](../../shared/dev-tools/README.md#shared-presets). Import shared fixtures from `@internal/test/fixtures/*`. These tooling changes do not change owner, other-user or signed-out access policy; login-specific checks remain in the [local development guide](#local-development).
 

@@ -4,7 +4,7 @@
 
 ## Project Overview
 
-[mydevstudio](package.json) — DevHub Showcase contains the MyDevStudio Next.js app and a Storybook workspace for shared UI.
+[mydevstudio](package.json) — MyDevStudio is a Next.js application for building websites, portfolios and PDF CVs in one private workspace.
 
 PageForge builds sites, including portfolios. Studio is the signed-in workspace at `/studio`. These instructions apply across the repository.
 

@@ -11,4 +11,6 @@ export function* registerRows(content: string) {
       row = [];
     }
   }
+  // Only a trailing comma leaves a row open at EOF. It starts one last empty field.
+  if (row.length) yield [...row, ""];
 }

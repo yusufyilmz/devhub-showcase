@@ -11,7 +11,8 @@ const base = "a33ccfe5437571806ff13a9ce8904a226191031d";
 const review = "d940422f0ab7485ef046df422ce9f1a57ee58cb9";
 const final = "6131d196ee6b4f9bb6c83f30af8e6264f97c07bd";
 const merge = "a14674ad32a9bea4099e0fffcc88d6e2b7b5003d";
-const root = "shared/ui/src/sections/";
+// The pinned revisions predate the move to shared/ui. Keep their original paths here.
+const root = "packages/ui/src/sections/";
 const portfolio = "packages/pageforge/src/editor/portfolio/";
 const read = (file) => readFileSync(file, "utf8");
 const git = (...args) =>
@@ -142,12 +143,12 @@ for (const line of git(
   if (line.startsWith("# 03.")) owner = line.slice(2);
   if (line.startsWith("### ")) name = line.slice(4);
   if (line.startsWith("[Figma family]")) {
-    const [, id, dir] = line.match(/node-id=([\d-]+).*?(shared\/ui\/src\/sections\/[^@]+\/)/);
+    const [, id, dir] = line.match(/node-id=([\d-]+).*?(packages\/ui\/src\/sections\/[^@]+\/)/);
     families.push({ dir, id, masters: [], name, owner });
   }
   if (!line.startsWith("| ")) continue;
   const [, label, id, file] = line.match(
-    /^\| \[(.*?)\].*?node-id=([\d-]+).*?\((?:\.\.\/)+(shared\/ui\/src\/sections\/[^)]+\.figma\.ts)\)/,
+    /^\| \[(.*?)\].*?node-id=([\d-]+).*?\((?:\.\.\/)+(packages\/ui\/src\/sections\/[^)]+\.figma\.ts)\)/,
   );
   const { url, source, component } = headers.get(file);
   ok(url.endsWith(`node-id=${id}`) && source.startsWith(families.at(-1).dir), file);
@@ -413,7 +414,7 @@ for (const name of Object.keys(variationFamilies))
     name,
   );
 
-const checkout = git("ls-files", "--", "packages", "apps");
+const checkout = git("ls-files", "--", "packages", "apps", "shared");
 // Use the built index only when requested. A file with the same basename is a
 // comparison candidate, even if an export also has the same name.
 const index = process.argv.includes("--storybook")

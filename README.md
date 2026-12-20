@@ -1,214 +1,209 @@
-# mydevstudio
+# <img src="shared/ui/src/assets/studio/studio-icon.svg" width="32" height="32" alt=""> MyDevStudio
 
-DevHub Showcase contains the MyDevStudio Next.js app and a Storybook workspace for shared UI.
+MyDevStudio is a Next.js application for building websites, portfolios and PDF CVs in one private workspace. Arrange pages and sections in **PageForge**, then review and publish from **Studio**. Saving your next edit leaves the live version untouched.
 
-- **MyDevStudio** (`apps/my-dev-studio`) is a multiuser portfolio and CV platform: public pages, a private editing studio, reusable sections, PDF generation, and optional AI features. It is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case) and a single **Studio** workspace are rolling out behind the `PAGEFORGE_BUILDER` flag. See [product direction](.agents/skills/repo-product-direction/references/product-model.md).
-
-[MyDevStudio](https://mydevstudio.vercel.app) · [My Fitness Studio](https://myfitnessstudio.vercel.app) · [Yusuf's portfolio](https://yusufdevhub.vercel.app) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[**Live app**](https://mydevstudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mydevstudio/) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
 
 ## What it does
 
-- Guided portfolio setup with optional CV import, one screen per section, and separate website and CV previews before saving a private draft.
-- Publication controls for public, unlisted, password-protected and scheduled sharing, plus saved revision history.
-- A signed-in profile menu, synced Studio appearance and companion preferences, and a companion feature guide.
-- A private Job Hunter workspace for saved searches, CV matches, tailored application drafts and status tracking. Forwarded LinkedIn job alerts require an inbound email relay.
-- Public username pages, themes, layouts and independent portfolio/PDF language settings.
-- Reusable section renderers and editors, media sections and saved section templates.
-- PDF CVs generated from saved profile content, with Classic, Editorial, Compact and two ATS-friendly formats.
-- Administrator-managed portfolios with controlled ownership transfer.
-- PageForge (in rollout): private draft sites at `/studio/sites/{siteId}`, sections and templates, owner preview, explicit releases and published sites at `/{handle}`.
-- English and Turkish interface at `/` and `/tr`, plus connected Studio tools (Assistant, Calendar, Trello boards).
-- Saved public and owner AI knowledge inspection, optional CV extraction, and Pro visitor chat and private editing proposals. Pro checkout uses Stripe test mode.
+Open [Maya Chen’s sample portfolio](https://mydevstudio.vercel.app/portfolios/examples/maya-chen) and choose **Download CV**. The cards on the website and the entries in the PDF come from the same fictional profile. Owners can include a project on the website, leave it off the CV and prepare a private version for a specific job. Publishing updates both visitor-facing outputs together.
 
-My Fitness Studio, for a confirmed account:
+```mermaid
+flowchart TD
+    Profile["Saved profile"] --> Review["Review both previews"]
+    Profile --> Tailor["Tailor for a job"]
+    Review -->|Publish| Site["Portfolio website"]
+    Review -->|Publish| CV["Published PDF CV"]
+    Tailor -->|Save privately| Private["Job-specific CV"]
+```
 
-- Plans, workouts, and task drill-down on Today, Week, and Tasks.
-- A signed-out demo at `/preview`.
-- Optional Fitness assistant drafts for plans, sets, task edits, and the weekly shopping list. Generating a draft does not change saved tasks until the owner reviews and saves it.
-- Optional browser reminders. Delivery needs the documented web-push keys.
+| In Studio | What you can do |
+| --- | --- |
+| [Portfolio editor](docs/dev-studio/editor-workflow.md) | Start from scratch or review a [CV import](docs/dev-studio/cv-import.md). Arrange projects, experience, media and [reusable sections](docs/dev-studio/section-templates.md). Recover drafts and revisit saved revisions. |
+| [Website and CV](docs/features.md#layout-appearance-and-language) | Choose a theme, layout and accent. Set contact visibility and language independently for each output. Website and PDF labels support English, Spanish and Turkish. Choose an editorial CV or a single-column format for applicant tracking systems. |
+| [Publishing](docs/dev-studio/publication.md) | Share publicly, by unlisted link or behind a password. Schedule public or unlisted releases. Keep old username links working after a rename. |
+| [Job Hunter](docs/testing/manual-testing.md#job-hunter) | Save searches, review [forwarded alerts](docs/testing/manual-testing.md#linkedin-job-alerts), tailor [private CVs](docs/dev-studio/private-cv-versions.md) and cover letters, and track applications. Apply on the employer’s site. |
+| [Assistant and companion](docs/testing/manual-testing.md#agent-companion) | Follow the feature guide and review job alerts. Pro owners can [review AI edits](docs/dev-studio/private-ai-editor.md) before saving and enable [visitor chat](docs/dev-studio/premium-portfolio-chat.md) grounded in published content. |
+| [Calendar](docs/testing/manual-testing.md#my-calendar) and [Fitness](docs/dev-studio/fitness-reminders.md) | Manage tasks, see connected Google events, plan workouts and meals, and opt into device reminders. These tools stay private. |
+| [Administration](docs/dev-studio/managed-portfolios.md) | Create and transfer managed portfolios to verified recipients. Administrators can also manage boards, cards and comments through [Trello](packages/trello/README.md). |
 
-The bundled public content works without service credentials. Authentication, persistence, managed portfolios, fitness data, and AI integrations require their respective setup. See the [manual testing guide](docs/testing/manual-testing.md) for click-by-click checks; historical deployment notes are not proof of current production configuration.
+The homepage and examples work without credentials. Supabase stores account data. CV extraction and AI chat require OpenAI and Redis. Forwarded job alerts need an inbound email relay. [Stripe billing](docs/dev-studio/stripe-billing.md) runs in test mode. See [feature availability](docs/features.md#availability) for the full list.
+
+## Building a site with PageForge
+
+Try [Olive Kitchen in Storybook](https://yusufyilmz.github.io/mydevstudio/?path=/story/pageforge-start-here--start-here) without an account. Follow a restaurant site from the page list down to a single menu item.
+
+1. **Site Builder** — Start with a blank site or a template. Add Home and Menu, choose the homepage, arrange the navigation and set a theme.
+2. **Page Builder** — Place a full-width hero above two columns. Move sections by dragging or using the keyboard, undo a change and check the phone layout.
+3. **Section Builder** — Edit text, cards and media. Override a setting on one block or reset it to inherit the site design. Choose **Done** to return to the page, then **Save design** to keep the draft.
+
+> **To save a site in Studio**, [set up local sign-in and migrations](#local-database-commands), set `PAGEFORGE_BUILDER=true` in the app environment, restart the server and open [Sites](http://localhost:3001/studio/sites). The [rollout guide](packages/pageforge/README.md#what-is-connected-today) distinguishes local coverage from hosted availability.
+
+### What visitors see
+
+Suppose Olive Kitchen changes its lunch menu on Friday. The owner can preview the new menu while visitors still see Thursday’s release.
+
+```mermaid
+sequenceDiagram
+    participant Owner
+    participant Studio
+    participant Site as Published site
+    participant Visitor
+    Owner->>Studio: Save Friday's menu
+    Studio-->>Owner: Preview the private draft
+    Visitor->>Site: Open /olive-kitchen/menu
+    Site-->>Visitor: Thursday's menu
+    Owner->>Studio: Publish the reviewed draft
+    alt Review still valid
+        Studio->>Site: Activate Friday's release
+        Visitor->>Site: Open the menu again
+        Site-->>Visitor: Friday's menu
+    else Draft changed after review
+        Studio-->>Owner: Review again
+        Note over Site,Visitor: Thursday's menu stays live
+    end
+```
+
+The editor uses stable IDs at `/studio/sites/{siteId}/pages/{pageId}`. Visitors open `/{handle}` or `/{handle}/{slug}`. Publication checks the owner, revisions, address, homepage and image approvals. Owners can restore an eligible release or withdraw the site while keeping the draft.
+
+[Follow a design save](packages/pageforge/README.md#follow-a-design-save) · [Review the release rules](docs/reference/pageforge-release-boundaries.md) · [Read the browser tests](apps/my-dev-studio/uitests/e2e/studio/pageforge/blank-site.spec.ts)
+
+### Reusing content and designs
+
+- **Sections** — The [migration inventory](packages/pageforge/docs/section-builder-inventory.md) records 189 editable examples covering 79 section families. Some use fictional data. [Shop and event sections](packages/pageforge/docs/section-support.md) link out for checkout or registration.
+- **Collections** — Bind several pages to the same [posts, products or properties](docs/testing/manual-testing.md#pageforge-collections). A page can show a summary while a detail route displays the full entry.
+- **Site transfers** — [Export a layout](docs/features.md#templates-and-importexport) alone or include content, images and unpublished entries. Importing creates a private copy with new IDs. Images need fresh approval before publication.
+
+## Architecture
+
+The [pnpm workspace](pnpm-workspace.yaml) uses Turborepo, TypeScript, React and Tailwind CSS. One [Next.js App Router application](apps/my-dev-studio/src/app) serves three kinds of pages.
+
+- **Platform** — English and Turkish homepages at `/` and `/tr`, examples and sign-in.
+- **Studio** — The signed-in workspace at `/studio`, the portfolio editor at `/{username}/edit` and tools such as `/studio/jobs` and `/studio/fitness`.
+- **Site** — Released pages, published profiles and their PDFs at `/{username}/cv.pdf`.
+
+The arrows show selected workspace dependencies. Storybook can render the same editors and controls as Studio using sample data.
+
+```mermaid
+flowchart TD
+    App["MyDevStudio app"] --> Editor["PageForge editors"]
+    Storybook["Storybook"] --> Editor
+    Storybook --> UI["Shared UI"]
+    Editor --> UI
+    App --> Assistant["Assistant and PDF rendering"]
+    App --> Lib["Domain services"]
+    Assistant --> Lib
+    Lib --> Services["Shared services"]
+```
+
+| Where to work | Responsibility |
+| --- | --- |
+| [Studio app](apps/my-dev-studio/README.md) and [Supabase](apps/my-dev-studio/supabase) | Routes, Server Actions, session handling, migrations and row-level security policies. |
+| [PageForge](packages/pageforge/README.md) and [Storybook](apps/storybook-app/README.md) | Editors, document previews and interactive examples. The owner preview and published site share a page renderer. |
+| [Domain services](packages/lib/CATALOG.md) and [Assistant](packages/assistant/README.md) | Ownership checks, revision handling and persistence. The assistant prepares proposals and renders PDFs. |
+| [Types](packages/types/README.md), [config](packages/config/README.md) and [runtime](packages/runtime/CATALOG.md) | Document schemas, environment validation, translations, browser hooks and stores. |
+| [Test tooling](packages/test/README.md) and [browser journeys](apps/my-dev-studio/uitests/e2e) | Fictional accounts, provider mocks, shared fixtures and Playwright scenarios. |
+
+The server verifies the session and checks access to each private resource. Supabase enforces row-level security in PostgreSQL. A missing or private username never falls back to another person’s portfolio. See [request and data flows](docs/architecture.md) and the [workspace map](packages/README.md).
+
+### Shared packages
+
+The packages under `shared/` can be used outside MyDevStudio. They have no dependencies on the app or private `@internal/*` packages.
+
+| npm | What ships | Start here |
+| --- | --- | --- |
+| [`@mydevstudio/ui`](https://www.npmjs.com/package/@mydevstudio/ui) | React components, layout and section primitives, theme tokens, motion and effects. | [Next.js setup](shared/ui/docs/npm.md) · [Component index](shared/ui/CATALOG.md#component-index) |
+| [`@mydevstudio/services`](https://www.npmjs.com/package/@mydevstudio/services) | Authentication, billing, caching, rate limits, HTTP helpers and notifications. | [Entry points and optional providers](shared/services/README.md) |
+| [`@mydevstudio/dev-tools`](https://www.npmjs.com/package/@mydevstudio/dev-tools) | Workspace lookup, catalog and instruction generators, checks and reusable presets. | [CLI setup](shared/dev-tools/docs/npm.md) · [Commands](shared/dev-tools/README.md) |
+
+The [design system](DESIGN.md) pairs [theme tokens](shared/ui/docs/styling.md) with [Storybook states and Figma Code Connect mappings](shared/ui/docs/storybook.md). In Storybook, switch brands, color modes, density and motion to compare the same component across themes.
 
 ## Start locally
 
-Use Node `>= 26` and `pnpm@12.26.0`, as declared in [package.json](package.json). Install that pnpm version using your Node tooling before continuing.
+Use the Node version in [`.nvmrc`](.nvmrc) and install the pnpm version from `packageManager` in [`package.json`](package.json). The example uses nvm to select Node.
 
 ```sh
 git clone https://github.com/yusufyilmz/mydevstudio.git
 cd mydevstudio
+nvm install
 pnpm install --frozen-lockfile
-pnpm dev:setup
-pnpm --filter my-dev-studio dev
 ```
 
-MyDevStudio serves <http://localhost:3001>. `pnpm dev:setup` copies the safe root [.env.development](.env.development) defaults to `apps/my-dev-studio/.env.development.local` only when that file does not exist. Repeating the command preserves it byte-for-byte. Next.js loads environment files from the app directory; it does not load root environment files. Exported shell variables, `.env.development.local`, `.env.local`, `.env.development`, then `.env` take precedence in that order during development. Restart the server after edits.
+For the public demo, run these two commands. For local sign-in, go straight to [Local database commands](#local-database-commands) instead.
 
-For optional integrations, consult [.env.example](.env.example) and add only the settings you need to the ignored app file. Never commit it. For local authentication, install Docker and the Supabase CLI, run `pnpm supabase:start` from the repository root, then run `pnpm dev:setup --supabase` before creating the app environment file. This reads only the running local stack's URL and public key; it does not start containers, reset data, link a hosted project or create users. If the file already exists, edit its local Supabase settings manually. See [local login setup](/docs/dev-studio/google-login.md#local-testing-without-google-oauth) and the [manual setup checks](docs/testing/manual-testing.md#local-development).
+```sh
+pnpm dev:setup
+pnpm dev:studio
+```
+
+Open [the homepage](http://localhost:3001/) or [the sample portfolio](http://localhost:3001/portfolios/examples/maya-chen). In another terminal, run `pnpm storybook` for [local Storybook](http://localhost:6006/).
 
 ### Local database commands
 
-Run database helpers from the repository root. MyDevStudio uses API/Postgres ports 54321/54322. Start and restart skip Supabase Studio and the image transformation service. Stop the project's stack before switching between startup modes.
+Install Docker and the Supabase CLI. From the repository root, start the local stack and apply migrations before generating the app environment.
 
-| Action                  | Command                    |
-| ----------------------- | -------------------------- |
-| Start                   | `pnpm supabase:start`      |
-| Start with all services | `pnpm supabase:start:full` |
-| Status                  | `pnpm supabase:status`     |
-| Apply local migrations  | `pnpm supabase:migrate`    |
-| Stop                    | `pnpm supabase:stop`       |
-| Restart                 | `pnpm supabase:restart`    |
+```sh
+pnpm supabase:setup
+pnpm dev:setup --supabase
+```
 
-Run `pnpm supabase:setup` to start the local stack if needed and apply local migrations. For the Supabase Studio dashboard, run `pnpm supabase:start:full` and then `pnpm supabase:studio`. After adding a migration, apply it and run `pnpm supabase:typegen` to update `packages/types/src/supabase/database.generated.ts` from the local database. Custom column types stay in `types.ts` beside it. Use `pnpm supabase:connect` separately to link a hosted project.
+Setup reads the local URL and public key. It does not create an account. Follow [local login without Google OAuth](docs/dev-studio/google-login.md#local-testing-without-google-oauth) to create a confirmed test user, or [configure Google sign-in](docs/dev-studio/google-login.md). Run `pnpm dev:studio` and open [Studio](http://localhost:3001/studio).
+
+| Task | Root command |
+| --- | --- |
+| Start, inspect or stop the local stack | `pnpm supabase:start` · `pnpm supabase:status` · `pnpm supabase:stop` |
+| Open the database dashboard | Stop the default stack, then run `pnpm supabase:start:full` and open [Supabase Studio](http://127.0.0.1:54323). |
+| Apply a new local migration and refresh database types | `pnpm supabase:migrate` then `pnpm supabase:typegen` |
 
 ### Application environment
 
-| Configuration | Purpose |
-| --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Authentication and profile storage; anon key remains supported |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin for links and metadata |
-| `OPENAI_API_KEY`, `OPENAI_CHAT_MODEL`, `OPENAI_MODEL` | Portfolio chat and portfolio model configuration |
-| `REDIS_URL`, `REDIS_TOKEN` | Required rate-limit storage for AI features |
-| `OPENAI_CV_MODEL`, `CV_IMPORT_DAILY_LIMIT` | Optional CV extraction model and global import cap |
-| `APPLICATION_NAME`, `LOG_LEVEL` | Existing Pino logging |
+`pnpm dev:setup` creates `apps/my-dev-studio/.env.development.local` from [development defaults](.env.development) **only if the file is missing**. If you started with the public demo, use `pnpm supabase:status` to fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in that file. Restart the dev server after edits.
 
-Use [.env.example](.env.example) for current defaults. Do not expose OpenAI, Redis, deployment or service-role credentials through `NEXT_PUBLIC_` variables.
+Use [the environment example](.env.example) and [configuration guide](docs/conventions.md#environment-configuration) for optional services. Keep credentials out of Git and server secrets out of `NEXT_PUBLIC_*` variables.
 
 ## Everyday commands
 
-[Development tools](shared/dev-tools/README.md) live in one package, `@mydevstudio/dev-tools`. Run `pnpm exec dev-tools check-boundaries` or `pnpm exec dev-tools check-unused --docs`. Each category has a Commander entry under `shared/dev-tools/checks/check-<name>.ts`. Edit the command groups in [turbo.json](turbo.json) and project settings in [repo-cli.json](repo-cli.json). Run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` or `pnpm check:health --list` to see the configured tasks.
+Run commands from the repository root. Start with [focused tests](docs/testing.md#focused-runs) for the part you changed. Install Gitleaks for `pnpm check`, `pnpm verify` and `pnpm verify:full`.
 
-[Shared test tooling](packages/test/README.md) (`@internal/test`) provides fixtures, Storybook helpers, setup and framework mocks. See [tooling verification](docs/testing/manual-testing.md#shared-tooling).
-
-Run these from the repository root.
-
-| Command | Purpose |
+| Goal | Command |
 | --- | --- |
-| `pnpm dev` | Start workspace development through Turborepo |
-| `pnpm clean` | Remove build output such as `.next`, `dist` and `storybook-static` |
-| `pnpm clean:artifacts` | Remove test results, coverage, reports and generated screenshots |
-| `pnpm clean:cache` | Remove Next.js, Storybook, Vite, Vitest and local Turbo caches |
-| `pnpm clean:all` | Remove all of the above. Stop running builds and dev servers first. Dependencies, tracked files, screenshot baselines and CV exports stay in place. Add `--dry-run` to any clean command to preview it. |
-| `pnpm --filter my-dev-studio dev` | MyDevStudio on port 3001 |
-| `pnpm check` | Before commit, check staged files and secrets without writing fixes |
-| `pnpm check:quick` | While editing, run Biome, complexity and export checks across the repository |
-| `pnpm check:health` | Write a [repository health report](#repository-health) with findings for review. |
-| `pnpm verify:affected` | Quick checks, root and affected types, affected tests |
-| `pnpm check:project` | Full static checks, including architecture and cycles, then root and workspace types |
-| `pnpm verify` | Run static and security checks, then typecheck the root and affected workspaces and run affected tests |
-| `pnpm verify:full` | Run static and security checks, all typechecks and tests, production and Storybook builds, then maintenance audits |
-| `pnpm quality:audit` | Package lint, duplicates and dependency hygiene. The `pnpm audit:quality` alias still works. |
-| `pnpm check:format` / `pnpm format` | Check / write formatting |
-| `pnpm lint` / `pnpm lint:fix` | Check / fix lint issues |
-| `pnpm test` / `pnpm test:watch` | Unit tests / watch mode |
-| `pnpm test:coverage` | V8 coverage for the configured source subset |
-| `pnpm build` | Full workspace production build |
-| `pnpm build:studio` | MyDevStudio production build |
-| `pnpm build:storybook` | Static Storybook build |
-| `pnpm test:e2e` | MyDevStudio Playwright suite |
-| `pnpm test:e2e:report` | Open the Studio browser test report |
-| `pnpm storybook` | Storybook for shared UI on port 6006 |
-| `pnpm cv:generate` | Generate a local PDF from a public profile |
-
-See [testing](docs/testing.md) for browser prerequisites and coverage limitations. Package-specific aliases may differ from root commands; root `format:check`, `lint:check` and `assist:check` are not the documented entry points.
+| Look up a component and its usage | `pnpm --silent lookup Button --package @mydevstudio/ui --limit 1` |
+| Check Markdown and local links | `pnpm check:docs` and `pnpm check:links` |
+| Check lint, complexity and package exports | `pnpm check:quick` |
+| Run Vitest or test a Storybook file | `pnpm test:unit` or `pnpm test:storybook <story-file>` |
+| Run Studio browser journeys | Follow the [Playwright setup](docs/testing.md#focused-runs), then `pnpm test:e2e` |
+| Check staged files or verify affected workspaces | `pnpm check` or `pnpm verify` |
+| Build the app or Storybook | `pnpm build:studio` or `pnpm build:storybook` |
+| Run full checks, tests, builds and maintenance audits | `pnpm verify:full` |
+| Test the three npm archives in disposable projects | `pnpm test:publish` |
 
 ### Repository health
 
-Run `pnpm check:health` from the root. Open `reports/health/latest.md` for the summary and `reports/health/latest.json` for the full list of scan findings. Each run replaces both local files. Findings are advisory. A missing build is marked skipped. A failure to collect or write the report exits nonzero. Individual checks and `pnpm verify` keep their own exit codes.
+`pnpm check:health` writes an advisory summary to `reports/health/latest.md` and detailed findings to `reports/health/latest.json`. Each run replaces both files. A skipped build check means no build was available. Collection or write failures return a nonzero exit code. Use `pnpm check:health --list` to see the configured checks.
 
-The report covers the checks in `//#health:tasks` and its nested groups in [turbo.json](turbo.json). Turbo shares one source scan across unused CSS, large files and TODOs. Rerun a flagged command for details. The existing `pnpm check:health` alias also works.
+### CV generation
 
-| Command | What to review |
-| --- | --- |
-| `pnpm check:css` | Custom classes and CSS variables without a literal reference. Check dynamic and external uses before removing anything. |
-| `pnpm check:bundle-size` | Total uncompressed JS and CSS in the latest Studio production build. Growth above 10% since the previous measured build is flagged. Run `pnpm build:studio` to refresh the assets. |
-| `pnpm check:i18n` | English and Turkish message keys, placeholders and formatting |
-| `pnpm check:licenses` | Installed dependency licenses outside a short list of common permissive identifiers. Review these manually for compatibility. |
-| `pnpm check:env` | Schema keys missing from the root and Studio examples or public runtime bindings. Local secret values are never read. |
-| `pnpm check:file-size` | Source files over 500 lines |
-| `pnpm check:todos` | Locations of TODO and FIXME comments |
-| `pnpm check:accessibility` | Static Biome accessibility rules in apps and packages. Browser and keyboard testing remain separate. |
-
-## Architecture
-
-Next.js App Router and React run in a pnpm/Turborepo workspace. The app uses TypeScript, Biome and Tailwind CSS. External dependency versions live in [pnpm-workspace.yaml](pnpm-workspace.yaml). Internal packages use `@internal/*` and local dependencies use `workspace:*`.
-
-Use [`@mydevstudio/ui`](shared/ui/README.md) for shared components and styles, [`@mydevstudio/services`](shared/services/README.md) for auth, billing, caching, rate limits and notifications, and [`@mydevstudio/dev-tools`](shared/dev-tools/README.md) for repository commands. All three packages remain private. Run `pnpm test:publish` to test the archives locally.
-
-| Location | Responsibility |
-| --- | --- |
-| `apps/my-dev-studio` | Portfolio routes, server adapters, metadata, and composition |
-| `apps/storybook-app` | Storybook for shared UI |
-| `packages/config` | Environment validation, profile types, portfolio themes, section metadata, and page copy |
-| `packages/config/src/i18n` | English and Turkish message catalogs and locale helpers |
-| `packages/lib` | Shared database access, repositories, validation, and Fitness persistence |
-| `shared/services` | Authentication, billing, Redis cache, fixed-window rate limiting and notifications |
-| `shared/ui` | Controls, sections, layout, theme tokens, and global CSS |
-| `packages/runtime` | Browser hooks and client stores, including appearance preferences |
-| `@internal/lib/services/calendar` | Google Calendar integration |
-| `packages/trello` | Trello board UI and client |
-| `packages/assistant` | Studio, portfolio, and fitness assistant compositions, plus CV PDFs |
-| `packages/utils` | Logging and generic utilities |
-| `apps/my-dev-studio/supabase` | App-owned configuration and migration history |
-
-MyDevStudio uses Supabase for authentication and persistence. Prisma is not used. Install, check and build commands do not apply migrations. The published main profile, when configured, supplies the original portfolio content and chat context; bundled content supplies the supported fallback. Named private or missing profiles must never fall back to another person's data. A Fitness account is the same signed-in user, with its own plans and tasks.
-
-## Documentation
-
-See [docs/README.md](docs/README.md) for the full index, including [guided setup](docs/testing/manual-testing.md#onboarding), [Job Hunter](docs/testing/manual-testing.md#job-hunter), and [LinkedIn alert forwarding](docs/testing/manual-testing.md#linkedin-job-alerts). Fitness guides start at [login compatibility](docs/testing/manual-testing.md#fitness-login), [workspaces](docs/testing/manual-testing.md#fitness-workspaces), [task plans](docs/testing/manual-testing.md#fitness-task-plans), and the [assistant](docs/testing/manual-testing.md#fitness-assistants).
-
-### Hubs
-
-| Guide | Read it for |
-| --- | --- |
-| [Studio features](docs/features.md) | MyDevStudio capabilities, flows and limitations |
-| [Architecture](docs/architecture.md) | Package boundaries, data flow and trust boundaries |
-| [Contributing](CONTRIBUTING.md) | Setup, development workflow and PR expectations |
-| [Testing](docs/testing.md) | Verification commands, coverage and debugging |
-| [Observability](docs/observability.md) | Free logging baseline, Sentry adoption plan and incident response |
-| [Conventions](docs/conventions.md) | TypeScript, React, validation and dependency rules |
-| [Agent instructions](AGENTS.md) | Working safely with coding agents |
-
-### Features
-
-| Guide | Read it for |
-| --- | --- |
-| [Personal workspaces](docs/dev-studio/multiuser-cvs.md), [Google login](docs/dev-studio/google-login.md) | Authentication and profile setup |
-| [AI foundation](docs/dev-studio/portfolio-ai-foundation.md) | Public/owner knowledge, saved AI profile inspector and chat boundaries |
-| [Managed portfolios](docs/dev-studio/managed-portfolios.md), [CV import](docs/dev-studio/cv-import.md) | Administration, transfer and extraction |
-| [Section system](docs/dev-studio/section-system.md), [section templates](docs/dev-studio/section-templates.md) | Section editing and composition |
-| [Premium access](docs/dev-studio/premium-access.md), [premium chat](docs/dev-studio/premium-portfolio-chat.md), [Stripe billing](docs/dev-studio/stripe-billing.md) | Entitlements, chat and test billing |
-| [Fitness login](docs/testing/manual-testing.md#fitness-login), [workspaces](docs/testing/manual-testing.md#fitness-workspaces), [task plans](docs/testing/manual-testing.md#fitness-task-plans), [assistant](docs/testing/manual-testing.md#fitness-assistants) | Plans, demo, reminders, and reviewed drafts |
-
-### Reference
-
-| Guide | Read it for |
-| --- | --- |
-| [UI](shared/ui/README.md) | Installation, theme setup, labels and routes |
-| [PageForge](packages/pageforge/README.md) | [Page layouts](packages/pageforge/README.md#arrange-sections-in-page-builder), [full-width heroes](packages/pageforge/README.md#build-a-full-width-hero), [Section Builder and the family inventory](packages/pageforge/README.md#section-builder-reference) |
-| [Shared packages](docs/reference/shared-packages.md) | App integration and authentication |
-| [Tailwind](shared/ui/docs/styling.md) | Shared CSS pipeline and theme tokens |
-| [Portfolio table RLS review](docs/reference/portfolio-table-rls-review.md) | Historical security findings to revalidate |
-
-## CV generation
-
-Public CV endpoints generate PDFs from published data. Private downloads require the authenticated studio. Edit `packages/assistant/templates/cv.json.hbs` for template changes; profile values are data, never executable template code.
-
-```sh
-pnpm cv:generate
-# Public profile ID; main selects the original portfolio:
-pnpm cv:generate --args output/my-cv.pdf main
-```
-
-The generator does not overwrite existing output. See [personal workspaces](/docs/dev-studio/multiuser-cvs.md) for public/private behavior and deployment prerequisites.
+Run `pnpm cv:generate` to choose a public profile and output path, or use `pnpm cv:generate --args output/my-cv.pdf main` for the main profile. The [generator](shared/dev-tools/mydevstudio/generators/cv.ts) uses the [PDF template](packages/assistant/templates/cv.json.hbs) and refuses to overwrite an existing file. Download private versions from Studio.
 
 ## CI and deployment
 
-[CI / CD](.github/workflows/ci.yml) requires unit tests and the combined production and Storybook build for `Verify`. Code quality and secret scanning report separately. The [PR health workflow](.github/workflows/pr-health.yml) updates one advisory comment with health and audit results for the latest checked commit. The [Studio browser workflow](.github/workflows/e2e.yml) has its own reports and runs without blocking verification.
+- **Application** · [Verify](.github/workflows/ci.yml) requires unit tests and both the production and Storybook builds. Quality and secret scans report separately. Eligible changes on `main` can deploy to Vercel. [Storybook](.github/workflows/deploy-storybook.yml) publishes separately to GitHub Pages.
+- **Browser tests** · The automatic Studio browser job is disabled in CI. Run the affected journeys locally or dispatch the [Playwright workflow](.github/workflows/e2e.yml). Fixture results cover the app flow. Live providers and hosted database policies need separate checks.
+- **npm** · [Release CI](.github/workflows/publish.yml) validates the shared packages on relevant PRs. Publication requires a stable version increase in [`shared/release.json`](shared/release.json) on `main`. The first entry sets a baseline. The release job verifies the exact tested archives before publishing. See [release and retry instructions](docs/deployments.md#npm-package-checks).
 
-The checked-in workflow can deploy MyDevStudio on eligible pushes to `main` after verification. See the [repository deployment guide](docs/deployments.md) for setup and release verification.
+## Documentation
 
-Require `Verify` before merging. If GitHub Actions is the intended sole release path, check the project's automatic Git deployment settings separately. A successful build does not confirm a deployment, migration or external provider setup.
+Use the [documentation index](docs/README.md) to find a guide, the [manual checklists](docs/testing/manual-testing.md#contents) to reproduce a workflow and the [evidence records](docs/evidence/README.md) for dated results.
+
+### Keeping this README current
+
+- Update [feature availability](docs/features.md) and [deployment instructions](docs/deployments.md) in their own guides. Link to them here when a new workflow needs an entry point.
+- To refresh the section counts, run `node packages/pageforge/docs/section-builder-inventory.mjs` in a checkout with full Git history. Use `catalog` for the example count and add the two `families` counts.
+- After editing package exports or source guides, [regenerate catalogs](shared/dev-tools/README.md#generate-catalogs-for-every-workspace-package) with `pnpm generate:catalogs`.
+- The first sentence of this README supplies the overview in [AGENTS.md](AGENTS.md). If it changes, run `pnpm generate:agents-md` and review the diff. Check both documents with `pnpm check:docs` and `pnpm check:links`.
+
+[Contributing](CONTRIBUTING.md) · [Engineering conventions](docs/conventions.md) · [Testing](docs/testing.md) · [Observability](docs/observability.md) · [Security](SECURITY.md)
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE) © Yusuf Yılmaz

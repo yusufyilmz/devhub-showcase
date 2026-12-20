@@ -3,8 +3,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { delimiter, join, resolve, sep } from "node:path";
 
 /** Exercise the installed binaries in a project with no checkout, workspaces or host tasks. */
-export function checkClientCommands(t, dir) {
-  return t.test("runs installed dev-tools commands in a standalone app", (client) => {
+export async function checkClientCommands(t, dir) {
+  let completed = false;
+  await t.test("runs installed dev-tools commands in a standalone app", (client) => {
     const root = join(dir, "client app");
     const bin = join(dir, "node_modules/.bin");
     const src = join(root, "src");
@@ -120,5 +121,8 @@ export function checkClientCommands(t, dir) {
     const script = cli("check-ui-effects", "--figma-script");
     client.assert.match(script, /async function exportEffects/);
     client.assert.ok(script.includes('return await exportEffects(["3:5"], null);'));
+    completed = true;
   });
+  // Node reports a failed subtest without rejecting its promise. Stop before retaining the archive.
+  t.assert.ok(completed, "Standalone client checks did not complete");
 }
