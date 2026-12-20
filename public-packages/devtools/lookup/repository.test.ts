@@ -236,7 +236,7 @@ describe("native repository lookup and CLI", () => {
     expect(page.hasMore).toBe(true);
     expect(JSON.parse(run("Button", "--cursor", page.cursor).stdout).results[0].id).not.toBe(id);
     expect(run("catalog", "Button").status).toBe(1);
-  }, 30000);
+  });
   it("works with a different namespace, nested workspace paths and no optional design artifacts", () => {
     write("pnpm-workspace.yaml", "packages:\n  - modules/*/*\n");
     write(
@@ -253,7 +253,7 @@ describe("native repository lookup and CLI", () => {
     const response = JSON.parse(result.stdout);
     expect(response.sources).toMatchObject({ catalog: 1, design: 0, symbol: 1 });
     expect(response.results[0].import).toBe("@example/widgets");
-  }, 15000);
+  });
   it.each([false, true])("searches a standalone package or npm workspace (nested %s)", (nested) => {
     const dir = nested ? "modules/shop/" : "";
     fs.unlinkSync(path.join(root, "pnpm-workspace.yaml"));

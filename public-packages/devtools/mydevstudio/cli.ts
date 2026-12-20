@@ -11,7 +11,7 @@ if (repoRoot === resolve(import.meta.dirname, "../../..")) {
   forward(
     program,
     "publish",
-    "Check or submit local npm archives",
+    "Publish local Changesets releases or check npm archives",
     entry("mydevstudio/publish/cli", process.cwd()),
   );
   forward(program, "setup", "Prepare the Studio workspace", entry("mydevstudio/setup/cli"));

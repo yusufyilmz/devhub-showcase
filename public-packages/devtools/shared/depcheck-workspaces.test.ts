@@ -73,7 +73,7 @@ describe("depcheck workspaces", () => {
       }).status,
     ).toBe(1);
     rmSync(root, { recursive: true });
-  }, 30000);
+  });
 
   it("distinguishes review findings from failed collection despite the same depcheck exit", () => {
     expect(healthStatus(0, "No depcheck issue")).toBe(0);

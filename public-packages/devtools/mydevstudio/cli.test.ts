@@ -37,6 +37,9 @@ describe("workspace CLI", () => {
     const local = run(repoRoot, "publish", "--help");
     expect(local.status, local.stderr).toBe(0);
     expect(local.stdout).toContain("--resume");
+    expect(local.stdout).toContain("--force");
+    expect(run(repoRoot, "publish", "--force", "--publish").status).toBe(1);
+    expect(run(repoRoot, "publish", "--push").status).toBe(1);
     expect(run(client.root, "publish").stderr).toContain("unknown command 'publish'");
     expect(
       run(repoRoot, "publish", "--verify", "--publish", "--dir", ".", "--version", "1.0.0").stderr,

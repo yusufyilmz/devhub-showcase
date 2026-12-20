@@ -37,32 +37,21 @@ describe("GitHub workflows", () => {
   it("isolates Changesets PRs, read-only validation and publishing on main", () => {
     const workflow = yaml(".github/workflows/publish.yml");
     expect(workflow.permissions).toEqual({ contents: "read" });
-    expect(Object.keys(workflow.on).sort()).toEqual([
-      "pull_request",
-      "pull_request_target",
-      "push",
-    ]);
+    expect(Object.keys(workflow.on).sort()).toEqual(["pull_request", "push"]);
     expect(workflow.on.pull_request.branches).toEqual(["main"]);
     expect(workflow.on.pull_request.paths).toContain(".changeset/**");
-    expect(workflow.on.pull_request_target).toEqual({
-      branches: ["main"],
-      paths: ["public-packages/*/CHANGELOG.md"],
-      types: ["closed"],
-    });
     expect(workflow.on.push.branches).toEqual(["main"]);
     expect(workflow.on.push.paths).toContain(".changeset/**");
     expect(workflow.concurrency["cancel-in-progress"]).toBe(false);
 
     const { packages, publish, version } = workflow.jobs;
-    for (const guard of [
-      "github.event_name != 'pull_request_target' ||",
-      "github.event.pull_request.merged == true",
-      "github.event.pull_request.user.login == 'github-actions[bot]'",
-      "github.event.pull_request.head.repo.full_name == github.repository",
-      "github.event.pull_request.head.ref == 'changeset-release/main'",
-      "github.event.pull_request.merge_commit_sha == github.sha",
-    ])
-      expect(packages.if).toContain(guard);
+    const merge = packages.steps.find((step: { id?: string }) => step.id === "merge");
+    expect(merge.if).toContain("github.event_name == 'push'");
+    expect(merge.if).toContain("github.event.forced == false");
+    expect(merge.run).toContain("commits/$GITHUB_SHA/pulls");
+    expect(merge.run).toContain("--check-merge");
+    expect(packages.permissions).toEqual({ contents: "read", "pull-requests": "read" });
+    expect(packages.outputs.merge).toContain("steps.merge.outputs.merge");
     expect(version.if).toContain("github.event_name == 'push'");
     expect(version.if).toContain("github.ref == 'refs/heads/main'");
     expect(version.if).toContain("github.repository == 'yusufyilmz/mydevstudio'");
@@ -94,7 +83,8 @@ describe("GitHub workflows", () => {
       }),
     );
     expect(publish.needs).toBe("packages");
-    expect(publish.if).toContain("github.event_name == 'pull_request_target'");
+    expect(publish.if).toContain("github.event_name == 'push'");
+    expect(publish.if).toContain("needs.packages.outputs.merge == github.sha");
     expect(publish.if).toContain("github.ref == 'refs/heads/main'");
     expect(publish.if).toContain("github.repository == 'yusufyilmz/mydevstudio'");
     expect(publish.if).toContain("github.event.repository.private == false");
@@ -115,6 +105,7 @@ describe("GitHub workflows", () => {
     expect(last.run).toBe("node public-packages/devtools/pack/release.mjs");
     expect(JSON.stringify(publish.steps.slice(0, -1))).not.toMatch(/secrets\.|NPM_TOKEN/);
     expect(last.env.NODE_AUTH_TOKEN).toContain("secrets.NPM_TOKEN");
+    expect(last.env.NPM_RELEASE_MERGE).toContain("needs.packages.outputs.merge");
     expect(last.env.NPM_RELEASE_PACKAGES).toContain("needs.packages.outputs.releases");
   });
 
@@ -123,7 +114,7 @@ describe("GitHub workflows", () => {
   }) => {
     const { steps } = yaml(".github/workflows/publish.yml").jobs.packages;
     const gate = steps.find((step: { id?: string }) => step.id === "release");
-    expect(gate?.if).toBe("github.event_name == 'pull_request_target'");
+    expect(gate?.if).toBe("steps.merge.outputs.merge == github.sha");
     expect(gate.run).toContain("git rev-parse HEAD^1");
     const fixture = project();
     onTestFinished(fixture.cleanup);

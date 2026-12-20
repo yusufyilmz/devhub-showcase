@@ -6,12 +6,12 @@ import { join, resolve } from "node:path";
 const packages = ["devtools", "services", "ui"];
 const repository = "yusufyilmz/mydevstudio";
 
-export function isReleaseMerge(event, sha) {
-  const pr = event.pull_request;
+export function isReleaseMerge(pr, sha) {
   return (
-    event.action === "closed" &&
-    pr?.merged === true &&
+    pr?.state === "closed" &&
+    Boolean(pr.merged_at) &&
     pr.base?.ref === "main" &&
+    pr.base.repo?.full_name === repository &&
     pr.user?.login === "github-actions[bot]" &&
     pr.head?.repo?.full_name === repository &&
     pr.head.ref === "changeset-release/main" &&
@@ -128,19 +128,21 @@ async function prepare(name, directory) {
   return pending ? file : undefined;
 }
 
-if (import.meta.main && process.argv[2] === "--check-version") {
+if (import.meta.main && process.argv[2] === "--check-merge") {
+  const pulls = JSON.parse(readFileSync(0, "utf8"));
+  const sha = process.env.GITHUB_SHA;
+  if (pulls.some((pr) => isReleaseMerge(pr, sha))) console.log(`merge=${sha}`);
+} else if (import.meta.main && process.argv[2] === "--check-version") {
   console.log(`releases=${(await selectedReleases(process.argv[3])).join(",")}`);
 } else if (import.meta.main) {
   const { GITHUB_EVENT_NAME, GITHUB_REF, GITHUB_REPOSITORY, NPM_RELEASE_DIR } = process.env;
   if (
-    GITHUB_EVENT_NAME !== "pull_request_target" ||
+    GITHUB_EVENT_NAME !== "push" ||
     GITHUB_REF !== "refs/heads/main" ||
     GITHUB_REPOSITORY !== repository ||
     !NPM_RELEASE_DIR ||
-    !isReleaseMerge(
-      JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")),
-      process.env.GITHUB_SHA,
-    )
+    !/^[a-f\d]{40}$/.test(process.env.GITHUB_SHA) ||
+    process.env.NPM_RELEASE_MERGE !== process.env.GITHUB_SHA
   ) {
     throw new Error("Publish only via the main branch release workflow");
   }
