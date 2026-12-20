@@ -12,7 +12,7 @@ export function storyGlobs(scope?: string) {
       return [
         "../src/stories/*.stories.@(js|jsx|mjs|ts|tsx)",
         mockups,
-        "../../../packages/**/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+        "../../../packages/*/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
         studio,
       ];
     default:

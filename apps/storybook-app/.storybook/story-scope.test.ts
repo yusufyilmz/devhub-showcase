@@ -42,6 +42,13 @@ function selected(scope?: string) {
 }
 
 describe("Storybook discovery", () => {
+  it("limits combined package discovery to workspace source directories", () => {
+    const matches = (file: string) =>
+      storyGlobs("combined").some((glob) => matchesGlob(file, glob));
+    expect(matches("../../../packages/example/src/a/b/Widget.stories.tsx")).toBe(true);
+    expect(matches("../../../packages/ui/node_modules/example/src/Widget.stories.tsx")).toBe(false);
+  });
+
   it("keeps the combined test suite and the UI-only snapshot build", () => {
     expect(selected()).toEqual([
       current,
