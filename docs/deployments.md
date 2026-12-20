@@ -20,9 +20,11 @@ The [change selector](../shared/dev-tools/mydevstudio/ci/changes.ts) compares th
 
 [Publish npm packages](../.github/workflows/publish.yml) validates pull requests that touch shared packages or release inputs. The validation job has read access and receives no npm publishing credentials. It runs the dependency audit, typechecks and tests all three packages, builds candidate archives, and checks them in fresh consumer projects.
 
-**Release trigger.** A push to `main` that changes [shared/release.json](../shared/release.json) requests a public npm release of `@mydevstudio/dev-tools`, `@mydevstudio/services` and `@mydevstudio/ui` together. Review this file before merging. Change its stable version once per release. The workspace manifests stay private. Ordinary changes to shared code do not trigger publication.
+**Release trigger.** To release `@mydevstudio/dev-tools`, `@mydevstudio/services` and `@mydevstudio/ui` together, increase the stable version in [shared/release.json](../shared/release.json). The workflow compares it with the version on `main` before the entire push. The workspace manifests stay private.
 
-### Before the first release
+Adding the file records the existing `0.1.0` release. The first addition, formatting changes and lower versions still run validation but skip artifact upload and publication. Invalid versions or unavailable Git history fail the check. To preview the decision from a branch with an up-to-date `origin/main`, run `node shared/dev-tools/pack/release.mjs --check-version "$(git rev-parse origin/main)"`. This prints `publish=true` or `publish=false` without contacting npm.
+
+### Before an automated release
 
 1. Confirm publishing rights for the `@mydevstudio` scope and check each package's current version. Configure the GitHub `npm` environment for `main` and set any required reviewers.
 2. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for each package using owner `yusufyilmz`, repository `mydevstudio`, workflow `publish.yml` and environment `npm`. Allow direct publication. If a new package needs an initial authenticated publish, put a short-lived granular token with the required package or scope write permissions in the environment secret `NPM_TOKEN`. Remove the secret after switching to trusted publishing.

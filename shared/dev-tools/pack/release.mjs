@@ -5,14 +5,25 @@ import { join, resolve } from "node:path";
 
 // The host owns the release request. The CLI package ships neither this harness nor its inputs.
 const request = new URL("../../release.json", import.meta.url);
-export const releaseVersion = JSON.parse(readFileSync(request, "utf8")).version;
+export const releaseVersion = readVersion(readFileSync(request, "utf8"));
 const packages = ["dev-tools", "services", "ui"];
 
-if (
-  typeof releaseVersion !== "string" ||
-  !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(releaseVersion)
-) {
-  throw new Error("Expected a stable version in shared/release.json");
+function readVersion(source) {
+  const { version } = JSON.parse(source);
+  if (typeof version !== "string" || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) {
+    throw new Error("Expected a stable version in shared/release.json");
+  }
+  return version;
+}
+
+function versionIncreased(before) {
+  if (!/^[a-f\d]{40}$/i.test(before)) throw new Error("Expected the previous main commit");
+  const path = "shared/release.json";
+  const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
+  // Adding the manifest records the existing release. Missing Git history must fail the check.
+  if (!git("ls-tree", "--name-only", before, "--", path)) return false;
+  const previous = readVersion(git("show", `${before}:${path}`));
+  return releaseVersion.localeCompare(previous, "en", { numeric: true }) > 0;
 }
 
 // Ordinary local rehearsals discard their archives. CI retains only the checked bytes.
@@ -70,7 +81,9 @@ async function prepare(name, directory) {
   return pending ? file : undefined;
 }
 
-if (import.meta.main) {
+if (import.meta.main && process.argv[2] === "--check-version") {
+  console.log(`publish=${versionIncreased(process.argv[3])}`);
+} else if (import.meta.main) {
   const { GITHUB_EVENT_NAME, GITHUB_REF, GITHUB_REPOSITORY, NPM_RELEASE_DIR } = process.env;
   if (
     GITHUB_EVENT_NAME !== "push" ||

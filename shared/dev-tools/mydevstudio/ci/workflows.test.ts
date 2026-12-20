@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
 import { repoRoot } from "../../shared/repository.ts";
+import { project } from "../../skills/fixture.ts";
 import { deploymentSelection } from "./changes.ts";
 
 function yaml(path: string) {
@@ -34,6 +35,13 @@ describe("GitHub workflows", () => {
     expect(publish.if).toContain("github.event_name == 'push'");
     expect(publish.if).toContain("github.ref == 'refs/heads/main'");
     expect(publish.if).toContain("github.repository == 'yusufyilmz/mydevstudio'");
+    expect(publish.if).toContain("github.event.repository.private == false");
+    expect(publish.if).toContain("needs.packages.outputs.publish == 'true'");
+    expect(packages.outputs.publish).toContain("steps.release.outputs.publish");
+    const upload = packages.steps.find((step: { uses?: string }) =>
+      step.uses?.startsWith("actions/upload-artifact@"),
+    );
+    expect(upload.if).toContain("steps.release.outputs.publish == 'true'");
     expect(publish.environment).toBe("npm");
     expect(publish.permissions).toEqual({ contents: "read", "id-token": "write" });
     for (const job of [packages, publish]) {
@@ -43,6 +51,44 @@ describe("GitHub workflows", () => {
     expect(last.run).toBe("node shared/dev-tools/pack/release.mjs");
     expect(JSON.stringify(publish.steps.slice(0, -1))).not.toMatch(/secrets\.|NPM_TOKEN/);
     expect(last.env.NODE_AUTH_TOKEN).toContain("secrets.NPM_TOKEN");
+  });
+
+  it("only requests npm uploads for a stable version increase across the push", ({
+    onTestFinished,
+  }) => {
+    const { steps } = yaml(".github/workflows/publish.yml").jobs.packages;
+    const gate = steps.find((step: { id?: string }) => step.id === "release");
+    expect(gate?.if).toBe("github.event_name == 'push'");
+    expect(gate.env.BEFORE).toContain("github.event.before");
+    const fixture = project();
+    onTestFinished(fixture.cleanup);
+    const env = { HOME: fixture.root, PATH: process.env.PATH };
+    const git = (...args: string[]) =>
+      execFileSync("git", args, { cwd: fixture.root, encoding: "utf8", env }).trim();
+    git("init", "--quiet");
+    const empty = git("write-tree");
+    const script = "shared/dev-tools/pack/release.mjs";
+    fixture.write(script, readFileSync(join(repoRoot, script), "utf8"));
+    const manifest = "shared/release.json";
+    const check = (before: string, version: string) => {
+      fixture.write(manifest, JSON.stringify({ version }, null, 2));
+      const output = fixture.write("output", "");
+      const result = spawnSync("bash", ["-eo", "pipefail", "-c", gate.run], {
+        cwd: fixture.root,
+        env: { ...env, BEFORE: before, GITHUB_OUTPUT: output },
+      });
+      return { output: readFileSync(output, "utf8").trim(), status: result.status };
+    };
+    const skip = { output: "publish=false", status: 0 };
+    expect(check(empty, "0.1.0")).toEqual(skip);
+    fixture.write(manifest, '{"version":"0.1.9"}');
+    git("add", manifest);
+    const previous = git("write-tree");
+    expect(check(previous, "0.1.9")).toEqual(skip);
+    expect(check(previous, "0.1.8")).toEqual(skip);
+    expect(check(previous, "0.1.10")).toEqual({ output: "publish=true", status: 0 });
+    expect(check(previous, "0.2.0-rc.1")).toEqual({ output: "", status: 1 });
+    expect(check("a".repeat(40), "0.2.0")).toEqual({ output: "", status: 1 });
   });
 
   it("builds production and Storybook together and requires both builds and unit tests", () => {

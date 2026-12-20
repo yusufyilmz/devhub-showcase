@@ -137,7 +137,7 @@
 - [Actions selection and CTA](#actions-selection-and-cta)
 - [Shared environment validation](#shared-environment)
 - [Shared public footer and saved portfolio links](#shared-footer)
-- [CLI safety, npm releases and workspace cleanup](#shared-tooling)
+- [CLI safety, npm version checks and workspace cleanup](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Banner tones, status labels and avatar fallback](#ui-feedback-review-checks)
 - [Socials threads, composer and notification preferences](#ui-socials-review-checks)
@@ -178,7 +178,7 @@ Route structure: [App route colocation](#route-colocation).
 
 See [workspace catalog generation and lookup](#catalog-generation) for local checks.
 
-Workspace tooling includes [CLI safety, npm releases and workspace cleanup](#shared-tooling), [Generated agent instructions](#agent-instructions), [Skill validation](#skill-validation), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
+Workspace tooling includes [CLI safety, npm version checks and workspace cleanup](#shared-tooling), [Generated agent instructions](#agent-instructions), [Skill validation](#skill-validation), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
 
 Storybook tooling: [Storybook title rewriting](#storybook-title-rewriting).
 
@@ -3454,7 +3454,7 @@ Return to the [manual testing index](#index).
 
 ## shared-tooling
 
-**CLI safety, npm releases and workspace cleanup**
+**CLI safety, npm version checks and workspace cleanup**
 
 This section covers the [development commands](../../shared/dev-tools/README.md) and [shared test tools](../../packages/test/README.md), including cleanup of generated files.
 
@@ -3476,8 +3476,9 @@ Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run 
 | 8 | [CI reports](../../shared/dev-tools/README.md#ci-reports) | Local CLI | From a directory with Playwright results and PNG baselines, run `pnpm exec dev-tools ci playwright-summary "Browser" results.json` and `pnpm exec dev-tools ci visual-report results.json screenshots/`. Open `visual-report.html`. | The Markdown counts match the JSON. The HTML embeds the baselines and any differences. | Not run |
 | 9 | [Link diagnostics](../../shared/dev-tools/links/check.test.ts) | Local CLI | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/links/check.test.ts`. | Mocked failures identify the file, line and host without printing private URL values or provider errors. | Passed locally |
 | 10 | [Worktree scans](../../shared/dev-tools/shared/secret-scan.test.ts) | Local CLI | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/shared/secret-scan.test.ts`. | An unreadable path gives exit code 2, the scan continues and no clean result is reported. | Passed locally |
-| 11 | [Package workflow runs](https://github.com/yusufyilmz/mydevstudio/actions/workflows/publish.yml) | GitHub Actions | Inspect the release PR run and check which jobs ran. | The archive checks run. Publication is skipped on pull requests. | **Not run** |
-| 12 | [Release procedure](../deployments.md#npm-package-checks) | GitHub Actions | After an approved release version change lands on `main`, compare npm versions and integrity with the validated archives. | All three packages have the intended version and matching checksums. | **Not run** |
+| 11 | [Release check](https://github.com/yusufyilmz/mydevstudio/pull/270/files) | `/yusufyilmz/mydevstudio/pull/270/files` | On the PR branch with current Git history, run `node shared/dev-tools/pack/release.mjs --check-version "$(git rev-parse origin/main)"`. | Adding the manifest prints `publish=false`. Only a higher stable version prints `publish=true`. No package is uploaded. | The local check printed `publish=false` against `9912e7a1`. A temporary Git fixture confirmed that `0.1.9` to `0.1.10` prints `publish=true`. |
+| 12 | [Package workflow runs](https://github.com/yusufyilmz/mydevstudio/actions/workflows/publish.yml) | `/yusufyilmz/mydevstudio/actions/workflows/publish.yml` | Inspect the PR run and the first push adding the manifest on `main`. | Both runs validate archives and skip artifact upload and the publish job. | **Not run** |
+| 13 | [Package workflow runs](https://github.com/yusufyilmz/mydevstudio/actions/workflows/publish.yml) | `/yusufyilmz/mydevstudio/actions/workflows/publish.yml` | After the next approved version increase on `main`, follow the [release procedure](../deployments.md#npm-package-checks) and compare npm integrity with the validated archives. | All three packages have the intended version and matching checksums. | **Not run** |
 
 Package and component generators use `shared/dev-tools/generators/config.ts`. CV generation uses `shared/dev-tools/mydevstudio/generators/cv.ts`. Library configs import `@mydevstudio/dev-tools/tsdown` and extend [shared TypeScript presets](../../shared/dev-tools/README.md#shared-presets). Import shared fixtures from `@internal/test/fixtures/*`. These tooling changes do not change owner, other-user or signed-out access policy; login-specific checks remain in the [local development guide](#local-development).
 
