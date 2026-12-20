@@ -37,6 +37,7 @@ jobs:
 
     outputs:
       studio: ${{ steps.apps.outputs.studio }}
+      mydevportfolio: ${{ steps.portfolio.outputs.mydevportfolio }}
 
     steps:
       - name: Checkout
@@ -58,6 +59,15 @@ jobs:
           --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH"
           --head "$GITHUB_SHA" --github-output "$GITHUB_OUTPUT"
           --step-summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Select MyDevPortfolio browser checks
+        if: github.event_name != 'workflow_dispatch'
+        id: portfolio
+        run: >-
+          node public-packages/devtools/mydevstudio/ci/changes.ts
+          --app mydevportfolio --app-path apps/mydevportfolio/
+          --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH"
+          --head "$GITHUB_SHA" --github-output "$GITHUB_OUTPUT"
 
   # ----------------------------------------
   # Code quality, security and build
@@ -175,11 +185,55 @@ jobs:
         with:
           path: |
             apps/my-dev-studio/.next/cache
+            apps/mydevportfolio/.next/cache
           key: ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}-${{ github.job }}
           restore-keys: |
             ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-
       - name: Build production and Storybook
         run: pnpm build:verify
+
+  browser-mydevportfolio:
+    name: MyDevPortfolio and Studio fixtures
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.mydevportfolio == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      MYDEVPORTFOLIO_COMPAT: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.26.0
+          cache: false
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Build each fixture host
+        run: |
+          pnpm --filter my-dev-studio build:e2e
+          pnpm --filter mydevportfolio build:e2e
+      - name: Test both apps with isolated accounts
+        run: pnpm test:e2e:mydevportfolio
+      - name: Retain fixture screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mydevportfolio-browser
+          path: apps/mydevportfolio/test-results/**/*.png
+          if-no-files-found: ignore
+          retention-days: 7
 
   browser-studio:
     # Switched off for now. Restore the condition to run Studio browser and visual tests:

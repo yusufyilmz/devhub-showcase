@@ -3,11 +3,13 @@ import { ZodError } from "zod";
 import {
   cvLibraryWriteSchema as inputSchema,
   cvLibrarySchema as librarySchema,
+  type PortfolioWorkspace,
 } from "@internal/types";
 import type { Json } from "@internal/types/supabase";
 import { AuthAccessError, requireConfirmedUser } from "@mydevstudio/services/auth";
 
 import { createClient as createServerClient } from "../../db/clients/server";
+import { getProfileWorkspaceClient } from "./workspace-client";
 
 const maxLibraryBytes = 2_000_000;
 
@@ -19,8 +21,10 @@ export type CvLibraryResult =
     }
   | { ok: false; error: string };
 
-async function session() {
-  const client = await createServerClient();
+async function session(workspace?: PortfolioWorkspace) {
+  // A second host has its own auth cookie. Never fall back to Studio for a supplied workspace.
+  const client =
+    workspace === undefined ? await createServerClient() : getProfileWorkspaceClient(workspace);
   const user = await requireConfirmedUser(client);
   return { client, user };
 }
@@ -43,8 +47,8 @@ function failure(error: unknown): CvLibraryResult {
   };
 }
 
-async function readCvLibrary() {
-  const { client, user } = await session();
+async function readCvLibrary(workspace?: PortfolioWorkspace) {
+  const { client, user } = await session(workspace);
   const { data, error } = await client
     .from("portfolio_cv_variants")
     .select("variants,revision")
@@ -54,25 +58,28 @@ async function readCvLibrary() {
   return { revision: data?.revision ?? 0, variants: librarySchema.parse(data?.variants ?? []) };
 }
 
-export async function readCvVariant(id: string) {
-  const { revision, variants } = await readCvLibrary();
+export async function readCvVariant(id: string, workspace?: PortfolioWorkspace) {
+  const { revision, variants } = await readCvLibrary(workspace);
   const variant = variants.find((item) => item.id === id);
   return variant ? { revision, variant } : null;
 }
 
 /** Loads the signed-in owner's private CV version library; never reads another owner's rows. */
-export async function loadCvLibrary(): Promise<CvLibraryResult> {
+export async function loadCvLibrary(workspace?: PortfolioWorkspace): Promise<CvLibraryResult> {
   try {
-    return { ok: true, ...(await readCvLibrary()) };
+    return { ok: true, ...(await readCvLibrary(workspace)) };
   } catch (error) {
     return failure(error);
   }
 }
 
 /** Saves the library at `revision + 1`; a stale revision returns a conflict instead of overwriting. */
-export async function saveCvLibrary(input: unknown): Promise<CvLibraryResult> {
+export async function saveCvLibrary(
+  input: unknown,
+  workspace?: PortfolioWorkspace,
+): Promise<CvLibraryResult> {
   try {
-    const { client, user } = await session();
+    const { client, user } = await session(workspace);
     if (new TextEncoder().encode(JSON.stringify(input) ?? "").length > maxLibraryBytes)
       return { error: "CV version library is too large.", ok: false };
     const parsed = inputSchema.parse(input);

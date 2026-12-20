@@ -47,6 +47,7 @@ describe("Storybook discovery", () => {
   it("limits combined package discovery to workspace source directories", () => {
     const matches = (file: string) =>
       storyGlobs("combined").some((glob) => matchesGlob(file, glob));
+    expect(matches("../../../apps/mydevportfolio/src/features/home/Home.stories.tsx")).toBe(true);
     expect(matches("../../../packages/example/src/a/b/Widget.stories.tsx")).toBe(true);
     expect(matches("../../../public-packages/ui/node_modules/example/src/Widget.stories.tsx")).toBe(
       false,
