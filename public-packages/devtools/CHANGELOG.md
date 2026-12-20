@@ -1,5 +1,11 @@
 # @mydevstudio/devtools
 
+## 0.1.1
+
+### Patch Changes
+
+- a13d487: Include the missing `devtools ci changes` command in the npm package and fix the generated package manifest template. Generated internal packages now include a private Turbo tag.
+
 ## 0.1.0
 
 ### Minor Changes
