@@ -38,4 +38,13 @@ describe("Steps", () => {
     expect(color.getAttribute("aria-current")).toBe("step");
     expect(screen.getAllByRole("button", { current: "step" })).toHaveLength(1);
   });
+
+  it("uses structured content only for read-only lists so buttons never contain links", () => {
+    const steps = [{ ...items[0]!, content: <a href="#theme">Choose theme</a> }];
+    const { rerender } = render(<Steps items={steps} />);
+    expect(screen.getByRole("link", { name: "Choose theme" })).toBeTruthy();
+    rerender(<Steps items={steps} onStepChange={vi.fn()} />);
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.getByRole("button", { name: /Theme\s*Choose a preset/ })).toBeTruthy();
+  });
 });

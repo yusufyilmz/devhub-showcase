@@ -17,7 +17,7 @@ Inspected on 2026-12-05. This is a planning evidence ledger, not proof of implem
 | [Template service](../../../../../packages/pageforge/src/templates/templates.ts) and [block starters](../../../../../packages/pageforge/src/templates/block-templates.ts) (current paths) | 23 starter records, version/page/homepage selection, fresh IDs and omitted-page link handling; en/system instantiation defaults |
 | [Draft repository](https://github.com/yusufyilmz/mydevstudio/blob/main/packages/lib/src/repositories/pageforge/drafts.ts) | New-site template path validates handle; server/database reconciliation required before universal handle deferral |
 | [Assistant](../../../../../apps/my-dev-studio/src/features/pageforge/assistant/AssistantView.tsx) | Existing proposal/review/apply/dismiss behavior and new-site handle UI |
-| [Layout picker](../../../../../packages/pageforge/src/editor/original/layout-picker/LayoutPicker.tsx) | Four layouts; preserve confirmation for moving Aside content into Main |
+| [Layout picker](../../../../../packages/pageforge/src/editor/page-builder/original/LayoutPicker.tsx) | Four layouts; preserve confirmation for moving Aside content into Main |
 | [Site app route](../../../../../apps/my-dev-studio/src/app/studio/sites/%5BsiteId%5D/apps/page.tsx) | Inspected installed-app list is a coming-soon placeholder; designed screens do not establish integration |
 | [Template tests](https://github.com/yusufyilmz/mydevstudio/blob/main/packages/lib/src/services/pageforge/templates.test.ts) | Existing test file for later targeted implementation work; tests were read, not run |
 

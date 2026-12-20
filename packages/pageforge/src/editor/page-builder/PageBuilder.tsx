@@ -2,7 +2,7 @@
 
 import styles from "./design-builder.module.css";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import {
@@ -19,63 +19,34 @@ import {
 import { Button } from "@mydevstudio/ui/button";
 import {
   ArrowLeft,
-  ChevronDown,
-  ChevronRight,
-  CircleHelp,
-  Columns2,
-  Copy,
   Eye,
-  FileText,
-  Images,
-  Layers,
-  LayoutGrid,
   PanelRightClose,
   PanelsTopLeft,
-  PanelTop,
-  Plus,
   Redo2,
-  Trash2,
-  Type,
   Undo2,
 } from "@mydevstudio/ui/icons";
-import {
-  type PreviewAppearance,
-  type PreviewDevice,
-  PreviewToolbar,
-} from "@mydevstudio/ui/preview-toolbar";
-import { Slider } from "@mydevstudio/ui/slider";
-import { Switch } from "@mydevstudio/ui/switch";
+import { PreviewToolbar } from "@mydevstudio/ui/preview-toolbar";
 
 import { pageEditor as model } from "../../pages/editor";
-import type { GroupEdit, InsertTarget as Target } from "../../pages/group-edits";
+import {
+  type GroupEdit,
+  insertionSides,
+  sectionLocation,
+  type InsertTarget as Target,
+} from "../../pages/group-edits";
 import type { DraftHistory } from "../../sections/history";
-import { useSystemPageForgeTheme } from "../original/page-theme/PageForgeTheme";
 import type { CanvasTools } from "../preview/canvas-layout";
 import { PageDocument } from "../preview/PageDocument";
+import { usePreviewControls } from "../preview/use-preview-controls";
 import { type BlockTarget, SectionBuilder, type SectionPanel } from "../section-builder";
-import {
-  type SectionAssistant,
-  SectionProposalReview,
-} from "../section-builder/SectionProposalReview";
-import { BuilderDock, MoveButtons } from "../shared/BuilderDock";
-import { CanvasActions, ResizeHandle } from "../shared/CanvasControls";
-import {
-  appearanceTools,
-  type Category,
-  Field,
-  LayoutSample,
-  SpacingPicker,
-  StylePicker,
-  sectionName,
-  ThemeParents,
-} from "../shared/DesignFields";
-import { SectionCatalog } from "../shared/SectionCatalog";
-import { CombineColumns, MoveSection, usePlacementDrag } from "./GroupControls";
-import { PageDesign, RowDesign } from "./RowDesign";
+import type { SectionAssistant } from "../section-builder/SectionProposalReview";
+import { ThemeParents } from "../shared/DesignFields";
+import { CanvasActions, ResizeHandle } from "./CanvasControls";
+import { PagePanels, type Panel, type Update } from "./PagePanels";
 import { SaveConflict, type SavedDesign } from "./SaveConflict";
+import { useDraftGuard } from "./use-draft-guard";
 
 type Page = PageForgePageDraft;
-type Update = GroupEdit | ((draft: Page) => void);
 type Section = Page["sections"][number];
 type Edit = { section: Section; theme?: PageForgeSectionTheme; blockId?: string };
 export type PageBuilderProps = {
@@ -97,7 +68,6 @@ export type PageBuilderProps = {
     body: string,
   ) => Promise<{ error: string } | { revision: number } | { conflict: SavedDesign }>;
 };
-const sectionIcons = { faq: CircleHelp, gallery: Images, services: LayoutGrid, text: Type };
 function designStatus(editing: Section | undefined, saved: boolean) {
   if (editing) return "Finish this section to save the page.";
   return saved ? "Saved draft" : "Unsaved changes";
@@ -110,24 +80,6 @@ function isStale(snapshot: PageBuilderProps["snapshot"], revision: number, confi
 // Undo restores immutable snapshots, but the history limit can evict the original.
 function hasSectionEdits(selection?: Edit, original?: Edit) {
   return selection?.section !== original?.section || selection?.theme !== original?.theme;
-}
-
-function useUnsavedWarning(
-  page: Page,
-  saved: Page | undefined,
-  revision: number,
-  sectionChanged: boolean,
-) {
-  const [initialPage] = useState(page);
-  // An untouched first design has no saved snapshot. A conflict can also clear it.
-  const pageChanged = saved ? saved !== page : !!revision || page !== initialPage;
-  const unsaved = sectionChanged || pageChanged;
-  useEffect(() => {
-    if (!unsaved) return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [unsaved]);
 }
 
 export function PageBuilder(props: PageBuilderProps) {
@@ -147,7 +99,6 @@ function PageSession({
   navigationLabels,
   save,
 }: PageBuilderProps) {
-  const system = useSystemPageForgeTheme();
   const t = useMessages().studio.sectionTools;
   const {
     createHistory,
@@ -190,24 +141,29 @@ function PageSession({
   const [sectionPanel, setSectionPanel] = useState<SectionPanel>("content");
   const [panel, setPanel] = useState<Panel>(null);
   const [full, setFull] = useState(false);
-  const [device, setDevice] = useState<PreviewDevice>("desktop");
-  const [appearance, setAppearance] = useState<PreviewAppearance>();
+  const { toolbar, theme } = usePreviewControls(settings.theme);
 
   const [live, setLive] = useState<Page>();
   const [message, setMessage] = useState("");
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
   const [saving, setSaving] = useState(false);
-  const previewMode = appearance ?? (settings.theme === "system" ? system : settings.theme);
-  const busy = !ready || saving;
-  const pageLocked = busy || !!editing;
   const [target, setTarget] = useState<Target>();
   const page = history.present;
   const [confirmed, setConfirmed] = useState(false);
   const [beforeAdd, setBeforeAdd] = useState<typeof history>();
   const stale = isStale(snapshot, initial.revision, confirmed);
   const sectionChanged = hasSectionEdits(selection, originalEdit);
-  useUnsavedWarning(page, saved, revision, sectionChanged);
+  const [initialPage] = useState(page);
+  // An untouched first design has no saved snapshot. A conflict can also clear it.
+  const pageChanged = saved ? saved !== page : !!revision || page !== initialPage;
+  const ready = useDraftGuard(sectionChanged || pageChanged);
+  const busy = !ready || saving;
+  const pageLocked = busy || !!editing;
+
+  function selectPanel(next: Panel, position?: Target) {
+    // Browsing the catalog preserves the insertion point chosen on the canvas.
+    if (next !== "catalog") setTarget(position);
+    setPanel(next);
+  }
 
   function selectSection(key: string) {
     if (editing?.id === key) {
@@ -218,8 +174,7 @@ function PageSession({
     openSection(page.sections.find((section) => section.id === key));
   }
   function openSection(section: Section | undefined, source = page) {
-    setPanel(null);
-    setTarget(undefined);
+    selectPanel(null);
     openBlock();
     setMessage("");
     const original = section && {
@@ -275,11 +230,7 @@ function PageSession({
   }
   function insertBelow(section: PageForgeSectionDraft) {
     if (!editing) return;
-    const row = page.document.groups.find((group) =>
-      group.slots.some((slot) =>
-        slot.placements.some((placement) => placement.sectionId === editing.id),
-      ),
-    );
+    const row = sectionLocation(page, editing.id)?.group;
     if (!row) return;
     const origin = finishSection(true);
     if (origin) insertSection(section, { rowId: row.id, side: "below" }, origin);
@@ -403,7 +354,6 @@ function PageSession({
         },
       };
     }
-    const rows = page.document.groups;
     return {
       row: (row) => {
         const resize = (field: "minHeight" | "leftPercent", size: number) =>
@@ -427,9 +377,7 @@ function PageSession({
         );
       },
       section: (key) => {
-        const row = rows.find((row) =>
-          row.slots.some((slot) => slot.placements.some((p) => p.sectionId === key)),
-        );
+        const row = sectionLocation(page, key)?.group;
         if (!row) return null;
         return (
           <CanvasActions
@@ -439,15 +387,10 @@ function PageSession({
                 if (placement) placement.visible = false;
               })
             }
-            insert={(side) => {
-              setTarget({ rowId: row.id, side });
-              setPanel("add");
-            }}
+            insert={(side) => selectPanel("add", { rowId: row.id, side })}
             kind="section"
             remove={() => change((d) => removeSection(d, key))}
-            sides={
-              row.slots.length === 2 ? ["above", "below"] : ["above", "below", "left", "right"]
-            }
+            sides={insertionSides(row)}
           />
         );
       },
@@ -480,8 +423,7 @@ function PageSession({
     setRevision(conflict.revision);
     if (choice === "load") {
       setHistory(recordChange(history, conflict.page));
-      setPanel(null);
-      setTarget(undefined);
+      selectPanel(null);
     }
   }
   return (
@@ -573,7 +515,7 @@ function PageSession({
             section: editing,
             site: {
               ...settings.appearance,
-              mode: previewMode,
+              mode: toolbar.appearance,
             },
           }}
         >
@@ -613,8 +555,7 @@ function PageSession({
               panel={panel}
               revision={revision}
               sectionAssistant={sectionAssistant}
-              setPanel={setPanel}
-              setTarget={setTarget}
+              selectPanel={selectPanel}
               target={target}
             />
           )}
@@ -624,15 +565,10 @@ function PageSession({
             <div data-panel-title="">
               <PanelsTopLeft size={16} /> {page.document.title} <small>Private draft</small>
             </div>
-            <PreviewToolbar
-              appearance={previewMode}
-              device={device}
-              onAppearanceChange={setAppearance}
-              onDeviceChange={setDevice}
-            />
+            <PreviewToolbar {...toolbar} />
           </div>
           <div
-            data-device={device}
+            data-device={toolbar.device}
             onClickCapture={(event) => {
               const target = event.target;
               if (
@@ -656,7 +592,7 @@ function PageSession({
               assetUrl={assetUrl}
               collections={collections}
               content={live ?? page}
-              device={device}
+              device={toolbar.device}
               editingId={editing?.id}
               editSection={!busy && !full ? selectSection : undefined}
               embedded
@@ -664,391 +600,13 @@ function PageSession({
               navigationLabels={navigationLabels}
               ownerPreview
               pageId={pageId}
-              settings={{ ...settings, theme: appearance ?? settings.theme }}
+              settings={{ ...settings, theme }}
               tools={canvasTools()}
             />
           </div>
         </section>
       </div>
     </main>
-  );
-}
-
-type Panel = "catalog" | "add" | "outline" | "page" | Category | null;
-function pagePanelTitle(panel: Panel, page: Page, target?: Target) {
-  switch (panel) {
-    case "catalog":
-      return "Section catalog";
-    case "add":
-      return target
-        ? `Add ${target.side} row ${page.document.groups.findIndex((g) => g.id === target.rowId) + 1}`
-        : "Add section";
-    case "outline":
-      return "Page layout";
-    case "page":
-      return "Page settings";
-    default:
-      return `Page ${panel}`;
-  }
-}
-
-function ColumnWidth({
-  row,
-  page,
-  change,
-}: {
-  row: Page["document"]["groups"][number];
-  page: Page;
-  change: (update: GroupEdit) => void;
-}) {
-  const width = row.leftPercent ?? 50;
-  return (
-    <div className="grid gap-xs text-sm">
-      Left column {width}%
-      <Slider
-        aria-label="Left column width"
-        max={75}
-        min={25}
-        onValueChange={([value]) => {
-          if (value !== undefined)
-            change({ changes: { leftPercent: value }, rowId: row.id, type: "layout" });
-        }}
-        value={[width]}
-      />
-      <CombineColumns change={change} page={page} row={row} />
-    </div>
-  );
-}
-
-function PagePanels({
-  sectionAssistant,
-  revision,
-  assetUrl,
-  insertSection,
-  add,
-  assets,
-  busy,
-  change,
-  duplicate,
-  openSection,
-  page,
-  panel,
-  setPanel,
-  setTarget,
-  target,
-}: {
-  assetUrl: PageBuilderProps["assetUrl"];
-  sectionAssistant?: SectionAssistant;
-  revision: number;
-  insertSection: (draft: PageForgeSectionDraft, position?: Target) => void;
-  add: (kind: keyof typeof sectionIcons) => void;
-  assets: PageBuilderProps["assets"];
-  busy: boolean;
-  change: (update: Update) => void;
-  duplicate: (placementId: string) => void;
-  openSection: (section: Section) => void;
-  page: Page;
-  panel: Panel;
-  setPanel: (value: Panel) => void;
-  setTarget: (target: Target | undefined) => void;
-  target?: Target;
-}) {
-  const { removeSection, placementFor } = model;
-  const t = useMessages().studio.sectionTools;
-  const drag = usePlacementDrag(change);
-  function changeTheme(theme: PageForgeSectionTheme) {
-    change((d) => {
-      d.document.theme = theme;
-    });
-  }
-  const layout = (
-    <div className="grid min-w-0 gap-md">
-      <SpacingPicker name="Page spacing" theme={page.document.theme} write={changeTheme} />
-      <p className="text-sm text-muted-foreground">
-        Rows and sections follow this spacing unless you override it.
-      </p>
-      <PageDesign change={change} document={page.document} />
-      {page.document.groups.length > 0 && <h3>Row layouts</h3>}
-      {page.document.groups.map((row, index) => {
-        const labels = row.slots.flatMap((slot) =>
-          slot.placements.map((placement) => {
-            const item = page.sections.find((section) => section.id === placement.sectionId);
-            return item && sectionName(item);
-          }),
-        );
-        return (
-          <details className="min-w-0 rounded-lg border p-sm" key={row.id}>
-            <summary className="flex cursor-pointer items-center gap-sm">
-              <span className="w-16 shrink-0">
-                <LayoutSample
-                  layout={row.slots.length === 2 ? "split" : "single"}
-                  width={row.leftPercent ?? 50}
-                />
-              </span>
-              <span className="grid min-w-0 flex-1 text-sm font-medium">
-                Row {index + 1}
-                <span className="truncate text-xs text-muted-foreground">{labels.join(" · ")}</span>
-              </span>
-              <ChevronDown size={16} />
-            </summary>
-            <div className="grid gap-sm pt-sm">
-              <RowDesign apply={change} assets={assets} page={page} row={row} />
-              {row.slots.length === 2 ? (
-                <ColumnWidth change={change} page={page} row={row} />
-              ) : (
-                <Button
-                  onClick={() => {
-                    setTarget({ rowId: row.id, side: "right" });
-                    setPanel("add");
-                  }}
-                  variant="ghost"
-                >
-                  <Plus />
-                  Add column
-                </Button>
-              )}
-            </div>
-          </details>
-        );
-      })}
-      <Button
-        onClick={() => {
-          setTarget(undefined);
-          setPanel("add");
-        }}
-        variant="ghost"
-      >
-        <Plus />
-        Add row or section
-      </Button>
-    </div>
-  );
-  return (
-    <BuilderDock
-      actions={["add", "catalog", "outline", "page", ...appearanceTools]}
-      disabled={busy}
-      inspector={{ design: "Theme", settings: "page" }}
-      label="Page tools"
-      panel={panel}
-      select={(next) => {
-        if (next !== "catalog") setTarget(undefined);
-        setPanel(next);
-      }}
-      title={pagePanelTitle(panel, page, target)}
-    >
-      {panel === "catalog" ? (
-        <SectionCatalog assets={assets} assetUrl={assetUrl} onAdd={insertSection} />
-      ) : panel === "add" || panel === "outline" ? (
-        <fieldset data-outline="" disabled={busy}>
-          {panel === "add" ? (
-            <>
-              <div data-insert="">
-                {(["text", "services", "faq", "gallery"] as const).map((kind) => {
-                  const Icon = sectionIcons[kind];
-                  return (
-                    <Button
-                      disabled={kind === "gallery" && !assets.length}
-                      key={kind}
-                      onClick={() => add(kind)}
-                      variant="outline"
-                    >
-                      <Icon />
-                      Add {kind === "faq" ? "FAQ" : kind}
-                    </Button>
-                  );
-                })}
-                <Button onClick={() => setPanel("catalog")} variant="outline">
-                  Browse catalog
-                </Button>
-                {target && (
-                  <Button onClick={() => setTarget(undefined)} variant="ghost">
-                    Cancel
-                  </Button>
-                )}
-              </div>
-              {!assets.length && <small>Add an image in Site Builder to use a gallery.</small>}
-              {sectionAssistant && (
-                <SectionProposalReview
-                  assistant={sectionAssistant}
-                  key={JSON.stringify([target, page.document.groups])}
-                  onApply={(draft) => insertSection(draft)}
-                  revision={revision}
-                />
-              )}
-            </>
-          ) : (
-            <>
-              <Button data-menu-row="" onClick={() => setPanel("page")} variant="outline">
-                <FileText />
-                <span className="min-w-0 flex-1 truncate text-left">{page.document.title}</span>
-                <ChevronRight />
-              </Button>
-              {page.document.groups.map((row, i) => (
-                <div className="grid gap-xs pl-sm" key={row.id}>
-                  <div data-menu-row="">
-                    {row.slots.length === 2 ? <Columns2 /> : <PanelTop />}
-                    <span className="flex-1">Row {i + 1}</span>
-                    <MoveButtons
-                      count={page.document.groups.length}
-                      index={i}
-                      label={`row ${i + 1}`}
-                      move={(step) =>
-                        change({
-                          beforeId: page.document.groups[step < 0 ? i - 1 : i + 2]?.id,
-                          rowId: row.id,
-                          type: "moveRow",
-                        })
-                      }
-                    />
-                  </div>
-                  {row.slots.map((slot, j) => (
-                    <div className="grid gap-xs pl-sm" key={slot.id}>
-                      <div data-menu-row="" {...drag.target(row.id, slot)}>
-                        <span className="flex-1">
-                          {row.slots.length === 1
-                            ? "Full width"
-                            : j === 0
-                              ? "Left column"
-                              : "Right column"}
-                        </span>
-                        <Button
-                          aria-label={`Add to row ${i + 1}, column ${j + 1}`}
-                          onClick={() => {
-                            setTarget({ rowId: row.id, side: "inside", slotId: slot.id });
-                            setPanel("add");
-                          }}
-                          presentation="icon"
-                          size="sm"
-                          variant="ghost"
-                        >
-                          <Plus />
-                        </Button>
-                      </div>
-                      {slot.placements.map((p) => {
-                        const section = page.sections.find((s) => s.id === p.sectionId);
-                        if (!section) return null;
-                        const title = sectionName(section);
-                        return (
-                          <div
-                            data-menu-row=""
-                            data-placement={p.id}
-                            key={p.id}
-                            {...drag.target(row.id, slot, p.id)}
-                          >
-                            <Button
-                              aria-label={`Edit ${title}`}
-                              data-item-label=""
-                              onClick={() => openSection(section)}
-                              variant="ghost"
-                            >
-                              <Layers />
-                              <span className="truncate">{title}</span>
-                            </Button>
-                            {(page.document.groups.length > 1 ||
-                              row.slots.length > 1 ||
-                              slot.placements.length > 1) && (
-                              <MoveSection change={change} drag={drag} page={page} placement={p} />
-                            )}
-                            <Button
-                              aria-label={t.copySection}
-                              onClick={() => duplicate(p.id)}
-                              presentation="icon"
-                              size="sm"
-                              title={t.copySection}
-                              variant="ghost"
-                            >
-                              <Copy />
-                            </Button>
-                            <Button
-                              aria-label="Delete section"
-                              onClick={() => change((d) => removeSection(d, section.id))}
-                              presentation="icon"
-                              size="sm"
-                              variant="ghost"
-                            >
-                              <Trash2 />
-                            </Button>
-                            <Switch
-                              aria-label={`Show ${title}`}
-                              checked={p.visible}
-                              onCheckedChange={(show) =>
-                                change((d) => {
-                                  const placement = placementFor(d, section.id);
-                                  if (placement) placement.visible = show;
-                                })
-                              }
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ))}
-                  <details data-row-menu="">
-                    <summary>
-                      Row options
-                      <ChevronDown />
-                    </summary>
-                    <div className="grid grid-cols-2 gap-xs">
-                      {(["above", "below", "left", "right"] as const).map((side) =>
-                        row.slots.length === 2 && (side === "left" || side === "right") ? null : (
-                          <Button
-                            key={side}
-                            onClick={() => {
-                              setTarget({ rowId: row.id, side });
-                              setPanel("add");
-                            }}
-                            size="sm"
-                            variant="ghost"
-                          >
-                            <Plus />
-                            {side}
-                          </Button>
-                        ),
-                      )}
-                    </div>
-                    {row.slots.length === 2 && (
-                      <ColumnWidth change={change} page={page} row={row} />
-                    )}
-                  </details>
-                </div>
-              ))}
-              <Button
-                onClick={() => {
-                  setTarget(undefined);
-                  setPanel("add");
-                }}
-                variant="ghost"
-              >
-                <Plus />
-                Add section
-              </Button>
-            </>
-          )}
-        </fieldset>
-      ) : panel === "page" ? (
-        <>
-          <Field
-            label="Page title"
-            value={page.document.title}
-            write={(title) =>
-              change((d) => {
-                d.document.title = title;
-              })
-            }
-          />
-          {layout}
-        </>
-      ) : (
-        <StylePicker
-          category={panel ?? "Theme"}
-          layout={layout}
-          scope="page"
-          select={setPanel}
-          theme={page.document.theme}
-          write={changeTheme}
-        />
-      )}
-    </BuilderDock>
   );
 }
 

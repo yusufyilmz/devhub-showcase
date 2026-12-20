@@ -7,15 +7,16 @@ import type {
 } from "@internal/types/page";
 import { pageForgeSectionFieldsSchema, pageForgeSectionLimits } from "@internal/types/page";
 import { Button } from "@mydevstudio/ui/button";
-import { ArrowDown, ArrowUp, Copy, Trash2 } from "@mydevstudio/ui/icons";
+import { Copy, Trash2 } from "@mydevstudio/ui/icons";
 import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { MoveButtons } from "@mydevstudio/ui/sortable-list";
 import { Switch } from "@mydevstudio/ui/switch";
+import { TextField } from "@mydevstudio/ui/text-field";
 
 import type { SectionCommand } from "../../sections/command-schema";
 import { sectionReferences } from "../../sections/identity";
 import { samplePostingLabel } from "../../sections/search-layouts";
-import { Field } from "../shared/DesignFields";
+import { AssetField, Choice } from "../shared/DesignFields";
 
 export type Dispatch = (commands: SectionCommand[], focus?: string) => boolean;
 type Media = Extract<Node, { kind: "media" }>["media"];
@@ -38,26 +39,12 @@ export function ItemControls({
   const id = item.id;
   return (
     <div className="flex items-center justify-end gap-xs">
-      <Button
-        aria-label={t.previous}
-        disabled={!index}
-        onClick={() => run([{ id, index: index - 1, type: "move-item" }])}
-        presentation="icon"
-        size="sm"
-        variant="ghost"
-      >
-        <ArrowUp />
-      </Button>
-      <Button
-        aria-label={t.next}
-        disabled={index + 1 === count}
-        onClick={() => run([{ id, index: index + 1, type: "move-item" }])}
-        presentation="icon"
-        size="sm"
-        variant="ghost"
-      >
-        <ArrowDown />
-      </Button>
+      <MoveButtons
+        count={count}
+        index={index}
+        label={{ down: t.next, up: t.previous }}
+        move={(step) => run([{ id, index: index + step, type: "move-item" }])}
+      />
       <Button
         aria-label={t.duplicateItem}
         disabled={limit !== undefined && count >= limit}
@@ -100,35 +87,21 @@ export function ItemControls({
   );
 }
 
-export function Choice({
+export function SwitchField({
   label,
-  value,
-  choices,
-  write,
-  empty,
+  checked,
+  disabled,
+  onCheckedChange,
 }: {
   label: string;
-  value?: string;
-  choices: readonly string[];
-  write: (value: string) => void;
-  empty?: string;
+  checked: boolean;
+  disabled?: boolean;
+  onCheckedChange: (enabled: boolean) => void;
 }) {
   return (
-    <Label className="grid gap-xs text-sm">
+    <Label className="flex items-center justify-between">
       {label}
-      <SelectField
-        aria-label={label}
-        className="w-full"
-        onValueChange={(v) => write(v === "__default" ? "" : v)}
-        value={value || "__default"}
-      >
-        {empty && <SelectItem value="__default">{empty}</SelectItem>}
-        {choices.map((v) => (
-          <SelectItem key={v} value={v}>
-            {v}
-          </SelectItem>
-        ))}
-      </SelectField>
+      <Switch checked={checked} disabled={disabled} onCheckedChange={onCheckedChange} />
     </Label>
   );
 }
@@ -153,36 +126,28 @@ export function MediaFields({
     return <p className="text-sm text-muted-foreground">{a.noImages}</p>;
   return (
     <div className="grid min-w-0 gap-sm">
-      <Label className="grid gap-xs text-sm">
-        {label ?? t.image}
-        <SelectField
-          aria-label={label ?? t.image}
-          className="w-full"
-          onValueChange={(assetId) => {
-            const asset = choices.find((a) => a.id === assetId);
-            if (asset) write({ ...media, alt: asset.label, assetId });
-            else if (!required) write(undefined);
-          }}
-          value={media?.assetId ?? "none"}
-        >
-          {!required && <SelectItem value="none">{t.none}</SelectItem>}
-          {choices.map((a) => (
-            <SelectItem key={a.id} value={a.id}>
-              {a.label}
-            </SelectItem>
-          ))}
-        </SelectField>
-      </Label>
-      {media && !choices.some((asset) => asset.id === media.assetId) && (
-        <p role="status">{a.mediaMissing}</p>
-      )}
+      <AssetField
+        assets={choices}
+        empty={required ? undefined : t.none}
+        label={label ?? t.image}
+        missing={a.mediaMissing}
+        value={media?.assetId}
+        write={(asset) => {
+          if (asset) write({ ...media, alt: asset.label, assetId: asset.id });
+          else if (!required) write(undefined);
+        }}
+      />
       {media && (
         <>
-          <Field label={t.alt} value={media.alt} write={(alt) => write({ ...media, alt })} />
-          <Field
+          <TextField
+            label={t.alt}
+            onChange={(event) => write({ ...media, alt: event.currentTarget.value })}
+            value={media.alt}
+          />
+          <TextField
             label={t.caption}
-            value={media.caption}
-            write={(caption) => write({ ...media, caption })}
+            onChange={(event) => write({ ...media, caption: event.currentTarget.value })}
+            value={media.caption ?? ""}
           />
           <Choice
             choices={["fit", "fill"]}
@@ -223,7 +188,7 @@ function LinkFields({ item, refresh, card }: Props & { item: ButtonEntry | Link;
   const { sectionTools: t, sectionAuthoring: a, sectionLayouts } = useMessages().studio;
   const dest = item.destination;
   const editableTarget = dest.type === "external" || dest.type === "anchor";
-  const configurable = card && editableTarget && "kind" in item && item.disabled !== undefined;
+  const configurable = !!card && editableTarget && "kind" in item && item.disabled !== undefined;
   const samplePosting =
     configurable && item.kind === "studio-button" && item.label === samplePostingLabel;
   function canEnable(target: Link["destination"]) {
@@ -235,13 +200,13 @@ function LinkFields({ item, refresh, card }: Props & { item: ButtonEntry | Link;
   const validTarget = configurable && canEnable(dest);
   return (
     <>
-      <Field
+      <TextField
         label={"kind" in item ? t.actionLabel : t.linkLabel}
-        value={item.label}
-        write={(label) => {
-          item.label = label;
+        onChange={(event) => {
+          item.label = event.currentTarget.value;
           refresh();
         }}
+        value={item.label}
       />
       {"kind" in item && (
         <details>
@@ -280,10 +245,10 @@ function LinkFields({ item, refresh, card }: Props & { item: ButtonEntry | Link;
         </details>
       )}
       {editableTarget && (
-        <Field
+        <TextField
           label={t.target}
-          value={dest.type === "anchor" ? `#${dest.anchor}` : dest.url}
-          write={(value) => {
+          onChange={(event) => {
+            const value = event.currentTarget.value;
             item.destination = value.startsWith("#")
               ? { anchor: value.slice(1), type: "anchor" }
               : { type: "external", url: value };
@@ -291,31 +256,28 @@ function LinkFields({ item, refresh, card }: Props & { item: ButtonEntry | Link;
             if (samplePosting && !canEnable(item.destination)) item.disabled = true;
             refresh();
           }}
+          value={dest.type === "anchor" ? `#${dest.anchor}` : dest.url}
         />
       )}
       {configurable && (
-        <Label className="flex items-center justify-between">
-          {sectionLayouts.enableAction} · {item.label}
-          <Switch
-            checked={!item.disabled && validTarget}
-            disabled={!validTarget}
-            onCheckedChange={(enabled) => {
-              item.disabled = !enabled;
-              refresh();
-            }}
-          />
-        </Label>
-      )}
-      <Label className="flex items-center justify-between">
-        {t.newTab}
-        <Switch
-          checked={!!item.newTab}
-          onCheckedChange={(v) => {
-            item.newTab = v;
+        <SwitchField
+          checked={!item.disabled && validTarget}
+          disabled={!validTarget}
+          label={`${sectionLayouts.enableAction} · ${item.label}`}
+          onCheckedChange={(enabled) => {
+            item.disabled = !enabled;
             refresh();
           }}
         />
-      </Label>
+      )}
+      <SwitchField
+        checked={!!item.newTab}
+        label={t.newTab}
+        onCheckedChange={(v) => {
+          item.newTab = v;
+          refresh();
+        }}
+      />
     </>
   );
 }

@@ -5,9 +5,9 @@ import { useId, useState } from "react";
 import { useMessages } from "@internal/config/i18n/react";
 import { type PageForgeSectionNode as Node, pageForgeSectionBlocks } from "@internal/types/page";
 import { Button } from "@mydevstudio/ui/button";
-import { Input } from "@mydevstudio/ui/input";
-import { Label } from "@mydevstudio/ui/label";
-import { Switch } from "@mydevstudio/ui/switch";
+import { TextField } from "@mydevstudio/ui/text-field";
+
+import { SwitchField } from "./ContentControls";
 
 type TextNode = Extract<Node, { kind: "text" }>;
 type Settings = NonNullable<TextNode["countdown"]>;
@@ -55,10 +55,9 @@ export function CountdownFields({ node, refresh }: { node: TextNode; refresh: ()
   return (
     <fieldset className="grid min-w-0 gap-xs">
       <legend>{labels.countdown}</legend>
-      <Label htmlFor={field}>{labels.target}</Label>
-      <Input
+      <TextField
         aria-invalid={error("target")}
-        id={field}
+        label={labels.target}
         onChange={(event) => {
           const raw = event.currentTarget.value;
           write({ ...config, target: raw ? `${raw}${raw.length === 16 ? ":00" : ""}Z` : "" });
@@ -67,10 +66,9 @@ export function CountdownFields({ node, refresh }: { node: TextNode; refresh: ()
         type="datetime-local"
         value={config.target.slice(0, -1)}
       />
-      <Label htmlFor={`${field}-zone`}>{labels.timeZone}</Label>
-      <Input
+      <TextField
         aria-invalid={error("timeZone")}
-        id={`${field}-zone`}
+        label={labels.timeZone}
         list={`${field}-zones`}
         maxLength={100}
         onChange={(event) => write({ ...config, timeZone: event.currentTarget.value })}
@@ -86,10 +84,9 @@ export function CountdownFields({ node, refresh }: { node: TextNode; refresh: ()
           <option key={zone} value={zone} />
         ))}
       </datalist>
-      <Label htmlFor={`${field}-message`}>{labels.completion}</Label>
-      <Input
+      <TextField
         aria-invalid={error("completion")}
-        id={`${field}-message`}
+        label={labels.completion}
         maxLength={120}
         onChange={(event) => write({ ...config, completion: event.currentTarget.value })}
         value={config.completion}
@@ -118,20 +115,18 @@ export function MilestoneField({
   const labels = useMessages().studio.sectionTime;
   const current = siblings.find((item) => item.kind === "card" && item.current);
   return (
-    <Label className="flex items-center justify-between">
-      {labels.current}
-      <Switch
-        checked={current?.id === node.id}
-        onCheckedChange={(checked) => {
-          for (const sibling of siblings) {
-            if (sibling.kind === "card" && sibling.current) {
-              Reflect.deleteProperty(sibling, "current");
-            }
+    <SwitchField
+      checked={current?.id === node.id}
+      label={labels.current}
+      onCheckedChange={(checked) => {
+        for (const sibling of siblings) {
+          if (sibling.kind === "card" && sibling.current) {
+            Reflect.deleteProperty(sibling, "current");
           }
-          if (checked) node.current = true;
-          refresh();
-        }}
-      />
-    </Label>
+        }
+        if (checked) node.current = true;
+        refresh();
+      }}
+    />
   );
 }

@@ -20,6 +20,17 @@ describe("TextField", () => {
     expect(field.getAttribute("aria-invalid")).toBeNull();
   });
 
+  it("keeps the form's description when local feedback appears or clears", () => {
+    const props = { "aria-describedby": "form-issue", id: "handle", label: "Site handle" };
+    const { rerender } = render(<TextField {...props} />);
+    const field = screen.getByRole("textbox", { name: "Site handle" });
+    expect(field.getAttribute("aria-describedby")).toBe("form-issue");
+    rerender(<TextField {...props} error="Already in use." />);
+    expect(field.getAttribute("aria-describedby")).toBe("form-issue handle-message");
+    rerender(<TextField {...props} />);
+    expect(field.getAttribute("aria-describedby")).toBe("form-issue");
+  });
+
   it("shows an error immediately as an alert and replaces the helper text", () => {
     render(
       <TextField

@@ -36,15 +36,13 @@ import { StudioCompanion } from "@internal/assistant/companion/ui";
 import { urls } from "@internal/config/urls";
 import {
   DraftPreviewPane,
-  DraftRecovery,
-  EditorGuidance,
-  EditorWorkspace,
-  ProfileFields,
+  portfolioCompletion,
   type SetupStep,
   useDraftRecovery,
   usePortfolioHistory,
 } from "@internal/pageforge/portfolio/editor";
 import { ResponsivePortfolioPreview } from "@internal/pageforge/portfolio/preview";
+import { useIsMobile } from "@internal/runtime/browser";
 import { draftStorage } from "@internal/runtime/storage";
 import {
   type ProfileActionResult,
@@ -66,6 +64,8 @@ import { Button } from "@mydevstudio/ui/button";
 import { Card } from "@mydevstudio/ui/card";
 import { Input } from "@mydevstudio/ui/input";
 import { Label as LibraryLabel } from "@mydevstudio/ui/label";
+import { DraftRecovery, EditorWorkspace } from "@mydevstudio/ui/portfolio";
+import { EditorGuidance, ProfileFields } from "@mydevstudio/ui/portfolio/controls";
 import { StudioPageHeading } from "@mydevstudio/ui/studio";
 
 import type { SetupPosition } from "./PortfolioSetup";
@@ -343,6 +343,7 @@ export function ProfileEditor({
   const userId = useUserConfigStore((state) => state.user?.id);
   const [profession, setProfession] = useState<PortfolioType>(defaultProfession(initial.profile));
   const [scratchBackup, setScratchBackup] = useState<ScratchBackup | null>(null);
+  const mobile = useIsMobile();
   const [step, setStep] = useState<SetupStep>(initialSetup(initial.profile));
   const [setupPosition, setSetupPosition] = useState<SetupPosition>({ section: 0, stage: 0 });
   const [saved, setSaved] = useState(initial);
@@ -584,6 +585,7 @@ export function ProfileEditor({
               </div>
             </StudioPageHeading>
           }
+          mobile={mobile}
           notice={workspaceNotice(recovery, busy, message)}
           onNavigate={(next) => {
             setAssistantPrompt("");
@@ -703,6 +705,7 @@ export function ProfileEditor({
               canRedo={canRedo}
               canUndo={canUndo}
               disabled={busy}
+              items={portfolioCompletion(draft)}
               onNavigate={(next, label) => {
                 setTab(next);
                 requestAnimationFrame(() => {
@@ -715,7 +718,6 @@ export function ProfileEditor({
                   input?.focus({ preventScroll: true });
                 });
               }}
-              profile={draft}
               redo={redo}
               undo={undo}
             />
@@ -779,9 +781,9 @@ function EditorBody({
   if (tab === "Profile")
     return (
       <ProfileFields
-        onChange={onChange}
+        onChange={(key, value) => onChange({ ...profile, [key]: value })}
         onImprove={() => onNavigate("AI assistant")}
-        profile={profile}
+        value={profile}
       />
     );
   if (tab === "Sections") return <SectionsSettings onNavigate={onNavigate} profile={profile} />;
@@ -896,7 +898,6 @@ const editors = {
   Languages: LanguagesEditor,
   Layout: LayoutEditor,
   PDF: CvSettingsEditor,
-  Profile: ProfileFields,
   Projects: ProjectsEditor,
   "Section display": SectionSettingsEditor,
   "Section order": SectionOrderEditor,

@@ -1,12 +1,16 @@
 import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
-export type WizardStep = { title: string };
+export type WizardStep = {
+  title: string;
+  /** Link to a step the user can revisit. Other steps remain static. */
+  href?: string;
+};
 export type WizardStepState = "complete" | "current" | "upcoming" | "error";
 
-export type WizardStepItemProps = { className?: string; state: WizardStepState; title: string };
+export type WizardStepItemProps = WizardStep & { className?: string; state: WizardStepState };
 
-export function WizardStepItem({ className, state, title }: WizardStepItemProps) {
+export function WizardStepItem({ className, href, state, title }: WizardStepItemProps) {
   const current = state === "current" || state === "error";
   return (
     <li
@@ -41,7 +45,13 @@ export function WizardStepItem({ className, state, title }: WizardStepItemProps)
           state === "error" && "text-destructive-text",
         )}
       >
-        {title}
+        {href ? (
+          <a className="underline-offset-4 hover:underline" href={href}>
+            {title}
+          </a>
+        ) : (
+          title
+        )}
       </span>
     </li>
   );
@@ -90,7 +100,9 @@ export function WizardStepper({
                   ? "error"
                   : "current"
                 : "upcoming";
-          return <WizardStepItem key={step.title} state={state} title={step.title} />;
+          return (
+            <WizardStepItem href={step.href} key={step.title} state={state} title={step.title} />
+          );
         })}
       </ol>
       <Typography

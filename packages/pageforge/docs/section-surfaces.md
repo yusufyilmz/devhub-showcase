@@ -19,13 +19,13 @@ The [composition renderer](../src/editor/preview/ComposedSection.tsx) sends deco
 | Spotlight mask | Pick fixed or cursor tracking, or set `cursor`, `x`, `y` and `radius`. The mask reveals decorative artwork only. |
 | Motion | `animation`, `reveal` and `parallax` use the shared motion settings and reduced motion behavior. |
 
-[Motion backgrounds](../src/editor/preview/MotionBackground.tsx) use `motionMedia.kind` to select the bundled video or GIF. Set `motionMedia.assetId` for an optional site-owned poster. The visitor starts playback explicitly. Leaving the tab or reducing motion stops playback. A missing poster falls back to the bundled still. The player accepts no external animation URL.
+[Motion backgrounds](../../../public-packages/ui/src/sections/preview/MotionBackground.tsx) use `motionMedia.kind` to select the bundled video or GIF. Set `motionMedia.assetId` for an optional site-owned poster. The visitor starts playback explicitly. Leaving the tab or reducing motion stops playback. A missing poster falls back to the bundled still. The player accepts no external animation URL.
 
 **Show background** off retains the draft configuration while hiding all decoration. **Show gradient** off hides only the custom gradient. **Reset** removes the selected override. The editor keeps presets editable as values. Scroll progress, back-to-top and next-section navigation belong to the page host.
 
 ## Card
 
-Cards and service items keep their original node IDs, text, bindings, media and actions. The [card adapter](../src/editor/preview/SurfaceCard.tsx) uses the [shared Card](../../../public-packages/ui/src/cards/card/types.ts) inside the existing group. It adds no section wrapper. A card can override brand, mode, font and font style locally.
+Cards and service items keep their original node IDs, text, bindings, media and actions. The [card adapter](../../../public-packages/ui/src/sections/preview/SurfaceCard.tsx) uses the [shared Card](../../../public-packages/ui/src/cards/card/types.ts) inside the existing group. It adds no section wrapper. A card can override brand, mode, font and font style locally.
 
 | Card setting | Saved under `node.card` |
 | --- | --- |

@@ -1,4 +1,7 @@
-import type { JobsData, Match } from "./types";
+import { getMessages } from "@internal/config/i18n";
+import type { JobMatch as Match } from "@mydevstudio/ui/portfolio";
+
+import type { JobsData } from "./types";
 export function match(
   id: string,
   url = `https://jobs.example.test/${encodeURIComponent(id)}`,
@@ -46,3 +49,5 @@ export const inProgress: JobsData = {
   runs: [],
   searches: [],
 };
+
+export const jobTrackerText = getMessages("en").studio.jobTracker;

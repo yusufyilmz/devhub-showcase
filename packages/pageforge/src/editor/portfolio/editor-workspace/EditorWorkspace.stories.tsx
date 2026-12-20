@@ -4,10 +4,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { profile } from "@internal/types";
+import { EditorWorkspace } from "@mydevstudio/ui/portfolio";
+import { ProfileFields } from "@mydevstudio/ui/portfolio/controls";
 
-import { ProfileFields } from "../ProfileFields";
 import { DraftPreviewPane } from "./DraftPreviewPane";
-import { EditorWorkspace } from "./EditorWorkspace";
 
 const meta = {
   component: EditorWorkspace,
@@ -56,7 +56,10 @@ export const Profile: Story = {
             </DraftPreviewPane>
           }
         >
-          <ProfileFields onChange={setDraft} profile={draft} />
+          <ProfileFields
+            onChange={(key, value) => setDraft((current) => ({ ...current, [key]: value }))}
+            value={draft}
+          />
         </EditorWorkspace>
       </div>
     );

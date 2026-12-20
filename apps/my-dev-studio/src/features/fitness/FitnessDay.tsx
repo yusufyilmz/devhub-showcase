@@ -5,11 +5,15 @@ import { type FormEvent, useState } from "react";
 import { format } from "@internal/config/i18n";
 import { useMessages } from "@internal/config/i18n/react";
 import type { Activity, FitnessChange } from "@internal/lib/services/fitness";
-import { FitnessAgendaSection, MealSection, WorkoutSection } from "@internal/pageforge/preview";
 import { Button } from "@mydevstudio/ui/button";
 import { Card } from "@mydevstudio/ui/card";
 import { Input } from "@mydevstudio/ui/input";
 import { Label } from "@mydevstudio/ui/label";
+import {
+  FitnessAgendaSection,
+  MealSection,
+  WorkoutSection,
+} from "@mydevstudio/ui/sections/fitness";
 import { Textarea } from "@mydevstudio/ui/textarea";
 
 type Save = (change: FitnessChange) => Promise<boolean>;

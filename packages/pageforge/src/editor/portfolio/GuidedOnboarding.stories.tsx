@@ -2,35 +2,52 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { profile } from "@internal/types";
-
-import { GuidedOnboarding, SetupNavigation } from "./GuidedOnboarding";
-import { ProfileFields } from "./ProfileFields";
-import type { SetupStep } from "./recovery/types";
+import { portfolioTypes, profile } from "@internal/types";
+import {
+  GuidedOnboarding,
+  ProfileFields,
+  SetupNavigation,
+  type SetupStage,
+  setupStages,
+} from "@mydevstudio/ui/portfolio/controls";
 
 function Example() {
   const [draft, setDraft] = useState({ ...profile, name: "Alex Demo" });
-  const [step, setStep] = useState<SetupStep>("template");
-  if (step === "template")
+  const [step, setStep] = useState<SetupStage | "done">("work");
+  const reached = setupStages.findIndex(({ id }) => id === step);
+  const details = () => setStep("details");
+  if (step === "work" || step === "layout" || step === "start")
     return (
       <GuidedOnboarding
         managed={false}
-        onChange={setDraft}
-        onContinue={() => setStep("details")}
-        onGoogleImport={() => setStep("details")}
-        onImport={() => setStep("details")}
-        profile={draft}
+        onChange={(portfolioType) => setDraft((current) => ({ ...current, portfolioType }))}
+        onContinue={details}
+        onGoogleImport={details}
+        onImport={details}
+        onStartStep={setStep}
+        options={portfolioTypes}
+        reached={reached}
+        startStep={step}
+        value={draft.portfolioType ?? "engineer"}
       />
     );
   return (
     <>
-      <SetupNavigation
-        onImport={() => setStep("details")}
-        onManual={() => setStep("details")}
-        onStep={setStep}
-        step={step}
+      {step !== "done" && (
+        <SetupNavigation
+          canReview
+          onImport={details}
+          onManual={details}
+          onOpen={setStep}
+          onStep={setStep}
+          reached={reached}
+          step={step}
+        />
+      )}
+      <ProfileFields
+        onChange={(key, value) => setDraft((current) => ({ ...current, [key]: value }))}
+        value={draft}
       />
-      <ProfileFields onChange={setDraft} profile={draft} />
     </>
   );
 }

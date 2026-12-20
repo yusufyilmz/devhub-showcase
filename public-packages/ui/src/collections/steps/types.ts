@@ -4,6 +4,8 @@ export type StepItem = {
   id: string;
   title: string;
   description?: string;
+  /** Replaces title and description in read-only lists. Navigation buttons always use plain text. */
+  content?: ReactNode;
   /** Replaces the step number. The title provides the accessible name. */
   icon?: ReactNode;
   /** ID of the panel this step activates. */

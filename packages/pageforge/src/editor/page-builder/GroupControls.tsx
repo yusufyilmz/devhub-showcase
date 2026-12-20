@@ -13,9 +13,8 @@ import { Button } from "@mydevstudio/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
 import { Move } from "@mydevstudio/ui/icons";
 
-import { pageEditor } from "../../pages/editor";
+import { pageEditor, sectionName } from "../../pages/editor";
 import type { GroupEdit } from "../../pages/group-edits";
-import { sectionName } from "../shared/DesignFields";
 
 type MoveEdit = Extract<GroupEdit, { type: "move" }>;
 type Props = { page: Page; change: (edit: GroupEdit) => void };

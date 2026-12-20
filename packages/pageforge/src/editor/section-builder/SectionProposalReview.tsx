@@ -1,13 +1,12 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeSectionDraft } from "@internal/types/page";
 import { AssistantProposal } from "@mydevstudio/ui/assistant-proposal";
 import { Button } from "@mydevstudio/ui/button";
-import { Label } from "@mydevstudio/ui/label";
-import { Textarea } from "@mydevstudio/ui/textarea";
+import { TextField } from "@mydevstudio/ui/text-field";
 
 import { applySectionCommands } from "../../sections/commands";
 
@@ -76,7 +75,6 @@ function SuggestedContent({ review }: { review: Suggestion }) {
 
 function ReviewForm({ assistant, revision, section, onApply }: Props) {
   const labels = useMessages().studio.sectionProposal;
-  const field = useId();
   const [prompt, setPrompt] = useState<string>();
   const [review, setReview] = useState<Suggestion>();
   const [pending, setPending] = useState(false);
@@ -162,17 +160,16 @@ function ReviewForm({ assistant, revision, section, onApply }: Props) {
           )}
         </>
       ) : (
-        <>
-          <Label htmlFor={field}>{section ? labels.editPrompt : labels.createPrompt}</Label>
-          <Textarea
-            disabled={pending}
-            id={field}
-            maxLength={4000}
-            onChange={(e) => setPrompt(e.target.value)}
-            value={prompt}
-          />
-          <p className="text-muted-foreground">{labels.usage}</p>
-        </>
+        <TextField
+          className="min-h-16"
+          disabled={pending}
+          helperText={labels.usage}
+          label={section ? labels.editPrompt : labels.createPrompt}
+          maxLength={4000}
+          onChange={(e) => setPrompt(e.target.value)}
+          textarea
+          value={prompt}
+        />
       )}
       {error && <p role="alert">{labels[error]}</p>}
       {pending && <p role="status">{review ? labels.validating : labels.pending}</p>}

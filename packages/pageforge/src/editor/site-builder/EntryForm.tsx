@@ -3,7 +3,9 @@ import { Button } from "@mydevstudio/ui/button";
 import { Input } from "@mydevstudio/ui/input";
 import { Label } from "@mydevstudio/ui/label";
 import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { Textarea } from "@mydevstudio/ui/textarea";
+import { TextField } from "@mydevstudio/ui/text-field";
+
+import { sitePanel } from "./styles";
 
 type Entry = PageForgeCollectionDraft["entries"][number];
 
@@ -15,21 +17,18 @@ export const statuses = {
   withdrawn: "Withdraw on next release",
 };
 const field = "grid gap-xs";
-const panel = "grid gap-md rounded-xl border border-border bg-card p-lg";
 
 export function SlugInput({ value }: { value?: string }) {
   return (
-    <Label className={field}>
-      URL slug
-      <Input
-        defaultValue={value}
-        maxLength={64}
-        name="slug"
-        pattern="[a-z0-9]+(-[a-z0-9]+)*"
-        readOnly={!!value}
-        required
-      />
-    </Label>
+    <TextField
+      defaultValue={value}
+      label="URL slug"
+      maxLength={64}
+      name="slug"
+      pattern="[a-z0-9]+(-[a-z0-9]+)*"
+      readOnly={!!value}
+      required
+    />
   );
 }
 
@@ -43,31 +42,41 @@ export function EntryForm({
   save: Save;
 }) {
   return (
-    <form action={save} className={panel} key={entry?.slug ?? "new"}>
+    <form action={save} className={sitePanel} key={entry?.slug ?? "new"}>
       <h2 className="text-xl font-semibold">{entry ? "Edit entry" : "New entry"}</h2>
       <Input name="revision" type="hidden" value={entry?.revision ?? 0} />
       <SlugInput value={entry?.slug} />
-      <Label className={field}>
-        Entry title
-        <Input defaultValue={entry?.title} maxLength={120} name="title" required />
-      </Label>
-      <Label className={field}>
-        Summary
-        <Textarea defaultValue={entry?.summary} maxLength={400} name="summary" rows={2} />
-      </Label>
-      <Label className={field}>
-        Body
-        <Textarea defaultValue={entry?.body} maxLength={12000} name="body" rows={8} />
-      </Label>
-      <Label className={field}>
-        Tags, separated by commas
-        <Input defaultValue={entry?.tags.join(", ")} maxLength={330} name="tags" />
-      </Label>
+      <TextField
+        defaultValue={entry?.title}
+        label="Entry title"
+        maxLength={120}
+        name="title"
+        required
+      />
+      <TextField
+        defaultValue={entry?.summary}
+        label="Summary"
+        maxLength={400}
+        name="summary"
+        rows={2}
+        textarea
+      />
+      <TextField
+        defaultValue={entry?.body}
+        label="Body"
+        maxLength={12000}
+        name="body"
+        rows={8}
+        textarea
+      />
+      <TextField
+        defaultValue={entry?.tags.join(", ")}
+        label="Tags, separated by commas"
+        maxLength={330}
+        name="tags"
+      />
       {collection.kind === "post" ? (
-        <Label className={field}>
-          Byline
-          <Input defaultValue={entry?.byline} maxLength={120} name="byline" />
-        </Label>
+        <TextField defaultValue={entry?.byline} label="Byline" maxLength={120} name="byline" />
       ) : (
         <>
           <Label className={field}>
@@ -79,17 +88,15 @@ export function EntryForm({
             </SelectField>
           </Label>
           <div className="grid gap-md sm:grid-cols-2">
-            <Label className={field}>
-              Price
-              <Input
-                defaultValue={entry?.price?.amount}
-                max={1_000_000_000}
-                min={0}
-                name="amount"
-                step="0.01"
-                type="number"
-              />
-            </Label>
+            <TextField
+              defaultValue={entry?.price?.amount}
+              label="Price"
+              max={1_000_000_000}
+              min={0}
+              name="amount"
+              step="0.01"
+              type="number"
+            />
             <Label className={field}>
               Currency
               <SelectField defaultValue={entry?.price?.currency ?? "EUR"} name="currency">
@@ -103,10 +110,12 @@ export function EntryForm({
         </>
       )}
       {collection.kind === "property" && (
-        <Label className={field}>
-          Location
-          <Input defaultValue={entry?.location} maxLength={120} name="location" />
-        </Label>
+        <TextField
+          defaultValue={entry?.location}
+          label="Location"
+          maxLength={120}
+          name="location"
+        />
       )}
       <Label className={field}>
         Release status

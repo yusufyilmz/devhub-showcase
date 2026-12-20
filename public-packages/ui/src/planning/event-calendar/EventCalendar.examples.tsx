@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 
-import { SectionHeading } from "../../sections/section-heading";
+import { SectionHeading } from "../../sections/core/section-heading";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Typography } from "../../typography/typography";
 import { calendarEvents } from "../story-events";

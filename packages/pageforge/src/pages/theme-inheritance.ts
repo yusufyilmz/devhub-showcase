@@ -4,6 +4,8 @@ import type {
   PageForgeSectionTheme as Theme,
 } from "@internal/types/page";
 
+import { sectionLocation } from "./group-edits";
+
 type Section = PageForgePageDraft["sections"][number];
 export type ThemeContext = {
   site: Theme;
@@ -18,16 +20,6 @@ function groupPath(nodes: PageForgeSectionNode[], id: string): (Theme | undefine
     if (node.kind !== "group") continue;
     const parents = groupPath(node.children, id);
     if (parents) return [node.theme, ...parents];
-  }
-  return undefined;
-}
-
-function sectionLocation(page: PageForgePageDraft, sectionId: string) {
-  for (const group of page.document.groups) {
-    for (const slot of group.slots) {
-      const placement = slot.placements.find((item) => item.sectionId === sectionId);
-      if (placement) return { group, placement, slot };
-    }
   }
   return undefined;
 }

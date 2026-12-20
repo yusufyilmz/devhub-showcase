@@ -36,6 +36,22 @@ export const MobileError: Story = {
   },
 };
 export const Review: Story = { args: { current: 3 } };
+export const LinkedSteps: Story = {
+  args: {
+    current: 2,
+    steps: [{ href: "#designs", title: "Choose a design" }, { title: "Customize" }],
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Choose a design" })).toHaveAttribute(
+      "href",
+      "#designs",
+    );
+    await expect(canvas.getByText("Customize").closest("li")).toHaveAttribute(
+      "aria-current",
+      "step",
+    );
+  },
+};
 export const AllVariants: Story = {
   render: (args) => (
     <div className="grid gap-lg md:grid-cols-2">

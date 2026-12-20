@@ -4,9 +4,8 @@ import { useState } from "react";
 
 import { FileText } from "@mydevstudio/ui/icons";
 import { Input } from "@mydevstudio/ui/input";
+import { MoveButtons, moveItem } from "@mydevstudio/ui/sortable-list";
 import { Switch } from "@mydevstudio/ui/switch";
-
-import { MoveButtons } from "../shared/BuilderDock";
 
 export function NavigationEditor({
   pages,
@@ -17,13 +16,6 @@ export function NavigationEditor({
 }) {
   const [navigation, setNavigation] = useState(selected);
   const choices = new Map(pages.map(({ id, title }) => [id, title]));
-
-  function move(index: number, offset: number) {
-    const next = [...navigation];
-    const id = next.splice(index, 1)[0];
-    if (id) next.splice(index + offset, 0, id);
-    setNavigation(next);
-  }
 
   return (
     <fieldset className="grid gap-sm">
@@ -43,7 +35,7 @@ export function NavigationEditor({
                     count={navigation.length}
                     index={index}
                     label={title}
-                    move={(step) => move(index, step)}
+                    move={(step) => setNavigation((items) => moveItem(items, index, index + step))}
                   />
                 )}
                 <Switch

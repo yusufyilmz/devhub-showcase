@@ -14,7 +14,7 @@ STORYBOOK_SCOPE=combined pnpm test:storybook \
   apps/storybook-app/src/stories/welcome.stories.tsx \
   apps/storybook-app/src/stories/foundations.stories.tsx \
   apps/storybook-app/src/stories/migration-qa.stories.tsx \
-  public-packages/ui/src/sections/section-heading/SectionHeading.stories.tsx
+  public-packages/ui/src/sections/core/section-heading/SectionHeading.stories.tsx
 ```
 
 Run browser tests after installing Chromium with `pnpm exec playwright install chromium`. The [UI QA guide](../../public-packages/ui/docs/storybook.md) covers category checks, visual baselines, and Code Connect.

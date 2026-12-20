@@ -1,8 +1,6 @@
 "use client";
 
-import "./section-catalog.css";
-
-import { useEffect, useId, useRef, useState } from "react";
+import { useState } from "react";
 
 import {
   type AuthorableSectionType,
@@ -10,18 +8,12 @@ import {
   getSectionLayouts,
   type SectionOptions,
 } from "@internal/types";
-import { Badge } from "@mydevstudio/ui/badge";
 import { Button } from "@mydevstudio/ui/button";
-import { Card } from "@mydevstudio/ui/card";
-import { Input } from "@mydevstudio/ui/input";
-import { Label } from "@mydevstudio/ui/label";
+import { SectionCatalog as Catalog } from "@mydevstudio/ui/portfolio/catalog";
 
 import { LiveSectionPreview, type LiveSectionPreviewProps } from "./LiveSectionPreview";
-import { type SectionExampleId, sectionExamples } from "./preview-examples";
+import { sectionExamples } from "./preview-examples";
 import { SectionCatalogPreview } from "./SectionCatalogPreview";
-
-const groups = ["All", "Story", "Work", "Media", "Connect"] as const;
-type Group = (typeof groups)[number];
 
 type CatalogAddAction = {
   disabled?: boolean;
@@ -32,164 +24,14 @@ export function SectionCatalog({
   addAction,
   assetUrl,
 }: Pick<LiveSectionPreviewProps, "assetUrl"> & { addAction?: CatalogAddAction } = {}) {
-  const [query, setQuery] = useState("");
-  const [group, setGroup] = useState<Group>("All");
-  const [expanded, setExpanded] = useState(false);
-  const [selected, setSelected] = useState<SectionExampleId>();
-  const preview = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const id = useId();
-  const search = query.trim().toLocaleLowerCase();
-  const matches = sectionExamples.filter(
-    ({ category, description, name }) =>
-      (group === "All" || category === group) &&
-      `${name} ${description}`.toLocaleLowerCase().includes(search),
-  );
-
-  useEffect(() => {
-    if (selected) preview.current?.focus();
-  }, [selected]);
-
   return (
-    <Card asChild interaction="static" layout="plain">
-      <section
-        aria-labelledby={`${id}-title`}
-        className="home-library-catalog section-catalog min-w-0"
-      >
-        <div className="section-catalog-heading">
-          <div>
-            <h3 id={`${id}-title`}>Browse all {sectionExamples.length} section examples</h3>
-            <p>Pick a card to see how the section looks in a portfolio.</p>
-          </div>
-          <Badge variant="secondary">{sectionExamples.length} examples</Badge>
-        </div>
-        <div className="section-catalog-search">
-          <Label htmlFor={`${id}-search`}>Find a section</Label>
-          <Input
-            id={`${id}-search`}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setSelected(undefined);
-            }}
-            placeholder="Try gallery, skills or contact"
-            type="search"
-            value={query}
-          />
-        </div>
-        <fieldset className="section-catalog-filters">
-          <legend className="sr-only">Section categories</legend>
-          {groups.map((item) => (
-            <Button
-              aria-pressed={group === item}
-              key={item}
-              onClick={() => {
-                setGroup(item);
-                setSelected(undefined);
-              }}
-              type="button"
-              variant={group === item ? "secondary" : "ghost"}
-            >
-              {item}
-            </Button>
-          ))}
-        </fieldset>
-        <p aria-live="polite" className="section-catalog-count">
-          {matches.length} of {sectionExamples.length} examples
-        </p>
-        {selected && (
-          <div
-            className="my-md grid min-w-0 scroll-mt-24 gap-s rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
-            id={`${id}-preview`}
-            ref={preview}
-            tabIndex={-1}
-          >
-            <Button
-              className="justify-self-end"
-              onClick={() => {
-                setSelected(undefined);
-                trigger.current?.focus();
-              }}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
-              Close preview
-            </Button>
-            <CatalogExamplePreview
-              addAction={addAction}
-              assetUrl={assetUrl}
-              exampleId={selected}
-              key={selected}
-            />
-          </div>
-        )}
-        <ul
-          aria-label="Available section types"
-          className="section-catalog-grid"
-          data-expanded={expanded || Boolean(search) || group !== "All"}
-          id={`${id}-results`}
-        >
-          {matches.map(({ category, description, id: exampleId, name }) => (
-            <Card asChild interaction="static" key={exampleId} layout="plain">
-              <li>
-                <SectionCatalogPreview type={exampleId} />
-                <div className="section-catalog-card-copy">
-                  <span className="section-catalog-card-category">{category}</span>
-                  <h4>
-                    <Button
-                      aria-controls={selected === exampleId ? `${id}-preview` : undefined}
-                      aria-pressed={selected === exampleId}
-                      className="section-catalog-card-button"
-                      onClick={(event) => {
-                        trigger.current = event.currentTarget;
-                        setSelected(exampleId);
-                        if (selected === exampleId) preview.current?.focus();
-                      }}
-                      type="button"
-                      unstyled
-                    >
-                      {name}
-                    </Button>
-                  </h4>
-                  <p>{description}</p>
-                </div>
-              </li>
-            </Card>
-          ))}
-        </ul>
-        {!search && group === "All" && (
-          <Button
-            aria-controls={`${id}-results`}
-            aria-expanded={expanded}
-            className="section-catalog-reveal"
-            onClick={() => {
-              setExpanded(!expanded);
-              setSelected(undefined);
-            }}
-            type="button"
-            variant="ghost"
-          >
-            {expanded ? "Show fewer sections" : "Show all section types"}{" "}
-            <span aria-hidden="true">{expanded ? "↑" : "↓"}</span>
-          </Button>
-        )}
-        {matches.length === 0 && (
-          <div className="section-catalog-empty">
-            <p>No sections match your search.</p>
-            <Button
-              onClick={() => {
-                setQuery("");
-                setGroup("All");
-              }}
-              type="button"
-              variant="outline"
-            >
-              Clear filters
-            </Button>
-          </div>
-        )}
-      </section>
-    </Card>
+    <Catalog
+      renderPreview={(id) => (
+        <CatalogExamplePreview addAction={addAction} assetUrl={assetUrl} exampleId={id} />
+      )}
+      renderThumbnail={(id) => <SectionCatalogPreview type={id} />}
+      sections={sectionExamples}
+    />
   );
 }
 

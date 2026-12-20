@@ -2,13 +2,14 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { profile } from "@internal/types";
+import { portfolioTypes } from "@internal/types";
+import { GuidedOnboarding, SetupNavigation } from "@mydevstudio/ui/portfolio/controls";
 
-import { GuidedOnboarding, SetupNavigation } from "./GuidedOnboarding";
+import { chooseOption } from "../../__mocks__/select";
 
 describe("guided onboarding", () => {
   afterEach(cleanup);
-  it("recommends a layout for a profession while retaining existing content", () => {
+  it("reports the layout matching the selected profession", () => {
     const onChange = vi.fn();
     render(
       <GuidedOnboarding
@@ -17,13 +18,12 @@ describe("guided onboarding", () => {
         onContinue={vi.fn()}
         onGoogleImport={vi.fn()}
         onImport={vi.fn()}
-        profile={{ ...profile, portfolioType: undefined }}
+        options={portfolioTypes}
+        value="engineer"
       />,
     );
-    fireEvent.change(screen.getByRole("combobox", { name: "What kind of work do you do?" }), {
-      target: { value: "designer" },
-    });
-    expect(onChange).toHaveBeenCalledWith({ ...profile, portfolioType: "designer" });
+    chooseOption("What kind of work do you do?", "Designers, photographers and visual creators");
+    expect(onChange).toHaveBeenCalledWith("designer");
   });
   it("keeps skip, back and review actions separate from saving or publishing", () => {
     const onStep = vi.fn();

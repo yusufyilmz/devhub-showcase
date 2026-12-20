@@ -4,7 +4,7 @@ import { urls } from "@internal/config/urls";
 import { storage } from "@internal/runtime/storage";
 import { getPortfolioCopy } from "@internal/types";
 
-import { openEditor, selectEditorSection } from "../support/editor";
+import { openEditor, selectEditorOption, selectEditorSection } from "../support/editor";
 import { confirmPublication } from "../support/publication";
 
 test("a new owner chooses a layout, saves it and returns to the editor without losing the choice", async ({
@@ -78,18 +78,24 @@ test("a new owner chooses a layout, saves it and returns to the editor without l
   await selectEditorSection(page, "Layout");
   await expect(page.getByRole("radio", { name: /Designer/ })).toBeChecked();
   await selectEditorSection(page, "PDF");
-  await expect(page.getByLabel("CV layout")).toHaveValue("editorial");
+  await expect(page.getByRole("combobox", { exact: true, name: "CV layout" })).toHaveText(
+    "Editorial",
+  );
   await selectEditorSection(page, "Language settings");
-  await page.getByLabel("Portfolio language").selectOption("es");
-  await page.getByRole("combobox", { name: /^CV language/ }).selectOption("tr");
+  await selectEditorOption(page, "Portfolio language", "Español");
+  await selectEditorOption(page, "CV language", "Türkçe");
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByRole("status")).toContainText("Saved");
   await page.reload();
   await openEditor(page);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await selectEditorSection(page, "Language settings");
-  await expect(page.getByLabel("Portfolio language")).toHaveValue("es");
-  await expect(page.getByRole("combobox", { name: /^CV language/ })).toHaveValue("tr");
+  await expect(page.getByRole("combobox", { exact: true, name: "Portfolio language" })).toHaveText(
+    "Español",
+  );
+  await expect(page.getByRole("combobox", { exact: true, name: "CV language" })).toHaveText(
+    "Türkçe",
+  );
   const savedPdf = await page.request.get(urls.studio.cv());
   expect(savedPdf.headers()["content-language"]).toBe("tr");
   expect((await savedPdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
@@ -114,7 +120,9 @@ test("a new owner chooses a layout, saves it and returns to the editor without l
   await openEditor(page);
   await selectEditorSection(page, "Appearance");
   await expect(page.getByRole("radio", { name: /Paper/ })).toBeChecked();
-  await expect(page.getByLabel("Default color mode")).toHaveValue("system");
+  await expect(page.getByRole("combobox", { exact: true, name: "Default color mode" })).toHaveText(
+    "Match device",
+  );
   await selectEditorSection(page, "Section order");
   const sections = page.getByRole("list", { name: "Portfolio section order" });
   await expect

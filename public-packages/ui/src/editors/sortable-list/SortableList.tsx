@@ -2,6 +2,8 @@
 
 import { type PointerEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 
+import { ArrowDown, ArrowUp } from "lucide-react";
+
 import { Button } from "../../actions/button";
 import { sortableListStyles } from "./styles";
 
@@ -20,9 +22,62 @@ export type Drag = { id: string; items: Item[]; pointerId: number };
 export function moveItem<T>(items: readonly T[], from: number, to: number): T[] {
   const next = [...items];
   if (from < 0 || to < 0 || from >= next.length || to >= next.length) return next;
-  const [item] = next.splice(from, 1);
-  if (item !== undefined) next.splice(to, 0, item);
+  const moved = next.splice(from, 1);
+  next.splice(to, 0, ...moved);
   return next;
+}
+
+export function MoveButtons({
+  index,
+  count,
+  label,
+  move,
+  text,
+  className,
+  disabled = false,
+  size = "sm",
+  variant = "ghost",
+}: {
+  index: number;
+  count: number;
+  label?: string | { up: string; down: string };
+  move: (step: -1 | 1) => void;
+  text?: boolean;
+  className?: string;
+  disabled?: boolean;
+  size?: "sm" | "md";
+  variant?: "ghost" | "outline";
+}) {
+  return (["up", "down"] as const).map((direction) => {
+    const up = direction === "up";
+    const Icon = up ? ArrowUp : ArrowDown;
+    const name =
+      typeof label === "string"
+        ? `Move ${label} ${direction}`
+        : (label?.[direction] ?? `Move ${direction}`);
+    const action = {
+      "aria-label": name,
+      className,
+      disabled: disabled || (up ? index <= 0 : index >= count - 1),
+      onClick: () => move(up ? -1 : 1),
+      type: "button" as const,
+      variant,
+    };
+    return text ? (
+      <Button {...action} key={direction} size={size}>
+        {typeof label === "string" ? (up ? "Up" : "Down") : name}
+      </Button>
+    ) : (
+      <Button
+        {...action}
+        key={direction}
+        presentation="icon"
+        size={size === "md" ? "default" : size}
+      >
+        <Icon />
+      </Button>
+    );
+  });
 }
 
 function closestRow(rows: Element[], y: number) {
@@ -236,26 +291,14 @@ export function SortableList({
                 {index + 1}
               </span>
               <span className={sortableListStyles.element5}>{item.label}</span>
-              <Button
-                aria-label={`Move ${item.label} up`}
+              <MoveButtons
                 className={sortableListStyles.moveButton}
-                disabled={disabled || index === 0}
-                onClick={() => move(item.id, index - 1)}
-                type="button"
-                variant="ghost"
-              >
-                ↑
-              </Button>
-              <Button
-                aria-label={`Move ${item.label} down`}
-                className={sortableListStyles.moveButton}
-                disabled={disabled || index === items.length - 1}
-                onClick={() => move(item.id, index + 1)}
-                type="button"
-                variant="ghost"
-              >
-                ↓
-              </Button>
+                count={items.length}
+                disabled={disabled}
+                index={index}
+                label={item.label}
+                move={(step) => move(item.id, index + step)}
+              />
             </>
           );
           return (

@@ -15,7 +15,13 @@ const root = resolve(import.meta.dirname, "../../..");
 const manifest = (dir) => JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
 
 function run(cwd, executable, ...args) {
-  return execFileSync(executable, args, { cwd, encoding: "utf8" });
+  // pnpm's devtools launcher adds the checkout's dependencies to NODE_PATH.
+  // The disposable app must resolve only the dependencies installed there.
+  return execFileSync(executable, args, {
+    cwd,
+    encoding: "utf8",
+    env: { ...process.env, NODE_PATH: undefined },
+  });
 }
 
 function previewRelease(dir) {
@@ -179,6 +185,7 @@ function checkUiImports(dir, imports) {
 describe("npm package rehearsal", () => {
   for (const name of ["ui", "services", "devtools"]) {
     it(`previews and installs the @mydevstudio/${name} archive`, async (t) => {
+      console.log(`Checking @mydevstudio/${name} in a temporary app…`);
       const dir = mkdtempSync(join(tmpdir(), "package-consumer-"));
       t.after(() => rmSync(dir, { force: true, recursive: true }));
       const folder = join(root, "public-packages", name);
@@ -339,7 +346,8 @@ function checkServices(t, dir, entries, pkg, workspace) {
       import { createRequire } from "node:module";
       const fromService = createRequire(import.meta.resolve("@mydevstudio/services/rate-limiter"));
       for (const name of ${JSON.stringify(providers)}) {
-        assert.throws(() => fromService.resolve(name), { code: "MODULE_NOT_FOUND" });
+        assert.throws(() => fromService.resolve(name), { code: "MODULE_NOT_FOUND" },
+          name + " unexpectedly resolved before installing optional peers");
       }
     `,
   );

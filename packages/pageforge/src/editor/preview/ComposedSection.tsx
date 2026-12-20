@@ -1,15 +1,14 @@
 import type { ReactNode } from "react";
 
 import { getMessages } from "@internal/config/i18n";
+import { getPortfolioCopy } from "@internal/types";
 import type {
   PageForgeCollectionProjection,
   PageForgeDevice,
   PageForgeSectionDraft,
   PageForgeSectionNode,
-  PageForgeSectionTheme,
   PlacementWidth,
 } from "@internal/types/page";
-import { getPortfolioThemeAppearance } from "@internal/types/portfolio/themes";
 import { AccordionCollection } from "@mydevstudio/ui/accordion";
 import { ContentGroup } from "@mydevstudio/ui/content-group";
 import { Gallery, GalleryItem } from "@mydevstudio/ui/gallery";
@@ -18,25 +17,29 @@ import { Media } from "@mydevstudio/ui/media";
 import { Section } from "@mydevstudio/ui/section";
 import { SectionBackground } from "@mydevstudio/ui/section-background";
 import { SectionContent } from "@mydevstudio/ui/section-content";
-import { ContentTabs } from "@mydevstudio/ui/tabs";
+import {
+  BasketCollection,
+  MotionBackground,
+  OrderedCards,
+  previewGroupLayout,
+  SearchCollection,
+  SectionCountdown,
+  ServiceCollection,
+  SurfaceCard,
+  semanticCopy,
+  visibilityClasses,
+} from "@mydevstudio/ui/sections/preview";
 import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 import { resolveBoundText } from "../../pages";
 import { isSearchCollection } from "../../sections/block-layout";
 import { sectionReferences } from "../../sections/identity";
 import { renderSectionBody } from "../../sections/render";
-import { BasketCollection } from "./BasketCollection";
-import { type BlockTools, splitStyle } from "./canvas-layout";
+import { scopeProps } from "../shared/theme";
+import type { BlockTools } from "./canvas-layout";
 import { FormattedText } from "./FormattedText";
-import { MotionBackground } from "./MotionBackground";
-import { SearchCollection } from "./SearchCollection";
-import { actions, heading, link, orderedLinks, sectionFooter } from "./SectionActions";
-import { SectionCountdown } from "./SectionCountdown";
+import { actions, heading, link, orderedLinks, sectionFooter, toolLinks } from "./SectionActions";
 import { SectionInquiry } from "./SectionInquiry";
-import { OrderedCards, semanticCopy } from "./SemanticCards";
-import { ServiceCollection } from "./ServiceCollection";
-import { SurfaceCard } from "./SurfaceCard";
-import { visibilityClasses } from "./visibility";
 
 type Host = {
   allowEmailDraft?: boolean;
@@ -64,13 +67,6 @@ function interactive(value: Collection) {
   );
 }
 
-export function scopeProps(value: PageForgeSectionTheme = {}) {
-  const { mode, brand, theme, ...overrides } = value;
-  const preset = overrides["portfolio-theme"];
-  const appearance = preset ? { ...getPortfolioThemeAppearance(preset), ...overrides } : overrides;
-  return { appearance, brand, mode: mode === "system" ? undefined : mode, theme };
-}
-
 function photo(image: ImageData, host: Host) {
   return (
     <Media
@@ -83,28 +79,39 @@ function photo(image: ImageData, host: Host) {
     />
   );
 }
-function card(
-  node: Extract<Leaf, { kind: "service" | "card" }>,
-  host: Host,
-  collection: Collection,
-  headingLevel: 2 | 3,
-) {
-  const { theme, presentation } = node.card ?? {};
+type CardNode = Extract<Leaf, { kind: "service" | "card" }>;
+
+// Visible copy is the only data that can reach the client-side search and basket.
+function cardText(node: CardNode, host: Host) {
+  if (node.kind === "service")
+    return { body: node.item.body, description: node.item.meta, title: node.item.title };
+  return {
+    body: node.card?.showBody === false ? undefined : boundBody(node, host),
+    description: node.card?.showDescription === false ? undefined : node.description,
+    title: resolveBoundText(node.titleSource?.binding, node.title, host.collections ?? []),
+  };
+}
+
+function card(node: CardNode, host: Host, collection: Collection, headingLevel: 2 | 3) {
+  const { theme, ...surface } = node.card ?? {};
+  const { presentation } = surface;
   // The project and content layouts constrain their image to a clipped frame.
   // Captions belong with the copy in those layouts, outside the crop.
   const framed = presentation?.kind === "content" || presentation?.kind === "project";
   const image = node.media && (framed ? { ...node.media, caption: undefined } : node.media);
   const featured = node.kind === "service" && node.item.highlight;
-  const title =
-    node.kind === "card"
-      ? resolveBoundText(node.titleSource?.binding, node.title, host.collections ?? [])
-      : node.item.title;
+  const { body, description, title } = cardText(node, host);
   const copy =
     node.kind === "card"
-      ? semanticCopy(node, collection, title, boundBody(node, host))
+      ? semanticCopy(
+          { allowCode: !node.binding, description, showBody: surface.showBody },
+          collection,
+          title,
+          body ?? "",
+        )
       : {
-          body: node.item.body && <p className="whitespace-pre-wrap">{node.item.body}</p>,
-          description: node.item.meta,
+          body: body && <p className="whitespace-pre-wrap">{body}</p>,
+          description,
           title: interactive(collection) && collection !== "index" ? undefined : title,
         };
   return (
@@ -116,9 +123,9 @@ function card(
         featured={featured}
         headingLevel={headingLevel}
         media={image && photo(image, host)}
-        surface={node.card}
+        surface={surface}
         title={copy.title}
-        tools={node.card?.presentation?.kind === "tools" ? node.actions : undefined}
+        tools={presentation?.kind === "tools" ? toolLinks(node.actions) : undefined}
       >
         {framed && node.media?.caption && <p className="text-sm">{node.media.caption}</p>}
         {copy.body}
@@ -130,8 +137,18 @@ function card(
     </ThemeScope>
   );
 }
+function sectionLocale(host: Host) {
+  return host.language?.split("-")[0] === "tr" ? "tr" : "en";
+}
+function motionLabels(host: Host) {
+  const language = host.language?.split("-")[0];
+  const { pauseBackgroundMotion, playBackgroundMotion } = getPortfolioCopy(
+    language === "tr" || language === "es" ? language : "en",
+  );
+  return { pauseBackgroundMotion, playBackgroundMotion };
+}
 function sectionMessages(host: Host) {
-  return getMessages(host.language?.split("-")[0] === "tr" ? "tr" : "en").studio;
+  return getMessages(sectionLocale(host)).studio;
 }
 function collectionLabels(host: Host) {
   return sectionMessages(host).sectionLayouts;
@@ -171,14 +188,11 @@ function faq(node: Extract<Leaf, { kind: "faq" }>, host: Host) {
   }));
   if (node.layout === "tabs")
     return (
-      <ContentTabs
-        className="[&_[role=tab]]:basis-48"
-        data-renderer="tabs"
-        items={items.map((item) => ({
-          ...item,
-          title: <span className="min-w-0 wrap-anywhere whitespace-normal">{item.title}</span>,
-        }))}
+      <ServiceCollection
+        entries={items}
         label={label}
+        labels={collectionLabels(host)}
+        layout="tabs"
       />
     );
   if (node.layout === "accordion" && host.landmarks?.has(node.id))
@@ -217,7 +231,8 @@ function leaf(node: Leaf, host: Host, collection: Collection, headingLevel: 2 | 
             <SectionCountdown
               config={node.countdown}
               key={node.countdown.target}
-              language={host.language}
+              labels={sectionMessages(host).sectionTime}
+              locale={sectionLocale(host) === "tr" ? "tr-TR" : "en-GB"}
             />
           )}
           {node.inquiry && (
@@ -285,13 +300,6 @@ function leaf(node: Leaf, host: Host, collection: Collection, headingLevel: 2 | 
       return null;
   }
 }
-const gaps = {
-  8: "var(--spacing-s)",
-  16: "var(--spacing-md)",
-  24: "var(--spacing-lg)",
-  32: "var(--spacing-xl)",
-};
-
 function decoration(background: Body["background"]) {
   if (!background || background.enabled === false) return null;
   const {
@@ -323,50 +331,14 @@ function documentHeader(header: Body["header"], heroHeading?: boolean): Body["he
   return header.level === 1 ? { ...header, level: 2 } : header;
 }
 
-function groupClass({ collection, layout, smallScreens }: Group, split: boolean, count: number) {
-  const keep = smallScreens === "keep";
-  if (split)
-    return keep
-      ? "grid grid-cols-(--columns)"
-      : "grid grid-cols-1 @min-[48rem]:grid-cols-(--columns)";
-  if (!collection && layout === "row" && count > 2)
-    return keep
-      ? "flex-row [&>*]:min-w-0 [&>*]:flex-1"
-      : "@min-[48rem]:flex-row @min-[48rem]:[&>*]:min-w-0 @min-[48rem]:[&>*]:flex-1";
-  if (!collection && layout === "masonry") return keep ? "columns-2" : "@max-[48rem]:columns-1";
-  if (collection === "walkthrough") return "divide-y divide-border [&>*]:pb-md";
-  if (count < 2) return undefined;
-  if (collection === "bento")
-    return "grid grid-cols-1 @min-[48rem]:grid-cols-2 @min-[48rem]:[&>:first-child]:row-span-2";
-  if (collection === "metrics") return "grid grid-cols-1 @min-[48rem]:grid-cols-3";
-  if (
-    collection === "gallery" ||
-    collection === "packages" ||
-    collection === "quotes" ||
-    collection === "facts"
-  )
-    return "grid grid-cols-1 @min-[48rem]:grid-cols-2";
-  return undefined;
-}
-
-function splitEligible({ collection, layout }: Group, count: number) {
-  return (
-    !collection && (layout === "grid" || layout === "split" || (layout === "row" && count === 2))
-  );
-}
-
 function cardEntries(visible: readonly PageForgeSectionNode[], children: ReactNode[], host: Host) {
-  // Match exactly the projected copy shown by card(). Never pass the binding,
-  // private collection, hidden fields or the whole draft to interactive filters.
   return visible.flatMap((node, index) =>
     node.kind === "card"
       ? [
           {
-            body: node.card?.showBody === false ? undefined : boundBody(node, host),
+            ...cardText(node, host),
             content: children[index],
-            description: node.card?.showDescription === false ? undefined : node.description,
             id: node.id,
-            title: resolveBoundText(node.titleSource?.binding, node.title, host.collections ?? []),
             visibility: host.device ? undefined : node.visibility,
           },
         ]
@@ -387,10 +359,19 @@ function collectionBody(
     const props = {
       entries: cardEntries(visible, children, host),
       label: title || collectionLabels(host)[collection],
-      language: host.language,
     };
-    if (collection === "basket") return <BasketCollection {...props} />;
-    return <SearchCollection {...props} editing={editing} key={collection} layout={collection} />;
+    if (collection === "basket")
+      return <BasketCollection {...props} labels={sectionMessages(host).sectionBasket} />;
+    return (
+      <SearchCollection
+        {...props}
+        editing={editing}
+        key={collection}
+        labels={collectionLabels(host)}
+        layout={collection}
+        locale={sectionLocale(host)}
+      />
+    );
   }
   if (collection === "steps" || collection === "timeline")
     return (
@@ -398,7 +379,11 @@ function collectionBody(
         device={host.device}
         label={title || collectionLabels(host)[collection]}
         layout={collection}
-        nodes={visible}
+        nodes={visible.map((node) => ({
+          current: node.kind === "card" && !!node.current,
+          id: node.id,
+          visibility: node.visibility,
+        }))}
       >
         {children}
       </OrderedCards>
@@ -425,7 +410,7 @@ function collectionBody(
           : [],
       )}
       label={title ? `${title} · ${label}` : label}
-      language={host.language}
+      labels={labels}
       layout={collection}
     />
   );
@@ -487,23 +472,14 @@ export function ComposedSection({
         return emptyGroupTarget(node);
       }
       const { collection } = node;
-      const pair = splitEligible(node, children.length);
-      const split = pair && children.length > 1;
-      const percent = node.leftPercent ?? (node.layout === "split" ? 33 : 50);
-      const gap = gaps[node.gap ?? 24];
+      const { pair, split, percent, ...layout } = previewGroupLayout(node, children.length);
       const group = (
         <ContentGroup
-          className={groupClass(node, split, children.length)}
+          {...layout}
           data-collection={collection}
           data-pair={(tools && pair) || undefined}
           id={`node-${node.id}`}
           key={node.id}
-          layout={pair || collection || node.layout === "row" ? "stack" : node.layout}
-          style={{
-            ...splitStyle(percent, gap),
-            minHeight: node.minHeight,
-            textAlign: node.alignment,
-          }}
         >
           {collectionBody(collection, children, visible, host, header, !!tools)}
           {split ? tools?.split(node, percent) : null}
@@ -544,8 +520,12 @@ export function ComposedSection({
           <MotionBackground
             key={`${motion.kind}:${motion.assetId ?? ""}`}
             kind={motion.kind}
-            language={host.language}
+            labels={motionLabels(host)}
             poster={motion.assetId && host.assetUrl(motion.assetId)}
+            src={
+              motion.kind === "video" ? "/artwork/motion/tides.webm" : "/artwork/motion/tides.gif"
+            }
+            still="/artwork/motion/tides.png"
           />
         )}
       </Section>

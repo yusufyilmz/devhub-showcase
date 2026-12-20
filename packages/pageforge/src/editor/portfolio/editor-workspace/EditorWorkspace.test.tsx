@@ -4,17 +4,21 @@ import { useState } from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { useIsMobile } from "@internal/runtime/browser";
 import { profile } from "@internal/types";
+import { EditorWorkspace } from "@mydevstudio/ui/portfolio";
 
+import { chooseOption } from "../../../__mocks__/select";
 import { DraftPreviewPane } from "./DraftPreviewPane";
-import { EditorWorkspace } from "./EditorWorkspace";
-
-vi.mock("@internal/runtime/browser", () => ({ useIsMobile: vi.fn(() => false) }));
 
 const groups = [{ items: ["Profile", "Experience"], label: "Content" }];
 
-function Workspace({ save = () => undefined }: { save?: () => void }) {
+function Workspace({
+  save = () => undefined,
+  mobile = false,
+}: {
+  save?: () => void;
+  mobile?: boolean;
+}) {
   const [active, setActive] = useState("Profile");
   const [draft, setDraft] = useState("Original title");
   return (
@@ -28,6 +32,7 @@ function Workspace({ save = () => undefined }: { save?: () => void }) {
         actions={<button type="submit">Save changes</button>}
         active={active}
         groups={groups}
+        mobile={mobile}
         onNavigate={setActive}
         preview={<p>Private preview: {draft}</p>}
         username="test-owner"
@@ -44,15 +49,11 @@ function Workspace({ save = () => undefined }: { save?: () => void }) {
 }
 
 describe("EditorWorkspace", () => {
-  afterEach(() => {
-    cleanup();
-    vi.mocked(useIsMobile).mockReset();
-  });
+  afterEach(cleanup);
 
   it("closes the mobile sheet after opening a section without submitting the form", () => {
-    vi.mocked(useIsMobile).mockReturnValue(true);
     const save = vi.fn();
-    render(<Workspace save={save} />);
+    render(<Workspace mobile save={save} />);
     fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }));
     const sheet = screen.getByRole("dialog", { name: "Your portfolio" });
     fireEvent.click(within(sheet).getByRole("button", { name: "Experience" }));
@@ -72,9 +73,7 @@ describe("EditorWorkspace", () => {
     expect(screen.queryByRole("complementary", { name: "Draft preview" })).toBeNull();
     expect(screen.queryByRole("dialog")).toBeNull();
 
-    fireEvent.change(screen.getByRole("combobox", { name: "Editor section" }), {
-      target: { value: "Profile" },
-    });
+    chooseOption("Editor section", "Profile");
     expect(screen.getByRole("region", { name: "Edit Profile" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Done editing" }));
     expect(screen.queryByRole("region", { name: "Edit Profile" })).toBeNull();
@@ -152,7 +151,7 @@ describe("EditorWorkspace", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Experience" }));
     expect(navigate).not.toHaveBeenCalled();
-    expect(screen.getByRole<HTMLSelectElement>("combobox").disabled).toBe(true);
+    expect(screen.getByRole<HTMLButtonElement>("combobox").disabled).toBe(true);
   });
 
   it("projects CV contact choices independently and excludes private projects and birthdate", () => {

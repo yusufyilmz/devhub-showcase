@@ -8,12 +8,12 @@ import { Button } from "../../actions/button";
 import { SegmentedControl } from "../../actions/segmented-control";
 import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
+import { CalendarTimeline } from "./CalendarTimeline";
 import { DayAgenda } from "./DayAgenda";
 import { longDay, parseDate, periodTitle, WEEKDAYS, weekdayIndex, weekOf } from "./dates";
 import { type CalendarDrag, calendarDrag } from "./event-drag";
 import { MonthGrid } from "./MonthGrid";
 import { SchedulingDayHeading } from "./SchedulingDayHeading";
-import { Timeline } from "./Timeline";
 import type { CalendarEvent, EventCalendarHandlers, EventCalendarView } from "./types";
 
 export type { CalendarEvent, EventCalendarView } from "./types";
@@ -231,7 +231,7 @@ function CalendarBody({
     );
   }
   return (
-    <Timeline
+    <CalendarTimeline
       days={view === "week" ? weekOf(selectedDate) : [selectedDate]}
       drag={drag}
       events={events}

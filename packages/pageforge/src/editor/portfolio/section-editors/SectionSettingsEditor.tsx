@@ -18,11 +18,11 @@ import { Card } from "@mydevstudio/ui/card";
 import { Checkbox } from "@mydevstudio/ui/checkbox";
 import { Label as LibraryLabel } from "@mydevstudio/ui/label";
 import { LibraryPicker } from "@mydevstudio/ui/library-picker";
+import { SectionPreviewSurface } from "@mydevstudio/ui/portfolio/catalog";
 import { SegmentedControl } from "@mydevstudio/ui/segmented-control";
 
-import { SectionPreviewSurface } from "../section-catalog/LiveSectionPreview";
+import { ConfiguredSection } from "../ConfiguredSection";
 import { SectionCatalogPreview } from "../section-catalog/SectionCatalogPreview";
-import { ConfiguredSection } from "../sections/configured/configured-section";
 import { sectionSettingsEditorStyles } from "./styles";
 import type { SectionSettingsEditorOptions } from "./types";
 

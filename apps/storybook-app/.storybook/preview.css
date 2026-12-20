@@ -1,5 +1,5 @@
 @import "@mydevstudio/ui/foundation.css";
-@import "@internal/pageforge/portfolio/styles.css";
+@import "@mydevstudio/ui/portfolio/styles.css";
 @import "./fonts.css";
 
 /* Vitest resolves imported CSS from the repo root. Scan the component sources explicitly. */

@@ -4,8 +4,9 @@ import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgePageDraft as Page, PageForgeAsset } from "@internal/types/page";
 import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
+import { sectionName } from "../../pages/editor";
 import type { GroupEdit } from "../../pages/group-edits";
-import { sectionName } from "../shared/DesignFields";
+import { AssetField, Choice } from "../shared/DesignFields";
 
 type Row = Page["document"]["groups"][number];
 type Placement = Row["slots"][number]["placements"][number];
@@ -27,25 +28,17 @@ function Setting<T extends keyof Labels>({
 }) {
   const labels = useMessages().studio.rowDesign;
   return (
-    <div className="grid min-w-0 gap-xs text-sm">
-      {label}
-      <SelectField
-        aria-label={label}
-        className="w-full"
-        onValueChange={(next) => {
-          const selected = options.find((option) => option === next);
-          if (selected) choose(selected);
-        }}
-        size="sm"
-        value={value}
-      >
-        {options.map((key) => (
-          <SelectItem key={key} value={key}>
-            {labels[key]}
-          </SelectItem>
-        ))}
-      </SelectField>
-    </div>
+    <Choice
+      choices={options}
+      label={label}
+      labels={labels}
+      size="sm"
+      value={value}
+      write={(next) => {
+        const selected = options.find((option) => option === next);
+        if (selected) choose(selected);
+      }}
+    />
   );
 }
 
@@ -92,62 +85,20 @@ function MinimumHeight({
 }) {
   const t = useMessages().studio.rowDesign;
   return (
-    <div className="grid min-w-0 gap-xs text-sm">
-      {t.height}
-      <SelectField
-        aria-label={t.height}
-        className="w-full"
-        emptyLabel={t.auto}
-        onValueChange={(value) => {
-          if (value === "half" || value === "full") write(value);
-          else if (!value) write(undefined);
-        }}
-        size="sm"
-        value={height?.toString() ?? ""}
-      >
-        {typeof height === "number" && <SelectItem value={String(height)}>{height} px</SelectItem>}
-        <SelectItem value="half">{t.half}</SelectItem>
-        <SelectItem value="full">{t.full}</SelectItem>
-      </SelectField>
-    </div>
-  );
-}
-
-function BackgroundImage({
-  id,
-  assets,
-  write,
-}: {
-  id?: string;
-  assets: PageForgeAsset[];
-  write: (value?: string) => void;
-}) {
-  const t = useMessages().studio.rowDesign;
-  const available = assets.filter((asset) => asset.status !== "revoked");
-  if (!id && !available.length) return null;
-  return (
-    <div className="grid min-w-0 gap-xs text-sm">
-      {t.backgroundImage}
-      <SelectField
-        aria-label={t.backgroundImage}
-        className="w-full"
-        emptyLabel={t.none}
-        onValueChange={(value) => write(value || undefined)}
-        size="sm"
-        value={id ?? ""}
-      >
-        {id && !available.some((asset) => asset.id === id) && (
-          <SelectItem disabled value={id}>
-            {t.unavailable}
-          </SelectItem>
-        )}
-        {available.map((asset) => (
-          <SelectItem key={asset.id} value={asset.id}>
-            {asset.label}
-          </SelectItem>
-        ))}
-      </SelectField>
-    </div>
+    <SelectField
+      emptyLabel={t.auto}
+      label={t.height}
+      onValueChange={(value) => {
+        if (value === "half" || value === "full") write(value);
+        else if (!value) write(undefined);
+      }}
+      size="sm"
+      value={height?.toString() ?? ""}
+    >
+      {typeof height === "number" && <SelectItem value={String(height)}>{height} px</SelectItem>}
+      <SelectItem value="half">{t.half}</SelectItem>
+      <SelectItem value="full">{t.full}</SelectItem>
+    </SelectField>
   );
 }
 
@@ -200,6 +151,7 @@ export function RowDesign({
   page: Page;
 }) {
   const t = useMessages().studio.rowDesign;
+  const available = assets.filter((asset) => asset.status !== "revoked");
   function set(changes: Partial<Omit<Row, "id" | "slots">>) {
     apply({ changes, rowId: row.id, type: "layout" });
   }
@@ -217,11 +169,17 @@ export function RowDesign({
         options={["plain", "muted", "tinted", "gradient"]}
         value={row.surface ?? "plain"}
       />
-      <BackgroundImage
-        assets={assets}
-        id={row.backgroundAssetId}
-        write={(backgroundAssetId) => set({ backgroundAssetId })}
-      />
+      {(row.backgroundAssetId || available.length > 0) && (
+        <AssetField
+          assets={available}
+          empty={t.none}
+          label={t.backgroundImage}
+          size="sm"
+          unavailable={t.unavailable}
+          value={row.backgroundAssetId}
+          write={(asset) => set({ backgroundAssetId: asset?.id })}
+        />
+      )}
       <MinimumHeight height={row.minHeight} write={(minHeight) => set({ minHeight })} />
       <Setting
         choose={(gap) => set({ gap: gap === "inherit" ? undefined : gap })}

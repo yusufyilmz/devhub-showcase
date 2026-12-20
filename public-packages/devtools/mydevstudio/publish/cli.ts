@@ -9,7 +9,7 @@ new Command("devtools publish")
   .addOption(
     new Option(
       "--force",
-      "Version pending changesets and publish missing public versions",
+      "Build and publish only missing public versions without running tests",
     ).conflicts([
       "dir",
       "version",

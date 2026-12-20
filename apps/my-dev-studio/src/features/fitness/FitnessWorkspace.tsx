@@ -5,10 +5,10 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { format } from "@internal/config/i18n";
 import { useMessages } from "@internal/config/i18n/react";
 import type { Day, FitnessChange, Reminder } from "@internal/lib/services/fitness";
-import { Reminders } from "@internal/pageforge/preview";
 import { Button } from "@mydevstudio/ui/button";
 import { Label } from "@mydevstudio/ui/label";
 import { Notifications } from "@mydevstudio/ui/notifications";
+import { Reminders } from "@mydevstudio/ui/sections/planning";
 import { Switch } from "@mydevstudio/ui/switch";
 
 import { FitnessDay } from "./FitnessDay";

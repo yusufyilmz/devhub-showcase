@@ -2,9 +2,9 @@ import { type ReactNode, useState } from "react";
 
 import { Bot } from "lucide-react";
 
-import { EditorField } from "@internal/pageforge/portfolio/fields";
 import type { PortfolioProfile } from "@internal/types";
 import { Button } from "@mydevstudio/ui/button";
+import { EditorField } from "@mydevstudio/ui/portfolio/controls";
 
 export function SetupProfile({
   profile,

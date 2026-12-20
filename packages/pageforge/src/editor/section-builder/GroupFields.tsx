@@ -5,8 +5,7 @@ import {
   pageForgeSectionLimits,
 } from "@internal/types/page";
 import { Button } from "@mydevstudio/ui/button";
-import { Label } from "@mydevstudio/ui/label";
-import { Switch } from "@mydevstudio/ui/switch";
+import { LayoutGrid, Type } from "@mydevstudio/ui/icons";
 
 import {
   acceptsKind,
@@ -14,7 +13,8 @@ import {
   isSearchCollection,
   type locate,
 } from "../../sections/block-layout";
-import { Choice, type Dispatch } from "./ContentControls";
+import { Choice } from "../shared/DesignFields";
+import { type Dispatch, SwitchField } from "./ContentControls";
 import { ServiceLayoutFields } from "./ServiceLayoutFields";
 
 type Group = Extract<Node, { kind: "group" }>;
@@ -46,16 +46,14 @@ export function GroupFields({ group, refresh }: { group: Group; refresh: () => v
             }}
           />
           {group.layout !== "stack" && (
-            <Label className="flex items-center justify-between">
-              {a.keep}
-              <Switch
-                checked={group.smallScreens === "keep"}
-                onCheckedChange={(keep) => {
-                  group.smallScreens = keep ? "keep" : "stack";
-                  refresh();
-                }}
-              />
-            </Label>
+            <SwitchField
+              checked={group.smallScreens === "keep"}
+              label={a.keep}
+              onCheckedChange={(keep) => {
+                group.smallScreens = keep ? "keep" : "stack";
+                refresh();
+              }}
+            />
           )}
         </>
       )}
@@ -80,6 +78,38 @@ export function GroupFields({ group, refresh }: { group: Group; refresh: () => v
         }}
       />
     </div>
+  );
+}
+
+export function AddBlockButtons({
+  group,
+  insert,
+}: {
+  group?: Group;
+  insert: (node: Node) => void;
+}) {
+  const { sectionAuthoring: a } = useMessages().studio;
+  const order = group
+    ? (["card", "service", "text"] as const)
+    : (["text", "card", "service"] as const);
+  const blocks = {
+    card: { kind: "card", title: a.newCard },
+    service: { item: { title: a.newService }, kind: "service" },
+    text: { body: "", kind: "text" },
+  } as const;
+  const labels = { card: a.addCard, service: a.addService, text: a.addText };
+  return order.map((kind) =>
+    !group || acceptsKind(group, kind) ? (
+      <Button
+        key={kind}
+        onClick={() => insert({ ...blocks[kind], id: crypto.randomUUID() })}
+        variant="outline"
+      >
+        {!group && kind === "text" && <Type />}
+        {!group && kind === "card" && <LayoutGrid />}
+        {labels[kind]}
+      </Button>
+    ) : null,
   );
 }
 
@@ -128,32 +158,7 @@ export function GroupCommands({
       {node.kind === "group" && (
         <>
           <p className="text-sm text-muted-foreground">{a.nesting}</p>
-          {acceptsKind(node, "card") && (
-            <Button
-              onClick={() => insert({ id: crypto.randomUUID(), kind: "card", title: a.newCard })}
-              variant="outline"
-            >
-              {a.addCard}
-            </Button>
-          )}
-          {acceptsKind(node, "service") && (
-            <Button
-              onClick={() =>
-                insert({ id: crypto.randomUUID(), item: { title: a.newService }, kind: "service" })
-              }
-              variant="outline"
-            >
-              {a.addService}
-            </Button>
-          )}
-          {acceptsKind(node, "text") && (
-            <Button
-              onClick={() => insert({ body: "", id: crypto.randomUUID(), kind: "text" })}
-              variant="outline"
-            >
-              {a.addText}
-            </Button>
-          )}
+          <AddBlockButtons group={node} insert={insert} />
           <Button
             disabled={siblings.length - 1 + node.children.length > pageForgeSectionLimits.children}
             onClick={() => {

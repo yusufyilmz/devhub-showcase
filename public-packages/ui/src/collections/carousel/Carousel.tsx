@@ -258,18 +258,21 @@ export function CarouselItem({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-export function CarouselPrevious({
-  className,
-  ...props
-}: Omit<
+type CarouselControlProps = Omit<
   Extract<ComponentProps<typeof Button>, { presentation: "icon" }>,
   "presentation" | "aria-label" | "children"
->) {
+> & { "aria-label"?: string };
+
+export function CarouselPrevious({
+  "aria-label": label = "Previous slide",
+  className,
+  ...props
+}: CarouselControlProps) {
   const { canScrollPrev, scrollPrev } = useCarousel();
 
   return (
     <Button
-      aria-label="Previous slide"
+      aria-label={label}
       className={cn("size-12 rounded-full border-transparent bg-card [&_svg]:size-5", className)}
       data-slot="carousel-previous"
       disabled={!canScrollPrev}
@@ -285,17 +288,15 @@ export function CarouselPrevious({
 }
 
 export function CarouselNext({
+  "aria-label": label = "Next slide",
   className,
   ...props
-}: Omit<
-  Extract<ComponentProps<typeof Button>, { presentation: "icon" }>,
-  "presentation" | "aria-label" | "children"
->) {
+}: CarouselControlProps) {
   const { canScrollNext, scrollNext } = useCarousel();
 
   return (
     <Button
-      aria-label="Next slide"
+      aria-label={label}
       className={cn("size-12 rounded-full border-transparent bg-card [&_svg]:size-5", className)}
       data-slot="carousel-next"
       disabled={!canScrollNext}

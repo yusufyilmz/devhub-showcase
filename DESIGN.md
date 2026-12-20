@@ -318,7 +318,7 @@ Reserve custom CSS for resets, tokens, fonts, third-party overrides and behavior
 
 Load [`@mydevstudio/ui/foundation.css`](public-packages/ui/src/styles/foundation.css) once. It includes Tailwind, tokens, surface rules and source discovery for UI. A host can opt into `@mydevstudio/ui/browser-base.css` and `@mydevstudio/ui/document.css`. The [`cn` helper](public-packages/ui/src/styles/cn.ts) merges classes without adding styles.
 
-MyDevStudio’s [global stylesheet](apps/my-dev-studio/src/styles/globals.css) scans app and feature package sources and imports `@internal/pageforge/portfolio/styles.css`. Keep portfolio rules with PageForge so another app can load the UI foundation on its own.
+MyDevStudio’s [global stylesheet](apps/my-dev-studio/src/styles/globals.css) scans app and feature package sources and imports `@mydevstudio/ui/portfolio/styles.css`. Keep the portfolio palette in its optional UI stylesheet so hosts can load the foundation independently.
 
 #### Where to edit
 
@@ -331,7 +331,7 @@ MyDevStudio’s [global stylesheet](apps/my-dev-studio/src/styles/globals.css) s
 | Opt-in effects | [Intensity](public-packages/ui/src/styles/tokens/effects/intensity.css), [presets](public-packages/ui/src/styles/tokens/effects/presets.css) and [recipes](public-packages/ui/src/styles/tokens/effects/index.css) |
 | Shadcn semantic token | `public-packages/ui/src/styles/tokens/color/palettes.css` |
 | Document defaults | `public-packages/ui/src/styles/foundation/document.css` |
-| Section layout | [Section](public-packages/ui/src/sections/section/Section.tsx) |
+| Section layout | [Section](public-packages/ui/src/sections/core/section/Section.tsx) |
 | Site header or nav | [Header](public-packages/ui/src/layout/header/Header.tsx) and [navigation](public-packages/ui/CATALOG.md#navigation) |
 
 Use [platform primitives](public-packages/ui/src/styles/tokens/color/platform.css) for Platform-specific values. For published sites, check the [PageForge palette and section rules](packages/pageforge/docs/portfolio-presentation.md).
@@ -392,7 +392,7 @@ Use `--blur-level` and `--opacity-level` for new components. The [appearance rul
 
 The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/appearance/font.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
 
-The [RGB defaults](public-packages/ui/src/styles/foundation/platform-rgb.css) supply channels for the [PageForge adapter](packages/pageforge/src/editor/portfolio/portfolio.css). On Platform and portfolio roots with a resolved mode, the adapter maps them to semantic roles only when both `data-brand` and `data-theme` are absent. The [Tailwind mapping](public-packages/ui/src/styles/tokens/color/tailwind.css) exposes these roles as utilities.
+The [RGB defaults](public-packages/ui/src/styles/foundation/platform-rgb.css) supply channels for the [PageForge adapter](public-packages/ui/src/portfolio/layouts/portfolio.css). On Platform and portfolio roots with a resolved mode, the adapter maps them to semantic roles only when both `data-brand` and `data-theme` are absent. The [Tailwind mapping](public-packages/ui/src/styles/tokens/color/tailwind.css) exposes these roles as utilities.
 
 #### Shared interface themes in Figma
 

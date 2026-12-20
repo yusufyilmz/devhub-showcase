@@ -2,9 +2,8 @@
 import { useEffect, useState } from "react";
 
 import { createCvVariant } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
+import { CvVersionsEditor as Versions } from "@mydevstudio/ui/portfolio";
 
-import { SelectField } from "../PortfolioFields";
 import { CvJobReview } from "./CvJobReview";
 import { CvVersionFields } from "./CvVersionFields";
 import type { CvLibrary, CvVersionsProps } from "./types";
@@ -61,107 +60,59 @@ export function CvVersionsEditor({
       setBusy(false);
     }
   }
+  const createDisabled = busy || library.variants.length >= 8;
   return (
-    <section
-      aria-label="Private CV versions"
-      className="editor-card min-w-0 rounded-xl border border-border/75 bg-card p-md grid w-full justify-items-start gap-md text-card-foreground [&>h2]:text-lg [&>h2]:font-semibold [&>p]:max-w-prose [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-muted-foreground"
+    <Versions
+      busy={busy}
+      createDisabled={createDisabled}
+      dirty={dirty}
+      downloadHref={variant && !dirty ? downloadHref(variant.id) : undefined}
+      error={error}
+      onCreate={() => add(createCvVariant(profile, sourceRevision, "New CV version"))}
+      onDuplicate={() => {
+        if (variant)
+          add({
+            ...structuredClone(variant),
+            id: crypto.randomUUID(),
+            name: `${variant.name.slice(0, 80)} · copy`,
+          });
+      }}
+      onRemove={() => {
+        setLibrary({
+          ...library,
+          variants: library.variants.filter((item) => item.id !== selected),
+        });
+        setSelected("");
+        setDirty(true);
+      }}
+      onSave={persist}
+      onSelect={setSelected}
+      selected={selected}
+      sourceRevision={sourceRevision}
+      variant={variant}
+      variants={library.variants}
     >
-      <h2>Private CV versions</h2>
-      <p>
-        Versions are private snapshots, separate from your portfolio and its public CV. Profile
-        updates never replace version content. Create a fresh snapshot when you want to use newer
-        profile content. Save versions explicitly before downloading.
-      </p>
-      {error && <p role="alert">{error}</p>}
-      <Button
-        disabled={busy || library.variants.length >= 8}
-        onClick={() => add(createCvVariant(profile, sourceRevision, "New CV version"))}
-        type="button"
-        variant="outline"
-      >
-        Create fresh version from profile
-      </Button>
-      <fieldset className="grid w-full min-w-0 gap-s" disabled={busy}>
-        <legend>Version selection</legend>
-        <SelectField label="Selected CV version" onChange={setSelected} value={selected}>
-          <option value="">Choose a version</option>
-          {library.variants.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.name}
-            </option>
-          ))}
-        </SelectField>
-      </fieldset>
       {variant && (
         <>
-          <p>
-            Source profile revision {variant.sourceRevision}. Current editor revision{" "}
-            {sourceRevision}. Changes here never update the source.
-          </p>
-          <Button
-            disabled={busy || library.variants.length >= 8}
-            onClick={() =>
-              add({
-                ...structuredClone(variant),
-                id: crypto.randomUUID(),
-                name: `${variant.name.slice(0, 80)} · copy`,
-              })
-            }
-            type="button"
-            variant="outline"
-          >
-            Duplicate version
-          </Button>
-          <Button
-            disabled={busy}
-            onClick={() => {
+          <CvVersionFields
+            onChange={(next) => {
               setLibrary({
                 ...library,
-                variants: library.variants.filter((item) => item.id !== variant.id),
+                variants: library.variants.map((item) => (item.id === next.id ? next : item)),
               });
-              setSelected("");
               setDirty(true);
             }}
-            type="button"
-            variant="outline"
-          >
-            Remove version
-          </Button>
-          <fieldset className="grid w-full min-w-0 gap-md" disabled={busy}>
-            <legend>Version draft</legend>
-            <CvVersionFields
-              onChange={(next) => {
-                setLibrary({
-                  ...library,
-                  variants: library.variants.map((item) => (item.id === next.id ? next : item)),
-                });
-                setDirty(true);
-              }}
-              variant={variant}
-            />
-            <CvJobReview
-              disabled={busy || library.variants.length >= 8}
-              key={variant.id}
-              onCreate={add}
-              requestInterviewPrep={requestInterviewPrep}
-              variant={variant}
-            />
-          </fieldset>
-          {!dirty && (
-            <Button href={downloadHref(variant.id)} variant="outline">
-              Download saved version
-            </Button>
-          )}
+            variant={variant}
+          />
+          <CvJobReview
+            disabled={createDisabled}
+            key={variant.id}
+            onCreate={add}
+            requestInterviewPrep={requestInterviewPrep}
+            variant={variant}
+          />
         </>
       )}
-      <Button disabled={busy || !dirty} onClick={persist} type="button">
-        {busy ? "Loading or saving…" : "Save CV versions"}
-      </Button>
-      <p role="status">
-        {dirty
-          ? "Unsaved CV version changes. Keep this screen open if saving fails."
-          : "No unsaved CV version changes."}
-      </p>
-    </section>
+    </Versions>
   );
 }

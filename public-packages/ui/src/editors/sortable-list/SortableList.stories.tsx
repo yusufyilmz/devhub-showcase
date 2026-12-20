@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import { SortableList } from "./SortableList";
+import { MoveButtons, SortableList } from "./SortableList";
 
 const items = [
   { id: "hero", label: "Hero" },
@@ -62,3 +62,31 @@ export const Ready: Story = {
 };
 export const Single: Story = { args: { items: items.slice(0, 1) } };
 export const Empty: Story = { args: { items: [] } };
+
+function TextControls() {
+  const [index, setIndex] = useState(1);
+  return (
+    <div className="flex items-center gap-xs">
+      <span>
+        Position {index + 1} of {items.length}
+      </span>
+      <MoveButtons
+        count={items.length}
+        index={index}
+        label={{ down: "Move later", up: "Move earlier" }}
+        move={(step) => setIndex(index + step)}
+        text
+      />
+    </div>
+  );
+}
+
+export const ReorderControls: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const earlier = canvas.getByRole("button", { name: "Move earlier" });
+    await userEvent.click(earlier);
+    await expect(earlier).toBeDisabled();
+    await expect(canvas.getByText("Position 1 of 3")).toBeVisible();
+  },
+  render: () => <TextControls />,
+};

@@ -11,12 +11,23 @@ import { availableSides, insertBlock, locate, removeBlock } from "../sections/bl
 import { createSection } from "../sections/documents";
 import { createHistory, recordChange, redo, undo } from "../sections/history";
 import { createSectionPreset } from "../sections/presets";
-import { applyGroupEdits, type InsertTarget, previewCollapse } from "./group-edits";
+import {
+  applyGroupEdits,
+  type InsertTarget,
+  previewCollapse,
+  sectionLocation,
+} from "./group-edits";
 import { themeInheritance } from "./theme-inheritance";
 
 type Page = PageForgePageDraft;
 type Section = Page["sections"][number];
 const id = () => crypto.randomUUID();
+
+export function sectionName(section: Section) {
+  const d = section.document;
+  if (d.kind === "cta") return d.heading || d.label;
+  return d.kind === "composition" ? d.header?.title || d.name || "Section" : d.heading || d.kind;
+}
 
 export function groupOriginal({ document, sections }: PageForgeDraft): Page {
   const groups: Page["document"]["groups"] = [];
@@ -60,10 +71,7 @@ export function removeSection(page: Page, key: string) {
 }
 
 export function placementFor(page: Page, sectionId: string) {
-  return page.document.groups
-    .flatMap((row) => row.slots)
-    .flatMap((slot) => slot.placements)
-    .find((item) => item.sectionId === sectionId);
+  return sectionLocation(page, sectionId)?.placement;
 }
 
 export function updateSection(page: Page, section: Section, theme?: PageForgeSectionTheme) {

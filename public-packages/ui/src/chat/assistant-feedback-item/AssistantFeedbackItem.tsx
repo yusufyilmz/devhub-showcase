@@ -11,6 +11,10 @@ export type AssistantFeedbackItemProps = Omit<ComponentProps<"li">, "children"> 
   recommendation: ReactNode;
   /** `needs-input` asks the person for facts or a decision; `supported` is an improvement they can review. */
   resolution?: "needs-input" | "supported";
+  resolutionLabel?: ReactNode;
+  /** Link to a separate editor when no inline edit callback is supplied. */
+  editHref?: string;
+  editLabel?: ReactNode;
   /** Set false to hide the edit action. */
   showEditAction?: boolean;
   onEdit?: () => void;
@@ -25,12 +29,20 @@ export function AssistantFeedbackItem({
   issue,
   recommendation,
   resolution = "needs-input",
+  resolutionLabel,
+  editHref,
+  editLabel = `Open editor to review ${field.toLowerCase()}`,
   showEditAction = true,
   onEdit,
   className,
   ...props
 }: AssistantFeedbackItemProps) {
   const needsInput = resolution === "needs-input";
+  const action = onEdit
+    ? { onClick: onEdit, type: "button" as const }
+    : editHref
+      ? { href: editHref }
+      : undefined;
 
   return (
     <li
@@ -54,17 +66,16 @@ export function AssistantFeedbackItem({
         {recommendation}
       </Typography>
       <Typography as="p" color="muted" variant="small">
-        {needsInput ? "Needs your facts or decision" : "Supported improvement"}
+        {resolutionLabel ?? (needsInput ? "Needs your facts or decision" : "Supported improvement")}
       </Typography>
-      {showEditAction && onEdit && (
+      {showEditAction && action && (
         <div>
           <Button
             className="h-auto min-h-8 max-w-full whitespace-normal"
-            onClick={onEdit}
-            type="button"
+            {...action}
             variant="outline"
           >
-            Open editor to review {field.toLowerCase()}
+            {editLabel}
           </Button>
         </div>
       )}

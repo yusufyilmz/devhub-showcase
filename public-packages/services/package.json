@@ -1,6 +1,6 @@
 {
   "name": "@mydevstudio/services",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Supabase authentication, subscription billing, Redis caching, fixed-window rate limiting, browser notifications and Web Push.",
   "repository": {
     "type": "git",

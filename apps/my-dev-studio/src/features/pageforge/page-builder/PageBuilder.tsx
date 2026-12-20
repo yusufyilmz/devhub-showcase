@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import type { ComponentProps } from "react";
 
-import { OriginalPageBuilder } from "@internal/pageforge/original";
+import { OriginalPageBuilder } from "@internal/pageforge/page-builder";
 
 import {
   draftAssetPath,

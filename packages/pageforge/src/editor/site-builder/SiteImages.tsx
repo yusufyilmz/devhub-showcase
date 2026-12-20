@@ -2,7 +2,9 @@ import type { PageForgeAsset } from "@internal/types";
 import { Button } from "@mydevstudio/ui/button";
 import { Eye, ImageIcon, Upload } from "@mydevstudio/ui/icons";
 import { Input } from "@mydevstudio/ui/input";
-import { Label } from "@mydevstudio/ui/label";
+import { TextField } from "@mydevstudio/ui/text-field";
+
+import { sitePanel } from "./styles";
 
 export function SiteImages({
   assetsUrl,
@@ -16,7 +18,7 @@ export function SiteImages({
   setApproval: (id: string, approved: boolean, form: FormData) => Promise<void>;
 }) {
   return (
-    <section className="grid gap-md rounded-xl border border-border bg-card p-lg" id="images">
+    <section className={sitePanel} id="images">
       <h2 className="text-xl font-semibold">Site images</h2>
       {result === "uploaded" && (
         <p role="status">Image uploaded. Review it before approving public use.</p>
@@ -39,14 +41,14 @@ export function SiteImages({
         method="post"
       >
         <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
-        <Label className="grid gap-xs">
-          Image name
-          <Input maxLength={120} name="label" required />
-        </Label>
-        <Label className="grid gap-xs">
-          Image file
-          <Input accept="image/png,image/jpeg,image/webp" name="image" required type="file" />
-        </Label>
+        <TextField label="Image name" maxLength={120} name="label" required />
+        <TextField
+          accept="image/png,image/jpeg,image/webp"
+          label="Image file"
+          name="image"
+          required
+          type="file"
+        />
         <div>
           <Button type="submit">
             <Upload />

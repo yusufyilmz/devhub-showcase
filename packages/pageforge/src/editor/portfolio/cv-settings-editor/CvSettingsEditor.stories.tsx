@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn } from "storybook/test";
+import { expect, fn, screen } from "storybook/test";
 
 import { profile } from "@internal/types";
 
@@ -19,7 +19,8 @@ export const Default: Story = {
   play: async ({ args, canvas, userEvent }) => {
     const field = canvas.getByRole("combobox", { name: "Page size" });
     await expect(field).toBeVisible();
-    await userEvent.selectOptions(field, "LETTER");
+    await userEvent.click(field);
+    await userEvent.click(await screen.findByRole("option", { name: "US Letter" }));
     await expect(args.onChange).toHaveBeenCalledWith(
       expect.objectContaining({ cvSettings: expect.objectContaining({ pageSize: "LETTER" }) }),
     );

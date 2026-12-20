@@ -5,7 +5,7 @@ import type { PageForgePageDraft } from "@internal/types/page";
 import { Button } from "@mydevstudio/ui/button";
 import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
 
-import { sectionName } from "../shared/DesignFields";
+import { sectionName } from "../../pages/editor";
 
 export type SavedDesign = { page: PageForgePageDraft; revision: number };
 

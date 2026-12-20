@@ -5,9 +5,10 @@ import { type FormEvent, startTransition, useActionState, useState } from "react
 import { Button } from "@mydevstudio/ui/button";
 import { Checkbox } from "@mydevstudio/ui/checkbox";
 import { ArrowRight, FileText, Lock } from "@mydevstudio/ui/icons";
-import { Input } from "@mydevstudio/ui/input";
 import { Label } from "@mydevstudio/ui/label";
 import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+
+import { SiteHandleField, SiteNameField } from "../shared/SiteFields";
 
 export type StarterApplyIssue =
   | "title"
@@ -69,30 +70,16 @@ export function StarterApplyForm({
         </p>
       )}
       <h3 className="text-xl font-semibold">Site details</h3>
-      <Label className="grid gap-xs">
-        Site name
-        <Input
-          aria-describedby={issue === "title" ? "starter-apply-issue" : undefined}
-          aria-invalid={issue === "title" || undefined}
-          maxLength={120}
-          name="title"
-          placeholder="Your site name"
-          required
-        />
-      </Label>
-      <Label className="grid gap-xs">
-        Site handle
-        <Input
-          aria-describedby={handleIssue ? "starter-apply-issue" : undefined}
-          aria-invalid={handleIssue || undefined}
-          autoCapitalize="none"
-          maxLength={50}
-          minLength={3}
-          name="handle"
-          placeholder="your-site"
-          required
-        />
-      </Label>
+      <SiteNameField
+        aria-describedby={issue === "title" ? "starter-apply-issue" : undefined}
+        aria-invalid={issue === "title" || undefined}
+        placeholder="Your site name"
+      />
+      <SiteHandleField
+        aria-describedby={handleIssue ? "starter-apply-issue" : undefined}
+        aria-invalid={handleIssue || undefined}
+        placeholder="your-site"
+      />
       {pages.length === 1 && home ? (
         <>
           <input name="page" type="hidden" value={home.key} />

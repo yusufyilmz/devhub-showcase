@@ -14,7 +14,7 @@ const rootLayout = resolve(root, "src/app/layout.tsx");
 const sharedUi = resolve(root, "../../public-packages/ui/src");
 const portfolioLayoutStyles = resolve(
   root,
-  "../../packages/pageforge/src/editor/portfolio/engineer-page.css",
+  "../../public-packages/ui/src/portfolio/layouts/engineer-page.css",
 );
 const options = {
   root,
@@ -60,10 +60,10 @@ describe("MyDevStudio view styles", () => {
     const contents = 'export const View = () => <div className="portfolio-inner" />;';
 
     expect(await findMissingStyles({ ...options, stdin: fixture(contents) })).toEqual([
-      "example-view.tsx uses .portfolio-inner without loading ../../packages/pageforge/src/editor/portfolio/engineer-page.css",
+      "example-view.tsx uses .portfolio-inner without loading ../../public-packages/ui/src/portfolio/layouts/engineer-page.css",
     ]);
 
-    const styled = `import "./../../packages/pageforge/src/editor/portfolio/engineer-page.css";\n${contents}`;
+    const styled = `import "./../../public-packages/ui/src/portfolio/layouts/engineer-page.css";\n${contents}`;
     expect(await findMissingStyles({ ...options, stdin: fixture(styled) })).toEqual([]);
   });
 

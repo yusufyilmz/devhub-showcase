@@ -9,7 +9,7 @@ import {
   CustomSectionsEditor,
   SectionSettingsEditor,
 } from "@internal/pageforge/portfolio/section-editors";
-import { CustomPortfolioSection, RegisteredSections } from "@internal/pageforge/portfolio/ui";
+import { RegisteredSections } from "@internal/pageforge/portfolio/ui";
 import type {
   CvLibrary,
   PortfolioActions,
@@ -26,6 +26,7 @@ import {
   profile,
   profileSchema,
 } from "@internal/types";
+import { CustomPortfolioSection } from "@mydevstudio/ui/sections";
 
 import { StudioProfileEditor as ProfileEditor } from "@/features/pageforge/portfolios/editor/StudioProfileEditor";
 
@@ -102,6 +103,12 @@ const portfolioActions: PortfolioActions = {
   },
 };
 
+function chooseOption(label: string, option: string) {
+  Element.prototype.scrollIntoView ??= vi.fn();
+  fireEvent.keyDown(screen.getByRole("combobox", { name: label }), { key: "ArrowDown" });
+  fireEvent.keyDown(screen.getByRole("option", { name: option }), { key: "Enter" });
+}
+
 describe("CustomSections", () => {
   beforeEach(() => {
     vi.stubGlobal("matchMedia", () => ({
@@ -121,7 +128,7 @@ describe("CustomSections", () => {
     const { rerender } = render(
       <CustomSectionsEditor focused onChange={onChange} profile={draft} />,
     );
-    fireEvent.change(screen.getByLabelText("Section starter"), { target: { value: "pricing" } });
+    chooseOption("Section starter", "Pricing");
     fireEvent.click(screen.getByText("Preview section starter"));
     expect(await screen.findByRole("region", { name: "Pricing section example" })).toBeTruthy();
     expect(onChange).not.toHaveBeenCalled();
@@ -174,10 +181,8 @@ describe("CustomSections", () => {
   it.each([true, false])("adds a starter with its chosen layout (focused: %s)", (focused) => {
     const onChange = vi.fn();
     render(<CustomSectionsEditor focused={focused} onChange={onChange} profile={profile} />);
-    fireEvent.change(screen.getByLabelText("Section starter"), { target: { value: "faq" } });
-    fireEvent.change(screen.getByLabelText("Section layout"), {
-      target: { value: "faq-reversed" },
-    });
+    chooseOption("Section starter", "FAQ");
+    chooseOption("Section layout", "Questions on the left");
     fireEvent.click(screen.getByRole("button", { name: "Add custom section" }));
     expect(onChange.mock.lastCall?.[0].customSections.at(-1)).toMatchObject({
       items: [],
@@ -324,15 +329,11 @@ describe("CustomSections", () => {
       target: { value: "My story" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Duplicate section" }));
-    fireEvent.change(screen.getByRole("combobox", { name: "Editor section" }), {
-      target: { value: "Section order" },
-    });
+    chooseOption("Editor section", "Section order");
     fireEvent.keyDown(await screen.findByRole("button", { name: "Reorder Awards copy" }), {
       key: "Home",
     });
-    fireEvent.change(screen.getByRole("combobox", { name: "Editor section" }), {
-      target: { value: "Custom sections" },
-    });
+    chooseOption("Editor section", "Custom sections");
     fireEvent.click(
       within(await screen.findByRole("group", { name: "Awards" })).getByRole("button", {
         name: "Remove section",

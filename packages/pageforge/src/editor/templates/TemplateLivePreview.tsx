@@ -4,13 +4,10 @@ import { useEffect, useState } from "react";
 
 import type { PageForgePageContent } from "@internal/types";
 import { Button } from "@mydevstudio/ui/button";
-import {
-  type PreviewAppearance,
-  type PreviewDevice,
-  PreviewToolbar,
-} from "@mydevstudio/ui/preview-toolbar";
+import { PreviewToolbar } from "@mydevstudio/ui/preview-toolbar";
 
-import { PageForgePageComposition, useSystemPageForgeTheme } from "../original";
+import { PageForgePageComposition } from "../preview/PageComposition";
+import { usePreviewControls } from "../preview/use-preview-controls";
 
 type PreviewPage = { content: PageForgePageContent; id: string; key: string };
 
@@ -27,10 +24,8 @@ export function TemplateLivePreview({
   label: string;
   pages: readonly PreviewPage[];
 }) {
-  const [device, setDevice] = useState<PreviewDevice>("desktop");
-  const [appearance, setAppearance] = useState<PreviewAppearance | null>(null);
+  const { toolbar, theme } = usePreviewControls();
   const [selectedKey, setSelectedKey] = useState(pages[0]?.key);
-  const systemTheme = useSystemPageForgeTheme();
   useEffect(() => {
     function selectFromHash() {
       const { hash } = window.location;
@@ -75,11 +70,8 @@ export function TemplateLivePreview({
         </nav>
         <div className="flex flex-wrap items-center justify-center gap-xs">
           <PreviewToolbar
-            appearance={appearance ?? systemTheme}
+            {...toolbar}
             className="gap-xs border-0 p-0 [&_fieldset:first-child]:hidden sm:[&_fieldset:first-child]:flex"
-            device={device}
-            onAppearanceChange={setAppearance}
-            onDeviceChange={setDevice}
           />
           <Button href={`${backHref}#apply-template`} size="sm">
             Use template
@@ -89,14 +81,14 @@ export function TemplateLivePreview({
       <section
         aria-label="Template preview"
         className={
-          device === "phone"
+          toolbar.device === "phone"
             ? "mt-md overflow-clip rounded-xl border border-border"
             : "overflow-clip"
         }
         style={{
           boxSizing: "border-box",
           marginInline: "auto",
-          maxWidth: device === "phone" ? 375 : "80rem",
+          maxWidth: toolbar.device === "phone" ? 375 : "80rem",
           width: "100%",
         }}
       >
@@ -114,7 +106,7 @@ export function TemplateLivePreview({
             homePageId: pages[0]?.id ?? null,
             navigation: pages.map(({ id }) => id),
             schemaVersion: 1,
-            theme: appearance ?? "system",
+            theme,
             title: label,
           }}
         />

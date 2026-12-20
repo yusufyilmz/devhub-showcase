@@ -218,20 +218,22 @@ test("editor panels fit the viewport and keep the profile menu available", async
       .poll(() => pane.evaluate((node) => node.scrollWidth - node.clientWidth))
       .toBeLessThanOrEqual(1);
     if (tab === "Language settings") {
-      await expect(pane.getByLabel("Portfolio language")).toBeVisible();
-      await expect(pane.getByLabel("CV language")).toBeVisible();
+      await expect(
+        pane.getByRole("combobox", { exact: true, name: "Portfolio language" }),
+      ).toBeVisible();
+      await expect(pane.getByRole("combobox", { exact: true, name: "CV language" })).toBeVisible();
     }
     if (tab === "Field visibility") {
       await expect(pane.getByRole("group", { name: "Website contact details" })).toBeVisible();
     }
     if (tab === "PDF") {
-      const layout = pane.getByLabel("CV layout");
+      const layout = pane.getByRole("combobox", { exact: true, name: "CV layout" });
       await expect(layout).toBeVisible();
       await expect
         .poll(() =>
           layout.evaluate((node) => {
             const select = node.getBoundingClientRect();
-            const icon = node.nextElementSibling?.getBoundingClientRect();
+            const icon = node.querySelector("svg")?.getBoundingClientRect();
             return Boolean(
               icon && icon.left > select.left + select.width / 2 && icon.right < select.right,
             );

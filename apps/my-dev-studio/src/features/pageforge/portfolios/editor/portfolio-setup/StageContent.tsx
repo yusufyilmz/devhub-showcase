@@ -4,9 +4,9 @@ import {
   CustomSectionsEditor,
   SectionSettingsEditor,
 } from "@internal/pageforge/portfolio/section-editors";
-import { PortfolioTypePicker } from "@internal/pageforge/portfolio/type-picker";
-import type { PortfolioProfile, PortfolioType } from "@internal/types";
+import { type PortfolioProfile, type PortfolioType, portfolioTypes } from "@internal/types";
 import { Button } from "@mydevstudio/ui/button";
+import { PortfolioTypePicker } from "@mydevstudio/ui/portfolio/controls";
 
 import { CvImportEditor } from "../../../../cv/import/CvImportEditor";
 import { SetupProfile } from "./Profile";
@@ -48,6 +48,7 @@ export function SetupStageContent({
           description="This sets your starting layout. You can change it later in the editor."
           legend="What kind of work do you do?"
           onChange={onProfession}
+          options={portfolioTypes}
           value={profile.portfolioType ?? profession}
         />
       )}

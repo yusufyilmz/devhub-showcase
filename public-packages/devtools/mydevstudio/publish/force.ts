@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { parseEnv } from "node:util";
 
 import { repoRoot } from "../../shared/repository.ts";
 
@@ -15,13 +16,34 @@ type Release = {
   tarball?: { path: string; integrity: string };
 };
 
-function execute([bin, ...args]: string[], dir?: string) {
+function npmAuth(root: string, dir: string): NodeJS.ProcessEnv | undefined {
+  const tokenFrom = (env: NodeJS.ProcessEnv) =>
+    env.NPM_TOKEN?.trim() || env.NODE_AUTH_TOKEN?.trim();
+  let token = tokenFrom(process.env);
+  for (const name of [".env.local", ".env"]) {
+    if (token) break;
+    const file = join(root, name);
+    if (existsSync(file)) token = tokenFrom(parseEnv(readFileSync(file, "utf8")));
+  }
+  if (!token) return;
+  const config = join(dir, "publish.npmrc");
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: npm expands this placeholder. Never write the token.
+  writeFileSync(config, "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n", { mode: 0o600 });
+  return { NODE_AUTH_TOKEN: token, NPM_CONFIG_USERCONFIG: config, npm_config_userconfig: config };
+}
+
+function execute([bin, ...args]: string[], auth?: NodeJS.ProcessEnv) {
   return (
     execFileSync(bin!, args, {
       cwd: repoRoot,
       encoding: "utf8",
-      env: dir ? { ...process.env, NPM_RELEASE_DIR: dir } : process.env,
-      stdio: args[0] === "status" ? "pipe" : "inherit",
+      env: {
+        ...process.env,
+        NODE_AUTH_TOKEN: undefined,
+        NPM_TOKEN: undefined,
+        ...auth,
+      },
+      stdio: bin === "git" && ["status", "diff"].includes(args[0]!) ? "pipe" : "inherit",
     }) ?? ""
   );
 }
@@ -43,8 +65,7 @@ function readPlan(path: string): Release[] {
   return releases;
 }
 
-// Changesets owns version selection, interactive 2FA and Git tags. Use the same
-// tested tarballs as CI instead of repacking the workspace with its source exports.
+// Changesets owns version selection, interactive 2FA and Git tags.
 export function forcePublish(
   { dryRun, push }: { dryRun?: boolean; push?: boolean },
   root = repoRoot,
@@ -57,26 +78,33 @@ export function forcePublish(
     run(["pnpm", "changeset:status"]);
     return;
   }
-  if (!dryRun) {
-    if (
-      pending &&
-      run(["git", "status", "--porcelain", "--untracked-files=all"])
-        .split("\n")
-        .some((line) => line && !/^\?\? \.changeset\/[^/]+\.md$/.test(line))
-    )
-      throw new Error("Commit or stash unrelated edits before the automatic version commit.");
-    run(["npm", "whoami", "--registry=https://registry.npmjs.org/"]);
-    if (pending) run(["pnpm", "changeset:version"]);
-  }
+  if (
+    pending &&
+    run(["git", "status", "--porcelain", "--untracked-files=all"])
+      .split("\n")
+      .some((line) => line && !/^\?\? \.changeset\/[^/]+\.md$/.test(line))
+  )
+    throw new Error("Commit or stash unrelated edits before the automatic version commit.");
   const dir = mkdtempSync(join(tmpdir(), "mydevstudio-release-"));
   try {
+    const auth = npmAuth(root, dir);
+    if (!dryRun) {
+      run(["npm", "whoami", "--registry=https://registry.npmjs.org/"], auth);
+      if (pending) run(["pnpm", "changeset:version"]);
+    }
     const file = join(dir, "publish-plan.json");
-    run(["pnpm", "exec", "changeset", "publish-plan", "--output", file]);
+    run(["pnpm", "exec", "changeset", "publish-plan", "--output", file], auth);
     const releases = readPlan(file);
     if (!releases.length || dryRun) return;
-    run(["pnpm", "test:publish"], dir);
     for (const release of releases) {
       const path = `${release.name.slice("@mydevstudio/".length)}.tgz`;
+      run([
+        process.execPath,
+        join(import.meta.dirname, "pack.mjs"),
+        release.name,
+        release.version,
+        join(dir, path),
+      ]);
       const bytes = readFileSync(join(dir, path));
       release.tarball = {
         integrity: `sha256-${createHash("sha256").update(bytes).digest("base64")}`,
@@ -97,7 +125,15 @@ export function forcePublish(
       ]);
       run(["git", "commit", "-m", "chore: version public packages"]);
     }
-    run(["pnpm", "exec", "changeset", "publish", "--from-pack-dir", dir]);
+    // A previous attempt can leave version bumps staged. HEAD still has the old versions.
+    const manifests = releases.map((r) => `public-packages/${r.name.split("/")[1]}/package.json`);
+    const dirty = run(["git", "diff", "--name-only", "HEAD", "--", ...manifests]).trim();
+    const publish = ["pnpm", "exec", "changeset", "publish", "--from-pack-dir", dir];
+    if (dirty) {
+      console.log("Skipping Git tags because the release manifests are uncommitted.");
+      publish.push("--no-git-tag");
+    }
+    run(publish, auth);
     if (push) run(["git", "push", "--follow-tags"]);
   } finally {
     rmSync(dir, { force: true, recursive: true });

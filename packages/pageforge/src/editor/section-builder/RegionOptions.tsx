@@ -1,11 +1,15 @@
 import { useMessages } from "@internal/config/i18n/react";
-import { type PageForgeSectionDraft, pageForgeSectionFieldsSchema } from "@internal/types/page";
+import {
+  type PageForgeAsset,
+  type PageForgeSectionDraft,
+  pageForgeSectionFieldsSchema,
+} from "@internal/types/page";
 import { Button } from "@mydevstudio/ui/button";
-import { Label } from "@mydevstudio/ui/label";
-import { Switch } from "@mydevstudio/ui/switch";
+import { TextField } from "@mydevstudio/ui/text-field";
 
-import { Field } from "../shared/DesignFields";
-import { Choice } from "./ContentControls";
+import { Choice } from "../shared/DesignFields";
+import { ActionFields, type Dispatch, MediaFields, SwitchField } from "./ContentControls";
+import { SurfaceFields } from "./SurfaceFields";
 
 type Document = PageForgeSectionDraft["document"];
 type Props = { doc: Document; refresh: () => void };
@@ -56,37 +60,41 @@ export function HeadingOptions({ doc, refresh }: Props) {
             update({ textEffect: headerOptions.textEffect.parse(value || undefined) })
           }
         />
-        <Field
+        <TextField
           label={a.eyebrow}
-          value={header.eyebrow}
-          write={(v) => update({ eyebrow: v || undefined })}
+          onChange={(event) => update({ eyebrow: event.currentTarget.value || undefined })}
+          value={header.eyebrow ?? ""}
         />
-        <Field
+        <TextField
           label={a.accent}
-          value={header.accent}
-          write={(v) => update({ accent: v || undefined })}
+          onChange={(event) => update({ accent: event.currentTarget.value || undefined })}
+          value={header.accent ?? ""}
         />
         {stat && (
           <>
-            <Field
+            <TextField
               label={a.statLabel}
+              onChange={(event) => update({ stat: { ...stat, label: event.currentTarget.value } })}
               value={stat.label}
-              write={(label) => update({ stat: { ...stat, label } })}
             />
-            <Field
+            <TextField
               label={a.statValue}
+              onChange={(event) => update({ stat: { ...stat, value: event.currentTarget.value } })}
               value={stat.value}
-              write={(value) => update({ stat: { ...stat, value } })}
             />
-            <Field
+            <TextField
               label={a.description}
-              value={stat.description}
-              write={(description) => update({ stat: { ...stat, description } })}
+              onChange={(event) =>
+                update({ stat: { ...stat, description: event.currentTarget.value } })
+              }
+              value={stat.description ?? ""}
             />
-            <Field
+            <TextField
               label={a.statCaption}
-              value={stat.caption}
-              write={(v) => update({ stat: { ...stat, caption: v || undefined } })}
+              onChange={(event) =>
+                update({ stat: { ...stat, caption: event.currentTarget.value || undefined } })
+              }
+              value={stat.caption ?? ""}
             />
           </>
         )}
@@ -101,7 +109,7 @@ export function HeadingOptions({ doc, refresh }: Props) {
   );
 }
 
-export function RegionOptions({ doc, refresh, slot }: Props & { slot: "header" | "footer" }) {
+function RegionOptions({ doc, refresh, slot }: Props & { slot: "header" | "footer" }) {
   const { sectionAuthoring: a, sectionTools: t } = useMessages().studio;
   const region = doc[slot];
   const footer = doc.footer;
@@ -132,30 +140,26 @@ export function RegionOptions({ doc, refresh, slot }: Props & { slot: "header" |
               refresh();
             }}
           />
-          <Label className="flex items-center justify-between">
-            {a.divider}
-            <Switch
-              checked={footer?.showDivider !== false}
-              onCheckedChange={(showDivider) => {
-                doc.footer = { ...footer, showDivider };
-                refresh();
-              }}
-            />
-          </Label>
+          <SwitchField
+            checked={footer?.showDivider !== false}
+            label={a.divider}
+            onCheckedChange={(showDivider) => {
+              doc.footer = { ...footer, showDivider };
+              refresh();
+            }}
+          />
         </>
       )}
       {region?.actions?.length ? (
         <>
-          <Label className="flex items-center justify-between">
-            {a.actions}
-            <Switch
-              checked={region.showActions !== false}
-              onCheckedChange={(showActions) => {
-                region.showActions = showActions;
-                refresh();
-              }}
-            />
-          </Label>
+          <SwitchField
+            checked={region.showActions !== false}
+            label={a.actions}
+            onCheckedChange={(showActions) => {
+              region.showActions = showActions;
+              refresh();
+            }}
+          />
           <Choice
             choices={headerOptions.arrangement.unwrap().options}
             empty={t.default}
@@ -167,19 +171,132 @@ export function RegionOptions({ doc, refresh, slot }: Props & { slot: "header" |
             }}
           />
           {region.arrangement !== "stack" && (
-            <Label className="flex items-center justify-between">
-              {a.wrap}
-              <Switch
-                checked={region.wrap !== false}
-                onCheckedChange={(wrap) => {
-                  region.wrap = wrap;
-                  refresh();
-                }}
-              />
-            </Label>
+            <SwitchField
+              checked={region.wrap !== false}
+              label={a.wrap}
+              onCheckedChange={(wrap) => {
+                region.wrap = wrap;
+                refresh();
+              }}
+            />
           )}
         </>
       ) : null}
     </div>
+  );
+}
+
+export function RegionFields({
+  doc,
+  assets,
+  run,
+  refresh,
+}: Props & {
+  assets: PageForgeAsset[];
+  run: Dispatch;
+}) {
+  const t = useMessages().studio.sectionTools;
+  function region(slot: "header" | "footer" | "cover") {
+    return (
+      <SwitchField
+        checked={doc[slot]?.enabled !== false}
+        key={slot}
+        label={t[slot]}
+        onCheckedChange={(enabled) => run([{ enabled, slot, type: "visibility" }])}
+      />
+    );
+  }
+  return (
+    <>
+      <details>
+        <summary>{t.layout}</summary>
+        <div className="grid gap-sm">
+          <TextField
+            label={t.name}
+            onChange={(event) => {
+              doc.name = event.currentTarget.value || undefined;
+              refresh();
+            }}
+            value={doc.name ?? ""}
+          />
+          <TextField
+            label={t.anchor}
+            onChange={(event) => {
+              doc.anchor = event.currentTarget.value.replace(/^#/, "") || undefined;
+              refresh();
+            }}
+            value={doc.anchor ?? ""}
+          />
+          <Choice
+            choices={["left", "center", "right"]}
+            empty={t.default}
+            label={t.align}
+            value={doc.alignment}
+            write={(v) => {
+              doc.alignment = v === "left" || v === "center" || v === "right" ? v : undefined;
+              refresh();
+            }}
+          />
+          <Choice
+            choices={["contained", "full"]}
+            empty={t.default}
+            label={t.width}
+            value={doc.width}
+            write={(v) => {
+              doc.width = v === "contained" || v === "full" ? v : undefined;
+              refresh();
+            }}
+          />
+          {region("header")}
+          {region("footer")}
+          <MediaFields
+            assets={assets}
+            label={t.coverImage}
+            media={doc.cover}
+            write={(media) => {
+              doc.cover = media ? { ...media, enabled: doc.cover?.enabled ?? true } : undefined;
+              refresh();
+            }}
+          />
+          {doc.cover && region("cover")}
+        </div>
+      </details>
+      <SurfaceFields
+        assets={assets}
+        kind="background"
+        value={doc.background}
+        write={(value) => {
+          doc.background = value;
+          refresh();
+        }}
+      />
+      <details>
+        <summary>{t.linkSettings}</summary>
+        {(["header", "footer"] as const).map((slot) => (
+          <fieldset key={slot}>
+            <legend>{slot === "header" ? t.headerActions : t.footerActions}</legend>
+            <RegionOptions doc={doc} refresh={refresh} slot={slot} />
+            <ActionFields
+              createOwner={!doc[slot]}
+              items={doc[slot]?.actions}
+              ownerId={slot}
+              refresh={refresh}
+              run={run}
+            />
+          </fieldset>
+        ))}
+        <fieldset>
+          <legend>{t.footerLinks}</legend>
+          <ActionFields
+            createOwner={!doc.footer}
+            items={doc.footer?.links}
+            ownerId="footer"
+            refresh={refresh}
+            run={run}
+            slot="links"
+          />
+        </fieldset>
+      </details>
+    </>
   );
 }

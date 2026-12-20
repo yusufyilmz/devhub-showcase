@@ -1,9 +1,9 @@
 "use client";
-import { EditorField } from "@internal/pageforge/portfolio/fields";
 import { applyGoogleProfile, type GoogleImportField } from "@internal/types";
 import { Button } from "@mydevstudio/ui/button";
 import { Checkbox } from "@mydevstudio/ui/checkbox";
 import { Label } from "@mydevstudio/ui/label";
+import { EditorField } from "@mydevstudio/ui/portfolio/controls";
 
 import type { GoogleImportReviewOptions } from "./types";
 

@@ -18,6 +18,7 @@ export type TextFieldProps = InputProps & {
 };
 
 export function TextField({
+  "aria-describedby": describedBy,
   label,
   helperText,
   error,
@@ -44,7 +45,9 @@ export function TextField({
       ) : null}
       <Input
         {...props}
-        aria-describedby={message ? messageId : undefined}
+        aria-describedby={
+          [describedBy, message && messageId].filter(Boolean).join(" ") || undefined
+        }
         aria-invalid={hasError || props["aria-invalid"] || undefined}
         className={className}
         id={inputId}

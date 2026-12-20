@@ -4,8 +4,9 @@ import { useActionState } from "react";
 
 import { getMessages, type Locale } from "@internal/config/i18n";
 import { Button } from "@mydevstudio/ui/button";
-import { Input } from "@mydevstudio/ui/input";
-import { Label } from "@mydevstudio/ui/label";
+import { TextField } from "@mydevstudio/ui/text-field";
+
+import { sitePanel } from "./styles";
 
 type State = { title: string; error?: string };
 
@@ -46,12 +47,15 @@ export function CreatePageForm({
         <h1 className="text-3xl font-semibold tracking-tight">{labels.create}</h1>
         <p className="text-muted-foreground">{siteTitle ?? labels.first}</p>
       </div>
-      <form action={submit} className="grid gap-md rounded-xl border border-border bg-card p-lg">
+      <form action={submit} className={sitePanel}>
         <input name="requestId" type="hidden" value={requestId} />
-        <Label className="grid gap-xs">
-          {labels.title}
-          <Input defaultValue={state.title} maxLength={120} name="title" required />
-        </Label>
+        <TextField
+          defaultValue={state.title}
+          label={labels.title}
+          maxLength={120}
+          name="title"
+          required
+        />
         {message && <p role="alert">{message}</p>}
         <Button className="w-fit" disabled={pending} type="submit">
           {pending ? labels.creating : labels.create}

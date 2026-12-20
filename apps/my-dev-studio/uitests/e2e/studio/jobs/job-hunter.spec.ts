@@ -1,5 +1,6 @@
 import type { BrowserContext, TestInfo } from "@playwright/test";
 
+import { selectEditorOption } from "../../support/editor";
 import { expect, test } from "../../support/fixture-owners";
 
 async function signIn(context: BrowserContext, info: TestInfo) {
@@ -73,7 +74,7 @@ test("matches can be saved and an external application tracked", async ({
     }),
   );
   await page.goto("/studio/jobs");
-  await page.getByLabel("Listing view").selectOption("alerts");
+  await selectEditorOption(page, "Listing view", "In-app alerts");
   await expect(page.getByText("Relevant TypeScript experience.")).toBeVisible();
   await page.getByRole("button", { name: "Save job" }).click();
   await page.getByRole("tab", { name: "Tracker" }).click();
@@ -86,12 +87,16 @@ test("matches can be saved and an external application tracked", async ({
   await expect(page.getByRole("heading", { name: "Fictional provider vacancy" })).toBeVisible();
   await page.goto("/studio/jobs");
   await page.getByRole("tab", { name: "Applications" }).click();
-  await expect(page.getByLabel("Application status")).toHaveValue("opened");
-  await page.getByLabel("Application status").selectOption("applied");
+  await expect(page.getByRole("combobox", { exact: true, name: "Application status" })).toHaveText(
+    "opened",
+  );
+  await selectEditorOption(page, "Application status", "applied");
   await expect(page.getByRole("status")).toHaveText("Saved.");
   await page.reload();
   await page.getByRole("tab", { name: "Applications" }).click();
-  await expect(page.getByLabel("Application status")).toHaveValue("applied");
+  await expect(page.getByRole("combobox", { exact: true, name: "Application status" })).toHaveText(
+    "applied",
+  );
   await page.goto("/studio/jobs?tab=tracker");
   await expect(page.getByRole("region", { name: "Saved 0" })).toContainText("No jobs yet");
   const applied = page.getByRole("region", { name: "Applied 1" });

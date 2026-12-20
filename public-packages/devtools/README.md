@@ -66,7 +66,9 @@ The CLI uses [bundled check defaults](checks/configs/) in both the workspace and
 
 Run `pnpm verify:changeset` to [check each changed public package](mydevstudio/ci/verify-changeset.ts) against the changesets in the branch and working tree. It reports missing packages and invalid notes. Use `--since <ref>` to change the comparison from `origin/main`. Run `pnpm changeset:status` for version previews and `pnpm test:publish` for the separate archive checks.
 
-Run `pnpm devtools publish --force --dry-run` to preview pending bumps or, if there are no notes, see unpublished versions on npm. For a live local release, sign in with `npm login` and run `pnpm devtools publish --force`. This builds and tests the archives, publishes missing versions through Changesets and creates Git tags. Append `--push` to run `git push --follow-tags` after publication.
+Run `pnpm devtools publish --force --dry-run` to preview pending bumps or, if there are no notes, see unpublished versions on npm. Run `pnpm devtools publish --force` to reuse your npm login, build only missing versions and publish them through Changesets with Git tags. This skips the temporary app installs and tests. CI still runs `pnpm test:publish`. Append `--push` to run `git push --follow-tags` after publication.
+
+For token authentication, set `NPM_TOKEN` or `NODE_AUTH_TOKEN` in your shell or the repository root's ignored `.env.local`. The command checks the shell, `.env.local` and `.env` in that order. It falls back to your existing npm login. Keep credentials out of tracked files.
 
 Pending notes are consumed in a local version commit. Commit unrelated edits first. Without pending notes, the command packs the current checkout using the existing versions, including any local source changes. Review your working tree first. Published versions cannot be overwritten.
 

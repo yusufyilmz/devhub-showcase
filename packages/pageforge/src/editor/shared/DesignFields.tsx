@@ -3,16 +3,16 @@ import styles from "./inspector.module.css";
 
 import { createContext, type ReactNode, useContext } from "react";
 
-import type { PageForgePageDraft, PageForgeSectionTheme } from "@internal/types/page";
+import type { PageForgeAsset, PageForgeSectionTheme } from "@internal/types/page";
 import { updateAppearance } from "@mydevstudio/ui/appearance";
 import { Button } from "@mydevstudio/ui/button";
 import { ChevronDown, Palette, RotateCcw } from "@mydevstudio/ui/icons";
-import { Input } from "@mydevstudio/ui/input";
 import { LayoutPicker } from "@mydevstudio/ui/layout-picker";
+import { SelectField, type SelectFieldProps, SelectItem } from "@mydevstudio/ui/select";
 import { ThemeCustomizer } from "@mydevstudio/ui/theme-customizer";
 
 import { type ThemeContext, themeInheritance } from "../../pages/theme-inheritance";
-import { presetValues, resetThemeSetting } from "./theme-inheritance";
+import { presetValues, resetThemeSetting } from "./theme";
 
 export const ThemeParents = createContext<ThemeContext | null>(null);
 
@@ -54,26 +54,86 @@ function useThemeFields(
   return { renderField, values };
 }
 
-type Section = PageForgePageDraft["sections"][number];
-export function sectionName(section: Section) {
-  const d = section.document;
-  if (d.kind === "cta") return d.heading || d.label;
-  return d.kind === "composition" ? d.header?.title || d.name || "Section" : d.heading || d.kind;
-}
-export function Field({
+export function Choice<T extends string>({
   label,
   value,
+  choices,
   write,
+  empty,
+  labels,
+  inline,
+  size,
 }: {
   label: string;
   value?: string;
+  choices: readonly T[];
   write: (value: string) => void;
+  empty?: string;
+  labels?: Record<T, string>;
+  inline?: boolean;
+  size?: SelectFieldProps["size"];
 }) {
   return (
-    <label className="grid gap-xs text-sm">
-      {label}
-      <Input onChange={(event) => write(event.target.value)} value={value ?? ""} />
-    </label>
+    <SelectField
+      emptyLabel={empty}
+      inline={inline}
+      label={label}
+      onValueChange={write}
+      size={size}
+      value={value ?? ""}
+    >
+      {choices.map((key) => (
+        <SelectItem key={key} value={key}>
+          {labels?.[key] ?? key}
+        </SelectItem>
+      ))}
+    </SelectField>
+  );
+}
+
+// Each editor supplies its own eligible assets (for example, posters require approval).
+export function AssetField({
+  assets,
+  empty,
+  label,
+  missing,
+  unavailable,
+  value,
+  write,
+  size,
+}: {
+  assets: readonly PageForgeAsset[];
+  empty?: string;
+  label: string;
+  missing?: string;
+  unavailable?: string;
+  value?: string;
+  write: (asset?: PageForgeAsset) => void;
+  size?: SelectFieldProps["size"];
+}) {
+  const absent = value && !assets.some((asset) => asset.id === value);
+  return (
+    <>
+      <SelectField
+        emptyLabel={empty}
+        label={label}
+        onValueChange={(id) => write(assets.find((asset) => asset.id === id))}
+        size={size}
+        value={value ?? ""}
+      >
+        {value && absent && unavailable && (
+          <SelectItem disabled value={value}>
+            {unavailable}
+          </SelectItem>
+        )}
+        {assets.map((asset) => (
+          <SelectItem key={asset.id} value={asset.id}>
+            {asset.label}
+          </SelectItem>
+        ))}
+      </SelectField>
+      {absent && missing && <span role="status">{missing}</span>}
+    </>
   );
 }
 export const appearanceTools = [

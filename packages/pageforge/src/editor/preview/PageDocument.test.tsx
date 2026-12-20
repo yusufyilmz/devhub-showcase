@@ -10,7 +10,7 @@ import {
 
 import { readPage, serializePage } from "../../pages";
 import { createSectionPreset } from "../../sections";
-import { PageForgePageComposition } from "../original";
+import { PageForgePageComposition } from "./PageComposition";
 import { PageDocument } from "./PageDocument";
 
 const id = (n: number) => `10000000-0000-4000-8000-${String(n).padStart(12, "0")}`;

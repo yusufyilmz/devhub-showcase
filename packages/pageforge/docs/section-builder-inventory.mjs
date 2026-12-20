@@ -13,7 +13,7 @@ const final = "6131d196ee6b4f9bb6c83f30af8e6264f97c07bd";
 const merge = "a14674ad32a9bea4099e0fffcc88d6e2b7b5003d";
 // The pinned revisions predate the move to public-packages/ui. Keep their original paths here.
 const root = "packages/ui/src/sections/";
-const portfolio = "packages/pageforge/src/editor/portfolio/";
+const sections = "public-packages/ui/src/sections/";
 const read = (file) => readFileSync(file, "utf8");
 const git = (...args) =>
   execFileSync("git", args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 })
@@ -248,11 +248,11 @@ deepStrictEqual(variants, {
 });
 
 // Evidence of an import or a starter is deliberately separate from behavior and design checks.
-const renderer = read(`${portfolio}sections/RenderSection.tsx`);
+const renderer = read(`${sections}RenderSection.tsx`);
 const imports = new Map(
   [...renderer.matchAll(/import \{ (\w+) \} from "\.\/([^"]+)"/g)].map(([, symbol, file]) => [
     symbol,
-    `${portfolio}sections/${file}.tsx`,
+    `${sections}${file}.tsx`,
   ]),
 );
 const adapters = [...renderer.matchAll(/^ {2}"?([\w-]+)"?: (\w+),$/gm)].map(([, key, symbol]) => ({
@@ -449,8 +449,8 @@ ok(storyFiles.every((f) => f.stories.length));
 const support = {
   "faq.tsx": "apps/my-dev-studio/src/features/platform/home/sections/HomeFAQSection.tsx",
   "hero.tsx": "apps/my-dev-studio/src/features/platform/home/sections/HomeHeroSection.tsx",
-  "renderers.tsx": `${portfolio}sections/RenderSection.tsx`,
-  "section-content-frame.tsx": `${portfolio}sections/frame/section-frame.tsx`,
+  "renderers.tsx": `${sections}RenderSection.tsx`,
+  "section-content-frame.tsx": `${sections}core/section-frame.tsx`,
 };
 for (const row of sources) {
   row.variantReview = "Not verified";
@@ -473,7 +473,7 @@ strictEqual(sources.filter((s) => s.class === "support").length, 6);
 const recipeGroups = {
   "authored sample": "@internal/pageforge/sections",
   "authored starter": "@internal/pageforge/sections",
-  "portfolio renderer": "@internal/pageforge/portfolio/ui",
+  "portfolio renderer": "@mydevstudio/ui/sections",
   "retained source": "@internal/pageforge/portfolio/section-catalog",
 };
 for (const family of families) {

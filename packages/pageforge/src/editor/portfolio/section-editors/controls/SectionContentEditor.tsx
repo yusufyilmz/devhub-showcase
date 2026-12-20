@@ -6,12 +6,17 @@ import {
   featureItemIcons,
   getSectionRenderers,
 } from "@internal/types";
+import {
+  CollectionEditor,
+  contentEditorStyles,
+  EditorField,
+  editorPanelStyles,
+  LinesField,
+} from "@mydevstudio/ui/portfolio/controls";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
-import { EditorField, LinesField, SelectField } from "../../PortfolioFields";
-import { CollectionEditor } from "./CollectionEditor";
 import { OptionsEditor } from "./OptionsEditor";
 import { SourceEditor } from "./SourceEditor";
-import { contentEditorStyles, editorPanelStyles } from "./styles";
 import type { ItemFieldsOptions, SectionContentEditorOptions } from "./types";
 
 function ItemFields({ item, onChange, type, view }: ItemFieldsOptions) {
@@ -45,16 +50,16 @@ function ItemFields({ item, onChange, type, view }: ItemFieldsOptions) {
       />
       {type === "features" && (
         <SelectField
+          emptyLabel="None"
           label="Feature icon"
-          onChange={(value) =>
+          onValueChange={(value) =>
             onChange({ ...item, featureIcon: featureItemIcons.find((icon) => icon === value) })
           }
           value={item.featureIcon ?? ""}
         >
-          <option value="">None</option>
-          <option value="filter">Filter</option>
-          <option value="bookmark">Bookmark</option>
-          <option value="link">Link</option>
+          <SelectItem value="filter">Filter</SelectItem>
+          <SelectItem value="bookmark">Bookmark</SelectItem>
+          <SelectItem value="link">Link</SelectItem>
         </SelectField>
       )}
       {["dashboard", "pricing", "quotes", "shop", "menu", "property", "statistics"].includes(
@@ -148,7 +153,7 @@ export function SectionContentEditor({
           <legend className={editorPanelStyles.legend}>Layout</legend>
           <SelectField
             label="Section display"
-            onChange={(renderer) =>
+            onValueChange={(renderer) =>
               onChange({
                 ...section,
                 renderer: renderer as CustomSection["renderer"],
@@ -157,9 +162,9 @@ export function SectionContentEditor({
             value={section.renderer}
           >
             {getSectionRenderers(type).map((view) => (
-              <option key={view} value={view}>
+              <SelectItem key={view} value={view}>
                 {view}
-              </option>
+              </SelectItem>
             ))}
           </SelectField>
         </fieldset>

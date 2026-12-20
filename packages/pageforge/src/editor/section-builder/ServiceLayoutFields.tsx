@@ -2,12 +2,11 @@
 
 import { useMessages } from "@internal/config/i18n/react";
 import { type PageForgeSectionNode, pageForgeGroupSettingsSchema } from "@internal/types/page";
-import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { Switch } from "@mydevstudio/ui/switch";
-import { Textarea } from "@mydevstudio/ui/textarea";
+import { TextField } from "@mydevstudio/ui/text-field";
 
 import { cardCollections } from "../../sections/block-layout";
+import { Choice } from "../shared/DesignFields";
+import { SwitchField } from "./ContentControls";
 
 type Group = Extract<PageForgeSectionNode, { kind: "group" }>;
 const cards = ["cards", ...cardCollections] as const;
@@ -45,27 +44,20 @@ export function ServiceLayoutFields({
       ? labels.cardLayout
       : labels.serviceLayout;
   return (
-    <Label>
-      {label}
-      <SelectField
-        aria-label={label}
-        className="w-full"
-        onValueChange={(choice) =>
-          onChange(
-            choice === "cards"
-              ? undefined
-              : pageForgeGroupSettingsSchema.shape.collection.parse(choice),
-          )
-        }
-        value={group.collection ?? "cards"}
-      >
-        {(cardGroup ? cards : services).map((layout) => (
-          <SelectItem key={layout} value={layout}>
-            {labels[layout]}
-          </SelectItem>
-        ))}
-      </SelectField>
-    </Label>
+    <Choice
+      choices={cardGroup ? cards : services}
+      inline
+      label={label}
+      labels={labels}
+      value={group.collection ?? "cards"}
+      write={(choice) =>
+        onChange(
+          choice === "cards"
+            ? undefined
+            : pageForgeGroupSettingsSchema.shape.collection.parse(choice),
+        )
+      }
+    />
   );
 }
 
@@ -79,42 +71,40 @@ export function ServiceDetailsField({
   const labels = useMessages().studio.sectionLayouts;
   return (
     <>
-      <Label>
-        {labels.details}
-        <Textarea
-          onChange={(event) => {
-            node.details = event.target.value ? event.target.value.split("\n") : undefined;
-            refresh();
-          }}
-          value={node.details?.join("\n") ?? ""}
-        />
-      </Label>
-      <p className="text-xs text-muted-foreground">{labels.comparisonHelp}</p>
-      <Label className="flex items-center justify-between">
-        {labels.featureOffer}
-        <Switch
-          checked={!!node.item.highlight}
-          onCheckedChange={(checked) => {
-            node.item.highlight = checked;
-            if (checked && node.card?.shimmer === undefined)
-              node.card = { ...node.card, shimmer: true };
-            refresh();
-          }}
-        />
-      </Label>
+      <TextField
+        className="min-h-16"
+        helperText={labels.comparisonHelp}
+        label={labels.details}
+        onChange={(event) => {
+          node.details = event.target.value ? event.target.value.split("\n") : undefined;
+          refresh();
+        }}
+        textarea
+        value={node.details?.join("\n") ?? ""}
+      />
+
+      <SwitchField
+        checked={!!node.item.highlight}
+        label={labels.featureOffer}
+        onCheckedChange={(checked) => {
+          node.item.highlight = checked;
+          if (checked && node.card?.shimmer === undefined)
+            node.card = { ...node.card, shimmer: true };
+          refresh();
+        }}
+      />
       {node.actions?.map(
         (action) =>
           "destination" in action && (
-            <Label className="flex items-center justify-between" key={action.id}>
-              {labels.enableAction} · {action.label}
-              <Switch
-                checked={!action.disabled}
-                onCheckedChange={(checked) => {
-                  action.disabled = !checked;
-                  refresh();
-                }}
-              />
-            </Label>
+            <SwitchField
+              checked={!action.disabled}
+              key={action.id}
+              label={`${labels.enableAction} · ${action.label}`}
+              onCheckedChange={(checked) => {
+                action.disabled = !checked;
+                refresh();
+              }}
+            />
           ),
       )}
     </>

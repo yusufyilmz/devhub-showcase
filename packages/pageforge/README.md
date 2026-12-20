@@ -195,36 +195,21 @@ Start in **PageForge** for the editing experience, **Studio** for the website an
 
 ### Inside the editor
 
-```text
-packages/pageforge/src/
-├── editor/
-│   ├── site-builder/
-│   ├── page-builder/
-│   ├── section-builder/
-│   ├── shared/
-│   ├── preview/
-│   ├── original/
-│   ├── portfolio/
-│   └── templates/
-├── pages/
-├── sections/
-├── templates/
-├── portfolio/
-├── transfer/
-└── __mocks__/
-```
+Both page editors use the same [preview controls](src/editor/preview/use-preview-controls.ts) and [draft guard](src/editor/page-builder/use-draft-guard.ts). The original editor works with placements and regions. The grouped editor works with rows, slots and section drafts. [PageDocument](src/editor/preview/PageDocument.tsx) renders both formats for the editor and public site.
 
 | What you’re changing | Where it lives |
 | --- | --- |
 | Site settings, page cards, navigation, images, imports and release forms | [Site Builder](src/editor/site-builder) |
-| Page canvas, history controls and the preview toolbar | [Page Builder](src/editor/page-builder) |
+| Canvas, history and saving | [Page Builder](src/editor/page-builder/PageBuilder.tsx) and [canvas controls](src/editor/page-builder/CanvasControls.tsx) |
+| Page inspector and outline | [Page panels](src/editor/page-builder/PagePanels.tsx) |
 | Move, copy or combine sections | [Outline controls](src/editor/page-builder/GroupControls.tsx) and [group edits](src/pages/group-edits.ts) |
 | Row backgrounds, spacing, widths and page headings | [Page and row controls](src/editor/page-builder/RowDesign.tsx), [draft schema](../types/src/page/pageforge/page-draft.ts) and [page renderer](src/editor/preview/PageDocument.tsx) |
-| Section and block inspectors | [Section Builder](src/editor/section-builder) |
-| Drawer tools, section catalog, theme fields and resize handles | [Shared editor controls](src/editor/shared) |
-| Page rendering for owners and visitors | [Preview](src/editor/preview) |
-| Original editor, draft hook and original section renderers | [Original documents](src/editor/original) |
-| Starter gallery and setup forms | [Template UI](src/editor/templates) |
+| Section and block inspectors | [Section Builder](src/editor/section-builder/SectionBuilder.tsx), [block fields](src/editor/section-builder/BlockFields.tsx) and [block outline](src/editor/section-builder/BlockOutline.tsx) |
+| Section catalog and imports | [Section catalog](src/editor/section-builder/SectionCatalog.tsx) and [import controls](src/editor/section-builder/SectionImport.tsx) |
+| Drawer, site fields and design fields used across editors | [Shared editor controls](src/editor/shared) |
+| Page rendering for owners and visitors | [Document and action adapters](src/editor/preview) supply [preview components](../../public-packages/ui/src/sections/preview) and [original layouts](../../public-packages/ui/src/sections/composition). |
+| Original placement editor and draft hook | [Original documents](src/editor/page-builder/original) and [composition renderer](src/editor/preview/PageComposition.tsx) |
+| Starter gallery and setup forms | [Template UI](src/editor/templates) uses [starter definitions](src/templates/templates.ts) |
 | Document rules, edits, history, presets and layout | [Pages](src/pages), [sections](src/sections) and [templates](src/templates) |
 | Portfolio and Editorial Portfolio starters, selected profile fields and section imports | [Portfolio](src/portfolio) |
 | Draft cloning and site file transfers | [Transfer](src/transfer) |
@@ -236,7 +221,7 @@ The [edit route](../../apps/my-dev-studio/src/app/studio/sites/%5BsiteId%5D/page
 
 ### Portfolio
 
-Portfolio is a PageForge feature. The [portfolio folder](src/portfolio) owns starters, maps profile data for rendering and converts selected profile content and legacy sections into site pages. The [portfolio UI folder](src/editor/portfolio) owns the creation form, the Engineer and standard layouts, built-in portfolio section rendering and published source links. Studio passes authorized data and callbacks into these components. It supplies the existing registry for saved typed sections so their content and layouts keep rendering during the migration.
+Portfolio is a PageForge feature. The [portfolio folder](src/portfolio) owns starters, maps profile data for rendering and converts selected profile content and legacy sections into site pages. The [portfolio adapters](src/editor/portfolio) resolve saved order, visibility, profile data and editor actions. The [UI portfolio components](../../public-packages/ui/src/portfolio) render the Engineer and standard layouts, profile sections and editor controls. [Section templates](../../public-packages/ui/src/sections) serve the catalog, live preview and published output through the same renderer.
 
 The [portfolio editor](src/editor/portfolio/editor.ts) combines profile fields, draft recovery, session history and inline editing. Studio loads the [private preview](src/editor/portfolio/preview), language and visibility settings, publication controls, CV versions and revision history through separate PageForge exports. The [Job Hunter dashboard](src/editor/portfolio/jobs) receives data and actions from Studio.
 

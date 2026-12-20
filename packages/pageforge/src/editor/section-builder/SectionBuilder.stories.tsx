@@ -77,6 +77,29 @@ function saved(preview: typeof meta.args.preview) {
   const section = preview.mock.calls.at(-1)?.[0] as PageForgeSectionDraft;
   return readSection(serializeSection(section)).document;
 }
+
+export const BlockVisibility: Story = {
+  args: {
+    panel: "outline",
+    section: {
+      ...draft,
+      document: { ...draft.document, content: [{ ...text(2), heading: "Schedule" }, text(3)] },
+    },
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const show = canvas.getByRole("switch", { name: "Show Schedule" });
+    await userEvent.click(show);
+    await expect(show).not.toBeChecked();
+    await expect(saved(args.preview as typeof meta.args.preview).content[0]).toMatchObject({
+      enabled: false,
+      id: id(2),
+    });
+    await expect(args.openBlock).not.toHaveBeenCalled();
+    await userEvent.click(canvas.getByRole("button", { name: "1 · Schedule" }));
+    await expect(args.openBlock).toHaveBeenCalledWith(id(2));
+  },
+};
+
 export const HeadingAndLinks: Story = {
   play: async ({ canvas, canvasElement, args, userEvent }) => {
     const menu = within(canvasElement.ownerDocument.body);

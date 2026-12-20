@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { match } from "./jobs.fixtures";
-import { RoleOverview } from "./RoleOverview";
+import { RoleOverview } from "@mydevstudio/ui/portfolio";
+
+import { jobTrackerText, match } from "./jobs.fixtures";
 
 const meta = {
   args: {
@@ -13,6 +14,7 @@ const meta = {
     listing: match("Product Designer").listing,
     metadata: ["Remote", "Full time"],
     onOpen: fn(),
+    text: jobTrackerText,
   },
   component: RoleOverview,
 } satisfies Meta<typeof RoleOverview>;

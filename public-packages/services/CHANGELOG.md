@@ -1,5 +1,11 @@
 # @mydevstudio/services
 
+## 0.1.2
+
+### Patch Changes
+
+- e9f36df: Update changesets
+
 ## 0.1.1
 
 ### Patch Changes

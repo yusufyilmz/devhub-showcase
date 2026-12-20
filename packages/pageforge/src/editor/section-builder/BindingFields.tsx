@@ -8,7 +8,6 @@ import type {
   PageForgeCollectionProjection,
   PageForgeSectionNode,
 } from "@internal/types/page";
-import { Label } from "@mydevstudio/ui/label";
 import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 type Props = {
@@ -65,41 +64,38 @@ export function BindingFields({ node, collections = [], refresh }: Props) {
   return (
     <div className="grid min-w-0 gap-xs">
       {choices.map(({ key, options, value, missing }) => (
-        <div className="grid min-w-0 gap-xs" key={key}>
-          <Label htmlFor={`${id}-${key}`}>{labels[key]}</Label>
-          <SelectField
-            aria-describedby={`${id}-note`}
-            className="w-full"
-            disabled={!options.length && !missing}
-            emptyLabel={labels.manual}
-            id={`${id}-${key}`}
-            onValueChange={(next) => {
-              const selected = options.find((o) => sourceKey(o.binding) === next)?.binding;
-              if (next && !selected) return;
-              if (key === "titleSource" && node.kind === "card") {
-                node.titleSource = selected
-                  ? { binding: { ...selected, field: "title" } }
-                  : undefined;
-              } else {
-                node.binding = selected;
-                if (selected && node.kind === "text") node.format = undefined;
-              }
-              refresh();
-            }}
-            value={value}
-          >
-            {missing && (
-              <SelectItem disabled value={value}>
-                {labels.missing}
-              </SelectItem>
-            )}
-            {options.map(({ binding, label }) => (
-              <SelectItem key={sourceKey(binding)} value={sourceKey(binding)}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectField>
-        </div>
+        <SelectField
+          aria-describedby={`${id}-note`}
+          disabled={!options.length && !missing}
+          emptyLabel={labels.manual}
+          key={key}
+          label={labels[key]}
+          onValueChange={(next) => {
+            const selected = options.find((o) => sourceKey(o.binding) === next)?.binding;
+            if (next && !selected) return;
+            if (key === "titleSource" && node.kind === "card") {
+              node.titleSource = selected
+                ? { binding: { ...selected, field: "title" } }
+                : undefined;
+            } else {
+              node.binding = selected;
+              if (selected && node.kind === "text") node.format = undefined;
+            }
+            refresh();
+          }}
+          value={value}
+        >
+          {missing && (
+            <SelectItem disabled value={value}>
+              {labels.missing}
+            </SelectItem>
+          )}
+          {options.map(({ binding, label }) => (
+            <SelectItem key={sourceKey(binding)} value={sourceKey(binding)}>
+              {label}
+            </SelectItem>
+          ))}
+        </SelectField>
       ))}
       <p className="text-muted-foreground text-sm" id={`${id}-note`} role="status">
         {choices.some((choice) => choice.missing) ? labels.unavailable : labels.fallback}

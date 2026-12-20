@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn } from "storybook/test";
+import { expect, fn, screen } from "storybook/test";
 
 import { createEmptyProfile } from "@internal/types";
 
@@ -30,7 +30,8 @@ type Story = StoryObj<typeof meta>;
 
 export const NewSection: Story = {
   play: async ({ canvas, userEvent, args }) => {
-    await userEvent.selectOptions(canvas.getByLabelText("Section starter"), "faq");
+    await userEvent.click(canvas.getByRole("combobox", { name: "Section starter" }));
+    await userEvent.click(await screen.findByRole("option", { name: "FAQ" }));
     await userEvent.click(canvas.getByRole("button", { name: "Add custom section" }));
     await expect(args.onChange).toHaveBeenCalledTimes(1);
     const title = canvas.getByRole("textbox", { name: "Section name" });

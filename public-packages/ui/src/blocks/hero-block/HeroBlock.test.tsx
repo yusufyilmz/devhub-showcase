@@ -1,0 +1,52 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+
+import { HeroBlock } from "./HeroBlock";
+
+const visual = <div data-testid="preview" />;
+
+describe("HeroBlock", () => {
+  afterEach(cleanup);
+
+  it("names the section with its heading", () => {
+    render(<HeroBlock headingId="intro" headingLevel="h1" title="Mira Vale" />);
+    expect(screen.getByRole("region", { name: "Mira Vale" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).id).toBe("intro");
+  });
+
+  it("aligns left by default and accepts another alignment", () => {
+    const { rerender } = render(<HeroBlock headingId="intro" title="Title" />);
+    expect(screen.getByRole("region").dataset.alignment).toBe("left");
+    rerender(<HeroBlock alignment="right" headingId="intro" title="Title" />);
+    expect(screen.getByRole("region").dataset.alignment).toBe("right");
+  });
+
+  it.each(["hero-centered", "hero-cinematic"] as const)("always centers %s", (layout) => {
+    render(<HeroBlock alignment="right" headingId="intro" layout={layout} title="Title" />);
+    expect(screen.getByRole("region").dataset.alignment).toBe("center");
+  });
+
+  it("frames the visual only in the centered layout", () => {
+    const { container, rerender } = render(
+      <HeroBlock headingId="intro" layout="hero-centered" title="Title" visual={visual} />,
+    );
+    expect(screen.getByTestId("preview").parentElement?.className).toBe("hero-centered-preview");
+    rerender(<HeroBlock headingId="intro" layout="hero-centered" title="Title" />);
+    expect(container.querySelector(".hero-centered-preview")).toBeNull();
+    rerender(<HeroBlock headingId="intro" title="Title" visual={visual} />);
+    expect(container.querySelector(".hero-centered-preview")).toBeNull();
+  });
+
+  it("places background media only in the cinematic layout", () => {
+    const background = {
+      media: { kind: "image", overlay: "soft", position: "center", url: "/cover.png" },
+    } as const;
+    const { container, rerender } = render(
+      <HeroBlock background={background} headingId="intro" layout="hero-cinematic" title="Title" />,
+    );
+    expect(container.querySelector("img")?.getAttribute("src")).toBe("/cover.png");
+    rerender(<HeroBlock background={background} headingId="intro" title="Title" />);
+    expect(container.querySelector("img")).toBeNull();
+  });
+});

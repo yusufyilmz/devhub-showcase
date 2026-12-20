@@ -4,7 +4,7 @@ import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { moveItem, SortableList } from "./SortableList";
+import { moveItem, SortableList } from "./index";
 
 function Harness() {
   const [items, setItems] = useState([
@@ -45,6 +45,7 @@ describe("SortableList", () => {
     expect(moveItem(original, 2, 0)).toEqual(["c", "a", "b"]);
     expect(original).toEqual(["a", "b", "c"]);
     expect(moveItem(original, 0, 7)).toEqual(original);
+    expect(moveItem([undefined, "b"], 0, 1)).toEqual(["b", undefined]);
   });
   it("supports keyboard and button reordering with announcements and boundary controls", () => {
     render(<Harness />);

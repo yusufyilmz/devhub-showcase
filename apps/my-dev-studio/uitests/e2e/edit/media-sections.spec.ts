@@ -1,4 +1,4 @@
-import { openEditor, selectEditorSection } from "../support/editor";
+import { openEditor, selectEditorOption, selectEditorSection } from "../support/editor";
 import { expect, test } from "../support/fixture-owners";
 import { confirmPublication } from "../support/publication";
 
@@ -14,11 +14,11 @@ test("owner saves a video hero and YouTube section and visitors with reduced mot
   await openEditor(page);
   await selectEditorSection(page, "Appearance");
   await page.getByLabel("Use hero background").check();
-  await page.getByLabel("Background type").selectOption("video");
+  await selectEditorOption(page, "Background type", "Video");
   await page.getByLabel("Background media URL").fill("http://localhost:3100/test-background.mp4");
   await page.getByLabel("Video poster URL").fill("http://localhost:3100/examples/orbit-brand.svg");
   await selectEditorSection(page, "Custom sections");
-  await page.getByLabel("Section starter").selectOption("youtube");
+  await selectEditorOption(page, "Section starter", "YouTube");
   await page.getByRole("button", { exact: true, name: "Add custom section" }).click();
   await page.getByRole("button", { exact: true, name: "+ Add section items" }).click();
   await page.getByRole("textbox", { exact: true, name: "Item title" }).fill("A new film");
