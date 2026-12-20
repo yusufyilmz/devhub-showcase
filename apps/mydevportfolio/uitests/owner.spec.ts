@@ -15,7 +15,10 @@ test("finishes a private starter and returns to the same draft", async ({
   await page.getByRole("button", { name: "Save private draft" }).click();
   await expect(page).toHaveURL(`${portfolioUrl}/${owner.username}/edit`);
   await page.goto("/start");
-  await expect(page.getByLabel("Full name", { exact: true })).toHaveValue("Alex Example");
+  await expect(page).toHaveURL(`${portfolioUrl}/${owner.username}/edit`);
+  await expect(page.getByRole("textbox", { exact: true, name: "Full name" })).toHaveValue(
+    "Alex Example",
+  );
   await page.screenshot({ path: info.outputPath("private-editor.png") });
   const pdf = await page.request.get(`/api/cv?profileId=${owner.profileId}`);
   await expect(pdf).toBeOK();
@@ -36,6 +39,6 @@ test("refuses a second owner's URL and private PDF", async ({
   await signInAs(context, other);
   const response = await page.goto(`/${first.username}/edit`);
   expect(await response?.text()).not.toContain("First private fixture");
-  await expect(page.getByLabel("Full name", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("textbox", { exact: true, name: "Full name" })).toHaveCount(0);
   expect((await page.request.get(url)).status()).toBe(404);
 });

@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 
-import { PortfolioLayout } from "@internal/pageforge/portfolio/ui";
 import { Button } from "@mydevstudio/ui/button";
 
+import { previewWebsite } from "../../../features/editor/preview";
 import { homeCopy } from "../../../features/home/copy";
 import { ExampleAppearance } from "../../../features/home/ExampleAppearance";
 import { getExample } from "../../../features/home/examples";
@@ -26,13 +26,19 @@ export default async function ExamplePage({ params }: { params: Promise<{ slug: 
         <span className="max-sm:order-last max-sm:w-full text-sm text-muted-foreground">
           {copy.sample}
         </span>
-        <Button href={`/start?layout=${item.type}&lang=${locale}`} size="sm">
-          {copy.start}
-          <ArrowUpRight aria-hidden="true" />
-        </Button>
+        <div className="flex flex-wrap gap-sm">
+          <Button href={`${item.href}/cv.pdf`} size="sm" variant="outline">
+            <Download aria-hidden="true" />
+            {copy.download}
+          </Button>
+          <Button href={`/start?layout=${item.type}&lang=${locale}`} size="sm">
+            {copy.start}
+            <ArrowUpRight aria-hidden="true" />
+          </Button>
+        </div>
       </aside>
       <ExampleAppearance appearance={item.profile.appearance}>
-        <PortfolioLayout profile={item.profile} username={item.href.slice(1)} />
+        {previewWebsite(item.profile, item.href.slice(1), true)}
       </ExampleAppearance>
     </>
   );
