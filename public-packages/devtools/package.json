@@ -1,6 +1,6 @@
 {
   "name": "@mydevstudio/devtools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Repository CLI, code generators and reusable TypeScript, Biome and tsdown presets.",
   "repository": {
     "type": "git",
