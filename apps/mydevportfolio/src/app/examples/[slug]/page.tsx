@@ -5,10 +5,10 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PortfolioLayout } from "@internal/pageforge/portfolio/ui";
 import { Button } from "@mydevstudio/ui/button";
 
-import { homeCopy } from "@/features/home/copy";
-import { ExampleAppearance } from "@/features/home/ExampleAppearance";
-import { getExample } from "@/features/home/examples";
-import { getLocale } from "@/lib/locale";
+import { homeCopy } from "../../../features/home/copy";
+import { ExampleAppearance } from "../../../features/home/ExampleAppearance";
+import { getExample } from "../../../features/home/examples";
+import { getLocale } from "../../../lib/locale";
 
 export default async function ExamplePage({ params }: { params: Promise<{ slug: string }> }) {
   const item = getExample((await params).slug);

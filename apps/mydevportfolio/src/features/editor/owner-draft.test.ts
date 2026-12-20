@@ -2,11 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createEmptyProfile } from "@internal/types";
 
-import { requireWorkspace } from "@/lib/auth";
-
+import { requireWorkspace } from "../../lib/auth";
 import { ownerDraft } from "./owner-draft";
 
-vi.mock("@/lib/auth", () => ({ requireWorkspace: vi.fn() }));
+vi.mock("../../lib/auth", () => ({ requireWorkspace: vi.fn() }));
 vi.mock("next/navigation", () => ({
   notFound() {
     throw new Error("not found");

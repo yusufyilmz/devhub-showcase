@@ -1,5 +1,5 @@
-import { authPost } from "@/lib/auth-handlers";
-import { env } from "@/lib/env";
+import { authPost } from "../../lib/auth-handlers";
+import { env } from "../../lib/env";
 
 export async function POST(request: Request) {
   const response = await authPost(request, "signOut");

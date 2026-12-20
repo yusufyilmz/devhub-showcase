@@ -5,13 +5,15 @@ import { useCallback } from "react";
 import { CvSettingsEditor } from "@internal/pageforge/portfolio/cv-settings";
 import { RevisionHistory } from "@internal/pageforge/portfolio/revision-history";
 
-import { listProfileHistoryAction, readProfileRevisionAction } from "@/app/[username]/edit/actions";
-import { CvDownloads } from "@/features/cv/CvDownloads";
-import { CvVersions } from "@/features/cv/CvVersions";
-import { OwnerCvLibrary } from "@/features/cv/OwnerCvLibrary";
-import { publicationActions } from "@/features/publication/actions";
-import { ProfilePublication } from "@/features/publication/ProfilePublication";
-
+import {
+  listProfileHistoryAction,
+  readProfileRevisionAction,
+} from "../../app/[username]/edit/actions";
+import { CvDownloads } from "../cv/CvDownloads";
+import { CvVersions } from "../cv/CvVersions";
+import { OwnerCvLibrary } from "../cv/OwnerCvLibrary";
+import { publicationActions } from "../publication/actions";
+import { ProfilePublication } from "../publication/ProfilePublication";
 import { PortfolioEditor } from "./PortfolioEditor";
 import type { DraftProps } from "./use-draft";
 

@@ -4,8 +4,7 @@ import { requireUserProfileWorkspace } from "@internal/lib/services/profile";
 import { createEmptyProfile } from "@internal/types";
 import type { SupabaseDbClient } from "@internal/types/supabase";
 
-import { actionOriginAllowed, requireWorkspace } from "@/lib/auth";
-
+import { actionOriginAllowed, requireWorkspace } from "../../../lib/auth";
 import {
   changePublicationAction,
   changePublicationScheduleAction,
@@ -16,8 +15,8 @@ import {
   saveProfileAction,
 } from "./actions";
 
-vi.mock("@/lib/auth", () => ({ actionOriginAllowed: vi.fn(), requireWorkspace: vi.fn() }));
-vi.mock("@/lib/env", () => ({
+vi.mock("../../../lib/auth", () => ({ actionOriginAllowed: vi.fn(), requireWorkspace: vi.fn() }));
+vi.mock("../../../lib/env", () => ({
   env: { STUDIO_PUBLICATION_SCHEDULER_ENABLED: false },
   portfolioAccessConfiguration: vi.fn(),
 }));

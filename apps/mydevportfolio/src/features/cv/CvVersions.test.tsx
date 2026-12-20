@@ -8,7 +8,7 @@ import { CvVersions } from "./CvVersions";
 import { OwnerCvLibrary } from "./OwnerCvLibrary";
 
 const actions = vi.hoisted(() => ({ load: vi.fn(), save: vi.fn() }));
-vi.mock("@/app/api/cv-variants/actions", () => ({
+vi.mock("../../app/api/cv-variants/actions", () => ({
   loadCvLibraryAction: actions.load,
   saveCvLibraryAction: actions.save,
 }));

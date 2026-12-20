@@ -15,7 +15,7 @@ vi.mock("@internal/lib/services/profile", () => ({
   ProfileAccessError: class extends Error {},
   requireUserProfileWorkspace: mock.provision,
 }));
-vi.mock("@/lib/env", () => ({
+vi.mock("../../../lib/env", () => ({
   env: {
     MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",

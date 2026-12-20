@@ -3,8 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { readPublicProfileByUsername } from "@internal/lib/services/profile";
 import { createEmptyProfile, projectPublicProfile } from "@internal/types";
 
-import { ownerDraft } from "@/features/editor/owner-draft";
-
+import { ownerDraft } from "../features/editor/owner-draft";
 import { changePublication, loadPublication, saveDraft } from "./profile-actions";
 
 vi.mock("./env", () => ({

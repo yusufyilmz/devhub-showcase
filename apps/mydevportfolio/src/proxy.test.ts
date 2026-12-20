@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { proxy } from "./proxy";
 
-vi.mock("@/lib/session", () => ({
+vi.mock("./lib/session", () => ({
   updateSession: async (request: NextRequest) => {
     const response = NextResponse.next({ request });
     response.cookies.set("refreshed", "yes");

@@ -5,9 +5,8 @@ import { createClient } from "@supabase/supabase-js";
 import { createEmptyProfile, type PortfolioProfile } from "@internal/types";
 import type { Database } from "@internal/types/supabase";
 
-import { GET as callback } from "@/app/auth/callback/route";
-import StartPage from "@/app/start/page";
-
+import { GET as callback } from "../app/auth/callback/route";
+import StartPage from "../app/start/page";
 import { readWorkspaceSnapshot } from "./auth";
 import { sessionClient } from "./session";
 

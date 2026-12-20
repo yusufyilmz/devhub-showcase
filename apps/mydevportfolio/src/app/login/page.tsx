@@ -2,9 +2,9 @@ import { getMessages } from "@internal/config/i18n";
 import { supabaseConfigured } from "@mydevstudio/services/auth/config";
 import { SiteLoginScreen } from "@mydevstudio/ui/site-login";
 
-import { env } from "@/lib/env";
-import { getLocale } from "@/lib/locale";
-import { withLayout } from "@/lib/origins";
+import { env } from "../../lib/env";
+import { getLocale } from "../../lib/locale";
+import { withLayout } from "../../lib/origins";
 
 export const metadata = {
   robots: { follow: false, index: false },

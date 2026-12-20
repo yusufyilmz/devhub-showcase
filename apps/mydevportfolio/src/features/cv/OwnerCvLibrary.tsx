@@ -4,7 +4,7 @@ import { type ReactNode, useMemo } from "react";
 
 import { type CvLibrary, CvLibraryProvider } from "@internal/runtime/studio";
 
-import { loadCvLibraryAction, saveCvLibraryAction } from "@/app/api/cv-variants/actions";
+import { loadCvLibraryAction, saveCvLibraryAction } from "../../app/api/cv-variants/actions";
 
 export function OwnerCvLibrary({
   profileId,

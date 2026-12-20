@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
 
-import { authHandlers, invalidOrigin, layoutCookie } from "@/lib/auth-handlers";
-import { env } from "@/lib/env";
-import { authorRequest } from "@/lib/origins";
+import { authHandlers, invalidOrigin, layoutCookie } from "../../../lib/auth-handlers";
+import { env } from "../../../lib/env";
+import { authorRequest } from "../../../lib/origins";
 
 export async function GET(request: Request) {
   if (!authorRequest(request)) return invalidOrigin();

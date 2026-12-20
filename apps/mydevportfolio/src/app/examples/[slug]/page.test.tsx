@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import ExamplePage from "./page";
 
-vi.mock("@/lib/locale", () => ({ getLocale: async () => "tr" }));
+vi.mock("../../../lib/locale", () => ({ getLocale: async () => "tr" }));
 describe("Fictional portfolio", () => {
   afterEach(cleanup);
   it("renders a working sample site with a matching CV and localized route back to the gallery", async () => {

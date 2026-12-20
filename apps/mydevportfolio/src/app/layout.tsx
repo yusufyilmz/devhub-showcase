@@ -5,8 +5,7 @@ import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 
-import { getLocale } from "@/lib/locale";
-
+import { getLocale } from "../lib/locale";
 import { Providers } from "./Providers";
 
 const sans = localFont({

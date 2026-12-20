@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
 
-import { authPost, layoutCookie } from "@/lib/auth-handlers";
-import { env } from "@/lib/env";
-import { selectedLayout } from "@/lib/origins";
+import { authPost, layoutCookie } from "../../../lib/auth-handlers";
+import { env } from "../../../lib/env";
+import { selectedLayout } from "../../../lib/origins";
 
 export async function POST(request: Request) {
   const layout = selectedLayout(new URL(request.url).searchParams.get("layout"));
