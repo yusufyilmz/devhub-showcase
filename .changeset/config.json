@@ -1,0 +1,12 @@
+{
+  "access": "public",
+  "baseBranch": "main",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [],
+  "format": false,
+  "ignore": ["@internal/*", "my-dev-studio", "storybook-app"],
+  "linked": [],
+  "privatePackages": { "tag": false, "version": true },
+  "updateInternalDependencies": "patch"
+}

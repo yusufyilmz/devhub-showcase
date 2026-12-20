@@ -93,7 +93,7 @@ shared/ui/
 
 Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../shared/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog guide](../shared/ui/catalog.guide.md#component-index) and Code Connect metadata. Keep the source tree in the [Code Connect configuration](../figma.config.json).
 
-Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../shared/dev-tools/mydevstudio/configs/ui-effects/component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../shared/dev-tools/mydevstudio/configs/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../shared/dev-tools/mydevstudio/configs/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
+Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../shared/devtools/mydevstudio/configs/ui-effects/component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../shared/devtools/mydevstudio/configs/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../shared/devtools/mydevstudio/configs/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
 
 #### Public component imports
 
@@ -258,7 +258,7 @@ For a jobs feature, the route is `src/app/studio/jobs/page.tsx`, the colocated a
 
 Colocate package-specific test and Storybook helpers with the code they exercise. Put data used in multiple workspaces in `packages/test/fixtures` and import it from `@internal/test/fixtures/*`. Use `@internal/test` for harness setup and mocks too. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
 
-Library packages import `defineLibraryConfig` from `@mydevstudio/dev-tools/tsdown`. Use the [shared TypeScript and Biome presets](../shared/dev-tools/README.md#shared-presets) where appropriate. Keep development commands in [`shared/dev-tools`](../shared/dev-tools/README.md) (`@mydevstudio/dev-tools`) with no workspace dependencies. Give each check a `checks/check-<name>.ts` entry. Keep reusable defaults in `shared/dev-tools/checks/configs/`, [Studio tools and overrides](../shared/dev-tools/README.md#studio-tools) in `shared/dev-tools/mydevstudio/` and design snapshots in `shared/dev-tools/mydevstudio/configs/ui-effects/`. Configure groups in `turbo.json` and host integrations in `repo-cli.json`. The [Code Connect configuration](../figma.config.json) discovers `.figma.ts` and `.figma.batch.json` files under `shared/ui/src`. Keep templates next to their UI source and run `pnpm figma:parse` to validate them locally.
+Library packages import `defineLibraryConfig` from `@mydevstudio/devtools/tsdown`. Use the [shared TypeScript and Biome presets](../shared/devtools/README.md#shared-presets) where appropriate. Keep development commands in [`shared/devtools`](../shared/devtools/README.md) (`@mydevstudio/devtools`) with no workspace dependencies. Give each check a `checks/check-<name>.ts` entry. Keep reusable defaults in `shared/devtools/checks/configs/`, [Studio tools and overrides](../shared/devtools/README.md#studio-tools) in `shared/devtools/mydevstudio/` and design snapshots in `shared/devtools/mydevstudio/configs/ui-effects/`. Configure groups in `turbo.json` and host integrations in `repo-cli.json`. The [Code Connect configuration](../figma.config.json) discovers `.figma.ts` and `.figma.batch.json` files under `shared/ui/src`. Keep templates next to their UI source and run `pnpm figma:parse` to validate them locally.
 
 Run `pnpm check:boundaries` and `pnpm check:imports` when you change an export, move a file across workspaces, or change a package dependency. See [what each check enforces](architecture.md#enforced-workspace-boundaries).
 
@@ -307,3 +307,13 @@ Use existing Pino entry points for server logging and the field conventions in [
 Test behavior, especially denied access and earlier defaults. Keep test accounts and fixtures synthetic. Run the checks appropriate to the change and disclose anything blocked.
 
 Prefer small commits with descriptive titles such as `docs: explain profile publication boundaries`. PRs explain the problem, resulting behavior, compatibility, verification and remaining setup. Update documentation with the behavior it describes and link to authoritative configuration rather than duplicating version lists that drift.
+
+### Changesets
+
+Include a changeset in the same PR as any change that ships to users of `@mydevstudio/devtools`, `@mydevstudio/services` or `@mydevstudio/ui`. Skip it for app or `@internal/*` changes and for documentation, tests or tooling that leave the published packages unchanged.
+
+1. Run `pnpm changeset` from the repository root and select each affected package.
+2. Choose `patch` for compatible fixes, `minor` for compatible additions or `major` for breaking changes. Describe the effect on package users and any steps they need to take.
+3. Include the generated `.changeset/*.md` file in the PR. Run `pnpm changeset:status` and confirm the packages and version bumps match the change.
+
+The [release workflow](deployments.md#npm-package-checks) updates versions and changelogs in a separate release PR. Leave those edits to the workflow.

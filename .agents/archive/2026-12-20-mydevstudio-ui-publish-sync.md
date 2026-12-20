@@ -22,7 +22,7 @@ Use one writer for shared tokens and theme models. In parallel, a read-only revi
 
 ## 1. Pin the release and identify affected families
 
-Target the **20 December 2026** publication and the immediately preceding **Components published** version. Use the [release comparison guide](../../shared/dev-tools/README.md#figma-release-comparison). Keep credentials and snapshots outside Git. Online reads require `FIGMA_ACCESS_TOKEN` with `file_content:read`. Automatic history selection also needs `file_versions:read`.
+Target the **20 December 2026** publication and the immediately preceding **Components published** version. Use the [release comparison guide](../../shared/devtools/README.md#figma-release-comparison). Keep credentials and snapshots outside Git. Online reads require `FIGMA_ACCESS_TOKEN` with `file_content:read`. Automatic history selection also needs `file_versions:read`.
 
 Set `FROM` and `TO` to the verified older and newer version IDs as strings, or use their version links. When known, pass both on the first run. If unknown, use `pnpm --silent figma:diff --node 1174:1041 --json` only to discover candidates. Confirm dates and labels in history before accepting that pair.
 

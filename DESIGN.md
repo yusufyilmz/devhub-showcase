@@ -284,7 +284,7 @@ pnpm --silent lookup "card" --limit 2
 pnpm --silent lookup "<result-id>" --max-tokens 4000
 ```
 
-The [lookup CLI](shared/dev-tools/README.md#token-bounded-repository-lookup) returns one JSON response across sources. Add `--package @mydevstudio/ui` or `--package @internal/pageforge` for package-specific guides and exports. Keep the query and filters when following a cursor. Increase the budget if a section is too large.
+The [lookup CLI](shared/devtools/README.md#token-bounded-repository-lookup) returns one JSON response across sources. Add `--package @mydevstudio/ui` or `--package @internal/pageforge` for package-specific guides and exports. Keep the query and filters when following a cursor. Increase the budget if a section is too large.
 
 #### Look up a record
 
@@ -1026,6 +1026,8 @@ Find the [section primitives](shared/ui/CATALOG.md#sections) in `shared/ui/src/s
 
 Use `@mydevstudio/ui/section` for the shared frame. It accepts a background, header, cover, content and footer. Keep screen-specific headings, item counts and calls to action in the consumer.
 
+The [Engineer portfolio](packages/pageforge/src/editor/portfolio/EngineerPage.tsx) accepts `heroVariant="plain"` for a transparent, borderless introduction or `heroVariant="framed"` for a tinted panel with a border. The featured layout defaults to plain unless a background image or video needs the framed panel for contrast. Both variants keep the Selected work cards.
+
 #### Homepage and reusable controls
 
 The [homepage](apps/my-dev-studio/src/features/platform/home/HomePage.tsx) introduces the product, shows websites and Studio, then lets visitors try a theme and browse the library before the FAQ and final action. Preview changes stay inside the preview. The app supplies localized copy, examples, routes and sign-in state.
@@ -1194,7 +1196,7 @@ Use the [Design Director mode guide](.agents/skills/design-director/SKILL.md#cho
 
 ### Figma UI handoff
 
-For published changes start with [release comparison](.agents/skills/design-director/workflows/figma.md#published-releases) and [`pnpm figma:diff`](shared/dev-tools/README.md#figma-release-comparison). Confirm both version IDs and scope. Even an empty master diff requires separate variable evidence for that pair. Mark missing release evidence **Not verified**.
+For published changes start with [release comparison](.agents/skills/design-director/workflows/figma.md#published-releases) and [`pnpm figma:diff`](shared/devtools/README.md#figma-release-comparison). Confirm both version IDs and scope. Even an empty master diff requires separate variable evidence for that pair. Mark missing release evidence **Not verified**.
 
 Use [design and code review](.agents/skills/design-director/workflows/design-code-review.md) to separate shared token changes from component differences. Report where code is better and where behavior or structure diverges substantially. Both may apply. The [archived MyDevStudio theme sync](.agents/archive/2026-12-20-mydevstudio-ui-publish-sync.md) covered shared theme definitions, tokens and focused tests. Its approved follow-up retained the searchable picker, one System and Page default reset, the readable Footer and the selected card's border and badge.
 
@@ -1334,7 +1336,7 @@ pnpm verify:affected
 pnpm --filter storybook-app build-storybook:ui
 ```
 
-`pnpm check:ui-effects` compares components against a [fixed baseline](shared/dev-tools/mydevstudio/configs/ui-effects/component-baseline.json). Investigate flags against the owning surface before changing styles.
+`pnpm check:ui-effects` compares components against a [fixed baseline](shared/devtools/mydevstudio/configs/ui-effects/component-baseline.json). Investigate flags against the owning surface before changing styles.
 
 For the Storybook CLI, run `npx storybook tools test run <story-files>` from `apps/storybook-app`. Include focused states and `AllVariants`. Investigate [effect snapshot flags](shared/ui/tools/design-library.md#refresh-the-effects-audit-for-this-page) against the actual owner. For mapping changes follow [Code Connect QA](shared/ui/docs/storybook.md#code-connect-migration). Record local parsing, variant mappings, remote associations, Storybook links and Dev Mode separately. Never infer publication from a local check.
 

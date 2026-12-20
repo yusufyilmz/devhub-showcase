@@ -49,6 +49,7 @@ export function EngineerPage({
   referrals = [],
   extras = false,
   featured = false,
+  heroVariant,
   chat,
 }: {
   arrange?: ArrangePortfolioSections;
@@ -60,6 +61,7 @@ export function EngineerPage({
   referrals?: ComponentProps<typeof ReferralSection>["referrals"];
   extras?: boolean;
   featured?: boolean;
+  heroVariant?: ComponentProps<typeof SummarySection>["variant"];
   chat?: ReactNode;
 }) {
   const { experiences, projects, skills, educations } = resources;
@@ -112,7 +114,7 @@ export function EngineerPage({
           labels={{ pause: text.pauseBackground, play: text.playBackground }}
           media={profile.hero}
         >
-          <SummarySection featured={featured} profile={profile} />
+          <SummarySection featured={featured} profile={profile} variant={heroVariant} />
         </HeroSurface>
         <div className="portfolio-inner">
           <RegisteredSections

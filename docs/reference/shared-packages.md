@@ -4,7 +4,7 @@ Use this guide to connect packages to a MyDevStudio app. To install UI on its ow
 
 | Package | Responsibility | Must not depend on |
 | --- | --- | --- |
-| [`@mydevstudio/dev-tools`](../../shared/dev-tools/README.md#shared-presets) | Development commands and TypeScript, Biome, tsdown and check presets | Other workspace packages and project data |
+| [`@mydevstudio/devtools`](../../shared/devtools/README.md#shared-presets) | Development commands and TypeScript, Biome, tsdown and check presets | Other workspace packages and project data |
 | [`@mydevstudio/services`](../../shared/services/README.md) | Supabase auth, billing, Redis caching, fixed-window rate limits, notifications and Web Push | Private workspaces, repositories, UI, app routes |
 | `@mydevstudio/ui` | Controls, cards, editors, section primitives, design tokens and foundation CSS | Other workspace packages, authentication, data access, app routes |
 | `@internal/types` | Saved document schemas and appearance choices | Application routes or React components |
@@ -72,7 +72,7 @@ MyDevStudio uses the Tailwind PostCSS integration. Storybook uses [the Vite inte
 
 ### Synchronize persisted choices
 
-After changing a source in [the UI model list in `uiModels.files`](../../repo-cli.json), run `pnpm exec dev-tools sync-ui-models`. Add `--dry-run` to preview changes or `--check` to fail on stale copies without writing. After palette changes run `pnpm --filter @mydevstudio/ui generate:portfolio-tokens` too. A CLI test checks the packaged copies against their sources.
+After changing a source in [the UI model list in `uiModels.files`](../../repo-cli.json), run `pnpm exec devtools sync-ui-models`. Add `--dry-run` to preview changes or `--check` to fail on stale copies without writing. After palette changes run `pnpm --filter @mydevstudio/ui generate:portfolio-tokens` too. A CLI test checks the packaged copies against their sources.
 
 ### Validate the integration
 

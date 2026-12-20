@@ -3,6 +3,6 @@
     "types": ["node"]
   },
   "exclude": ["node_modules", "dist"],
-  "extends": "@mydevstudio/dev-tools/typescript/react-library.json",
+  "extends": "@mydevstudio/devtools/typescript/react-library.json",
   "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

@@ -118,6 +118,9 @@
   width: calc(100% - clamp(2rem, 7cqi, 5rem));
   min-width: 0;
   padding: clamp(1.25rem, 4cqi, 3.5rem);
+}
+
+.portfolio-hero .hero-frame[data-variant="framed"] {
   background: color-mix(in srgb, var(--card) 90%, transparent);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);

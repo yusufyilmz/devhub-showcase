@@ -67,7 +67,7 @@
 - [Editor panels and revision loading](#ui-editors-review-checks)
 - [Application environment modules — manual testing](#environment-modules)
 - [Server-rendered fictional portfolios and images](#examples)
-- [Featured engineer portfolio](#featured-portfolio)
+- [Featured engineer portfolio and hero variants](#featured-portfolio)
 - [Fitness assistant](#fitness-assistants)
 - [Fitness login and saved workspace compatibility](#fitness-login)
 - [Fitness shared controls and notifications](#fitness-shared-ui)
@@ -137,7 +137,7 @@
 - [Actions selection and CTA](#actions-selection-and-cta)
 - [Shared environment validation](#shared-environment)
 - [Shared public footer and saved portfolio links](#shared-footer)
-- [CLI safety, npm version checks and workspace cleanup](#shared-tooling)
+- [CLI safety, Changesets releases and workspace cleanup](#shared-tooling)
 - [Shared UI review inventory](#shared-ui-inventory)
 - [Banner tones, status labels and avatar fallback](#ui-feedback-review-checks)
 - [Socials threads, composer and notification preferences](#ui-socials-review-checks)
@@ -178,7 +178,7 @@ Route structure: [App route colocation](#route-colocation).
 
 See [workspace catalog generation and lookup](#catalog-generation) for local checks.
 
-Workspace tooling includes [CLI safety, npm version checks and workspace cleanup](#shared-tooling), [Generated agent instructions](#agent-instructions), [Skill validation](#skill-validation), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
+Workspace tooling includes [CLI safety, Changesets releases and workspace cleanup](#shared-tooling), [Generated agent instructions](#agent-instructions), [Skill validation](#skill-validation), [Repository lookup](#repository-lookup) and [Repository verification commands and CI](#repository-verification).
 
 Storybook tooling: [Storybook title rewriting](#storybook-title-rewriting).
 
@@ -229,7 +229,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | Shared button variants, loading state and navigation presets | Storybook fixtures for native buttons, links and named actions | [Open guide](#shared-buttons) |
 | Studio editor header, section hierarchy and footer | Implemented; verify at desktop and phone widths | [Open guide](#editor-presentation) |
 | Shared public footer and portfolio editing | Homepage, portfolios and PageForge | [Open guide](#shared-footer) |
-| Engineer portfolio and featured introduction | Section spacing, language cards, résumé preview, experience folders, and the featured hero | [Open guide](#featured-portfolio) |
+| Engineer portfolio and featured introduction | Section spacing, language cards, résumé preview, experience folders, and plain and framed heroes | [Open guide](#featured-portfolio) |
 | Assistant companions | 60 px Studio launcher, saved sizes, guest guidance, account activity and reviewed edits to saved designs | [Open guide](#agent-companion) |
 | Portfolio referral reviews | Owner-only moderation under the original portfolio username | [Guide](#portfolio-reviews) |
 | Companion feature guides | Timed contextual tips, feature catalogs, and private completion progress | [Guide](#companion-feature-guide) |
@@ -821,7 +821,7 @@ Return to the [manual testing index](#index).
 
 **Workspace catalogs and lookup**
 
-The [shared template](../../shared/dev-tools/catalog/templates/template.hbs) gives each workspace a scoped lookup command, a link to its manifest and any guidance from `catalog.guide.md`. The generator validates workspace dependency references. Lookup reads symbols directly from source.
+The [shared template](../../shared/devtools/catalog/templates/template.hbs) gives each workspace a scoped lookup command, a link to its manifest and any guidance from `catalog.guide.md`. The generator validates workspace dependency references. Lookup reads symbols directly from source.
 
 Use the Node version from [`.nvmrc`](../../.nvmrc), the pinned pnpm version and installed dependencies. Run commands from the repository root. The URL identifies the repository because these local checks have no HTTP route.
 
@@ -830,10 +830,10 @@ Use the Node version from [`.nvmrc`](../../.nvmrc), the pinned pnpm version and 
 | 1 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm generate:catalogs` twice, then `pnpm check:catalogs`. | The second run writes nothing and check mode passes. | Passed locally for all 14 workspaces. |
 | 2 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm generate:catalogs --package=@mydevstudio/ui` and `pnpm check:catalogs --package=@mydevstudio/ui`. Open the [UI catalog](../../shared/ui/CATALOG.md). | The component index retains descriptions and links. The lookup command and manifest link replace the export, script and dependency tables. | Passed locally. |
 | 3 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | In a disposable workspace, change a guide and run `pnpm check:catalogs --root=<fixture> --package=<name>`. Run the regeneration command it prints and check again. | Check mode reports the stale catalog without writing it. Regeneration clears the error. | Passed locally in a disposable package. |
-| 4 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm --filter @mydevstudio/dev-tools exec vitest run catalog lookup checks/check-catalogs.test.ts cli-client.test.ts`. | Fixtures verify guide migration, read-only checks, validation, registry markers, symbol discovery and coverage hints. An export-only edit changes lookup results without making the catalog stale. | Passed locally in automated fixtures. |
+| 4 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm --filter @mydevstudio/devtools exec vitest run catalog lookup checks/check-catalogs.test.ts cli-client.test.ts`. | Fixtures verify guide migration, read-only checks, validation, registry markers, symbol discovery and coverage hints. An export-only edit changes lookup results without making the catalog stale. | Passed locally in automated fixtures. |
 | 5 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm --silent lookup Button --package @mydevstudio/ui --limit 2`. Repeat with `ButtonProps`. | Both resolve to `@mydevstudio/ui/button`. The component has a catalog reference. A type needs no individual catalog entry. | Passed locally. Lookup returned the UI catalog for `Button` and no catalog warning for `ButtonProps`. |
 
-See [CLI usage](../../shared/dev-tools/README.md#generate-catalogs-for-every-workspace-package) for package selection and registry configuration.
+See [CLI usage](../../shared/devtools/README.md#generate-catalogs-for-every-workspace-package) for package selection and registry configuration.
 
 ### Automated evidence
 
@@ -939,9 +939,9 @@ Append to the existing ChatGPT `Birleşik Kariyer ve İş Fırsatları` task ins
 
 ## figma-release-comparison
 
-Run the [read-only comparison](../../shared/dev-tools/README.md#figma-release-comparison) from the repository root with the pinned toolchain and dependencies. Only online checks require a Figma token in the shell. Use `file_content:read` for pinned versions and add `file_versions:read` for history.
+Run the [read-only comparison](../../shared/devtools/README.md#figma-release-comparison) from the repository root with the pinned toolchain and dependencies. Only online checks require a Figma token in the shell. Use `file_content:read` for pinned versions and add `file_versions:read` for history.
 
-1. In the [repository](https://github.com/yusufyilmz/mydevstudio) at `/yusufyilmz/mydevstudio`, run `pnpm --filter @mydevstudio/dev-tools exec vitest run figma/`. Expect the CLI to read a standalone client's design URL and family CSV, map Button to its source, ignore canvas moves and reject partial snapshots. The Code Connect tests use a stub. **Result** — **Not run** after the CLI refactor.
+1. In the [repository](https://github.com/yusufyilmz/mydevstudio) at `/yusufyilmz/mydevstudio`, run `pnpm --filter @mydevstudio/devtools exec vitest run figma/`. Expect the CLI to read a standalone client's design URL and family CSV, map Button to its source, ignore canvas moves and reject partial snapshots. The Code Connect tests use a stub. **Result** — **Not run** after the CLI refactor.
 2. In [MyDevStudio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio) at `/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio`, open **Show version history**. Run `pnpm figma:diff` and compare the reported version IDs with the newest two **Components published** links. Expect a scoped list of changed masters with no writes. **Result** — The CLI reported a network error and exited 1 without a partial report. Live history selection **Not run**.
 3. For [Button](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=118-1103) at `/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=118-1103`, run `pnpm figma:diff --from 2434742555191128593 --to 2434856679970465643 --node 118:1103`. Expect only the selected family, with zero changes if identical. **Result** — Blocked locally by network access to the Figma API. Live comparison **Not run**.
 
@@ -1146,7 +1146,7 @@ Return to the [manual testing index](#index).
 
 CV imports and PDF rendering live in `packages/assistant/src/cv`. The portfolio settings editor lives in `packages/pageforge/src/editor/portfolio/cv-settings-editor`. DevHub owns the CV generator and its integration tests.
 
-Run `pnpm --filter @internal/assistant typecheck`, `pnpm check:exports` and `pnpm exec vitest run --project @internal/assistant --project my-dev-studio --project @mydevstudio/dev-tools packages/assistant/src/cv apps/my-dev-studio/src/app/cv.pdf/route.test.ts shared/dev-tools/mydevstudio/generators/cv.test.ts`. Check the rendered PDF and editor interactions separately in the matching preview.
+Run `pnpm --filter @internal/assistant typecheck`, `pnpm check:exports` and `pnpm exec vitest run --project @internal/assistant --project my-dev-studio --project @mydevstudio/devtools packages/assistant/src/cv apps/my-dev-studio/src/app/cv.pdf/route.test.ts shared/devtools/mydevstudio/generators/cv.test.ts`. Check the rendered PDF and editor interactions separately in the matching preview.
 
 ---
 
@@ -1445,6 +1445,8 @@ Return to the [manual testing index](#index).
 | 2 | [CV PDF](http://localhost:3100/yusufyilmz/cv.pdf) | `/yusufyilmz/cv.pdf` | Open Download CV from the hero. | The linked route serves the published PDF. | Passed in the local fixture. The hero linked the CV and the route returned HTTP 200 with application/pdf. |
 | 3 | [Featured Storybook page](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-porfolio-engineer-engineer-page--spotlight) | `/?path=/story/apps-my-dev-studio-views-porfolio-engineer-engineer-page--spotlight` | Compare light and dark. Enable reduced motion and refresh. | The wash follows the palette. Reduced motion displays the full backdrop immediately. | Passed in the light and dark Storybook previews. The local main portfolio backdrop had no animation with reduced motion. |
 | 4 | [Standard Storybook page](http://127.0.0.1:6006/?path=/story/apps-my-dev-studio-views-porfolio-engineer-engineer-page--published) | `/?path=/story/apps-my-dev-studio-views-porfolio-engineer-engineer-page--published` | Compare the standard Engineer preview. | The standard Engineer layout uses its existing hero. | Passed in Storybook. The existing orbit was present and the featured work panel was absent. |
+| 5 | [Plain hero](http://127.0.0.1:6006/?path=/story/pageforge-portfolio-layouts--engineer) | `/?path=/story/pageforge-portfolio-layouts--engineer` | Scroll to the top and inspect the introduction at desktop and phone widths. | The backdrop shows through the introduction with no outer border. Selected work retains its own border. | Passed in Chromium at 1100px in dark mode and 390px in light mode. |
+| 6 | [Framed hero](http://127.0.0.1:6006/?path=/story/pageforge-portfolio-layouts--engineer-framed) | `/?path=/story/pageforge-portfolio-layouts--engineer-framed` | Compare the same introduction at both widths. | A tinted panel with a rounded border surrounds the introduction and Selected work. | Passed in Chromium at 1100px in dark mode and 390px in light mode. |
 
 On the main portfolio, also check that the intro and hero buttons have readable letter spacing and that the decorative backdrop stays behind the content at both viewport widths.
 
@@ -3077,12 +3079,12 @@ Run from the [repository](https://github.com/yusufyilmz/mydevstudio) root with t
 
 | Step | Repository path | Action | Expected result | Actual evidence |
 | --- | --- | --- | --- | --- |
-| 1 | [Checker](https://github.com/yusufyilmz/mydevstudio/tree/main/shared/dev-tools/checks) · `shared/dev-tools/checks/check-skills.ts` | Run `pnpm check:skills` and `pnpm checks skills` separately. | Each invokes one validation task and one authoring test task. | Passed locally. Each ran both tasks once, validating 21 skills and passing nine authoring tests. |
+| 1 | [Checker](https://github.com/yusufyilmz/mydevstudio/tree/main/shared/devtools/checks) · `shared/devtools/checks/check-skills.ts` | Run `pnpm check:skills` and `pnpm checks skills` separately. | Each invokes one validation task and one authoring test task. | Passed locally. Each ran both tasks once, validating 21 skills and passing nine authoring tests. |
 | 2 | [Scripts](https://github.com/yusufyilmz/mydevstudio/blob/main/package.json) · `package.json` | Run `pnpm --silent report:skills` twice on an unchanged tree. | Both outputs are identical JSON with counts, findings and token estimates. | Passed locally. Both outputs matched byte for byte with 57 files, 7,036 entry tokens and no findings. |
-| 3 | [Fixtures](https://github.com/yusufyilmz/mydevstudio/tree/main/shared/dev-tools/checks) · `shared/dev-tools/checks/check-skills.ts` | Run `pnpm --filter @mydevstudio/dev-tools test checks/check-skills skills/`. | Invalid entries fail. Preview and a second fix leave files unchanged. Dollar signs, comments, body and CRLF survive. | Passed locally in disposable fixtures. |
-| 4 | [Change selection](https://github.com/yusufyilmz/mydevstudio/blob/main/shared/dev-tools/skills/changes.ts) · `shared/dev-tools/skills/changes.ts` | Run `pnpm --filter @mydevstudio/dev-tools test skills/changes`. | Invalid staged content and lost targets fail even with unrelated edits. A valid index passes with invalid unstaged content. | Passed locally in temporary Git repositories. |
+| 3 | [Fixtures](https://github.com/yusufyilmz/mydevstudio/tree/main/shared/devtools/checks) · `shared/devtools/checks/check-skills.ts` | Run `pnpm --filter @mydevstudio/devtools test checks/check-skills skills/`. | Invalid entries fail. Preview and a second fix leave files unchanged. Dollar signs, comments, body and CRLF survive. | Passed locally in disposable fixtures. |
+| 4 | [Change selection](https://github.com/yusufyilmz/mydevstudio/blob/main/shared/devtools/skills/changes.ts) · `shared/devtools/skills/changes.ts` | Run `pnpm --filter @mydevstudio/devtools test skills/changes`. | Invalid staged content and lost targets fail even with unrelated edits. A valid index passes with invalid unstaged content. | Passed locally in temporary Git repositories. |
 
-See the [CLI guide](../../shared/dev-tools/README.md#skills-and-checks) and [manual testing index](#index).
+See the [CLI guide](../../shared/devtools/README.md#skills-and-checks) and [manual testing index](#index).
 
 ---
 
@@ -3092,11 +3094,11 @@ Run from the [repository](https://github.com/yusufyilmz/mydevstudio) root with N
 
 | Step | Action | Expected result | Actual result |
 | --- | --- | --- | --- |
-| 1 | Run `pnpm --silent generate:agents-md --dry-run` and compare the preview with the [template](../../shared/dev-tools/agents/templates/template.hbs) and [rules](../../.agents/rules.yaml). | The ten sections show a nested workspace tree, task-based skill choices, conventions, PR guidance and package README links. No file changes. | Passed locally. |
+| 1 | Run `pnpm --silent generate:agents-md --dry-run` and compare the preview with the [template](../../shared/devtools/agents/templates/template.hbs) and [rules](../../.agents/rules.yaml). | The ten sections show a nested workspace tree, task-based skill choices, conventions, PR guidance and package README links. No file changes. | Passed locally. |
 | 2 | Run `pnpm generate:agents-md` twice, then `pnpm check:agents`. | The second run leaves the guide unchanged. The check passes and the Turbo and Storybook rules remain intact. | Passed locally. |
-| 3 | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/agents/cli.test.ts`. | Fixtures detect stale output, protect existing instructions and cover npm and pnpm projects. | Passed in [CLI tests](../../shared/dev-tools/agents/cli.test.ts). |
+| 3 | Run `pnpm exec vitest run --project @mydevstudio/devtools shared/devtools/agents/cli.test.ts`. | Fixtures detect stale output, protect existing instructions and cover npm and pnpm projects. | Passed in [CLI tests](../../shared/devtools/agents/cli.test.ts). |
 
-See [generator usage](../../shared/dev-tools/README.md#agent-instructions) and the [manual testing index](#index).
+See [generator usage](../../shared/devtools/README.md#agent-instructions) and the [manual testing index](#index).
 
 ---
 
@@ -3108,9 +3110,9 @@ Run these local checks from the [repository](https://github.com/yusufyilmz/mydev
 | --- | --- | --- | --- |
 | 1 | Run `pnpm --silent lookup Button`. | One JSON document has counts for all seven sources, source locations and matching exports. | Passed locally. |
 | 2 | Pass a result ID as the next query. Repeat the original query with `--limit 1` and then its `--cursor`. | A full record and distinct pages are available through the same command. | Passed in CLI fixtures. |
-| 3 | Run `pnpm --filter @mydevstudio/dev-tools test:lookup`. | Fixture repositories cover missing sources, nested workspaces, symlinks, invalid queries and output budgets. | Passed locally in [CLI tests](../../shared/dev-tools/lookup/repository.test.ts). |
+| 3 | Run `pnpm --filter @mydevstudio/devtools test:lookup`. | Fixture repositories cover missing sources, nested workspaces, symlinks, invalid queries and output budgets. | Passed locally in [CLI tests](../../shared/devtools/lookup/repository.test.ts). |
 
-See [lookup usage](../../shared/dev-tools/README.md#token-bounded-repository-lookup) and the [manual testing index](#index).
+See [lookup usage](../../shared/devtools/README.md#token-bounded-repository-lookup) and the [manual testing index](#index).
 
 ---
 
@@ -3122,7 +3124,7 @@ See [lookup usage](../../shared/dev-tools/README.md#token-bounded-repository-loo
 
 **Prerequisites:** Use a disposable checkout/worktree of the commit under review with no unrelated edits. Run commands from the repository root using Node from `.nvmrc` (currently v26.13.1), pnpm from `package.json` (currently 12.26.0), and `pnpm install --frozen-lockfile`. Have the comparison base available locally for affected selection, Gitleaks on PATH, registry/network access for vulnerability checks and the documented non-production build environment. Install actionlint for workflow validation. Use GitHub Actions access to a disposable PR or the matching recorded run; never merge, dispatch a main-branch deployment or use production secrets for this checklist. Local CLI steps need no app HTTP route or test account; GitHub URLs and paths identify the source or workflow under review. Substitute the current PR number when checking a different branch.
 
-**Command groups.** From the root, run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` and `pnpm check:health --list`. Match their tasks to [turbo.json](../../turbo.json). Only `verify:full` should show all workspace tests, both builds and the five maintenance checks. Run `pnpm exec dev-tools --help` and `pnpm exec dev-tools check-unused --help` to inspect categories and filters. Check that `--docs` searches for unlinked guides and `--files` reports unused source files. These previews must leave source files and the Git index unchanged.
+**Command groups.** From the root, run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` and `pnpm check:health --list`. Match their tasks to [turbo.json](../../turbo.json). Only `verify:full` should show all workspace tests, both builds and the five maintenance checks. Run `pnpm exec devtools --help` and `pnpm exec devtools check-unused --help` to inspect categories and filters. Check that `--docs` searches for unlinked guides and `--files` reports unused source files. These previews must leave source files and the Git index unchanged.
 
 **PR preparation.** Use a disposable checkout with the toolchain above. These checks do not publish a PR.
 
@@ -3131,8 +3133,8 @@ See [lookup usage](../../shared/dev-tools/README.md#token-bounded-repository-loo
 | 1 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Add an unformatted TypeScript file, append a test marker to a generated catalog and run `pnpm pr:prepare` twice. Compare `git diff --cached` before and after. | Biome formats the file, the generator restores the catalog and the second run writes nothing. The index is unchanged. | Local fixture passed. One file formatted and one catalog refreshed. All 27 catalogs passed again on retry. |
 | 2 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Leave edits uncommitted and run `pnpm pr:prepare --require-clean`. | Preparation exits nonzero before verification or push and asks for a review and commit. | Local fixture passed with exit code 1. |
 | 3 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | With staged work and unrelated unstaged edits, run `pnpm precommit`. Inspect the staged diff and local edits. | Only staged files receive lint-staged fixes. The catalog check reads an isolated index snapshot. | Partial coverage. Snapshot check passed for 27 catalogs with unstaged edits and no staged files. Mixed staging remains **Not run**. |
-| 4 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | In a disposable clone with its own bare remote, set `pr.base` to `origin/release` and `pr.verify` to a short script in `repo-cli.json`. Stage a package file and run `pnpm pr:commit-push`. | `precommit` runs first, then the configured script. The commit is named after the package and the branch is pushed to the disposable remote. | **Not run** by hand. [Fixture tests](../../shared/dev-tools/pr/cli.test.ts) with stubbed Git and pnpm passed on 20 December 2026. |
-| 5 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm exec dev-tools prepush test typecheck --base main --dry-run`. Repeat with a misspelled script name. | The preview lists `test:affected` and `typecheck:affected` without running them. The misspelled name is reported and nothing runs. | Passed locally on 20 December 2026. |
+| 4 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | In a disposable clone with its own bare remote, set `pr.base` to `origin/release` and `pr.verify` to a short script in `repo-cli.json`. Stage a package file and run `pnpm pr:commit-push`. | `precommit` runs first, then the configured script. The commit is named after the package and the branch is pushed to the disposable remote. | **Not run** by hand. [Fixture tests](../../shared/devtools/pr/cli.test.ts) with stubbed Git and pnpm passed on 20 December 2026. |
+| 5 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm exec devtools prepush test typecheck --base main --dry-run`. Repeat with a misspelled script name. | The preview lists `test:affected` and `typecheck:affected` without running them. The misspelled name is reported and nothing runs. | Passed locally on 20 December 2026. |
 
 **Manual result:** **Not run**. Record the branch and exact commit, local toolchain or Actions run URL, tester/date, prerequisite availability, command exit codes and safe log evidence. Follow the [shared result rules](#before-you-start); record failures and blockers rather than marking unexecuted checks as passed. Browser, database, deployment and provider evidence remain separate.
 
@@ -3140,7 +3142,7 @@ See [lookup usage](../../shared/dev-tools/README.md#token-bounded-repository-loo
 | --- | --- | --- | --- | --- | --- |
 | 1 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | In a disposable checkout of the reviewed commit, run `pnpm check:quick` and then `pnpm check`. Compare `git status --short` before and after. | Quick checks run Biome, complexity and exports in parallel. The staged command uses the Git index and checks staged secrets. Use `pnpm check:project` for static checks and typechecking. Both commands report formatting issues without writing fixes. | **Not run** |
 | 2 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm verify` and `pnpm verify:affected` after an uncommitted edit to an existing shared workspace source file in the disposable checkout. Inspect the selected Turbo tasks and repeat with a newly added workspace. Restore the fixture edits afterward. | The default runs static and security checks. The shortcut runs quick checks. Both typecheck the root, then typecheck and test affected workspaces and dependents. Neither runs builds. If local or new files are omitted, record the selection as a failure and use full verification. | **Not run** |
-| 3 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/checks/check-verify.test.ts`. | Both modes preview their tasks, forward failures and stop at the first failed stage. The command starts from the beginning on retry, accepts `--fresh` and rejects unknown options. | Passed in a local fixture. |
+| 3 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm exec vitest run --project @mydevstudio/devtools shared/devtools/checks/check-verify.test.ts`. | Both modes preview their tasks, forward failures and stop at the first failed stage. The command starts from the beginning on retry, accepts `--fresh` and rejects unknown options. | Passed in a local fixture. |
 | 4 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | With a passing static baseline in the disposable checkout, temporarily add a failing assertion (`expect(1).toBe(2)`) inside an existing unit test. Run `pnpm verify:full`. Remove only the fixture assertion and rerun `pnpm verify:full`. | The first run stops at the failed test step with a nonzero exit and does not run later builds. The retry starts at step 1. Turbo may reuse valid cached tasks. | **Not run** |
 | 5 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm check:skills` in a terminal and `pnpm verify --fresh` with output redirected. Record the task view, phase names and exit status. Use `pnpm build:verify --dry=json` to inspect build dependencies. | The terminal shows Turbo's interactive task view. Redirected output streams logs. The legacy flag is accepted. Static checks, the dependency audit and the staged scan run in parallel. Verification ends after affected tests. The separate build preview shows both builds with shared prerequisites scheduled once. | **Local:** The interactive view listed both skill checks. The latest `pnpm verify` stopped at formatting issues in five UI and CLI files. The separate MyDevStudio run passed all 353 tests. |
 | 6 | [PR changes](https://github.com/yusufyilmz/mydevstudio/pull/235/files) | `/yusufyilmz/mydevstudio/pull/235/files` | Run `pnpm check:ci`, `pnpm check:secrets` and `pnpm check:strict`. Inspect the security and lint output. Do not stage real secrets. | `check:ci` runs full static checks and the high-severity dependency audit. `check:secrets` scans staged changes using Gitleaks. `check:strict` retains the separate warning-as-error Biome and Markdown lint contract. Nonzero exits remain visible. | **Not run** |
@@ -3158,7 +3160,7 @@ See [lookup usage](../../shared/dev-tools/README.md#token-bounded-repository-loo
 ### Related evidence and detail
 
 - [Command definitions](../../package.json) and [standard checks](../testing.md#standard-checks).
-- [Verification runner](../../shared/dev-tools/checks/check-verify.ts), [Turbo task graph](../../turbo.json) and [regression tests](../../shared/dev-tools/checks/check-verify.test.ts).
+- [Verification runner](../../shared/devtools/checks/check-verify.ts), [Turbo task graph](../../turbo.json) and [regression tests](../../shared/devtools/checks/check-verify.test.ts).
 - [CI / CD](../../.github/workflows/ci.yml), [PR health and quality](../../.github/workflows/pr-health.yml) and [deployment policy](../deployments.md).
 - [Testing and verification](../testing.md) and [catalog generation](#catalog-generation).
 
@@ -3454,13 +3456,13 @@ Return to the [manual testing index](#index).
 
 ## shared-tooling
 
-**CLI safety, npm version checks and workspace cleanup**
+**CLI safety, Changesets releases and workspace cleanup**
 
-This section covers the [development commands](../../shared/dev-tools/README.md) and [shared test tools](../../packages/test/README.md), including cleanup of generated files.
+This section covers the [development commands](../../shared/devtools/README.md) and [shared test tools](../../packages/test/README.md), including cleanup of generated files.
 
 ### Prerequisites
 
-Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run commands at the repository root. Feature-specific tests remain colocated; shared fixtures and mocks live in `packages/test`. No account or service credentials are needed for tooling checks.
+Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run commands at the repository root. Feature-specific tests remain colocated; shared fixtures and mocks live in `packages/test`. Local checks need no account credentials. For release checks, use a disposable checkout with current Git history. Hosted runs require the [GitHub and npm setup](../deployments.md#before-an-automated-release).
 
 ### Steps
 
@@ -3473,14 +3475,15 @@ Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run 
 | 5 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/` (local CLI) | After a build and test run, add `--dry-run` to `pnpm clean`, `pnpm clean:artifacts`, `pnpm clean:cache` and `pnpm clean:all`. | Each lists only its own paths: builds, test output, caches, then all three. Nothing is deleted. | Previews on a checkout without a fresh build listed 2, 0, 25 and 27 paths. After a build: Not run |
 | 6 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/` (local CLI) | In a disposable checkout, stop dev servers and run `pnpm clean:all` twice. | The first run removes the listed artifacts and the second finds none. Dependencies, settings and screenshot baselines remain. | Passed in a temporary test fixture. Manual checkout cleanup not run. |
 | 7 | [Package workflow](../../.github/workflows/publish.yml) | Local CLI | Run `pnpm test:publish` with a populated store or registry access. | All three archives pass checksum and consumer checks. CLI commands and presets work. Services expose portable HTTP helpers and optional providers. UI component and CSS imports resolve. | Passed offline for [all three candidates](../evidence/2026-12-20-shared-dev-tools-security.md#release-rehearsal). |
-| 8 | [CI reports](../../shared/dev-tools/README.md#ci-reports) | Local CLI | From a directory with Playwright results and PNG baselines, run `pnpm exec dev-tools ci playwright-summary "Browser" results.json` and `pnpm exec dev-tools ci visual-report results.json screenshots/`. Open `visual-report.html`. | The Markdown counts match the JSON. The HTML embeds the baselines and any differences. | Not run |
-| 9 | [Link diagnostics](../../shared/dev-tools/links/check.test.ts) | Local CLI | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/links/check.test.ts`. | Mocked failures identify the file, line and host without printing private URL values or provider errors. | Passed locally |
-| 10 | [Worktree scans](../../shared/dev-tools/shared/secret-scan.test.ts) | Local CLI | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/shared/secret-scan.test.ts`. | An unreadable path gives exit code 2, the scan continues and no clean result is reported. | Passed locally |
-| 11 | [Release check](https://github.com/yusufyilmz/mydevstudio/pull/270/files) | `/yusufyilmz/mydevstudio/pull/270/files` | On the PR branch with current Git history, run `node shared/dev-tools/pack/release.mjs --check-version "$(git rev-parse origin/main)"`. | Adding the manifest prints `publish=false`. Only a higher stable version prints `publish=true`. No package is uploaded. | The local check printed `publish=false` against `9912e7a1`. A temporary Git fixture confirmed that `0.1.9` to `0.1.10` prints `publish=true`. |
-| 12 | [Package workflow runs](https://github.com/yusufyilmz/mydevstudio/actions/workflows/publish.yml) | `/yusufyilmz/mydevstudio/actions/workflows/publish.yml` | Inspect the PR run and the first push adding the manifest on `main`. | Both runs validate archives and skip artifact upload and the publish job. | **Not run** |
-| 13 | [Package workflow runs](https://github.com/yusufyilmz/mydevstudio/actions/workflows/publish.yml) | `/yusufyilmz/mydevstudio/actions/workflows/publish.yml` | After the next approved version increase on `main`, follow the [release procedure](../deployments.md#npm-package-checks) and compare npm integrity with the validated archives. | All three packages have the intended version and matching checksums. | **Not run** |
+| 8 | [CI reports](../../shared/devtools/README.md#ci-reports) | Local CLI | From a directory with Playwright results and PNG baselines, run `pnpm exec devtools ci playwright-summary "Browser" results.json` and `pnpm exec devtools ci visual-report results.json screenshots/`. Open `visual-report.html`. | The Markdown counts match the JSON. The HTML embeds the baselines and any differences. | Not run |
+| 9 | [Link diagnostics](../../shared/devtools/links/check.test.ts) | Local CLI | Run `pnpm exec vitest run --project @mydevstudio/devtools shared/devtools/links/check.test.ts`. | Mocked failures identify the file, line and host without printing private URL values or provider errors. | Passed locally |
+| 10 | [Worktree scans](../../shared/devtools/shared/secret-scan.test.ts) | Local CLI | Run `pnpm exec vitest run --project @mydevstudio/devtools shared/devtools/shared/secret-scan.test.ts`. | An unreadable path gives exit code 2, the scan continues and no clean result is reported. | Passed locally |
+| 11 | [Changesets configuration](../../.changeset/config.json) | Local CLI | In the disposable checkout, run `pnpm changeset`, choose a UI patch, write a note and run `pnpm changeset:status`. | The preview includes UI and any earlier pending notes. Apps and internal libraries stay out of the release. | CLI preview passed for devtools. Interactive entry **Not run**. |
+| 12 | [Release workflow](../../.github/workflows/publish.yml) | Local CLI | From a disposable branch with a pending note on `origin/main`, run `pnpm changeset:version`, then `node shared/devtools/pack/release.mjs --check-version "$(git rev-parse origin/main)"`. | The note becomes a changelog entry. Only the named private package gets a higher version and appears after `releases=`. A version edit without a consumed note returns an empty list. | Passed in a [UI patch fixture](../../shared/devtools/mydevstudio/ci/workflows.test.ts) and a devtools release rehearsal. |
+| 13 | [Release PRs](https://github.com/yusufyilmz/mydevstudio/pulls) | `/yusufyilmz/mydevstudio/pulls` | Merge an approved feature PR containing a changeset. Inspect the release PR. | The bot opens or updates one PR with the expected versions and changelogs. The feature merge publishes nothing. | **Not run** |
+| 14 | [Package workflow runs](https://github.com/yusufyilmz/mydevstudio/actions/workflows/publish.yml) | `/yusufyilmz/mydevstudio/actions/workflows/publish.yml` | After an approved release PR merges, compare selected npm versions and integrity with the validated archives. If a partial upload failed, rerun the failed job with the same artifacts. | Only selected packages publish. A retry skips identical versions and stops on conflicting bytes. PRs and forks have no publishing access. | Local registry fixtures passed. Hosted publication and retry **Not run**. |
 
-Package and component generators use `shared/dev-tools/generators/config.ts`. CV generation uses `shared/dev-tools/mydevstudio/generators/cv.ts`. Library configs import `@mydevstudio/dev-tools/tsdown` and extend [shared TypeScript presets](../../shared/dev-tools/README.md#shared-presets). Import shared fixtures from `@internal/test/fixtures/*`. These tooling changes do not change owner, other-user or signed-out access policy; login-specific checks remain in the [local development guide](#local-development).
+Package and component generators use `shared/devtools/generators/config.ts`. CV generation uses `shared/devtools/mydevstudio/generators/cv.ts`. Library configs import `@mydevstudio/devtools/tsdown` and extend [shared TypeScript presets](../../shared/devtools/README.md#shared-presets). Import shared fixtures from `@internal/test/fixtures/*`. These tooling changes do not change owner, other-user or signed-out access policy; login-specific checks remain in the [local development guide](#local-development).
 
 ### Repository type and unit checks
 
@@ -3488,12 +3491,12 @@ Run `pnpm typecheck` to check the root test/tooling TypeScript project and then 
 
 Run `pnpm test` for the complete unit project. Tests use local fixtures and mocked services; this does not verify deployed integrations. The CV generator tests mock public profile reads and PDF output. They verify that default/named profile requests select the published CV surface, missing/private named CVs cannot fall back to another owner, the current template path is used, and existing output files are preserved.
 
-The [configured host](../../repo-cli.json) resolves the CV generator’s `@internal/lib` and `@internal/assistant` dependencies. The reusable `@mydevstudio/dev-tools` package has no workspace dependencies.
+The [configured host](../../repo-cli.json) resolves the CV generator’s `@internal/lib` and `@internal/assistant` dependencies. The reusable `@mydevstudio/devtools` package has no workspace dependencies.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
 | 5 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` (repository context; CLI has no HTTP route) | Run `pnpm typecheck` followed by `pnpm test` from the repository root using the versions in [`.nvmrc`](../../.nvmrc) and [`package.json`](../../package.json). | Root and workspace type checks pass; the full unit suite runs without a removed-package startup error. | Not run manually; automated evidence below. |
-| 6 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm exec vitest run --project @mydevstudio/dev-tools shared/dev-tools/mydevstudio/generators/cv.test.ts`. | Published CV selection, missing/private CV rejection and existing-output protection pass using mocked fixtures. No database or real PDF file is written. | Not run manually; automated evidence below. |
+| 6 | [Repository](https://github.com/yusufyilmz/mydevstudio) | `/yusufyilmz/mydevstudio` | Run `pnpm exec vitest run --project @mydevstudio/devtools shared/devtools/mydevstudio/generators/cv.test.ts`. | Published CV selection, missing/private CV rejection and existing-output protection pass using mocked fixtures. No database or real PDF file is written. | Not run manually; automated evidence below. |
 
 Browser, provider and deployed verification remain outside these local tooling checks. Do not run `pnpm cv:generate` against production records to reproduce the regression tests.
 
@@ -3507,8 +3510,8 @@ The title rewrite command scans stories across the workspace. Use the repository
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [CLI usage](../../shared/dev-tools/README.md#storybook-titles) | Local CLI | From the root, run `pnpm storybook:tools rewrite-titles --dry-run`. | The summary includes stories under apps, packages, and tools. Files remain unchanged. | Local dry run checked 524 CSF files. |
-| 2 | [CLI usage](../../shared/dev-tools/README.md#storybook-titles) | Local CLI | In a disposable checkout, add a `.stories.jsx` file under `packages/` and a `.stories.js` file under `shared/` with old titles. Run `pnpm storybook:tools rewrite-titles --cwd /absolute/path/to/a/workspace/package`. | Both titles follow their paths. Stories in generated folders are skipped. | Not run manually. Covered by the CLI regression test. |
+| 1 | [CLI usage](../../shared/devtools/README.md#storybook-titles) | Local CLI | From the root, run `pnpm storybook:tools rewrite-titles --dry-run`. | The summary includes stories under apps, packages, and tools. Files remain unchanged. | Local dry run checked 524 CSF files. |
+| 2 | [CLI usage](../../shared/devtools/README.md#storybook-titles) | Local CLI | In a disposable checkout, add a `.stories.jsx` file under `packages/` and a `.stories.js` file under `shared/` with old titles. Run `pnpm storybook:tools rewrite-titles --cwd /absolute/path/to/a/workspace/package`. | Both titles follow their paths. Stories in generated folders are skipped. | Not run manually. Covered by the CLI regression test. |
 
 ---
 
@@ -4645,7 +4648,7 @@ Use Node from `.nvmrc` and run `pnpm storybook` from the repository root. Start 
 | [Open dropdown](http://localhost:6006/?path=/story/ui-overlays-dropdown-menu--open) and [open popover](http://localhost:6006/?path=/story/ui-overlays-popover--open) | Compare the open menu, tooltip, hover card, dialog, lightbox, and social activity panels. Use Escape and reopen by keyboard where applicable. | Panels inherit the story theme, elevation stays visible, and supported keyboard interactions work. | Shortcuts and hover playback not run in the browser. |
 | [ChatBubble matrix](http://localhost:6006/?path=/story/ui-chat-chat-bubble--variant-matrix), [Alert variants](http://localhost:6006/?path=/story/ui-feedback-alert--variants), and [Resizable keyboard](http://localhost:6006/?path=/story/ui-layout-resizable--keyboard-resize) | Compare all bubble sizes and directions, both alert variants, and both resize orientations and splits. | Text wraps inside the bubble, alert icons use their variant colors, and arrows resize the focused panel separator. | Figma masters inspected. Storybook browser comparison not run. |
 
-Run `pnpm check:ui-effects` to compare declarations against the dated Figma snapshot and the [saved component baseline](../../shared/dev-tools/mydevstudio/configs/ui-effects/component-baseline.json). Use the allowlist to see documented differences. This source scan cannot establish visual or motion parity.
+Run `pnpm check:ui-effects` to compare declarations against the dated Figma snapshot and the [saved component baseline](../../shared/devtools/mydevstudio/configs/ui-effects/component-baseline.json). Use the allowlist to see documented differences. This source scan cannot establish visual or motion parity.
 
 Return to the [manual testing index](#index).
 

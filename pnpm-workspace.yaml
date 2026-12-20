@@ -48,6 +48,8 @@ catalog:
   stripe: 23.3.0
   "@playwright/test": "1.66.0"
   "@biomejs/biome": "2.6.10"
+  "@changesets/cli": "3.2.0"
+  "@changesets/parse": "1.1.0"
   "@electric-sql/pglite": "0.6.3"
   "@supabase/ssr": "0.12.7"
   "@supabase/supabase-js": "2.120.0"

@@ -12,7 +12,7 @@ Use this guide to check how CI selects a production release and to find the work
 | `packages/**`, `shared/**`, workspace build configuration and GitHub workflows/actions | Selected |
 | Changes limited to Storybook or documentation | Skipped |
 
-The [change selector](../shared/dev-tools/mydevstudio/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
+The [change selector](../shared/devtools/mydevstudio/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
 
 **Verify** requires unit tests and a successful `pnpm build:verify` run covering production and Storybook. Code quality, secret scanning and the [advisory PR report](../.github/workflows/pr-health.yml) report separately. Draft PRs run lint, typechecks and unit tests until marked ready for review.
 
@@ -20,13 +20,17 @@ The [change selector](../shared/dev-tools/mydevstudio/ci/changes.ts) compares th
 
 [Publish npm packages](../.github/workflows/publish.yml) validates pull requests that touch shared packages or release inputs. The validation job has read access and receives no npm publishing credentials. It runs the dependency audit, typechecks and tests all three packages, builds candidate archives, and checks them in fresh consumer projects.
 
-**Release trigger.** To release `@mydevstudio/dev-tools`, `@mydevstudio/services` and `@mydevstudio/ui` together, increase the stable version in [shared/release.json](../shared/release.json). The workflow compares it with the version on `main` before the entire push. The workspace manifests stay private.
+### Release a package
 
-Adding the file records the existing `0.1.0` release. The first addition, formatting changes and lower versions still run validation but skip artifact upload and publication. Invalid versions or unavailable Git history fail the check. To preview the decision from a branch with an up-to-date `origin/main`, run `node shared/dev-tools/pack/release.mjs --check-version "$(git rev-parse origin/main)"`. This prints `publish=true` or `publish=false` without contacting npm.
+1. Run `pnpm changeset` in the feature branch. Select only the affected packages and write a short note for consumers. Use patch for a fix, minor for a compatible feature and major for a breaking change. Include the generated file under `.changeset/` in the feature PR. Preview pending versions with `pnpm changeset:status`.
+2. Merge the feature PR. The [Changesets action](https://github.com/changesets/action) runs `pnpm changeset:version` on a release branch. It opens or updates a PR that removes the notes and updates each selected manifest and `CHANGELOG.md`. The [configuration](../.changeset/config.json) versions the three private shared workspaces independently and excludes apps and internal packages.
+3. Review the release PR and merge it into `main` when ready to publish. The workflow compares the entire push with its previous commit. It selects a package only if a removed changeset names it and its stable version increased. A manual version edit alone cannot trigger a release. Missing history and invalid versions for a selected package fail validation.
+
+On the release branch, run `node shared/devtools/pack/release.mjs --check-version "$(git rev-parse origin/main)"` to preview selection without contacting npm. For example, `releases=ui` selects UI alone. An empty `releases=` skips publication. To rehearse versioning locally, use a disposable checkout because `pnpm changeset:version` edits manifests and consumes pending notes.
 
 ### Before an automated release
 
-1. Confirm publishing rights for the `@mydevstudio` scope and check each package's current version. Configure the GitHub `npm` environment for `main` and set any required reviewers.
+1. In GitHub **Settings → Actions → General**, enable **Allow GitHub Actions to create and approve pull requests**. Confirm publishing rights for the `@mydevstudio` scope and check each package's current version. Configure the GitHub `npm` environment for `main` and set any required reviewers.
 2. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for each package using owner `yusufyilmz`, repository `mydevstudio`, workflow `publish.yml` and environment `npm`. Allow direct publication. If a new package needs an initial authenticated publish, put a short-lived granular token with the required package or scope write permissions in the environment secret `NPM_TOKEN`. Remove the secret after switching to trusted publishing.
 3. Run `pnpm test:publish` to rehearse locally. The npm dry run uses an offline, disabled registry. The consumer installs need registry access or a populated pnpm store. Set `NPM_RELEASE_DIR` to a new temporary directory to keep the tested tarballs. Local rehearsal does not publish.
 
@@ -34,13 +38,13 @@ Adding the file records the existing `0.1.0` release. The first addition, format
 
 | Package | Contents verified in the consumer |
 | --- | --- |
-| [Dev tools](../shared/dev-tools/docs/npm.md) | Compiled CLI, declarations, templates and presets. The three commands run in a standalone app. |
+| [Dev tools](../shared/devtools/docs/npm.md) | Compiled CLI, declarations, templates and presets. The three commands run in a standalone app. |
 | [Services](../shared/services/README.md) | Compiled modules and declarations. Tests cover portable imports and optional providers separately. |
 | [UI](../shared/ui/docs/npm.md) | React, TypeScript and CSS sources plus styling guidance. All subpaths resolve without stories, tests or app media. |
 
-On the release push, the validation job retains the exact archives that passed the [consumer tests](../shared/dev-tools/pack/npm-packages.node-test.mjs). A separate job verifies their checksums, then checks all three manifests and registry versions before publishing with provenance. Only this job can request an OIDC token.
+The [packaging step](../shared/devtools/pack/candidate.mjs) keeps the workspace version and removes the private flag, development dependencies and scripts only in the temporary archive. On the release push, the validation job retains the exact archives that passed the [consumer tests](../shared/devtools/pack/npm-packages.node-test.mjs). A separate job verifies their checksums, then checks each selected manifest and registry version before publishing with provenance. Only this job can request an OIDC token.
 
-npm publishes packages individually. If a run stops after a partial release, rerun the failed job with the original artifacts. The [release script](../shared/dev-tools/pack/release.mjs) skips an existing version with matching integrity and stops on different bytes. For a conflicting version, investigate the existing release and choose a new version for the next release PR. Confirm all three versions and provenance on npm after publication.
+npm publishes packages individually. If a run stops after a partial release, rerun the failed job with the original artifacts. The [release script](../shared/devtools/pack/release.mjs) skips an existing version with matching integrity and stops on different bytes. For a conflicting version, investigate the existing release and add a new changeset for that package. Confirm each released version and its provenance on npm after publication.
 
 ## Existing deployment target and configuration
 
@@ -78,9 +82,9 @@ Run `pnpm check` and `pnpm test` for workspace verification. Use actionlint for 
 Local selection previews do not deploy anything:
 
 ```sh
-node shared/dev-tools/mydevstudio/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
-node shared/dev-tools/mydevstudio/ci/changes.ts --paths shared/ui/src/example.tsx
-node shared/dev-tools/mydevstudio/ci/changes.ts --paths docs/example.md
+node shared/devtools/mydevstudio/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
+node shared/devtools/mydevstudio/ci/changes.ts --paths shared/ui/src/example.tsx
+node shared/devtools/mydevstudio/ci/changes.ts --paths docs/example.md
 ```
 
 See the [manual acceptance guide](testing/manual-testing.md#deployments) for links, expected results and the distinction between local tests, configuration changes and a real post-merge production deployment.

@@ -6,7 +6,7 @@ Follow the [repository placement rules](../../../../AGENTS.md#apps-and-packages)
 | --- | --- |
 | Route, metadata or transport | [Studio routes](../../../../apps/my-dev-studio/src/app) |
 | App-only screen or request binding | [Studio features](../../../../apps/my-dev-studio/src/features) |
-| CLI commands and package checks | [Development tools](../../../../shared/dev-tools/README.md) |
+| CLI commands and package checks | [Development tools](../../../../shared/devtools/README.md) |
 | Portable UI, section building blocks or generic editor controls | [UI source](../../../../shared/ui/src) and [public exports](../../../../shared/ui/package.json) |
 | PageForge builders, rendering, templates or document edits | [PageForge source](../../../../packages/pageforge/src) and [placement table](../../../../docs/conventions.md#pageforge) |
 | Theme variables and foundations | [Theme source](../../../../shared/ui/src/styles) |

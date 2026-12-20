@@ -24,6 +24,8 @@ Schema changes need a reviewed migration and evidence from an isolated database.
 
 ## Prepare a pull request
 
+For a change that affects npm users, run `pnpm changeset` at the root. Select the affected shared packages and their bump types, then describe what consumers should know. Include the generated Markdown file in the PR and preview it with `pnpm changeset:status`. Leave versions and changelogs to the [release PR](docs/deployments.md#npm-package-checks). App-only and internal changes need no changeset.
+
 Run `pnpm pr:prepare` before committing. Biome formats and organizes imports in files changed since the merge base with `origin/main`, including pending edits and non-ignored new files. If the base is unavailable, it covers local changes against `HEAD`. It then regenerates and checks workspace catalogs and the agent guide, leaving the results unstaged for review.
 
 - `pnpm pr:commit-push` runs `pnpm precommit` on staged files, then affected verification, before it commits and pushes. If a catalog or the agent guide is out of date, run `pnpm pr:prepare`, review the diff and stage the intended files before retrying.
@@ -35,8 +37,8 @@ Run `pnpm pr:prepare` before committing. Biome formats and organizes imports in 
 Husky runs `pnpm precommit` before each commit and `pnpm prepush` before each branch push. Both are lists of root `package.json` scripts, run in order until one fails. To change what a hook runs, edit its list:
 
 ```json
-"precommit": "dev-tools precommit lint:staged check:precommit",
-"prepush": "dev-tools prepush lint lint:docs check:links"
+"precommit": "devtools precommit lint:staged check:precommit",
+"prepush": "devtools prepush lint lint:docs check:links"
 ```
 
 `pnpm lint:staged` runs Biome before Markdownlint because both can edit `.md` files. Then `pnpm check:precommit` runs the remaining checks in parallel on the staged result. Use `pnpm check` to run all six checks without applying fixes.

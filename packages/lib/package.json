@@ -56,7 +56,7 @@
   "main": "./src/index.ts",
   "scripts": {
     "build": "tsdown",
-    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
+    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "lint": "biome lint .",
@@ -79,7 +79,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@mydevstudio/dev-tools": "workspace:*",
+    "@mydevstudio/devtools": "workspace:*",
     "@types/node": "catalog:",
     "@types/web-push": "catalog:",
     "tsdown": "catalog:",

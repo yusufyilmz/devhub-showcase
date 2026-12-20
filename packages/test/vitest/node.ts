@@ -9,7 +9,7 @@ export interface PackageConfigOptions {
   name?: string;
 }
 
-// Turbo runs several workspaces at once. Keep the cap aligned with UI and dev-tools
+// Turbo runs several workspaces at once. Keep the cap aligned with UI and devtools
 // so the root Vitest run can schedule all three in the same sequence group.
 export const maxWorkers = process.env.CI ? 2 : 4;
 

@@ -368,6 +368,10 @@
       "linter": { "rules": { "nursery": { "useSingleTopLevelHeading": "off" } } }
     },
     {
+      "includes": [".changeset/*.md"],
+      "linter": { "rules": { "nursery": { "useTopLevelHeading": "off" } } }
+    },
+    {
       "includes": [
         "**/*.test.*",
         "**/*.spec.*",
@@ -448,7 +452,7 @@
       }
     },
     {
-      "includes": ["packages/test/**", "shared/dev-tools/**"],
+      "includes": ["packages/test/**", "shared/devtools/**"],
       "linter": {
         "rules": {
           "complexity": {

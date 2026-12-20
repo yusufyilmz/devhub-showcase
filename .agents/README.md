@@ -1,6 +1,6 @@
 # AI guide to repository lookup
 
-The [root instructions](../AGENTS.md) are generated. Edit [rules.yaml](/.agents/rules.yaml) for project rules or [repo-cli.json](../repo-cli.json) for daily commands. Run `pnpm generate:agents-md` to refresh the guide and `pnpm check:agents` to check it. See [agent instructions](../shared/dev-tools/README.md#agent-instructions) for all inputs.
+The [root instructions](../AGENTS.md) are generated. Edit [rules.yaml](/.agents/rules.yaml) for project rules or [repo-cli.json](../repo-cli.json) for daily commands. Run `pnpm generate:agents-md` to refresh the guide and `pnpm check:agents` to check it. See [agent instructions](../shared/devtools/README.md#agent-instructions) for all inputs.
 
 Use lookup to select relevant context from catalogs, skills, documentation and design references before reading large files. It runs locally, does not call a model or use the network, and does not write indexes or change source files.
 
@@ -39,7 +39,7 @@ Exit codes: 0 match (including multiple symbol owners), 1 command syntax error, 
 
 This repository uses workspace `CATALOG.md` files, `.agents/skills`, root `docs/`, root `DESIGN.md`, and package export maps. A generated `.ai` folder is not a catalog or skill source. `.ai/manifest.json`, when a project actually ships one, supplies bundled symbols only.
 
-Read [AGENTS.md](../AGENTS.md) for repository instructions, [full CLI usage](../shared/dev-tools/README.md#token-bounded-repository-lookup) for all options, and [lookup verification](../docs/testing/manual-testing.md#repository-lookup) for checks.
+Read [AGENTS.md](../AGENTS.md) for repository instructions, [full CLI usage](../shared/devtools/README.md#token-bounded-repository-lookup) for all options, and [lookup verification](../docs/testing/manual-testing.md#repository-lookup) for checks.
 
 ## Keep catalogs current
 
@@ -92,7 +92,7 @@ Run `pnpm check:skills:validate` for fast feedback on the current checkout. The 
 
 Use `pnpm audit:skills` for local suggestions or `pnpm --silent report:skills` for JSON. Only `pnpm check:skills:strict` makes warnings fail. Token estimates describe file sizes. They cannot establish runtime activation.
 
-Preview formatting with `pnpm fix:skills --dry-run` and review the proposed paths before `pnpm fix:skills`. This only formats validated entry headers. Correct invalid fields, links and instructions by hand. See [the command reference](../shared/dev-tools/README.md#skills-and-checks).
+Preview formatting with `pnpm fix:skills --dry-run` and review the proposed paths before `pnpm fix:skills`. This only formats validated entry headers. Correct invalid fields, links and instructions by hand. See [the command reference](../shared/devtools/README.md#skills-and-checks).
 
 Read each SKILL.md for the full contract before invoking helpers. A script recording evidence is not equivalent to running tests. A skill being visible through `.claude/skills` does not guarantee a generated subagent works in a different agent runtime.
 

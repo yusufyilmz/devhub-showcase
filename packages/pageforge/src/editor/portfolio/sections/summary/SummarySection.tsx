@@ -34,7 +34,11 @@ function FeaturedWork({ label, projects }: { label: string; projects: FeaturedPr
   );
 }
 
-export function SummarySection({ profile = fallback, featured = false }: SummarySectionOptions) {
+export function SummarySection({
+  profile = fallback,
+  featured = false,
+  variant = featured && profile.hero ? "framed" : "plain",
+}: SummarySectionOptions) {
   const text = getPortfolioCopy(profile.portfolioLanguage);
   const firstYear = profile.experiences.map((item) => item.start.slice(0, 4)).sort()[0];
   const showProjects = profile.sectionSettings?.projects?.visible !== false;
@@ -63,7 +67,7 @@ export function SummarySection({ profile = fallback, featured = false }: Summary
       ) : (
         <div aria-hidden="true" className={summarySectionStyles.element2} />
       )}
-      <div className={summarySectionStyles.element13}>
+      <div className={summarySectionStyles.element13} data-variant={variant}>
         <div className={summarySectionStyles.element3}>
           <p className={summarySectionStyles.element4}>
             <span className={summarySectionStyles.element5} />

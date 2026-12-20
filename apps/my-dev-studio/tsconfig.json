@@ -15,7 +15,7 @@
     "types": ["node", "vitest/globals"]
   },
   "exclude": ["node_modules"],
-  "extends": "@mydevstudio/dev-tools/typescript/nextjs.json",
+  "extends": "@mydevstudio/devtools/typescript/nextjs.json",
   "include": [
     "next-env.d.ts",
     "**/*.ts",
