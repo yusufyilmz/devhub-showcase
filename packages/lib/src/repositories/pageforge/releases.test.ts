@@ -4,7 +4,11 @@ import { readPage, serializePage } from "@internal/pageforge/pages";
 import { instantiatePageForgeTemplate } from "@internal/pageforge/templates";
 import type { SupabaseDbClient } from "@internal/types/supabase";
 
-import { PageForgeReleaseRepository, readPageForgeRelease } from "./releases";
+import {
+  PageForgeReleaseRepository,
+  readPageForgePublicMotion,
+  readPageForgeRelease,
+} from "./releases";
 
 describe("PageForge release compatibility", () => {
   const site = "10000000-0000-4000-8000-000000000001";
@@ -25,6 +29,31 @@ describe("PageForge release compatibility", () => {
     token: "1".repeat(32),
     unapprovedImages: 0,
   };
+
+  it("links motion and poster atomically and separates owner and release reads", async () => {
+    const rpc = vi.fn().mockResolvedValue({ data: site, error: null });
+    const client = { rpc } as unknown as SupabaseDbClient;
+    const repository = new PageForgeReleaseRepository(client);
+    await expect(
+      repository.uploadMotion(site, "Harbour", { poster: "PNG", video: "MP4" }, site),
+    ).resolves.toBe(site);
+    await repository.readDraftMotion(site, site);
+    await readPageForgePublicMotion(client, "olive", site);
+    expect(rpc.mock.calls).toEqual([
+      [
+        "pageforge_upload_motion",
+        {
+          asset_label: "Harbour",
+          mp4_base64: "MP4",
+          png_base64: "PNG",
+          request_id: site,
+          target_site: site,
+        },
+      ],
+      ["pageforge_read_draft_motion", { target_asset: site, target_site: site }],
+      ["pageforge_read_public_motion", { target_asset: site, target_handle: "olive" }],
+    ]);
+  });
 
   it.each(["publish", "restore"] as const)(
     "prevents %s before the audience migration",

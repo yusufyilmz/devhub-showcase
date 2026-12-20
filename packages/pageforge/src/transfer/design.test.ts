@@ -74,6 +74,8 @@ function fixture() {
   group.slots.push({ id: crypto.randomUUID(), placements: [] });
   group.leftPercent = 63;
   group.pinSlotId = group.slots[0]!.id;
+  group.backgroundMotion = true;
+  group.backgroundCrop = "cover";
   group.backgroundAssetId = crypto.randomUUID();
   return {
     ...site,
@@ -87,6 +89,18 @@ function fixture() {
 }
 
 describe("portable page designs", () => {
+  it("preserves motion settings on same-site template copies", () => {
+    const site = fixture();
+    const page = site.pages[0];
+    if (!page || !("design" in page)) throw new Error("Missing design");
+    const links = new Map(site.pages.map((item) => [item.id, item.id]));
+    const copy = pageEditor.copyTemplatePage(page.design, links);
+    expect(copy.document.groups[0]).toMatchObject({
+      backgroundAssetId: page.design.document.groups[0]?.backgroundAssetId,
+      backgroundCrop: "cover",
+      backgroundMotion: true,
+    });
+  });
   it.each([true, false])(
     "preserves grouped layouts and rekeys internal links (content %s)",
     (content) => {
@@ -100,6 +114,7 @@ describe("portable page designs", () => {
       expect(raw).not.toContain("Site-only photo");
       expect(raw.includes("123456789ab")).toBe(content);
       expect(raw).toContain('"accent":"top"');
+      expect(raw).not.toContain("backgroundMotion");
       expect(raw).not.toContain("backgroundAssetId");
       expect(raw).not.toContain("Alex Rivera");
       expect(raw.includes("Private copy")).toBe(content);
@@ -191,6 +206,7 @@ describe("portable site resources", () => {
       { ...site.resources.collections[0], pageIds: [copy.pages[0]!.id] },
     ]);
     const design = copy.pages[0]!.design!;
+    expect(design.document.groups[0]!.backgroundMotion).toBeUndefined();
     expect(design.document.groups[0]!.backgroundAssetId).toBe(asset.id);
     expect(JSON.stringify(design.sections).split(asset.id)).toHaveLength(3);
     expect(JSON.stringify(design.sections)).toContain('"collection":"private"');

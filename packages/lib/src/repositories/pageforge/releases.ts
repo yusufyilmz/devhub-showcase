@@ -110,6 +110,32 @@ export class PageForgeReleaseRepository {
     return id.success ? id.data.toLowerCase() : undefined;
   }
 
+  async uploadMotion(
+    siteId: string,
+    label: string,
+    media: { poster: string; video: string },
+    requestId: string,
+  ) {
+    const { data, error } = await this.client.rpc("pageforge_upload_motion", {
+      asset_label: label,
+      mp4_base64: media.video,
+      png_base64: media.poster,
+      request_id: requestId,
+      target_site: siteId,
+    });
+    if (error) throw new PageForgePersistenceError(error.code);
+    return z.uuid().parse(data).toLowerCase();
+  }
+
+  async readDraftMotion(siteId: string, assetId: string) {
+    const { data, error } = await this.client.rpc("pageforge_read_draft_motion", {
+      target_asset: assetId,
+      target_site: siteId,
+    });
+    if (error) throw new PageForgePersistenceError(error.code);
+    return data;
+  }
+
   async setAssetApproval(siteId: string, assetId: string, approved: boolean) {
     const { error } = await this.client.rpc("pageforge_set_asset_approval", {
       approved,
@@ -150,6 +176,19 @@ export async function readPageForgePublicAsset(
   assetId: string,
 ) {
   const { data, error } = await client.rpc("pageforge_read_public_asset", {
+    target_asset: assetId,
+    target_handle: handle,
+  });
+  if (error) throw new PageForgePersistenceError(error.code);
+  return data;
+}
+
+export async function readPageForgePublicMotion(
+  client: SupabaseDbClient,
+  handle: string,
+  assetId: string,
+) {
+  const { data, error } = await client.rpc("pageforge_read_public_motion", {
     target_asset: assetId,
     target_handle: handle,
   });

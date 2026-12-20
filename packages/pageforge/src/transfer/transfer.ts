@@ -52,7 +52,13 @@ function rekey(site: Site, nextId: () => string, content = true): Site {
   const pageIds = new Map(site.pages.map(({ id }) => [id, nextId()]));
   const pages = site.pages.map((page, index) => {
     if (page.design) {
-      const design = transferDesign(page.design, pageIds, nextId, content, !!resources);
+      const design = transferDesign(
+        page.design,
+        pageIds,
+        nextId,
+        content,
+        resources ? "png" : "omit",
+      );
       if (!content) design.document.title = `Page ${index + 1}`;
       design.sections = design.sections.map((section) =>
         resources || section.document.kind === "composition"

@@ -58,3 +58,30 @@ export const OversizedRightColumn: Story = {
     ],
   },
 };
+
+export const VideoWithReadingColumn: Story = {
+  args: {
+    backgroundMotion: {
+      crop: "cover",
+      labels: {
+        pauseBackgroundMotion: "Pause background",
+        playBackgroundMotion: "Play background",
+      },
+      overlay: "soft",
+      position: "top",
+      src: "/artwork/motion/tides.webm",
+    },
+    backgroundUrl: "/artwork/motion/tides.png",
+    minHeight: "half",
+    slots: [
+      <div className="grid gap-md py-xl" key="copy">
+        {intro}
+        {details}
+        <a className="w-fit underline" href="#visit">
+          Plan a visit
+        </a>
+      </div>,
+    ],
+    width: "reading",
+  },
+};

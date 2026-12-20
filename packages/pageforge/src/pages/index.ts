@@ -76,6 +76,7 @@ export function checkPageResources(page: PageForgePageDraft, resources: Partial<
   function checkImage(assetId: string) {
     if (!resources.assets?.includes(assetId)) throw new RangeError("Ineligible page image");
   }
+  if (page.document.backgroundAssetId) checkImage(page.document.backgroundAssetId);
   for (const group of page.document.groups) {
     if (group.backgroundAssetId) checkImage(group.backgroundAssetId);
   }

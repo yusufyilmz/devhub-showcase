@@ -149,6 +149,18 @@ describe("Page composition", () => {
       expect(legacy).not.toHaveBeenCalled();
     }
   });
+  it("checks page background eligibility and requires a poster for motion", () => {
+    const page = pageForgePageDraftSchema.parse(sample());
+    page.document.backgroundAssetId = id(56);
+    page.document.backgroundMotion = true;
+    const saved = readPage(serializePage(page));
+    expect(() => renderPage(saved, bindings)).toThrow("Ineligible page image");
+    page.document.backgroundAssetId = undefined;
+    expect(() => serializePage(page)).toThrow();
+    page.document.backgroundMotion = undefined;
+    at(page.document.groups, 0).backgroundMotion = true;
+    expect(() => serializePage(page)).toThrow();
+  });
   it("checks structural references, layout bounds and future versions", () => {
     for (const change of [
       { pinSlotId: id(31) },

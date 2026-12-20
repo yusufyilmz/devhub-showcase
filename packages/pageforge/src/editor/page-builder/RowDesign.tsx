@@ -43,11 +43,93 @@ function Setting<T extends keyof Labels>({
   );
 }
 
+type Background = Pick<
+  Row,
+  | "backgroundAssetId"
+  | "backgroundMotion"
+  | "backgroundCrop"
+  | "backgroundPosition"
+  | "backgroundOverlay"
+>;
+
+function BackgroundFields({
+  assets,
+  current,
+  page,
+  set,
+}: {
+  assets: PageForgeAsset[];
+  current: Background;
+  page?: boolean;
+  set: (update: Background) => void;
+}) {
+  const t = useMessages().studio.rowDesign;
+  const eligible = assets.filter((asset) => asset.status !== "revoked");
+  const selected = eligible.find((asset) => asset.id === current.backgroundAssetId);
+  if (!eligible.length && !current.backgroundAssetId) return null;
+  return (
+    <>
+      <AssetField
+        assets={eligible}
+        empty={page ? t.none : t.inherit}
+        label={page ? t.pageBackground : t.backgroundImage}
+        size="sm"
+        unavailable={t.unavailable}
+        value={current.backgroundAssetId}
+        write={(asset) =>
+          set({
+            backgroundAssetId: asset?.id,
+            backgroundCrop: undefined,
+            backgroundMotion: undefined,
+            backgroundOverlay: undefined,
+            backgroundPosition: undefined,
+          })
+        }
+      />
+      {selected?.motion && selected.status === "pending" && (
+        <p className="text-sm text-muted-foreground">{t.pendingVideo}</p>
+      )}
+      {selected?.motion && selected.status === "approved" && (
+        <Setting
+          choose={(mode) => set({ backgroundMotion: mode === "motion" || undefined })}
+          label={t.playback}
+          options={["poster", "motion"]}
+          value={current.backgroundMotion ? "motion" : "poster"}
+        />
+      )}
+      {selected?.motion && current.backgroundMotion && (
+        <>
+          <Setting
+            choose={(backgroundCrop) => set({ backgroundCrop })}
+            label={t.crop}
+            options={["cover", "contain"]}
+            value={current.backgroundCrop ?? "cover"}
+          />
+          <Setting
+            choose={(backgroundPosition) => set({ backgroundPosition })}
+            label={t.focal}
+            options={["center", "top", "bottom", "left", "right"]}
+            value={current.backgroundPosition ?? "center"}
+          />
+          <Setting
+            choose={(backgroundOverlay) => set({ backgroundOverlay })}
+            label={t.overlay}
+            options={["soft", "strong"]}
+            value={current.backgroundOverlay ?? "strong"}
+          />
+        </>
+      )}
+    </>
+  );
+}
+
 export function PageDesign({
+  assets,
   document,
   change,
 }: {
   document: Page["document"];
+  assets: PageForgeAsset[];
   change: (update: (draft: Page) => void) => void;
 }) {
   const t = useMessages().studio.rowDesign;
@@ -72,6 +154,16 @@ export function PageDesign({
         label={t.header}
         options={["standard", "compact"]}
         value={document.header ?? "standard"}
+      />
+      <BackgroundFields
+        assets={assets}
+        current={document}
+        page
+        set={(fields) =>
+          change((draft) => {
+            Object.assign(draft.document, fields);
+          })
+        }
       />
     </>
   );
@@ -168,7 +260,6 @@ export function RowDesign({
 }) {
   const t = useMessages().studio.rowDesign;
   const columnLabel = useMessages().studio.themeSources.column;
-  const available = assets.filter((asset) => asset.status !== "revoked");
   function set(changes: Partial<Omit<Row, "id" | "slots">>) {
     apply({ changes, rowId: row.id, type: "layout" });
   }
@@ -186,17 +277,7 @@ export function RowDesign({
         options={["plain", "muted", "tinted", "gradient"]}
         value={row.surface ?? "plain"}
       />
-      {(row.backgroundAssetId || available.length > 0) && (
-        <AssetField
-          assets={available}
-          empty={t.none}
-          label={t.backgroundImage}
-          size="sm"
-          unavailable={t.unavailable}
-          value={row.backgroundAssetId}
-          write={(asset) => set({ backgroundAssetId: asset?.id })}
-        />
-      )}
+      <BackgroundFields assets={assets} current={row} set={set} />
       <MinimumHeight height={row.minHeight} write={(minHeight) => set({ minHeight })} />
       <Setting
         choose={(gap) => set({ gap: gap === "inherit" ? undefined : gap })}

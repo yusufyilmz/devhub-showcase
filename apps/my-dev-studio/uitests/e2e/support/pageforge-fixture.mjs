@@ -37,6 +37,7 @@ const migrations = [
   "20261220190000_pageforge_initial_design",
   "20261220192000_pageforge_preset_list",
   "20261220210000_pageforge_page_audience",
+  "20261220220000_pageforge_motion",
 ];
 let database;
 
@@ -118,7 +119,9 @@ const rpcArgs = {
     "page_number",
   ],
   pageforge_read_draft_asset: ["target_site", "target_asset"],
+  pageforge_read_draft_motion: ["target_site", "target_asset"],
   pageforge_read_public_asset: ["target_handle", "target_asset"],
+  pageforge_read_public_motion: ["target_handle", "target_asset"],
   pageforge_read_release: ["target_handle", "target_path"],
   pageforge_release_review: ["target_site"],
   pageforge_report_release: ["target_handle", "report_reason"],
@@ -133,6 +136,7 @@ const rpcArgs = {
   pageforge_set_asset_approval: ["target_site", "target_asset", "approved"],
   pageforge_set_page_audience: ["target_site", "target_page", "page_audience", "review_token"],
   pageforge_upload_asset: ["target_site", "asset_label", "png_base64"],
+  pageforge_upload_motion: ["target_site", "asset_label", "png_base64", "mp4_base64", "request_id"],
   pageforge_usage: ["target_site"],
   pageforge_write_collection: [
     "target_site",

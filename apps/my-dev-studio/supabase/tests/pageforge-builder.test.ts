@@ -1000,7 +1000,224 @@ async function releaseActions(db: PGlite, beforeAudience = false) {
   return { change, guest, readDraft, review, reviewDraft, save, setAudience };
 }
 
+const motionPng =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+// An ISO base media file header is sufficient for the storage boundary test.
+const motionVideo = Buffer.from("000000186674797069736f6d0000020069736f6d6d703432", "hex").toString(
+  "base64",
+);
+
+function motionAsset(db: PGlite) {
+  const upload = async (request: string, video = motionVideo, label = "Garden") =>
+    (
+      await db.query<{ asset: string }>(
+        "select public.pageforge_upload_motion($1,$2,$3,$4,$5) asset",
+        [site, label, motionPng, video, request],
+      )
+    ).rows[0]!.asset;
+  const readDraft = async (asset: string) =>
+    (
+      await db.query<{ video: string | null }>(
+        "select public.pageforge_read_draft_motion($1,$2) video",
+        [site, asset],
+      )
+    ).rows[0]?.video;
+  const readPublic = async (asset: string) => {
+    await db.exec("set role anon; set request.jwt.claim.sub=''");
+    try {
+      return (
+        await db.query(
+          "select public.pageforge_read_public_motion('olive-example',$1) video, public.pageforge_read_public_asset('olive-example',$1) poster",
+          [asset],
+        )
+      ).rows[0];
+    } finally {
+      await db.exec(`set role authenticated; set request.jwt.claim.sub='${owner}'`);
+    }
+  };
+  return { readDraft, readPublic, upload };
+}
+
+describe("Motion backgrounds", () => {
+  it("allocates a single owner-scoped pair and rejects replay conflicts, oversized clips and converting a still", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const { upload, readDraft } = motionAsset(db);
+      const request = id(801);
+      await expect(upload(request, motionPng)).rejects.toMatchObject({ code: "22023" });
+      const oversized = Buffer.alloc(2 * 1024 * 1024 + 1);
+      Buffer.from(motionVideo, "base64").copy(oversized);
+      await expect(upload(request, oversized.toString("base64"))).rejects.toMatchObject({
+        code: "22023",
+      });
+      const poster = await upload(request);
+      expect(await upload(request)).toBe(poster);
+      const changed = Buffer.from(motionVideo, "base64");
+      changed[14] = 3;
+      await expect(upload(request, changed.toString("base64"))).rejects.toMatchObject({
+        code: "23505",
+      });
+      await expect(upload(request, motionVideo, "Another")).rejects.toMatchObject({
+        code: "23505",
+      });
+      expect(await readDraft(poster)).toBe(motionVideo);
+      expect(
+        (await db.query("select public.pageforge_list_assets($1) assets", [site])).rows[0],
+      ).toMatchObject({
+        assets: [{ bytes: 92, id: poster, motion: true, status: "pending" }],
+      });
+      const still = (
+        await db.query<{ asset: string }>("select public.pageforge_allocate($1,'image',$2) asset", [
+          id(802),
+          { label: "Garden", motion: true, png: motionPng, site },
+        ])
+      ).rows[0]!.asset;
+      await expect(upload(id(802))).rejects.toMatchObject({ code: "23505" });
+      expect(await readDraft(still)).toBeNull();
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      expect(await readDraft(poster)).toBeNull();
+      await expect(upload(request)).rejects.toMatchObject({ code: "P0002" });
+      await db.exec("set role anon; set request.jwt.claim.sub=''");
+      await expect(readDraft(poster)).rejects.toMatchObject({ code: "42501" });
+      await expect(upload(request)).rejects.toMatchObject({ code: "42501" });
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
+  it("counts both renditions, rolls back the poster on quota failure and charges later still uploads", async () => {
+    const db = new PGlite();
+    try {
+      await seed(db);
+      const { upload } = motionAsset(db);
+      const quota = (bytes: number) =>
+        db.exec(
+          `reset role; update private.pageforge_capacity_policy set asset_bytes=${bytes} where plan='free'; set role authenticated`,
+        );
+      const usage = async () =>
+        (await db.query("select public.pageforge_usage($1) usage", [site])).rows[0];
+      await quota(90);
+      await expect(upload(id(803))).rejects.toMatchObject({ code: "PFG01" });
+      expect(await usage()).toMatchObject({ usage: { images: { used: 0 }, storage: { used: 0 } } });
+      await quota(150);
+      await upload(id(803));
+      await upload(id(803));
+      expect(await usage()).toMatchObject({
+        usage: { images: { used: 1 }, storage: { used: 92 } },
+      });
+      await expect(
+        db.query("select public.pageforge_upload_asset($1,'Other',$2)", [site, motionPng]),
+      ).rejects.toMatchObject({ code: "PFG01" });
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+
+  it("requires a matching released background, checks approval and revocation, and withdraws both renditions", async () => {
+    const db = new PGlite();
+    try {
+      const { change, review, save } = await releaseActions(db);
+      const { upload, readPublic, readDraft } = motionAsset(db);
+      const poster = await upload(id(804));
+      const still = (
+        await db.query<{ asset: string }>(
+          "select public.pageforge_upload_asset($1,'Still',$2) asset",
+          [site, motionPng],
+        )
+      ).rows[0]!.asset;
+      const approve = (allowed: boolean) =>
+        db.query("select public.pageforge_set_asset_approval($1,$2,$3)", [site, poster, allowed]);
+      const shown = {
+        ...row,
+        slots: [{ ...row.slots[0], placements: [{ ...placement, visible: true }] }],
+      };
+      const design = (pageBackground: object, rowBackground: object = {}) => ({
+        ...draft,
+        page: {
+          document: {
+            ...draft.page.document,
+            ...pageBackground,
+            groups: [{ ...shown, ...rowBackground }],
+          },
+          sections: [
+            {
+              ...section,
+              document: { ...section.document, cover: { alt: "Garden", assetId: poster } },
+            },
+          ],
+        },
+      });
+      const animated = { backgroundAssetId: poster, backgroundMotion: true };
+      const hidden = { poster: null, video: null };
+      const released = { poster: expect.any(String), video: motionVideo };
+      await expect(save(0, design({ backgroundMotion: true }))).rejects.toMatchObject({
+        code: "22023",
+      });
+      await expect(
+        save(0, design({}, { backgroundAssetId: still, backgroundMotion: true })),
+      ).rejects.toMatchObject({ code: "22023" });
+      await save(0, design({ backgroundAssetId: poster }));
+      await expect(change(await review())).rejects.toMatchObject({ code: "22023" });
+      await approve(true);
+      expect(await readPublic(poster)).toEqual(hidden);
+      await change(await review());
+      expect(await readPublic(poster)).toEqual({ poster: expect.any(String), video: null });
+      await save(1, design({}, animated));
+      expect(await readPublic(poster)).toEqual({ poster: expect.any(String), video: null });
+      await change(await review());
+      expect(await readPublic(poster)).toEqual(released);
+      // A section poster or hidden row is not a request for the uploaded clip.
+      const hiddenRow = design({});
+      hiddenRow.page.document.groups.push({
+        ...shown,
+        ...animated,
+        id: id(805),
+        slots: [{ id: id(806), placements: [{ ...placement, id: id(807), sectionId: id(808) }] }],
+      });
+      hiddenRow.page.sections.push({
+        ...hiddenRow.page.sections[0]!,
+        document: { ...hiddenRow.page.sections[0]!.document, content: [] },
+        id: id(808),
+      });
+      await save(2, hiddenRow);
+      await change(await review());
+      expect(await readPublic(poster)).toEqual({ poster: expect.any(String), video: null });
+      await save(3, design(animated));
+      await change(await review());
+      expect(await readPublic(poster)).toEqual(released);
+      await approve(false);
+      expect(await readDraft(poster)).toBeNull();
+      expect(await readPublic(poster)).toEqual(hidden);
+      await approve(true);
+      expect(await readPublic(poster)).toEqual(released);
+      await db.query(
+        "select public.pageforge_change_release($1,'withdraw',$2,gen_random_uuid(),null)",
+        [site, await review()],
+      );
+      expect(await readPublic(poster)).toEqual(hidden);
+      expect(await readDraft(poster)).toBe(motionVideo);
+    } finally {
+      await db.close();
+    }
+  }, 30000);
+});
+
 describe("Page audience", () => {
+  it("limits earlier handles to the authenticated owner and the requested site", async () => {
+    const db = new PGlite();
+    try {
+      const { reviewDraft } = await releaseActions(db);
+      await db.exec("update public.sites set handle='olive-current'");
+      expect((await reviewDraft()).earlierHandles).toEqual(["olive-example"]);
+      await db.exec(`set request.jwt.claim.sub='${other}'`);
+      const result = await db.query("select public.pageforge_release_review($1) as review", [site]);
+      expect(result.rows).toEqual([{ review: null }]);
+    } finally {
+      await db.close();
+    }
+  });
+
   it("preserves the live release when upgrading, without granting access to unreleased drafts", async () => {
     const db = new PGlite();
     try {
@@ -1770,7 +1987,7 @@ describe("Reviewed grouped releases", () => {
   it("uses only approved release entries for a card title and summary", async () => {
     const db = new PGlite();
     try {
-      const { review, change, save, guest, readDraft } = await releaseActions(db);
+      const { review, change, save, guest, readDraft, reviewDraft } = await releaseActions(db);
       const slug = "withdrawn-secret-weekend";
       const record = (entry: string, kind = "post") => {
         const card = {
@@ -1820,18 +2037,26 @@ describe("Reviewed grouped releases", () => {
         return renderPresets(snapshot);
       };
       await write(0, "published", "June lunch", "Meet in the garden");
+      expect((await reviewDraft()).liveCollections).toEqual([]);
       await expect(save(0, record("unknown"))).rejects.toMatchObject({ code: "22023" });
       await expect(save(0, record(slug, "product"))).rejects.toMatchObject({ code: "22023" });
       await save(0, record(slug));
       const original = await change(await review());
       expect(JSON.stringify((await guest())?.content).split(slug)).toHaveLength(4);
       const first = await released();
+      expect((await reviewDraft()).liveCollections).toEqual([
+        { entries: [{ changed: false, slug }], slug: "journal" },
+      ]);
       expect(first).toMatch(/June lunch.*Meet in the garden/s);
       expect(first).not.toMatch(/Seasonal special|Fallback/);
       await write(1, "withdrawn", "Unpublished lunch", "Unpublished description");
+      expect((await reviewDraft()).liveCollections).toEqual([
+        { entries: [{ changed: true, slug }], slug: "journal" },
+      ]);
       expect(await released()).toEqual(first);
       await change(await review());
       const next = await released();
+      expect((await reviewDraft()).liveCollections).toEqual([{ entries: [], slug: "journal" }]);
       expect(next).toMatch(/Seasonal special.*Fallback/s);
       expect(next).toContain("Content unavailable.");
       expect(next).not.toMatch(/June lunch|Meet in the garden/);

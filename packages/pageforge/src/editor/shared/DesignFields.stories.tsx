@@ -31,7 +31,7 @@ export const PlacementOverride: Story = {
     await expect(args.write).toHaveBeenCalledWith({ brand: "burgundy" });
   },
   render: function Placement(args) {
-    const [theme, write] = useState<PageForgeSectionTheme>(args.theme);
+    const [theme, write] = useState<PageForgeSectionTheme>(args.theme ?? {});
     return (
       <ThemeParents.Provider
         value={{

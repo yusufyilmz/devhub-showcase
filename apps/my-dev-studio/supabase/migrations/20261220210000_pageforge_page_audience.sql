@@ -120,14 +120,38 @@ grant execute on function public.pageforge_set_page_audience(uuid,uuid,text,text
 -- Use the same eligibility rule in review and the immutable collection snapshot.
 create or replace function public.pageforge_release_review(target_site uuid) returns jsonb
 language sql stable security definer set search_path = '' as $$
-  select private.pageforge_review(target_site) || jsonb_build_object('collections', coalesce((
-    select jsonb_agg(jsonb_build_object('slug', item.slug, 'title', item.title, 'published', (
-      select count(*) from private.pageforge_entries entry where entry.site_id = item.site_id
-        and entry.collection = item.slug and entry.document->>'status' = 'published'
-    )) order by item.slug)
-    from private.pageforge_collections item where item.site_id = target_site and item.owner_id = auth.uid()
-      and (cardinality(item.page_ids)=0 or item.page_ids && private.pageforge_public_draft_ids(target_site))
-  ), '[]'::jsonb))
+  -- Only expose aliases and entry state to the active site's owner. Compare
+  -- complete documents here so private draft text never leaves this review.
+  select private.pageforge_review(target_site) || jsonb_build_object(
+    'collections', coalesce((
+      select jsonb_agg(jsonb_build_object('slug', item.slug, 'title', item.title, 'published', (
+        select count(*) from private.pageforge_entries entry where entry.site_id = item.site_id
+          and entry.collection = item.slug and entry.document->>'status' = 'published'
+      )) order by item.slug)
+      from private.pageforge_collections item where item.site_id = site.id and item.owner_id = site.owner_id
+        and (cardinality(item.page_ids)=0 or item.page_ids && private.pageforge_public_draft_ids(site.id))
+    ), '[]'::jsonb),
+    'earlierHandles', coalesce((
+      select jsonb_agg(claim.handle order by claim.handle) from private.handle_claims claim
+      where claim.kind='site' and claim.owner_id=site.owner_id and claim.target_id=site.id::text
+        and claim.handle is distinct from site.handle
+    ), '[]'::jsonb),
+    'liveCollections', coalesce((
+      select jsonb_agg(jsonb_build_object('slug', item.slug, 'entries', coalesce((
+        select jsonb_agg(jsonb_build_object('slug', live.slug,
+          'changed', (draft.document - 'status') is distinct from live.document) order by live.slug)
+        from private.pageforge_release_entries live
+        left join private.pageforge_entries draft on draft.site_id=site.id
+          and draft.collection=live.collection and draft.slug=live.slug
+        where live.release_id=item.release_id and live.collection=item.slug
+      ), '[]'::jsonb)) order by item.slug)
+      from private.pageforge_release_collections item
+      join private.pageforge_releases release on release.id=item.release_id
+        and release.site_id=site.id and release.owner_id=site.owner_id
+      where item.release_id=site.active_release_id
+    ), '[]'::jsonb)
+  )
+  from public.sites site where site.id=target_site and site.owner_id=auth.uid() and site.archived_at is null
 $$;
 
 -- An unbound collection has its own public catalog. Never convert a collection

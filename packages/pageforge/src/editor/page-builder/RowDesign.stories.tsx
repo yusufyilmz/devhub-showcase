@@ -114,6 +114,32 @@ export const ReadingHero: Story = {
   },
 };
 
+export const MotionPoster: Story = {
+  args: {
+    assets: [{ bytes: 190, id: id(90), label: "Garden film", motion: true, status: "approved" }],
+    snapshot: {
+      ...meta.args.snapshot,
+      page: {
+        ...meta.args.snapshot.page,
+        document: {
+          ...meta.args.snapshot.page.document,
+          backgroundAssetId: id(90),
+          backgroundMotion: true,
+        },
+      },
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Page" }));
+    await expect(await canvas.findByRole("combobox", { name: "Playback" })).toHaveTextContent(
+      "Play on request",
+    );
+    for (const name of ["Crop", "Focal point", "Overlay"]) {
+      await expect(canvas.getByRole("combobox", { name })).toBeVisible();
+    }
+  },
+};
+
 export const HideOnPhone: Story = {
   play: async ({ args, canvas, userEvent }) => {
     const button = (name: string) => canvas.getByRole("button", { name });

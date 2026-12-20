@@ -51,3 +51,48 @@ describe("Pinned page columns", () => {
     expect(rail.className).not.toContain(":sticky");
   });
 });
+
+describe("Row media", () => {
+  afterEach(cleanup);
+  const backgroundMotion = {
+    labels: { pauseBackgroundMotion: "Pause", playBackgroundMotion: "Play" },
+    src: "/draft/video?motion=1",
+  };
+  const slots = [
+    <div key="copy">
+      <h2>Workshop</h2>
+      <a href="#tour">See tour</a>
+    </div>,
+  ];
+  it("keeps a full-width poster separate from the reading column and neighboring still", () => {
+    const { container } = render(
+      <>
+        <PageRow
+          backgroundMotion={backgroundMotion}
+          backgroundUrl="/poster"
+          slots={slots}
+          width="reading"
+        />
+        <PageRow backgroundUrl="/garden" slots={[<p key="copy">Next</p>]} />
+      </>,
+    );
+    const heading = screen.getByRole("heading", { name: "Workshop" });
+    const content = heading.closest("[data-row-content]");
+    expect(content?.className).toContain("max-w-prose");
+    expect(content?.querySelector("[data-slot=motion-background]")).toBeNull();
+    const backdrop = container.querySelector("[data-slot=motion-background]");
+    expect(backdrop?.getAttribute("data-overlay")).toBe("soft");
+    expect(backdrop?.querySelector("img")?.getAttribute("src")).toBe("/poster");
+    expect(backdrop?.contains(screen.getByRole("link"))).toBe(false);
+    expect(screen.getByText("Next").closest("[data-page-width]")?.getAttribute("style")).toContain(
+      "/garden",
+    );
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(container.querySelector("video")).toBeNull();
+  });
+  it("never exposes playback without a poster", () => {
+    render(<PageRow backgroundMotion={backgroundMotion} slots={slots} />);
+    expect(screen.getByRole("link")).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+});

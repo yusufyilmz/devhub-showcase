@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { pageForgeIdSchema, pageForgeSettingsSchema } from "./schema";
+import { pageForgeIdSchema, pageForgeSettingsSchema, pageForgeSlugSchema } from "./schema";
 
 const audience = z.enum(["private", "public"]);
 export const pageForgeReviewSchema = z.object({
@@ -8,8 +8,17 @@ export const pageForgeReviewSchema = z.object({
   collections: z
     .array(z.object({ published: z.number(), slug: z.string(), title: z.string() }))
     .default([]),
+  earlierHandles: z.array(pageForgeSlugSchema).optional(),
   handle: z.string().nullable(),
   history: z.array(z.object({ createdAt: z.string(), id: pageForgeIdSchema, number: z.number() })),
+  liveCollections: z
+    .array(
+      z.object({
+        entries: z.array(z.object({ changed: z.boolean(), slug: pageForgeSlugSchema })),
+        slug: pageForgeSlugSchema,
+      }),
+    )
+    .optional(),
   livePages: z
     .array(
       z.object({
@@ -58,6 +67,7 @@ export const pageForgeAssetsSchema = z.array(
     bytes: z.number(),
     id: pageForgeIdSchema,
     label: z.string(),
+    motion: z.boolean().optional(),
     status: z.enum(["pending", "approved", "revoked"]),
   }),
 );

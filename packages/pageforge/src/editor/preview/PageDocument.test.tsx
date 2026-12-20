@@ -115,6 +115,35 @@ function grouped(): PageForgePageDraft {
   };
 }
 describe("PageForge document preview", () => {
+  it.each(["page", "row"])("renders an owned %s poster before opt-in playback", (scope) => {
+    const content = grouped();
+    const target = scope === "page" ? content.document : content.document.groups[0];
+    if (!target) throw new Error("Missing row");
+    Object.assign(target, {
+      backgroundAssetId: id(90),
+      backgroundCrop: "cover",
+      backgroundMotion: true,
+      backgroundOverlay: "strong",
+      backgroundPosition: "left",
+    });
+    const saved = readPage(serializePage(content));
+    const render = (ownerPreview: boolean) =>
+      renderToStaticMarkup(
+        <PageDocument
+          {...props}
+          assets={[id(8), id(90)]}
+          content={saved}
+          ownerPreview={ownerPreview}
+        />,
+      );
+    const output = render(false);
+    expect(render(true)).toEqual(output);
+    expect(output).toContain('data-slot="motion-poster"');
+    expect(output).toContain(`/images/${id(90)}`);
+    expect(output).not.toContain("<video");
+    expect(output).not.toContain("/artwork/motion/");
+    expect(output).toContain("Details");
+  });
   it("uses one visible hero heading, falling back to the page for a hidden or disabled hero", () => {
     const content = grouped();
     const header = content.sections[1]?.document;

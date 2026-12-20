@@ -9,6 +9,7 @@ import type {
 import { Button } from "@mydevstudio/ui/button";
 import { Pencil } from "@mydevstudio/ui/icons";
 import {
+  MotionBackground,
   PageRow,
   rowVisibility,
   previewSpacing as spacing,
@@ -18,6 +19,7 @@ import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
 import { type PageRenderers, renderPage, resolveBuilderTheme } from "../../pages";
 import { scopeProps } from "../shared/theme";
+import { backgroundMedia } from "./background-media";
 import { ComposedSection } from "./ComposedSection";
 import type { CanvasTools } from "./canvas-layout";
 import { sectionLandmarks } from "./landmarks";
@@ -159,7 +161,7 @@ function renderDocument({
           return <Fragment key={group.id} />;
         return (
           <PageRow
-            backgroundUrl={group.backgroundAssetId && assetUrl(group.backgroundAssetId)}
+            {...backgroundMedia(group, assetUrl, host.settings.language)}
             className={`${visibilityClasses(device, visibility)} ${tools?.selected === group.id ? "outline-2 outline-primary" : ""}`.trim()}
             gap={group.gap}
             id={tools?.row ? group.id : undefined}
@@ -196,26 +198,48 @@ function renderDocument({
           {children}
         </PageForgePageComposition>
       ),
-      page: (document, groups) => (
-        <PageForgePageFrame
-          {...host}
-          grouped={{
-            body: (
-              <ThemeScope
-                {...scopeProps(resolveBuilderTheme(siteTheme, document.theme))}
-                className="grid min-w-0 gap-xl bg-background text-foreground"
-              >
-                {groups}
-              </ThemeScope>
-            ),
-            header: document.header,
-            heroHeading: !!hero,
-          }}
-          title={document.title}
-        >
-          {children}
-        </PageForgePageFrame>
-      ),
+      page: (document, groups) => {
+        const { backgroundUrl, backgroundMotion } = backgroundMedia(
+          document,
+          assetUrl,
+          host.settings.language,
+        );
+        return (
+          <PageForgePageFrame
+            {...host}
+            grouped={{
+              body: (
+                <ThemeScope
+                  {...scopeProps(resolveBuilderTheme(siteTheme, document.theme))}
+                  className="relative isolate grid min-w-0 gap-xl bg-background text-foreground"
+                >
+                  {backgroundUrl &&
+                    (backgroundMotion ? (
+                      <MotionBackground
+                        key={backgroundUrl}
+                        kind="video"
+                        still={backgroundUrl}
+                        {...backgroundMotion}
+                      />
+                    ) : (
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 -z-1 bg-cover bg-center opacity-25"
+                        style={{ backgroundImage: `url("${backgroundUrl}")` }}
+                      />
+                    ))}
+                  {groups}
+                </ThemeScope>
+              ),
+              header: document.header,
+              heroHeading: !!hero,
+            }}
+            title={document.title}
+          >
+            {children}
+          </PageForgePageFrame>
+        );
+      },
       section: (section, placement) =>
         renderPlacement(
           placement,

@@ -69,7 +69,7 @@ export function transferDesign(
   pageIds: Map<string, string>,
   allocate: () => string,
   content: boolean,
-  bundled = false,
+  media: "omit" | "png" | "same-site" = "omit",
 ) {
   const layout = new Map<string, string>();
   const nodes = new Map<string, string>();
@@ -84,7 +84,15 @@ export function transferDesign(
       if (key === "id" || key === "pinSlotId") return mapped(layout, value);
       if (key === "sectionId") return mapped(nodes, value);
       if (!content && (key === "seo" || key === "pageType")) return undefined;
-      if (!bundled && key === "backgroundAssetId") return undefined;
+      if (media === "omit" && key === "backgroundAssetId") return undefined;
+      // Bundles carry PNG posters only. Video and its treatment belong to the source site.
+      if (
+        media !== "same-site" &&
+        ["backgroundMotion", "backgroundCrop", "backgroundPosition", "backgroundOverlay"].includes(
+          key,
+        )
+      )
+        return undefined;
       return value;
     }),
   );
@@ -101,7 +109,7 @@ export function transferDesign(
         return target;
       }
       if (key === "collectionId") throw new RangeError("Cannot transfer a collection widget");
-      return bundled ? value : portableContent(key, value, content, anchors);
+      return media === "omit" ? portableContent(key, value, content, anchors) : value;
     }),
   );
   return pageForgePageDraftSchema.parse({ document, sections });

@@ -222,7 +222,7 @@ export function PagePanels({
       <p className="text-sm text-muted-foreground">
         Rows and sections follow this spacing unless you override it.
       </p>
-      <PageDesign change={change} document={page.document} />
+      <PageDesign assets={assets} change={change} document={page.document} />
       {page.document.groups.length > 0 && <h3>Row layouts</h3>}
       {page.document.groups.map((row, index) => {
         const labels = row.slots.flatMap((slot) =>

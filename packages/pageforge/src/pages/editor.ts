@@ -140,7 +140,7 @@ export const pageEditor = {
     },
   },
   copyTemplatePage(page: Page, links: Map<string, string>) {
-    return transferDesign(page, links, id, true, true);
+    return transferDesign(page, links, id, true, "same-site");
   },
   createHistory,
   createStarterSection,

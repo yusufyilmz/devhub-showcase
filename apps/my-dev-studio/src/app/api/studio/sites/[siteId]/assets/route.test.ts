@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  motion: vi.fn(async () => "40000000-0000-4000-8000-000000000008"),
+  prepare: vi.fn(async () => ({ poster: "PNG", video: "MP4" })),
+  review: vi.fn<() => Promise<object | null>>(async () => ({})),
   upload: vi.fn(async () => "40000000-0000-4000-8000-000000000009"),
 }));
 vi.mock("@mydevstudio/services/auth", () => ({
@@ -9,7 +12,15 @@ vi.mock("@mydevstudio/services/auth", () => ({
 }));
 vi.mock("@/features/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
 vi.mock("@internal/lib/services/pageforge-releases", () => ({
-  getPageForgeReleases: async () => ({ uploadAsset: mocks.upload }),
+  getPageForgeReleases: async () => ({
+    review: mocks.review,
+    uploadAsset: mocks.upload,
+    uploadMotion: mocks.motion,
+  }),
+}));
+vi.mock("@/features/pageforge/media/motion-rendition", () => ({
+  MotionUnavailableError: class extends Error {},
+  makePageForgeMotion: mocks.prepare,
 }));
 vi.mock("@/features/pageforge/media/image-rendition", () => ({
   makePageForgeRendition: async () => "encoded",
@@ -18,16 +29,19 @@ vi.mock("@/features/pageforge/media/image-rendition", () => ({
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
+import { MotionUnavailableError } from "@/features/pageforge/media/motion-rendition";
+
 import { POST } from "./route";
 
 const siteId = "10000000-0000-4000-8000-000000000001";
 const params = Promise.resolve({ siteId });
 
-function request(accept?: string, origin = "https://studio.test") {
+function request(accept?: string, origin = "https://studio.test", motion = false) {
   const body = new FormData();
   body.set("label", "Harbour");
   body.set("requestId", "50000000-0000-4000-8000-000000000001");
-  body.set("image", new File(["png"], "harbour.png", { type: "image/png" }));
+  if (motion) body.set("motion", new File(["gif"], "harbour.gif", { type: "image/gif" }));
+  else body.set("image", new File(["png"], "harbour.png", { type: "image/png" }));
   const headers = new Headers({ "content-length": "1000", origin });
   if (accept) headers.set("accept", accept);
   return new Request(`https://studio.test/api/studio/sites/${siteId}/assets`, {
@@ -60,6 +74,33 @@ describe("site image uploads", () => {
       assetId: "40000000-0000-4000-8000-000000000009",
       result: "uploaded",
     });
+  });
+
+  it("stores the processed poster and silent video together under the same request ID", async () => {
+    const response = await POST(request("application/json", undefined, true), { params });
+    expect(response.status).toBe(201);
+    expect(mocks.motion).toHaveBeenCalledWith(
+      siteId,
+      "Harbour",
+      { poster: "PNG", video: "MP4" },
+      "50000000-0000-4000-8000-000000000001",
+    );
+    expect(mocks.upload).not.toHaveBeenCalled();
+  });
+
+  it("does not run conversion for an inaccessible site", async () => {
+    mocks.review.mockResolvedValueOnce(null);
+    const response = await POST(request("application/json", undefined, true), { params });
+    expect(response.status).toBe(404);
+    expect(mocks.prepare).not.toHaveBeenCalled();
+  });
+
+  it("keeps an unavailable converter distinct from invalid input without storing partial assets", async () => {
+    mocks.prepare.mockRejectedValueOnce(new MotionUnavailableError());
+    const response = await POST(request("application/json", undefined, true), { params });
+    expect(await response.json()).toEqual({ result: "unavailable" });
+    expect(mocks.motion).not.toHaveBeenCalled();
+    expect(mocks.upload).not.toHaveBeenCalled();
   });
 
   it("reports a full allowance as JSON without an id", async () => {
