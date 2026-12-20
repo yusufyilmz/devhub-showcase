@@ -105,7 +105,8 @@ function install(dir, pkg, extra = {}) {
     join(dir, "package.json"),
     JSON.stringify({ dependencies, name: "package-consumer", private: true, type: "module" }),
   );
-  run(dir, "pnpm", "install", "--ignore-scripts");
+  // The disposable consumer adds optional peers on its second install, even in CI.
+  run(dir, "pnpm", "install", "--ignore-scripts", "--no-frozen-lockfile");
 }
 
 function checkImports(dir, imports, baseline = []) {

@@ -18,7 +18,7 @@ The review started at `9912e7a100ecdb723c4dcd63d0c311057f4a2235` on `main` with 
 | Regression tests | All nine focused tests passed after the fixes. The three shared packages passed 1,633 Vitest tests in 313 files. |
 | Types and lint | All three package typechecks and `pnpm check:quick` passed. |
 | Secret checks | Gitleaks 8.30.1 reported no matches in the package at its repository path, the three commits scanned under that path or any of the three extracted archives. A separate copy matched the project's Figma file identifier. It was confirmed against the project URL and the existing [allowlist](../../.gitleaks.toml). |
-| Dependencies | Installed direct dependencies matched the lockfile. The dev-tools graph contained 148 runtime entries and 325 including development dependencies, all with SHA-512 integrity metadata. Both live advisory checks stopped at npm registry DNS resolution. |
+| Dependencies | Installed direct dependencies matched the lockfile. The dev-tools graph contained 148 runtime entries and 325 including development dependencies, all with SHA-512 integrity metadata. DNS blocked the local audits. The [GitHub validation job](https://github.com/yusufyilmz/mydevstudio/actions/runs/50637582347/job/156250232925) ran `pnpm check:security` and reported no known vulnerabilities. |
 
 ## Release rehearsal
 
@@ -32,4 +32,6 @@ The [consumer checks](../../shared/dev-tools/pack/npm-packages.node-test.mjs) pa
 
 ## Follow-up
 
-Run the dependency audits with registry access. Confirm the [release workflow](../deployments.md#npm-package-checks) validates the pull request without publishing. After an approved release, compare npm versions, integrity and provenance with the validated artifacts. No public publish was attempted during the local review.
+The first hosted run passed the audit and all 1,633 tests, then stopped because the temporary consumer added optional providers to a frozen lockfile. Publication was skipped. The [rehearsal](../../shared/dev-tools/pack/npm-packages.node-test.mjs) now allows only the disposable consumer to update its lockfile. The repository install remains frozen.
+
+Check the latest [release validation on PR #270](https://github.com/yusufyilmz/mydevstudio/pull/270/checks) before merging. After an approved release, compare npm versions, integrity and provenance with the validated artifacts. No public publish was attempted during the local review.

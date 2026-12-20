@@ -20,9 +20,9 @@ The [Studio login page](../../apps/my-dev-studio/src/app/(platform)/login/page.t
 | Privacy | The reviewed login code sends credentials to the configured endpoint. Source checks found no direct console logging, browser storage or cookie access in the shipping UI components. [Billing controls](../../shared/ui/src/displays/billing/BillingActions.tsx) delegate actions to the host. The host remains responsible for authorization. |
 | Secrets | Gitleaks 8.30.1 reported no matches in the UI directory, the three commits scanned under its current path or the extracted candidate. The worktree secret check also passed. |
 | Packaging | The 596-file archive included the corrected login panel. A clean offline install with lifecycle scripts disabled passed checks for all 239 export targets and imports. The [consumer](../../shared/ui/docs/npm.md) passed both strict and non-strict TypeScript checks. |
-| Dependency advisories | Both workspace audits stopped because the npm registry hostname could not resolve. No advisory result was available. |
+| Dependency advisories | DNS blocked the local audits. The [GitHub validation job](https://github.com/yusufyilmz/mydevstudio/actions/runs/50637582347/job/156250232925) ran the workspace audit and reported no known vulnerabilities before a separate consumer installation failure. |
 | Browser checks | The Storybook test server could not bind a local port. A separate Chromium launch failed with a permissions error. No manual browser, live provider or production verification ran. |
 
 ## Follow-up
 
-Run the [sign-in checklist](../testing/manual-testing.md#authentication) on an isolated preview, including steps 7 and 8. Repeat the login stories in Chromium and the dependency audits with registry access before release.
+Run the [sign-in checklist](../testing/manual-testing.md#authentication) on an isolated preview, including steps 7 and 8. Repeat the login stories in Chromium and confirm the latest [package validation](https://github.com/yusufyilmz/mydevstudio/pull/270/checks) before release.
