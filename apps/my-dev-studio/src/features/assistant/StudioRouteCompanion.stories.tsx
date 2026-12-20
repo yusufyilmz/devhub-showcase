@@ -7,7 +7,7 @@ const meta = {
   args: { locale: "en" },
   component: StudioRouteCompanion,
   parameters: { layout: "fullscreen" },
-  title: "Studio/Assistant/Route Companion",
+  title: "App/Assistant/Studio Route Companion",
 } satisfies Meta<typeof StudioRouteCompanion>;
 export default meta;
 

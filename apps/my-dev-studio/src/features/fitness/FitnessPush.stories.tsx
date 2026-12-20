@@ -13,7 +13,7 @@ const device = {
 const meta = {
   args: { device },
   component: FitnessPushSettings,
-  title: "Studio/Fitness/Notifications",
+  title: "App/Fitness/Fitness Push",
 } satisfies Meta<typeof FitnessPushSettings>;
 export default meta;
 type Story = StoryObj<typeof meta>;

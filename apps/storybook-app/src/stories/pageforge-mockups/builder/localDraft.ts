@@ -1,5 +1,5 @@
-import { isAppearanceKey, isAppearanceValue } from "@shared/config/theme";
 import { localStorageBase } from "@shared/runtime/browser-storage";
+import { isAppearanceKey, isAppearanceValue } from "@shared/types/appearance";
 import {
   pageForgeBuilderTypeSchema,
   pageForgeIdSchema,

@@ -4,8 +4,6 @@ import "./appearance-options.css";
 
 import { animate } from "framer-motion";
 
-import { type EffectVariable, effectOptions, isAppearanceValue } from "@shared/config/theme";
-
 import { Button } from "../../actions/button";
 import {
   Accordion,
@@ -13,6 +11,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../../collections/accordion";
+import { type EffectVariable, effectOptions, isAppearanceValue } from "../model/appearance";
 import type { ControlledAppearanceOptionsProps } from "./AppearanceOptions";
 import { matchingEffects } from "./options";
 import { appearanceLabel, effectRecipe } from "./styles";

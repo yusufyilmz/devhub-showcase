@@ -1,6 +1,5 @@
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
+import { cn } from "../../styles/cn";
 
 export type SchedulingEventPresentation = "chip" | "block";
 export type SchedulingEventState = "default" | "focus";

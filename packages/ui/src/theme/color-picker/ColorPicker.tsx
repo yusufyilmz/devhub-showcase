@@ -1,9 +1,8 @@
 "use client";
 
-import { appearanceOptions, isAppearanceValue } from "@shared/config/theme";
-
 import { useRootAttribute } from "../../hooks/useRootAttribute";
 import { appearanceLabel } from "../appearance/styles";
+import { appearanceOptions, isAppearanceValue } from "../model/appearance";
 import { PalettePicker } from "../palette-picker";
 import { useThemeScopeValue } from "../theme-scope/context";
 import type { ColorPickerProps, ColorPreference } from "./types";

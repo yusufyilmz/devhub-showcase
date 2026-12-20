@@ -5,7 +5,7 @@ import type * as React from "react";
 import { CheckIcon, MinusIcon } from "lucide-react";
 import { Checkbox as CheckboxPrimitive } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 export type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root>;
 

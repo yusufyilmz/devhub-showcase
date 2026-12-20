@@ -3,6 +3,7 @@ import { expect } from "storybook/test";
 
 import { UserMenuTrigger } from "../../navigation/profile-menu";
 import { SearchBar } from "../../navigation/search-bar";
+import { exampleFooter, turkishLayout } from "../../story-helpers/layout";
 import { StudioHeading } from "../heading/StudioHeading";
 import { StudioFooter, StudioHeader, StudioLayout } from "./index";
 
@@ -13,7 +14,13 @@ const meta = {
         <h1 className="text-3xl font-semibold">Your sites</h1>
       </main>
     ),
-    links: [{ href: "/studio/sites", label: "Sites" }],
+    footerGroups: exampleFooter("/studio"),
+    links: [
+      { href: "/studio", label: "Workspace" },
+      { href: "/studio/sites", label: "Sites" },
+      { href: "/#examples", label: "Examples" },
+      { href: "/#questions", label: "Help" },
+    ],
     tools: <UserMenuTrigger initials="AR" name="Alex Rivera" subtitle="Pro plan" />,
   },
   component: StudioLayout,
@@ -47,8 +54,19 @@ export const Turkish: Story = {
         <h1 className="text-3xl">Hesap ayarları</h1>
       </main>
     ),
-    links: [],
-    locale: "tr",
+    links: [
+      { href: "/studio", label: "Çalışma alanı" },
+      { href: "/tr#examples", label: "Örnekler" },
+      { href: "/tr#questions", label: "Yardım" },
+    ],
+    ...turkishLayout,
+    footerGroups: exampleFooter("/studio", true),
+    labels: {
+      navigation: "Stüdyo gezinme menüsü",
+      skip: "İçeriğe geç",
+      switchToDark: "Koyu temaya geç",
+      switchToLight: "Açık temaya geç",
+    },
   },
 };
 export const Header: Story = {
@@ -59,9 +77,12 @@ export const Header: Story = {
   },
   render: (args) => (
     <StudioHeader
+      links={args.links}
       search={<SearchBar aria-label="Search Studio" placeholder="Design system" />}
       tools={args.tools}
     />
   ),
 };
-export const Footer: Story = { render: () => <StudioFooter /> };
+export const Footer: Story = {
+  render: (args) => <StudioFooter footerGroups={args.footerGroups} />,
+};

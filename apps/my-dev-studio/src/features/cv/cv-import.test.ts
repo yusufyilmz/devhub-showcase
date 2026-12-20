@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MAX_CV_BYTES } from "@shared/lib/services/cv-file";
-import { extractedCv } from "@shared/test-fixtures/cv-import-fixture";
+import { extractedCv } from "@shared/test/fixtures/cv-import-fixture";
 
 const mocks = vi.hoisted(() => ({
   extract: vi.fn(),

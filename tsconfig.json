@@ -17,7 +17,6 @@
       "@shared/notifications": ["./packages/notifications/src/index.ts"],
       "@shared/notifications/*": ["./packages/notifications/src/*"],
       "@shared/test/*": ["./tools/test/*.ts"],
-      "@shared/theme/*": ["./packages/theme/src/*"],
       "@shared/types": ["./packages/types/src/index.ts"]
     },
     "types": ["node", "vitest/globals"]
@@ -29,8 +28,8 @@
     "packages/**/*.test.tsx",
     "apps/**/*.test.ts",
     "apps/**/*.test.tsx",
-    "tools/cli/**/*.ts",
-    "tools/cli/**/*.tsx",
+    "tools/dev-tools/**/*.ts",
+    "tools/dev-tools/**/*.tsx",
     "vitest.config.mts",
     "apps/my-dev-studio/uitests/e2e/**/*.ts",
     "apps/my-dev-studio/playwright.config.ts",

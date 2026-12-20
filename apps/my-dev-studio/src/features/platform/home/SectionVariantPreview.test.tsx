@@ -2,11 +2,12 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { createSectionExample, LibraryPicker } from "@shared/pageforge/portfolio/section-catalog";
+import { createSectionExample } from "@shared/pageforge/portfolio/section-catalog";
 import { getSectionRenderers } from "@shared/types";
-import { HomePreviewThemeProvider } from "@shared/ui/home-section";
+import { LibraryPicker } from "@shared/ui/library-picker";
 
 import { SectionVariantPreview } from "./SectionVariantPreview";
+import { HomePreviewThemeProvider } from "./sections/PreviewTheme";
 
 describe("SectionVariantPreview", () => {
   afterEach(cleanup);
@@ -43,7 +44,12 @@ describe("SectionVariantPreview", () => {
     }));
     render(
       <HomePreviewThemeProvider>
-        <LibraryPicker items={items} />
+        <LibraryPicker
+          emptyMessage="No matches"
+          filterLabel="Search"
+          items={items}
+          resultsLabel="Examples"
+        />
       </HomePreviewThemeProvider>,
     );
     expect(screen.getByRole("radio", { checked: true, name: "Cards" })).toBeTruthy();

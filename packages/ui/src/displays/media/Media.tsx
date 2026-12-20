@@ -6,13 +6,12 @@ import { type ComponentProps, type ReactNode, useState } from "react";
 
 import { ArrowRight, ArrowUpRight, ImageOff, Link2, Play } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-import { getSocialWork } from "@shared/types";
-import { safeLink } from "@shared/utils";
-
 import { Button, buttonVariants } from "../../actions/button";
 import { cardVariants } from "../../cards/card";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
+import { safeLink } from "../../utils/safe-link";
+import { getSocialWork } from "./social-work";
 import { isMediaUrl, isNativeVideo } from "./sources";
 
 type PreviewDetails = {

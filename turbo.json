@@ -3,7 +3,11 @@
   "agentGuidance": true,
   "boundaries": {
     "tags": {
-      "shared": { "dependencies": { "deny": ["app"] } }
+      "shared": {
+        "dependencies": {
+          "deny": ["app"]
+        }
+      }
     }
   },
   "futureFlags": {
@@ -43,32 +47,77 @@
     "ui": "tui"
   },
   "tasks": {
+    "//#audit:quality:tasks": {
+      "dependsOn": [
+        "//#check:packages",
+        "//#check:duplicates",
+        "//#check:depcheck",
+        "//#check:depcheck:workspaces",
+        "//#check:unused:deps"
+      ]
+    },
+    "//#check:accessibility": { "cache": false },
+    "//#check:agents": { "cache": false },
     "//#check:architecture": { "cache": false },
+    "//#check:assist": { "cache": false },
+    "//#check:boundaries": { "cache": false },
+    "//#check:build": { "cache": false },
+    "//#check:bundle-size": { "cache": false },
+    "//#check:catalogs": { "cache": false },
+    "//#check:ci:tasks": {
+      "dependsOn": ["//#check:static", "//#check:security"]
+    },
     "//#check:circular": { "cache": false },
     "//#check:complexity": { "cache": false },
+    "//#check:coverage": { "cache": false },
+    "//#check:dead-css": {
+      "cache": false,
+      "dependsOn": ["//#check:source:scan"]
+    },
     "//#check:depcheck": { "cache": false },
     "//#check:depcheck:workspaces": { "cache": false },
     "//#check:dependencies:tasks": {
       "dependsOn": ["//#check:architecture", "//#check:circular"]
     },
     "//#check:docs:format": { "cache": false },
+    "//#check:docs:tasks": {
+      "dependsOn": ["//#check:agents", "//#check:docs:format", "//#lint:docs"]
+    },
     "//#check:duplicates": { "cache": false },
+    "//#check:env": { "cache": false },
     "//#check:exports": { "cache": false },
+    "//#check:file-size": {
+      "cache": false,
+      "dependsOn": ["//#check:source:scan"]
+    },
+    "//#check:format": { "cache": false },
+    "//#check:i18n": { "cache": false },
+    "//#check:licenses": { "cache": false },
     "//#check:links": { "cache": false },
     "//#check:lint": { "cache": false },
+    "//#check:outdated": { "cache": false },
     "//#check:packages": { "cache": false },
     "//#check:quick:tasks": {
       "dependsOn": ["//#check:complexity", "//#check:exports", "//#check:lint"]
     },
     "//#check:repository:tasks": {
-      "dependsOn": ["//#check:links", "//#check:skills:tasks"]
+      "dependsOn": ["//#check:agents", "//#check:links", "//#check:skills:tasks"]
     },
     "//#check:secrets": { "cache": false },
+    "//#check:secrets:worktree": { "cache": false },
     "//#check:security": { "cache": false },
+    "//#check:security:prod": { "cache": false },
+    "//#check:skills:strict": { "cache": false },
     "//#check:skills:tasks": {
       "dependsOn": ["//#check:skills:validate", "//#test:agent-authoring"]
     },
     "//#check:skills:validate": { "cache": false },
+    "//#check:source:scan": { "cache": false },
+    "//#check:staged:agents": { "cache": false },
+    "//#check:staged:biome": { "cache": false },
+    "//#check:staged:catalogs": { "cache": false },
+    "//#check:staged:markdown": { "cache": false },
+    "//#check:staged:skills": { "cache": false },
     "//#check:static": {
       "dependsOn": [
         "//#check:dependencies:tasks",
@@ -77,10 +126,78 @@
       ]
     },
     "//#check:strict:biome": { "cache": false },
+    "//#check:strict:tasks": {
+      "dependsOn": ["//#check:strict:biome", "//#lint:docs"]
+    },
+    "//#check:tasks": {
+      "dependsOn": [
+        "//#check:staged:biome",
+        "//#check:staged:markdown",
+        "//#check:staged:skills",
+        "//#check:staged:catalogs",
+        "//#check:staged:agents",
+        "//#check:secrets"
+      ]
+    },
+    "//#check:todos": {
+      "cache": false,
+      "dependsOn": ["//#check:source:scan"]
+    },
+    "//#check:types": { "cache": false },
+    "//#check:ui-catalog": { "cache": false },
+    "//#check:ui-effects": { "cache": false },
+    "//#check:unit": { "cache": false },
+    "//#check:unused": { "cache": false },
     "//#check:unused:code": { "cache": false },
     "//#check:unused:deps": { "cache": false },
+    "//#check:unused:docs": { "cache": false },
+    "//#check:unused:files": { "cache": false },
+    "//#check:unused:namespaces": { "cache": false },
+    "//#check:unused:tasks": {
+      "dependsOn": [
+        "//#check:unused:deps",
+        "//#check:unused:code",
+        "//#check:duplicates",
+        "//#check:depcheck"
+      ]
+    },
+    "//#health:tasks": {
+      "dependsOn": [
+        "//#check:docs:format",
+        "//#lint:docs",
+        "//#check:unused:docs",
+        "//#check:duplicates",
+        "//#check:depcheck",
+        "//#check:depcheck:workspaces",
+        "//#check:i18n",
+        "//#check:unused:code",
+        "//#check:unused:deps",
+        "//#check:dead-css",
+        "//#check:file-size",
+        "//#check:todos",
+        "//#check:bundle-size",
+        "//#check:env",
+        "//#check:licenses",
+        "//#check:accessibility"
+      ]
+    },
     "//#lint:docs": { "cache": false },
     "//#test:agent-authoring": { "cache": false },
+    "//#verify:builds": {
+      "cache": false,
+      "dependsOn": ["//#verify:tests"]
+    },
+    "//#verify:tasks": {
+      "dependsOn": ["//#verify:builds"]
+    },
+    "//#verify:tests": {
+      "cache": false,
+      "dependsOn": ["//#verify:types"]
+    },
+    "//#verify:types": {
+      "cache": false,
+      "dependsOn": ["//#check:static", "//#check:security", "//#check:secrets"]
+    },
     "build": {
       "dependsOn": ["^build"],
       "description": "Compile a package or app for production.",

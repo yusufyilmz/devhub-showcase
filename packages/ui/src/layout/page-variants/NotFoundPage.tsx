@@ -4,21 +4,32 @@ import { useRouter } from "next/navigation";
 
 import { ArrowLeft } from "lucide-react";
 
-import { useMessages } from "@shared/i18n/react";
-
 import { Button } from "../../actions/button";
 import { NotFound } from "../../feedback/not-found";
 import { recoveryPageStyles } from "./styles";
 
-export function NotFoundPage() {
+const defaults = {
+  goBack: "Go Back",
+  goHome: "Go Home",
+  message: "Oops! The page you're looking for doesn't exist.",
+  title: "Page Not Found",
+};
+
+export function NotFoundPage({
+  labels,
+  homeHref = "/",
+}: {
+  labels?: Partial<typeof defaults>;
+  homeHref?: string;
+}) {
   const router = useRouter();
-  const { pages } = useMessages();
-  const { notFoundPage } = pages;
+  const notFoundPage = { ...defaults, ...labels };
 
   return (
     <NotFound
       buttonText={notFoundPage.goHome}
       description={notFoundPage.message}
+      homeHref={homeHref}
       secondaryAction={
         <Button
           className={recoveryPageStyles.button}

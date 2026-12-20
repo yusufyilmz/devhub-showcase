@@ -1,5 +1,4 @@
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export interface ContentTextProps {

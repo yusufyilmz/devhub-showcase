@@ -2,13 +2,13 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
+import { getPortfolioThemeVariables, type PortfolioTheme, portfolioThemes } from "@shared/types";
 import {
   type AppearanceValue,
   interfaceThemePresets,
   isAppearanceValue,
   themeOptions,
-} from "@shared/config/theme";
-import { getPortfolioThemeVariables, type PortfolioTheme, portfolioThemes } from "@shared/types";
+} from "@shared/types/appearance";
 
 import { accountPreferenceSession } from "../storage/accountPreferenceSession";
 import { themePreferenceAliases } from "../storage/themePreferences";

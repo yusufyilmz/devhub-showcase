@@ -6,8 +6,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Command as CommandPrimitive } from "cmdk";
 import { Search, X } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { menuRowClass, menuSeparatorClass, menuShadow, menuShortcutClass } from "../menu-styles";
 import { usePortalScope } from "../portal-scope";
 import { useReturnFocus } from "../return-focus";

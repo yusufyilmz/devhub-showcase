@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 import { Sparkles } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 export type AssistantGlyphProps = ComponentProps<typeof Sparkles>;
 

@@ -1,6 +1,6 @@
 import type { PersistStorage } from "zustand/middleware";
 
-import { storage } from "@shared/config/storage";
+import { storage } from "./local-storage";
 
 function browserStorage(kind: "localStorage" | "sessionStorage") {
   function access<T>(operation: (area: Storage) => T): T | undefined {

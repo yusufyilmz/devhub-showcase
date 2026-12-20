@@ -16,11 +16,11 @@ import {
   effectGroups,
   type EffectIntensity as Intensity,
   effectIntensities as intensities,
-} from "@shared/config/theme";
+} from "@shared/types/appearance";
 import { Background, type BackgroundEffect } from "@shared/ui/background";
 import { ThemeScope } from "@shared/ui/theme-scope";
 
-/** Global theme recipes from packages/theme/src/tokens/effects/index.css. */
+/** Global theme recipes from packages/ui/src/styles/tokens/effects/index.css. */
 const materials = [
   "glass",
   "frosted",

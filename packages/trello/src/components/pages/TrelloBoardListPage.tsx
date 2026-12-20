@@ -4,7 +4,7 @@ import { type CSSProperties, type FC, type ReactNode, useEffect, useRef, useStat
 
 import { shallow } from "zustand/shallow";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "@shared/ui/cn";
 import { Flex } from "@shared/ui/flex";
 import { Typography } from "@shared/ui/typography";
 import { logger } from "@shared/utils/client-logger";

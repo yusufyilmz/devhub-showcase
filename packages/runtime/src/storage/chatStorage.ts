@@ -1,6 +1,5 @@
-import { storage } from "@shared/config/storage";
-
 import { sessionStorageBase, versionedStorage } from "./browserStorage";
+import { storage } from "./local-storage";
 
 type ChatScope = { id: string; revision: number };
 

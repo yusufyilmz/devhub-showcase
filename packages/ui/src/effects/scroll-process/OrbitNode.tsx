@@ -1,6 +1,6 @@
 import { type MotionValue, m, useTransform } from "framer-motion";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 /** Orbit radius in pixels. */
 export const orbitRadius = 180;

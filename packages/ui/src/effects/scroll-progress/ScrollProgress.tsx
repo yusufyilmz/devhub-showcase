@@ -2,8 +2,7 @@
 
 import { type CSSProperties, useCallback, useState } from "react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { useScrollWatch } from "../scroll/useScrollWatch";
 
 export type ScrollProgressProps = { className?: string };

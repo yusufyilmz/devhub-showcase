@@ -2,11 +2,10 @@ import type { ComponentProps } from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-import { safeLink } from "@shared/utils";
-
 import { buttonVariants } from "../../actions/button";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
+import { safeLink } from "../../utils/safe-link";
 
 export type ItemContentProps = ComponentProps<"div"> & {
   /** Short label such as a role, category or name. Omit to hide it. */

@@ -1,7 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { barSurfaceClass } from "./surface";
 
 export type HeaderContext = "public" | "studio" | "portfolio";

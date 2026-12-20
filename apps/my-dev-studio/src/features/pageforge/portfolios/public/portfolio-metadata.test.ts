@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { getNameInitials, urls } from "@shared/config";
+import { urls } from "@shared/config";
 import { listPublishedPortfolioLinks } from "@shared/lib/services/published-profile";
 import { profile } from "@shared/types";
+import { getNameInitials } from "@shared/types/portfolio";
 
 import { platformSeo } from "@/lib/site/get-site";
 

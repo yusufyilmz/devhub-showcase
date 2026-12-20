@@ -1,4 +1,4 @@
-import type { AppearanceValue } from "@shared/config/theme";
+import type { AppearanceValue } from "../model/appearance";
 
 export type ColorPreference = "brand" | "companion";
 

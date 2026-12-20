@@ -45,7 +45,7 @@ const meta = {
   component: PageBuilder,
   id: "studio-pageforge-page-builder",
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "PageForge/Editor/Page Builder",
+  title: "PageForge/Original/Page Builder",
 } satisfies Meta<typeof PageBuilder>;
 export default meta;
 

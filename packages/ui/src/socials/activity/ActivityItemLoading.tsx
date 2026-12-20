@@ -1,6 +1,5 @@
-import { cn } from "@shared/theme/cn";
-
 import { Skeleton } from "../../feedback/skeleton";
+import { cn } from "../../styles/cn";
 
 export type ActivityItemLoadingProps = {
   className?: string;

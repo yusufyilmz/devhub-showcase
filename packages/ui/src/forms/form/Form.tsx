@@ -14,8 +14,7 @@ import {
 
 import { Slot } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { Label } from "../label";
 

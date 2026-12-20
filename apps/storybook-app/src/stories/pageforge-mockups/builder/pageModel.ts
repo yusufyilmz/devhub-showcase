@@ -1,4 +1,3 @@
-import type { AppearanceValues } from "@shared/config/theme";
 import {
   applySectionCommands,
   copySection,
@@ -6,6 +5,7 @@ import {
   createSectionLayout,
   sectionReferences,
 } from "@shared/pageforge/sections";
+import type { AppearanceValues } from "@shared/types/appearance";
 import {
   type PageForgeBuilderType,
   type PageForgePageGroup,

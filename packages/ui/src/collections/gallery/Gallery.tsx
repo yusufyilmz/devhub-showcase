@@ -2,8 +2,7 @@ import { Children, type ComponentProps, type ReactNode } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import {
   Carousel,
   CarouselContent,

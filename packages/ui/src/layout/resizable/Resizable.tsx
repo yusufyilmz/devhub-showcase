@@ -5,7 +5,7 @@ import { Group, type Layout, Panel, Separator } from "react-resizable-panels";
 
 import { GripVerticalIcon } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 export type ResizableOrientation = "horizontal" | "vertical";
 /** `default` gives the first panel a narrow share; `resized` splits the space evenly. */

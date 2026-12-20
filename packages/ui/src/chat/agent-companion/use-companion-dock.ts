@@ -1,12 +1,10 @@
 "use client";
 
-import { type MouseEvent, type PointerEvent, useEffect, useRef, useState } from "react";
+import { type MouseEvent, type PointerEvent, useRef, useState } from "react";
 
-import { accountPreferenceSession, companionStorage } from "@shared/runtime/storage";
-
+import { type CompanionLayout as Layout, useCompanionLayout } from "./layout-storage";
 import { clampLauncherSize } from "./sizing";
 
-type Layout = NonNullable<ReturnType<typeof companionStorage.readLayout>>;
 type Gesture = {
   pointer: number;
   x: number;
@@ -33,23 +31,11 @@ export function useCompanionDock(
   initialSize?: number,
 ) {
   const restingX = defaultSide === "right" ? 1 : 0;
-  const [layout, setLayout] = useState<Layout>();
+  const { layout, save } = useCompanionLayout(agent, floating);
   const [pending, setPending] = useState<Layout>();
   const container = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture>(null);
   const didDrag = useRef(false);
-
-  useEffect(() => {
-    if (!floating) return;
-    const refresh = () => setLayout(companionStorage.readLayout(agent) ?? undefined);
-    refresh();
-    return accountPreferenceSession.subscribe(refresh);
-  }, [agent, floating]);
-
-  function save(next: Layout) {
-    setLayout(next);
-    companionStorage.writeLayout(agent, next);
-  }
 
   const current = pending ?? layout ?? { x: restingX, y: 1 };
   const side: "left" | "right" = current.x < 0.5 ? "left" : "right";

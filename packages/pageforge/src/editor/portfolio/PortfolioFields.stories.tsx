@@ -21,7 +21,7 @@ const meta = {
       />
     );
   },
-  title: "PageForge/Portfolio/Fields",
+  title: "PageForge/Portfolio/Portfolio Fields",
 } satisfies Meta<typeof LinesField>;
 export default meta;
 type Story = StoryObj<typeof meta>;

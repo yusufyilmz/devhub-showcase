@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 export type TimelineProps = ComponentProps<"ol"> & {
   /** TimelineItem children, in chronological order. */

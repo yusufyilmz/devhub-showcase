@@ -57,7 +57,7 @@ const meta = {
     },
   },
   component: ReviewDraft,
-  title: "PageForge/Site/Review Draft",
+  title: "PageForge/Site Builder/Review Draft",
 } satisfies Meta<typeof ReviewDraft>;
 export default meta;
 export const SavedDesign: StoryObj<typeof meta> = {

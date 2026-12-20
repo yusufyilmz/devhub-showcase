@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-This file applies to `apps/my-dev-studio` only. Package name `my-dev-studio`. The longer map is [Developing the MyDevStudio app](../../.agents/skills/developing-my-dev-studio-app/SKILL.md). Product notes are indexed in [docs/dev-studio](../../docs/dev-studio/README.md).
+This file applies to `apps/my-dev-studio` only. Package name `my-dev-studio`. Use the [development decision map](../../.agents/skills/repo-development/SKILL.md#decision-map) to select a workflow. Start with [Studio](../../.agents/skills/repo-development/workflows/studio.md) for routes, screens and app bindings. Product notes are indexed in [docs/dev-studio](../../docs/dev-studio/README.md).
 
 ### Where code goes
 

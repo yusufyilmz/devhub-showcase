@@ -8,7 +8,7 @@ import { compile } from "@tailwindcss/node";
 import { motionDurations, motionEasings, resolveMotion } from "./index";
 
 const source = resolve(import.meta.dirname, "..");
-const theme = resolve(source, "../../theme/src/tokens");
+const theme = resolve(source, "styles/tokens");
 
 const presets = [
   "fade",

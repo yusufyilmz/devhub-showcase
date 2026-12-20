@@ -6,7 +6,7 @@ import { SiteImportView } from "./SiteImportView";
 const meta = {
   args: { apply: async () => {}, review: async () => ({ error: "Choose a site file." }) },
   component: SiteImportView,
-  title: "PageForge/Site/Import",
+  title: "PageForge/Site Builder/Site Import View",
 } satisfies Meta<typeof SiteImportView>;
 export default meta;
 export const ImportLimits: StoryObj<typeof meta> = {

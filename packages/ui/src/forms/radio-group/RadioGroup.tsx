@@ -4,8 +4,7 @@ import { type ComponentProps, createContext } from "react";
 
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { radioControlClassName } from "./styles";
 
 // A labelled RadioButton uses the same Radix item as custom group content.

@@ -1,0 +1,25 @@
+{
+  "name": "{{packagePrefix}}{{kebabCase packageName}}",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsdown",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "typecheck": "tsc --noEmit",
+    "types:check": "pnpm typecheck",
+    "format": "biome format --write ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+
+    {{#if (configScope)}}
+    "{{configScope}}/typescript-config": "workspace:*",
+    "typescript": "catalog:"
+    {{else}}
+    "tsdown": "^0.20.0",
+    "typescript": "^6.0.0"
+    {{/if}}
+  }
+}

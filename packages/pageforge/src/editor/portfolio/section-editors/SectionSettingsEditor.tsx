@@ -17,9 +17,9 @@ import { Button } from "@shared/ui/button";
 import { Card } from "@shared/ui/card";
 import { Checkbox } from "@shared/ui/checkbox";
 import { Label as LibraryLabel } from "@shared/ui/label";
+import { LibraryPicker } from "@shared/ui/library-picker";
 import { SegmentedControl } from "@shared/ui/segmented-control";
 
-import { LibraryPicker } from "../section-catalog/LibraryPicker";
 import { SectionPreviewSurface } from "../section-catalog/LiveSectionPreview";
 import { SectionCatalogPreview } from "../section-catalog/SectionCatalogPreview";
 import { ConfiguredSection } from "../sections/configured/configured-section";
@@ -261,6 +261,7 @@ export function SectionSettingsEditor({
           <p>Choose a section to preview its portfolio layout. Your PDF has separate settings.</p>
         )}
         <LibraryPicker
+          className="[&_.section-catalog-preview]:h-[100px] [&_.section-catalog-preview]:w-[160px] [&_.section-catalog-preview]:origin-top-left [&_.section-catalog-preview]:scale-[0.4]"
           initialSelection={initialSection}
           items={getPortfolioSections(profile).map((section) => {
             const kind = section.kind;
@@ -274,6 +275,7 @@ export function SectionSettingsEditor({
                 />
               ),
               id: kind,
+              previewLabel: `${sectionRegistry[kind].name} section settings`,
               thumbnail: (
                 <SectionCatalogPreview
                   type={
@@ -289,6 +291,7 @@ export function SectionSettingsEditor({
             };
           })}
           mode="editor"
+          resultsLabel="Preview sections"
         />
       </Surface>
     </Card>

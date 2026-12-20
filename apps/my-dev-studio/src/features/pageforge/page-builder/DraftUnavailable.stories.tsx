@@ -12,7 +12,7 @@ const meta = {
   component: DraftUnavailable,
   id: "studio-pageforge-draft-unavailable",
   parameters: { layout: "fullscreen" },
-  title: "Studio/PageForge/Draft unavailable",
+  title: "PageForge/Page Builder/Draft Unavailable",
 } satisfies Meta<typeof DraftUnavailable>;
 export default meta;
 type Story = StoryObj<typeof meta>;

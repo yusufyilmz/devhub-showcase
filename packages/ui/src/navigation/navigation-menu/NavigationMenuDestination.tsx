@@ -4,7 +4,7 @@ import type { ComponentProps, ElementType, ReactNode } from "react";
 
 import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 export type NavigationMenuDestinationProps = Omit<ComponentProps<"a">, "title"> & {
   /** Destination name, such as "Templates". */

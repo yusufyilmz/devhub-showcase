@@ -1,13 +1,13 @@
-import { storage } from "@shared/config/storage";
+import { getPortfolioThemeVariables, portfolioThemes } from "@shared/types";
 import {
   type AppearanceMode,
   appearanceOptions,
   interfaceThemePresets,
-} from "@shared/config/theme";
-import { getPortfolioThemeVariables, portfolioThemes } from "@shared/types";
+} from "@shared/types/appearance";
 
 import { accountPreferenceSession } from "./accountPreferenceSession";
 import { localStorageBase, versionedStorage } from "./browserStorage";
+import { storage } from "./local-storage";
 import { type ThemePreferences, themePreferenceAliases } from "./themePreferences";
 
 export type ThemeMode = AppearanceMode;

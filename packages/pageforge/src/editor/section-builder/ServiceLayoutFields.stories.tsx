@@ -35,7 +35,7 @@ const meta = {
       </div>
     );
   },
-  title: "PageForge/Editor/Service Layout Fields",
+  title: "PageForge/Section Builder/Service Layout Fields",
 } satisfies Meta<typeof ServiceLayoutFields>;
 export default meta;
 

@@ -1,7 +1,6 @@
 import { type ReactNode, useId } from "react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { Input, type InputProps } from "../input";
 import { Label } from "../label/Label";

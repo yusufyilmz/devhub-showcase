@@ -3,8 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import type { PortfolioTheme } from "@shared/types";
-
+import type { PortfolioTheme } from "../model/portfolio-themes";
 import { ThemePicker } from "./ThemePicker";
 
 const meta = {

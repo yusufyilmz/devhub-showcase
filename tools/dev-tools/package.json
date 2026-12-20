@@ -1,0 +1,67 @@
+{
+  "name": "@shared/dev-tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./generators": "./generators/config.ts",
+    "./lookup": "./lookup/index.ts",
+    "./storybook": "./storybook/index.ts",
+    "./catalog": "./catalog/cli.ts",
+    "./catalog-table": "./catalog/table.ts",
+    "./logger": "./shared/logger/index.ts",
+    "./repository": "./shared/repository.ts"
+  },
+  "bin": {
+    "dev-tools": "./cli.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepack": "node scripts/pack-templates.ts && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:lookup": "vitest run --config lookup/vitest.config.ts",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "typecheck:lookup": "tsc --project lookup/tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@babel/parser": "catalog:",
+    "commander": "catalog:",
+    "glob": "catalog:",
+    "js-tiktoken": "catalog:",
+    "js-yaml": "catalog:",
+    "remark-gfm": "catalog:",
+    "remark-parse": "catalog:",
+    "tsx": "catalog:",
+    "unified": "catalog:",
+    "yaml": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "catalog:",
+    "@turbo/gen": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "publishConfig": {
+    "bin": {
+      "dev-tools": "./dist/cli.js",
+      "cli-agents": "./dist/agents/cli.js",
+      "cli-lookup": "./dist/lookup/cli.js"
+    },
+    "exports": {
+      "./generators": "./dist/generators/config.js",
+      "./lookup": "./dist/lookup/index.js",
+      "./storybook": "./dist/storybook/index.js",
+      "./catalog": "./dist/catalog/cli.js",
+      "./catalog-table": "./dist/catalog/table.js",
+      "./logger": "./dist/shared/logger/index.js",
+      "./repository": "./dist/shared/repository.js"
+    }
+  }
+}

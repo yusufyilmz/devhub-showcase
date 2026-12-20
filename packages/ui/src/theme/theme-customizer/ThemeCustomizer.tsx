@@ -2,14 +2,13 @@
 
 import type { ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../../collections/disclosure-item";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import {
   ControlledAppearanceOptions,

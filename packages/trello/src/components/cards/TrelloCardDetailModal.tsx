@@ -2,8 +2,8 @@
 
 import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
 
-import { cn } from "@shared/theme/cn";
 import { Button } from "@shared/ui/button";
+import { cn } from "@shared/ui/cn";
 import { Dialog, DialogDescription, DialogPanel, DialogTitle } from "@shared/ui/dialog";
 import { Flex } from "@shared/ui/flex";
 import { Separator } from "@shared/ui/separator";

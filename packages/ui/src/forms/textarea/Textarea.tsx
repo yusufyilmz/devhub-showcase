@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 export type TextareaProps = ComponentProps<"textarea"> & {
   /** `lg` is the larger, rounded field used on public portfolio pages. */

@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Write the manual feature section
 
-Every new or changed feature must update the single manual testing document in the same PR. Follow [the manual review contract](../mydevstudio-development/references/manual-feature-review.md); this skill only sequences it.
+Every new or changed feature must update the single manual testing document in the same PR. Follow [the manual review contract](../repo-setup/references/manual-feature-review.md); this skill only sequences it.
 
 ## Steps
 

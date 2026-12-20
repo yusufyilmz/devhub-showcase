@@ -1,4 +1,4 @@
-import { interfaceThemePresets } from "@shared/config/theme";
+import { interfaceThemePresets } from "@shared/types/appearance";
 import type { PageForgeSectionTheme as Theme } from "@shared/types/page";
 import { getPortfolioThemeAppearance } from "@shared/types/portfolio/themes";
 

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-import { storage } from "@shared/config/storage";
 import { urls } from "@shared/config/urls";
+import { storage } from "@shared/runtime/storage";
 import { getPortfolioCopy } from "@shared/types";
 
 import { openEditor, selectEditorSection } from "../support/editor";
@@ -12,8 +12,12 @@ test("a new owner chooses a layout, saves it and returns to the editor without l
   context,
 }, testInfo) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Appearance controls" }).hover();
-  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  const footer = page.getByRole("contentinfo");
+  // Platform starts dark. Make an explicit change so the editor reads a saved preference.
+  await footer.getByRole("button", { exact: true, name: "Light" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
+  await footer.getByRole("button", { exact: true, name: "Dark" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
   const index = testInfo.project.name.startsWith("mobile") ? 1 : 0;
   const device = index ? "mobile" : "desktop";
   await page.request.post(`http://127.0.0.1:3101/__test/reset/${device}`);
@@ -90,7 +94,11 @@ test("a new owner chooses a layout, saves it and returns to the editor without l
   expect(savedPdf.headers()["content-language"]).toBe("tr");
   expect((await savedPdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
   await selectEditorSection(page, "Appearance");
-  await page.getByRole("radio", { name: /Paper/ }).check();
+  await page
+    .getByRole("radiogroup", { name: "Portfolio theme" })
+    .getByText("Paper", { exact: true })
+    .click();
+  await expect(page.getByRole("radio", { name: "Paper" })).toBeChecked();
   await page.getByRole("button", { name: "Preview light" }).click();
   const preview = page.getByRole("region", { name: "Portfolio theme preview" });
   await expect(preview).toHaveAttribute("data-portfolio-theme", "paper");

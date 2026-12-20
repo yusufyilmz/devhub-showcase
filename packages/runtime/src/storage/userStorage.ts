@@ -1,6 +1,5 @@
-import { storage } from "@shared/config/storage";
-
 import { localStorageBase, versionedStorage } from "./browserStorage";
+import { storage } from "./local-storage";
 
 export type StoredUser = { id: string; name: string; email?: string; avatarUrl?: string };
 

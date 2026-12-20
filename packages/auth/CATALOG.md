@@ -1,8 +1,8 @@
-<!-- Generated from tools/cli/catalog/templates/package.md.hbs, package.json, the pnpm-workspace.yaml catalog, and declared public exports. Run pnpm generate:catalogs. -->
+<!-- Generated from the catalog template, package manifest and declared public exports. Edit the sources and regenerate this catalog. -->
 
 # Auth catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent lookup catalog "session" --package @shared/auth --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup symbol '<ExportName>' --package @shared/auth`. Follow `hasMore` with `--cursor`; use `--max-tokens` to control output size. Excerpts support discovery; read required instructions and source contracts. See the [AI quick start](../../.agents/README.md) and [full CLI usage](../../tools/cli/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent cli:lookup "session" --package @shared/auth --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent cli:lookup '<ExportName>' --package @shared/auth`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 Session helpers and Google sign-in for `@shared/auth`. Import a specific entry point. Do not treat a client-supplied id as authority.
 
@@ -48,7 +48,6 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `react`                     | `19.3.1`         | dependencies    |
 | `react-dom`                 | `19.3.1`         | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
-| `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@types/node`               | `26.6.12`        | devDependencies |
 | `@types/react`              | `19.3.3`         | devDependencies |

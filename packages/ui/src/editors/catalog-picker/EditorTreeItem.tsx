@@ -2,9 +2,8 @@ import type { ReactNode } from "react";
 
 import { EyeOff, Layers, Lock } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
+import { cn } from "../../styles/cn";
 
 export type EditorTreeItemProps = {
   title: string;

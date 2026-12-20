@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 export type KeyValueProps = {
   /** Short name for the value, such as "Published". */

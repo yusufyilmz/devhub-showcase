@@ -11,6 +11,7 @@
     "./portfolio": "./src/portfolio/index.ts",
     "./portfolio/appearance": "./src/editor/portfolio/appearance/AppearanceEditor.tsx",
     "./portfolio/assistant": "./src/editor/portfolio/AssistantTools.tsx",
+    "./portfolio/cv-settings": "./src/editor/portfolio/cv-settings-editor/index.ts",
     "./portfolio/cv-versions": "./src/editor/portfolio/cv-versions/CvVersionsEditor.tsx",
     "./portfolio/editor": "./src/editor/portfolio/editor.ts",
     "./portfolio/fields": "./src/editor/portfolio/PortfolioFields.tsx",
@@ -60,8 +61,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
-    "@shared/theme": "workspace:*",
-    "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@testing-library/react": "catalog:",

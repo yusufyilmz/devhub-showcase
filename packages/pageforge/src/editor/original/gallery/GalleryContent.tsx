@@ -5,9 +5,9 @@ import { useState } from "react";
 
 import { ImagePlus } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
 import type { PageForgeGallerySection } from "@shared/types";
 import { Button } from "@shared/ui/button";
+import { cn } from "@shared/ui/cn";
 import { Lightbox } from "@shared/ui/lightbox";
 
 type GalleryImage = PageForgeGallerySection["images"][number] & { src: string };

@@ -3,7 +3,7 @@
 ## A. Discover before planning
 
 1. Check `pwd`, `git rev-parse --show-toplevel` and `git status --short` when shell access is available. If working through GitHub, state that local working-tree status is unavailable.
-2. Read `AGENTS.md`, `docs/conventions.md`, `docs/architecture.md`, and relevant domain/package skills. Prefer `pnpm --silent lookup` for discovery only; read the actual source afterward.
+2. Read `AGENTS.md`, `docs/conventions.md`, `docs/architecture.md`, and relevant domain/package skills. Use `pnpm --silent cli:lookup "<query>"` for discovery and read the matching source afterward.
 3. Trace the current entry point through validation, service/repository, and UI. List exact paths. Check existing test and migration conventions.
 4. Capture user requirements and operational constraints. If a behavior depends on an unavailable external capability, plan an honest fallback and a verification step; do not assert it exists.
 

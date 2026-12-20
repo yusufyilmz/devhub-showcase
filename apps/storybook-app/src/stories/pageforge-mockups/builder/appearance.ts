@@ -1,6 +1,6 @@
-import { type AppearanceValues, interfaceThemePresets } from "@shared/config/theme";
 import { applySectionCommands, type SectionCommand } from "@shared/pageforge/sections";
 import { getPortfolioThemeAppearance } from "@shared/types";
+import { type AppearanceValues, interfaceThemePresets } from "@shared/types/appearance";
 import { type PageForgeSectionDraft, pageForgeSectionThemeSchema } from "@shared/types/page";
 
 export function readAppearance(

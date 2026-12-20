@@ -6,6 +6,19 @@
 
 [Where to make changes](#where-to-make-changes) · [File placement and naming](../../docs/conventions.md#pageforge)
 
+## Section Builder reference
+
+| If you need to… | Start here |
+| --- | --- |
+| Change a saved section or its controls | [Composition contract](docs/section-contract.md) covers the draft, fields, inheritance, validation and rendering. |
+| Change a background or card | [Section surfaces](docs/section-surfaces.md) maps controls to saved values and preview behavior. |
+| Compare a portfolio with its preview | [Portfolio presentation](docs/portfolio-presentation.md) explains page colors, layout defaults and Services breakpoints. |
+| Locate a family or reproduce the inventory | [Family inventory](docs/section-builder-inventory.md) includes the source lists, native variants and verification commands. |
+| Replace an old section or check a consumer | [Support and replacements](docs/section-support.md) separates editable examples from live integrations. |
+| Check access or publish a page | [Release boundaries](../../docs/reference/pageforge-release-boundaries.md) covers the host routes, owner checks, revisions and public release. |
+
+The editor owns how sections are built. Apps supply the authorized data and actions. Use [shared UI](../ui/README.md) for reusable controls.
+
 ## How a page fits together
 
 ```mermaid

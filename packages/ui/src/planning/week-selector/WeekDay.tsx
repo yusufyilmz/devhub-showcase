@@ -2,9 +2,8 @@ import type { ComponentProps } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
+import { cn } from "../../styles/cn";
 
 export const weekDayVariants = cva(
   "flex flex-col border text-left motion-safe:transition-colors motion-duration-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",

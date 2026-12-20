@@ -1,6 +1,8 @@
 import type { AssistantTaskOptions, PortfolioProfile, PortfolioType } from "@shared/types";
 
-export type LanguageSettingsEditorOptions = {
+export type LanguageSettingsEditorOptions = PortfolioEditorProps;
+
+export type PortfolioEditorProps = {
   profile: PortfolioProfile;
   onChange: (profile: PortfolioProfile) => void;
 };

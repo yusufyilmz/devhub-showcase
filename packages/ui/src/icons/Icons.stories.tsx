@@ -3,10 +3,9 @@ import { type ComponentProps, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import { type AppearanceValue, themeOptions } from "@shared/config/theme";
-
 import { Button } from "../actions/button";
 import { VariantGallery } from "../story-helpers/VariantGallery";
+import { type AppearanceValue, themeOptions } from "../theme/model/appearance";
 import { ThemeScope } from "../theme/theme-scope";
 import {
   ArrowRight,

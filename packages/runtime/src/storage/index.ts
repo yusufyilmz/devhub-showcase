@@ -1,10 +1,10 @@
-export { storage } from "@shared/config/storage";
-export { themeOptions } from "@shared/config/theme";
+export { themeOptions } from "@shared/types/appearance";
 
 export { accountPreferenceSession } from "./accountPreferenceSession";
 export { chatStorage, type VisitorMessage } from "./chatStorage";
 export { companionStorage, type TipSettings } from "./companionStorage";
 export { draftStorage } from "./draftStorage";
+export { type Storage, storage } from "./local-storage";
 export {
   cleanThemePreferences,
   type ThemePreferences,

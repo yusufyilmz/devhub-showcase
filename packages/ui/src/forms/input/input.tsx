@@ -1,6 +1,6 @@
 import { type ComponentProps, type ReactElement, type ReactNode, useId } from "react";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 type InputPresentationProps = {
   /** `comfortable` is the 44px field; `compact` is the 36px default. */

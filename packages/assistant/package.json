@@ -56,8 +56,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@shared/test-fixtures": "workspace:*",
-    "@shared/tsdown-config": "workspace:*",
+    "@shared/test": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@testing-library/react": "catalog:",

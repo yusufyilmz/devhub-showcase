@@ -11,9 +11,8 @@ import {
 
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
-
 import { useMotionPreference } from "../../motion/useMotionPreference";
+import { cn } from "../../styles/cn";
 import { usePortalScope } from "../portal-scope";
 
 type PointerOffset = { x: number; y: number };

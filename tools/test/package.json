@@ -4,11 +4,17 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./component-styles": "./support/component-styles.ts",
     "./fixtures/*": "./fixtures/*",
+    "./fixtures/cv-import-fixture": "./fixtures/cv-import-fixture.ts",
+    "./fixtures/page-profile": "./fixtures/page-profile.ts",
     "./playwright": "./support/playwright-config.ts",
     "./setup": "./support/vitest-setup.ts",
     "./pglite-setup": "./support/pglite-setup.ts",
     "./mocks/*": "./mocks/*.ts"
+  },
+  "dependencies": {
+    "@shared/types": "workspace:*"
   },
   "devDependencies": {
     "@electric-sql/pglite": "catalog:",

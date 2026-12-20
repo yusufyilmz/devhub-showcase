@@ -3,6 +3,13 @@ import type { ReactNode } from "react";
 import { urls } from "@shared/config";
 import type { Locale } from "@shared/i18n";
 import type { PageAction } from "@shared/types";
+import { PlatformLayout } from "@shared/ui/platform-layout";
+
+import { PageLanguage } from "@/components/i18n/PageLanguage";
+import type { LocaleSaveState } from "@/features/account/locale/save-account-locale";
+import { platformLayoutLabels } from "@/lib/i18n/layout-labels";
+
+import { SectionLibrary } from "./SectionLibrary";
 import {
   HomeCTASection,
   HomeFAQSection,
@@ -11,13 +18,7 @@ import {
   HomeStudioSection,
   HomeThemeSection,
   HomeWebsitesSection,
-} from "@shared/ui/home-section";
-import { PlatformLayout } from "@shared/ui/platform-layout";
-
-import { PageLanguage } from "@/components/i18n/PageLanguage";
-import type { LocaleSaveState } from "@/features/account/locale/save-account-locale";
-
-import { SectionLibrary } from "./SectionLibrary";
+} from "./sections";
 
 export const portfolioExampleHref = "/portfolios/examples/maya-chen";
 
@@ -53,7 +54,6 @@ export function HomePage({
   return (
     <PlatformLayout
       accountMenu={accountMenu}
-      action={action}
       className="home-page [--footer-control-inset:clamp(0px,760px-50vw,9rem)] max-md:pb-20"
       contentId="home-content"
       createHref={createHref}
@@ -61,8 +61,7 @@ export function HomePage({
       headerLanguage={
         <PageLanguage compact homePage locale={locale} saveLocaleAction={saveLocaleAction} />
       }
-      homePage
-      locale={locale}
+      {...platformLayoutLabels(locale, action)}
     >
       <HomeHeroSection action={action} createHref={createHref} locale={locale} />
       <HomeWebsitesSection

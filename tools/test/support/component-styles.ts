@@ -66,7 +66,7 @@ interface StylesheetAuditOptions extends Pick<BuildOptions, "stdin"> {
 const workspaceStyles: Plugin = {
   name: "workspace-styles",
   setup(builder) {
-    builder.onResolve({ filter: /^@shared\/(?:ui|theme)\// }, (args) => {
+    builder.onResolve({ filter: /^@shared\/ui\// }, (args) => {
       const require = createRequire(resolve(args.resolveDir, "package.json"));
       return { path: require.resolve(args.path) };
     });

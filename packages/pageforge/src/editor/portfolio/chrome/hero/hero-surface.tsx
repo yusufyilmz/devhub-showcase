@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { cn } from "@shared/theme/cn";
 import { Button as LibraryButton } from "@shared/ui/button";
+import { cn } from "@shared/ui/cn";
 
 import { heroSurfaceStyles } from "./styles";
 import type { HeroSurfaceOptions } from "./types";

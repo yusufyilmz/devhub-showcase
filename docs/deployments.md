@@ -12,7 +12,7 @@ Use this guide to check how CI selects a production release and to find the work
 | `packages/**`, `tools/**`, workspace build configuration and GitHub workflows/actions | Selected |
 | Changes limited to Storybook or documentation | Skipped |
 
-The [change selector](../tools/cli/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
+The [change selector](../tools/dev-tools/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
 
 **Verify** requires the unit, workspace build and Storybook build jobs. Code quality and Studio Playwright report separately. Draft PRs run code quality and unit checks before the full gate starts on ready-for-review.
 
@@ -52,9 +52,9 @@ Run `pnpm check` and `pnpm test` for workspace verification. Use actionlint for 
 Local selection previews do not deploy anything:
 
 ```sh
-node tools/cli/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
-node tools/cli/ci/changes.ts --paths packages/ui/src/example.tsx
-node tools/cli/ci/changes.ts --paths docs/example.md
+node tools/dev-tools/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
+node tools/dev-tools/ci/changes.ts --paths packages/ui/src/example.tsx
+node tools/dev-tools/ci/changes.ts --paths docs/example.md
 ```
 
 See the [manual acceptance guide](testing/manual-testing.md#deployments) for links, expected results and the distinction between local tests, configuration changes and a real post-merge production deployment.

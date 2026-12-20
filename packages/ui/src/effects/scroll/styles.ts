@@ -1,4 +1,4 @@
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 /** Floating scroll controls: a faint, see-through brushed metal that barely covers the content. */
 export const scrollControl = cn(

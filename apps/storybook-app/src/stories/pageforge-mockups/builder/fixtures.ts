@@ -1,4 +1,3 @@
-import type { AppearanceValues } from "@shared/config/theme";
 import {
   applySectionCommands,
   copySection,
@@ -11,6 +10,7 @@ import {
   sectionMinimumSize,
   setLayoutPlacement,
 } from "@shared/pageforge/sections";
+import type { AppearanceValues } from "@shared/types/appearance";
 import type {
   PageForgeLayoutAxis,
   PageForgeLayoutCell,

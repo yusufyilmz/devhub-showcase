@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
-import { getThemePalette, portfolioAccents } from "@shared/types/portfolio/themes";
+import { getThemePalette, portfolioAccents } from "../src/theme/model/portfolio-themes.ts";
 
-const file = new URL(import.meta.resolve("@shared/theme/portfolio.css"));
+const file = new URL(import.meta.resolve("@shared/ui/portfolio.css"));
 const roles = {
   bg: "background",
   border: "border",
@@ -14,7 +14,7 @@ const roles = {
 };
 
 const lines = [
-  "/* Generated from @shared/types/portfolio/themes. Run pnpm --filter @shared/ui generate:portfolio-tokens. */",
+  "/* Generated from the UI theme model. Run pnpm --filter @shared/ui generate:portfolio-tokens. */",
   ":root {",
 ];
 for (const mode of ["light", "dark"]) {

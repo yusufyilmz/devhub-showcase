@@ -31,6 +31,7 @@ test("the original owner can moderate testimonials on desktop and at a narrow wi
   ]);
   await page.goto("/studio/reviews");
   await expect(page).toHaveURL(/\/yusufyilmz\/edit\?tab=reviews$/);
+  await openEditor(page);
   const queue = page.getByRole("region", { name: "Testimonial reviews" });
   await expect(queue.getByText("2 pending")).toBeVisible();
 

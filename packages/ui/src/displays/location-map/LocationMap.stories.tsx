@@ -48,6 +48,18 @@ export const InvalidCoordinates: Story = {
   args: { latitude: 120, longitude: 2 },
 };
 
+export const CustomLabels: Story = {
+  args: {
+    loadingLabel: "Harita yükleniyor…",
+    loadLabel: "Haritayı aç",
+    viewLabel: "Konumu göster",
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("button", { name: "Haritayı aç" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Konumu göster" })).toBeVisible();
+  },
+};
+
 export const Narrow: Story = {
   args: { viewLabel: "View map" },
   render: (args) => (

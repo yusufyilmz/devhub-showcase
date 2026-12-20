@@ -2,9 +2,8 @@
 
 import { Monitor, Moon, Sun } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { SegmentedControl } from "../../actions/segmented-control";
+import { cn } from "../../styles/cn";
 
 export type ThemeMode = "system" | "dark" | "light";
 

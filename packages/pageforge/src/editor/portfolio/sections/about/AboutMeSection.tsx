@@ -1,7 +1,7 @@
 import "./about-me-section.css";
 
-import { getNameInitials } from "@shared/config";
 import { profile as fallback, getPortfolioCopy } from "@shared/types";
+import { getNameInitials } from "@shared/types/portfolio";
 import { Avatar } from "@shared/ui/avatar";
 import { Button as StudioButton } from "@shared/ui/button";
 import { Typography } from "@shared/ui/typography";

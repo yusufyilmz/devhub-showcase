@@ -1,6 +1,6 @@
-import { cn } from "@shared/theme/cn";
 import type { PageForgeCollectionProjection, PageForgePage } from "@shared/types";
 import { Card } from "@shared/ui/card";
+import { cn } from "@shared/ui/cn";
 
 type Entry = PageForgeCollectionProjection["entries"][number];
 

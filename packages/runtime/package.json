@@ -32,14 +32,12 @@
   },
   "dependencies": {
     "@shared/auth": "workspace:*",
-    "@shared/config": "workspace:*",
     "@shared/types": "workspace:*",
     "@shared/utils": "workspace:*",
     "react": "catalog:",
     "zustand": "catalog:"
   },
   "devDependencies": {
-    "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",

@@ -37,8 +37,8 @@ All five function bodies matched the repository. The archive trigger is enabled.
 | Starting point | What it means for this work |
 | --- | --- |
 | The linked Figma instance is a 134 × 134 teal robot on **02.16 – UI / Chat**. A dismissible “Your private workspace” feature-tip card sits above it, three controls sit below, and a smaller inline assistant appears nearby. | Keep the silhouette, face and palette. Improve the relationship between the robot, its speech and its primary action. The 134 px artwork is a reference size. Prototype a smaller resting footprint in a real app screen. [Current Figma instance](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1000-21385&sublayer-id=I1000-21385%3B994-20680) |
-| DevHub exports `AgentCompanion` through `@shared/ui/agent-companion`. It already has six activities, floating/inline/composer placements, a movable dock, a feature guide, timed tips and a dismissible notice with an action. | Extend these capabilities. Studio waits two minutes and spaces tips at least 15 minutes apart, with a two-tip session limit. [Existing component](/packages/ui/src/chat/agent-companion/AgentCompanion.tsx) · [Tip scheduler](../../packages/assistant/src/companion/use-feature-tips.ts) |
-| Studio has a visitor-facing companion, a chat page, account preferences, appearance colors, saved dock coordinates and a resizer clamped to 48–208 px. The Jobs service produces real notifications. | Connect the existing Theme Customizer and on-screen controls to the same settings. Use account-scoped reads for private events. Reuse Premium entitlement and workspace ownership checks for edits. [Theme options](/packages/config/src/theme/index.ts) · [Dock behavior](/packages/ui/src/chat/agent-companion/use-companion-dock.ts) |
+| DevHub exports `AgentCompanion` through `@shared/ui/agent-companion`. It already has six activities, floating/inline/composer placements, a movable dock, a feature guide, timed tips and a dismissible notice with an action. | Extend these capabilities. Studio waits two minutes and spaces tips at least 15 minutes apart, with a two-tip session limit. [Existing component](../../packages/ui/src/chat/agent-companion/AgentCompanion.tsx) · [Tip scheduler](../../packages/assistant/src/companion/use-feature-tips.ts) |
+| Studio has a visitor-facing companion, a chat page, account preferences, appearance colors, saved dock coordinates and a resizer clamped to 48–208 px. The Jobs service produces real notifications. | Connect the existing Theme Customizer and on-screen controls to the same settings. Use account-scoped reads for private events. Reuse Premium entitlement and workspace ownership checks for edits. [Theme options](../../packages/ui/src/theme/model/appearance.ts) · [Dock behavior](../../packages/ui/src/chat/agent-companion/use-companion-dock.ts) |
 
 ## How it should feel
 
@@ -90,6 +90,10 @@ All five function bodies matched the repository. The archive trigger is enabled.
 **Cost assumption for review.** The Studio editor's model fallback is GPT-6 Luna. Its standard text rates are $0.10 per million input tokens and $0.50 per million output tokens. At 1,000 input and 200 billed output tokens per answer, 1,000 short answers cost about $0.20 in model fees. Premium edits may include larger context, extra calls and retries. Measure billed tokens per successful edit separately before setting a retail price. The model estimate excludes hosting and other services. [OpenAI model pricing](https://developers.openai.com/api/docs/models/gpt-6-luna)
 
 ## 4. Verify and roll out
+
+- [ ] Review the Chromatic results.
+- [ ] Run the live provider pilot.
+- [ ] Complete the production rollout.
 
 | Stage | Evidence to record |
 | --- | --- |

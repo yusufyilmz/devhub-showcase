@@ -9,8 +9,7 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { DataTableRow } from "./DataTableRow";
 
 // Core row models only: the table needs no sorting, filtering or pagination.

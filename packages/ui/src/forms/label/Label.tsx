@@ -4,7 +4,7 @@ import type * as React from "react";
 
 import { Label as LabelPrimitive } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 export type LabelProps = React.ComponentProps<typeof LabelPrimitive.Root> & {
   /** Shows a visible asterisk. Set `required` on the control too; the asterisk is decorative. */

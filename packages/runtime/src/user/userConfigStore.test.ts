@@ -1,8 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { storage } from "@shared/config/storage";
-
 import { themeStorage, userStorage } from "../storage";
+import { storage } from "../storage/local-storage";
 import { useThemeStore } from "./themeStore";
 import { useUserConfigStore } from "./userConfigStore";
 

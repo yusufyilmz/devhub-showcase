@@ -2,18 +2,12 @@
   "name": "@shared/config",
   "version": "1.0.0",
   "private": true,
-  "imports": {
-    "#theme-presets": "./src/theme/presets.ts"
-  },
   "exports": {
     ".": "./src/index.ts",
     "./variables": "./src/variables/index.ts",
     "./urls": "./src/urls/index.ts",
-    "./profile": "./src/profile/index.ts",
     "./portfolios": "./src/portfolio/index.ts",
-    "./copy": "./src/copy/index.ts",
-    "./storage": "./src/storage/index.ts",
-    "./theme": "./src/theme/index.ts"
+    "./copy": "./src/copy/index.ts"
   },
   "main": "src/index.ts",
   "scripts": {
@@ -30,7 +24,6 @@
   },
   "devDependencies": {
     "@shared/env": "workspace:*",
-    "@shared/tsdown-config": "workspace:*",
     "@shared/types": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@shared/utils": "workspace:*",

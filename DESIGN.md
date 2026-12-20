@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: MyDevStudio
-description: A portfolio and CV studio with two surfaces. Published pages sit on a deep navy canvas with a single cyan accent, Geist headlines, and quiet section cards. Editing chrome uses the shared UI kit — near-black ink on white, a gray scale, and small rounded controls. Color brands can swap, but the shape of the interface stays the same.
+description: MyDevStudio uses a shared React library and semantic themes for Platform pages, the Studio workspace and sites created in PageForge. Each site keeps its own visual identity.
 
 colors:
   ink: "#0a0a0a"
@@ -26,7 +26,8 @@ colors:
   accent: "#67d8e7"
   accent-light: "#0d6e84"
   accent-brand: "#049ee2"
-  destructive: "#a94139"
+  destructive: "#ff5f53"
+  destructive-text: "#a94139"
   danger-studio: "#ff9499"
   danger-studio-light: "#a82438"
   ring: "#595959"
@@ -179,11 +180,10 @@ components:
     rounded: "{rounded.xl}"
     padding: 16px
   input:
-    # Default input uses shadow-sm and a 2px focus ring with a ring-colored border.
-    # Portfolio size uses the card surface and rounded.2xl.
-    backgroundColor: "{colors.canvas}"
+    # Input and its multiline variant use shadow-md and a 2px focus ring.
+    backgroundColor: "{colors.card}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.2xl}"
     height: 36px
     padding: 0 12px
   textarea:
@@ -248,100 +248,90 @@ components:
 
 ## Overview
 
-Use [packages/ui](packages/ui/CATALOG.md#component-index) for shared components and [packages/theme](packages/theme/src/tokens/index.css) for design tokens. Run `pnpm storybook` to review the [current library](http://localhost:6006/?path=/story/storybook-welcome--welcome).
+Use this guide to design MyDevStudio screens. For another app, start with the [UI quick start](packages/ui/README.md) and [styling guide](packages/ui/docs/styling.md). The values above describe the White brand in light mode at comfortable density and base radius. Named Studio and portfolio values are examples for those surfaces.
 
-Published portfolios read as a dark studio: navy canvas, one cyan accent, Geist for reading, and a mono eyebrow for labels. The shared UI kit in `packages/ui` is the editing surface. It is closer to a compact product UI: white canvas, near-black primary, gray secondary, and small 8px corners.
+| Task | Start here |
+| --- | --- |
+| Build a screen | [Product surfaces](#product-surfaces) · [Component contracts](#05-shared-ui-component-contracts) · [PageForge builders](#pageforge-builders) |
+| Style a component | [Theme settings](#theming-pipeline) · [Spacing](#spacing) · [Component shadows](#which-components-need-a-shadow) · [Effect variables](#effects-and-motion-variables) |
+| Review a design | [Figma library](#figma-library) · [Figma lookup](#look-up-a-record) · [UI review](#ui-review) · [Active plans](#active-ui-plans) · [Visual checks](#visual-verification-and-checks) |
+| Check previous work | [Handoff steps](#figma-ui-handoff) · [December handoff](#figma-handoff-for-13-december-2026) · [Foundation evidence](#foundation-verification-for-december-2026) · [Open gaps](#open-gaps) |
 
-The YAML describes the White/Light reference UI at comfortable density and base radius. Studio and portfolio entries describe named surfaces. Resolve other brands, modes and preferences through the shared theme. Update this document alongside changes to canonical values. See the [foundation register](docs/designs/ui-foundations.md) for Figma gaps, migration decisions and verification results.
+### Visual direction
+
+Give each screen a clear heading and primary action. Group related content with space and type before adding a card. Reserve elevation for distinct surfaces and keep the active theme’s foreground and background pairs together.
+
+### Consumer workflow
+
+Check the [catalog](packages/ui/CATALOG.md#component-index) and [exports](packages/ui/package.json). Reuse the closest component, supply app data and actions through props, then compare the story and consuming screen at the same width and theme.
+
+### Product surfaces
+
+| Surface | User goal | Design owner |
+| --- | --- | --- |
+| Platform | Understand MyDevStudio, explore examples or sign in | [Platform features](apps/my-dev-studio/src/features/platform) supply product content, navigation and calls to action. |
+| Studio | Manage sites, tools and account settings | [Studio](apps/my-dev-studio/src/features/studio) keeps navigation stable and makes the active workspace, selection and save status clear. |
+| Site | Read or interact with a creator’s page | [PageForge](packages/pageforge/README.md) renders the creator’s content, layout and theme. Visibility and access depend on the site. |
 
 ### AI lookup guide
 
-Before reading the full design reference, run these commands from the repository root:
+From the repository root, search once and use a result ID to retrieve the complete section with its prerequisites.
 
 ```sh
-pnpm --silent lookup design "spacing" --limit 1 --max-tokens 1000
-pnpm --silent lookup design "typography" --limit 1
-pnpm --silent lookup catalog "button" --package @shared/ui --limit 2
+pnpm --silent cli:lookup "card" --limit 2
+pnpm --silent cli:lookup "<result-id>" --max-tokens 4000
 ```
 
-Use a few specific keywords: text searches require every query word to match. Results retain source references, parent prerequisites and named global constraints. Follow `hasMore` with `--cursor '<cursor>'` using the same query and filters. Retrieve a result or oversized-record locator with `pnpm --silent lookup section '<id>' --max-tokens 4000`. Increase the budget when a complete section does not fit; a budget failure does not mean the design rule is absent. Read the relevant design rules and mandatory instructions before implementation.
+The [lookup CLI](tools/dev-tools/README.md#token-bounded-repository-lookup) returns one JSON response across sources. Add `--package @shared/ui` or `--package @shared/pageforge` for package-specific guides and exports. Keep the query and filters when following a cursor. Increase the budget if a section is too large.
 
-See the [AI quick start](.agents/README.md) and [full CLI usage](tools/cli/README.md#token-bounded-repository-lookup).
+#### Look up a record
+
+Search the [Figma family register](packages/ui/docs/figma/ui-migration-register.csv) by master ID, family or source path. The result can include the guide itself. Select the entry from `ui-migration-register.csv` and use its `ledger:` ID to read the full row. Inspect the live master for individual variants.
+
+```sh
+pnpm --silent cli:lookup "118:856" --limit 4 --max-tokens 4000
+pnpm --silent cli:lookup "<record-id>" --max-tokens 4000
+```
+
+Check screens and templates on the [live Figma pages](#figma-library). Use the [Plugin API](packages/ui/tools/design-library.md#look-up-one-variable-or-frame) for current layer values and bindings.
 
 ### 01 Design principles and sources of truth
 
-| Question | Source of truth |
+| Decision | Check |
 | --- | --- |
-| How does it look? | The approved Figma master (see Figma governance and visual acceptance) |
-| How does it behave and ship? | The React source in `packages/ui/src` |
-| Which tokens exist? | `packages/theme/src/tokens` |
-| Which components and exports exist? | [`packages/ui/CATALOG.md`](packages/ui/CATALOG.md) and `packages/ui/package.json` exports |
-| Where are designs and plans? | [`docs/designs/README.md`](docs/designs/README.md) |
-
-Principles: one accent per page; components consume semantic tokens and never invent a second palette; brand swaps retint but never reshape; flat surfaces by default; visual polish never changes behavior.
+| What should it look like? | The approved master and its [design review record](packages/ui/docs/figma/ui-migration-register.csv). |
+| How does it behave? | The component, tests and [Storybook](http://localhost:6006/) interactions in the active theme. |
+| Which values can change? | The [semantic tokens](packages/ui/src/styles/tokens/index.css), [appearance options](packages/ui/src/theme/model/appearance.ts) and [theme presets](packages/ui/src/theme/model/appearance-presets.ts). |
+| Where does saved content belong? | The [PageForge section contract](packages/pageforge/docs/section-contract.md) and [app integration guide](docs/reference/shared-packages.md#mydevstudio-integration). |
 
 ### 02 Stylesheet architecture and mandatory styling policy
 
-Keep tokens and generic foundations in `packages/theme/src`. The current library owns component recipes, composition and Tailwind source discovery in `packages/ui/src`. Load one foundation per document.
-
 #### Styling policy (mandatory)
 
-All component and page styling MUST use Tailwind CSS utilities and existing design tokens by default.
+Use shared components and Tailwind utilities for layout, type, colors, spacing, radii, states and motion. Prefer existing variants and token-based values. Avoid copying utilities into new classes or introducing a screen-specific palette. Use the existing motion library only when the interaction requires orchestration beyond CSS.
 
-1. Prefer Tailwind utilities for layouts, spacing, typography, colors, responsive behavior, hover states, transitions and animations.
-2. Do NOT create CSS files, CSS modules, styled-jsx or custom CSS classes when Tailwind can achieve the same result.
-3. Custom CSS is allowed ONLY when Tailwind cannot reasonably implement the required behavior.
-4. Exceptions include global resets, theme definitions, design tokens, font declarations, unavoidable third-party overrides and unsupported CSS behavior.
-5. Before introducing CSS, evaluate Tailwind utilities, variants, arbitrary values and existing shared components.
-6. All colors, spacing, typography, shadows and radii MUST respect existing theme tokens.
-7. Do not introduce hardcoded colors or duplicate Tailwind utilities in custom CSS.
-8. Document the technical justification for every new CSS exception.
-9. When modifying existing components, prefer migrating component-specific CSS to Tailwind where practical. Existing CSS does not require immediate removal.
-10. Prefer Tailwind transitions and animations. Use Framer Motion when more advanced interaction or animation orchestration is required.
-
-These rules apply to all apps, packages, shared components, page builders and Storybook examples.
-
-Two stacks share one component library. **Foundation** is the token + Tailwind layer (`data-theme`, `data-mode`, `data-brand`, appearance). **Portfolio** is the RGB palette model for published pages (`data-portfolio-theme`, section frames, site chrome). Storybook and token-only hosts load foundation only so toolbar brands are not overridden by portfolio remaps.
+Reserve custom CSS for resets, tokens, fonts, third-party overrides and behavior utilities cannot express. Document the reason alongside a new exception. Keep existing component styles with their owner and simplify them when practical.
 
 #### Entry points
 
-| Import | Loads |
-| --- | --- |
-| `@shared/ui/foundation.css` | [Current UI entry](packages/ui/src/styles/foundation.css) for Storybook on port 6006 and standalone hosts. Loads the shared theme and scans the UI source. |
-| `@shared/theme/foundation.css` | [Shared foundation](packages/theme/src/foundation.css) for the shared packages. Includes tokens, Tailwind utilities, RGB adapters and sidebar styles. |
+Load [`@shared/ui/foundation.css`](packages/ui/src/styles/foundation.css) once. It includes Tailwind, tokens, surface rules and source discovery for UI. A host can opt into `@shared/ui/browser-base.css` and `@shared/ui/document.css`. The [`cn` helper](packages/ui/src/styles/cn.ts) merges classes without adding styles.
 
-Load one UI foundation per document. Hosts can also opt into [document defaults](packages/theme/src/foundation/document.css).
-
-#### Repository layout
-
-```tree
-packages/ui/src/
-  styles/foundation.css   Shared theme import and UI source discovery
-  theme/theme-scope/      Local appearance overrides
-  chat/                   Chat components and motion
-  sections/               Section primitives and compositions
-packages/theme/src/
-  tokens/                 Primitives, palettes, preferences and utilities
-  foundation/             Browser, document, sidebar and RGB rules
-  foundation.css          Shared entry point
-```
-
-Keep component styles beside their React source. Use [ThemeScope](packages/ui/src/theme/theme-scope/ThemeScope.tsx) for local overrides.
+MyDevStudio’s [global stylesheet](apps/my-dev-studio/src/app/globals.css) scans app and feature package sources and imports `@shared/pageforge/portfolio/styles.css`. Keep portfolio rules with PageForge so another app can load the UI foundation on its own.
 
 #### Where to edit
 
 | Change | File |
 | --- | --- |
-| New brand or mode token | [Color primitives](packages/theme/src/tokens/color/primitives.css) and [modes](packages/theme/src/tokens/color/modes.css) |
-| Appearance | [Shadows](packages/theme/src/tokens/appearance/shadow.css), [radius](packages/theme/src/tokens/appearance/radius.css), [borders](packages/theme/src/tokens/appearance/border.css), [surfaces](packages/theme/src/tokens/appearance/surface.css), [fonts](packages/theme/src/tokens/appearance/font.css) and [timing](packages/theme/src/tokens/appearance/timing.css) |
-| Sizing | [Spacing](packages/theme/src/tokens/sizing/spacing.css), [utilities](packages/theme/src/tokens/sizing/spacing-utilities.css) and [containers](packages/theme/src/tokens/sizing/containers.css) |
-| Opt-in effects | [Intensity](packages/theme/src/tokens/effects/intensity.css), [presets](packages/theme/src/tokens/effects/presets.css) and [recipes](packages/theme/src/tokens/effects/index.css) |
-| Shadcn semantic token | `packages/theme/src/tokens/color/palettes.css` |
-| Document defaults | `packages/theme/src/foundation/document.css` |
+| New brand or mode token | [Color primitives](packages/ui/src/styles/tokens/color/primitives.css) and [modes](packages/ui/src/styles/tokens/color/modes.css) |
+| Appearance | [Shadows](packages/ui/src/styles/tokens/appearance/shadow.css), [radius](packages/ui/src/styles/tokens/appearance/radius.css), [borders](packages/ui/src/styles/tokens/appearance/border.css), [surfaces](packages/ui/src/styles/tokens/appearance/surface.css), [fonts](packages/ui/src/styles/tokens/appearance/font.css) and [timing](packages/ui/src/styles/tokens/appearance/timing.css) |
+| Sizing | [Spacing](packages/ui/src/styles/tokens/sizing/spacing.css), [utilities](packages/ui/src/styles/tokens/sizing/spacing-utilities.css) and [containers](packages/ui/src/styles/tokens/sizing/containers.css) |
+| Opt-in effects | [Intensity](packages/ui/src/styles/tokens/effects/intensity.css), [presets](packages/ui/src/styles/tokens/effects/presets.css) and [recipes](packages/ui/src/styles/tokens/effects/index.css) |
+| Shadcn semantic token | `packages/ui/src/styles/tokens/color/palettes.css` |
+| Document defaults | `packages/ui/src/styles/foundation/document.css` |
 | Section layout | [Section](packages/ui/src/sections/section/Section.tsx) |
 | Site header or nav | [Header](packages/ui/src/layout/header/Header.tsx) and [navigation](packages/ui/CATALOG.md#navigation) |
 
-Platform and portfolio colors share semantic roles. Use [platform primitives](packages/theme/src/tokens/color/platform.css) for Platform-specific values. Published portfolio accent pairs and defaults come from `@shared/types/portfolio/themes`. Preserve the existing portfolio adapter when working on those consumers.
+Use [platform primitives](packages/ui/src/styles/tokens/color/platform.css) for Platform-specific values. For published sites, check the [PageForge palette and section rules](packages/pageforge/docs/portfolio-presentation.md).
 
 ## Colors
 
@@ -349,7 +339,7 @@ Platform and portfolio colors share semantic roles. Use [platform primitives](pa
 
 #### Surface shadows
 
-Use `shadow-sm` as the minimum resting shadow for cards, dialogs, menu surfaces, navigation buttons, palette tiles and other interactive controls. Preserve larger elevations and focus rings. The shared [surface styles](packages/theme/src/foundation/surfaces.css) follow the active shadow strength, including the user’s None setting.
+Use `shadow-sm` as the minimum resting shadow for cards, dialogs, menu surfaces, navigation buttons, palette tiles and other interactive controls. Preserve larger elevations and focus rings. The shared [surface styles](packages/ui/src/styles/foundation/surfaces.css) follow the active shadow strength, including the user’s None setting.
 
 #### Color pickers
 
@@ -357,13 +347,15 @@ Use [ColorPicker](packages/ui/src/theme/color-picker/ColorPicker.tsx) from `@sha
 
 #### Theming pipeline
 
-Personal settings use [the theme store](packages/runtime/src/user/themeStore.ts). The [bootstrap script](packages/runtime/src/storage/themeStorage.ts) applies saved values before paint. Use `appearanceOptions[key]` for the allowed list and `AppearanceValue<typeof key>` for its type. The base settings live in `themeOptions`. The combined list adds intensity and [46 effect overrides](#effects-and-motion-variables).
+Use `ThemeScope` from `@shared/ui/theme-scope` to preview a [theme preset](packages/ui/src/theme/model/appearance-presets.ts). For example, `<ThemeScope theme="paper" mode="light">` applies the Paper design to one subtree. Use a brand override to change the accent while keeping the layout. Check overlays rendered outside the scope separately.
 
-Use `<ThemeScope theme="paper">` to apply a [theme pack](packages/config/src/theme/presets.ts) to a preview or section. The pack supplies typography, spacing, surfaces, motion and a companion accent. The personal editor saves the theme name and individual edits in local storage. Choosing a new pack clears style edits while keeping color mode and disabled motion. To change only the primary color, use the brand palette.
+UI includes its own [appearance choices](packages/ui/src/theme/model/appearance.ts) and [preference normalization](packages/ui/src/theme/model/preferences.ts). The host supplies persistence through `ThemeContext` from `@shared/ui/theme/context`. MyDevStudio restores preferences [before paint](packages/runtime/src/storage/themeStorage.ts) and writes changes through its [theme store](packages/runtime/src/user/themeStore.ts).
+
+For a persisted choice, [synchronize the packaged model](docs/reference/shared-packages.md#synchronize-persisted-choices). Use `appearanceOptions[key]` for the allowed list and `AppearanceValue<typeof key>` for its type. The list includes intensity and [46 effect overrides](#effects-and-motion-variables).
 
 | Setting | Attribute | Accepted values | Runtime target |
 | --- | --- | --- | --- |
-| `theme` | `data-theme` | [`appearanceOptions.theme`](packages/config/src/theme/index.ts) | The attribute selects the [palette](packages/theme/src/tokens/color/themes.css). ThemeScope and the personal editor apply the pack's other settings. |
+| `theme` | `data-theme` | [`appearanceOptions.theme`](packages/ui/src/theme/model/appearance.ts) | The attribute selects the [palette](packages/ui/src/styles/tokens/color/themes.css). ThemeScope and the personal editor apply the pack's other settings. |
 | `mode` | `data-mode` | `light`, `dark` | The mode store resolves the `system` preference before paint. |
 | `accent` | `data-accent` | `cyan`, `violet`, `emerald` | Platform accent selection for older settings. |
 | `brand` | `data-brand` | `white`, `sand`, `gray`, `slate`, `red`, `orange`, `yellow`, `moss`, `green`, `emerald`, `aqua`, `cyan`, `blue`, `indigo`, `violet`, `magenta`, `pink`, `burgundy`, `graphite`, `copper`, `aurora` | An optional brand sets primary and focus colors on named themes. Published pages use `data-accent`. |
@@ -391,37 +383,36 @@ Use `<ThemeScope theme="paper">` to apply a [theme pack](packages/config/src/the
 
 Use the theme, mode and brand props on [ThemeScope](packages/ui/src/theme/theme-scope/ThemeScope.tsx). Use its `appearance` prop for local overrides such as spacing, intensity or glow. The dialog forwards the scope to its portal. Font size and line height use root selectors. The companion and portfolio preferences also need the document provider to apply their variables.
 
-Use `--blur-level` and `--opacity-level` for new components. The [appearance rules](packages/theme/src/tokens/appearance/surface.css) define the blur steps (0, 4, 12, 16, 24, 40 and 64px) and the unitless opacity steps (0, 0.25, 0.5 and 0.75). Preserve the distinct legacy `--blur` and `--opacity` values for existing consumers.
+Use `--blur-level` and `--opacity-level` for new components. The [appearance rules](packages/ui/src/styles/tokens/appearance/surface.css) define the blur steps (0, 4, 12, 16, 24, 40 and 64px) and the unitless opacity steps (0, 0.25, 0.5 and 0.75). Preserve the distinct legacy `--blur` and `--opacity` values for existing consumers.
 
 [Preference normalization](packages/runtime/src/storage/themePreferences.ts) keeps older settings usable. Animation maps `base` to `smooth`. Animation and transition map `elastic` to `bouncy`. Border maps `moderate` to `base`. Radius maps `none`, `moderate` and `circle` to `square`, `base` and `pill` respectively. Shadow maps `subtle` to `soft` and `deep` to `strong`. Spacing maps `cozy`, `extra`, `relaxed` and `wide` to `spacious`.
 
 The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/appearance/font.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
 
-On platform pages (`data-platform="mydevstudio"`), `portfolio/bundle.css` maps the RGB channels to the semantic tokens (`--background`, `--card`, `--primary` …); `tokens/color/tailwind.css` exposes those as Tailwind utilities. Components that read only semantic tokens therefore follow every choice automatically. A component that hardcodes a color breaks all of them.
-
-Tailwind generates utilities only for folders listed with `@source` in `styles/foundation.css`. When code moves to a new folder (for example `apps/my-dev-studio/src/features`), add the folder there or its classes silently disappear. The agent-facing guide is the [theming reference](.agents/skills/mydevstudio-product-direction/references/theming.md).
+The [RGB defaults](packages/ui/src/styles/foundation/platform-rgb.css) supply channels for the [PageForge adapter](packages/pageforge/src/editor/portfolio/portfolio.css). On Platform and portfolio roots with a resolved mode, the adapter maps them to semantic roles only when both `data-brand` and `data-theme` are absent. The [Tailwind mapping](packages/ui/src/styles/tokens/color/tailwind.css) exposes these roles as utilities.
 
 #### Reference palette
 
-The component theme defaults to a light gray scale. Brand color is a swap, not a second system. The product default brand is cyan. Red is the accent used for a single contrast mark, such as the hero period. Shared form validation uses `--destructive-text` (`text-destructive-text`), a mix of 65% `--destructive` and 35% `--foreground` in sRGB. Use `--destructive` for accents such as invalid borders and tints.
+Use the active brand for emphasis. For validation messages, `text-destructive-text` mixes 65% danger and 35% foreground. Reserve the raw danger role for accents such as invalid borders and tints.
 
-| Token                     | Value     | Use                                           |
-| ------------------------- | --------- | --------------------------------------------- |
-| `{colors.canvas}`         | `#ffffff` | Page background                               |
-| `{colors.ink}`            | `#0a0a0a` | Primary text and primary buttons              |
-| `{colors.surface}`        | `#f9f9f9` | Cards                                         |
-| `{colors.muted}`          | `#595959` | Secondary text                                |
-| `{colors.primary}`        | `#0a0a0a` | Default button, badge, selection              |
-| `{colors.on-primary}`     | `#ffffff` | Text on primary                               |
-| `{colors.secondary}`      | `#151515` | Secondary button                              |
-| `{colors.destructive}`    | `#a94139` | Destructive and validation text (White Light) |
-| `{colors.hairline}`       | 14% ink   | Soft borders on cards, fields, and menus      |
-| `{colors.ring}`           | `#595959` | Focus ring                                    |
-| `{colors.accent}`         | `#67d8e7` | Published-page accent on the dark canvas      |
-| `{colors.accent-light}`   | `#0d6e84` | Same accent when the published page is light  |
-| `{colors.canvas-studio}`  | `#090f1a` | Published page background                     |
-| `{colors.surface-studio}` | `#101929` | Published cards and header surface            |
-| `{colors.ink-studio}`     | `#eaf1f9` | Published body text                           |
+| Token                       | Value     | Use                                          |
+| --------------------------- | --------- | -------------------------------------------- |
+| `{colors.canvas}`           | `#ffffff` | Page background                              |
+| `{colors.ink}`              | `#0a0a0a` | Primary text and primary buttons             |
+| `{colors.surface}`          | `#f9f9f9` | Cards                                        |
+| `{colors.muted}`            | `#595959` | Secondary text                               |
+| `{colors.primary}`          | `#0a0a0a` | Default button, badge, selection             |
+| `{colors.on-primary}`       | `#ffffff` | Text on primary                              |
+| `{colors.secondary}`        | `#151515` | Secondary button                             |
+| `{colors.destructive}`      | `#ff5f53` | Invalid borders and tints                    |
+| `{colors.destructive-text}` | `#a94139` | Validation text                              |
+| `{colors.hairline}`         | 14% ink   | Soft borders on cards, fields, and menus     |
+| `{colors.ring}`             | `#595959` | Focus ring                                   |
+| `{colors.accent}`           | `#67d8e7` | Published-page accent on the dark canvas     |
+| `{colors.accent-light}`     | `#0d6e84` | Same accent when the published page is light |
+| `{colors.canvas-studio}`    | `#090f1a` | Published page background                    |
+| `{colors.surface-studio}`   | `#101929` | Published cards and header surface           |
+| `{colors.ink-studio}`       | `#eaf1f9` | Published body text                          |
 
 Sixteen brand ramps exist (sand, gray, slate, red, orange, yellow, moss, green, emerald, aqua, cyan, blue, indigo, violet, magenta, pink). Each ramp runs from step 100 (darkest) to 1200 (lightest), with 15%, 30%, and 50% mixes of step 600. Without an interface theme, switching `data-brand` retints the entire palette. It does not change radii, type, or spacing.
 
@@ -429,7 +420,7 @@ Each interface theme supplies Light and Dark colors. Published pages pair `data-
 
 #### Platform palette
 
-Platform pages use this palette, in Dark by default. The source is `packages/theme/src/tokens`.
+Platform pages use this palette, in Dark by default. The source is `packages/ui/src/styles/tokens`.
 
 | Role                     | Dark      | Light     |
 | ------------------------ | --------- | --------- |
@@ -448,7 +439,7 @@ Platform pages use this palette, in Dark by default. The source is `packages/the
 
 #### Roles that differ from the ramp default
 
-These come from the Figma Palette Pilot reconciliation. The source is `packages/theme/src/tokens/color/palettes.css`.
+These come from the Figma Palette Pilot reconciliation. The source is `packages/ui/src/styles/tokens/color/palettes.css`.
 
 | Palette       | Roles                            | Value                          |
 | ------------- | -------------------------------- | ------------------------------ |
@@ -473,7 +464,7 @@ The Figma White brand variables match the validation text and filled danger butt
 
 Gradients have two shared recipes in `tokens/appearance/surface.css`, set with `data-gradient` and matched by the Figma paint styles of the same name: **Subtle** runs 180° from primary to secondary, and **Vivid** runs 120° through accent, primary and secondary. Appearance thumbnails preview these recipes.
 
-Figma covers the Copper, Platform, Violet, Emerald, Sand, Slate, Graphite, White and Aurora palettes. The other 14 exist only in source and are not approved designs. See the [foundation register](docs/designs/ui-foundations.md#open-gaps) for sampled contrast results and remaining Figma gaps.
+The [December comparison](#figma-and-chromium-results) covered nine palettes. Check [open gaps](#open-gaps) and the live Figma modes before treating another palette as approved.
 
 #### Platform backdrop
 
@@ -538,6 +529,20 @@ Published portfolios ([PortfolioLayout](packages/pageforge/src/editor/portfolio/
 
 Disclosure indicators stay 44px and carousel controls 48px at every density.
 
+#### Spacing conversions
+
+Match the comfortable value at a 16px root before converting fixed utilities to density-aware spacing. For example, use `px-sm py-xs mt-md` for responsive 12px, 4px and 16px spacing. Keep intentional offsets, zero, auto and fixed geometry. A named utility must exist in the [utility sheet](packages/ui/src/styles/tokens/sizing/spacing-utilities.css).
+
+| Prefix           | Available suffixes                              |
+| ---------------- | ----------------------------------------------- |
+| `gap`, `p`       | `xs`, `s`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl` |
+| `px`, `py`       | `xs`, `s`, `sm`, `md`, `lg`, `xl`               |
+| `pt`, `mt`, `mb` | `xs`, `s`, `sm`, `md`, `lg`                     |
+| `pb`, `mx`, `my` | `xs`, `sm`, `md`, `lg`                          |
+| `m`              | `xs`, `sm`, `md`, `lg`, `xl`                    |
+
+For other combinations use `gap-x-(--spacing-lg)`, `gap-y-(--spacing-sm)`, `pb-(--spacing-s)` or `ml-(--spacing-md)`. Check the [class merger](packages/ui/src/styles/cn.ts) with `gap-0`, `p-0` and axis overrides at every density.
+
 ## Elevation & Depth
 
 Surfaces are mostly flat. `lg` is the usual maximum; only floating navigation and the lightbox use `xl`.
@@ -545,13 +550,13 @@ Surfaces are mostly flat. `lg` is the usual maximum; only floating navigation an
 | Token | Offset Y | Blur | Light | Dark | Use |
 | --- | --- | --- | --- | --- | --- |
 | `xs` | 0.5px | 1px | 6% | 25% | Small chrome |
-| `sm` | 1px | 3px | 7.5% | 31.25% | Tags, chips, folder tabs, logo tiles, table frames |
-| `md` | 2px | 4px | 8% | 33.3% | Cards, carousel items, avatar, alert, select, inline toast |
+| `sm` | 1px | 3px | 7.5% | 31.25% | Tags, chips, logo tiles, table frames |
+| `md` | 2px | 4px | 8% | 33.3% | Cards, folder tabs, carousel items, avatar, alert, select, inline toast |
 | `lg` | 5px | 10px | 12% | 50% | Dialogs, elevated and glass cards, media, menus, tooltips, pickers, floating toast |
 | `xl` | 8px | 16px | 16% | 66.7% | Floating navigation panels, lightbox |
 | `2xl` | 16px | 32px | 20% | 83.3% | Not used |
 
-The percentages are Soft opacity. Values live in the [shadow recipes](packages/theme/src/tokens/appearance/shadow.css).
+The percentages are Soft opacity. Values live in the [shadow recipes](packages/ui/src/styles/tokens/appearance/shadow.css).
 
 | Setting | Values | Sets |
 | --- | --- | --- |
@@ -569,14 +574,33 @@ Put one shadow on the outer surface and keep nested frames flat.
 | Published card | `0 6px 26px rgb(0 0 0 / 0.05)` |
 | Site header | Floating glass: 65% card fill, `backdrop-blur-2xl`, hairline, soft shadow |
 | Dialog | Card fill, 145° primary-to-card gradient, hairline, `{rounded.2xl}`, `p-lg`, `shadow-lg` |
-| Field | Background fill, `shadow-sm` and `{rounded.md}` by default. Portfolio fields use card fill and `{rounded.2xl}`. |
+| Field | Input uses card fill, `shadow-md` and `{rounded.2xl}`. [Standalone Textarea](#input-and-textarea) uses background fill. |
 | Focus | Buttons use a 2px outline. Fields use `ring-2 ring-ring` and `border-ring`. Both use the `ring` color. |
 | Published focus | 2px `{colors.accent}` outline, 4px offset |
 | Disabled | Muted fill and text. Published pages fade to 48% |
 
+### Which components need a shadow
+
+Give the visible surface one elevation treatment. Leave ordinary layout wrappers, inline content, artwork and nested media flat. Check the [shared surface rules](packages/ui/src/styles/foundation/surfaces.css) and the component together. The foundation enforces a resting minimum of `sm` on eligible controls, even for some `shadow-xs` and `shadow-none` classes. Verify the computed shadow in the host and respect the user’s None setting.
+
+| Surface | Resting elevation and exceptions |
+| --- | --- |
+| Fields and pickers | Input and its multiline variant use `md`. Standalone Textarea, select triggers, OTP digits and date dropdowns have the shared control minimum. Unstyled fields inside ChatInput leave elevation to the frame. |
+| Search and filters | Check the field, filter frame and chips separately. Keep focus rings visible. |
+| Agent and assistant | AgentAvatar uses `md` while thinking or writing and `sm` otherwise. AgentCompanion’s notice owns `md`. Check the small AssistantFeedbackItem control in context. |
+| Editor | LookPicker uses `md`, PreviewFrame `lg` and ThemeCustomizer `sm`. SortableList raises the dragged row from its `sm` panel to `lg` until drop or cancellation. Check slider and switch thumbs and resize handles separately. |
+| Calendar | [DatePicker](packages/ui/src/forms/calendar/DatePicker.tsx) uses `lg` and the [schedule](packages/ui/src/planning/event-calendar/EventCalendar.tsx) uses `md`. The reviewed Figma treatment used `sm`. |
+| Cards and collections | Standalone cards use `md`. Elevated, glass, lifted and direct Masonry cards use `lg`. Check keyboard focus, fine-pointer hover and clipping. FolderStack uses `md` on tabs, `lg` on its active sheet and `sm` on reset. |
+| Media | Standalone Media, VideoPlayer and a valid IFramePreview use `lg`. CodeBlock and the LocationMap viewport use `sm`. Lightbox uses a borderless `xl` panel. |
+| Navigation and menus | [Floating navigation](packages/ui/src/navigation/menu-styles.ts) and its context menus use `xl`. Other floating menus, popovers, tooltips, hover cards and standalone Command use `lg`. Keep menu rows borderless and avoid a second command surface inside dialogs. |
+| Overlays | Dialogs use `lg`. Sheet and Drawer use [directional panel shadows](packages/ui/src/overlays/panel.css) with a 50% black backdrop. Select lists and default or enhanced Paper use `md`. Glass Paper uses `lg` and backdrop blur. |
+| Feedback | Floating and compact Toast use `lg`. Inline Toast, Alert and Avatar use `md`. Tags, chips and EmptyState tiles use `sm`. |
+
+Preserve Button variants, the floating Header’s composite effects and Paper’s highlight. Check one axis at a time. `shadow-md` follows shadow strength, while `data-elevation="ambient"` follows effect intensity.
+
 ### Scrollbars
 
-Every scrolling area gets a thin, trackless scrollbar tinted from `--foreground` ([base styles](packages/theme/src/tokens/base.css)). Hide one with `[scrollbar-width:none]`.
+Every scrolling area gets a thin, trackless scrollbar tinted from `--foreground` ([base styles](packages/ui/src/styles/tokens/base.css)). Hide one with `[scrollbar-width:none]`.
 
 ### Motion
 
@@ -612,7 +636,7 @@ Ambient artwork reads `--motion-decor` and functional motion reads `--motion-sca
 
 ### Effects and motion variables
 
-Sources: [effect presets and recipes](packages/theme/src/tokens/effects/index.css) and [motion inputs](packages/theme/src/tokens/motion.css). Live values: [Effects Showcase](http://localhost:6006/?path=/story/ui-effects-effects-showcase--default).
+Check the [effect presets and recipes](packages/ui/src/styles/tokens/effects/index.css) and [motion inputs](packages/ui/src/styles/tokens/motion.css). Compare live values in [Storybook Effects](http://localhost:6006/?path=/story/storybook-effects--default).
 
 | To set | Write |
 | --- | --- |
@@ -623,7 +647,7 @@ Sources: [effect presets and recipes](packages/theme/src/tokens/effects/index.cs
 | Headings | `textEffect="gradient"` on `SectionHeading` and `PageHeading` |
 | Scrolling | `Background` props `reveal`, `parallax`, `scrollProgress`, `scrollToTop`, `scrollButton` |
 | Between sections | Place [Marquee](http://localhost:6006/?path=/story/ui-effects-marquee--default) from `@shared/ui/marquee` between two section frames. Use `plain` for inherited styling, `tinted` for a subtle break or `ribbon` for a brand band. Choose `direction`, `duration` in seconds and `fadeEdges`. Keep the pause control and use children without IDs because the loop repeats them. |
-| A saved preference | [Lists](packages/config/src/theme/index.ts) in `@shared/config/theme`, editor in `@shared/ui/appearance` |
+| A saved preference | [Lists](packages/ui/src/theme/model/appearance.ts), editor in `@shared/ui/appearance` |
 
 | Recipe attribute | Values |
 | --- | --- |
@@ -751,7 +775,7 @@ Figma `radius/lg` and `radius/xl` map to `var(--radius-lg)` and `var(--radius-xl
 | --- | --- | --- |
 | `{rounded.xs}` | 2px | Smallest chrome |
 | `{rounded.sm}` | 4px | Tight chrome |
-| `{rounded.md}` | 6px | Standard inputs, `presentation="icon"`, compact `sm`/`xs` and `icon-sm`/`icon-xs` |
+| `{rounded.md}` | 6px | Standalone Textarea, `presentation="icon"`, compact `sm`/`xs` and `icon-sm`/`icon-xs` |
 | `{rounded.lg}` | 8px | Compact `default`, `lg`, `icon` and `icon-lg` buttons. Studio buttons use this token too. |
 | `{rounded.xl}` | 12px | Cards |
 | `{rounded.2xl}` | 16px | Dialogs, portfolio fields, large shells |
@@ -763,7 +787,7 @@ Published chrome includes fixed 10px navigation and language triggers. Studio bu
 
 ### 05 Shared UI component contracts
 
-The recipes below are the pieces that define the look, in the same sense as Airbnb's search bar, listing card, and primary button. Controls, sections, editors, and chat surfaces from `packages/ui` are listed in [the UI catalog](packages/ui/CATALOG.md). Visual rules stay here. The catalog is the inventory. Package catalogs are generated with `pnpm generate:catalogs`; edit `catalog.template.md` for written guidance and run `pnpm check:catalogs` to verify the outputs.
+The recipes below are the pieces that define the look, in the same sense as Airbnb's search bar, listing card, and primary button. Controls, sections, editors, and chat surfaces from `packages/ui` are listed in [the UI catalog](packages/ui/CATALOG.md). Visual rules stay here. The catalog is the inventory. Package catalogs are generated with `pnpm generate:catalogs`; edit `catalog.guide.md` for written guidance and run `pnpm check:catalogs` to verify the outputs.
 
 #### Toggle controls
 
@@ -853,9 +877,11 @@ Use [Card](packages/ui/src/cards/card/Card.tsx) from `@shared/ui/card`. Select a
 
 Use `<Input textarea rows={3} />` to show three lines and scroll when the text exceeds them. Omit `rows` to let the styled field grow with its content.
 
-Single-line fields are 36px by default, 44px with `density="comfortable"`, and 59px with `size="lg"`. The default field uses `rounded-md` (6px at Base). The portfolio size uses `bg-card` and `rounded-2xl`. Styled fields have `shadow-sm` and a muted-foreground border at rest. Keyboard focus applies `ring-2 ring-ring` and `border-ring`. Invalid fields use a destructive border and a 2px destructive ring at 20% opacity. Disabled fields use 50% opacity. Textarea grows from a 64px minimum, or 107px for the portfolio size.
+[Input](packages/ui/src/forms/input/input.tsx) is 36px tall by default, 44px with `density="comfortable"` and 59px with `size="lg"`. Its multiline variant uses the same minimum heights. Both use `bg-card`, `rounded-2xl` and `shadow-md`. Keyboard focus adds a ring. Errors use a destructive border and a tinted focus ring. Disabled fields use 60% opacity.
 
-Styled Input accepts a decorative `leadingIcon`. It uses a 16px icon, the muted foreground token and the shared spacing scale. The icon shares the field's height. Header, Appearance and CatalogPicker use [SearchBar](packages/ui/src/navigation/search-bar/SearchBar.tsx) for the search icon. Use the same SearchBar with `layout="wide"` or `layout="compact"` for category filters, reset and live result status.
+[Textarea](packages/ui/src/forms/textarea/Textarea.tsx) starts at 64px with `rounded-md` and a muted foreground border. Its large size starts at 107px with card fill and larger corners. Check the [resting shadow](#which-components-need-a-shadow) with the foundation loaded.
+
+Use Input’s `icon` and `iconPosition` props for a decorative 16px glyph at the logical start or end. Header, Appearance and CatalogPicker use [SearchBar](packages/ui/src/navigation/search-bar/SearchBar.tsx) for the search icon. Use the same SearchBar with `layout="wide"` or `layout="compact"` for category filters, reset and live result status.
 
 #### Settings row and file upload
 
@@ -875,7 +901,7 @@ The centered panel sits over a 50% black overlay with a small backdrop blur. It 
 
 Use the named variants instead of setting size by hand. `h1`–`h6` map to the table above. `body1` is `{typography.body}`. `body2` and `small` are 14px. `caption` and `overline` are 12px. Overline is uppercase with wide tracking. `code` sits on `{colors.muted}` with `{rounded.sm}` and 6px horizontal padding. Color options are `default`, `muted`, `primary`, `destructive`, `success`, `warning`, and `info`.
 
-#### Layout
+#### Flex layout
 
 `packages/ui/src/layout/flex`
 
@@ -887,11 +913,15 @@ In [Navigation](packages/ui/CATALOG.md#navigation), keep related parts beside th
 
 #### Platform and Studio layouts
 
-Use one [PageShell](packages/ui/src/layout/page-shell/PageShell.tsx) for the document and its providers. [PlatformLayout](packages/ui/src/platform/layout/PlatformLayout.tsx) from `@shared/ui/platform-layout` supplies the main landmark for product content. [StudioLayout](packages/ui/src/studio/layout/StudioLayout.tsx) from `@shared/ui/studio-layout` links to the workspace screen’s own main landmark. Hide the footer in the portfolio editor. Both layouts compose the floating Header and responsive Footer. Supply account, language and permission-dependent controls from the app. Site pages keep their own branding and navigation.
+Use one [PageShell](apps/my-dev-studio/src/components/site/page-shell/PageShell.tsx) for the document and its providers. [PlatformLayout](packages/ui/src/platform/layout/PlatformLayout.tsx) from `@shared/ui/platform-layout` supplies the main landmark for product content. [StudioLayout](packages/ui/src/studio/layout/StudioLayout.tsx) from `@shared/ui/studio-layout` links to the workspace screen’s own main landmark. Hide the footer in the portfolio editor. Both layouts compose the floating Header and responsive Footer. Supply account, language and permission-dependent controls from the app. Site pages keep their own branding and navigation.
 
 #### Header
 
 [Header](packages/ui/src/layout/header/Header.tsx) from `@shared/ui/header` accepts leading content, navigation, search, settings and actions. Choose the `public`, `studio` or `portfolio` context and a viewport preset. The host owns sticky positioning and menu behavior.
+
+#### Profile menu
+
+[ProfileMenu](packages/ui/src/navigation/profile-menu/ProfileMenu.tsx) from `@shared/ui/profile-menu` opens a dropdown by default from a 40px avatar button. Keep the border and elevation on the menu surface. Rows have no individual borders. Pass [localized link groups and a sign-out action](packages/ui/README.md#account-menu). The app supplies permitted destinations and handles the session. Use `presentation="panel"` for an embedded menu with custom children and a footer.
 
 #### Footer
 
@@ -899,15 +929,7 @@ Use one [PageShell](packages/ui/src/layout/page-shell/PageShell.tsx) for the doc
 
 #### Published page chrome
 
-The published page is not a second component library. It is the same type and accent, applied to a dark canvas.
-
-- The published header uses a floating glass bar with a minimum height of 56px. Sticky behavior and the published theme tokens are unchanged.
-- The hero title uses the portfolio hero clamp (see Typography). One accent-colored period is the only decorative color in the headline.
-- The role line is `clamp(22px, 3vw, 38px)`; the summary is 17px with line height 1.8, max 720px, muted.
-- Studio buttons (`md`) are at least 46px tall, 14px semibold, `{rounded.lg}`. `primary` uses the primary fill; `subtle` uses the card fill with a hairline.
-- Standard published `.folio-section` blocks stack with a top hairline and 56px vertical padding (38px below 600px). In `PortfolioLayout`, the default h2 uses `clamp(27px, 3vw, 42px)` with a 30px bottom margin and scrolls with the page. Minimal uses 36px vertical padding and a 28px h2. The first Consultant section omits its top border and top padding.
-
-Published navigation links use 13px type. The mobile navigation trigger and language switch use a fixed 10px radius.
+Use the site’s own navigation, page title, theme and language controls. Preserve the template’s type hierarchy and the author’s palette at every width. For sticky headers, test the first heading and anchor destinations with zoom and a wrapped navigation label. Check the [portfolio presentation guide](packages/pageforge/docs/portfolio-presentation.md) for renderer-specific rules.
 
 ### 07 Display and media components
 
@@ -964,90 +986,37 @@ Compose [ChatWindow](packages/ui/src/chat/chat-window/ChatWindow.tsx) with `@sha
 
 Find the [section primitives](packages/ui/CATALOG.md#sections) in `packages/ui/src/sections`. Use `Card` for service items and `RadioButton` for labelled choices in `RadioGroup`. Pass the form name and selected value to the group. Existing `SectionCard` wrappers and custom `RadioGroupItem` labels remain supported.
 
-Use `@shared/ui/section` for new compositions. The frame owns width and spacing and accepts background, header, cover, content and footer. PageForge portfolio sections use the following `.library-section` contract ([stylesheet](packages/pageforge/src/editor/portfolio/sections/section-presentation.css)). The published portfolio page chrome is described under Published page chrome.
+Use `@shared/ui/section` for the shared frame. It accepts a background, header, cover, content and footer. Keep screen-specific headings, item counts and calls to action in the consumer.
 
-**Portfolio `.library-section`.** The base stylesheet applies a top `--border` hairline and `3.5rem` (56px) vertical padding. An unvarianted direct h2 uses `clamp(27px, 3vw, 42px)`, line height 1.15 and a `1.5rem` bottom margin. Body copy is muted with line height 1.8. Links use `--foreground`. Use `data-alignment` for centered or right alignment. The content grid defaults to 3 columns and accepts 1, 2 or 4 with `data-columns`. At 700px and narrower, the gallery and section-view grids collapse to one column.
+#### Homepage and reusable controls
 
-**Services** — The standard Cards layout places the introduction beside stacked cards from a 64rem section width, uses a two-card row from 32rem, and stacks the introduction and cards below 32rem. Gallery and compact use the same cards. Numbered editorial uses a ruled list with inline number, title and description from 48rem, and stacks the three elements at narrower widths. Breakpoints follow the section container in both the portfolio and its preview.
+The [homepage](apps/my-dev-studio/src/features/platform/home/HomePage.tsx) introduces the product, shows websites and Studio, then lets visitors try a theme and browse the library before the FAQ and final action. Preview changes stay inside the preview. The app supplies localized copy, examples, routes and sign-in state.
 
-**`section-prose`** — Each article has 20px vertical padding and a bottom hairline.
+| Need | Reuse | Keep with the consumer |
+| --- | --- | --- |
+| Expand questions | `@shared/ui/faq-list` | Translations, heading and page anchors |
+| Browse examples | `@shared/ui/library-picker` | Item IDs, previews, results text and selected item |
+| Try a theme | `@shared/ui/theme-choices` | Available options, current value and save behavior |
 
-**`section-item-value`** — 32px, weight 650. Period labels are 13.6px. Statistic headings (`.section-view-statistics h3`) are 48px in `{colors.accent}`.
+See the [component guide](packages/ui/README.md#reusable-page-controls) and [homepage checks](docs/testing/manual-testing.md#home).
 
-**`section-timeline`** — A left hairline. Each item has 16px padding and 16px vertical margin. Step lists use the same item padding.
+#### PageForge builders
 
-**`section-masonry`** — Column gap `{spacing.md}`. Each article is a hairline card with 16px radius and 20px padding.
+[Site Builder](packages/pageforge/src/editor/site-builder) manages the site and its pages. Selecting a page opens [Page Builder](packages/pageforge/src/editor/page-builder) to arrange sections. **Edit section** opens [Section Builder](packages/pageforge/src/editor/section-builder) for content and appearance. Keep the selected page, section and return action clear.
 
-**`section-type-cta`** — Centered. The action is an inline accent outline, 8px radius, padding 12px 20px.
-
-**`section-contact-form`** — Max width 680px, 12px gap. Inputs, the textarea, and the button use the studio surface, a hairline, 8px radius, and 12px padding. Text inherits the page font.
-
-**`section-location`** — The map frame is full width, 400px tall, 12px radius, with no border.
-
-**People and clients** — Team and profile photos are 180px squares, cropped to a circle. Client logos are 120px tall and contained, not cropped.
-
-**Quotes and code** — Blockquotes are italic, with a 3px `{colors.accent}` rule and 20px of inline start padding. `pre` blocks use the studio surface, 12px radius, and 16px padding.
-
-**Video** — Native video is full width, at most 600px tall, with 12px radius.
+Inherit the site theme until a page or section sets an override. Verify that clearing the override restores inheritance. Compare the preview and published output for the same saved content. Use the [PageForge reference](packages/pageforge/README.md#section-builder-reference) for saved values, supported variants and inventory commands.
 
 #### Functional sections
 
-Fitness and Jobs entries are future UI targets.
+Use the shared section frame for reusable presentation. The feature supplies data, permissions, actions and [state handling](#theme-and-state-matrix).
 
-Sections that carry data or tools share the library-section frame and add behavior without a new palette. Each defines loading, empty, error and permission-denied states.
-
-| Section | Contract |
+| Feature | Interaction |
 | --- | --- |
-| Tasks | Chronological rows with a clear completion control; time order matters more than decoration |
-| Calendars | Day, week and agenda views; drag indicators are predictable; status never relies on color alone |
-| Boards | Columns of cards, horizontal scroll with a visible affordance on mobile |
-| Fitness | Touch-first completion, meal and gym flows, reminders; tabular numerals for reps and hours |
-| Jobs | Dense results with source, entitlement and irreversible-action labels |
-| Assistant | Honest loading and source labels; never imply AI success before it is confirmed |
-
-#### Experience hierarchy and page compositions
-
-| Surface | Composition | Primary action and visual restraint |
-| --- | --- | --- |
-| MyDevStudio marketing home | V12 order: shared header → Aurora hero with Create page → five miniature website examples → assistant composer → feature cards → live theme preview (Portfolio/CV) → section explorer → FAQ → closing CTA and footer. See the [product direction skill](.agents/skills/mydevstudio-product-direction/references/visual-direction.md) | One primary CTA per region; do not claim unavailable AI or billing capabilities |
-| Published `/{username}` portfolio and CV | Sticky floating header (min 56px) → hero/introduction → configured section blocks in user-defined order → contact/links/footer | Honor publication visibility and the selected portfolio theme, never expose owner-only controls or private data |
-| Studio owner/editor | Navigation/workspace context → page title/status → action toolbar → editor/preview in balanced panels → inline success/error feedback | Save/publish clearly distinct; preserve unsaved state, revision conflict and owner access controls |
-| Studio assistants, Job Hunter and billing | Compact workspace navigation → task/conversation/results area → persistent contextual controls; tables where data dense | Label loading, source, entitlement and irreversible actions; do not imply AI success until confirmed |
-| Fitness OS | Responsive day/week calendar or agenda → chronological task rows → drill-down details, meal/gym task flows and reminders | Touch-first completion/drag affordances; time order matters more than decorative categories; preserve task ownership and skip logic |
-| Storybook | Isolated components with theme/brand/spacing controls and meaningful state fixtures | Story states demonstrate controls, not personal credentials or production records |
-
-**Illustrative Studio screen:**
-
-```text
-DESKTOP 1280px content maximum
-┌─────────────────────────────────────────────────────────────┐
-│ Navigation  │ Workspace title      Status      Preview Save │
-├─────────────┼──────────────────────────────┬───────────────┤
-│ Sections    │ Selected section editor      │ Live preview  │
-│ Theme       │ Labels, validation, controls │               │
-│ Settings    │                              │               │
-└─────────────┴──────────────────────────────┴───────────────┘
-MOBILE: app bar → section picker → editor → preview toggle;
-actions remain reachable above the safe-area inset
-```
-
-**Illustrative Fitness screen:**
-
-```text
-MOBILE 375px
-┌──────────────────────────┐
-│ Today · date picker      │
-│ Day / Week / Calendar    │
-│ 08:00 Breakfast      ○   │
-│ 11:30 Water          ✓   │
-│ 13:00 Lunch          ○   │
-│ 18:00 Gym            ○   │
-│ Add task                 │
-└──────────────────────────┘
-Desktop: calendar/agenda alongside task detail; retain chronological order
-```
-
-These are **targets for future UI changes**, not claims that every illustrated screen exists today.
+| Calendar and tasks | Preserve chronological order, show the active date and pair status colors with text or icons. |
+| Boards | Keep the current column clear and make horizontal scrolling discoverable on mobile. |
+| Fitness | Prioritize touch targets, completion and readable numbers for reps and time. |
+| Jobs | Identify sources and access limits before an irreversible action. |
+| Assistant | Distinguish loading, proposed changes and confirmed results. Label sources. |
 
 ### 10 Website and app templates
 
@@ -1059,22 +1028,15 @@ The [Editorial Portfolio starter](packages/pageforge/src/portfolio/starters.ts) 
 
 #### App templates
 
-The Fitness OS composition is a future UI target.
+For Studio editors, keep the workspace title, current selection, save status and preview together. For a schedule or tracking app, lead with the relevant date and task list, then open details for the selected item. Keep app-specific actions outside reusable template controls.
 
-| Surface        | Composition                                                           |
-| -------------- | --------------------------------------------------------------------- |
-| Studio editor  | Navigation, workspace title, status, toolbar, editor and live preview |
-| Fitness OS     | Agenda or calendar, task rows, detail drill-down                      |
-| Marketing home | The V12 order in the experience hierarchy above                       |
+## Do and don't
 
-## Do's and Don'ts
+Reuse semantic tokens, [shared icons](packages/ui/src/icons) and public component variants. Keep app links, translations and account decisions in the host. Avoid hard-coded palettes and nested shadows on ordinary rows.
 
-- Reach for `packages/ui` components before adding a one-off control.
-- Reuse icons from [the shared icons folder](packages/ui/src/icons) via `@shared/ui/icons`, or import standard glyphs directly from `lucide-react`. Use the shared exports for brand icons.
-- Keep one accent on a page. Cyan is the product accent. Red is for contrast marks and destructive actions.
-- Use the spacing and radius tokens for new controls. Published Studio buttons follow the portfolio radius via `rounded-lg`. The published navigation and language triggers keep their fixed 10px radius.
-- Apply the documented shadow to the outer surface. Dialogs use `shadow-lg`. Floating navigation and the lightbox can use `shadow-xl`.
-- Set the interface theme with `data-theme`, the resolved mode with `data-mode` and the optional brand with `data-brand`. Do not hard-code a new hex for a one-off screen.
+### Interaction states
+
+Show focus, pending work, errors and recovery. Keep actions reachable by keyboard and touch. Respect reduced motion and preserve edits when a save fails.
 
 ### 11 Responsive, accessibility and interaction rules
 
@@ -1108,7 +1070,7 @@ Use the existing component and palette semantics from the sections above, not ne
 
 #### Theme and state matrix
 
-Test these as _independent_ dimensions: interface theme (Platform/Studio), mode (light/dark/system), brand palette (`data-brand`), density, radius/text scales, and published portfolio RGB theme (`data-portfolio-theme`). Do not overwrite publication-specific palettes via the editor's component theme. Read [Tailwind and theme reference](docs/reference/tailwind.md) and [shared token entry](packages/theme/src/tokens/index.css) before editing the token pipeline.
+Test these as _independent_ dimensions: interface theme (for example Platform, Studio or Paper), mode (light/dark/system), brand palette (`data-brand`), density, radius/text scales, and published portfolio RGB theme (`data-portfolio-theme`). Do not overwrite publication-specific palettes via the editor's component theme. Read [Tailwind and theme reference](packages/ui/docs/styling.md) and [shared token entry](packages/ui/src/styles/tokens/index.css) before editing the token pipeline.
 
 Every major block must define:
 
@@ -1126,11 +1088,9 @@ For authentication, billing, AI and saved tasks, **visual polish must not change
 
 #### Component ownership and reuse
 
-1. Search the [UI catalog](packages/ui/CATALOG.md) and check [public exports](packages/ui/package.json). Prefer `@shared/ui/button`, `@shared/ui/card`, `@shared/ui/header`, `@shared/ui/carousel`, `@shared/ui/empty-state`, `@shared/ui/skeleton`, `@shared/ui/dialog` and `@shared/ui/theme-scope`.
-2. Build shared primitives under the owning family in `packages/ui/src`. Put token definitions in `packages/theme/src/tokens`. Keep global styles shared.
-3. Put MyDevStudio-only screen composition in `apps/my-dev-studio/src/features/<domain>`, shared sections and published compositions in `packages/ui/src/sections`. Follow [conventions](docs/conventions.md) and each app's AGENTS.md.
-4. Storybook must cover default, hover/focus, disabled, loading, error and dark states for new shared controls. Keep examples fictional, accessible and independent of live provider credentials.
-5. For reusable compositional inspiration, use [Once UI blocks](https://docs.once-ui.com/basics/structure) conceptually, adapting to the current shared UI system rather than introducing a competing component library.
+1. Keep reusable controls and section primitives in [UI](packages/ui/README.md). UI has no workspace dependencies. Pass labels, routes, state and callbacks through its public API.
+2. Keep builders, templates and published portfolio rendering in [PageForge](packages/pageforge/README.md). Put MyDevStudio screen composition and server bindings in [app features](apps/my-dev-studio/src/features).
+3. Cover reusable controls with [Storybook interactions](packages/ui/docs/storybook.md) using fictional data. Include a realistic composition and test the same behavior in the host.
 
 ### 12 Figma governance and visual acceptance
 
@@ -1143,7 +1103,7 @@ For authentication, billing, AI and saved tasks, **visual polish must not change
 5. Never duplicate shared UI components inside section or template libraries. Import the shared master.
 6. Track visual approval, React parity and Code Connect publication as three independent states.
 
-Where an approved Figma design and the React source differ, reconcile them: record the engineering change in the plan rather than overwriting either side. Use [`docs/designs/README.md`](docs/designs/README.md) as the design navigation index. Active plans are not duplicated here.
+When design and implementation differ, record the affected variant, evidence and decision in the [owning review](#active-ui-plans).
 
 #### Visual acceptance checklist
 
@@ -1156,4 +1116,342 @@ For changes to prominent screens, capture and review **375×812 mobile, 768×102
 - Calendar chronological ordering and task controls remain usable on touch.
 - Loading, empty, failure, disabled and permission states have coherent visual output.
 - Authentication, private-profile visibility, persisted preferences, billing and state revisions remain unchanged by visual-only work.
-- Run and report relevant `pnpm check:docs`, `pnpm check:links`, `pnpm check`, `pnpm test`, Storybook build, targeted app builds, and Playwright/visual tests from an actual checkout. A GitHub file change alone does **not** verify these checks.
+- Follow the [verification gates](AGENTS.md#verification-gates) for the affected surface and record any checks that still need review.
+
+### Known gaps
+
+Check [open foundation gaps](#open-gaps) and [Storybook QA](packages/ui/docs/storybook.md) for known differences. Verify rendered contrast and live associations separately.
+
+## UI review
+
+Review a single family or composition at a time. Start with the [existing master](#look-up-a-record) and compare the same states in its story and a real consumer. Follow the [visual acceptance checklist](#visual-acceptance-checklist) for page changes.
+
+### Figma library
+
+[Open MyDevStudio in Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio).
+
+| Area | Figma page | Review scope |
+| --- | --- | --- |
+| UI | [MyDevStudio UI](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=1174-1041) | Shared components, typography, tokens and interactions. Chat, Socials and Planning have their own pages. |
+| Sections | [MyDevStudio Sections](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=2135-843) | Reusable section families, layouts, responsive states and functional compositions. |
+| Pages | [MyDevStudio Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=103-314) | Platform and site pages, including creation, editing and publishing flows. |
+| App Pages | [MyDevStudio App Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=741-57941) | Application and Studio screens, navigation, settings and workflow states. |
+| Templates | [MyDevStudio Template Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=527-314) | Website starters, inner pages and template preview fidelity. |
+| Template apps | [MyDevStudio Template App Pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=753-10874) | Composable functional pages and owner/public data boundaries. |
+
+Confirm live page names, master IDs and approved variants before editing.
+
+Use the [Design Director mode guide](.agents/skills/design-director/SKILL.md#choose-a-mode) for the authorized scope. [Notion](https://app.notion.com/p/43131f7bdb5681de8a07e2d7fa3dfa8f) tracks dependencies and status. Follow the [page review queue](.agents/plans/mydevstudio-page-creation-and-editing-plan.md#page-review-order) after Sections.
+
+### Figma UI handoff
+
+Start with the [current Figma index](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1840-903). Reuse an earlier review only when its master, dependencies and reviewed states still match.
+
+1. Find the master ID in the [family register](#look-up-a-record) or the [owning plan](#active-ui-plans). Check the live variants and shared dependencies.
+2. Compare the [public React export](packages/ui/package.json) in [Storybook](http://localhost:6006/) with the same content, width, theme and state. Use [the shared audit](#ui-review) for effects, motion and accessibility.
+3. Update the existing family record or owning task with the master link, reviewed scope, source, story and remaining gaps. Keep design approval, browser evidence and [Code Connect status](packages/ui/docs/storybook.md#code-connect-migration) separate.
+
+Keep the [family register](packages/ui/docs/figma/ui-migration-register.csv) and [Storybook guide](packages/ui/docs/storybook.md#register-and-id-verification) with the UI package. Record results with the component owner. Publication requires explicit authorization.
+
+### Active UI plans
+
+Choose the plan that owns the master. Use the [same checklist](#execution-checklist) for every plan. Each plan tracks its own progress and links to the existing Notion tasks.
+
+| Plan | Scope |
+| --- | --- |
+| [Design Library](.agents/plans/2026-12-12-ui-design-library.md) | Shared foundations, controls, effects, assets and reusable components |
+| [Sections](.agents/plans/2026-12-12-ui-sections.md) | Structure, compositions, templates and Section Builder handoff |
+| [Editors & Customizers](.agents/plans/2026-12-12-ui-editors.md) | Appearance, layout choices, outline, canvas, inspectors and builder integration |
+| [Socials](.agents/plans/2026-12-12-ui-socials.md) | Activity, comments, reactions, notifications and messages |
+
+#### Completed local reviews
+
+- [Chat and AI](docs/testing/manual-testing.md#ui-chat) tracks Storybook and Dev Mode follow-up for [UIV2-033](https://app.notion.com/p/43131f7bdb5681d9a649eb10336205f2) and [UIV2-034](https://app.notion.com/p/43131f7bdb5681c5949bf01a202a173b). The [Companion rollout](.agents/plans/2026-12-09-agent-companion-development-plan.md#4-verify-and-roll-out) is separate.
+- [Planning](docs/testing/manual-testing.md#ui-planning) covers calendar and board checks for [UIV2-029](https://app.notion.com/p/43131f7bdb5681c899bdc722554e8e2a) and [UIV2-030](https://app.notion.com/p/43131f7bdb56813b83f9d9fc2837925a).
+- [Homepage](docs/testing/manual-testing.md#home) covers the app composition and its reusable UI controls.
+
+### Scope and reuse
+
+1. Record the task, owner, baseline revision, page and node IDs, allowed edits and exclusions. For a review, collect evidence only. For a Figma or React change, edit the requested side and report differences on the other. For paired work, verify each independently.
+2. Check the [Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041) by purpose, aliases and properties. Compare each visible part with the [catalog](packages/ui/CATALOG.md#component-index), exports, story, tests and actual consumer. Record the master and variant IDs, public import or parent slot, decision and reason. Reuse a variant or compose existing primitives before adding a new contract.
+3. Preserve IDs, keys, swaps, properties, overrides, prototype links and reference specimens. Check icon size, stroke, contrast and accessibility on the parent. Keep decorative icons hidden from assistive technology. Report missing states or slots to the owner.
+4. For parallel reviews, use one owner per folder and coordinate sequential Figma calls. Follow [checkout and Storybook rules](AGENTS.md) for implementation. Keep publication separate from verification.
+
+| Design Library layer | React folder under `packages/ui/src` | Check first |
+| --- | --- | --- |
+| [Overlays](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3144-118844) | `overlays` | Menu, dialog and panel surfaces, clipping and keyboard focus |
+| [Layout](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3144-118854) | `layout` | Density, responsive gaps, raised surfaces and resize handles |
+| [Feedback](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3144-118849) | `feedback` | Floating toast versus inline feedback, contrast and motion |
+| [Display & Media](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3144-118864) | `displays` | Media and player frames, nested elevation, Lightbox navigation, density and overflow |
+| [Collections](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3374-22068) | `collections` | Folder tabs and sheets, unclipped Masonry card shadows |
+
+### Capture the baseline
+
+Use the [extraction workflow](packages/ui/tools/design-library.md#run-a-category-check). For example, `node packages/ui/tools/figma-design-library.mjs --effects "Overlays"` emits a script to run with `use_figma`. Use `--page` for another page and narrow large reads by family, variant and layer range. Check for truncation. Inspect standalone layers and overrides outside the extractor's master inventory separately.
+
+Capture before screenshots and exact layer values for each affected set or standalone component. Record the state, content, width, mode IDs, variable aliases, style IDs, instance scale, overrides, visible and hidden children, layer order, Auto Layout, fill/hug/fixed sizing, constraints and clipping. Compare the same fixture in Storybook when applicable. Mark unavailable evidence **Not verified**.
+
+Pilot one representative family with a nested surface and meaningful states. Verify the pilot before expanding to related families. Review shared primitives before their consumers, then compositions, compatibility cases and a fresh scan of the original scope.
+
+### Compare Figma bindings with the active theme
+
+Select a frame in [Foundations](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3845-22151) and apply variable modes. Clear a local selection to inherit the parent frame’s setting.
+
+| Figma control | Choices | CSS |
+| --- | --- | --- |
+| Theme | Platform or Studio | `data-theme` |
+| Mode | Light or Dark | `data-mode` |
+| Brand | Default follows the theme. A color overrides primary, primary foreground and ring. | Omit `data-brand` for Default |
+| Shadow | Soft by default, None, Medium or Strong | `data-shadow` |
+| Radius | Base, Square, Small, Rounded or Pill | `data-radius` |
+| Spacing | Comfortable, Compact or Spacious | `data-spacing` |
+
+Use a [scoped Figma lookup](packages/ui/tools/design-library.md#look-up-one-variable-or-frame) for each relevant layer's collection, variable ID, alias chain, mode and WEB binding. Compare the resolved value with the [theme sources](packages/ui/src/styles/tokens/index.css) and actual computed style. Verify the default, an inherited value, a local override and its removal.
+
+| Area | Figma checks | Theme and browser checks |
+| --- | --- | --- |
+| Colour | Use Theme for Platform or Studio, Mode for Light or Dark and Brand for the primary and focus colors. Check text, fills, strokes, icons and gradient stops. | `data-theme`, `data-mode`, `data-brand`, `data-accent`, `data-portfolio-theme` and applicable surface or companion settings. Pair `background`, `card`, `popover`, `primary` and `muted` with their correct foregrounds. Check `border`, `input`, `ring` and status roles. |
+| Typography | Inspect mixed ranges separately. Check text styles, family, weight, size, line height, letter spacing and root scale. | `data-font`, `data-font-size`, `data-scale`, `data-weight`, `data-line-height`, `data-tracking`. Check `--font-*`, `--text-*`, `--tracking`, wrapping, truncation, baseline and intentional display type. |
+| Layout | Spacing on horizontal and vertical padding, gaps, rows, grids and responsive groups. Inspect negative offsets and zero gaps. | `data-spacing`, `data-container-size` (preference `container`), min/max width, wrapping, stacking and overflow. Test the actual parent width as well as the viewport. |
+| Corners and outlines | Radius per corner and Border / Width per side. Preserve asymmetric corners, pills, circles, image masks, fixed strokes and borderless states. | `data-radius` → `--radius-scale`, `--radius-*`. `data-border` → `--border-width`. Check inside strokes and focus outlines independently. |
+| Surface | Shadow, Effects / Backdrop blur, Effects / Perspective and Opacity / Level. Check gradient direction, transparency and blending. | `data-shadow` → `--shadow-level`, `data-blur` → `--blur-level`, `data-opacity` → `--opacity-level`, `data-perspective` → `--perspective`. Check `data-gradient` separately from decorative gradient inputs. |
+
+Preserve paint opacity, visibility, blend mode and masks. After using `setBoundVariableForPaint`, read the resolved paint in both modes. Keep the original paint if its alpha changes. Check instance scaling against the intended size before editing it. Read computed RGB with alpha at one, then compare alpha separately to avoid rounding errors.
+
+Use the [UI appearance model](packages/ui/src/theme/model/appearance.ts), [controls](packages/ui/src/theme/appearance/index.ts) and [scope stories](packages/ui/src/theme/theme-scope/ThemeScope.stories.tsx) to check nested previews. For portalled content, read `useThemeScope()`. Verify the document, sibling previews and saved preferences stay unchanged. Compare a default, inherited value, local override and reset.
+
+### Tokens and effects in code
+
+- Match type, line height, radius and [spacing](#spacing-conversions) to the active scope. Keep deliberate geometry where no token matches. Document exceptions. Use semantic pairs for surfaces and text, and distinct roles for inputs, borders, focus and status.
+- Trace a [recipe](#effects-and-motion-variables) from the component to the active attribute, pseudo-element and computed value. Compare `data-effect-<suffix>` with `--effect-<suffix>` for each relevant [Figma variable](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3168-35248). Confirm that the target actually uses it.
+- Test the 40 intensity inputs separately from the six motion accessibility settings. Verify omitted, zero, explicit and reset values. Omission inherits. `none` selects the undecorated preset. Preserve units and the `"0"` and `"1"` switches. Verify preset fallback without typed CSS `attr()`.
+- Check [elevation](#which-components-need-a-shadow), focus rings, glows and directional panel shadows independently. Inspect clipping and layer order. The legacy `shadow-2xs` has fixed opacity.
+
+### Additional theme values
+
+Figma WEB bindings describe the connection to code. Verify the [14 shared recipe values](#shared-recipe-values) separately from editable preferences. Trace the relevant recipe through these variables.
+
+| Source | Values to trace |
+| --- | --- |
+| Effects / Surfaces | `--floating-glass-*` including highlight and shadow layers, `--button-glow-*`, `--background-pattern-dot-*`, `--background-pattern-grid-spacing`, `--background-pattern-line-width`, `--background-effect-wash-duration`, `--text-gradient-duration`, `--marquee-duration`, `--crossfade-duration` |
+| Effects / Background effect, Background image, Lighting and Mask | `--background-effect-tint`, `--background-effect-tint-soft`, `--background-effect-tint-fade`, `--background-effect-detail`, `--background-image-opacity`, `--background-image-duration`, `--lighting-strength`, `--lighting-falloff`, `--mask-solid`, `--mask-clear` |
+| Motion / Timing scale and Easing preference | `--transition-fast`, `--transition-base`, `--transition-medium`, `--transition-smooth`, `--transition-slow` (150, 200, 300, 400, 500ms), `--easing-standard`, `--easing-emphasized`, `data-ease` and `--ease-in-out` |
+| Motion / Transition preference and Animation preference | `data-transition`, `--transition-duration`, `--transition-ease`, `--motion-scale` for functional motion. `data-animation`, `--anim-speed`, `--anim-ease`, `--motion-decor` for decoration. The transform scale `--effect-motion-scale` serves a different purpose. |
+
+### Effects in Figma
+
+Inspect inherited effects, instance overrides and the full stack of drop shadows, inner shadows, blur, glow and lighting. For raw effects without `effectStyleId`, compare type, color, alpha, offset, blur, spread, blend mode, visibility and order.
+
+Match the whole stack to an existing shadow, directional panel or background blur style. Preserve gradients, masks, overlays, patterns, shaders and textures. Record missing composite styles and unsupported fields. Leave proposed effects separate. Check the style’s own bindings in every relevant mode, including None. Record intentional React differences for Navigation, Calendar and VideoPlayer.
+
+### Verify interaction and motion
+
+Follow prototype triggers to their destination variants. Inspect Smart Animate, native tracks and keyframes using the [handoff workflow](packages/ui/tools/design-library.md#handoff-and-comparison). Record which properties change, trigger, delay, duration, easing or spring, stagger, playback limits and loop. Check hover, focus-visible, press, selected, disabled, loading, enter, exit, disclosure, drag and scroll where supported. Preserve intentional motion and report missing states separately.
+
+Trace `data-hover`, `data-pointer`, `data-motion`, `data-reveal`, `data-parallax`, `data-text-effect`, `data-transition-effect` and `data-marquee` to active handlers or CSS. Inspect computed transforms, opacity and layout during playback with `getAnimations()`. Verify reduced motion, disabled transitions, disabled animations and `data-effect-allow-motion="0"` independently, including nested overrides. Content must remain visible and usable. Check keyboard alternatives, touch without hover, dismissal, focus return and pause or stop controls for continuous movement.
+
+### Visual verification and checks
+
+Compare the same content, assets, fonts, state and component width before and after the change. Include both a standalone story and a composed example.
+
+| Axis | Coverage |
+| --- | --- |
+| Colour and brand | Platform Light and Dark. Check Sand, Violet and Copper where supported, plus any product-specific theme. |
+| Responsive layout | Reference dimensions, 1440, 768 and 375px where available, then the narrowest supported container. Try long translated text, empty and overflowing content. |
+| Density and geometry | Compact, Comfortable, Spacious. Check type scale, border, radius, hit targets, wrapping, masks and overflow. |
+| Depth and material | None, Soft, Medium, Strong shadow strength. Check backdrop blur and opacity separately, including zero and the strongest supported value. |
+| Decoration | None, Subtle, Balanced, Expressive intensity. Check contrast and focus with all decoration disabled. |
+| Interaction | Keyboard, fine pointer and touch. Full and reduced motion. Check focus order, accessible names, non-colour cues and action feedback. |
+
+For code changes, reproduce a discrepancy with a focused story or test. Recheck the public API, accessibility and consuming screen after the fix. Replace `<folder>` with the affected family.
+
+```sh
+pnpm exec vitest run --project @shared/ui packages/ui/src/<folder>
+(cd packages/ui && pnpm exec tsc --noEmit -p .)
+pnpm exec biome check packages/ui/src/<folder>
+pnpm test:storybook packages/ui/src/<folder>
+pnpm check:ui-effects
+pnpm verify:affected
+pnpm --filter storybook-app build-storybook:ui
+```
+
+`pnpm check:ui-effects` compares components against a [fixed baseline](tools/dev-tools/checks/ui-effects/component-baseline.json). Investigate flags against the owning surface before changing styles.
+
+For the Storybook CLI, run `npx storybook tools test run <story-files>` from `apps/storybook-app`. Include focused states and `AllVariants`. Investigate [effect snapshot flags](packages/ui/tools/design-library.md#refresh-the-effects-audit-for-this-page) against the actual owner. For mapping changes follow [Code Connect QA](packages/ui/docs/storybook.md#code-connect-migration). Record local parsing, variant mappings, remote associations, Storybook links and Dev Mode separately. Never infer publication from a local check.
+
+### Batch report
+
+Rescan the same IDs and layers after any changes. Count each affected property or layer once per finding using the same scope before and after. Use **Not run**, **Blocked** or **N/A** with a reason where a measurement is unavailable. Reserve zero for a verified absence.
+
+| Compare before and after | Include with each result |
+| --- | --- |
+| Missing token bindings for color, typography, spacing, radius and strokes | Layer, token ID, mode and measured value |
+| Missing, raw, duplicate or incorrect elevation | Visible owner and complete effect stack |
+| Blur, gradient, mask, pattern, clipping and layout | Exact width, mode and before/after captures |
+| Reuse, overrides, scaled or detached instances | Master and variant IDs, dependency or missing binding |
+| Interaction, motion and accessibility | Reproduction steps, result and remaining risk |
+
+Link the task, master and variant IDs, changed node IDs grouped by fix, source paths, public exports, story URLs, before/after captures, measurements and check results. Record preserved exceptions, unresolved dependencies and the next owner. Keep design, React, browser verification and Code Connect statuses independent. Leave blocked work open.
+
+### Execution checklist
+
+- [ ] **P1.1** Confirm scope, permissions, current IDs and ownership.
+- [ ] **P1.2** Check the Design Library and public exports for every reusable part. Record decisions and gaps.
+- [ ] **P1.3** Capture the inventory, measurements, screenshots and baseline counts.
+- [ ] **P2.1** Verify one pilot across bindings, elevation, effects, interactions and modes before expanding.
+- [ ] **P2.2** Complete the remaining in-scope families and compositions in dependency order.
+- [ ] **P3.1** Repeat the scan and applicable checks. Confirm no unexplained token gaps, broken relationships, clipped effects, duplicated shadows or regressions.
+- [ ] **P3.2** Attach evidence, exceptions and remaining work to the owning record. Mark only verified scope complete.
+
+## Figma handoff for 13 December 2026
+
+This checklist records the React changes awaiting Figma review on that date. Recheck the [family register](packages/ui/docs/figma/ui-migration-register.csv) and live instances before acting. An unchecked item records a pending comparison at handoff. Confirm current scope with the [owning plan](#active-ui-plans).
+
+Run `pnpm storybook` from the repository root. Open the [MyDevStudio library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041) beside the linked stories. Figma links below point to existing targets or reference frames. Some Theme stories retain `ui-editors` in their URLs.
+
+### Foundations and shared actions
+
+- [ ] **Elevation.** Apply the shared small shadow as the resting minimum on raised surfaces and controls. Include cards, buttons, tabs, navigation items, inputs, toggles, menus, tooltips, dialogs, sheets and picker tiles. Keep stronger shadows and visible focus rings. Respect the active shadow preference. Leave plain layout wrappers and text flat. Compare [shadow contrast](http://localhost:6006/?path=/story/ui-theme-theme-scope--shadow-contrast) with the [surface rules](packages/ui/src/styles/foundation/surfaces.css).
+- [ ] **Themes.** Compare [interface themes](http://localhost:6006/?path=/story/ui-theme-theme-scope--interface-themes) and [independent previews](http://localhost:6006/?path=/story/ui-theme-theme-scope--independent-previews). Check typography, radius, spacing, brand, companion color and shadow together. A nested preview can show its own theme while the surrounding controls retain theirs.
+- [ ] **[Toggle](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=240-4069) and ToggleGroup.** Match [toggle variants](http://localhost:6006/?path=/story/ui-actions-toggle--all-variants), [labeled controls](http://localhost:6006/?path=/story/ui-actions-toggle--label), [single](http://localhost:6006/?path=/story/ui-actions-toggle-group--single) and [multiple selection](http://localhost:6006/?path=/story/ui-actions-toggle-group--multiple). Show pressed, unpressed, focused and disabled states. The code uses Radix for interaction.
+- [ ] **[SegmentedControl](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=795-13575).** Compare [all variants](http://localhost:6006/?path=/story/ui-actions-segmented-control--all-variants) and [grouped buttons](http://localhost:6006/?path=/story/ui-actions-segmented-control--toggle-group-presentation). Keep selection distinct from keyboard focus. Show how disabled options are skipped.
+- [ ] **Link.** Match [default, muted and plain variants](http://localhost:6006/?path=/story/ui-src-navigation-link--variants) and the [external arrow](http://localhost:6006/?path=/story/ui-src-navigation-link--external). Show hover and keyboard focus. Local routes use Next.js. External destinations, downloads and fragment links use native anchors.
+
+### Page structure, header and footer
+
+Use these names for Figma pages and compositions. Existing URLs stay the same.
+
+| Area | Ownership | Compare |
+| --- | --- | --- |
+| Platform Pages | MyDevStudio product pages, including home, legal and authentication. Some require sign-in. | [Visitor](http://localhost:6006/?path=/story/ui-platform-layout-platform-layout--visitor), [signed in](http://localhost:6006/?path=/story/ui-platform-layout-platform-layout--signed-in), [Turkish](http://localhost:6006/?path=/story/ui-platform-layout-platform-layout--turkish) |
+| Studio Pages | The signed-in workspace, including editors, applications and settings. The username edit route belongs here. | [Workspace](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--workspace), [editor](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--editor), [Turkish](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--turkish) |
+| Site Pages | User-authored experiences, including public, private, protected and unpublished sites. | [Portfolio footer](http://localhost:6006/?path=/story/ui-layout-footer--portfolio). This session defined the category and built the Platform and Studio layouts. |
+
+- [ ] **[Header](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=713-5616).** Keep the translucent rounded surface. Add a fine brand-colored lower edge with a bright center fading toward both ends and a broader glow below. Use the [header surface values](packages/ui/src/layout/header/surface.ts) to match the falloff. Check dark mode and a different brand.
+- [ ] **PlatformLayout.** Compose [PlatformHeader](http://localhost:6006/?path=/story/ui-platform-layout-platform-layout--header) and [PlatformFooter](http://localhost:6006/?path=/story/ui-platform-layout-platform-layout--footer). Include brand, centered section links, language, theme mode, sign-in or My Studio action and optional account menu. Check the narrow menu and longer Turkish labels.
+- [ ] **StudioLayout.** Compose [StudioHeader](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--header) with workspace links, optional search and tools, examples, help and theme mode. Include [StudioFooter](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--footer) and an editor composition with the footer hidden.
+- [ ] **[Footer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=713-5815).** Preserve the newer styling. Compare [all variants](http://localhost:6006/?path=/story/ui-layout-footer--all-variants), [saved portfolio](http://localhost:6006/?path=/story/ui-layout-footer--saved-portfolio) and [mobile](http://localhost:6006/?path=/story/ui-layout-footer--mobile). Cover owner or product identity, description, grouped links or custom navigation, Explore and contact links, optional action and platform invitation, credit or copyright, language and theme settings. Check missing optional content and stacked mobile rows.
+
+The [root PageShell](apps/my-dev-studio/src/components/site/page-shell/PageShell.tsx) handles document setup and providers once. [ThemeScope](packages/ui/src/theme/theme-scope/ThemeScope.tsx) scopes appearance. [Runtime storage](packages/runtime/src/storage/themeStorage.ts) owns saved preferences. Keep shared components independent of page ownership.
+
+### Appearance and pickers
+
+- [ ] **Collections → Steps.** Use [all variants](http://localhost:6006/?path=/story/ui-collections-steps--all-variants) and [icons](http://localhost:6006/?path=/story/ui-collections-steps--with-icons). Retain the Timeline-style connectors. Support numbers or icons, optional descriptions, current and disabled states, and read-only or interactive lists.
+- [ ] **Theme → [AppearanceDialog](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1535-7142) and [AppearanceOptions](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1535-6421).** Compare [wide light](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-dialog--wide-light), [compact dark](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-dialog--compact-dark) and [options](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-options--playground). Keep the smaller-radius search field and Reset appearance button together above the settings. Stretch the icon steps down the wide sidebar. Show Theme, Color, Font, Size, Surface, Motion and Effects. Check the current step, filtered results and live preview. The large dialog width changed from `max-w-2xl` to `max-w-3xl`.
+- [ ] **Theme → [PalettePicker](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-6430).** Match the [interface theme grid](http://localhost:6006/?path=/story/ui-editors-palette-picker--interface-theme) inside Appearance. Include Default with a reset symbol, an Aa sample, paired colors, a label, preset-specific type and corner treatment, and a tinted selected tile with a brand outline. Keep the Light, Dark and System cards separate from theme presets.
+- [ ] **Theme → ColorPicker.** Use the shared [brand](http://localhost:6006/?path=/story/ui-theme-color-picker--brand) and [companion](http://localhost:6006/?path=/story/ui-theme-color-picker--companion) choices, including inherited Default. Compare [keyboard focus](http://localhost:6006/?path=/story/ui-theme-color-picker--keyboard) with selection. ColorPicker supplies theme-aware choices to PalettePicker.
+- [ ] **Theme → [ThemePicker](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-6590) and [ThemeCustomizer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-11567).** Group these with the other theme controls. Check [theme options](http://localhost:6006/?path=/story/ui-theme-theme-picker--theme-options), [independent scopes](http://localhost:6006/?path=/story/ui-theme-theme-customizer--independent-scopes) and [compact layout](http://localhost:6006/?path=/story/ui-theme-theme-customizer--compact). The code moved out of Editors.
+
+### EditorToolbar save states
+
+- [ ] Update the [toolbar master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1336-24180) against [reviewed save states](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--reviewed-save-states). Top left holds the document name and a small status icon. Top right holds Add page, Save and Preview in that order. Use plus, save and eye icons. Remove the earlier text pill and divider.
+- [ ] Center the [page buttons](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--page-navigation) in a second row. Only the current page gets the tint and underline. Show switching pages, adding a page, [no page row](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--without-pages) and a [long translated name](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--narrow-translated-title).
+- [ ] Match the [save lifecycle](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--save-lifecycle). Use one spinner beside the name. Keep full labels available on hover and in screen-reader announcements. Save also disables when no handler is supplied.
+
+| State             | Icon beside the name                     | Save action               |
+| ----------------- | ---------------------------------------- | ------------------------- |
+| Draft             | Muted document and pencil                | Save                      |
+| Unsaved changes   | Warning-colored pencil                   | Save                      |
+| Saving            | Brand spinner, respecting reduced motion | Disabled                  |
+| All changes saved | Success check in a circle                | Disabled                  |
+| Save failed       | Error cross in a circle                  | Retry with circular arrow |
+| Newer revision    | Warning triangle in the error color      | Disabled                  |
+
+### Components moved out of Editors
+
+The public imports stayed the same. Keep the existing Figma masters available. If reorganizing them later, preserve their instances, variants, overrides and prototype links.
+
+- [ ] **Displays → [SitePreview](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1411-2239).** Match [wide](http://localhost:6006/?path=/story/ui-displays-site-preview--wide), [compact portfolio](http://localhost:6006/?path=/story/ui-displays-site-preview--compact-portfolio) and [compact CV](http://localhost:6006/?path=/story/ui-displays-site-preview--compact-cv). Keep the browser frame, address, Portfolio and CV tabs, caption and optional footer. The sample content stays outside the reusable frame.
+- [ ] **Navigation → [WizardStepper](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=868-18010).** Compare [all variants](http://localhost:6006/?path=/story/ui-navigation-wizard-stepper--all-variants) and [mobile error](http://localhost:6006/?path=/story/ui-navigation-wizard-stepper--mobile-error). Show horizontal progress bars, completed, current and upcoming steps, and the error message. Keep this separate from the vertical Steps used in Appearance.
+
+### Proposals from the handoff
+
+These were proposals at handoff. Check current imports and ownership before considering any move.
+
+- SortableList could move to Collections. Keep the [current behavior](http://localhost:6006/?path=/story/ui-editors-sortable-list--ready), including the check for item changes during a drag. Use the [sortable list examples](packages/ui/src/editors/sortable-list/SortableList.stories.tsx) to compare keyboard, pointer and button reordering.
+- PreviewFrame could join Displays. Review generic filters and pickers for Forms or Collections. Build the actual Studio page and section editing flows before deciding how much of the inspector, workspace, draft recovery and publishing UI should be shared.
+- Check ChoiceTiles, SortableList, LayoutPicker, SourcePicker and CatalogPicker consumers before removing or moving a control.
+
+#### Reference frames for the next design pass
+
+[Site creation, page and section flow](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3103-48918) · [Theme styles and portfolio preview](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3869-17696) · [Preview frames](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3869-17698) · [Compact section library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3801-61284) · [Wide section library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3801-61278)
+
+### Socials
+
+- [ ] Compare [Expanded comments](http://localhost:6006/?path=/story/ui-socials-comment-comments--expanded) with [Comments](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=714-6527). Use a thin divider between top-level threads only. Replace action text with a thumbs-up and reply arrow. Fill the thumb when liked and keep the count separate.
+- [ ] Check the 12 px comfortable gap, 44 px desktop and 20 px compact reply offsets, and 8 px unread dots with a 1 px inner border. Compare [notification preferences](http://localhost:6006/?path=/story/ui-socials-notification-preferences--default) across all ten states.
+- [ ] Check playback in Present. The [Socials plan](.agents/plans/2026-12-12-ui-socials.md) records the local preview results and outstanding Dev Mode review.
+
+### Final Figma checks
+
+- [ ] Compare light, dark and one alternate theme at desktop and phone widths. Include long labels, hover, keyboard focus, disabled controls and reduced motion.
+- [ ] Verify existing instances after any category moves. Check component properties, links and Code Connect mappings before publishing.
+- [ ] Record any remaining differences in the [migration register](packages/ui/docs/figma/ui-migration-register.csv). The [manual guide](docs/testing/manual-testing.md) has the browser checks. Passing stories do not establish Figma parity.
+
+## Foundation verification for December 2026
+
+[Design Library plan](.agents/plans/2026-12-12-ui-design-library.md) · [Figma foundations](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3845-22151) · [Token reconciliation](https://app.notion.com/p/43131f7bdb568126acc6e335451aa23f) · [Shared theme extraction](https://app.notion.com/p/43131f7bdb568183884cd58966b2b6f7)
+
+These results describe the December 12–13 comparison at `0f67e05d` with local changes. Use the [current theme settings](#theming-pipeline) to implement a component and [the review steps](#compare-figma-bindings-with-the-active-theme) to reproduce a measurement.
+
+### Figma and Chromium results
+
+| Scope | Recorded result |
+| --- | --- |
+| Theme, mode and brand | Figma matched 200 values across 40 combinations for background, card, primary, primary foreground and ring. The five foundation groups had semantic bindings, with 140 text styles and 13 effect styles in the file. |
+| Palette samples | Chromium matched 567 samples across Copper, Platform, Violet, Emerald, Sand, Slate, Graphite, White and Aurora in light and dark. RGB allowed one 8-bit step with alpha measured separately. |
+| Shadow strength | Six styles retained their IDs. All 960 color and opacity comparisons passed across four strengths. The Editors review matched 32 strength and mode cases. Four directional panel styles lacked direct color bindings. |
+| Scoped appearance | The [browser pilot](packages/ui/tools/design-library.md#replay-the-pilot-in-chromium) matched 96 shadow cases after the scope fix for 36 stale direct reads of `1184:1049`. It also matched 120 radius and 324 text-size cases at a 16px root. Nine other pilot comparisons differed. The shared library remained unpublished at handoff. |
+| Effects | The Appearance review covered 46 variables across 172 mode values. All 144 numeric Chromium comparisons passed at None, Subtle, Balanced and Expressive. |
+| Migration | Across 23 brands, two modes and three densities, the original foundation and app comparisons matched 24 semantic roles and rendered text, fills, padding, radii, shadows and dark display. These 138 combinations per entry covered explicit brand hosts only. |
+
+### Resolved color decisions
+
+The December review reconciled these roles in Figma and code.
+
+| Role | Mode | Decision |
+| --- | --- | --- |
+| Primary, ring, muted text | Emerald light | `#0c6551`, `#0c6551`, `#0b765c`. The muted value uses `--clr-emerald-450`. |
+| Primary, ring, muted text | Violet and Slate light | Step 400 of each ramp. |
+| Muted text, ring | White light | `--clr-gray-400`. |
+| Accent foreground | White dark | `--clr-gray-200`. |
+| Sidebar primary and ring | Emerald, Violet, Slate light and White light ring | Follow `--primary` and `--ring`, which they already duplicated. |
+| Filled danger action | Violet, Emerald, Sand, Slate light | `--button-danger-fill` is `#a82438` with white. `--destructive` is unchanged for error and validation text. |
+| Input | Platform light and dark | Figma matched the source mixes. |
+
+These additional changes were recorded in code only at the time.
+
+| Role | Mode | Decision |
+| --- | --- | --- |
+| Primary, ring, muted text, sidebar primary and ring | Aqua, Blue, Cyan, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red and Yellow light | Step 400 of each ramp. |
+| Filled danger action | The same 12 palettes, light | `#a82438` with white. |
+| Muted text, ring, sidebar ring | Studio light | `--clr-cyan-400`. |
+| `--info-foreground` | All | Black, like success and warning (was white, 2.99:1 on `--info`). Figma `info-foreground` (`VariableID:737:8114`) still pointed to white at review. |
+
+### Effect intensity reconciliation
+
+The December 12 inventory of 56 intensity and nine accessibility variables included 46 editable settings and 15 other WEB bindings. Four have no WEB binding (shadow X offset, reduced-motion flag and two preview switches). The shared [ambient color](#ambient-shadow) resolves foreground and opacity once. `--spacing-section-gutter-compact` follows density at 16/20/24px. Use it only where Figma binds that gutter. The Compact Section master uses `spacing/lg`.
+
+The Figma intensity modes map to the [shared effect presets](#effects-and-motion-variables). Figma has separate preset collections for Background effect, Background image, Lighting and Mask. Platform and Login orbit share one mode and CSS rule. Effects / Surfaces holds single-value presets for floating glass, button glow, pattern, wash, text gradient, marquee and crossfade. A zero duration in a Background effect or Lighting mode marks an unused input for that recipe.
+
+The December 12 refresh covers the variable inventory and raw intensity values. Full visual checks of combinations, missing brand modes and publication remain open. See [token tests](packages/ui/src/motion/effect-tokens.test.ts) and the [browser checklist](docs/testing/manual-testing.md#ui-design-library-pilot).
+
+### Open gaps
+
+The following differences were open at the December review. Check the [live bindings](packages/ui/tools/design-library.md#look-up-one-variable-or-frame) before treating them as current.
+
+- The Palette Pilot lacked Aqua, Blue, Burgundy, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red and Yellow modes. The December 10 Chromium samples passed the tested text and focus combinations in both modes. Figma approval remains separate.
+- Raw `--destructive` measured about 3:1 as text or under white. A Violet dark brand Tag measured 2.77:1. Use [validation text and action roles](#reference-palette) and check contrast against the rendered surface.
+- Figma’s `border-strong` roles had no CSS equivalent. Check gradient angles on rectangles and compare the actual Card glass and gradient recipes. Inspect the active binding on [Input](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=199-2230) before changing colors.
+- Figma’s type scale used Georgia while the Serif mode used Source Serif 4. Check typography inheritance and `container` → `data-container-size` under UIV2-004. Compare rem values at a 16px root and compare Pill after visual clamping. Legacy Soft blur was 8px versus 4px in CSS, and medium opacity was 0.8 versus 0.5.
+- Desktop appearance reset, persistence and palette checks passed. The nine published-portfolio checks reported the wrong mode or theme on both the changed and baseline checkouts using an alternate Chromium binary. Recheck on the current fixture build before claiming this is resolved.
+
+### Recheck the foundations
+
+Run `pnpm --filter @shared/ui exec vitest run src/styles src/theme` for styles, palette and scope checks. When persisted options change, [synchronize the packaged model](docs/reference/shared-packages.md#synchronize-persisted-choices). Build with `pnpm --filter my-dev-studio build:e2e` and repeat the [appearance and portfolio checks](docs/testing/manual-testing.md#contents) for a named theme and a published page without a brand override.
+
+The recorded workspace checks used Node 26.13.1 and pnpm 12.26.0. Frozen installation, exports, architecture, catalogs, 21 focused UI cases, typecheck, fixture and Storybook builds passed. The themes playground ran at 1440px and 390px. The design schema linter 0.4.0 reported zero errors and 18 warnings on the original review, then 19 warnings after the transparent ghost-button check. The earlier formatting run flagged two unrelated files on the baseline. These measurements apply only to that snapshot.
+
+### Earlier design evidence
+
+The December 5 [source evidence](packages/ui/docs/figma/history/2026-12-05-source-evidence.md), [page comparison](packages/ui/docs/figma/history/2026-12-05-page-version-review.md) and [package validation](packages/ui/docs/figma/history/prior-package-validation.md) describe earlier snapshots. Check the current family register and source before reusing a result.

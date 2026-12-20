@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { type ReactNode, useId } from "react";
 
-import { cn } from "@shared/theme/cn";
 import type {
   PageForgePageContent,
   PageForgePlacement,
@@ -10,6 +9,7 @@ import type {
 } from "@shared/types";
 import { getPortfolioCopy, type PageRegionId } from "@shared/types";
 import { Button } from "@shared/ui/button";
+import { cn } from "@shared/ui/cn";
 import { Footer } from "@shared/ui/footer";
 import { Section } from "@shared/ui/section";
 

@@ -1,8 +1,7 @@
 import "./background.css";
 
-import { cn } from "@shared/theme/cn";
-
 import { LoginOrbitArtwork } from "../../icons/artwork";
+import { cn } from "../../styles/cn";
 import { OrbitArtwork } from "./OrbitArtwork";
 import { layerBase } from "./styles";
 import type { BackgroundEffect, BackgroundImage } from "./types";

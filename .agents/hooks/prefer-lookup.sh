@@ -6,8 +6,7 @@ file=$(printf '%s' "$input" | jq -r '.tool_input.file_path // empty')
 partial=$(printf '%s' "$input" | jq -r '.tool_input | has("offset") or has("limit")')
 
 case "$(basename "$file")" in
-  CATALOG.md) kind=catalog ;;
-  DESIGN.md) kind=design ;;
+  CATALOG.md|DESIGN.md) ;;
   *) exit 0 ;;
 esac
 
@@ -15,8 +14,8 @@ esac
 [ -f "$file" ] || exit 0
 [ "$(wc -c < "$file")" -gt 8000 ] || exit 0
 
-jq -n --arg kind "$kind" '{hookSpecificOutput: {
+jq -n '{hookSpecificOutput: {
   hookEventName: "PreToolUse",
   permissionDecision: "deny",
-  permissionDecisionReason: "This file is large. Search it with: node tools/cli/lookup/cli.ts \($kind) \"<2-3 keywords>\" --limit 2 --max-tokens 1000. If lookup fails or is not enough, Read it with offset and limit."
+  permissionDecisionReason: "This file is large. Search it with pnpm --silent cli:lookup \"<2-3 keywords>\" --limit 2 --max-tokens 1000. If lookup fails or is not enough, Read it with offset and limit."
 }}'

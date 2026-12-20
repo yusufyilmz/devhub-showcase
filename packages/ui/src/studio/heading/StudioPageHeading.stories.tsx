@@ -5,7 +5,7 @@ import { StudioPageHeading } from "./StudioPageHeading";
 
 const meta = {
   component: StudioPageHeading,
-  title: "Apps/My Dev Studio/Views/Studio/Studio Page Heading",
+  title: "UI/Studio/Heading/Studio Page Heading",
 } satisfies Meta<typeof StudioPageHeading>;
 
 export default meta;

@@ -8,7 +8,7 @@ import { InterfaceLanguageForm } from "./InterfaceLanguageForm";
 const meta = {
   args: { action: async (): Promise<LocaleSaveState> => ({ saved: true }), locale: "en" },
   component: InterfaceLanguageForm,
-  title: "Apps/My Dev Studio/Views/Studio/Interface Language Form",
+  title: "App/Account/Interface Language Form",
 } satisfies Meta<typeof InterfaceLanguageForm>;
 
 export default meta;

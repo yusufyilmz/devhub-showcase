@@ -3,9 +3,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
 
-import { type ResolvedTheme, ThemeContext } from "@shared/runtime/user";
-
 import { ThemeToggle } from "./ThemeToggle";
+import { type ResolvedTheme, ThemeContext } from "./theme-context";
 
 function ThemeExample() {
   const [mode, setMode] = useState<ResolvedTheme>("dark");

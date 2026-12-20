@@ -7,13 +7,13 @@ import { useFormStatus } from "react-dom";
 
 import { ArrowUpRight, Eye, EyeOff, FileText, LockKeyhole } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Background } from "../../layout/background";
 import { Separator } from "../../layout/separator";
+import { cn } from "../../styles/cn";
 import { Input } from "../input";
 import { Label } from "../label";
+import { loginLabels } from "./labels";
 
 function LoginVisualPreview() {
   return (
@@ -42,7 +42,15 @@ function LoginVisualPreview() {
   );
 }
 
-function GoogleSignInButton({ busy, showIcon }: { busy: boolean; showIcon: boolean }) {
+function GoogleSignInButton({
+  busy,
+  showIcon,
+  label,
+}: {
+  busy: boolean;
+  showIcon: boolean;
+  label: string;
+}) {
   const { pending } = useFormStatus();
   return (
     <Button
@@ -71,13 +79,14 @@ function GoogleSignInButton({ busy, showIcon }: { busy: boolean; showIcon: boole
           />
         </svg>
       )}
-      Continue with Google
+      {label}
     </Button>
   );
 }
 
 export function LoginPanel({
   initialError = "",
+  labels,
   googleAction,
   sessionEndpoint,
   successPath,
@@ -91,13 +100,14 @@ export function LoginPanel({
   brand,
   brandActions,
   backgroundMotion,
-  localTestLogin = false,
+  localTestEndpoint,
   animateVisual = false,
   notice,
   showHeading = true,
   showProviderIcon = true,
 }: {
   initialError?: string;
+  labels?: Partial<typeof loginLabels>;
   googleAction?: string | ((formData: FormData) => Promise<void>);
   sessionEndpoint: string;
   successPath: string;
@@ -112,12 +122,13 @@ export function LoginPanel({
   brandActions?: ReactNode;
   /** Optional Orbs artwork behind the form, static or with a decorative float. */
   backgroundMotion?: "static" | "float";
-  localTestLogin?: boolean;
+  localTestEndpoint?: string;
   animateVisual?: boolean;
   notice?: ReactNode;
   showHeading?: boolean;
   showProviderIcon?: boolean;
 }) {
+  const copy = { ...loginLabels, ...labels };
   const [submitError, showError] = useState<string>();
   const error = submitError ?? initialError;
   const [busy, setBusy] = useState(false);
@@ -160,10 +171,10 @@ export function LoginPanel({
             }
           }}
         >
-          <GoogleSignInButton busy={busy} showIcon={showProviderIcon} />
+          <GoogleSignInButton busy={busy} label={copy.google} showIcon={showProviderIcon} />
           <div className="login-separator flex items-center gap-sm text-center text-sm text-muted-foreground">
             <Separator className="min-w-0 flex-1" />
-            <span>or sign in with email</span>
+            <span>{copy.orEmail}</span>
             <Separator className="min-w-0 flex-1" />
           </div>
         </form>
@@ -188,26 +199,26 @@ export function LoginPanel({
             if (!response.ok) throw new Error(result.error);
             window.location.assign(successPath);
           } catch (reason) {
-            showError(reason instanceof Error ? reason.message : "Could not sign in.");
+            showError(reason instanceof Error ? reason.message : copy.failure);
           } finally {
             setBusy(false);
           }
         }}
       >
         <Label className="grid gap-xs">
-          Email
+          {copy.email}
           <Input
             autoComplete="username"
             className="text-base sm:text-sm"
             name="email"
-            placeholder="you@example.com"
+            placeholder={copy.emailPlaceholder}
             required
             type="email"
           />
         </Label>
         <div className="auth-password relative">
           <Label className="grid gap-xs">
-            Password
+            {copy.password}
             <Input
               autoComplete="current-password"
               className="pe-10 text-base sm:text-sm"
@@ -218,7 +229,7 @@ export function LoginPanel({
             />
           </Label>
           <Button
-            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-label={showPassword ? copy.hidePassword : copy.showPassword}
             className="absolute end-1 bottom-1"
             onClick={() => setShowPassword(!showPassword)}
             presentation="icon"
@@ -230,7 +241,7 @@ export function LoginPanel({
           </Button>
         </div>
         <Button className="min-h-[46px] w-full" disabled={busy} type="submit">
-          {busy ? "Signing in…" : submitLabel}
+          {busy ? copy.signingIn : submitLabel}
         </Button>
         {error && (
           <p
@@ -241,7 +252,7 @@ export function LoginPanel({
           </p>
         )}
       </form>
-      {localTestLogin && (
+      {localTestEndpoint && (
         <div className="local-test-login grid gap-xs">
           <Button
             className="min-h-11 w-full"
@@ -250,23 +261,21 @@ export function LoginPanel({
               showError("");
               setBusy(true);
               try {
-                const response = await fetch("/api/auth/local-test", { method: "POST" });
+                const response = await fetch(localTestEndpoint, { method: "POST" });
                 const result = await response.json();
                 if (!response.ok) throw new Error(result.error);
                 window.location.assign(successPath);
               } catch (reason) {
-                showError(reason instanceof Error ? reason.message : "Local login failed.");
+                showError(reason instanceof Error ? reason.message : copy.localFailure);
                 setBusy(false);
               }
             }}
             type="button"
             variant="outline"
           >
-            {busy ? "Signing in…" : "Continue as local test user"}
+            {busy ? copy.signingIn : copy.localLogin}
           </Button>
-          <p className="text-xs text-muted-foreground">
-            Development only · Uses your local Supabase test account
-          </p>
+          <p className="text-xs text-muted-foreground">{copy.localNotice}</p>
         </div>
       )}
       {notice}
@@ -294,7 +303,7 @@ export function LoginPanel({
       <div className="login-layout grid overflow-hidden rounded-xl border border-border/75 bg-card shadow-sm min-[761px]:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
         {panel}
         <aside
-          aria-label="Workspace access"
+          aria-label={copy.access}
           className={cn(
             "login-visual hidden min-w-0 items-end border-s border-border/75 bg-linear-to-br from-muted/60 to-primary/10 p-xl min-[761px]:grid",
             animateVisual && "grid-rows-[minmax(10rem,1fr)_auto] gap-lg",
@@ -305,10 +314,10 @@ export function LoginPanel({
             <LockKeyhole aria-hidden="true" className="size-8 text-primary" />
             <p className="text-sm font-semibold tracking-wide text-primary">{brand}</p>
             <p className="max-w-xs text-3xl leading-tight font-semibold tracking-tight">
-              Pick up where you left off.
+              {copy.visualTitle}
             </p>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Sign in to access your saved work and manage your account.
+              {copy.visualDescription}
             </p>
           </div>
         </aside>

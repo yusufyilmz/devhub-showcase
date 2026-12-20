@@ -29,7 +29,6 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",

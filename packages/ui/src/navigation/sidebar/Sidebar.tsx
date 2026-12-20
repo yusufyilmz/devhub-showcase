@@ -2,9 +2,8 @@
 
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Separator } from "../../layout/separator";
+import { cn } from "../../styles/cn";
 import { SidebarCollapsedContext } from "./collapsed-context";
 
 export type SidebarProps = Omit<ComponentProps<"aside">, "children"> & {

@@ -1,8 +1,7 @@
 import { type ComponentProps, Fragment } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
+import { cn } from "../../styles/cn";
 
 export type SchedulingDayCellPresentation = "full" | "compact";
 export type SchedulingDayCellState = "default" | "today" | "selected" | "outside";

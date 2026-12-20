@@ -7,6 +7,6 @@ disable-model-invocation: true
 
 # MyDevStudio architecture
 
-1. Start with the [workspace map](../mydevstudio-development/references/workspace.md) and the relevant section of [architecture](../../../docs/architecture.md).
-2. For Studio, trace `apps/my-dev-studio/src/app` through `src/features/<domain>` to the owning shared package. Shared packages must stay independent of apps. Use the affected app or package skill from [AGENTS.md](../../../AGENTS.md).
-3. Confirm public imports with bounded `lookup symbol`, the package's export map, and the implementation. Check the nearest call site and test before making a change.
+1. Start with the [workspace map](../repo-setup/references/workspace.md) and the relevant section of [architecture](../../../docs/architecture.md).
+2. For Studio, trace `apps/my-dev-studio/src/app` through `src/features/<domain>` to the owning shared package. Shared packages must stay independent of apps. Follow the [development decision map](../repo-development/SKILL.md#decision-map) or the [specialist routes](../../../AGENTS.md#package-and-app-skills) for the owner.
+3. Confirm public imports with bounded `pnpm --silent cli:lookup <ExportName>`, the package's export map, and the implementation. Check the nearest call site and test before making a change.

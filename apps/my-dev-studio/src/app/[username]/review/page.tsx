@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { ReviewSection } from "@shared/ui/review-section";
 import { StudioPageHeading } from "@shared/ui/studio";
 
+import { ReviewSection } from "@/features/pageforge/portfolios/review-section";
 import {
   getModeratedPortfolioUsername,
   loadPendingPortfolioReviews,

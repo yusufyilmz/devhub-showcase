@@ -1,7 +1,5 @@
 import { Children, type ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { buttonVariants } from "../../actions/button";
 import {
   Carousel,
@@ -12,6 +10,7 @@ import {
   CarouselStatus,
 } from "../../collections/carousel";
 import { Avatar } from "../../feedback/avatar";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { Card } from "./Card";
 import type { CardProps } from "./types";

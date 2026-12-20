@@ -1,6 +1,5 @@
-import { cn } from "@shared/theme/cn";
-
 import { Card } from "../../cards/card";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type EventListItem = {

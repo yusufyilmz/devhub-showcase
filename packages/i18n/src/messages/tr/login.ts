@@ -3,6 +3,23 @@ import type { LoginMessages } from "../en/login";
 const googleFailed = "Google ile giriş tamamlanamadı. Tekrar dene ya da şifreni kullan.";
 
 export const loginTr: LoginMessages = {
+  form: {
+    access: "Çalışma alanına erişim",
+    email: "E-posta",
+    emailPlaceholder: "ornek@example.com",
+    failure: "Giriş yapılamadı.",
+    google: "Google ile devam et",
+    hidePassword: "Şifreyi gizle",
+    localFailure: "Yerel giriş başarısız oldu.",
+    localLogin: "Yerel test kullanıcısı olarak devam et",
+    localNotice: "Yalnızca geliştirme için · Yerel Supabase test hesabını kullanır",
+    orEmail: "veya e-posta ile giriş yap",
+    password: "Şifre",
+    showPassword: "Şifreyi göster",
+    signingIn: "Giriş yapılıyor…",
+    visualDescription: "Kayıtlı çalışmalarına erişmek ve hesabını yönetmek için giriş yap.",
+    visualTitle: "Kaldığın yerden devam et.",
+  },
   siteLoginScreen: {
     "my-dev-studio": {
       backLabel: "← Portfolyoya dön",

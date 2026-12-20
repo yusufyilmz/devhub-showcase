@@ -1,8 +1,8 @@
-<!-- Generated from tools/cli/catalog/templates/package.md.hbs, package.json, the pnpm-workspace.yaml catalog, and declared public exports. Run pnpm generate:catalogs. -->
+<!-- Generated from the catalog template, package manifest and declared public exports. Edit the sources and regenerate this catalog. -->
 
 # Lib catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent lookup catalog "profile" --package @shared/lib --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup symbol '<ExportName>' --package @shared/lib`. Follow `hasMore` with `--cursor`; use `--max-tokens` to control output size. Excerpts support discovery; read required instructions and source contracts. See the [AI quick start](../../.agents/README.md) and [full CLI usage](../../tools/cli/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent cli:lookup "profile" --package @shared/lib --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent cli:lookup '<ExportName>' --package @shared/lib`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 `@shared/lib` owns shared backend services, repositories, validation, domain models, database clients, and Redis caching. It uses one shared database layer. Source files are grouped by layer; services and repositories are organized into domain folders within each layer.
 
@@ -210,7 +210,6 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `drizzle-orm`               | `0.45.4`         | dependencies    |
 | `postgres`                  | `4.3.0`          | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
-| `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@types/node`               | `26.6.12`        | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |

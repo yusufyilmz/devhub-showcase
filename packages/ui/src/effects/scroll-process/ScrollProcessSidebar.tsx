@@ -2,10 +2,9 @@
 
 import { useId, useLayoutEffect, useRef, useState } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Steps } from "../../collections/steps";
 import { useMotionPreference } from "../../motion/useMotionPreference";
+import { cn } from "../../styles/cn";
 import type { ScrollProcessProps } from "./types";
 
 /** Variable-height steps use their real positions, so opening an accordion never clips the step. */

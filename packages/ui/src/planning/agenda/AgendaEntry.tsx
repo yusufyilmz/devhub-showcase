@@ -2,10 +2,9 @@ import type { ReactNode } from "react";
 
 import { CalendarDays, ChevronRight } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Checkbox } from "../../forms/checkbox";
+import { cn } from "../../styles/cn";
 
 export type AgendaEntryState = "pending" | "completed" | "read-only" | "busy" | "skipped" | "focus";
 

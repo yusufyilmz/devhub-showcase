@@ -1,8 +1,9 @@
 import { headers } from "next/headers";
 
 import { urls } from "@shared/config";
+import { getMessages } from "@shared/i18n";
+import { PublicPageUnavailable } from "@shared/ui/public-page-unavailable";
 
-import { PublicPageUnavailable } from "@/components/not-found/PublicPageUnavailable";
 import {
   customDomainsEnabled,
   isHostedPageForgeHost,
@@ -17,5 +18,13 @@ export default async function NotFound() {
     hostname && customDomainsEnabled() && !isHostedPageForgeHost(hostname)
       ? urls.studio.siteUrl()
       : undefined;
-  return <PublicPageUnavailable locale={locale} platformOrigin={platformOrigin} />;
+  const home = locale === "tr" ? "/tr" : "/";
+  return (
+    <PublicPageUnavailable
+      homeHref={platformOrigin ? new URL(home, platformOrigin).href : home}
+      labels={getMessages(locale).pages.publicPageUnavailable}
+      locale={locale}
+      signInHref={platformOrigin ? new URL("/login", platformOrigin).href : "/login"}
+    />
+  );
 }

@@ -4,10 +4,9 @@ import { useCallback, useState } from "react";
 
 import { ArrowDown, ArrowUp } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { useMotionPreference } from "../../motion/useMotionPreference";
+import { cn } from "../../styles/cn";
 import { scrollControl } from "../scroll/styles";
 import { useScrollWatch } from "../scroll/useScrollWatch";
 

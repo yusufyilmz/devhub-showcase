@@ -5,8 +5,7 @@ import type { ReactNode } from "react";
 import { X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import {
   modalBackdropClass,
   modalCloseClass,

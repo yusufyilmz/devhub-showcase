@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Bookmark, Briefcase, CreditCard, Folders, LogOut, Pencil } from "lucide-react";
-import { expect } from "storybook/test";
+import { expect, fn, within } from "storybook/test";
 
 import { MenuItem } from "../../overlays/menu-item";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
@@ -26,6 +26,59 @@ export default meta;
 
 type ProfileMenuStory = StoryObj<typeof profileMenuStory & { component: typeof ProfileMenu }>;
 
+const dropdownArgs = {
+  groups: [
+    {
+      id: "portfolio",
+      items: [
+        { href: "#portfolio", icon: Folders, label: "My portfolio" },
+        { href: "#edit", icon: Pencil, label: "Edit profile" },
+      ],
+      label: "Portfolio",
+    },
+    {
+      id: "jobs",
+      items: [
+        { href: "#jobs", icon: Briefcase, label: "Job Hunter" },
+        { href: "#saved", icon: Bookmark, label: "Saved jobs" },
+      ],
+      label: "Jobs",
+    },
+    { id: "billing", items: [{ href: "#billing", icon: CreditCard, label: "Plan and billing" }] },
+  ],
+  handle: "@alex",
+  initials: "AR",
+  name: "Alex Rivera",
+};
+
+export const Dropdown: ProfileMenuStory = {
+  ...profileMenuStory,
+  args: { ...dropdownArgs, signOut: { label: "Sign out", onSelect: fn() } },
+  play: async ({ args, canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Profile menu, AR" });
+    await userEvent.click(trigger);
+    const portal = within(document.body);
+    await expect(await portal.findByRole("menuitem", { name: "Saved jobs" })).toHaveAttribute(
+      "href",
+      "#saved",
+    );
+    await userEvent.click(portal.getByRole("menuitem", { name: "Sign out" }));
+    await expect(args.signOut?.onSelect).toHaveBeenCalledTimes(1);
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  },
+};
+
+export const SigningOut: ProfileMenuStory = {
+  ...profileMenuStory,
+  args: { ...dropdownArgs, signOut: { disabled: true, label: "Signing out…", onSelect: fn() } },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Profile menu, AR" }));
+    const item = await within(document.body).findByRole("menuitem", { name: "Signing out…" });
+    await expect(item).toHaveAttribute("aria-disabled", "true");
+    await expect(args.signOut?.onSelect).not.toHaveBeenCalled();
+  },
+};
+
 const accountActions = (
   <>
     <ProfileMenuGroup>
@@ -41,7 +94,7 @@ const accountActions = (
   </>
 );
 
-export const Desktop: ProfileMenuStory = {
+export const Desktop = {
   ...profileMenuStory,
   args: {
     ...profileMenuStory.args,
@@ -66,8 +119,17 @@ export const Desktop: ProfileMenuStory = {
       </>
     ),
     footer: accountActions,
+    presentation: "panel",
   },
-};
+  play: async ({ canvas }) => {
+    const rows = [...canvas.getAllByRole("link"), canvas.getByRole("button", { name: "Sign out" })];
+    for (const row of rows) {
+      const style = getComputedStyle(row);
+      await expect(style.borderWidth).toBe("0px");
+      await expect(style.boxShadow).not.toMatch(/[1-9]\d*px/);
+    }
+  },
+} satisfies ProfileMenuStory;
 
 export const Mobile: ProfileMenuStory = {
   ...profileMenuStory,
@@ -96,23 +158,17 @@ export const MobileConstrained: ProfileMenuStory = {
 export const AllVariants: ProfileMenuStory = {
   ...profileMenuStory,
   parameters: { ...profileMenuStory.parameters, layout: "padded" },
-  render: (args) => (
+  render: () => (
     <VariantGallery
       variants={[
         [
           "Desktop",
-          <ProfileMenu
-            key="desktop"
-            {...args}
-            {...Desktop.args}
-            aria-label="Desktop profile menu"
-          />,
+          <ProfileMenu key="desktop" {...Desktop.args} aria-label="Desktop profile menu" />,
         ],
         [
           "Mobile",
           <ProfileMenu
             key="mobile"
-            {...args}
             {...Desktop.args}
             aria-label="Mobile profile menu"
             className="max-w-80"
@@ -123,7 +179,6 @@ export const AllVariants: ProfileMenuStory = {
           "Constrained mobile",
           <ProfileMenu
             key="constrained-mobile"
-            {...args}
             {...Desktop.args}
             aria-label="Constrained mobile profile menu"
             className="h-72 max-w-72"

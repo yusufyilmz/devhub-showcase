@@ -2,7 +2,7 @@ import "./team-section.css";
 
 import type { ReactNode } from "react";
 
-import { getNameInitials } from "@shared/config";
+import { getNameInitials } from "@shared/types/portfolio";
 import { Avatar } from "@shared/ui/avatar";
 import { Card } from "@shared/ui/card";
 

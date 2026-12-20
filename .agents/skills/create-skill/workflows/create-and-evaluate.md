@@ -7,7 +7,7 @@ Capture the requested outcome, expected user phrasing, input/output shape, failu
 Locate existing relevant skills by searching `.agents/skills` or running:
 
 ```sh
-pnpm --silent lookup skills "specific topic" --limit 2
+pnpm --silent cli:lookup "specific topic" --limit 2
 ```
 
 Read matching `SKILL.md` plus only the applicable references. Prefer updating one existing skill if its scope already covers the request; avoid duplicate triggers.
@@ -44,10 +44,14 @@ Read an example from another repo skill before selecting conventions. Keep relat
 Run:
 
 ```sh
-pnpm cli:skills validate
+pnpm check:skills
+pnpm audit:skills
 pnpm check:docs
+pnpm check:links
 pnpm cli:skills symlink --dry-run
 ```
+
+Resolve structural errors first. Inspect both locations before acting on repeated passages or similar triggers. Preserve intentional routing and manual invocation. Preview any frontmatter formatting with `pnpm fix:skills --dry-run` and review the diff after an authorized fix.
 
 Run relevant script tests if scripts exist. Review generated skill behavior against all prompts. Does the agent choose the right scope, obey security boundaries, avoid extra work, and produce a verifiable result? Rewrite the trigger or instructions if not.
 

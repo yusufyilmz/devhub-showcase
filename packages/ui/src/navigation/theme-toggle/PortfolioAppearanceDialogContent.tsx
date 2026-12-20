@@ -2,21 +2,22 @@
 
 import "./theme-toggle.css";
 
-import { useThemeStore } from "@shared/runtime/user";
-
 import { Button } from "../../actions/button";
 import { DialogContent } from "../../overlays/dialog";
 import { AppearanceOptions } from "../../theme/appearance/AppearanceOptions";
+import type { CompanionSettingsLabels } from "../../theme/appearance/CompanionSettings";
+import { useThemeControls } from "./theme-context";
 
-export function PortfolioAppearanceDialogContent() {
+export function PortfolioAppearanceDialogContent({
+  companionLabels,
+}: {
+  companionLabels?: CompanionSettingsLabels;
+}) {
+  const { preferences } = useThemeControls();
   return (
     <DialogContent
       actions={
-        <Button
-          onClick={() => useThemeStore.setState({ themePreferences: {} })}
-          type="button"
-          variant="outline"
-        >
+        <Button onClick={() => preferences.setValues({})} type="button" variant="outline">
           Reset appearance
         </Button>
       }
@@ -25,7 +26,7 @@ export function PortfolioAppearanceDialogContent() {
       description="Choose your colors, typography and space. Sign in to sync your preferences across devices."
       title="Make yourself at home"
     >
-      <AppearanceOptions />
+      <AppearanceOptions companionLabels={companionLabels} />
     </DialogContent>
   );
 }

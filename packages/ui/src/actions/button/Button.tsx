@@ -3,8 +3,7 @@
 import type { CSSProperties, PointerEvent } from "react";
 import { useState } from "react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { ButtonElement } from "./ButtonElement";
 import { buttonVariants, iconButtonVariants } from "./styles";
 import type { ButtonAppearance, ButtonEffect, ButtonProps, NativeButtonProps } from "./types";

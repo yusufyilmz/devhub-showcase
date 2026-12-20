@@ -1,4 +1,5 @@
-import { getNameInitials, urls } from "@shared/config";
+import { urls } from "@shared/config";
+import { getNameInitials } from "@shared/types/portfolio";
 import { createShareImage } from "@shared/ui/seo";
 
 import { getUsernameProfile } from "@/features/pageforge/portfolios/public/get-profile";

@@ -1,5 +1,5 @@
-import { getNameInitials } from "@shared/config";
 import type { PortfolioProfile } from "@shared/types";
+import { getNameInitials } from "@shared/types/portfolio";
 
 export function brandColor(profile: PortfolioProfile) {
   const colors = {

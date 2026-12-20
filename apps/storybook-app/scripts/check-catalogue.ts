@@ -13,20 +13,20 @@ if (!indexPath) throw new Error("Pass the path to Storybook's generated index.js
 
 const repository = new URL("../../../", import.meta.url);
 const storybook = fileURLToPath(new URL("apps/storybook-app/", repository));
-const register = new URL("docs/designs/ui-migration-register.csv", repository);
+const ui = new URL("packages/ui/", repository);
+const register = new URL("docs/figma/ui-migration-register.csv", ui);
 const rows = readMigrationRegister(readFileSync(register, "utf8"));
 const { entries } = JSON.parse(readFileSync(indexPath, "utf8")) as {
   entries: Record<string, { type: string; importPath: string }>;
 };
 
 const errors: string[] = [];
-const ui = new URL("packages/ui/", repository);
 const { exports: exportsMap } = JSON.parse(readFileSync(new URL("package.json", ui), "utf8"));
 function validateExport(name: string, label: string) {
   const subpath = name.replace("@shared/ui/", "./");
   if (!(subpath in exportsMap)) errors.push(`${label}: missing UI export ${name}`);
 }
-for (const line of readFileSync(new URL("catalog.template.md", ui), "utf8").split("\n")) {
+for (const line of readFileSync(new URL("catalog.guide.md", ui), "utf8").split("\n")) {
   if (!line.startsWith("| ") || line.startsWith("| Component name |")) continue;
   const label = line.split("|")[1]?.trim() ?? "UI catalogue";
   const entry = /\[Entry\]\(([^)]+)\)/.exec(line)?.[1];

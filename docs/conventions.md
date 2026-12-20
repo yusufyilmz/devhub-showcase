@@ -63,12 +63,12 @@ See the [PageForge folder map and save example](../packages/pageforge/README.md#
 
 Find the closest exported composition in the [UI catalog](../packages/ui/CATALOG.md). UI owns portable controls, sections, theme and chat primitives. Assistant screens, model workflows and PDF rendering live in `@shared/assistant`.
 
-Organize UI v2 (`@shared/ui`) by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041). Use one kebab-case folder per component or component family. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `@shared/theme`.
+Organize `@shared/ui` by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041). Use one kebab-case folder per component or component family. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `packages/ui/src/styles`.
 
 ```text
 packages/ui/
   package.json
-  catalog.template.md
+  catalog.guide.md
   CATALOG.md
   src/
     actions/
@@ -91,9 +91,9 @@ packages/ui/
       foundation.css
 ```
 
-Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog template](../packages/ui/catalog.template.md#component-index) and Code Connect metadata. When setting up Code Connect for UI v2, include its source tree in the applicable discovery configuration.
+Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog guide](../packages/ui/catalog.guide.md#component-index) and Code Connect metadata. Keep the source tree in the [Code Connect configuration](../figma.config.json).
 
-Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../tools/cli/checks/ui-effects/component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../tools/cli/checks/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../tools/cli/checks/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
+Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../tools/dev-tools/checks/ui-effects/component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../tools/dev-tools/checks/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../tools/dev-tools/checks/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
 
 #### Public component imports
 
@@ -107,7 +107,7 @@ Declare one explicit `./<component-name>` entry in `package.json` for each publi
 }
 ```
 
-Consumers use `import { Button } from "@shared/ui/button"`. Update the component's row in the [catalog template](../packages/ui/catalog.template.md#component-index) in the same change as its export, description or design reference. Run `pnpm generate:catalogs --package @shared/ui` to refresh the [package catalog](../packages/ui/CATALOG.md), which includes the component guide, exports and dependencies.
+Consumers use `import { Button } from "@shared/ui/button"`. Update the component's row in the [catalog guide](../packages/ui/catalog.guide.md#component-index) in the same change as its export, description or design reference. Run `pnpm generate:catalogs --package @shared/ui` to refresh the [package catalog](../packages/ui/CATALOG.md), which includes the component guide, exports and dependencies.
 
 #### Categories and boundaries
 
@@ -115,15 +115,13 @@ Create a category folder with its first component. The Design Library categories
 
 Keep SVG files in `packages/ui/src/assets`. Group reusable illustrations under `artwork/<family>` and profile examples under `examples`. Studio and Storybook serve these at `/artwork/…` and `/examples/…`. App-specific icons and fixtures live in `studio` or `storybook`. Keep public links relative so existing URLs survive checkout moves. Only put public files in these directories.
 
-UI v2 may import `@shared/config`, `@shared/runtime`, `@shared/theme`, `@shared/types` and `@shared/utils`. It does not import `@shared/ui`, domain packages or apps. [`boundaries.test.ts`](../packages/ui/src/boundaries.test.ts) enforces this. `pnpm check:architecture` does not read TypeScript sources with TypeScript 7.0.
+Hosts pass URLs and translated labels as props. Shared UI has no workspace dependencies. Hosts supply preferences, storage and notification state through [the public UI contracts](reference/shared-packages.md#components-in-another-app). Keep application configuration, translation providers and domain packages outside UI. [`boundaries.test.ts`](../packages/ui/src/boundaries.test.ts) enforces this. `pnpm check:architecture` does not read TypeScript sources with TypeScript 7.0.
 
 Entries are server-safe unless their module starts with `"use client"`. Put hooks, context and Framer Motion behind a client entry, and keep tokens, types and pure helpers in a server-safe one.
 
-#### Adopting UI v2 beside UI v1
+#### Loading shared UI
 
-Use `@shared/ui` for shared controls and the owning feature package for editors. Load one foundation per document. Studio loads [its global stylesheet](../apps/my-dev-studio/src/app/globals.css). Current Storybook loads `@shared/theme/foundation.css`. A standalone UI host can use `@shared/ui/foundation.css` to register the shared UI source alongside the same foundation. Keep existing providers and saved settings. The [migration register](designs/ui-migration-register.csv) maps UI v1 exports to UI v2 owners.
-
-To roll back a consumer, restore its previous import from `@shared/ui` and the matching props. Keep the provider and saved settings intact. Recheck types and the [affected browser flow](testing/manual-testing.md#ui-design-library-pilot).
+Load `@shared/ui/foundation.css` once per document. Studio loads [its global stylesheet](../apps/my-dev-studio/src/app/globals.css). Use the [standalone package guide](../packages/ui/README.md) for host responsibilities and the [styling guide](../packages/ui/docs/styling.md) for source discovery and optional styles. Keep feature editors in their owning package.
 
 #### Scoped themes
 
@@ -156,7 +154,7 @@ On December 10, 2026, `MotionPresence` bundled to 35 kB gzip with esbuild, React
 
 #### Storybook structure
 
-Use one colocated `<Component>.stories.tsx` per public component. The [Storybook host](../apps/storybook-app/.storybook/main.ts) discovers package stories under `src/`. Use `UI v2/<Category>/<Component>` for the title and match the catalog's category and display name. Use typed `Meta`, `StoryObj<typeof meta>`, `autodocs`, and realistic default args. Set `layout` to `centered` for small controls, `padded` for larger components, or `fullscreen` for components that need the full canvas.
+Use one colocated `<Component>.stories.tsx` per public component. The [Storybook host](../apps/storybook-app/.storybook/main.ts) discovers package stories under `src/`. Use `UI/<Category>/<Component>` for the title and match the catalog's category and display name. Use typed `Meta`, `StoryObj<typeof meta>`, `autodocs`, and realistic default args. Set `layout` to `centered` for small controls, `padded` for larger components, or `fullscreen` for components that need the full canvas.
 
 Declare stories in the following order. Include the groups that apply to the component's public API.
 
@@ -166,7 +164,7 @@ Declare stories in the following order. Include the groups that apply to the com
 4. `Interaction` or a specific behavior name — use `play`, `userEvent`, and accessible queries to exercise key interactions, including keyboard use where relevant.
 5. `InContext` — an optional example in a realistic form, layout or composition when standalone examples leave usage unclear.
 
-Use the shared preview for theme and provider setup, wiring UI v2 styles there when the package is introduced. Use fictional fixtures and mock callbacks. Review visual states in light and dark modes and check wider and narrow viewports for components that wrap, resize or overflow. Keep design-only comparisons in stories and cover behavior and edge cases in colocated tests.
+Use the shared preview for theme and provider setup. Use fictional fixtures and mock callbacks. Review visual states in light and dark modes and check wider and narrow viewports for components that wrap, resize or overflow. Keep design-only comparisons in stories and cover behavior and edge cases in colocated tests.
 
 ```tsx
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -175,7 +173,7 @@ import { expect, fn } from "storybook/test";
 import { Button } from "./index";
 
 const meta = {
-  title: "UI v2/Actions/Button",
+  title: "UI/Actions/Button",
   component: Button,
   tags: ["autodocs"],
   args: { children: "Save changes" },
@@ -238,6 +236,8 @@ Use [workspace ownership](architecture.md#workspace-ownership) for package respo
 
 Add matching keys under `packages/i18n/src/messages/en/` and `packages/i18n/src/messages/tr/` for product-owned text rendered in HTML. This includes headings, labels, buttons, help text, validation errors, empty states, toasts, and accessible names. Load messages for the active locale with `getMessages` on the server or `useMessages` in React. Use named placeholders for dynamic values so each language can order the words naturally. User-authored profile and site content stays in the source document.
 
+Keep `@shared/ui` independent of `@shared/i18n`. Resolve the locale in the host and pass the translated text through component props. Supply English defaults for optional labels and keep language-specific URLs and dynamic formatting in the caller.
+
 Keep stable IDs, defaults, and numeric limits in their owning modules. Shared application constants belong in `@shared/config`. Values that define a schema's accepted input live with the contract in `@shared/types`. Localized labels for those values belong in the message catalogs.
 
 ### Examples
@@ -249,16 +249,16 @@ For a jobs feature, the route is `src/app/studio/jobs/page.tsx`, the colocated a
 - Follow the Node engine and exact pnpm version in root `package.json`.
 - Install with `pnpm install --frozen-lockfile`; keep one pnpm lockfile.
 - Declare each dependency in the manifest of the package that imports it. Use `catalog:` for external versions managed in [pnpm-workspace.yaml](../pnpm-workspace.yaml), and use `workspace:*` for internal packages. Put test-only imports in `devDependencies`.
-- Import another workspace through its public export map. Keep TypeScript path aliases within their owning workspace. For example, import `@shared/types/workspace` for a workspace contract and `@shared/test-fixtures/page-profile` for shared test data.
+- Import another workspace through its public export map. Keep TypeScript path aliases within their owning workspace. For example, import `@shared/types/workspace` for a workspace contract and `@shared/test/fixtures/page-profile` for shared test data.
 - Change the catalog, affected manifests and generated lockfile together.
 - Use Biome for formatting, lint and import assistance. Do not add competing formatter/linter configuration or weaken complexity limits max: 15 line.
 - Never hand-edit generated Next.js files or commit build output, reports, credentials or private exports.
 
 ### Shared test and tooling code
 
-Colocate package-specific test and Storybook helpers with the code they exercise. Put data used in multiple workspaces in `@shared/test-fixtures`. Use `@shared/test` for harness setup and mocks. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
+Colocate package-specific test and Storybook helpers with the code they exercise. Put data used in multiple workspaces in `tools/test/fixtures` and import it from `@shared/test/fixtures/*`. Use `@shared/test` for harness setup and mocks too. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
 
-Library packages import build defaults from `@shared/tsdown-config`. Repository commands live in `@shared/cli`, which can depend on application-facing shared packages. The [Code Connect configuration](../figma.config.json) discovers `.figma.ts` and `.figma.batch.json` files under `packages/ui/src`. Keep templates next to their UI v2 source and run `pnpm figma:parse` to validate them locally.
+Library packages import build defaults from `@shared/typescript-config/tsdown`. Keep development commands in [`tools/dev-tools`](../tools/dev-tools/README.md) (`@shared/dev-tools`) with no workspace dependencies. Give each check a `checks/<name>/cli.ts` entry and keep its config beside it. Configure groups in `turbo.json` and host integrations in `repo-cli.json`. The [Code Connect configuration](../figma.config.json) discovers `.figma.ts` and `.figma.batch.json` files under `packages/ui/src`. Keep templates next to their UI source and run `pnpm figma:parse` to validate them locally.
 
 Run `pnpm check:boundaries` and `pnpm check:architecture` when you change an export, move a file across workspaces, or change a package dependency. See [what each check enforces](architecture.md#enforced-workspace-boundaries).
 

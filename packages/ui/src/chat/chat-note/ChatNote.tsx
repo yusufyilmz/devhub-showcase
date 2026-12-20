@@ -5,9 +5,8 @@ import { useId, useState } from "react";
 
 import { Info, ShieldCheck } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
+import { cn } from "../../styles/cn";
 
 export type ChatNoteProps = Omit<ComponentProps<"div">, "children"> & {
   /** The one-line reassurance, such as how changes are saved. */

@@ -2,7 +2,7 @@ import "./profile-section.css";
 
 import { cn } from "cn";
 
-import { getNameInitials } from "@shared/config";
+import { getNameInitials } from "@shared/types/portfolio";
 import { Avatar } from "@shared/ui/avatar";
 import { Card } from "@shared/ui/card";
 import { SectionHeading } from "@shared/ui/section-heading";

@@ -6,7 +6,7 @@ import { CvVersionsEditor } from "./CvVersionsEditor";
 
 const meta = {
   component: CvVersionsEditor,
-  title: "PageForge/Portfolio/CV Versions/Editor",
+  title: "PageForge/Portfolio/CV Versions/CV Versions Editor",
 } satisfies Meta<typeof CvVersionsEditor>;
 export default meta;
 export const Default: StoryObj<typeof meta> = {

@@ -4,9 +4,8 @@ import type { ReactNode } from "react";
 
 import { CheckCheck } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Avatar } from "../../feedback/avatar";
+import { cn } from "../../styles/cn";
 import { ChatBubble } from "../chat-bubble";
 
 export type ChatMessageBubbleProps = {

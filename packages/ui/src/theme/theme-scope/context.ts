@@ -2,9 +2,8 @@
 
 import { type CSSProperties, createContext, useContext } from "react";
 
-import { effectOptions, isAppearanceValue } from "@shared/config/theme";
-import { getPortfolioThemeVariables } from "@shared/types";
-
+import { effectOptions, isAppearanceValue } from "../model/appearance";
+import { getPortfolioThemeVariables } from "../model/portfolio-themes";
 import type { ThemeScopeValue } from "./types";
 
 export const ThemeScopeContext = createContext<ThemeScopeValue | null>(null);

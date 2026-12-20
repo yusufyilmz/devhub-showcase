@@ -47,7 +47,7 @@ Identify existing tests, APIs, tables, configuration and permissions that were r
 | Check | Command or procedure | Required result | Actual evidence |
 | --- | --- | --- | --- |
 | Targeted unit tests | `pnpm exec vitest run --project <workspace-name> <test-file>` | Pass | Not run |
-| Repository checks | `pnpm check` | Pass | Not run |
+| Repository checks | `pnpm check:project` | Pass | Not run |
 | Unit suite | `pnpm test` | Pass | Not run |
 | Browser (when applicable) | `pnpm test:e2e:studio` | Pass | Not run |
 | Manual guide (when applicable) | `docs/testing/manual-testing.md#<feature-section>` | Reviewed | Not run |

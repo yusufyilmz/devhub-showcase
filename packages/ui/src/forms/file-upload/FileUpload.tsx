@@ -4,10 +4,9 @@ import type * as React from "react";
 import type { ComponentProps } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Input } from "../../forms/input";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { Label } from "../label";
 

@@ -4,10 +4,9 @@ import type { ReactNode } from "react";
 
 import { ChevronDown } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { RevealCard } from "../../cards/reveal-card";
+import { cn } from "../../styles/cn";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsible";
 import { disclosureFrame, disclosureIndicator, disclosureStyles } from "./styles";
 import { useDisclosureState } from "./useDisclosureState";

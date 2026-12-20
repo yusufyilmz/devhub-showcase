@@ -67,7 +67,7 @@ function categoryArgs(overview: string) {
 const meta = {
   component: CategoryOverview,
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "Section Library",
+  title: "Storybook/Section Library",
 } satisfies Meta<typeof CategoryOverview>;
 
 export default meta;

@@ -1,8 +1,7 @@
 import { type ComponentProps, useId } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { SectionHeading } from "../../sections/section-heading";
+import { cn } from "../../styles/cn";
 import { WeekDay } from "./WeekDay";
 
 export type WeekSelectorDay = {

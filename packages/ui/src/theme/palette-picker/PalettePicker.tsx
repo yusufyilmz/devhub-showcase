@@ -6,12 +6,11 @@ import { useId } from "react";
 
 import { Check, RotateCcw } from "lucide-react";
 
-import { type AppearanceValue, interfaceThemePresets } from "@shared/config/theme";
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Input } from "../../forms/input";
 import { Label } from "../../forms/label";
+import { cn } from "../../styles/cn";
+import { type AppearanceValue, interfaceThemePresets } from "../model/appearance";
 
 type PaletteOption<Value extends string> = {
   color: string;

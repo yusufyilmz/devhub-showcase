@@ -22,7 +22,7 @@ const meta = {
     ],
   },
   component: DayTasks,
-  title: "Studio/Calendar/Day tasks",
+  title: "App/Calendar/Day Tasks",
 } satisfies Meta<typeof DayTasks>;
 export default meta;
 type Story = StoryObj<typeof meta>;

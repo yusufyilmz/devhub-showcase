@@ -2,10 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { MotionPresence } from "../../motion";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { ActivityItemLoading } from "../activity";
 import { CommentComposer } from "./CommentComposer";

@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 const typingVariants = cva("inline-flex items-center rounded-lg", {
   defaultVariants: { size: "md" },

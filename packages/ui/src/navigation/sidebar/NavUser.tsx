@@ -4,8 +4,6 @@ import { type ReactNode, useContext } from "react";
 
 import { ChevronsUpDown } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import {
   DropdownMenu,
@@ -14,6 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../../overlays/dropdown-menu";
+import { cn } from "../../styles/cn";
 import { AccountIdentity } from "../account-identity";
 import { navigationMenuShadow } from "../menu-styles";
 import { SidebarCollapsedContext } from "./collapsed-context";

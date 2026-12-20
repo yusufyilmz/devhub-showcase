@@ -1,9 +1,14 @@
 import type { Decorator } from "@storybook/react-vite";
 import { useGlobals } from "storybook/preview-api";
 
-import { NotificationProvider } from "@shared/runtime/notifications";
+import { NotificationProvider, useNotification } from "@shared/runtime/notifications";
 import { ThemeContext } from "@shared/ui/theme/context";
 import { NotificationViewport } from "@shared/ui/toast";
+
+function Notifications() {
+  const { notification, close } = useNotification();
+  return <NotificationViewport notification={notification} onDismiss={close} />;
+}
 
 export const decorators: Decorator[] = [
   (Story) => {
@@ -18,7 +23,7 @@ export const decorators: Decorator[] = [
           }}
         >
           <Story />
-          <NotificationViewport />
+          <Notifications />
         </ThemeContext.Provider>
       </NotificationProvider>
     );

@@ -185,10 +185,12 @@ export const homeTr: HomeMessages = {
     websiteExamples: "Site örnekleri",
   },
   homeHeader: {
+    menu: "Menüyü aç",
     myStudio: "Stüdyom",
     navExamples: "Örnekler",
     navFeatures: "Neden MyDevStudio",
     navHowItWorks: "Nasıl çalışır",
+    navigation: "Ana menü",
     navPlans: "Planlar",
     navQuestions: "Sorular",
     signIn: "Giriş yap",
@@ -479,6 +481,14 @@ export const homeTr: HomeMessages = {
     description:
       "{count} bölüm türünden seç. Galeriler, zaman çizelgeleri, hizmetler, SSS, video ve daha fazlasını karıştır. Sıralarını değiştir, düzenlerini seç ya da kendi bölümünü ekle.",
     eyebrow: "KENDİN İSTEDİĞİN GİBİ KUR",
+    picker: {
+      empty: "Aramanızla eşleşen örnek yok.",
+      filter: "Bölüm örneklerini filtrele",
+      note: "İçerikler örnektir. Bölümler portföylerde de aynı şekilde gösterilir.",
+      previewLabel: "{title} bölüm örneği",
+      previewTitle: "CANLI BÖLÜM ÖNİZLEMESİ",
+      results: "Bölüm örnekleri",
+    },
     sectionTypes: "bölüm türü",
     sectionTypesNote: "Hikâyenin her parçası için bir yer.",
     sectionTypesSteps: "SEÇ · DÜZENLE · KENDİNE GÖRE YAP",

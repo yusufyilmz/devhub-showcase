@@ -3,8 +3,8 @@ import shared from "./playground.module.css";
 
 import { useId, useRef, useState } from "react";
 
-import type { AppearanceValues } from "@shared/config/theme";
 import { applySectionCommands } from "@shared/pageforge/sections";
+import type { AppearanceValues } from "@shared/types/appearance";
 import { Button } from "@shared/ui/button";
 import { CatalogPicker } from "@shared/ui/catalog-picker";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@shared/ui/dialog";

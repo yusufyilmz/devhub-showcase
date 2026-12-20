@@ -1,8 +1,8 @@
-<!-- Generated from tools/cli/catalog/templates/package.md.hbs, package.json, the pnpm-workspace.yaml catalog, and declared public exports. Run pnpm generate:catalogs. -->
+<!-- Generated from the catalog template, package manifest and declared public exports. Edit the sources and regenerate this catalog. -->
 
 # Assistant catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent lookup catalog "assistant" --package @shared/assistant --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup symbol '<ExportName>' --package @shared/assistant`. Follow `hasMore` with `--cursor`; use `--max-tokens` to control output size. Excerpts support discovery; read required instructions and source contracts. See the [AI quick start](../../.agents/README.md) and [full CLI usage](../../tools/cli/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent cli:lookup "assistant" --package @shared/assistant --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent cli:lookup '<ExportName>' --package @shared/assistant`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 Use `@shared/assistant/chat/ui` for visitor chat and the home launcher, `@shared/assistant/studio/ui` for private editing and `@shared/assistant/companion/ui` for guided launchers. The [source map](README.md) lists the model, CV and PDF workflows.
 
@@ -57,16 +57,15 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `compromise`                | `14.21.0`        | dependencies    |
 | `handlebars`                | `4.7.10`         | dependencies    |
 | `js-tiktoken`               | `1.0.21`         | dependencies    |
-| `lucide-react`              | `^1.91.0`        | dependencies    |
+| `lucide-react`              | `^1.94.0`        | dependencies    |
 | `openai`                    | `7.74.0`         | dependencies    |
 | `pdfmake`                   | `0.3.16`         | dependencies    |
 | `pino`                      | `10.4.0`         | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `zod`                       | `4.6.7`          | dependencies    |
-| `@shared/test-fixtures`     | `workspace:*`    | devDependencies |
-| `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
+| `@shared/test`              | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
-| `@storybook/react-vite`     | `^11.0.5`        | devDependencies |
+| `@storybook/react-vite`     | `^11.0.7`        | devDependencies |
 | `@testing-library/react`    | `16.3.3`         | devDependencies |
 | `@types/node`               | `26.6.12`        | devDependencies |
 | `@types/pdfmake`            | `0.3.3`          | devDependencies |
@@ -74,6 +73,6 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@types/react-dom`          | `19.3.0`         | devDependencies |
 | `jsdom`                     | `31.2.0`         | devDependencies |
 | `react-dom`                 | `19.3.1`         | devDependencies |
-| `storybook`                 | `^11.0.5`        | devDependencies |
+| `storybook`                 | `^11.0.7`        | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
 | `vitest`                    | `5.1.2`          | devDependencies |

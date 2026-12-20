@@ -2,27 +2,34 @@ import type { ReactNode } from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { format, getMessages, type Locale } from "@shared/i18n";
-import { getPortfolioCopy } from "@shared/types";
-
 import { Brand } from "../../navigation/brand";
 import { Link } from "../../navigation/link";
 import { Footer } from "./Footer";
 import { FooterThemeMode } from "./FooterThemeMode";
+import type { FooterLinkGroup } from "./types";
 
-export type ProductFooterProps = {
-  action: { href: string; signedIn: boolean };
-  createHref?: string;
-  language?: ReactNode;
-  locale?: Locale;
+const defaults = {
+  createWebsite: "Create your website",
+  description: "Build something that feels like you, and manage it all in one place.",
+  navigation: "Footer navigation",
 };
 
-export function ProductFooter({ action, createHref, language, locale = "en" }: ProductFooterProps) {
-  const {
-    home: { homeFooter },
-    legal,
-  } = getMessages(locale);
-  const home = locale === "tr" ? "/tr" : "/";
+export type ProductFooterProps = {
+  footerGroups?: readonly FooterLinkGroup[];
+  createHref?: string;
+  language?: ReactNode;
+  homeHref?: string;
+  footerLabels?: Partial<typeof defaults> & { credit?: string };
+};
+
+export function ProductFooter({
+  footerGroups,
+  createHref,
+  language,
+  homeHref: home = "/",
+  footerLabels,
+}: ProductFooterProps) {
+  const homeFooter = { ...defaults, ...footerLabels };
   return (
     <Footer
       action={
@@ -39,42 +46,10 @@ export function ProductFooter({ action, createHref, language, locale = "en" }: P
       }
       brand={<Brand href={home} />}
       contentClassName="mx-auto w-full max-w-[1200px]"
-      credit={format(homeFooter.credit, { year: new Date().getFullYear() })}
+      credit={homeFooter.credit ?? `© ${new Date().getFullYear()} MyDevStudio`}
       description={homeFooter.description}
-      groups={[
-        {
-          links: [
-            {
-              href: action.href,
-              label: action.signedIn ? homeFooter.openStudio : homeFooter.signIn,
-            },
-            { href: "/studio/billing", label: homeFooter.plans },
-          ],
-          title: homeFooter.studio,
-        },
-        {
-          links: [
-            { href: `${home}#examples`, label: homeFooter.websiteExamples },
-            { href: `${home}#features`, label: homeFooter.exploreStudioFeatures },
-            { href: `${home}#section-library`, label: homeFooter.exploreHowItWorks },
-          ],
-          title: homeFooter.explore,
-        },
-        {
-          links: [
-            { href: `${home}#questions`, label: homeFooter.commonQuestions },
-            { href: "/auth/privacy", label: legal.privacy.title },
-            { href: "/auth/terms", label: legal.terms.title },
-            {
-              external: true,
-              href: "https://github.com/yusufyilmz/devhub-showcase",
-              label: homeFooter.sourceOnGitHub,
-            },
-          ],
-          title: homeFooter.resources,
-        },
-      ]}
-      navigationLabel={getPortfolioCopy(locale).footerNavigation}
+      groups={footerGroups}
+      navigationLabel={homeFooter.navigation}
       settings={
         <div className="flex flex-wrap items-center gap-s md:me-[var(--footer-control-inset,0px)]">
           <FooterThemeMode />

@@ -2,6 +2,9 @@
   "name": "@shared/types",
   "version": "1.0.0",
   "private": true,
+  "imports": {
+    "#theme-presets": "./src/appearance-presets.ts"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./appearance": "./src/appearance.ts",
@@ -42,7 +45,6 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",

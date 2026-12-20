@@ -6,7 +6,7 @@ import {
   componentEntries,
   componentStyleFiles,
   findMissingStyles,
-} from "../../../tools/test/support/component-styles";
+} from "@shared/test/component-styles";
 
 const root = resolve(import.meta.dirname, "..");
 const viewDirectories = [resolve(root, "src/features"), resolve(root, "src/components")];
@@ -68,7 +68,7 @@ describe("MyDevStudio view styles", () => {
   });
 
   it("counts styles imported by the app root layout", async () => {
-    const stylesheetFiles = [resolve(root, "../../packages/theme/src/foundation/document.css")];
+    const stylesheetFiles = [resolve(root, "../../packages/ui/src/styles/foundation/document.css")];
     const stdin = fixture(
       'export const View = () => <div className="platform-page-background" />;',
     );

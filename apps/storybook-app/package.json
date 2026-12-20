@@ -26,7 +26,6 @@
     "@shared/config": "workspace:*",
     "@shared/pageforge": "workspace:*",
     "@shared/runtime": "workspace:*",
-    "@shared/theme": "workspace:*",
     "@shared/types": "workspace:*",
     "@shared/ui": "workspace:*",
     "react": "catalog:",

@@ -13,7 +13,7 @@ const meta = {
   },
   component: ResponsivePortfolioPreview,
   tags: ["autodocs"],
-  title: "PageForge/Portfolio/Portfolio Preview/Responsive Portfolio Preview",
+  title: "PageForge/Portfolio/Preview/Responsive Portfolio Preview",
 } satisfies Meta<typeof ResponsivePortfolioPreview>;
 export default meta;
 type Story = StoryObj<typeof meta>;

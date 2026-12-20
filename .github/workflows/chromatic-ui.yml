@@ -13,7 +13,6 @@ on:
       - "!packages/ui/src/**/*.figma.batch.ts"
       - "!packages/ui/src/**/*.figma.batch.json"
       - "!packages/ui/src/**/*.md"
-      - "packages/theme/src/**"
       - "apps/storybook-app/.storybook/**"
       - ".github/workflows/chromatic-ui.yml"
   workflow_dispatch:
@@ -80,7 +79,6 @@ jobs:
           onlyChanged: true
           # CSS pulled in with @import is outside the story import graph, so capture everything.
           externals: |
-            packages/theme/src/**/*.css
             packages/ui/src/**/*.css
           autoAcceptChanges: main
           exitZeroOnChanges: true

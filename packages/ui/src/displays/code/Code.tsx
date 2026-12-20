@@ -2,7 +2,7 @@ import type { ComponentProps, ElementType } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 const codeVariants = cva(
   "inline-flex items-center rounded-md font-mono font-medium whitespace-nowrap",

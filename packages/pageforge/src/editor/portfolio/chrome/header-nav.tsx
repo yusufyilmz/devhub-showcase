@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "@shared/ui/cn";
 
 import { currentPageSection } from "./active-section";
 import type { HeaderAlign, HeaderLink } from "./header-types";

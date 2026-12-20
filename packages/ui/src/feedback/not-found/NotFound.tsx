@@ -1,10 +1,9 @@
 import { Compass, House } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { buttonVariants } from "../../actions/button/styles";
 import { recoveryPageStyles } from "../../layout/page-variants/styles";
+import { cn } from "../../styles/cn";
 import type { NotFoundProps } from "./types";
 
 export function NotFound({

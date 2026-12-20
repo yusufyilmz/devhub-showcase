@@ -3,12 +3,10 @@ import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Slot } from "radix-ui";
 
-import { getNameInitials } from "@shared/config";
-import { cn } from "@shared/theme/cn";
-import { getPortfolioCopy } from "@shared/types";
-
 import { Brand, Wordmark } from "../../navigation/brand";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
+import { getNameInitials } from "../../utils/initials";
 import { Separator } from "../separator";
 import type { FooterLink, FooterLinkGroup, FooterProps, FooterViewport } from "./types";
 
@@ -36,11 +34,11 @@ const bottomClasses = {
 const descriptionClass = "m-0 text-sm text-muted-foreground";
 const isWebLink = (href: string) => /^https?:\/\//i.test(href);
 
-function CreateAction({ children }: { children: ReactNode }) {
+function CreateAction({ children, href }: { children: ReactNode; href: string }) {
   return (
     <a
       className="inline-flex items-center gap-xs text-sm font-medium text-primary hover:underline"
-      href="/login"
+      href={href}
     >
       {children}
       <ArrowUpRight aria-hidden="true" className="size-3.5" />
@@ -50,10 +48,12 @@ function CreateAction({ children }: { children: ReactNode }) {
 
 /** MyDevStudio attribution and invitation for a portfolio footer. */
 export function FooterPlatform({
+  actionHref,
   actionLabel = "Create your website",
   description = "Build your own website with MyDevStudio.",
   homeHref = "/",
 }: {
+  actionHref: string;
   actionLabel?: string;
   description?: string;
   homeHref?: string;
@@ -62,7 +62,7 @@ export function FooterPlatform({
     <div className="col-span-2 flex flex-col gap-md sm:col-span-1">
       <Brand href={homeHref} kind="mark" label="MyDevStudio" />
       <p className={descriptionClass}>{description}</p>
-      <CreateAction>{actionLabel}</CreateAction>
+      <CreateAction href={actionHref}>{actionLabel}</CreateAction>
     </div>
   );
 }
@@ -153,10 +153,12 @@ function FooterBrand({
 
 function renderTopRow({
   action,
+  createHref,
   brand,
   description,
   explore,
   groups,
+  labels,
   navigation,
   navigationLabel,
   platform,
@@ -165,16 +167,26 @@ function renderTopRow({
 }: Pick<
   FooterProps,
   | "action"
+  | "createHref"
   | "brand"
   | "description"
   | "explore"
+  | "labels"
   | "groups"
   | "navigation"
   | "navigationLabel"
   | "platform"
   | "profile"
 > & { viewport: FooterViewport }) {
-  const text = getPortfolioCopy(profile?.portfolioLanguage);
+  const text = {
+    contact: "Contact",
+    createCv: "Create your CV",
+    explore: "Explore",
+    footer: "Thoughtfully built. Always evolving.",
+    footerNavigation: "Footer navigation",
+    website: "Website",
+    ...labels,
+  };
   const portfolioGroups = profile
     ? [
         { links: explore ?? [], title: text.explore },
@@ -190,7 +202,9 @@ function renderTopRow({
     <Wordmark aria-label={profile.name} initials={getNameInitials(profile.name)} role="img" />
   );
   const portfolioDescription = profile && (profile.footer?.description?.trim() || text.footer);
-  const portfolioAction = profile && !platform && <CreateAction>{text.createCv}</CreateAction>;
+  const portfolioAction = profile && !platform && createHref && (
+    <CreateAction href={createHref}>{text.createCv}</CreateAction>
+  );
   const groupedNavigation = (columns.length > 0 || platform) && (
     <FooterNavigation
       columns={columns}
@@ -219,6 +233,7 @@ function renderTopRow({
  */
 export function Footer({
   action,
+  createHref,
   asChild,
   brand,
   children,
@@ -229,6 +244,7 @@ export function Footer({
   description,
   explore,
   groups,
+  labels,
   navigation,
   navigationLabel,
   platform,
@@ -248,9 +264,11 @@ export function Footer({
   const top = renderTopRow({
     action,
     brand,
+    createHref,
     description,
     explore,
     groups,
+    labels,
     navigation,
     navigationLabel,
     platform,

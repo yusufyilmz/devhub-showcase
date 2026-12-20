@@ -33,7 +33,6 @@ import {
   Zap,
 } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
 import type {
   PageForgeListItem,
   PageForgeListSection,
@@ -42,6 +41,7 @@ import type {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@shared/ui/accordion";
 import { Badge } from "@shared/ui/badge";
 import { Button } from "@shared/ui/button";
+import { cn } from "@shared/ui/cn";
 
 type Icon = NonNullable<PageForgeListItem["icon"]>;
 

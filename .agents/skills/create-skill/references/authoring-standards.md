@@ -11,7 +11,7 @@ description: Create example outputs for a specific recurring repo task. Use when
 ---
 ```
 
-The folder name and `name` should match, using lowercase kebab-case. Write the description in terms of **user intent and activation conditions**, not the skill's internal contents. Avoid generic triggers like “use for everything”.
+Match `name` to the folder exactly. Use 1–64 lowercase letters or digits separated by single hyphens. Quote names that YAML could interpret as numbers or booleans. Use a nonblank string of up to 1,024 characters for `description`. Optional `compatibility` takes 1–500 characters. Keep `license` and `allowed-tools` as strings and quote numeric metadata values. Preserve host extensions. Write the description in terms of **user intent and activation conditions**, not the skill's internal contents. Avoid generic triggers like “use for everything”.
 
 ## Design and progressive disclosure
 
@@ -20,7 +20,8 @@ The folder name and `name` should match, using lowercase kebab-case. Write the d
 - `workflows/` holds reusable procedures with concrete entry/exit criteria and rollback rules. It is fine to keep a simple skill in one file.
 - `scripts/` is for deterministic operations that would otherwise be reimplemented, especially validation/scaffolding. Prefer the existing `pnpm cli:skills` commands to writing a duplicate tool.
 - `assets/` contains templates and fixtures only when they materially improve output. Never commit secrets, private customer content or compiled binaries.
-- Keep instructions concise and actionable. The repository validator warns above 800 lines or 65,536 bytes and checks placeholders and local Markdown links.
+- Keep instructions concise and actionable. Keep entry files within 500 lines and aim for fewer than 5,000 body tokens. The checker also warns above 800 lines or 65,536 bytes. Use `pnpm audit:skills` to compare file sizes and review potential overlap.
+- Resolve active authoring markers and verify local Markdown links, images, anchors, literal scripts and templates. Mark quoted examples clearly. Use current package names in active imports and commands. The [project settings](../../../../repo-cli.json) define retired names and editor requirements.
 
 ## Repository-specific correctness
 

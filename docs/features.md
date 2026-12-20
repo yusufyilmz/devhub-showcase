@@ -38,7 +38,7 @@ Code: portfolio setup and the companion are shared Studio compositions in `@shar
 
 ## Private tools and Site imports
 
-Use Quick edits on `/studio/calendar` for the selected day's tasks. Fitness agenda opens `/studio/fitness` for scheduled workouts, meal checklists and reminders. Fitness requires the Supabase database connection and task tables. [Device notifications](notifications.md) also require explicit enrollment, push keys and a scheduler. The [Trello directory](testing/manual-testing.md#pageforge-section-authoring) uses the administrator's configured account.
+Use Quick edits on `/studio/calendar` for the selected day's tasks. Fitness agenda opens `/studio/fitness` for scheduled workouts, meal checklists and reminders. Fitness requires the Supabase database connection and task tables. [Device notifications](../packages/notifications/README.md#studio-fitness-reminders) also require explicit enrollment, push keys and a scheduler. The [Trello directory](testing/manual-testing.md#trello) uses the administrator's configured account.
 
 In Page Builder, Catalog → Import shop or event converts reviewed source data into editable cards, filters and links. Sellers and organizers handle checkout and registration. Private Studio data stays outside Site documents.
 
@@ -118,7 +118,7 @@ Transfer requires a verified recipient and revision checks. An untouched private
 
 Platform administrators can open **Trello boards** from the Studio profile menu, browse the connected account's open boards, and create private boards with starter lists or an empty layout. Select **Open board** to work inside Studio. You can edit or delete a board, add lists, create and edit cards, delete cards, reorder cards by dragging, move cards between lists by dragging or using the card's list selector, and read or post comments. **Open in Trello** remains available for member management and other Trello settings.
 
-Set `TRELLO_API_KEY` and a Trello token with read and write access in `TRELLO_API_TOKEN` on the server. Set `TRELLO_WORKSPACE_ID` to choose the destination workspace. When omitted, Trello chooses the default destination for the connected account.
+See the [Studio Trello setup](../packages/trello/README.md#studio-setup) for credentials and workspace selection.
 
 ## AI knowledge and chat
 

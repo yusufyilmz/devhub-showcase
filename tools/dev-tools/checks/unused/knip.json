@@ -1,0 +1,75 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreBinaries": ["gitleaks", "psql", "supabase"],
+  "ignoreDependencies": [
+    "@testing-library/dom",
+    "@testing-library/react",
+    "@testing-library/user-event"
+  ],
+  "ignoreFiles": [
+    "packages/trello/**",
+    "packages/ui/src/**/*.figma.ts",
+    "packages/utils/**",
+    "**/.storybook/**",
+    "**/scripts/**",
+    "tools/dev-tools/claude/**"
+  ],
+  "rules": {
+    "binaries": "warn",
+    "cycles": "error",
+    "dependencies": "error",
+    "devDependencies": "error",
+    "duplicates": "error",
+    "exports": "error",
+    "files": "error",
+    "nsExports": "warn",
+    "nsTypes": "warn",
+    "types": "error",
+    "unlisted": "error",
+    "unresolved": "error"
+  },
+  "tags": ["-lintignore"],
+  "workspaces": {
+    ".": {
+      "ignoreDependencies": ["dependency-cruiser", "jscpd", "markdownlint-cli2-formatter-pretty"]
+    },
+    "apps/*": {
+      "includeEntryExports": true
+    },
+    "apps/storybook-app": {
+      "entry": ["src/stories/*.stories.tsx"],
+      "includeEntryExports": true
+    },
+    "packages/*": {
+      "includeEntryExports": true
+    },
+    "packages/ui": {
+      "ignoreDependencies": ["shadcn", "tailwindcss", "tw-animate-css"],
+      "includeEntryExports": true
+    },
+    "packages/utils": {
+      "ignoreDependencies": [
+        "pino-pretty",
+        "remark",
+        "remark-gfm",
+        "remark-html",
+        "remark-math",
+        "remark-parse"
+      ],
+      "includeEntryExports": true
+    },
+    "tools/*": {
+      "includeEntryExports": true
+    },
+    "tools/dev-tools": {
+      "entry": [
+        "checks/*/cli.ts",
+        "checks/architecture/.dependency-cruiser.cjs",
+        "scripts/{clean,setup,pr}.ts",
+        "*/cli.ts",
+        "ci/changes.ts"
+      ],
+      "includeEntryExports": true
+    }
+  }
+}

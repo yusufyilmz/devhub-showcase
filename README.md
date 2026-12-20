@@ -2,7 +2,7 @@
 
 DevHub Showcase contains the MyDevStudio Next.js app and a Storybook workspace for shared UI.
 
-- **MyDevStudio** (`apps/my-dev-studio`) is a multiuser portfolio and CV platform: public pages, a private editing studio, reusable sections, PDF generation, and optional AI features. It is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case) and a single **Studio** workspace are rolling out behind the `PAGEFORGE_BUILDER` flag. See [product direction](.agents/skills/mydevstudio-product-direction/references/product-model.md).
+- **MyDevStudio** (`apps/my-dev-studio`) is a multiuser portfolio and CV platform: public pages, a private editing studio, reusable sections, PDF generation, and optional AI features. It is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case) and a single **Studio** workspace are rolling out behind the `PAGEFORGE_BUILDER` flag. See [product direction](.agents/skills/repo-product-direction/references/product-model.md).
 
 [MyDevStudio](https://mydevstudio.vercel.app) · [My Fitness Studio](https://myfitnessstudio.vercel.app) · [Yusuf's portfolio](https://yusufdevhub.vercel.app) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -75,7 +75,9 @@ Use [.env.example](.env.example) for current defaults. Do not expose OpenAI, Red
 
 ## Everyday commands
 
-Shared workspace tooling lives in [`tools/cli`](tools/cli/README.md) (`@shared/cli`) and [`tools/test`](tools/test/README.md) (`@shared/test`), alongside the TypeScript configuration package. CLI tooling owns repository scripts, Turbo generators and tsdown defaults. Test tooling owns reusable fixtures, Storybook helpers, setup and framework mocks. See [tooling verification](docs/testing/manual-testing.md#shared-tooling).
+[Development tools](tools/dev-tools/README.md) live in one package, `@shared/dev-tools`. Run `pnpm exec dev-tools check-boundaries` or `pnpm exec dev-tools check-unused --docs`. Each category has a Commander entry under `tools/dev-tools/checks/<name>/cli.ts`. Edit the three groups in [turbo.json](turbo.json) and project settings in [repo-cli.json](repo-cli.json). Run `pnpm check --list`, `pnpm verify --list` or `pnpm health --list` to see the configured tasks.
+
+[Shared test tooling](tools/test/README.md) (`@shared/test`) provides fixtures, Storybook helpers, setup and framework mocks. See [tooling verification](docs/testing/manual-testing.md#shared-tooling).
 
 Run these from the repository root.
 
@@ -85,9 +87,11 @@ Run these from the repository root.
 | `pnpm clean:all --dry-run` | Preview generated files and folders across the repository |
 | `pnpm clean:all` | Remove local build output, caches, coverage, reports, test results and generated screenshots. Stop running builds and dev servers first. Dependencies, tracked files, screenshot baselines and CV exports stay in place. |
 | `pnpm --filter my-dev-studio dev` | MyDevStudio on port 3001 |
-| `pnpm check:quick` | Combined Biome, complexity and export checks |
+| `pnpm check` | Before commit, check staged files and secrets without writing fixes |
+| `pnpm check:quick` | While editing, run Biome, complexity and export checks across the repository |
+| `pnpm health` | Write a [repository health report](#repository-health) with findings for review. |
 | `pnpm verify:affected` | Quick checks, root and affected types, affected tests |
-| `pnpm check` | Full static checks, including architecture and cycles |
+| `pnpm check:project` | Full static checks, including architecture and cycles, then root and workspace types |
 | `pnpm verify` / `pnpm verify:full` | Full verification / verification plus maintenance audits |
 | `pnpm audit:quality` | Package lint, duplicates and dependency hygiene |
 | `pnpm check:format` / `pnpm format` | Check / write formatting |
@@ -103,6 +107,23 @@ Run these from the repository root.
 | `pnpm cv:generate` | Generate a local PDF from a public profile |
 
 See [testing](docs/testing.md) for browser prerequisites and coverage limitations. Package-specific aliases may differ from root commands; root `format:check`, `lint:check` and `assist:check` are not the documented entry points.
+
+### Repository health
+
+Run `pnpm health` from the root. Open `reports/health/latest.md` for the summary and `reports/health/latest.json` for the full list of scan findings. Each run replaces both local files. Findings are advisory. A missing build is marked skipped. A failure to collect or write the report exits nonzero. Individual checks and `pnpm verify` keep their own exit codes.
+
+The report covers the direct dependencies of `//#health:tasks` in [turbo.json](turbo.json). Turbo shares one source scan across unused CSS, large files and TODOs. Rerun a flagged command for details. The existing `pnpm check:health` alias also works.
+
+| Command | What to review |
+| --- | --- |
+| `pnpm check:dead-css` | Custom classes and CSS variables without a literal reference. Check dynamic and external uses before removing anything. |
+| `pnpm check:bundle-size` | Total uncompressed JS and CSS in the latest Studio production build. Growth above 10% since the previous measured build is flagged. Run `pnpm build:studio` to refresh the assets. |
+| `pnpm check:i18n` | English and Turkish message keys, placeholders and formatting |
+| `pnpm check:licenses` | Installed dependency licenses outside a short list of common permissive identifiers. Review these manually for compatibility. |
+| `pnpm check:env` | Schema keys missing from the root and Studio examples or public runtime bindings. Local secret values are never read. |
+| `pnpm check:file-size` | Source files over 500 lines |
+| `pnpm check:todos` | Locations of TODO and FIXME comments |
+| `pnpm check:accessibility` | Static Biome accessibility rules in apps and packages. Browser and keyboard testing remain separate. |
 
 ## Architecture
 
@@ -160,8 +181,10 @@ See [docs/README.md](docs/README.md) for the full index, including [guided setup
 
 | Guide | Read it for |
 | --- | --- |
-| [Shared packages](docs/reference/shared-packages.md) | - |
-| [Tailwind](docs/reference/tailwind.md) | Shared CSS pipeline and theme tokens |
+| [UI](packages/ui/README.md) | Installation, theme setup, labels and routes |
+| [PageForge](packages/pageforge/README.md#section-builder-reference) | Section Builder, backgrounds and the family inventory |
+| [Shared packages](docs/reference/shared-packages.md) | App integration and authentication |
+| [Tailwind](packages/ui/docs/styling.md) | Shared CSS pipeline and theme tokens |
 | [Portfolio table RLS review](docs/reference/portfolio-table-rls-review.md) | Historical security findings to revalidate |
 
 ## CV generation

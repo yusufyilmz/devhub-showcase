@@ -1,5 +1,7 @@
 # Section system
 
+For the current Section Builder, use the [PageForge reference](../../packages/pageforge/README.md#section-builder-reference). This guide covers how MyDevStudio integrates section and portfolio features.
+
 The section system includes a shared registry, reusable views, validated display settings, custom sections and a private template library. Existing documents retain their layout defaults. Section configuration lives in the profile document; saved templates use their own table and migration. See [features](../features.md) for the product overview.
 
 ## Architecture decision
@@ -99,9 +101,9 @@ Templates are versioned JSON and are saved separately to an account-private libr
 
 ## Component reuse and stories
 
-Homepage sections live in `packages/ui/src/sections/home-section`. App features import them through `@shared/ui/sections`; the old containers entry point is removed. The existing published section schema and registry are unchanged.
+[MyDevStudio homepage sections](../../apps/my-dev-studio/src/features/platform/home/sections) own the page layout, styles, localized content, sample sites and preview theme. The homepage and the PageForge section settings editor both use `@shared/ui/library-picker`. The app supplies searchable example names, descriptions and thumbnails, and PageForge renders the selected layout. The editor supplies its settings panel and uses the picker without search.
 
-The homepage catalog derives its 47 names from `authorableSectionTypes`, with a labelled search field, category filters, result count and empty state. Each card includes a short search-indexed description and a CSS-only illustrative miniature for its section view; previews are noninteractive, contain no personal data or remote media, and the first three rows remain visible until expanded. It uses the shared Input, Label, Badge, Button and Card controls. Shared section grids, native accordions, carousels and masonry views use Card surfaces; tab and carousel actions use Button. Native details behavior and existing tab keyboard behavior are preserved.
+`@shared/ui/faq-list` renders the supplied questions and answers. `@shared/ui/theme-choices` displays theme tiles or accent swatches and reports selections to the caller. The homepage applies those choices to both previews without saving them. The published section schema and registry are unchanged.
 
 Each registered authorable section has colocated Default, Compact and Empty stories. Shared UI stories cover the controls and compositions independently. Use the Storybook brand and mode toolbar to review semantic controls. Homepage and section stories use a scoped portfolio palette; they do not load portfolio global CSS into primitive stories.
 

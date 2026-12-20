@@ -2,10 +2,9 @@ import { type ReactNode, useId } from "react";
 
 import { Check } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Input } from "../forms/input";
 import { Label } from "../forms/label";
+import { cn } from "../styles/cn";
 
 export type ChoiceTile = {
   id: string;

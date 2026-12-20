@@ -5,8 +5,8 @@ import { PortfolioPasswordGate } from "./PortfolioPasswordGate";
 
 const meta = {
   args: {
+    successPath: "/sample-portfolio",
     unlock: fn(async () => ({ error: "Could not unlock this portfolio.", ok: false as const })),
-    username: "sample-portfolio",
   },
   component: PortfolioPasswordGate,
   parameters: { layout: "fullscreen", pageCanvas: true },

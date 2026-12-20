@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Card, type CardProps } from "../../cards/card";
+import { cn } from "../../styles/cn";
 
 export type SectionCardProps = Omit<CardProps, "layout" | "title"> & {
   /** Figma `Card` slot: the heading shown above the body. */

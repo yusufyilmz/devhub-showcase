@@ -16,7 +16,9 @@ Install with `pnpm install --frozen-lockfile`. Choose the command for the change
 | ---------------------- | --------------------------------------------------------- |
 | `pnpm check:quick`     | Combined Biome, complexity and exports                    |
 | `pnpm verify:affected` | Quick checks, root and affected types, affected tests     |
-| `pnpm check`           | Full static checks, including architecture and cycles     |
+| `pnpm check`           | Read-only checks on staged files before commit            |
+| `pnpm check:project`   | Full static checks, then root and workspace types         |
+| `pnpm health`          | Maintenance report for configured checks                  |
 | `pnpm verify`          | Static checks, security, staged secrets, tests and builds |
 | `pnpm verify:full`     | Verification plus maintenance audits                      |
 | `pnpm audit:quality`   | Package lint, duplication and dependency hygiene          |
@@ -25,11 +27,17 @@ Install with `pnpm install --frozen-lockfile`. Choose the command for the change
 | `pnpm test:coverage`   | V8 coverage of the configured source subset               |
 | `pnpm build`           | Production workspace build                                |
 
-`verify` starts with static checks, the dependency audit and the staged secret scan in parallel, then runs typechecks and unit tests. After tests pass, Turbo schedules production and Storybook builds together. Turbo respects build dependencies and can reuse valid task caches. `check` reports formatting issues, and `pnpm format` applies fixes. `verify:affected` runs quick checks, typechecks and tests in that order. `verify:full` runs the maintenance audits in parallel after `verify` passes.
+Before committing, use `pnpm check`. Turbo runs applicable staged Biome and Markdown checks alongside Gitleaks and checks for affected skills, catalogs and agent instructions. Partial commits use the staged versions. An empty index diff prints `Nothing staged`. Use `pnpm check:quick` before staging or `pnpm check:project` for the previous full static and type checks.
+
+The Git hook runs `pnpm precommit`, which calls `pnpm check --prepare`. This mode applies staged lint fixes once, prepares or validates affected generated files, then scans the final staged diff for secrets. Review any generated changes before staging them.
+
+`verify` starts with static checks, the dependency audit and the staged secret scan in parallel, then runs typechecks and unit tests. After tests pass, Turbo schedules production and Storybook builds together. Turbo respects build dependencies and can reuse valid task caches. `verify:affected` runs quick checks, typechecks and tests in that order. `verify:full` runs the maintenance audits in parallel after `verify` passes.
+
+Use `pnpm check --list`, `pnpm verify --list` and `pnpm health --list` to inspect the three [Turbo groups](../turbo.json) without executing them. For periodic maintenance, `pnpm health` runs the configured checks with `--continue=always`. The [health report](../README.md#repository-health) distinguishes advisory findings from incomplete collection. A collection or report-writing failure returns a nonzero exit code.
 
 Parallel checks and builds use Turbo's interactive task view in a terminal and stream logs in non-interactive CI runs. To stream logs locally, run `TURBO_UI=0 pnpm verify`.
 
-`verify` requires Gitleaks on PATH for the staged secret scan. CI scans commit history separately. Generate catalogs explicitly before checking them when their inputs change. For affected runs, inspect the selected tasks and use full checks if local or new files are omitted. Use the [browser testing prerequisites](#browser-environment) for the Studio fixtures.
+`check`, `precommit` and `verify` require Gitleaks on PATH for the staged secret scan. CI scans commit history separately. Generate catalogs explicitly before checking them when their inputs change. For affected runs, inspect the selected tasks and use full checks if local or new files are omitted. Use the [browser testing prerequisites](#browser-environment) for the Studio fixtures.
 
 See [focused runs](#focused-runs) for fixture-backed browser tests.
 

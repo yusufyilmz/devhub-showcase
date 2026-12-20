@@ -1,0 +1,123 @@
+# Markdown in these fields is rendered relative to the repository root.
+project: |-
+  PageForge builds sites, including portfolios. Studio is the signed-in workspace at `/studio`. These instructions apply across the repository. Root `CLAUDE.md` imports them.
+
+ownership: |-
+  Use the [workspace map](.agents/skills/repo-setup/references/workspace.md) to choose an owner. Check the owning manifest, catalog and implementation before changing an interface.
+
+dependencies: |-
+  Use the pins in `.nvmrc` and the root `packageManager`. Align workflow pins with them. Use `catalog:` for external dependencies and `workspace:*` for internal ones. Update manifests, the workspace catalog and lockfile together. Use Biome for lint and formatting.
+
+session: |-
+  1. Run `pwd`, `git rev-parse --show-toplevel` and `git status --short`. Read files before editing, preserve staged and unstaged work, and compare before copying between checkouts. Identify remote-only access and report where checks ran.
+  2. Read [Studio instructions](apps/my-dev-studio/AGENTS.md) before app edits and the relevant [skills](#skill-map). For a known file, go directly to the needed heading, prerequisites and source lines.
+  3. For discovery, start with `pnpm --silent cli:lookup "Button" --package @shared/ui --limit 1 --max-tokens 1000`. Replace the query and omit the package if unknown. Search exact export names, check every plausible owner against source and pass a result ID as the next query for details. See [lookup](.agents/skills/repository-lookup/SKILL.md) for cursors and budgets.
+  4. Keep reads of large catalogs and `DESIGN.md` bounded. For a skill symlink error, run `rg -n --glob SKILL.md "<keyword>" .agents/skills`. Check `git status` again before debugging failing tests, especially when shared UI has local edits.
+
+setup: |-
+  Run `node .agents/skills/repo-setup/scripts/check-workspace.mjs` to check setup. Start the local database if needed, then the app or Storybook. See [development workflow](.agents/skills/repo-setup/references/workflow.md) for fixtures and additional commands.
+
+examples: |-
+  For one test, run `pnpm exec vitest run --project <workspace-name> <file>` from the root. Repeat `--project` for multiple projects. Omitting it can cause a Storybook `groupOrder` conflict. For a single package typecheck, run `pnpm exec tsc --noEmit -p .` inside the package and preserve its exit code. After adding a workspace dependency, run `pnpm install --offline` before typechecking.
+
+constraints: |-
+  - Only stage, commit or publish when requested. Production data changes, migrations, profile publication, role or ownership changes need explicit authorization.
+  - Enforce identity, authorization, RLS and ownership on the server. App adapters supply verified identity, validated configuration, cookies and responses. Preserve owner filters, publication, origin and attempt checks, and revision guards. Private or missing profiles never fall back to another owner.
+  - Keep secrets, private data, CV content, raw prompts and request bodies out of logs and commits. Preserve local environment files. Keep TypeScript, lint, test and security checks enforced. See [security](SECURITY.md).
+  - For persisted fields, cover types, validation, imports, saves and rendering for older documents. Every new site image field must pass through `private.pageforge_section_asset_ids` for publication approval and public image access.
+  - Edit the sources of generated files. For this guide, edit [project rules](.agents/rules.yaml), [project settings](repo-cli.json) or the relevant metadata. Run `pnpm cli:agents` and review the diff. Leave the Turbo and Storybook managed blocks intact.
+
+process: |-
+  Choose the row that matches the task. Follow linked skills in order and open only the relevant references. If no skill matches, use the manifest, catalog and nearest implementation.
+
+  ### Process Skills
+
+  Use installed Superpowers skills at the matching stage through the host's skill mechanism. Start with `using-superpowers`, use `brainstorming` for open behavior or design choices, `test-driven-development` before behavior changes and `verification-before-completion` before completion claims. Use `claude-md-improver` for root instruction audits when available. Check [optional skills](.agents/skills/repo-setup/references/skill-map.md) before relying on them. Repository rules take precedence.
+
+skillRoutes:
+  Find a symbol, guide or design rule: [ repository-lookup ]
+  Decide where a change belongs: [ repo-architecture ]
+  Set up the workspace or fix CI: [ repo-setup ]
+  Scope a product change and check business rules: [ repo-product-direction, repo-business ]
+  Create or resume an implementation plan: [ create-plan ]
+  Implement or debug Studio features and shared packages: [ repo-development ]
+  Build UI and document its states: [ repo-ui, repo-storybook ]
+  Change site sections or PageForge blocks: [ repo-sections ]
+  Plan, review, organize or refine designs and Figma handoffs: [ design-director ]
+  Review an interface in the browser: [ repo-ui ]
+  Write a manual testing checklist: [ manual-feature-guide ]
+  Select checks and prepare a pull request: [ repo-workflow, repo-pr ]
+  Review code, a diff or a pull request: [ repo-review ]
+  Create a skill or shorten its instructions: [ create-skill, compact-skills ]
+  Define a new subagent: [ create-subagent ]
+  Prepare a session handoff: [ compact ]
+
+conventions: |-
+  ### Placement and Public Interfaces
+
+  - Keep Next.js entry points and route-bound Server Actions in `apps/my-dev-studio/src/app`. Pass fetched data, navigation and actions into screens. Group screens, server bindings and tests by domain under `src/features/<domain>`. Use `src/components` and `src/lib` across app features. Cache server-confirmed display fields with `useUserStorageSync` from `@shared/runtime/user`.
+  - Keep packages independent of apps. Import declared subpaths with at most two segments after the package name, such as `@shared/lib/services/profile`. Avoid forwarding modules, sibling source imports and deep aliases. Move exports, dependencies and callers together.
+  - `lib` owns domain services and repositories, internal database clients in `src/db` and Redis in `src/cache`. Group tests by domain. Keep schemas and document models in `types` independently of config. Import `Database` and `Json` from `@shared/types/supabase`. Generic helpers belong in `utils`. Use `@shared/lib/services/calendar` with Studio calendar service bindings.
+  - Keep shared hooks, contexts, stores and state providers together in `packages/runtime/src/<domain>`. Import them from `@shared/runtime/<domain>`. Keep portable visual components and their presentation contracts in `packages/ui/src`.
+  - Keep `@shared/ui` and `@shared/dev-tools` free of workspace dependencies. Hosts supply routes, translations, storage and data. Keep commands under `tools/dev-tools`. Each standalone check has a Commander entry in `checks/<name>/cli.ts`. Configure command groups in `turbo.json` and project settings in `repo-cli.json`. See [package integration](docs/reference/shared-packages.md) and [CLI tools](tools/dev-tools/README.md).
+  - Consult the owning catalog before changing exports. Edit package guidance in `catalog.guide.md`, the manifest and source exports as needed. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
+
+  ### MyDevStudio Page Domains
+
+  Read [product direction](.agents/skills/repo-product-direction/SKILL.md) for Studio and PageForge tickets or user-facing pages. Use Notion tickets and V12 screens for scope, content and flow. Keep existing URLs. Use the same names in Figma, React, architecture and docs.
+
+  | Category | Directory | Page, layout and navigation | Purpose |
+  | --- | --- | --- | --- |
+  | Platform Pages | `platform` | `PlatformPage`, `PlatformLayout`, `PlatformNavigation` | Product pages, pricing, examples, templates, docs, legal and authentication. Some require sign-in. |
+  | Studio Pages | `studio` | `StudioPage`, `StudioLayout`, `StudioNavigation` | Signed-in site management, builders, Calendar, Assistant and account settings, including `/[username]/edit`. |
+  | Site Pages | `site` | `SitePage`, `SiteLayout`, `SiteNavigation` | User-created portfolios, shops, blogs and CVs. Sites may be public, private, password-protected or unpublished. |
+
+  Keep App and Workspace within Studio. Use one root `PageShell` for providers and compose each domain's header, navigation and footer in its layout. Keep shared components independent of these domains. Never call `notFound()` in `apps/my-dev-studio/src/app/layout.tsx`. Return `null` from the layout lookup and let the route page call it. Next 16 tags this error as `NEXT_HTTP_ERROR_FALLBACK;404`.
+
+  ### Shared UI and PageForge
+
+  - Search the [component catalog](packages/ui/CATALOG.md#component-index) and confirm [public exports](packages/ui/package.json). Use subpaths such as `@shared/ui/button` and `@shared/ui/card`. Read the [variant guide](DESIGN.md#card) for cards. Preserve legacy consumers until their screens migrate.
+  - Extend existing styled compositions with [semantic tokens](packages/ui/src/styles/tokens/index.css). Compare light, dark and one alternate theme with the [live site](https://mydevstudio.vercel.app/). Use `gap-x-(--spacing-lg)` because `gap-x-lg` and `gap-y-sm` are absent from `spacing-utilities.css`. Storybook's `next/image` stand-in needs `absolute inset-0 size-full` for `fill`. Use generic glyphs with brand names in Lucide 1.x.
+  - Put reusable sections, chat presentation and portable controls in UI. Keep homepage sections, preview data and styles in `apps/my-dev-studio/src/features/platform/home`. Assistant workflows and PDF rendering belong in `assistant`. Keep routes, credentials and data access with their owners.
+  - Build shared primitives in [UI sections](packages/ui/src/sections). Each `*Section.tsx` renders its view directly. Keep PageForge components in [the editor](packages/pageforge/src/editor). Align the [schema](packages/types/src/page/pageforge/schema.ts), SQL `site_sections_document_check`, `save_site_page` variant checks and [renderer](packages/pageforge/src/editor/original/page-composition). Starters use `starter-kit.ts` from `packages/pageforge/src/templates/block-templates.ts`.
+  - Check `isPlaceholderUsername()` before linking public profiles with a default `cv-<uuid>` username. Match homepage and README claims to the [feature inventory](docs/features.md), including setup requirements. Keep both `packages/i18n/src/messages/{en,tr}/home.ts` FAQs aligned with visible feature cards.
+
+  ### Environment and Database
+
+  Studio binds `@shared/env` in `apps/my-dev-studio/src/lib/env.ts`. Update the owning schema and environment example together. Studio uses `packages/env/src/index.ts`. Expose public keys through `experimental__runtimeEnv` and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
+
+  Each app owns Supabase configuration and migrations in its `supabase/` directory. Add migrations under `supabase/migrations` and run the [app-specific local helpers](README.md#local-database-commands) from the root. Hosted changes need explicit approval.
+
+  ### Editing and Agent Files
+
+  Edit canonical files in `.agents/{skills,agents,hooks,plans}`. Claude directories are symlinks. Only Claude Code runs hooks from `.claude/settings.json`. Preview links with `pnpm cli:skills symlink --dry-run`. See the [agent guide](.agents/README.md).
+
+  Re-read files after `pnpm exec biome check --write <paths>`. On macOS use `sed -i ''` for in-place edits. Prefer an editor or a short Python script for multiline changes. Use `pathlib` when Python subprocesses cannot find `rg`.
+
+gates: |-
+  | Change | Targeted checks |
+  | --- | --- |
+  | Markdown or agent instructions | `pnpm check:docs` and `pnpm check:links`. Add `pnpm check:skills` for skills. |
+  | TypeScript or shared UI | Run affected Vitest tests and typechecks. Exercise relevant UI stories. |
+  | Next.js routes, actions or config | Run route or action tests, typecheck and build the affected app. |
+  | Database, RLS or migrations | Review authorization and ownership explicitly and record evidence. |
+  | Navigation, publication or UI flows | Run relevant fixture-backed Playwright tests. |
+  | Exports or package boundaries | Run `pnpm check:exports`, `pnpm check:architecture` and affected typechecks. |
+  | Tooling, Turbo or CI | Run relevant checks and affected builds. Inspect workflow changes. |
+
+testing: |-
+  ### Testing
+
+  Colocate same-basename tests and stories with source, including `route.test.ts`. Put cases and lifecycle hooks inside `describe` and helpers at module scope. Start DOM view tests with `// @vitest-environment jsdom`. For browser tests run `pnpm exec playwright install chromium`, `pnpm --filter my-dev-studio build:e2e` and `pnpm test:e2e`. Use fictional fixtures. Report local, hosted and provider verification separately.
+
+  ### Required Manual Feature Documentation
+
+  Update the feature checklist and contents entry in the [Studio guide](docs/testing/manual-testing.md#contents) for every new or changed feature in the same PR. For Notion roadmap tasks also update **How to test**. Record prerequisites, clickable URLs, routes, actions and expected and actual results. Mark unexecuted steps **Not run**. Follow the [manual review contract](.agents/skills/repo-setup/references/manual-feature-review.md).
+
+pullRequests: |-
+  Review the diff for scope and secrets. Update docs for changed commands, boundaries or behavior. During implementation run `pnpm check:quick` and focused tests. After a task run `pnpm verify:affected` and affected builds for UI, routes or runtime configuration. Confirm the affected selection includes local changes and new workspaces. Run full checks if uncertain.
+
+  Before a PR run `pnpm verify` for static checks, vulnerability audit, staged secret scan, tests and production and Storybook builds. Use `pnpm verify:full` for maintenance checks. Start verification from the first step. Turbo may reuse valid caches. Report actual results, skipped checks and blockers. See [Verify](.github/workflows/ci.yml), [PR quality](.github/workflows/quality-pr.yml) and [browser CI](.github/workflows/e2e.yml).
+
+reading: |-
+  Use the [workflow index](docs/README.md#current-studio-workflows) to locate a manual checklist and the [design system](DESIGN.md) for visual decisions. For package moves, read [placement rules](docs/conventions.md#where-code-goes) and [boundaries](docs/architecture.md#enforced-workspace-boundaries).

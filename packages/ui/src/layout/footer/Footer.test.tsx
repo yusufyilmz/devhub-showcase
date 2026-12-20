@@ -68,6 +68,7 @@ describe("Footer", () => {
   it("uses saved portfolio content, section links and public contact links", () => {
     render(
       <Footer
+        createHref="/register"
         explore={[{ href: "#work", label: "Work" }]}
         profile={{
           ...owner,
@@ -100,7 +101,7 @@ describe("Footer", () => {
     expect(navigation.queryByRole("link", { name: "Unsafe link" })).toBeNull();
     expect(navigation.getAllByRole("link")).toHaveLength(4);
     expect(screen.getByRole("link", { name: "Create your CV" }).getAttribute("href")).toBe(
-      "/login",
+      "/register",
     );
   });
 
@@ -112,15 +113,17 @@ describe("Footer", () => {
           { links: [], title: "Empty" },
           { links: [{ href: "/plans", label: "Plans" }], title: "Studio" },
         ]}
+        labels={{ footer: "Özenle hazırlandı. Sürekli gelişiyor." }}
         navigationLabel="Useful links"
         platform={
           <FooterPlatform
+            actionHref="/register"
             actionLabel="Siteni oluştur"
             description="MyDevStudio ile kendi siteni oluştur."
             homeHref="/tr"
           />
         }
-        profile={{ ...owner, portfolioLanguage: "tr" }}
+        profile={owner}
       />,
     );
 
@@ -132,10 +135,10 @@ describe("Footer", () => {
     expect(screen.getByText("Özenle hazırlandı. Sürekli gelişiyor.")).toBeTruthy();
     expect(screen.getByRole("link", { name: "MyDevStudio" }).getAttribute("href")).toBe("/tr");
     expect(screen.getByRole("link", { name: "Siteni oluştur" }).getAttribute("href")).toBe(
-      "/login",
+      "/register",
     );
     expect(
-      screen.getAllByRole("link").filter((link) => link.getAttribute("href") === "/login"),
+      screen.getAllByRole("link").filter((link) => link.getAttribute("href") === "/register"),
     ).toHaveLength(1);
   });
 

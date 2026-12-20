@@ -6,7 +6,7 @@ import { SitePageShell } from "./SitePageShell";
 
 const pathname = vi.hoisted(() => vi.fn<() => string>());
 vi.mock("next/navigation", () => ({ usePathname: pathname }));
-vi.mock("@shared/ui/page-shell", () => ({
+vi.mock("./page-shell", () => ({
   PageShell: ({ defaultMode }: { defaultMode: string }) => <span>{defaultMode}</span>,
 }));
 

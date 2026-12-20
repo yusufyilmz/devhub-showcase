@@ -183,10 +183,12 @@ export const homeEn = {
     websiteExamples: "Website examples",
   },
   homeHeader: {
+    menu: "Open navigation",
     myStudio: "My studio",
     navExamples: "Examples",
     navFeatures: "Why MyDevStudio",
     navHowItWorks: "How it works",
+    navigation: "Main navigation",
     navPlans: "Plans",
     navQuestions: "Questions",
     signIn: "Sign in",
@@ -478,6 +480,14 @@ export const homeEn = {
     description:
       "Choose from {count} section types. Mix galleries, timelines, services, FAQs, video and more. Reorder them, choose their layout or add a section of your own.",
     eyebrow: "BUILD IT YOUR WAY",
+    picker: {
+      empty: "No examples match your search.",
+      filter: "Filter live section examples",
+      note: "Fictional content. These are the same section renderers used in portfolios.",
+      previewLabel: "{title} section example",
+      previewTitle: "LIVE SECTION PREVIEW",
+      results: "Section examples",
+    },
     sectionTypes: "section types",
     sectionTypesNote: "A place for every part of your story.",
     sectionTypesSteps: "SELECT · ARRANGE · MAKE IT YOURS",

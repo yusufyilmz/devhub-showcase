@@ -3,7 +3,7 @@
 file=$(jq -r '.tool_input.file_path // empty')
 case "$file" in
   */CATALOG.md)
-    reason="CATALOG.md files are generated. Edit the package's catalog.template.md or its package.json/source exports, then run pnpm generate:catalogs." ;;
+    reason="CATALOG.md files are generated. Edit the package's catalog.guide.md or its package.json/source exports, then run pnpm generate:catalogs." ;;
   */.next/*)
     reason="Generated Next.js files must not be hand-edited." ;;
   *) exit 0 ;;

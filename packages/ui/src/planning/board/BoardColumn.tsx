@@ -2,12 +2,11 @@ import type { ReactNode } from "react";
 
 import { ArrowDown, Plus } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Badge } from "../../feedback/badge";
 import { Tag, type TagProps } from "../../feedback/tag";
 import { Separator } from "../../layout/separator";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { BoardComposer } from "./BoardControls";
 

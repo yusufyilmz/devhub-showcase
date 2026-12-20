@@ -5,10 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-const tokens = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  "../../../../theme/src/tokens/color",
-);
+const tokens = resolve(dirname(fileURLToPath(import.meta.url)), "color");
 const rules = ["primitives.css", "platform.css", "palettes.css", "themes.css"].flatMap((file) => {
   const css = readFileSync(resolve(tokens, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector = "", body = ""]) => ({

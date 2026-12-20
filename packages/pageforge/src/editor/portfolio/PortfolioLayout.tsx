@@ -1,12 +1,12 @@
-import { getNameInitials } from "@shared/config";
 import { getPortfolioCopy, type PortfolioProfile, selectPortfolioContent } from "@shared/types";
+import { getNameInitials } from "@shared/types/portfolio";
 import { Button } from "@shared/ui/button";
 import { SkipLink } from "@shared/ui/skip-link";
-import { ThemeToggle } from "@shared/ui/theme-toggle";
 
 import { HeroSurface } from "./chrome/hero/hero-surface";
 import { PortfolioFooter, PortfolioFooterPlatform } from "./chrome/PortfolioFooter";
 import { PortfolioHeader } from "./chrome/PortfolioHeader";
+import { PortfolioThemeToggle } from "./chrome/PortfolioThemeToggle";
 import { portfolioRenderers } from "./portfolio-renderers";
 import {
   type ArrangePortfolioSections,
@@ -49,7 +49,9 @@ export function PortfolioLayout({
     >
       <SkipLink href="#main-content">{text.skip}</SkipLink>
       <PortfolioHeader
-        actions={<ThemeToggle labels={{ dark: text.switchDark, light: text.switchLight }} />}
+        actions={
+          <PortfolioThemeToggle labels={{ dark: text.switchDark, light: text.switchLight }} />
+        }
         brand={
           <a
             className="folio-name mr-auto inline-flex max-[600px]:max-w-[calc(100%-60px)] items-center gap-[0.65rem] text-base font-bold no-underline"

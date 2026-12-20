@@ -55,7 +55,7 @@ jobs:
 
       - name: Detect changed applications
         id: apps
-        run: node tools/cli/ci/changes.ts
+        run: node tools/dev-tools/ci/changes.ts
 
   # ----------------------------------------
   # Code quality, security and build

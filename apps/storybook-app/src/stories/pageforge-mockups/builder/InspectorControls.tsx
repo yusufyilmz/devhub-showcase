@@ -2,7 +2,7 @@ import styles from "./inspector.module.css";
 
 import type { ReactNode } from "react";
 
-import type { AppearanceValues } from "@shared/config/theme";
+import type { AppearanceValues } from "@shared/types/appearance";
 import type { PageForgeSectionTheme } from "@shared/types/page";
 import { updateAppearance } from "@shared/ui/appearance";
 import { LayoutPicker } from "@shared/ui/layout-picker";

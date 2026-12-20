@@ -1,8 +1,8 @@
-<!-- Generated from tools/cli/catalog/templates/package.md.hbs, package.json, the pnpm-workspace.yaml catalog, and declared public exports. Run pnpm generate:catalogs. -->
+<!-- Generated from the catalog template, package manifest and declared public exports. Edit the sources and regenerate this catalog. -->
 
 # Trello catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent lookup catalog "board" --package @shared/trello --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup symbol '<ExportName>' --package @shared/trello`. Follow `hasMore` with `--cursor`; use `--max-tokens` to control output size. Excerpts support discovery; read required instructions and source contracts. See the [AI quick start](../../.agents/README.md) and [full CLI usage](../../tools/cli/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent cli:lookup "board" --package @shared/trello --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent cli:lookup '<ExportName>' --package @shared/trello`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 Trello board UI and client services for `@shared/trello`. The package root exports services, hooks, stores, constants, and types. Board screens live under `src/components` and are not all re-exported from the root.
 
@@ -53,18 +53,16 @@ Symbol names are read statically from TypeScript declarations without executing 
 | `@shared/config`            | `workspace:*`    | dependencies    |
 | `@shared/env`               | `workspace:*`    | dependencies    |
 | `@shared/runtime`           | `workspace:*`    | dependencies    |
-| `@shared/theme`             | `workspace:*`    | dependencies    |
 | `@shared/ui`                | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `uuid`                      | `14.0.3`         | dependencies    |
 | `zustand`                   | `5.1.0`          | dependencies    |
-| `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
-| `@storybook/react-vite`     | `^11.0.5`        | devDependencies |
+| `@storybook/react-vite`     | `^11.0.7`        | devDependencies |
 | `@testing-library/react`    | `16.3.3`         | devDependencies |
 | `@types/node`               | `26.6.12`        | devDependencies |
 | `@types/react`              | `19.3.3`         | devDependencies |
-| `storybook`                 | `^11.0.5`        | devDependencies |
+| `storybook`                 | `^11.0.7`        | devDependencies |
 | `typescript`                | `7.0.2`          | devDependencies |
 | `vitest`                    | `5.1.2`          | devDependencies |

@@ -37,7 +37,6 @@
     "@shared/notifications": "workspace:*",
     "@shared/pageforge": "workspace:*",
     "@shared/runtime": "workspace:*",
-    "@shared/theme": "workspace:*",
     "@shared/trello": "workspace:*",
     "@shared/types": "workspace:*",
     "@shared/ui": "workspace:*",
@@ -53,7 +52,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "catalog:",
     "@playwright/test": "catalog:",
-    "@shared/test-fixtures": "workspace:*",
+    "@shared/test": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/postcss": "catalog:",

@@ -5,9 +5,9 @@ import { authorableSectionTypes } from "@shared/types";
 test("homepage showcases working section previews, templates and CV import", async ({ page }) => {
   await page.goto("/");
   const examples = page.getByRole("group", { name: "Section examples" });
-  await examples.getByRole("button", { exact: true, name: "Timeline" }).click();
+  await examples.getByRole("button", { exact: true, name: "Timeline Show the journey" }).click();
   await expect(page.getByRole("heading", { exact: true, name: "Show the journey" })).toBeVisible();
-  await examples.getByRole("button", { exact: true, name: "FAQ" }).click();
+  await examples.getByRole("button", { exact: true, name: "FAQ A little more context" }).click();
   await page.getByText("How do we start working together?", { exact: true }).click();
   await expect(
     page.getByText("Start with a conversation about your goals and ideas.", { exact: true }),
@@ -17,11 +17,16 @@ test("homepage showcases working section previews, templates and CV import", asy
   await expect(examples.locator("[data-preview-kind]")).toHaveCount(total);
   expect(
     await examples
-      .locator(".home-library-scroll")
+      .locator(".library-picker-scroll")
       .evaluate((list) => list.scrollHeight > list.clientHeight),
   ).toBe(true);
   await page.getByRole("searchbox", { name: "Filter live section examples" }).fill("Languages");
-  await examples.getByRole("button", { exact: true, name: "Languages" }).click();
+  await examples
+    .getByRole("button", {
+      exact: true,
+      name: "Languages List the languages you speak and your proficiency.",
+    })
+    .click();
   await expect(page.getByRole("region", { name: "Languages section example" })).toContainText(
     "Spanish",
   );

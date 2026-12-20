@@ -2,6 +2,8 @@
 
 The [Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041) is the scope for these checks. Use [the extractor](figma-design-library.mjs) to read the current masters before editing a category. It outputs JavaScript for the connected Figma Plugin API. Node alone has no access to the open file.
 
+For a read-only duplicate review, run `node packages/ui/tools/audit-duplicate-components.cjs` to print the [audit script](audit-duplicate-components.cjs) for the connected Figma file. Compare the returned candidates with their actual roles and consumers using the [Figma workflow](../../../.agents/skills/design-director/workflows/figma.md) before proposing a merge.
+
 ## Run a category check
 
 From the repository root, choose the output you need.
@@ -40,7 +42,7 @@ For aliases, use `v.resolveForConsumer(node)` on the actual consuming layer in t
 
 ## Handoff and comparison
 
-Run the following checks before the code handoff in the [design workflow](../../../.agents/skills/mydevstudio-design-director/workflows/ten-step-figma-workflow.md). Use the [migration register](../../../docs/designs/ui-migration-register.csv) for identity and status.
+Run the following checks before the code handoff in the [design-to-code parity workflow](../../../.agents/skills/design-director/references/parity.md). Use the [migration register](../docs/figma/ui-migration-register.csv) for identity and status.
 
 ```sh
 node --test packages/ui/tools/figma-design-library.test.mjs
@@ -71,7 +73,7 @@ Keep only tested values in the [comparison script](compare-design-library.mjs). 
 
 ## Refresh the effects audit for this page
 
-Run `pnpm check:ui-effects --figma-script --design-library` and pass the emitted JavaScript to `use_figma`. The page filter intersects mapped node IDs with component sets and masters on `1174:1041`. The result includes every scoped target, even one without effects. For those IDs only, replace the entries in the [effects snapshot](../../../tools/cli/checks/ui-effects/figma-snapshot.json) with returned flags, removing a stale entry if a target is present without flags. Preserve other pages and the original baseline date. Update `designLibraryReadOn`. Stop on missing nodes or truncated output and narrow the read before changing the snapshot.
+Run `pnpm check:ui-effects --figma-script --design-library` and pass the emitted JavaScript to `use_figma`. The page filter intersects mapped node IDs with component sets and masters on `1174:1041`. The result includes every scoped target, even one without effects. For those IDs only, replace the entries in the [effects snapshot](../../../tools/dev-tools/checks/ui-effects/figma-snapshot.json) with returned flags, removing a stale entry if a target is present without flags. Preserve other pages and the original baseline date. Update `designLibraryReadOn`. Stop on missing nodes or truncated output and narrow the read before changing the snapshot.
 
 The December 12 read returned 156 targets, 95 with flags. The repeated scoped export matched all 156. Run `pnpm check:ui-effects` to see the repository-wide findings. It uses class-name matching and can flag nested artwork, wrapper components or delegated styles. Verify the actual layer and its owner before changing any style or exception.
 

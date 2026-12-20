@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { NotificationViewport } from "./NotificationViewport";
 import { Toast } from "./Toast";
 import {
   LoadingComparison,
@@ -149,6 +150,20 @@ export const AllVariants: Story = {
           />,
         ],
       ]}
+    />
+  ),
+};
+
+export const ControlledNotification: Story = {
+  args: { onClose: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Dismiss" }));
+    await expect(args.onClose).toHaveBeenCalledOnce();
+  },
+  render: ({ onClose }) => (
+    <NotificationViewport
+      notification={{ message: "Changes saved", open: true, severity: "success" }}
+      onDismiss={() => onClose?.()}
     />
   ),
 };

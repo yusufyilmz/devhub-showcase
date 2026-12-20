@@ -2,11 +2,10 @@ import type { ReactNode } from "react";
 
 import { ChevronRight } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Badge } from "../../feedback/badge";
 import { Checkbox } from "../../forms/checkbox";
+import { cn } from "../../styles/cn";
 
 export type SchedulingActivityRowLayout = "wide" | "compact";
 export type SchedulingActivityRowState = "pending" | "completed";

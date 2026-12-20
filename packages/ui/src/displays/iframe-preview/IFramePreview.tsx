@@ -4,12 +4,11 @@ import { type CSSProperties, type ReactNode, useCallback, useId, useState } from
 
 import { CircleAlert, ExternalLink } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { buttonVariants } from "../../actions/button";
 import { Spinner } from "../../feedback/spinner";
 import { Label } from "../../forms/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../forms/select";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type IFramePreviewProps = {
