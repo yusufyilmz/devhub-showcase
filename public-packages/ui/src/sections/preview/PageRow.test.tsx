@@ -90,6 +90,26 @@ describe("Row media", () => {
     expect(screen.getAllByRole("button")).toHaveLength(1);
     expect(container.querySelector("video")).toBeNull();
   });
+  it("anchors the editor resize control to the split grid inside the motion layer", () => {
+    render(
+      <PageRow
+        backgroundMotion={backgroundMotion}
+        backgroundUrl="/poster"
+        leftPercent={35}
+        slots={[...slots, <div key="events">Dates</div>]}
+        tools={
+          <button data-resize="columns" type="button">
+            Resize columns
+          </button>
+        }
+      />,
+    );
+    const grid = screen.getByRole("button", { name: "Resize columns" }).parentElement;
+    expect(grid?.hasAttribute("data-row-content")).toBe(true);
+    expect(grid?.classList.contains("relative")).toBe(true);
+    expect(grid?.style.getPropertyValue("--columns")).toContain("35");
+  });
+
   it("never exposes playback without a poster", () => {
     render(<PageRow backgroundMotion={backgroundMotion} slots={slots} />);
     expect(screen.getByRole("link")).toBeTruthy();

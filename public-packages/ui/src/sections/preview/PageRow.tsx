@@ -169,7 +169,7 @@ export function PageRow(props: PageRowProps) {
               still={backgroundUrl}
             />
             <div
-              className={cn("row-start-2", width !== "bleed" && shellWidth, grid)}
+              className={cn("relative row-start-2", width !== "bleed" && shellWidth, grid)}
               data-row-content=""
               style={columns}
             >

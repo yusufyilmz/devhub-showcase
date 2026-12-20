@@ -49,7 +49,13 @@ In [Page Builder](../packages/pageforge/README.md#arrange-sections-in-page-build
 
 For a [full-width hero](../packages/pageforge/README.md#build-a-full-width-hero), the row controls the background and minimum height. Each section has its own content width and padding. Owners can use the page title or the first eligible section heading and choose a standard or compact site header for that page.
 
-**Save design** updates the private draft. Visitors continue to see the last published version. See the [desktop and phone checks](testing/manual-testing.md#pageforge-grouped-layout) for preview and release coverage.
+**Save design** updates the private draft. A page starts private, even when it appears in the navigation. Set page access and review the release before publishing. Until then, visitors see the last published version. With an interrupted edit, the same browser tab can offer recovery for up to 24 hours. Review the saved version before applying recovered changes.
+
+Owners can reuse private presets, copy selected sections from templates and compare four site themes. Canvas zoom and preview device choices do not affect the saved design. An AI layout suggestion needs a configured provider and an eligible account. Applying the reviewed proposal changes the editor draft and supports Undo.
+
+For motion backgrounds, the server needs FFmpeg with libx264 and PNG support and ffprobe on its path. A short H.264 MP4 or animated GIF becomes a muted clip and a poster. The owner approves or revokes the pair together. Without these tools the upload reports that conversion is unavailable. Still images continue to work.
+
+Apply the site migrations in timestamp order before enabling the updated builder. See the [site and page workflow](testing/manual-testing.md#pageforge-site-page-builder) and the [desktop and phone checks](testing/manual-testing.md#pageforge-grouped-layout).
 
 ## Job Hunter and LinkedIn alerts
 

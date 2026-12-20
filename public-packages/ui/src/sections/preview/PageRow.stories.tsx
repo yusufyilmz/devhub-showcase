@@ -85,3 +85,18 @@ export const VideoWithReadingColumn: Story = {
     width: "reading",
   },
 };
+
+export const VideoWithSplitColumns: Story = {
+  args: {
+    ...VideoWithReadingColumn.args,
+    leftPercent: 35,
+    slots: [intro, details],
+    tools: (
+      <span
+        aria-hidden
+        className="absolute inset-y-0 right-0 col-start-1 col-end-2 hidden w-1 bg-primary @min-[48rem]:block"
+      />
+    ),
+    width: "contained",
+  },
+};
