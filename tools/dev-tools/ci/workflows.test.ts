@@ -41,7 +41,7 @@ describe("GitHub workflows", () => {
     for (const [id, run] of [
       ["health", "pnpm check:health --pr"],
       ["audit", "pnpm quality:audit --pr"],
-    ]) {
+    ] as const) {
       expect(jobs.checks.steps).toContainEqual(
         expect.objectContaining({ "continue-on-error": true, id, run }),
       );

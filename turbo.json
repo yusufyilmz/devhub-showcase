@@ -261,7 +261,7 @@
     "depcheck": {
       "cache": false,
       "description": "Find missing and unused dependencies in one workspace.",
-      "outputLogs": "errors-only"
+      "outputLogs": "new-only"
     },
     "dev": {
       "cache": false,
@@ -282,13 +282,13 @@
     "lint": {
       "description": "Lint a package.",
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.json"],
-      "outputLogs": "errors-only",
+      "outputLogs": "new-only",
       "outputs": []
     },
     "lint:check": {
       "description": "Lint a package without applying fixes.",
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.json"],
-      "outputLogs": "errors-only",
+      "outputLogs": "new-only",
       "outputs": []
     },
     "lint:fix": {
@@ -332,7 +332,7 @@
         ".env",
         ".env.*"
       ],
-      "outputLogs": "errors-only",
+      "outputLogs": "new-only",
       "outputs": []
     },
     "transit": {
@@ -343,7 +343,7 @@
       "dependsOn": ["^typecheck"],
       "description": "Typecheck a package without emitting files.",
       "inputs": ["$TURBO_DEFAULT$", "!**/*.md", "!**/*.mdx"],
-      "outputLogs": "errors-only",
+      "outputLogs": "new-only",
       "outputs": []
     }
   }

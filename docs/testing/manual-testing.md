@@ -4816,7 +4816,7 @@ Start Storybook with `pnpm storybook`. These stories use local fixtures and requ
 | 4 | [Theme and narrow fields](http://localhost:6006/?path=/story/ui-forms-settings-row--narrow-with-long-copy), [Localized Select](http://localhost:6006/?path=/story/ui-forms-select--narrow-localized) | Change themes and narrow the viewport. Switch tabs and toggle the enabled controls. Open the localized Select and change the native language selection. | Labels and errors wrap. The long filename and Select value fit their fields, and the long menu option remains readable. Disabled controls stay inactive. | Not run |
 | 5 | [Login background](http://localhost:6006/?path=/story/ui-forms-site-login-login-panel--background-motion) | Compare Static and Float. Enable reduced motion, then focus Email and Password. | Both show Orbs, and Float moves only the artwork. Reduced motion keeps the artwork still and the form stays usable. | Not run |
 
-Automated evidence. The focused Storybook build passed. Vitest passed 100 tests across the UI v2 forms and motion helpers, the foundation CSS, and the shared login panel.
+Automated evidence. The focused Storybook build passed. Vitest passed 100 tests across the UI forms and motion helpers, the foundation CSS, and the shared login panel.
 
 Return to the [manual testing index](#index).
 

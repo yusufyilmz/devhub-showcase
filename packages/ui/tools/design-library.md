@@ -21,7 +21,7 @@ node packages/ui/tools/figma-design-library.mjs "Display & Media" 950:18612 950:
 
 1. Pass the emitted script to Figma's `use_figma` on file `KAr3jKpPrQdfRX4tJ2lR1O`. The default and current migration scope is page `1174:1041`. The optional `--page` flag takes a stable page ID. A missing target fails explicitly. Omit the category to inventory all masters, including icons. Run `--full` by category because a single detailed request for the entire page can time out. For large batches, filter the result inside the script before returning it to the client. A full page of raw layer data can exceed response limits. Narrow the category to a family or variant for unfiltered details.
 2. Use `get_interaction_context` in detail mode for the corresponding board and any linked reference. Check the truncation flag. Inspect destination masters for actual changes to scale, position, color and effects. The starting frame alone can omit every hover style.
-3. Match tokens and layout to existing UI v2 primitives. Compare the browser's computed values against each relevant layer in the matching mode. Verify focus, hover, press, disabled, loading and reduced motion where applicable. Keep user events, consent and keyboard behavior intact.
+3. Match tokens and layout to existing ui primitives. Compare the browser's computed values against each relevant layer in the matching mode. Verify focus, hover, press, disabled, loading and reduced motion where applicable. Keep user events, consent and keyboard behavior intact.
 4. Keep focused stories and add one `AllVariants` export per component story group. Run the relevant Storybook interaction tests and verify the resulting index.
 
 ## Look up one variable or frame

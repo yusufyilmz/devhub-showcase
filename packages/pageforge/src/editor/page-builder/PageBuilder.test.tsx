@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { type PageForgePageDraft, pageForgePageDraftSchema } from "@shared/types/page";
@@ -147,7 +147,8 @@ describe("Page Builder section handoff", () => {
     expect(canLeave()).toBe(false);
     click("Save design");
     await screen.findByText("All changes saved");
-    expect(canLeave()).toBe(true);
+    // React can paint the save message before the effect removes the unload warning.
+    await waitFor(() => expect(canLeave()).toBe(true));
   });
 
   it("saves the same page after manual and reviewed edits and records a single page undo", async () => {

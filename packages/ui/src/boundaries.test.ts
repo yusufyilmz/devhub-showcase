@@ -16,7 +16,7 @@ async function sources() {
   return names.filter((name) => /\.(tsx?|css)$/.test(name));
 }
 
-describe("UI v2 package boundaries", () => {
+describe("UI package boundaries", () => {
   it("imports no other workspace or app code", async () => {
     const violations: string[] = [];
     for (const name of await sources()) {

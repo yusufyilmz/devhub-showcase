@@ -2,17 +2,17 @@
   {
     "component": "navigation/language-switch",
     "effect": "shadow-md",
-    "reason": "UI v2 is a segmented ToggleGroup with its own transition; it has no floating list to lift or blur."
+    "reason": "UI is a segmented ToggleGroup with its own transition; it has no floating list to lift or blur."
   },
   {
     "component": "navigation/language-switch",
     "effect": "blur",
-    "reason": "UI v2 is a segmented ToggleGroup with its own transition; it has no floating list to lift or blur."
+    "reason": "UI is a segmented ToggleGroup with its own transition; it has no floating list to lift or blur."
   },
   {
     "component": "navigation/language-switch",
     "effect": "shadow",
-    "reason": "UI v2 is a segmented ToggleGroup with its own transition; it has no floating list to lift or blur."
+    "reason": "UI is a segmented ToggleGroup with its own transition; it has no floating list to lift or blur."
   },
   {
     "component": "navigation/language-switch",
@@ -62,12 +62,12 @@
   {
     "component": "navigation/profile-menu",
     "effect": "ring",
-    "reason": "The live ring is on the trigger, which UI v2 takes from the caller."
+    "reason": "The live ring is on the trigger, which UI takes from the caller."
   },
   {
-    "component": "navigation/quick-links",
+    "component": "navigation/qUIck-links",
     "effect": "motion",
-    "reason": "QuickLinkItem carries the hover transition."
+    "reason": "QUIckLinkItem carries the hover transition."
   },
   {
     "component": "effects/navigator",
@@ -97,17 +97,17 @@
   {
     "component": "feedback/badge",
     "effect": "motion",
-    "reason": "UI v2 Badge is not interactive; the live transition and focus ring serve badges used as links."
+    "reason": "UI Badge is not interactive; the live transition and focus ring serve badges used as links."
   },
   {
     "component": "feedback/badge",
     "effect": "ring",
-    "reason": "UI v2 Badge is not interactive; the live transition and focus ring serve badges used as links."
+    "reason": "UI Badge is not interactive; the live transition and focus ring serve badges used as links."
   },
   {
     "component": "feedback/badge",
     "effect": "shadow",
-    "reason": "UI v2 Badge is not interactive; the live transition and focus ring serve badges used as links."
+    "reason": "UI Badge is not interactive; the live transition and focus ring serve badges used as links."
   },
   {
     "component": "overlays/accordion",
@@ -127,7 +127,7 @@
   {
     "component": "feedback/avatar",
     "effect": "ring",
-    "reason": "The live ring separates grouped avatars, which UI v2 does not have; the status dot uses a background border."
+    "reason": "The live ring separates grouped avatars, which UI does not have; the status dot uses a background border."
   },
   {
     "component": "chat/assistant-feedback",
@@ -212,7 +212,7 @@
   {
     "component": "cards/card:Card.spotlight",
     "effect": "shader",
-    "reason": "The React equivalent is the radial-gradient and backdrop-blur spotlight with pointer tracking; the Figma shader remains its own implementation."
+    "reason": "The React eqUIvalent is the radial-gradient and backdrop-blur spotlight with pointer tracking; the Figma shader remains its own implementation."
   },
   {
     "component": "collections/masonry",
@@ -227,7 +227,7 @@
   {
     "component": "displays/video-player",
     "effect": "shadow-sm",
-    "reason": "The Studio elevation guide explicitly overrides the smaller player in 2572:3245. VideoPlayer.test.tsx checks one shadow-lg on the visible media and no outer elevation."
+    "reason": "The Studio elevation gUIde explicitly overrides the smaller player in 2572:3245. VideoPlayer.test.tsx checks one shadow-lg on the visible media and no outer elevation."
   },
   {
     "component": "chat/chat-bubble",
@@ -252,7 +252,7 @@
   {
     "component": "forms/calendar:DatePicker",
     "effect": "shadow-sm",
-    "reason": "The elevation guide overrides 240:4173 with shadow-lg on the calendar surface. DatePicker.test.tsx covers it."
+    "reason": "The elevation gUIde overrides 240:4173 with shadow-lg on the calendar surface. DatePicker.test.tsx covers it."
   },
   {
     "component": "forms/input",
@@ -267,7 +267,7 @@
   {
     "component": "navigation/language-selector",
     "effect": "shadow-md",
-    "reason": "The elevation guide raises the floating locale menu in 709:5297 to xl. LanguageSelector.stories.tsx checks the open menu."
+    "reason": "The elevation gUIde raises the floating locale menu in 709:5297 to xl. LanguageSelector.stories.tsx checks the open menu."
   },
   {
     "component": "navigation/navigation-menu:NavigationMenuPanel",
@@ -282,6 +282,6 @@
   {
     "component": "planning/event-calendar",
     "effect": "shadow-sm",
-    "reason": "The elevation guide overrides 801:16789 with shadow-md on the schedule. EventCalendar.test.tsx covers it."
+    "reason": "The elevation gUIde overrides 801:16789 with shadow-md on the schedule. EventCalendar.test.tsx covers it."
   }
 ]
