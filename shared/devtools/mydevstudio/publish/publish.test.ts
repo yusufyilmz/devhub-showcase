@@ -89,7 +89,7 @@ describe("local npm releases", () => {
   });
 
   it("never resubmits the retired package, staged packages or matching receipts", async () => {
-    const f = fixture(["ui", "dev-tools", "services"]);
+    const f = fixture(["ui", "devtools", "services"]);
     onTestFinished(f.cleanup);
     f.write("ui.tgz.accepted", f.integrity);
     registry

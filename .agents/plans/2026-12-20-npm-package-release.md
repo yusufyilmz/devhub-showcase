@@ -9,7 +9,7 @@
 | [shared/services](../../shared/services/package.json) | `@mydevstudio/services` | One package for auth, billing, Redis cache, rate limiting and notifications |
 | 8 packages in `packages/*` and 1 tool in `tools/*` | `@internal/<name>` | Private workspaces in their original directories |
 
-**Publication** — The migration check found UI, services and the earlier `@mydevstudio/dev-tools` name at `0.1.0` on npm. The new `@mydevstudio/devtools` name returned 404. Its first minor changeset proposes `0.1.0`. Confirm npm access before merging the release PR.
+**Publication** — The migration check found UI, services and the earlier `@mydevstudio/devtools` name at `0.1.0` on npm. The new `@mydevstudio/devtools` name returned 404. Its first minor changeset proposes `0.1.0`. Confirm npm access before merging the release PR.
 
 **Goal** — A developer can install each package independently. Existing UI subpaths become imports such as `@mydevstudio/ui/button` and `@mydevstudio/ui/foundation.css`. Keep the `devtools`, `cli-agents` and `cli-lookup` executable names and the original seven CLI helpers. Add the [shared presets](../../shared/devtools/README.md#shared-presets) to the same package.
 
