@@ -1,5 +1,7 @@
 "use client";
 
+import "../layouts/portfolio.css";
+
 import type { CSSProperties } from "react";
 
 import {

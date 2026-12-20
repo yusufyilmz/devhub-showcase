@@ -1,3 +1,5 @@
+import "./newsletter-section.css";
+
 import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "../../actions/button";

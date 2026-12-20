@@ -1,3 +1,5 @@
+import "./awards-section.css";
+
 import { Button } from "../../actions/button";
 import { Card } from "../../cards/card";
 import { Separator } from "../../layout/separator";
