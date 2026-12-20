@@ -408,7 +408,11 @@
   [data-theme="fitness"],
   [data-theme="editorial"],
   [data-theme="winter"],
-  [data-theme="royal-indigo"]
+  [data-theme="royal-indigo"],
+  [data-theme="amarena"],
+  [data-theme="riviera"],
+  [data-theme="canopy"],
+  [data-theme="kiln"]
 ) {
   --theme-primary-foreground: light-dark(rgb(var(--surface-rgb)), rgb(var(--bg-rgb)));
   --destructive-foreground: var(--theme-primary-foreground);
@@ -503,4 +507,158 @@
   &:where(:not([data-brand])) {
     --ring: #bba3fd;
   }
+}
+
+/* Site styles use the shared interface roles above. Explicit brands retain their own primary. */
+[data-theme="amarena"] {
+  --site-display-family: "Instrument Serif", var(--font-serif);
+  --site-display-weight: 400;
+  --site-display-style: italic;
+}
+[data-theme="riviera"] {
+  --site-display-family: "Bricolage Grotesque", var(--font-geist-sans, Geist), sans-serif;
+  --site-display-weight: 800;
+  --site-display-style: normal;
+}
+[data-theme="canopy"] {
+  --site-display-family: "Fraunces", var(--font-serif);
+  --site-display-weight: 400;
+  --site-display-style: normal;
+}
+[data-theme="kiln"] {
+  --site-display-family: var(--font-geist-sans, Geist), sans-serif;
+  --site-display-weight: 900;
+  --site-display-style: normal;
+}
+/* Let a nested preset or an explicit local font override end the inherited display treatment. */
+[data-theme]:not(
+  [data-theme="amarena"],
+  [data-theme="riviera"],
+  [data-theme="canopy"],
+  [data-theme="kiln"]
+),
+[data-font]:not([data-font="sans"]) {
+  --site-display-family: initial;
+  --site-display-weight: initial;
+  --site-display-style: initial;
+}
+@layer base {
+  :is([data-theme="amarena"], [data-theme="riviera"], [data-theme="canopy"], [data-theme="kiln"])
+    :is(h1, h2, h3) {
+    font-family: var(--site-display-family, var(--font-family, inherit));
+    font-style: var(--site-display-style, normal);
+    font-weight: var(--site-display-weight, max(600, var(--font-weight, 600)));
+  }
+}
+
+:is(html:root, [data-theme])[data-mode="light"][data-theme="amarena"] {
+  --bg-rgb: 252 235 232;
+  --text-rgb: 89 18 43;
+  --surface-rgb: 255 246 242;
+  --surface-soft-rgb: 245 217 215;
+  --muted-rgb: 123 70 86;
+  --border-rgb: 220 174 183;
+  --accent-rgb: 133 24 52;
+  --danger-rgb: 168 36 56;
+  --input: rgb(148 103 113);
+  --accent: rgb(var(--surface-soft-rgb));
+  --accent-foreground: var(--foreground);
+}
+
+:is(html:root, [data-theme])[data-mode="dark"][data-theme="amarena"] {
+  --bg-rgb: 52 15 32;
+  --text-rgb: 252 235 232;
+  --surface-rgb: 71 21 41;
+  --surface-soft-rgb: 87 26 49;
+  --muted-rgb: 232 190 204;
+  --border-rgb: 120 68 89;
+  --accent-rgb: 245 178 194;
+  --danger-rgb: 255 155 159;
+  --input: rgb(195 141 160);
+  --accent: rgb(var(--surface-soft-rgb));
+  --accent-foreground: var(--foreground);
+}
+
+:is(html:root, [data-theme])[data-mode="light"][data-theme="riviera"] {
+  --bg-rgb: 255 244 190;
+  --text-rgb: 23 45 153;
+  --surface-rgb: 255 249 206;
+  --surface-soft-rgb: 247 235 174;
+  --muted-rgb: 56 73 129;
+  --border-rgb: 196 185 121;
+  --accent-rgb: 33 60 206;
+  --danger-rgb: 159 41 38;
+  --input: rgb(120 116 67);
+  --accent: rgb(var(--surface-soft-rgb));
+  --accent-foreground: var(--foreground);
+}
+
+:is(html:root, [data-theme])[data-mode="dark"][data-theme="riviera"] {
+  --bg-rgb: 17 28 100;
+  --text-rgb: 255 244 190;
+  --surface-rgb: 23 39 118;
+  --surface-soft-rgb: 32 49 137;
+  --muted-rgb: 211 217 250;
+  --border-rgb: 70 85 163;
+  --accent-rgb: 255 226 103;
+  --danger-rgb: 255 167 149;
+  --input: rgb(154 165 226);
+  --accent: rgb(var(--surface-soft-rgb));
+  --accent-foreground: var(--foreground);
+}
+
+:is(html:root, [data-theme])[data-mode="light"][data-theme="canopy"] {
+  --bg-rgb: 237 245 220;
+  --text-rgb: 15 48 41;
+  --surface-rgb: 248 252 236;
+  --surface-soft-rgb: 221 235 199;
+  --muted-rgb: 55 91 71;
+  --border-rgb: 182 203 170;
+  --accent-rgb: 37 94 65;
+  --danger-rgb: 160 42 37;
+  --input: rgb(97 121 87);
+  --accent: rgb(var(--surface-soft-rgb));
+  --accent-foreground: var(--foreground);
+}
+
+:is(html:root, [data-theme])[data-mode="dark"][data-theme="canopy"] {
+  --bg-rgb: 15 48 41;
+  --text-rgb: 231 245 203;
+  --surface-rgb: 23 51 39;
+  --surface-soft-rgb: 25 63 53;
+  --muted-rgb: 176 207 185;
+  --border-rgb: 62 101 85;
+  --accent-rgb: 206 236 131;
+  --danger-rgb: 255 153 148;
+  --input: rgb(125 166 143);
+  --accent: rgb(var(--surface-soft-rgb));
+  --accent-foreground: var(--foreground);
+}
+
+:is(html:root, [data-theme])[data-mode="light"][data-theme="kiln"] {
+  --bg-rgb: 249 245 237;
+  --text-rgb: 24 24 22;
+  --surface-rgb: 255 253 249;
+  --surface-soft-rgb: 237 231 220;
+  --muted-rgb: 84 83 78;
+  --border-rgb: 205 199 189;
+  --accent-rgb: 169 52 8;
+  --danger-rgb: 156 40 35;
+  --input: rgb(116 110 101);
+  --accent: rgb(var(--surface-soft-rgb));
+  --accent-foreground: var(--foreground);
+}
+
+:is(html:root, [data-theme])[data-mode="dark"][data-theme="kiln"] {
+  --bg-rgb: 24 24 22;
+  --text-rgb: 249 245 237;
+  --surface-rgb: 32 29 25;
+  --surface-soft-rgb: 36 36 33;
+  --muted-rgb: 197 194 186;
+  --border-rgb: 71 71 67;
+  --accent-rgb: 255 114 59;
+  --danger-rgb: 255 153 148;
+  --input: rgb(145 142 137);
+  --accent: rgb(var(--surface-soft-rgb));
+  --accent-foreground: var(--foreground);
 }

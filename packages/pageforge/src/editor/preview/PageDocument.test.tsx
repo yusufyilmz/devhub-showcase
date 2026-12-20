@@ -162,8 +162,8 @@ describe("PageForge document preview", () => {
     expect(html).toMatch(/<h2[^>]*>The harvest<\/h2>/);
   });
   it.each([
-    ["half", "50svh"],
-    ["full", "100svh"],
+    ["half", "50cqh"],
+    ["full", "100cqh"],
   ] as const)(
     "keeps %s height a minimum and separates full width artwork from reading width after save",
     (minHeight, height) => {
@@ -304,7 +304,12 @@ describe("PageForge document preview", () => {
     expect(html).toContain("max-md:hidden");
     expect(html).toContain("md:max-lg:hidden");
     expect(html).toContain("lg:hidden");
-    expect(render("phone")).not.toMatch(/Nested|Details|Cover/);
+    expect(render("phone")).not.toMatch(/Nested|Details|Cover|data-page-width/);
+    expect(() =>
+      renderToStaticMarkup(
+        <PageDocument {...props} assets={[]} content={content} device="phone" />,
+      ),
+    ).toThrow(/Ineligible/);
     expect(render("tablet")).toContain("Details");
     expect(render("tablet")).not.toContain("Nested");
     expect(render("desktop")).not.toMatch(/Nested|Details|max-md:hidden/);

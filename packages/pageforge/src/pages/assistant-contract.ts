@@ -2,6 +2,8 @@ import { z } from "zod";
 
 import { pageForgeIdSchema, pageForgeSectionSchema, pageForgeSiteSchema } from "@internal/types";
 
+import { pageCreateWire, pageEditWire } from "./layout-proposal";
+
 export const pageForgeAssistantTarget = z.strictObject({
   expectedRevision: z.number().int().positive(),
   pageId: pageForgeIdSchema,
@@ -24,5 +26,21 @@ export const pageForgeAssistantProposal = z.discriminatedUnion("kind", [
   }),
 ]);
 
+export const pageForgeEditorProposal = z.discriminatedUnion("kind", [
+  ...pageForgeAssistantProposal.options,
+  pageCreateWire,
+  pageEditWire,
+]);
+
 export type PageForgeAssistantProposal = z.output<typeof pageForgeAssistantProposal>;
 export type PageForgeAssistantTarget = z.output<typeof pageForgeAssistantTarget>;
+
+export {
+  type PageLayoutAssistant,
+  type PageLayoutProposal,
+  pageCreateWire,
+  pageEditWire,
+  pageLayoutInput,
+  pageLayoutOutline,
+  reviewPageLayout,
+} from "./layout-proposal";

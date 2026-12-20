@@ -35,6 +35,7 @@ describe("StarterApplyForm", () => {
       name: "Create site and manage pages",
     });
     fireEvent.change(title, { target: { value: "Fictional studio" } });
+    expect(handle.required).toBe(false);
     fireEvent.change(handle, { target: { value: "fixture-studio" } });
     fireEvent.click(homePage);
     expect(screen.getByRole("button", { name: "Create site and edit About" })).toBe(submit);

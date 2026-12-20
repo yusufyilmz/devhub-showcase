@@ -44,6 +44,16 @@ export class PageForgeReleaseRepository {
     return data ? pageForgeReviewSchema.parse(data) : null;
   }
 
+  async setAudience(siteId: string, pageId: string, audience: "private" | "public", token: string) {
+    const { error } = await this.client.rpc("pageforge_set_page_audience", {
+      page_audience: audience,
+      review_token: token,
+      target_page: pageId,
+      target_site: siteId,
+    });
+    if (error) throw new PageForgePersistenceError(error.code);
+  }
+
   async change(
     siteId: string,
     kind: "publish" | "withdraw" | "restore",
@@ -51,6 +61,16 @@ export class PageForgeReleaseRepository {
     request: string,
     restoreId?: string,
   ) {
+    // Earlier databases publish every draft. Leave withdrawal available during rollout.
+    if (kind !== "withdraw") {
+      const review = await this.review(siteId);
+      if (!review) throw new PageForgePersistenceError("P0002");
+      if (
+        !review.pages.length ||
+        review.pages.some((page) => page.audience === undefined || page.included === undefined)
+      )
+        throw new PageForgePersistenceError("PFG02");
+    }
     const { error } = await this.client.rpc("pageforge_change_release", {
       change_kind: kind,
       change_request: request,

@@ -55,5 +55,5 @@ export function PageForgeTheme({
   const live = thumbnailTheme(useSyncExternalStore(observeThumbnail, readThumbnail, () => null));
   const choice = live?.mode ?? theme;
   const mode = choice === "system" ? system : choice;
-  return <ThemeScope {...props} {...scopeProps(live ?? appearance)} mode={mode} />;
+  return <ThemeScope {...props} {...scopeProps(live ?? appearance)} isolated mode={mode} />;
 }

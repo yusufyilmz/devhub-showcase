@@ -6,6 +6,7 @@ import { Button } from "@mydevstudio/ui/button";
 import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
 
 import { sectionName } from "../../pages/editor";
+import type { usePageRecovery } from "./use-page-recovery";
 
 export type SavedDesign = { page: PageForgePageDraft; revision: number };
 
@@ -31,12 +32,14 @@ function fields(page: PageForgePageDraft) {
 type Props = {
   mine: PageForgePageDraft;
   saved?: SavedDesign;
+  recovery?: { stale: boolean; section: boolean };
   resolve: (choice: "load" | "keep" | "dismiss") => void;
 };
 
-export function SaveConflict({ mine, saved, resolve }: Props) {
+export function SaveConflict({ mine, saved, recovery, resolve }: Props) {
   const text = useMessages().studio.sectionTools;
   if (!saved) return null;
+  const reviewTitle = recovery?.stale ? text.recoveryStale : text.recoveryReview;
   const current = fields(mine);
   const latest = fields(saved.page);
   const differences = Array.from(new Set([...current.keys(), ...latest.keys()])).filter(
@@ -53,16 +56,19 @@ export function SaveConflict({ mine, saved, resolve }: Props) {
         actions={
           <>
             <Button onClick={() => resolve("load")} variant="outline">
-              {text.load}
+              {recovery ? text.recoveryDiscard : text.load}
             </Button>
-            <Button onClick={() => resolve("keep")}>{text.keep}</Button>
+            <Button onClick={() => resolve("keep")}>
+              {recovery ? text.recoveryResume : text.keep}
+            </Button>
           </>
         }
         bodyClassName="grid gap-md wrap-anywhere"
-        description={text.compareHelp}
+        description={recovery ? text.recoveryHelp : text.compareHelp}
         size="lg"
-        title={text.compare}
+        title={recovery ? reviewTitle : text.compare}
       >
+        {recovery?.section && <p>{text.recoverySection}</p>}
         <div className="grid grid-cols-2 gap-sm">
           <div>
             <h3 className="font-semibold">{text.mine}</h3>
@@ -96,5 +102,35 @@ export function SaveConflict({ mine, saved, resolve }: Props) {
         </dl>
       </DialogContent>
     </Dialog>
+  );
+}
+
+export function RecoveryReview({
+  recovery,
+  saved,
+  resolve,
+}: {
+  recovery: ReturnType<typeof usePageRecovery>;
+  saved: SavedDesign;
+  resolve: Props["resolve"];
+}) {
+  const t = useMessages().studio.sectionTools;
+  const { candidate } = recovery;
+  if (recovery.failed) return <p role="alert">{t.recoveryFailed}</p>;
+  if (!candidate) return null;
+  if (!recovery.review) {
+    return (
+      <p role="status">
+        <Button onClick={() => recovery.setReview(true)}>{t.recoveryReview}</Button>
+      </p>
+    );
+  }
+  return (
+    <SaveConflict
+      mine={candidate.pending ?? candidate.page}
+      recovery={{ section: !!candidate.sectionId, stale: !!recovery.stale }}
+      resolve={resolve}
+      saved={saved}
+    />
   );
 }

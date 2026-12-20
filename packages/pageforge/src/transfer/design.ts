@@ -91,6 +91,10 @@ export function transferDesign(
   const sections = JSON.parse(
     JSON.stringify(page.sections, (key, value) => {
       if (key === "id" || key === "nodeId") return mapped(nodes, value);
+      if (key === "anchor" && typeof value === "string" && value.startsWith("section-")) {
+        const id = nodes.get(value.slice(8));
+        if (id) return `section-${id}`;
+      }
       if (key === "pageId") {
         const target = pageIds.get(value);
         if (!target) throw new RangeError("Missing linked page");

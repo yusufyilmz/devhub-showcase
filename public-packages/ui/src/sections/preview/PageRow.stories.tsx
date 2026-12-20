@@ -11,6 +11,13 @@ const details = <p key="details">Visit the workshop on Saturday to see the new c
 const meta = {
   args: { slots: [intro, details] },
   component: PageRow,
+  decorators: [
+    (Story) => (
+      <div className="@container">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof PageRow>;
 
 export default meta;
@@ -21,5 +28,33 @@ export const Reading: Story = {
   args: { slots: [details], surface: "muted", width: "reading" },
 };
 export const PinnedSplit: Story = {
-  args: { gap: "roomy", leftPercent: 33, pinnedIndex: 0, surface: "gradient", width: "bleed" },
+  args: {
+    gap: "roomy",
+    leftPercent: 35,
+    pinnedIndex: 0,
+    slots: [
+      intro,
+      <div className="min-h-[130svh]" key="events">
+        {details}
+      </div>,
+    ],
+    surface: "gradient",
+    width: "bleed",
+  },
+};
+
+export const OversizedRightColumn: Story = {
+  args: {
+    leftPercent: 65,
+    pinnedIndex: 1,
+    slots: [
+      <div className="min-h-[170svh]" key="events">
+        {details}
+      </div>,
+      <div className="flex min-h-[110svh] flex-col justify-between" key="programme">
+        {intro}
+        <a href="#programme">View the full programme</a>
+      </div>,
+    ],
+  },
 };

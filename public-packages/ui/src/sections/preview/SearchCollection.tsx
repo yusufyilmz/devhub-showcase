@@ -6,6 +6,7 @@ import { Button } from "../../actions/button";
 import { Chip } from "../../feedback/chip";
 import { SelectField, SelectItem } from "../../forms/select";
 import { SearchBar } from "../../navigation/search-bar";
+import { groupGaps } from "./layout";
 import { useVisibleEntries } from "./useVisibleEntries";
 import type { Visibility } from "./visibility";
 
@@ -24,6 +25,7 @@ type Props = {
   labels: Labels;
   layout: keyof typeof grids;
   editing?: boolean;
+  gap?: keyof typeof groupGaps;
 };
 type Labels = Record<"all" | "category" | "search" | "matches" | "noResults" | "reset", string>;
 const grids = {
@@ -81,7 +83,7 @@ function CategoryFilter({
   );
 }
 
-export function SearchCollection({ entries, label, labels, locale, layout, editing }: Props) {
+export function SearchCollection({ entries, label, labels, locale, layout, editing, gap }: Props) {
   const items = useVisibleEntries(entries);
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -171,7 +173,7 @@ export function SearchCollection({ entries, label, labels, locale, layout, editi
         )}
       </div>
       {expanded && results.length > 0 && (
-        <ul aria-label={label} className={grids[layout]}>
+        <ul aria-label={label} className={grids[layout]} style={gap && { gap: groupGaps[gap] }}>
           {results.map((item) => (
             <li className="min-w-0" key={item.id}>
               {item.content}

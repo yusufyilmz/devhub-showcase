@@ -1,3 +1,4 @@
+import { getMessages, type Locale } from "@internal/config/i18n";
 import type { PageForgePageDraft, PageForgeTransferDraft } from "@internal/types/page";
 import { Button } from "@mydevstudio/ui/button";
 import { Label } from "@mydevstudio/ui/label";
@@ -107,6 +108,7 @@ function ReviewResources({ draft }: { draft: PageForgeTransferDraft }) {
 
 export function ReviewDraft({
   result,
+  locale = "en",
   apply,
 }: {
   result: {
@@ -118,8 +120,10 @@ export function ReviewDraft({
     raw?: string;
     fields: readonly string[];
   };
+  locale?: Locale;
   apply: (form: FormData) => Promise<void>;
 }) {
+  const labels = getMessages(locale).studio.sites;
   return (
     <section aria-label="Reviewed draft" className={sitePanel}>
       <h2 className="text-xl font-semibold">Review {result.draft.settings.title}</h2>
@@ -183,7 +187,17 @@ export function ReviewDraft({
         {result.fields.map((field) => (
           <input key={field} name="field" type="hidden" value={field} />
         ))}
-        <SiteHandleField pattern="[a-z0-9]+(-[a-z0-9]+)*" />
+        <p>
+          {labels.destination} · {result.draft.settings.title}
+        </p>
+        <p className="text-sm text-muted-foreground" id="import-handle-tip">
+          {labels.optional}
+        </p>
+        <SiteHandleField
+          aria-describedby="import-handle-tip"
+          pattern="[a-z0-9]+(-[a-z0-9]+)*"
+          required={false}
+        />
         <Label className="flex items-center gap-sm">
           <input name="confirmed" required type="checkbox" value="yes" />
           Copy the reviewed content into a new private draft

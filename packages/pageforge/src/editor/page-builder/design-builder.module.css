@@ -96,6 +96,9 @@
 }
 .canvas {
   position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   height: 100%;
   padding: clamp(0.4rem, 1vw, 1.3rem);
@@ -129,16 +132,12 @@
   background: var(--muted);
   border-radius: 1rem;
 }
-.canvas [data-device] {
-  min-height: 75%;
-  margin: auto;
-  overflow: clip;
-  background: var(--background);
-  border: var(--line);
-  box-shadow: var(--shadow-lg);
+.canvas [data-preview-viewport] {
+  scrollbar-width: thin;
 }
-.canvas [data-device="phone"] {
-  max-width: 375px;
+.canvas :is([data-selected-slot], [data-selected-section]) {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 .canvas [data-design-item] {
   position: relative;
@@ -161,6 +160,7 @@
   min-height: 1.8rem;
   padding: 0;
   pointer-events: auto;
+  zoom: var(--canvas-tool-zoom, 1);
   border-radius: 50%;
   box-shadow: var(--shadow-md);
 }
@@ -169,6 +169,7 @@
   top: 0.5rem;
   right: 0.5rem;
   z-index: 2;
+  zoom: var(--canvas-tool-zoom, 1);
   box-shadow: var(--shadow-sm);
 }
 

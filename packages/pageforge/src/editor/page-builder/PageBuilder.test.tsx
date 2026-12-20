@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { draftStorage } from "@internal/runtime/storage";
 import { type PageForgePageDraft, pageForgePageDraftSchema } from "@internal/types/page";
 
 import { id, services } from "../../__mocks__/fixtures";
 import { insertPageSection, pageEditor, placementFor } from "../../pages/editor";
+import { createStartingLayout } from "../../pages/starting-layout";
 import {
   acceptSectionProposal,
   createSection,
@@ -131,10 +133,491 @@ async function review(create = false) {
   await screen.findByText("Review suggestion");
 }
 
+describe("blank sections", () => {
+  afterEach(cleanup);
+
+  it("adds registered blocks in the current session and returns focus to the saved section", async () => {
+    const { props, save, page } = setup();
+    render(<PageBuilder {...props} />);
+    click("Add");
+    click("Add blank section");
+    click("Add text block");
+    fill("Body", "Our opening times");
+    click("Duplicate block");
+    fill("Body", "Temporary copy");
+    click("Move block up");
+    expect(screen.getByRole("button", { name: "Move block up" })).toHaveProperty("disabled", true);
+    fireEvent.click(screen.getByText("Delete block"));
+    click("Done");
+    const triggers = screen.getAllByRole("button", { name: "Edit section" });
+    expect(triggers).toHaveLength(2);
+    expect(document.activeElement).toBe(triggers[1]);
+    expect(save).not.toHaveBeenCalled();
+    fireEvent.click(triggers[1]!);
+    click("1 · Text");
+    expect(screen.getByDisplayValue("Our opening times")).toBeTruthy();
+    click("Done");
+    click("Save design");
+    await screen.findByText("All changes saved");
+    const saved = pageForgePageDraftSchema.parse(JSON.parse(save.mock.calls[0]![2]));
+    expect(saved.sections[0]).toEqual(page.sections[0]);
+    expect(saved.sections[1]?.document).toEqual({
+      content: [{ body: "Our opening times", id: expect.any(String), kind: "text" }],
+      kind: "composition",
+      schemaVersion: 2,
+    });
+  });
+
+  it("blocks revoked images and invalid videos and cancels without a leftover section", () => {
+    const { props, save } = setup();
+    const assets = [{ bytes: 10, id: id(82), label: "Removed", status: "revoked" as const }];
+    render(<PageBuilder {...props} assets={assets} />);
+    click("Add");
+    expect(screen.getByRole("button", { name: "Add gallery" })).toHaveProperty("disabled", true);
+    click("Add blank section");
+    expect(screen.getByRole("button", { name: "Add media block" })).toHaveProperty(
+      "disabled",
+      true,
+    );
+    fireEvent.click(screen.getByText("Add video", { selector: "summary" }));
+    fill("Video title", "Opening");
+    fill("YouTube video ID", "https://example.com");
+    expect(screen.getByRole("button", { name: "Add video" })).toHaveProperty("disabled", true);
+    click("Cancel");
+    expect(screen.getAllByRole("button", { name: "Edit section" })).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
+    expect(save).not.toHaveBeenCalled();
+  });
+});
+
+describe("interrupted Page Builder sessions", () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+    sessionStorage.clear();
+  });
+
+  it("resumes unfinished section changes separately from accepted edits and clears on save", async () => {
+    const { props, save, assistant } = setup();
+    const editor = <PageBuilder {...props} recoveryOwner="owner-session" />;
+    const first = render(editor);
+    click("Edit section");
+    fill("Heading", "Accepted edit");
+    click("Done");
+    click("Edit section");
+    fill("Heading", "Unfinished edit");
+    first.unmount();
+    const second = render(editor);
+    click("Resume editing");
+    expect(screen.getByDisplayValue("Unfinished edit")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
+    expect(assistant.propose).not.toHaveBeenCalled();
+    expect(save).not.toHaveBeenCalled();
+    click("Cancel");
+    expect(screen.getByRole("heading", { name: "Accepted edit" })).toBeTruthy();
+    click("Save design");
+    await screen.findByText("All changes saved");
+    second.unmount();
+    render(editor);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  it("isolates each owner, site and page, and can discard without saving", () => {
+    const { props, save } = setup();
+    const original = { ...props, recoveryOwner: "owner-session" };
+    const view = render(<PageBuilder {...original} />);
+    click("Edit section");
+    fill("Heading", title);
+    for (const change of [
+      { recoveryOwner: "other-session" },
+      { pageId: id(80) },
+      { links: { ...props.links, site: "#other" } },
+    ]) {
+      view.rerender(<PageBuilder {...original} {...change} />);
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(screen.queryByDisplayValue(title)).toBeNull();
+    }
+    view.rerender(<PageBuilder {...original} />);
+    click("Discard recovery");
+    view.unmount();
+    render(<PageBuilder {...original} />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("requires comparing a newer save before resuming, including on an ambiguous response", async () => {
+    const { props, save, page } = setup();
+    props.recoveryOwner = "owner-session";
+    save.mockRejectedValueOnce(new Error("network"));
+    const first = render(<PageBuilder {...props} />);
+    click("Edit section");
+    fill("Heading", title);
+    click("Done");
+    click("Save design");
+    await screen.findByText(/Could not save/);
+    first.unmount();
+    const latest = structuredClone(page);
+    latest.document.title = "A newer draft";
+    render(<PageBuilder {...props} snapshot={{ base: 1, page: latest, revision: 4 }} />);
+    expect(screen.getByRole("dialog", { name: "Review newer revision" }).textContent).toContain(
+      title,
+    );
+    fireEvent.keyDown(document, { key: "Escape" });
+    click("Review recovered work");
+    click("Resume editing");
+    expect(save).toHaveBeenCalledTimes(1);
+    click("Save design");
+    await screen.findByText("All changes saved");
+    expect(save).toHaveBeenLastCalledWith(1, 4, expect.any(String));
+  });
+
+  it("retires a copy already committed by a save whose response was lost", async () => {
+    const { props, save } = setup();
+    props.recoveryOwner = "owner-session";
+    save.mockRejectedValueOnce(new Error("network"));
+    const first = render(<PageBuilder {...props} />);
+    click("Edit section");
+    fill("Heading", title);
+    click("Done");
+    click("Save design");
+    await screen.findByText(/Could not save/);
+    first.unmount();
+    const page = pageForgePageDraftSchema.parse(JSON.parse(save.mock.calls[0]![2]));
+    render(<PageBuilder {...props} snapshot={{ base: 1, page, revision: 4 }} />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByText("Saved draft")).toBeTruthy();
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects expired or corrupted recovery and clears it on sign-out", () => {
+    const { props } = setup();
+    const editor = <PageBuilder {...props} recoveryOwner="owner-session" />;
+    for (const reason of ["expired", "corrupted", "sign-out"]) {
+      const first = render(editor);
+      click("Edit section");
+      fill("Heading", title);
+      first.unmount();
+      const key = sessionStorage.key(0)!;
+      const item = JSON.parse(sessionStorage.getItem(key)!);
+      if (reason === "sign-out") draftStorage.clear();
+      else if (reason === "corrupted") sessionStorage.setItem(key, "invalid");
+      else sessionStorage.setItem(key, JSON.stringify({ ...item, at: 0 }));
+      const second = render(editor);
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(sessionStorage.getItem(key)).toBeNull();
+      second.unmount();
+    }
+  });
+
+  it("keeps saving and the exit warning usable when tab storage is unavailable", async () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    const { props } = setup();
+    render(<PageBuilder {...props} recoveryOwner="owner-session" />);
+    expect(screen.getByText(/Recovery is unavailable/)).toBeTruthy();
+    click("Edit section");
+    fill("Heading", title);
+    click("Done");
+    expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(false);
+    click("Save design");
+    await screen.findByText("All changes saved");
+  });
+});
+
 describe("Page Builder section handoff", () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+  });
+
+  it("changes the simulated frame without adding a revision or losing the selected section", () => {
+    const { props, save } = setup();
+    const before = JSON.stringify(props.snapshot);
+    const { container } = render(<PageBuilder {...props} />);
+    click("Edit section");
+    click("Phone");
+    click("75%");
+    click("Dark");
+    expect(container.querySelector('[data-device="phone"]')?.getAttribute("style")).toContain(
+      "375px",
+    );
+    expect(container.querySelector('[data-device="phone"]')?.getAttribute("style")).toContain(
+      "0.75",
+    );
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
+    click("100%");
+    click("Desktop");
+    click("Fit");
+    click("Done");
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Edit section" }));
+    expect(screen.getByRole("link", { name: "Open saved preview" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
+    expect(JSON.stringify(props.snapshot)).toEqual(before);
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("preserves the cover and profile when adding Work to a column and Contact below", async () => {
+    const { props, save, page } = setup();
+    const { design } = createStartingLayout("About", {
+      layout: "cover",
+      sections: ["Hero", "Profile"],
+    });
+    Object.assign(page, design);
+    render(<PageBuilder {...props} />);
+    click("Outline");
+    click("Row 2");
+    const profileRow = screen.getByText("Row 2").closest("details")!;
+    fireEvent.click(within(profileRow).getByRole("button", { name: "Add column" }));
+    click("Browse catalog");
+    click("Work");
+    click("Add Work section");
+    click("Done");
+    click("Page");
+    expect(screen.getByText("Row 2").closest("details")?.open).toBe(true);
+    click("Pin left");
+    click("Close page settings");
+    const handle = screen.getByRole("separator", { name: "Resize page columns" });
+    fireEvent.keyDown(handle, { key: "ArrowLeft" });
+    expect(handle.getAttribute("aria-valuenow")).toBe("45");
+    click("Catalog");
+    click("Contact");
+    click("Add Contact section");
+    click("Done");
+    click("Save design");
+    await screen.findByText("All changes saved");
+    const saved = pageForgePageDraftSchema.parse(JSON.parse(save.mock.calls[0]![2]));
+    const [hero, middle, closing] = saved.document.groups;
+    expect(hero).toEqual(design.document.groups[0]);
+    expect(middle?.slots[0]).toEqual(design.document.groups[1]?.slots[0]);
+    expect(middle?.pinSlotId).toBe(middle?.slots[0]?.id);
+    expect(middle?.leftPercent).toBe(45);
+    expect(middle?.slots[1]?.placements[0]?.sectionId).toBe(saved.sections[2]?.id);
+    expect(closing?.slots[0]?.placements[0]?.sectionId).toBe(saved.sections[3]?.id);
+  });
+
+  it("keeps a scoped column change through save and reveals its site source on reset", async () => {
+    const { props, save, row } = splitPage();
+    const first = render(<PageBuilder {...props} />);
+    async function openColumn() {
+      click("Page");
+      fireEvent.click(screen.getByText("Row 1"));
+      fireEvent.click(screen.getAllByText("Column theme")[0]!);
+      return screen.findByRole("button", { name: "Reset Color mode to inherited value" });
+    }
+    const original = await openColumn();
+    expect(original).toHaveProperty("disabled", true);
+    click("Mode: dark");
+    expect(screen.getByText("Dark · Column")).toBeTruthy();
+    click("Save design");
+    await screen.findByText("All changes saved");
+    const page = pageForgePageDraftSchema.parse(JSON.parse(save.mock.calls[0]![2]));
+    const columns = page.document.groups[0]!.slots;
+    expect(columns[0]?.theme).toEqual({ mode: "dark" });
+    expect(columns[1]).toEqual(row.slots[1]);
+    first.unmount();
+    render(<PageBuilder {...props} snapshot={{ base: 1, page, revision: 4 }} />);
+    const reset = await openColumn();
+    expect(reset).toHaveProperty("disabled", false);
+    fireEvent.click(reset);
+    expect(screen.getByText("Light · Site")).toBeTruthy();
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  it("saves a pinned column by slot ID and undoes a ratio or pin change independently", async () => {
+    const { props, save, row } = splitPage();
+    render(<PageBuilder {...props} />);
+    click("Page");
+    fireEvent.click(screen.getByText("Row 1"));
+    click("Pin left");
+    click("35 / 65");
+    click("Unpin");
+    click("Undo");
+    click("Save design");
+    await screen.findByText("All changes saved");
+    const saved = pageForgePageDraftSchema.parse(JSON.parse(save.mock.calls[0]![2]));
+    expect(saved.document.groups[0]).toEqual({
+      ...row,
+      leftPercent: 35,
+      pinSlotId: row.slots[0]!.id,
+    });
+  });
+
+  it("saves a named preset without editing the page, then inserts only on demand", async () => {
+    const { props, save } = setup();
+    const entry = { id: id(95), kind: "section-template" as const, name: "Dinner", revision: 1 };
+    const presets = {
+      list: vi.fn(async () => []),
+      load: vi.fn(async () => createSection(id(96), "Dinner")),
+      save: vi.fn(async () => entry),
+    };
+    render(<PageBuilder {...props} presets={presets} />);
+    click("Catalog");
+    click("My presets");
+    await screen.findByText("No presets saved for this site.");
+    fill("Preset name", "Dinner");
+    click("Save preset");
+    await screen.findByRole("button", { name: "Insert Dinner" });
+    expect(presets.save).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ kind: "section-template", name: "Dinner" }),
+    );
+    expect(save).not.toHaveBeenCalled();
+    click("Insert Dinner");
+    await screen.findByRole("button", { name: "Done" });
+    click("Done");
+    click("Save design");
+    await screen.findByText("All changes saved");
+    expect(JSON.parse(save.mock.calls[0]![2]).sections).toHaveLength(2);
+  });
+
+  it("creates a named section type and requires confirmation before archiving it", async () => {
+    const { props, save } = setup();
+    const entry = {
+      definitionId: id(96),
+      id: id(95),
+      kind: "section-template" as const,
+      name: "Dinner",
+      revision: 1,
+    };
+    const presets = {
+      archive: vi.fn(async () => true),
+      list: vi.fn(async () => []),
+      load: vi.fn(),
+      save: vi.fn(async () => entry),
+    };
+    render(<PageBuilder {...props} presets={presets} />);
+    click("Catalog");
+    click("My presets");
+    await screen.findByText("No presets saved for this site.");
+    fireEvent.click(screen.getByRole("switch", { name: "Save as a custom section type" }));
+    fill("Preset name", "Dinner");
+    click("Create custom type");
+    await screen.findByRole("button", { name: "Archive Dinner" });
+    expect(presets.save).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ kind: "section-template", name: "Dinner" }),
+      0,
+    );
+    click("Archive Dinner");
+    expect(presets.archive).not.toHaveBeenCalled();
+    click("Archive");
+    await screen.findByText("No presets saved for this site.");
+    expect(presets.archive).toHaveBeenCalledWith(entry);
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("confirms a page definition before replacing content and undoes it once", async () => {
+    const { props, save } = setup();
+    const entry = {
+      definitionId: id(97),
+      id: id(95),
+      kind: "page-template" as const,
+      name: "Dinner",
+      revision: 1,
+    };
+    const presets = {
+      list: vi.fn(async () => [entry]),
+      load: vi.fn(async () => ({
+        document: { groups: [], schemaVersion: 2 as const, title: "Other page" },
+        sections: [],
+      })),
+      save: vi.fn(async () => entry),
+    };
+    render(<PageBuilder {...props} presets={presets} />);
+    click("Catalog");
+    click("My presets");
+    await screen.findByRole("button", { name: "Use page Dinner" });
+    click("Use page Dinner");
+    expect(presets.load).not.toHaveBeenCalled();
+    click("Replace page content");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(save).not.toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: "Edit section" })).toBeNull();
+    click("Undo");
+    expect(screen.getByRole("button", { name: "Edit section" })).toBeTruthy();
+  });
+
+  it("reviews linked template sections without writes and undoes the batch together", async () => {
+    const { props, save } = setup();
+    render(<PageBuilder {...props} />);
+    click("Catalog");
+    click("Sections from a template");
+    const toggle = (name: string) => fireEvent.click(screen.getByRole("checkbox", { name }));
+    toggle("Projects");
+    click("Cancel");
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
+    click("Sections from a template");
+    toggle("Contact Alex");
+    expect(screen.getByRole("alert").textContent).toContain("Contact Alex");
+    expect(screen.getByRole("button", { name: "Add selected sections" })).toHaveProperty(
+      "disabled",
+      true,
+    );
+    toggle("Contact");
+    toggle("Projects");
+    click("Add selected sections");
+    const action = await screen.findByRole("link", { name: "Contact Alex" });
+    const target = document.querySelector(action.getAttribute("href")!);
+    expect(target?.textContent).toContain("For project inquiries");
+    expect(save).not.toHaveBeenCalled();
+    click("Undo");
+    expect(screen.queryByRole("link", { name: "Contact Alex" })).toBeNull();
+    expect(screen.queryByText("Projects")).toBeNull();
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
+  });
+
+  it("keeps the outline, canvas and row inspector on the selected item without a draft edit", () => {
+    const { props, services } = splitPage();
+    const { container } = render(<PageBuilder {...props} />);
+    click("Outline");
+    click("Left column");
+    expect(container.querySelector("[data-selected-slot]")).toBeTruthy();
+    expect(screen.getByText("Row 1").closest("details")?.open).toBe(true);
+    click("Outline");
+    expect(screen.getByRole("button", { name: "Left column", pressed: true })).toBeTruthy();
+    click("Edit Services");
+    click("Cancel");
+    expect(
+      container.querySelector("[data-selected-section]")?.getAttribute("data-design-item"),
+    ).toEqual(services.sectionId);
+    click("Outline");
+    expect(screen.getByRole("button", { name: "Edit Services", pressed: true })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
+  });
+
+  it("hides a placement on phone, keeps it after a move and restores it from Outline", async () => {
+    const { props, save } = splitPage();
+    const { container } = render(<PageBuilder {...props} />);
+    click("Page");
+    fireEvent.click(screen.getByText("Row 1"));
+    const phone = screen.getByRole("switch", { name: "Services · Phone" });
+    fireEvent.click(phone);
+    expect(screen.getByRole("heading", { name: "Services" })).toBeTruthy();
+    click("Phone");
+    expect(screen.queryByRole("heading", { name: "Services" })).toBeNull();
+    expect(container.querySelector("[data-page-width]")).toBeNull();
+    click("Outline");
+    click("Move section · Services");
+    click("Row 1 · Right column · At the end");
+    click("Save design");
+    await screen.findByText("All changes saved");
+    const saved = pageForgePageDraftSchema.parse(JSON.parse(save.mock.calls[0]![2]));
+    const moved = saved.document.groups[0]!.slots[1]!.placements.at(-1)!;
+    expect(moved.visibility).toEqual({ phone: false });
+    expect(moved.presentation.padding).toBe("tight");
+    click("Show on all devices · Services");
+    expect(screen.getByRole("heading", { name: "Services" })).toBeTruthy();
+    click("Undo");
+    expect(screen.queryByRole("heading", { name: "Services" })).toBeNull();
+    click("Redo");
+    click("Save design");
+    await screen.findByText("All changes saved");
+    const reset = JSON.parse(save.mock.calls[1]![2]).document.groups[0].slots[1].placements.at(-1);
+    expect(reset.visibility).toBeUndefined();
+    expect(reset.id).toBe(moved.id);
+    expect(reset.presentation).toEqual(moved.presentation);
   });
 
   it("uses the same placement command for dragging and drops an invalid move without history", () => {
@@ -343,5 +826,77 @@ describe("Page Builder section handoff", () => {
     expect(screen.getByText("Saved draft")).toBeTruthy();
     expect(save).not.toHaveBeenCalled();
     expect(assistant.accept).toHaveBeenCalledExactlyOnceWith("review");
+  });
+});
+
+describe("Page layout proposals", () => {
+  afterEach(cleanup);
+
+  function layout() {
+    const { props, page, save } = setup();
+    const after = structuredClone(page);
+    after.document.groups[0]!.slots[0]!.placements[0]!.visible = false;
+    const assistant = {
+      accept: vi.fn(async () => ({ page: after })),
+      propose: vi.fn(async ({ requestId }: { requestId: string }) => ({
+        after,
+        before: page,
+        missingFacts: [] as string[],
+        requestId,
+        summary: "Hide services",
+        ticket: "checked",
+      })),
+    };
+    return { after, assistant, page, props, save };
+  }
+
+  async function review() {
+    click("Suggest layout");
+    fireEvent.change(screen.getByRole("textbox", { name: "Describe the change" }), {
+      target: { value: "Hide services" },
+    });
+    click("Generate proposal");
+    await screen.findByText("Hide services", { selector: "p" });
+  }
+
+  it("previews a layout proposal on phone without writing and accepts as one undoable edit", async () => {
+    const { props, assistant, save } = layout();
+    render(<PageBuilder {...props} pageAssistant={assistant} />);
+    await review();
+    const modal = screen.getByRole("dialog");
+    const phone = Array.from(modal.querySelectorAll("button")).find((el) =>
+      /phone/i.test(el.getAttribute("aria-label") ?? el.textContent),
+    );
+    if (!phone) throw new Error("Missing phone preview");
+    fireEvent.click(phone);
+    expect(modal.querySelector('[data-device="phone"]')).toBeTruthy();
+    expect(assistant.accept).not.toHaveBeenCalled();
+    click("Apply to draft");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(assistant.accept).toHaveBeenCalledExactlyOnceWith("checked");
+    expect(save).not.toHaveBeenCalled();
+    expect(screen.getByText("Unsaved changes")).toBeTruthy();
+    click("Undo");
+    expect(screen.getByText("Saved draft")).toBeTruthy();
+  });
+
+  it("leaves history untouched when a layout proposal is dismissed", async () => {
+    const { props, assistant } = layout();
+    render(<PageBuilder {...props} pageAssistant={assistant} />);
+    await review();
+    click("Discard proposal");
+    expect(assistant.accept).not.toHaveBeenCalled();
+    expect(screen.getByRole<HTMLButtonElement>("button", { name: "Undo" }).disabled).toBe(true);
+  });
+
+  it("rejects a layout proposal if the returned page differs from the preview", async () => {
+    const { props, assistant, page } = layout();
+    assistant.accept.mockResolvedValueOnce({ page });
+    render(<PageBuilder {...props} pageAssistant={assistant} />);
+    await review();
+    click("Apply to draft");
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    click("Discard proposal");
+    expect(screen.getByRole<HTMLButtonElement>("button", { name: "Undo" }).disabled).toBe(true);
   });
 });

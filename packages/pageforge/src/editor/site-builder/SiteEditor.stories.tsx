@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, screen } from "storybook/test";
+import { expect, fn, screen } from "storybook/test";
 
 import { SiteEditor } from "./SiteEditor";
+import type { SaveSiteTheme } from "./SiteThemeComparison";
 
 const pageId = "10000000-0000-4000-8000-000000000001";
 const siteId = "10000000-0000-4000-8000-000000000002";
@@ -12,6 +13,7 @@ const meta = {
     archived: [],
     links: {
       apps: `${base}/apps`,
+      audience: (id) => `${base}/pages/${id}/audience`,
       collections: `${base}/collections`,
       create: `${base}/pages/new`,
       domains: `${base}/domains`,
@@ -43,6 +45,17 @@ const meta = {
   title: "PageForge/Site Builder/Site Editor",
 } satisfies Meta<typeof SiteEditor>;
 export default meta;
+export const UnpublishedEdits: StoryObj<typeof meta> = {
+  args: {
+    livePages: [{ changed: true, id: pageId, path: "", title: "Home" }],
+    settingsSaved: true,
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByText("Live · Unpublished edits")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Settings" }));
+    await expect(await screen.findByText("Site settings saved.")).toBeVisible();
+  },
+};
 export const ExportSite: StoryObj<typeof meta> = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "More" }));
@@ -70,5 +83,14 @@ export const SiteNavigation: StoryObj<typeof meta> = {
     const move = screen.getByRole("button", { name: "Move About up" });
     await userEvent.click(move);
     await expect(move).toBeDisabled();
+  },
+};
+
+export const CompareSiteThemes: StoryObj<typeof meta> = {
+  args: { saveTheme: fn<SaveSiteTheme>().mockResolvedValue("saved") },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Theme" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Compare site themes" }));
+    await expect(await screen.findByRole("img", { name: "Luna table lamp" })).toBeVisible();
   },
 };

@@ -276,3 +276,18 @@ export const PortalAttributes: Story = {
     </ThemeScope>
   ),
 };
+
+export const IsolatedPreview: Story = {
+  play: async ({ canvas }) => {
+    const preview = canvas.getByText("Independent preview").closest("[data-theme]");
+    await expect(preview).toHaveAttribute("data-theme", "platform");
+    await expect(preview).not.toHaveAttribute("data-brand");
+  },
+  render: () => (
+    <ThemeScope brand="blue" className="p-md" mode="dark" theme="studio">
+      <ThemeScope className="p-md" isolated>
+        <Sample label="Independent preview" theme="platform" />
+      </ThemeScope>
+    </ThemeScope>
+  ),
+};

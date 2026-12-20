@@ -1,6 +1,41 @@
 import { randomUUID } from "node:crypto";
 
 import { expect, test } from "../../support/fixture-owners";
+import { allowFixturePages } from "../../support/pageforge-audience";
+
+test("blank sections stay inside the owning page and reopen after saving", async ({
+  page,
+  seedOwner,
+}) => {
+  await seedOwner("pageforge");
+  const button = (name: string) => page.getByRole("button", { exact: true, name });
+  await page.goto("/studio/sites/new");
+  await page.getByRole("textbox", { name: "Page title" }).fill("Studio hours");
+  await button("Create page").click();
+  await expect(page).toHaveURL(/\/pages\/[a-f0-9-]+$/);
+  const owningPage = page.url();
+  await button("Add").click();
+  await button("Add blank section").press("Enter");
+  await button("Add text block").click();
+  const body = page.getByRole("textbox", { exact: true, name: "Body" });
+  await body.fill("Open daily");
+  await button("Duplicate block").click();
+  await body.fill("Remove me");
+  await button("Move block up").click();
+  await page.getByText("Delete block", { exact: true }).click();
+  await button("Done").click();
+  await expect(page).toHaveURL(owningPage);
+  await expect(button("Edit section")).toBeFocused();
+  await button("Save design").click();
+  await expect(page.getByText("All changes saved", { exact: true })).toBeVisible();
+  await page.reload();
+  await button("Edit section").press("Enter");
+  await button("1 · Text").click();
+  await expect(body).toHaveValue("Open daily");
+  await button("Cancel").click();
+  await expect(button("Edit section")).toBeFocused();
+  await expect(page).toHaveURL(owningPage);
+});
 
 test("published search is local and checkout stays with the shop", async ({ page, seedOwner }) => {
   await seedOwner("pageforge");
@@ -35,6 +70,7 @@ test("published search is local and checkout stays with the shop", async ({ page
   await page.reload();
   await expect(page.getByRole("heading", { name: "Summer launch" })).toBeVisible();
   await page.getByRole("link", { name: "Review & publish" }).click();
+  await allowFixturePages(page);
   await button("Publish reviewed draft").click();
   await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
   await page.goto(`/${handle}`);

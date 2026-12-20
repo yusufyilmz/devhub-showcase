@@ -7,10 +7,46 @@ import {
   insertPageSection,
   placementFor,
   removeSection,
+  sectionFromBlock,
   updateSection,
 } from "./editor";
 
 describe("Page editor", () => {
+  it("starts without authored content and ignores revoked gallery images", () => {
+    const asset = { bytes: 42, id: crypto.randomUUID(), label: "Garden" };
+    const gallery = createStarterSection(
+      [
+        { ...asset, id: crypto.randomUUID(), status: "revoked" },
+        { ...asset, status: "approved" },
+      ],
+      "gallery",
+    );
+    expect(gallery.document.content).toMatchObject([
+      { images: [{ alt: "Garden", assetId: asset.id }], kind: "gallery" },
+    ]);
+    expect(createStarterSection([], "blank").document).toEqual({
+      content: [],
+      kind: "composition",
+      schemaVersion: 2,
+    });
+  });
+  it("wraps a single registered block in its own editable section and rejects recursive inputs", () => {
+    const page: PageForgePageDraft = {
+      document: { groups: [], schemaVersion: 2, title: "About" },
+      sections: [],
+    };
+    const block = { body: "One block", id: crypto.randomUUID(), kind: "text" };
+    const single = sectionFromBlock(block);
+    insertPageSection(page, single);
+    expect(pageForgePageDraftSchema.parse(page)).toEqual(page);
+    expect(page.document.groups[0]?.slots).toHaveLength(1);
+    expect(single.document.content).toMatchObject([{ body: block.body, kind: "text" }]);
+    expect(single.document.content[0]?.id).not.toBe(block.id);
+    expect(page.sections[0]?.id).toBe(single.id);
+    expect(() => sectionFromBlock(single)).toThrow();
+    expect(() => sectionFromBlock({ ...block, kind: "script" })).toThrow();
+    expect(() => sectionFromBlock({ ...block, children: [single], kind: "group" })).toThrow();
+  });
   it("preserves an unrelated split with an empty pinned slot during removal", () => {
     const page: PageForgePageDraft = {
       document: { groups: [], schemaVersion: 2, title: "Projects" },

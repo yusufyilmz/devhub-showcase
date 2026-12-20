@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
@@ -17,22 +18,20 @@ export default async function Page({
 }) {
   const id = pageForgeIdSchema.safeParse((await params).siteId);
   if (!id.success) notFound();
-  const drafts = await requirePageForgeBuilder();
-  const [site, pages, { error, saved }] = await Promise.all([
-    drafts.readSite(id.data),
-    drafts.listPages(id.data),
-    searchParams,
-  ]);
-  if (!site) notFound();
+  await requirePageForgeBuilder();
+  const releases = await getPageForgeReleases();
+  const [review, { error, saved }] = await Promise.all([releases.review(id.data), searchParams]);
+  if (!review) notFound();
   return (
     <SiteLanguages
-      action={saveSiteTranslations.bind(null, site.id)}
+      action={saveSiteTranslations.bind(null, id.data)}
       error={error}
-      locale={await getInterfaceLocale(`/studio/sites/${site.id}/languages`)}
-      pages={pages}
+      locale={await getInterfaceLocale(`/studio/sites/${id.data}/languages`)}
+      pages={review.pages}
+      publication={review}
       saved={saved}
-      settings={site.settings}
-      siteId={site.id}
+      settings={review.settings}
+      siteId={id.data}
     />
   );
 }

@@ -46,6 +46,24 @@ describe("PreviewToolbar", () => {
     expect(onDeviceChange).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps zoom optional and reports it separately from device and appearance", () => {
+    const onZoomChange = vi.fn();
+    const props = {
+      appearance: "light",
+      device: "desktop",
+      onAppearanceChange: vi.fn(),
+      onDeviceChange: vi.fn(),
+    } as const;
+    const { rerender } = render(<PreviewToolbar {...props} />);
+    expect(screen.queryByRole("group", { name: "Canvas zoom" })).toBeNull();
+    rerender(<PreviewToolbar {...props} onZoomChange={onZoomChange} zoom="fit" />);
+    expect(screen.getByRole("button", { name: "Fit", pressed: true })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "75%" }));
+    expect(onZoomChange).toHaveBeenCalledWith("75");
+    expect(props.onAppearanceChange).not.toHaveBeenCalled();
+    expect(props.onDeviceChange).not.toHaveBeenCalled();
+  });
+
   it("merges caller padding with the preview toolbar's spacing", () => {
     const props = {
       appearance: "light",

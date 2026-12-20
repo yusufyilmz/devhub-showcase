@@ -51,3 +51,17 @@ export const FilteredCards: Story = {
     await expect(args.refresh).toHaveBeenCalledTimes(5);
   },
 };
+
+export const DeviceOverrides: Story = {
+  play: async ({ args, canvas, userEvent }) => {
+    const tablet = canvas.getByRole("switch", { name: "Content group · Tablet" });
+    tablet.focus();
+    await userEvent.keyboard(" ");
+    await expect(tablet).not.toBeChecked();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show on all devices · Content group" }),
+    );
+    await expect(tablet).toBeChecked();
+    await expect(args.refresh).toHaveBeenCalledTimes(2);
+  },
+};

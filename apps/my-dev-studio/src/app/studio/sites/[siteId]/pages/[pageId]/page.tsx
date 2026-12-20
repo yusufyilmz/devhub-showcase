@@ -10,7 +10,13 @@ import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 import { setEditorImageApproval } from "../../../actions";
 import { loadPageDraftAction, saveDesignAction, savePageDraftAction } from "./actions";
-import { acceptSectionAction, proposeSectionAction } from "./section-actions";
+import { archivePreset, listPresets, loadPreset, savePreset } from "./preset-actions";
+import {
+  acceptPageAction,
+  acceptSectionAction,
+  proposePageAction,
+  proposeSectionAction,
+} from "./section-actions";
 
 export const maxDuration = 60;
 
@@ -35,8 +41,23 @@ export default async function EditPage({
         assets={assets.filter((a) => a.status !== "revoked")}
         collections={collections}
         initial={page}
+        pageAssistant={
+          premiumAiConfigured()
+            ? {
+                accept: acceptPageAction.bind(null, scope),
+                propose: proposePageAction.bind(null, scope),
+              }
+            : undefined
+        }
         pageId={pageId}
         pages={pages}
+        presets={{
+          archive: archivePreset.bind(null, { pageId, siteId }),
+          list: listPresets.bind(null, siteId),
+          load: loadPreset.bind(null, { pageId, siteId }),
+          save: savePreset.bind(null, { pageId, siteId }),
+        }}
+        recoveryOwner={result.recoveryOwner}
         save={saveDesignAction.bind(null, siteId, pageId)}
         sectionAssistant={
           premiumAiConfigured()

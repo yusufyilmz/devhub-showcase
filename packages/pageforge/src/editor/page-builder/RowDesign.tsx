@@ -5,8 +5,9 @@ import type { PageForgePageDraft as Page, PageForgeAsset } from "@internal/types
 import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 import { sectionName } from "../../pages/editor";
-import type { GroupEdit } from "../../pages/group-edits";
-import { AssetField, Choice } from "../shared/DesignFields";
+import { AssetField, Choice, StylePicker } from "../shared/DesignFields";
+import { DeviceVisibility } from "../shared/DeviceVisibility";
+import type { Update } from "./PagePanels";
 
 type Row = Page["document"]["groups"][number];
 type Placement = Row["slots"][number]["placements"][number];
@@ -102,13 +103,17 @@ function MinimumHeight({
   );
 }
 
-type Apply = (operation: GroupEdit) => void;
+type Apply = (operation: Update) => void;
 function PlacementDesign({
+  row,
+  slot,
   page,
   placement,
   apply,
 }: {
   page: Page;
+  row: Row;
+  slot: Row["slots"][number];
   placement: Placement;
   apply: Apply;
 }) {
@@ -135,6 +140,17 @@ function PlacementDesign({
         options={["inherit", ...spacing]}
         value={placement.presentation.padding ?? "inherit"}
       />
+      <StylePicker
+        parents={{ column: slot.theme, row: row.theme }}
+        scope="placement"
+        theme={placement.presentation.theme}
+        write={(theme) => set({ theme })}
+      />
+      <DeviceVisibility
+        name={sectionName(section)}
+        value={placement.visibility}
+        write={(visibility) => apply({ placementId: placement.id, type: "visibility", visibility })}
+      />
     </fieldset>
   );
 }
@@ -151,6 +167,7 @@ export function RowDesign({
   page: Page;
 }) {
   const t = useMessages().studio.rowDesign;
+  const columnLabel = useMessages().studio.themeSources.column;
   const available = assets.filter((asset) => asset.status !== "revoked");
   function set(changes: Partial<Omit<Row, "id" | "slots">>) {
     apply({ changes, rowId: row.id, type: "layout" });
@@ -187,11 +204,37 @@ export function RowDesign({
         options={["inherit", ...spacing]}
         value={row.gap ?? "inherit"}
       />
-      {row.slots.flatMap((slot) =>
-        slot.placements.map((placement) => (
-          <PlacementDesign apply={apply} key={placement.id} page={page} placement={placement} />
-        )),
-      )}
+      <StylePicker parents={{}} scope="row" theme={row.theme} write={(theme) => set({ theme })} />
+      {row.slots.map((slot, index) => (
+        <fieldset className="grid gap-sm min-w-0" key={slot.id}>
+          <legend className="text-sm font-semibold">
+            {columnLabel} {index + 1}
+          </legend>
+          <StylePicker
+            parents={{ row: row.theme }}
+            scope="column"
+            theme={slot.theme}
+            write={(theme) =>
+              apply((draft) => {
+                const target = draft.document.groups
+                  .find((item) => item.id === row.id)
+                  ?.slots.find((item) => item.id === slot.id);
+                if (target) target.theme = theme;
+              })
+            }
+          />
+          {slot.placements.map((placement) => (
+            <PlacementDesign
+              apply={apply}
+              key={placement.id}
+              page={page}
+              placement={placement}
+              row={row}
+              slot={slot}
+            />
+          ))}
+        </fieldset>
+      ))}
     </>
   );
 }

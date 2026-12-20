@@ -3,7 +3,12 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { type PreviewAppearance, type PreviewDevice, PreviewToolbar } from "./PreviewToolbar";
+import {
+  type PreviewAppearance,
+  type PreviewDevice,
+  PreviewToolbar,
+  type PreviewZoom,
+} from "./PreviewToolbar";
 
 const meta = {
   args: {
@@ -51,10 +56,19 @@ export const Interactive: Story = {
     const dark = canvas.getByRole("button", { name: "Dark" });
     await userEvent.click(phone);
     await userEvent.click(dark);
+    const zoom = canvas.getByRole("button", { name: "75%" });
+    zoom.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(zoom).toHaveAttribute("aria-pressed", "true");
+    await expect(canvas.getByRole("button", { name: "Fit" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
     await expect(phone).toHaveAttribute("aria-pressed", "true");
     await expect(dark).toHaveAttribute("aria-pressed", "true");
   },
   render: () => {
+    const [zoom, setZoom] = useState<PreviewZoom>("fit");
     const [device, setDevice] = useState<PreviewDevice>("desktop");
     const [appearance, setAppearance] = useState<PreviewAppearance>("light");
     return (
@@ -63,6 +77,8 @@ export const Interactive: Story = {
         device={device}
         onAppearanceChange={setAppearance}
         onDeviceChange={setDevice}
+        onZoomChange={setZoom}
+        zoom={zoom}
       />
     );
   },

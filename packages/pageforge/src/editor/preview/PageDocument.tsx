@@ -129,6 +129,8 @@ function renderDocument({
         }
         data-design-item={editSection || editingId ? sectionId : undefined}
         data-editing={editingId ? editingId === sectionId : undefined}
+        data-selected-section={tools?.selected === sectionId || undefined}
+        id={presentation.variant === "composition" ? undefined : `section-${sectionId}`}
         key={placement.id}
       >
         {editSection && (
@@ -158,7 +160,7 @@ function renderDocument({
         return (
           <PageRow
             backgroundUrl={group.backgroundAssetId && assetUrl(group.backgroundAssetId)}
-            className={visibilityClasses(device, visibility)}
+            className={`${visibilityClasses(device, visibility)} ${tools?.selected === group.id ? "outline-2 outline-primary" : ""}`.trim()}
             gap={group.gap}
             id={tools?.row ? group.id : undefined}
             key={group.id}
@@ -232,6 +234,7 @@ function renderDocument({
         <ThemeScope
           {...scopeProps(slot.theme)}
           className="grid min-w-0 content-start gap-(--track-gap)"
+          data-selected-slot={tools?.selected === slot.id || undefined}
           key={slot.id}
         >
           {items}

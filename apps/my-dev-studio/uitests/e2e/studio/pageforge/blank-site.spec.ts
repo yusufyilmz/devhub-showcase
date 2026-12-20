@@ -11,6 +11,7 @@ import {
   type SeededOwner,
   signInAs,
 } from "../../support/fixture-owners";
+import { allowFixturePages } from "../../support/pageforge-audience";
 import { saveFaqDesign } from "../../support/pageforge-design";
 
 async function signIn(context: BrowserContext, id: string) {
@@ -83,6 +84,79 @@ function siteRpc(request: APIRequestContext, owner: SeededOwner) {
     return response.json();
   };
 }
+
+fixtureTest(
+  "compares site themes, cancels and then saves one draft while refusing a stale tab",
+  async ({ page, context, seedOwner }) => {
+    await seedOwner("pageforge");
+    await page.goto("/studio/sites/new");
+    await page.getByRole("textbox", { name: "Page title" }).fill("Studio comparison");
+    await page.getByRole("button", { name: "Create page" }).click();
+    await page.getByRole("link", { name: "Back to Site Builder" }).click();
+    await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
+
+    async function compare(tab: typeof page) {
+      await tab
+        .getByRole("group", { name: "Site tools" })
+        .getByRole("button", { name: "Theme" })
+        .click();
+      await tab.getByRole("button", { name: "Compare site themes" }).click();
+      const dialog = tab.getByRole("dialog", { name: "Site themes" });
+      await expect(dialog).toBeVisible();
+      return (name: string) => dialog.getByRole("button", { exact: true, name });
+    }
+
+    const trial = await compare(page);
+    await trial("Riviera").click();
+    await trial("Cancel").click();
+    await page.reload();
+    const choose = await compare(page);
+    await expect(choose("Riviera")).toHaveAttribute("aria-pressed", "false");
+    const other = await context.newPage();
+    await other.goto(page.url());
+    const stale = await compare(other);
+    await stale("Kiln").click();
+    await choose("Canopy").click();
+    await choose("Apply to draft").click();
+    await expect(page.getByText("Site theme saved to draft.")).toBeVisible();
+    await stale("Apply to draft").click();
+    await expect(other.getByText(/The saved theme changed/)).toBeVisible();
+    await expect(stale("Kiln")).toHaveAttribute("aria-pressed", "true");
+    await other.close();
+    await page.reload();
+    const saved = await compare(page);
+    await expect(saved("Canopy")).toHaveAttribute("aria-pressed", "true");
+  },
+);
+
+fixtureTest(
+  "interrupted section work resumes separately from the page and clears after save",
+  async ({ page, seedOwner }) => {
+    await seedOwner("pageforge");
+    await page.goto("/studio/sites/new");
+    const button = (name: string) => page.getByRole("button", { exact: true, name });
+    const heading = page.getByRole("textbox", { exact: true, name: "Heading" });
+    await page.getByRole("textbox", { name: "Page title" }).fill("Studio recovery");
+    await button("Create page").click();
+    await saveFaqDesign(page);
+    await button("Edit section").click();
+    await heading.fill("Accepted on page");
+    await button("Done").click();
+    await button("Edit section").click();
+    await heading.fill("Unfinished section");
+    page.once("dialog", (dialog) => dialog.accept());
+    await page.reload();
+    await button("Resume editing").click();
+    await expect(heading).toHaveValue("Unfinished section");
+    await button("Cancel").click();
+    await expect(page.getByRole("heading", { name: "Accepted on page" })).toBeVisible();
+    await button("Save design").click();
+    await expect(page.getByText("All changes saved", { exact: true })).toBeVisible();
+    await page.reload();
+    await expect(button("Edit section")).toBeEnabled();
+    await expect(button("Resume editing")).toHaveCount(0);
+  },
+);
 
 fixtureTest(
   "concurrent section edits require comparing drafts and a second save",
@@ -231,6 +305,7 @@ fixtureTest(
     await expect(heading("Garden table")).toHaveCount(0);
     await page.goto(journal);
     await page.getByRole("link", { name: "Review & publish" }).click();
+    await allowFixturePages(page);
     await button("Publish reviewed draft").click();
     await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
     await page.goto(home);
@@ -642,6 +717,7 @@ fixtureTest(
       expect((await visitor.request.get(`/${handle}`)).status()).toBe(404);
       expect((await visitor.request.get(`/${handle}/about`)).status()).toBe(404);
       await page.getByRole("link", { name: "Review publication" }).click();
+      await allowFixturePages(page);
       await page.getByRole("button", { name: "Publish reviewed draft" }).click();
       await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
       const guest = await visitor.newPage();
@@ -795,6 +871,7 @@ fixtureTest(
       await expect(guest.getByText("Dinner reservations")).toHaveCount(0);
       await page.goto(homeEditor);
       await page.getByRole("link", { name: "Review & publish" }).click();
+      await allowFixturePages(page);
       await page.getByRole("button", { name: "Publish reviewed draft" }).click();
       await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
       await guest.reload();
@@ -916,6 +993,7 @@ for (const starter of [...pilots.slice(0, 1), ...expansion.slice(0, 1)]) {
     await page.getByRole("button", { name: "Create site and manage pages" }).click();
     await expect(page).toHaveURL(/\/studio\/sites\/[a-f0-9-]+$/);
     await page.getByRole("link", { name: "Review publication" }).click();
+    await allowFixturePages(page);
     await expect(page.getByText(/Unedited starter content/)).toBeVisible();
     await page.getByRole("button", { name: "Publish reviewed draft" }).click();
     await expect(page.getByRole("main").getByRole("status")).toContainText("is live");

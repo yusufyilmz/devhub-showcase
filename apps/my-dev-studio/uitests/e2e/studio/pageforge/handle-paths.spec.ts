@@ -126,6 +126,15 @@ test("published authored pages own optional app paths and retain aliases without
     target_site: site,
   });
   expect((await request.get(`/${handle}/calendar`)).status()).toBe(404);
+  for (const target of [home, contentPage]) {
+    const review = await rpc("pageforge_release_review", { target_site: site });
+    await rpc("pageforge_set_page_audience", {
+      page_audience: "public",
+      review_token: review.token,
+      target_page: target,
+      target_site: site,
+    });
+  }
   for (const slug of ["calendar", "tasks", "fitness", "boards", "assistant", "jobs"]) {
     await rpc("manage_site_page", {
       operation: "rename",
@@ -220,6 +229,21 @@ test("published authored pages own optional app paths and retain aliases without
     expect((await request.get(`/${name}/draft-only`, { maxRedirects: 0 })).status()).toBe(404);
   }
 
+  await page.goto(`/studio/sites/${site}/pages/${contentPage}/audience`);
+  await expect(page.getByText("Live now · Public")).toBeVisible();
+  await page.getByRole("button", { name: "Private · Owner preview only" }).click();
+  await page.getByRole("button", { name: "Save visibility change" }).click();
+  await expect(page.getByText("Visibility saved to the draft.")).toBeVisible();
+  expect((await request.get(`/${renamed}/jobs`)).status()).toBe(200);
+  await page.getByRole("link", { name: "Review publication" }).click();
+  await page.getByRole("button", { name: "Publish reviewed draft" }).click();
+  await expect(page.getByRole("main").getByRole("status")).toContainText("is live");
+  expect((await request.get(`/${renamed}`)).status()).toBe(200);
+  for (const name of [handle, renamed]) {
+    for (const slug of ["jobs", "calendar", "draft-only"]) {
+      expect((await request.get(`/${name}/${slug}`, { maxRedirects: 0 })).status()).toBe(404);
+    }
+  }
   const review = await rpc("pageforge_release_review", { target_site: site });
   await rpc("pageforge_change_release", {
     change_kind: "withdraw",

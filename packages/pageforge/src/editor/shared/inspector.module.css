@@ -195,9 +195,12 @@
   font-weight: 600;
 }
 .setting [data-changed] {
+  min-width: 0;
   font-size: 0.7rem;
   font-weight: 500;
   color: var(--muted-foreground);
+  text-align: end;
+  overflow-wrap: anywhere;
 }
 .setting [data-changed="true"] {
   padding: 0.18rem 0.4rem;

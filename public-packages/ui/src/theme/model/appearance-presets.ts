@@ -64,6 +64,7 @@ const studio = {
 
 /** Fully resolved design defaults, shared by the picker, scoped previews and the document. */
 export const interfaceThemePresets: Readonly<Record<AppearanceValue<"theme">, Preset>> = {
+  amarena: { ...paper, companion: "pink", font: "sans", radius: "square" },
   bloom: {
     ...studio,
     animation: "bouncy",
@@ -88,6 +89,7 @@ export const interfaceThemePresets: Readonly<Record<AppearanceValue<"theme">, Pr
     surface: "filled",
     weight: "medium",
   },
+  canopy: { ...paper, companion: "moss", font: "sans", radius: "base" },
   dune: {
     ...paper,
     blur: "soft",
@@ -186,6 +188,14 @@ export const interfaceThemePresets: Readonly<Record<AppearanceValue<"theme">, Pr
     transition: "base",
     weight: "medium",
   },
+  kiln: {
+    ...platform,
+    companion: "orange",
+    radius: "square",
+    shadow: "none",
+    spacing: "compact",
+    tracking: "tight",
+  },
   minimal: {
     ...platform,
     blur: "none",
@@ -208,6 +218,13 @@ export const interfaceThemePresets: Readonly<Record<AppearanceValue<"theme">, Pr
     radius: "base",
     shadow: "soft",
     tracking: "wide",
+  },
+  riviera: {
+    ...platform,
+    companion: "yellow",
+    radius: "rounded",
+    tracking: "tight",
+    transition: "smooth",
   },
   "royal-indigo": { ...platform },
   saas: {

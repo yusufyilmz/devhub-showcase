@@ -17,6 +17,7 @@ export async function getPageForgeReleases() {
     readDraftAsset: releases.readDraftAsset.bind(releases),
     review: releases.review.bind(releases),
     setAssetApproval: releases.setAssetApproval.bind(releases),
+    setAudience: releases.setAudience.bind(releases),
     uploadAsset: releases.uploadAsset.bind(releases),
   };
 }

@@ -14,8 +14,9 @@ import type { ThemeScopeBrand, ThemeScopeMode, ThemeScopeProps } from "./types";
  * so sibling scopes and the document root are unaffected.
  */
 export function ThemeScope({
-  mode,
-  theme,
+  isolated,
+  mode = isolated ? "light" : undefined,
+  theme = isolated ? "platform" : undefined,
   brand,
   appearance,
   className,
@@ -31,7 +32,9 @@ export function ThemeScope({
   const recolors = Boolean(mode || theme || brand);
   const resolvedMode = mode ?? parent?.mode ?? (recolors ? rootMode : undefined);
   const resolvedTheme = theme ?? parent?.theme ?? (recolors ? rootTheme : undefined);
-  const resolvedBrand = brand ?? parent?.brand ?? (recolors ? rootBrand : undefined);
+  const independent = isolated || parent?.isolated;
+  const inheritedBrand = parent?.brand ?? (recolors && !independent ? rootBrand : undefined);
+  const resolvedBrand = isolated ? brand : (brand ?? inheritedBrand);
   const rootAnimation = useRootAttribute("data-animation");
   const rootTransition = useRootAttribute("data-transition");
   const value = useMemo(() => {
@@ -45,10 +48,12 @@ export function ThemeScope({
     return {
       appearance: preferences,
       brand: resolvedBrand,
+      isolated: independent,
       mode: resolvedMode,
       theme: resolvedTheme,
     };
   }, [
+    independent,
     resolvedMode,
     resolvedTheme,
     resolvedBrand,

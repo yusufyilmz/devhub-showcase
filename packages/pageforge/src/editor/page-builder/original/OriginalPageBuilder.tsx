@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { useMessages } from "@internal/config/i18n/react";
 import type {
   PageForgeAsset,
   PageForgeDraft,
@@ -17,6 +18,7 @@ import { Switch } from "@mydevstudio/ui/switch";
 
 import { pageForgeSectionPresets as starters } from "../../../templates/templates";
 import { PageForgePageComposition } from "../../preview/PageComposition";
+import { PreviewViewport } from "../../preview/PreviewViewport";
 import { usePreviewControls } from "../../preview/use-preview-controls";
 import { useDraftGuard } from "../use-draft-guard";
 import type { ApproveImageAction, GalleryActions } from "./GalleryImagesEditor";
@@ -25,6 +27,7 @@ import { PageInspector } from "./PageInspector";
 import { type LoadDraftAction, type SaveDraftAction, usePageDraft } from "./use-page-draft";
 
 export type OriginalLinks = GalleryActions & {
+  audience?: string;
   site: string;
   design: string;
   assistant: (placementId: string) => string;
@@ -59,6 +62,7 @@ export function OriginalPageBuilder({
   pages: { id: string; title: string }[];
 }) {
   const editor = usePageDraft(initial, loadAction, saveAction);
+  const accessLabel = useMessages().pages.audience.access;
   const [selected, setSelected] = useState<string>(initial.document.placements[0]?.id ?? "");
   const [dirty, setDirty] = useState(false);
   const [kind, setKind] = useState<keyof typeof starters>("text");
@@ -144,6 +148,11 @@ export function OriginalPageBuilder({
           {active && !editor.hasEdits && !dirty && !locked && (
             <Button href={links.assistant(active.id)} variant="outline">
               Revise selected section with AI
+            </Button>
+          )}
+          {links.audience && !editor.hasEdits && !dirty && !locked && (
+            <Button href={links.audience} variant="outline">
+              {accessLabel}
             </Button>
           )}
           <Button href={links.preview(pageId)} rel="noopener" target="_blank" variant="outline">
@@ -341,23 +350,19 @@ function PageBuilderCanvas({
   return (
     <section aria-label="Page canvas" className="grid min-w-0 content-start gap-sm">
       <PreviewToolbar {...toolbar} />
-      <div
-        className={
-          toolbar.device === "phone"
-            ? "mx-auto w-full max-w-[320px] overflow-clip rounded-xl border border-border"
-            : "w-full overflow-clip rounded-xl border border-border"
-        }
-      >
-        <PageForgePageComposition
-          assetUrl={(id) => links.assetUrl(id)}
-          content={content}
-          embedded
-          hrefForPage={hrefForPage}
-          mediaPlaceholders
-          navigationLabels={labels}
-          pageId={pageId}
-          settings={{ ...settings, theme }}
-        />
+      <div className="grid h-[70dvh] min-w-0">
+        <PreviewViewport device={toolbar.device} zoom={toolbar.zoom}>
+          <PageForgePageComposition
+            assetUrl={(id) => links.assetUrl(id)}
+            content={content}
+            embedded
+            hrefForPage={hrefForPage}
+            mediaPlaceholders
+            navigationLabels={labels}
+            pageId={pageId}
+            settings={{ ...settings, theme }}
+          />
+        </PreviewViewport>
       </div>
     </section>
   );

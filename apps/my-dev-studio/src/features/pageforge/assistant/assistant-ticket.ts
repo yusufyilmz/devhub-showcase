@@ -13,7 +13,7 @@ const envelope = z.strictObject({
 });
 type Ticket = z.input<typeof envelope>;
 
-type Purpose = "pageforge-proposal-v1" | "section-proposal-v1";
+type Purpose = "pageforge-proposal-v1" | "section-proposal-v1" | "page-layout-proposal-v1";
 
 function sign(payload: string, key: string, purpose: Purpose) {
   return createHmac("sha256", key).update(purpose).update(".").update(payload).digest();

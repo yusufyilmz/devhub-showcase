@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { pageForgeIdSchema, pageForgeSettingsSchema } from "./schema";
 
+const audience = z.enum(["private", "public"]);
 export const pageForgeReviewSchema = z.object({
   active: pageForgeIdSchema.nullable(),
   collections: z
@@ -9,14 +10,39 @@ export const pageForgeReviewSchema = z.object({
     .default([]),
   handle: z.string().nullable(),
   history: z.array(z.object({ createdAt: z.string(), id: pageForgeIdSchema, number: z.number() })),
+  livePages: z
+    .array(
+      z.object({
+        changed: z.boolean(),
+        id: pageForgeIdSchema,
+        path: z.string(),
+        title: z.string(),
+      }),
+    )
+    .default([])
+    .optional(),
+  liveTranslations: z
+    .array(
+      z.object({
+        locale: z.enum(["en", "tr"]),
+        pageId: pageForgeIdSchema,
+        sourcePageId: pageForgeIdSchema,
+      }),
+    )
+    .default([])
+    .optional(),
   pages: z.array(
     z.object({
+      audience: audience.optional(),
       builderRevision: z.number().nullable().optional(),
       id: pageForgeIdSchema,
+      included: z.boolean().optional(),
+      liveAudience: audience.optional(),
       revision: z.number(),
       slug: z.string(),
       stale: z.boolean().optional(),
       title: z.string(),
+      unavailableLinks: z.boolean().optional(),
       visible: z.boolean(),
     }),
   ),

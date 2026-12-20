@@ -10,6 +10,7 @@ export type BlockTools = {
   split: (group: Group, percent: number) => ReactNode;
 };
 export type CanvasTools = {
+  selected?: string;
   section?: (id: string) => ReactNode;
   row?: (group: Row) => ReactNode;
   blocks?: BlockTools;

@@ -113,3 +113,37 @@ export const ReadingHero: Story = {
     await expect(saved.document.groups[0]).not.toHaveProperty("gap");
   },
 };
+
+export const HideOnPhone: Story = {
+  play: async ({ args, canvas, userEvent }) => {
+    const button = (name: string) => canvas.getByRole("button", { name });
+    await userEvent.click(button("Phone"));
+    await userEvent.click(button("Page"));
+    await userEvent.click(canvas.getByText("Row 1"));
+    const phone = canvas.getByRole("switch", { name: "Services · Phone" });
+    phone.focus();
+    await userEvent.keyboard(" ");
+    await expect(canvas.queryByRole("heading", { name: "Services" })).toBeNull();
+    await userEvent.click(button("Outline"));
+    await userEvent.click(button("Show on all devices · Services"));
+    await expect(canvas.getByRole("heading", { name: "Services" })).toBeVisible();
+    await expect(args.save).not.toHaveBeenCalled();
+  },
+};
+
+export const InheritedColumnTheme: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Page" }));
+    await userEvent.click(canvas.getByText("Row 1"));
+    await userEvent.click(canvas.getByText("Column theme"));
+    const reset = await canvas.findByRole("button", {
+      name: "Reset Color mode to inherited value",
+    });
+    await expect(reset).toBeDisabled();
+    await userEvent.click(canvas.getByRole("button", { name: "Mode: dark" }));
+    await expect(reset).toBeEnabled();
+    await expect(canvas.getByText("Dark · Column")).toBeVisible();
+    await userEvent.click(reset);
+    await expect(canvas.getByText("Light · Site")).toBeVisible();
+  },
+};

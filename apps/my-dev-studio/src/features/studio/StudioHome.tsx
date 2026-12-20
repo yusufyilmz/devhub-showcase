@@ -3,7 +3,7 @@ import { Button } from "@mydevstudio/ui/button";
 
 import { newPagePath, sitePath, sitesPath } from "@/features/pageforge/routes";
 
-type Site = { id: string; handle: string | null; settings: { title: string } };
+type Site = { published?: boolean; id: string; handle: string | null; settings: { title: string } };
 
 export function StudioHome({
   builderEnabled,
@@ -54,11 +54,12 @@ export function StudioHome({
             <p className="text-muted-foreground">{labels.empty}</p>
           ) : (
             <ul className="grid gap-sm sm:grid-cols-2">
-              {sites.map(({ id, handle, settings }) => (
+              {sites.map(({ id, handle, settings, published }) => (
                 <li className="grid gap-sm rounded-xl border border-border bg-card p-lg" key={id}>
                   <h3 className="text-lg font-semibold">{settings.title}</h3>
                   <p className="text-muted-foreground">
-                    {handle ? `/${handle}` : labels.privateDraft}
+                    {published ? getMessages(locale).studio.sites.published : labels.privateDraft}
+                    {handle && ` · /${handle}`}
                   </p>
                   <div className="flex flex-wrap gap-xs">
                     <Button

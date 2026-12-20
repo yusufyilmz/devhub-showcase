@@ -144,6 +144,21 @@ describe("PageForge builder records", () => {
     split.leftPercent = 100;
     expect(pageForgeBuilderRecordSchema.safeParse(template).success).toBe(false);
   });
+  it("keeps labels separate from explicit built-in, versioned or absent metadata", () => {
+    for (const metadata of [undefined, tag, { key: "about", source: "built-in", version: 1 }]) {
+      const record = JSON.parse(
+        JSON.stringify({
+          kind: "page",
+          page: {
+            ...page,
+            document: { ...page.document, pageType: metadata, title: "Case study" },
+          },
+          schemaVersion: 1,
+        }),
+      );
+      expect(pageForgeBuilderRecordSchema.parse(record)).toEqual(record);
+    }
+  });
   it("round trips site defaults, pages, custom types, presets and bound blocks", () => {
     for (const record of [
       { kind: "site", theme },

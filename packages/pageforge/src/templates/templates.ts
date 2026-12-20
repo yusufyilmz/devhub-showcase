@@ -321,6 +321,8 @@ export function instantiatePageForgeTemplate(input: {
   home: string;
   title: string;
   slug?: string;
+  /** Stable destination for a retried one-page allocation. */
+  singlePageId?: string;
 }) {
   const starter = pageForgeStarters.find((entry) => pageForgeTemplateKey(entry) === input.key);
   if (!starter) throw new Error("Unknown starter version");
@@ -329,11 +331,13 @@ export function instantiatePageForgeTemplate(input: {
     !selected.length ||
     selected.length !== input.choices.length ||
     !selected.some(({ key }) => key === input.home) ||
-    (input.slug !== undefined && selected.length !== 1)
+    ((input.slug !== undefined || input.singlePageId !== undefined) && selected.length !== 1)
   )
     throw new Error("Choose a valid page selection and homepage");
 
-  const pageIds = new Map(selected.map(({ id }) => [id as string, crypto.randomUUID()]));
+  const pageIds = new Map(
+    selected.map(({ id }) => [id as string, input.singlePageId ?? crypto.randomUUID()]),
+  );
   const home = selected.find(({ key }) => key === input.home);
   if (!home) throw new Error("Invalid homepage");
 

@@ -4,10 +4,11 @@ import { redirect } from "next/navigation";
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 import { clonePageForgeDraft } from "@internal/pageforge/transfer";
-import { pageForgeHandleSchema, pageForgeIdSchema } from "@internal/types";
+import { pageForgeIdSchema } from "@internal/types";
 
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { sitePath, sitesPath } from "@/features/pageforge/routes";
+import { optionalSiteHandle } from "@/features/pageforge/site-builder/optional-site-handle";
 import {
   PageForgeSourceUnavailable,
   reviewPageForgeSource,
@@ -35,7 +36,7 @@ export async function reviewSiteImport(
 
 export async function applySiteImport(form: FormData) {
   const drafts = await requirePageForgeBuilder();
-  const handle = pageForgeHandleSchema.safeParse(form.get("handle"));
+  const handle = optionalSiteHandle.safeParse(form.get("handle"));
   const requestId = pageForgeIdSchema.safeParse(form.get("requestId"));
   if (!handle.success || !requestId.success || form.get("confirmed") !== "yes")
     redirect(`${importPath}?error=invalid`);

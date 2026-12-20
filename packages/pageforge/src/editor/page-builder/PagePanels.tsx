@@ -1,5 +1,7 @@
 "use client";
 
+import { Fragment, useState } from "react";
+
 import { useMessages } from "@internal/config/i18n/react";
 import type {
   PageForgeAsset,
@@ -34,6 +36,7 @@ import {
   insertionSides,
   type InsertTarget as Target,
 } from "../../pages/group-edits";
+import type { DraftHistory } from "../../sections/history";
 import { SectionCatalog } from "../section-builder/SectionCatalog";
 import {
   type SectionAssistant,
@@ -48,12 +51,20 @@ import {
   StylePicker,
 } from "../shared/DesignFields";
 import { CombineColumns, MoveSection, usePlacementDrag } from "./GroupControls";
+import { type Presets, PrivatePresets } from "./PrivatePresets";
 import { PageDesign, RowDesign } from "./RowDesign";
+import { TemplateSections } from "./TemplateSections";
 
 type Page = PageForgePageDraft;
 export type Update = GroupEdit | ((draft: Page) => void);
 type Section = Page["sections"][number];
-const sectionIcons = { faq: CircleHelp, gallery: Images, services: LayoutGrid, text: Type };
+const sectionIcons = {
+  blank: PanelTop,
+  faq: CircleHelp,
+  gallery: Images,
+  services: LayoutGrid,
+  text: Type,
+};
 export type Panel = "catalog" | "add" | "outline" | "page" | Category | null;
 function pagePanelTitle(panel: Panel, page: Page, target?: Target) {
   switch (panel) {
@@ -81,26 +92,79 @@ function ColumnWidth({
   page: Page;
   change: (update: GroupEdit) => void;
 }) {
+  const t = useMessages().studio.rowDesign;
+  const [pending, setPending] = useState<number>();
   const width = row.leftPercent ?? 50;
+  function setWidth(value?: number) {
+    setPending(undefined);
+    if (value !== undefined && value !== width)
+      change({ changes: { leftPercent: value }, rowId: row.id, type: "layout" });
+  }
   return (
-    <div className="grid gap-xs text-sm">
-      Left column {width}%
+    <div className="grid gap-sm text-sm">
+      <fieldset className="flex flex-wrap gap-xs">
+        <legend className="mb-xs">{t.ratio}</legend>
+        {[35, 50, 65].map((value) => (
+          <Button
+            aria-pressed={width === value}
+            key={value}
+            onClick={() => setWidth(value)}
+            size="sm"
+            variant={width === value ? "default" : "outline"}
+          >
+            {value} / {100 - value}
+          </Button>
+        ))}
+      </fieldset>
+      Left column {pending ?? width}%
       <Slider
         aria-label="Left column width"
         max={75}
         min={25}
-        onValueChange={([value]) => {
-          if (value !== undefined)
-            change({ changes: { leftPercent: value }, rowId: row.id, type: "layout" });
-        }}
-        value={[width]}
+        onPointerCancel={() => setPending(undefined)}
+        onPointerDownCapture={() => setPending(width)}
+        onValueChange={([value]) => setPending((drag) => (drag === undefined ? undefined : value))}
+        onValueCommit={([value]) => setWidth(value)}
+        value={[pending ?? width]}
       />
+      <fieldset className="flex flex-wrap gap-xs">
+        <legend className="mb-xs">{t.pin}</legend>
+        {[t.pinLeft, t.pinRight, t.unpin].map((label, index) => {
+          const pinSlotId = row.slots[index]?.id;
+          const selected = row.pinSlotId === pinSlotId;
+          return (
+            <Button
+              aria-pressed={selected}
+              key={label}
+              onClick={() => {
+                if (!selected) change({ changes: { pinSlotId }, rowId: row.id, type: "layout" });
+              }}
+              size="sm"
+              variant={selected ? "default" : "outline"}
+            >
+              {label}
+            </Button>
+          );
+        })}
+      </fieldset>
       <CombineColumns change={change} page={page} row={row} />
     </div>
   );
 }
 
+function containsSelection(row: Page["document"]["groups"][number], selected?: string) {
+  return (
+    row.id === selected ||
+    row.slots.some(
+      (slot) => slot.id === selected || slot.placements.some((item) => item.sectionId === selected),
+    )
+  );
+}
+
 export function PagePanels({
+  presets,
+  selected,
+  selectItem,
   sectionAssistant,
   revision,
   assetUrl,
@@ -117,23 +181,31 @@ export function PagePanels({
   target,
 }: {
   assetUrl: (id: string) => string;
+  presets?: Presets;
   sectionAssistant?: SectionAssistant;
   revision: number;
   insertSection: (draft: PageForgeSectionDraft, position?: Target) => void;
   add: (kind: keyof typeof sectionIcons) => void;
   assets: PageForgeAsset[];
   busy: boolean;
-  change: (update: Update) => void;
+  change: (update: Update) => false | DraftHistory<Page>;
   duplicate: (placementId: string) => void;
   openSection: (section: Section) => void;
   page: Page;
   panel: Panel;
+  selected?: string;
+  selectItem: (id?: string) => void;
   selectPanel: (value: Panel, target?: Target) => void;
   target?: Target;
 }) {
   const { removeSection, placementFor } = model;
-  const t = useMessages().studio.sectionTools;
+  const hasImages = assets.some((asset) => asset.status !== "revoked");
+  const { deviceVisibility, sectionTools: t } = useMessages().studio;
   const drag = usePlacementDrag(change);
+  function inspect(id?: string) {
+    selectItem(id);
+    selectPanel("page");
+  }
   function changeTheme(theme: PageForgeSectionTheme) {
     change((d) => {
       d.document.theme = theme;
@@ -141,7 +213,12 @@ export function PagePanels({
   }
   const layout = (
     <div className="grid min-w-0 gap-md">
-      <SpacingPicker name="Page spacing" theme={page.document.theme} write={changeTheme} />
+      <SpacingPicker
+        name="Page spacing"
+        scope="page"
+        theme={page.document.theme}
+        write={changeTheme}
+      />
       <p className="text-sm text-muted-foreground">
         Rows and sections follow this spacing unless you override it.
       </p>
@@ -155,8 +232,18 @@ export function PagePanels({
           }),
         );
         return (
-          <details className="min-w-0 rounded-lg border p-sm" key={row.id}>
-            <summary className="flex cursor-pointer items-center gap-sm">
+          <details
+            className="min-w-0 rounded-lg border p-sm"
+            key={row.id}
+            open={containsSelection(row, selected)}
+          >
+            <summary
+              className="flex cursor-pointer items-center gap-sm"
+              onClick={(event) => {
+                event.preventDefault();
+                selectItem(containsSelection(row, selected) ? undefined : row.id);
+              }}
+            >
               <span className="w-16 shrink-0">
                 <LayoutSample
                   layout={row.slots.length === 2 ? "split" : "single"}
@@ -203,23 +290,53 @@ export function PagePanels({
       title={pagePanelTitle(panel, page, target)}
     >
       {panel === "catalog" ? (
-        <SectionCatalog assets={assets} assetUrl={assetUrl} onAdd={insertSection} />
+        <>
+          {presets && !busy && (
+            <PrivatePresets
+              insert={insertSection}
+              key={revision}
+              page={page}
+              presets={presets}
+              replace={(copy) =>
+                Boolean(
+                  change((draft) => {
+                    draft.document = {
+                      ...copy.document,
+                      seo: draft.document.seo,
+                      title: draft.document.title,
+                    };
+                    draft.sections = copy.sections;
+                  }),
+                )
+              }
+            />
+          )}
+          <TemplateSections
+            assets={assets}
+            assetUrl={assetUrl}
+            busy={busy}
+            onApply={(update) => Boolean(change(update))}
+            page={page}
+            target={target}
+          />
+          <SectionCatalog assets={assets} assetUrl={assetUrl} onAdd={insertSection} />
+        </>
       ) : panel === "add" || panel === "outline" ? (
         <fieldset data-outline="" disabled={busy}>
           {panel === "add" ? (
             <>
               <div data-insert="">
-                {(["text", "services", "faq", "gallery"] as const).map((kind) => {
+                {(["blank", "text", "services", "faq", "gallery"] as const).map((kind) => {
                   const Icon = sectionIcons[kind];
                   return (
                     <Button
-                      disabled={kind === "gallery" && !assets.length}
+                      disabled={kind === "gallery" && !hasImages}
                       key={kind}
                       onClick={() => add(kind)}
                       variant="outline"
                     >
                       <Icon />
-                      Add {kind === "faq" ? "FAQ" : kind}
+                      {kind === "blank" ? t.addBlank : <>Add {kind === "faq" ? "FAQ" : kind}</>}
                     </Button>
                   );
                 })}
@@ -232,7 +349,7 @@ export function PagePanels({
                   </Button>
                 )}
               </div>
-              {!assets.length && <small>Add an image in Site Builder to use a gallery.</small>}
+              {!hasImages && <small>Add an image in Site Builder to use a gallery.</small>}
               {sectionAssistant && (
                 <SectionProposalReview
                   assistant={sectionAssistant}
@@ -244,7 +361,7 @@ export function PagePanels({
             </>
           ) : (
             <>
-              <Button data-menu-row="" onClick={() => selectPanel("page")} variant="outline">
+              <Button data-menu-row="" onClick={() => inspect()} variant="outline">
                 <FileText />
                 <span className="min-w-0 flex-1 truncate text-left">{page.document.title}</span>
                 <ChevronRight />
@@ -253,7 +370,14 @@ export function PagePanels({
                 <div className="grid gap-xs pl-sm" key={row.id}>
                   <div data-menu-row="">
                     {row.slots.length === 2 ? <Columns2 /> : <PanelTop />}
-                    <span className="flex-1">Row {i + 1}</span>
+                    <Button
+                      aria-pressed={selected === row.id}
+                      className="flex-1 justify-start"
+                      onClick={() => inspect(row.id)}
+                      variant="ghost"
+                    >
+                      Row {i + 1}
+                    </Button>
                     <MoveButtons
                       count={page.document.groups.length}
                       index={i}
@@ -270,13 +394,18 @@ export function PagePanels({
                   {row.slots.map((slot, j) => (
                     <div className="grid gap-xs pl-sm" key={slot.id}>
                       <div data-menu-row="" {...drag.target(row.id, slot)}>
-                        <span className="flex-1">
+                        <Button
+                          aria-pressed={selected === slot.id}
+                          className="flex-1 justify-start"
+                          onClick={() => inspect(slot.id)}
+                          variant="ghost"
+                        >
                           {row.slots.length === 1
                             ? "Full width"
                             : j === 0
                               ? "Left column"
                               : "Right column"}
-                        </span>
+                        </Button>
                         <Button
                           aria-label={`Add to row ${i + 1}, column ${j + 1}`}
                           onClick={() =>
@@ -294,56 +423,76 @@ export function PagePanels({
                         if (!section) return null;
                         const title = sectionName(section);
                         return (
-                          <div
-                            data-menu-row=""
-                            data-placement={p.id}
-                            key={p.id}
-                            {...drag.target(row.id, slot, p.id)}
-                          >
-                            <Button
-                              aria-label={`Edit ${title}`}
-                              data-item-label=""
-                              onClick={() => openSection(section)}
-                              variant="ghost"
+                          <Fragment key={p.id}>
+                            <div
+                              data-active={selected === section.id}
+                              data-menu-row=""
+                              data-placement={p.id}
+                              {...drag.target(row.id, slot, p.id)}
                             >
-                              <Layers />
-                              <span className="truncate">{title}</span>
-                            </Button>
-                            {(page.document.groups.length > 1 ||
-                              row.slots.length > 1 ||
-                              slot.placements.length > 1) && (
-                              <MoveSection change={change} drag={drag} page={page} placement={p} />
-                            )}
-                            <Button
-                              aria-label={t.copySection}
-                              onClick={() => duplicate(p.id)}
-                              presentation="icon"
-                              size="sm"
-                              title={t.copySection}
-                              variant="ghost"
-                            >
-                              <Copy />
-                            </Button>
-                            <Button
-                              aria-label="Delete section"
-                              onClick={() => change((d) => removeSection(d, section.id))}
-                              presentation="icon"
-                              size="sm"
-                              variant="ghost"
-                            >
-                              <Trash2 />
-                            </Button>
-                            <Switch
-                              aria-label={`Show ${title}`}
-                              checked={p.visible}
-                              onCheckedChange={(show) =>
-                                change((d) => {
-                                  const placement = placementFor(d, section.id);
-                                  if (placement) placement.visible = show;
-                                })
-                              }
-                            />
-                          </div>
+                              <Button
+                                aria-label={`Edit ${title}`}
+                                aria-pressed={selected === section.id}
+                                data-item-label=""
+                                onClick={() => openSection(section)}
+                                variant="ghost"
+                              >
+                                <Layers />
+                                <span className="truncate">{title}</span>
+                              </Button>
+                              {(page.document.groups.length > 1 ||
+                                row.slots.length > 1 ||
+                                slot.placements.length > 1) && (
+                                <MoveSection
+                                  change={change}
+                                  drag={drag}
+                                  page={page}
+                                  placement={p}
+                                />
+                              )}
+                              <Button
+                                aria-label={t.copySection}
+                                onClick={() => duplicate(p.id)}
+                                presentation="icon"
+                                size="sm"
+                                title={t.copySection}
+                                variant="ghost"
+                              >
+                                <Copy />
+                              </Button>
+                              <Button
+                                aria-label="Delete section"
+                                onClick={() => change((d) => removeSection(d, section.id))}
+                                presentation="icon"
+                                size="sm"
+                                variant="ghost"
+                              >
+                                <Trash2 />
+                              </Button>
+                              <Switch
+                                aria-label={`Show ${title}`}
+                                checked={p.visible}
+                                onCheckedChange={(show) =>
+                                  change((d) => {
+                                    const placement = placementFor(d, section.id);
+                                    if (placement) placement.visible = show;
+                                  })
+                                }
+                              />
+                            </div>
+                            {p.visible &&
+                              p.visibility &&
+                              Object.values(p.visibility).includes(false) && (
+                                <Button
+                                  aria-label={`${deviceVisibility.all} · ${title}`}
+                                  onClick={() => change({ placementId: p.id, type: "visibility" })}
+                                  size="sm"
+                                  variant="outline"
+                                >
+                                  {deviceVisibility.all}
+                                </Button>
+                              )}
+                          </Fragment>
                         );
                       })}
                     </div>

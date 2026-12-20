@@ -1971,6 +1971,18 @@ export type Database = {
         Returns: boolean;
       };
       pageforge_list_assets: { Args: { target_site: string }; Returns: Json };
+      pageforge_list_presets: { Args: { target_site: string }; Returns: Json };
+      pageforge_manage_definition: {
+        Args: {
+          expected_revision: number;
+          payload: Json;
+          record_kind: string;
+          target_id: string;
+          target_page: string;
+          target_site: string;
+        };
+        Returns: number;
+      };
       pageforge_operator_withdraw: {
         Args: { expected_release: string; target_site: string };
         Returns: boolean;
@@ -2021,6 +2033,10 @@ export type Database = {
           target_site: string;
         };
         Returns: number;
+      };
+      pageforge_set_page_audience: {
+        Args: { page_audience: string; review_token: string; target_page: string; target_site: string };
+        Returns: boolean;
       };
       pageforge_set_asset_approval: {
         Args: { approved: boolean; target_asset: string; target_site: string };

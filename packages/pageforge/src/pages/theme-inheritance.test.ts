@@ -68,6 +68,27 @@ describe("Builder theme inheritance", () => {
     expect(block.sources).toMatchObject({ font: "group", weight: "section" });
     expect(block.values.font).toBe("mono");
   });
+  it("follows row, column and placement by scope and preserves upstream motion limits", () => {
+    const input = context();
+    input.site.animation = "none";
+    const row = input.page.document.groups[0];
+    const column = row?.slots[0];
+    const placement = column?.placements[0];
+    if (!row || !column || !placement) throw new Error("Missing row");
+    row.theme = { animation: "smooth", brand: "blue" };
+    column.theme = { brand: "violet" };
+    placement.presentation.theme = { brand: "pink" };
+    const resolve = (parents: Parameters<typeof inherit>[4]) =>
+      inherit(input, {}, false, () => ({}), parents);
+    expect(resolve({}).sources.brand).toBe("page");
+    expect(resolve({ row: row.theme }).sources.brand).toBe("row");
+    expect(resolve({ column: column.theme, row: row.theme }).sources.brand).toBe("column");
+    const section = themeInheritance(input, {});
+    expect(section.sources).toMatchObject({ animation: "site", brand: "placement" });
+    expect(section.values).toMatchObject({ animation: "none", brand: "pink" });
+    const block = themeInheritance(input, {}, true);
+    expect(block.sources).toMatchObject({ brand: "placement", font: "group", weight: "section" });
+  });
   it("reveals preset values until the preset is cleared", () => {
     const input = context();
     const local = { font: "mono", theme: "bloom", weight: "semibold" } as const;

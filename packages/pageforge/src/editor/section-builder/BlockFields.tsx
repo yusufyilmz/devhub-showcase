@@ -175,6 +175,7 @@ export function NodeFields({
     <fieldset className="grid min-w-0 gap-sm">
       <legend className="capitalize">{node.kind}</legend>
       <StylePicker
+        scope={node.kind === "group" ? "group" : "block"}
         theme={node.theme}
         write={(theme) => {
           node.theme = theme;

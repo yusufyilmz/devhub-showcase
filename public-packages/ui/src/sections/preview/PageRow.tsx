@@ -1,4 +1,6 @@
-import type { ReactElement, ReactNode } from "react";
+"use client";
+
+import { type ReactElement, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { cn } from "../../styles/cn";
 import { ThemeScope, type ThemeScopeProps } from "../../theme/theme-scope";
@@ -43,8 +45,57 @@ function rowStyle(group: PageRowProps) {
   return {
     ...splitStyle(leftPercent ?? 50, gap ? previewSpacing[gap] : "var(--spacing-lg)"),
     ...rowBackground(group),
-    minHeight: minHeight === "half" ? "50svh" : minHeight === "full" ? "100svh" : minHeight,
+    // The editor provides a size container. With no container, cqh falls back to svh.
+    minHeight: minHeight === "half" ? "50cqh" : minHeight === "full" ? "100cqh" : minHeight,
   };
+}
+
+function PinnedColumn({ children }: { children: ReactNode }) {
+  const rail = useRef<HTMLDivElement>(null);
+  const [offset, setOffset] = useState<number>();
+  useEffect(() => {
+    const node = rail.current;
+    if (!node) return;
+    const viewport = node.closest<HTMLElement>("[data-preview-viewport]");
+    const header = node.closest("main, section[tabindex='-1']")?.previousElementSibling;
+    function measure() {
+      if (!node) return;
+      const available = viewport?.clientHeight ?? window.innerHeight;
+      const height = node.offsetHeight;
+      const style = header?.matches("[data-page-header]") && getComputedStyle(header);
+      const above =
+        header instanceof HTMLElement &&
+        style &&
+        (style.position === "sticky" || style.position === "fixed")
+          ? header.offsetHeight + (Number.parseFloat(style.top) || 0)
+          : 0;
+      const gap = Math.max(0, (Number.parseFloat(getComputedStyle(node).top) || 0) - (offset ?? 0));
+      setOffset(height > 0 && height + above + gap * 2 <= available ? above : undefined);
+    }
+    const observer =
+      typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
+    observer?.observe(node);
+    if (header) observer?.observe(header);
+    if (viewport) observer?.observe(viewport);
+    window.addEventListener("resize", measure);
+    measure();
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [offset]);
+  return (
+    <div className="min-w-0 wrap-anywhere">
+      <div
+        className={offset !== undefined ? "@min-[48rem]:sticky" : undefined}
+        data-pinned-column=""
+        ref={rail}
+        style={{ top: `calc(var(--spacing-xl) + ${offset ?? 0}px)` }}
+      >
+        {children}
+      </div>
+    </div>
+  );
 }
 
 /** Slots are rendered by the host after applying visibility and access rules. */
@@ -65,10 +116,8 @@ export function PageRow(props: PageRowProps) {
         style={rowStyle(props)}
       >
         {slots.map((slot, index) =>
-          index === pinnedIndex ? (
-            <div className="min-w-0" key={slot.key}>
-              <div className="@min-[48rem]:sticky @min-[48rem]:top-(--spacing-xl)">{slot}</div>
-            </div>
+          slots.length === 2 && index === pinnedIndex ? (
+            <PinnedColumn key={slot.key}>{slot}</PinnedColumn>
           ) : (
             slot
           ),

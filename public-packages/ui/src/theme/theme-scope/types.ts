@@ -35,6 +35,7 @@ export type ThemeScopeAppearance = Pick<
 >;
 
 export type ThemeScopeValue = {
+  isolated?: boolean;
   mode?: ThemeScopeMode;
   theme?: AppearanceValue<"theme">;
   brand?: ThemeScopeBrand;
@@ -42,6 +43,8 @@ export type ThemeScopeValue = {
 };
 
 export type ThemeScopeProps = ComponentPropsWithoutRef<"div"> & {
+  /** Start a separate preview without the host palette, font or spacing. Motion limits still apply. */
+  isolated?: boolean;
   /** Leave out to inherit. A device-following "system" mode belongs to the document root. */
   mode?: ThemeScopeMode;
   theme?: AppearanceValue<"theme">;

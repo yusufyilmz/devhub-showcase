@@ -1,5 +1,6 @@
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { SitesView } from "@/features/pageforge/site-builder/SitesView";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 import { createSite } from "./actions";
 
@@ -14,5 +15,13 @@ export default async function SitesPage({
     drafts.usage(),
     searchParams,
   ]);
-  return <SitesView createSite={createSite} error={error} sites={sites} usage={usage} />;
+  return (
+    <SitesView
+      createSite={createSite}
+      error={error}
+      locale={await getInterfaceLocale("/studio/sites")}
+      sites={sites}
+      usage={usage}
+    />
+  );
 }

@@ -3,6 +3,7 @@
 import { PageBuilder, type PageBuilderProps } from "@internal/pageforge/page-builder";
 
 import {
+  audiencePath,
   draftAssetPath,
   pagePath,
   previewPath,
@@ -12,7 +13,16 @@ import {
 
 type Props = Pick<
   PageBuilderProps,
-  "initial" | "snapshot" | "settings" | "save" | "assets" | "collections" | "sectionAssistant"
+  | "initial"
+  | "recoveryOwner"
+  | "presets"
+  | "snapshot"
+  | "settings"
+  | "save"
+  | "assets"
+  | "collections"
+  | "pageAssistant"
+  | "sectionAssistant"
 > & {
   siteId: string;
   pageId: string;
@@ -26,6 +36,7 @@ export function DesignBuilder({ siteId, pageId, pages, ...props }: Props) {
       {...props}
       assetUrl={(id) => draftAssetPath(siteId, id)}
       links={{
+        audience: audiencePath(siteId, pageId),
         original: `${pagePath(siteId, pageId)}?builder=original`,
         preview: previewPath(siteId, pageId),
         release: releasePath(siteId),

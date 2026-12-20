@@ -42,7 +42,16 @@ async function load<T>(
     snapshot?.record.kind === "page"
       ? { base: snapshot.basePageRevision, page: snapshot.record.page, revision: snapshot.revision }
       : null;
-  return { design, designAvailable: snapshot !== undefined, page, pageId, pages, site, siteId };
+  return {
+    design,
+    designAvailable: snapshot !== undefined,
+    page,
+    pageId,
+    pages,
+    recoveryOwner: drafts.recoveryOwner,
+    site,
+    siteId,
+  };
 }
 
 const unreadable = Symbol("unreadable draft");
