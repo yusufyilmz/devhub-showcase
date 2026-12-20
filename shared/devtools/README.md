@@ -60,7 +60,7 @@ The CLI uses [bundled check defaults](checks/configs/) in both the workspace and
 - [Dependency rules](mydevstudio/configs/.dependency-cruiser.cjs), [Knip settings](mydevstudio/configs/knip.json) and [depcheck exceptions](mydevstudio/configs/.depcheckrc) apply to this workspace. The [UI effects baseline, Figma snapshot and allowlist](mydevstudio/configs/ui-effects/) belong to Studio.
 - [Workspace setup](mydevstudio/setup/cli.ts) runs through `pnpm run setup`. Use `--skip-install` to skip dependencies, `--skip-supabase` to skip local database startup and migrations, or `--with-e2e` to install Chromium. `pnpm dev:setup` only initializes the app's local defaults and preserves existing files. Add `--supabase` to use a running local stack.
 - `pnpm cv:generate` uses the [CV generator](mydevstudio/generators/cv.ts) and `generators.cvTemplate`. The generator and [UI registry renderer](mydevstudio/catalog/ui-registry.ts) resolve Studio modules through `hostManifest` and `hostModules`.
-- [Deployment selection](mydevstudio/ci/changes.ts), the [Vercel build filter](mydevstudio/ci/ignore-build.sh) and [Studio stylesheet test](mydevstudio/checks/studio-styles.test.ts) use this repository's scripts and paths.
+- [Deployment selection](mydevstudio/ci/changes.ts) applies this repository's rules to the [portable command](ci/changes.ts), the [Vercel build filter](mydevstudio/ci/ignore-build.sh) and [Studio stylesheet test](mydevstudio/checks/studio-styles.test.ts) use this repository's scripts and paths.
 
 ### Check a local npm release
 
@@ -199,6 +199,7 @@ The shortcuts below belong to this repository. Use the executable column when se
 | Search the repository | `devtools lookup Button` | `pnpm lookup Button` |
 | Summarize Playwright results | `devtools ci playwright-summary` | `pnpm ci:playwright-summary` |
 | Build a screenshot report | `devtools ci visual-report` | `pnpm ci:visual-report` |
+| Select the apps a change affects | `devtools ci changes` | `node shared/devtools/mydevstudio/ci/changes.ts` |
 | Compare Figma components | `devtools figma diff` (also `devtools figma-diff`) | `pnpm figma:diff` |
 | Preview the agent guide | `devtools agents --dry-run` | `pnpm generate:agents-md --dry-run` |
 | Generate catalogs | `devtools catalogs` or `devtools catalogs --ui` | `pnpm generate:catalogs` or `pnpm generate:ui-catalog` |
@@ -313,6 +314,7 @@ The [CI commands](ci/cli.ts) read existing Playwright JSON results. Relative pat
 ```sh
 devtools ci playwright-summary "Browser tests" results.json
 devtools ci visual-report results.json screenshots/ visual-report.html
+devtools ci changes --paths --app web --app-path apps/web/ --shared-path libs/ libs/a.ts
 ```
 
 - [playwright-summary](ci/playwright-summary.ts) prints Markdown. In GitHub Actions, pass `--step-summary "$GITHUB_STEP_SUMMARY"` to append it to the job summary and `--github-output "$GITHUB_OUTPUT"` to set the `summary` step output.

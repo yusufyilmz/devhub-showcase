@@ -48,6 +48,19 @@ describe("Studio deployment selection", () => {
     });
   });
 
+  it("takes app name and paths from the command line", () => {
+    const run = (...args: string[]) =>
+      spawnSync(process.execPath, [join(import.meta.dirname, "changes.ts"), ...args], {
+        encoding: "utf8",
+        env: { NODE_ENV: "test" },
+      });
+    const rules = ["--app", "docs", "--app-path", "apps/docs/", "--shared-path", "libs/"];
+    expect(run("--paths", ...rules, "apps/docs/a.md").stdout.trim()).toBe('{"docs":true}');
+    expect(run("--paths", ...rules, "libs/x.ts").stdout.trim()).toBe('{"docs":true}');
+    expect(run("--paths", ...rules, "apps/other/a.ts").stdout.trim()).toBe('{"docs":false}');
+    expect(run("--paths", "shared/ui/a.ts").stdout.trim()).toBe('{"studio":true}');
+  });
+
   it("keeps all and studio dispatches compatible and rejects retired targets", () => {
     const select = (application: string) =>
       deploymentSelection("workflow_dispatch", { inputs: { application } }, "", ".");

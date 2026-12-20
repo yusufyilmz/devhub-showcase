@@ -33,6 +33,19 @@ describe("CI reports", () => {
     expect(readFileSync(join(client.root, "job.txt"), "utf8")).toContain(result.stdout);
   });
 
+  it("selects an app from rules given on the command line", ({ onTestFinished }) => {
+    const client = project();
+    onTestFinished(client.cleanup);
+    const rules = ["--app", "web", "--app-path", "apps/web/", "--shared-path", "libs/"];
+    const run = (...paths: string[]) =>
+      client.run("../cli.ts", "ci", "changes", "--paths", ...rules, ...paths);
+    expect(run("apps/web/page.tsx").stdout.trim()).toBe('{"web":true}');
+    expect(run("libs/a.ts").stdout.trim()).toBe('{"web":true}');
+    expect(run("pnpm-lock.yaml").stdout.trim()).toBe('{"web":true}');
+    expect(run("apps/api/a.ts", "docs/a.md").stdout.trim()).toBe('{"web":false}');
+    expect(client.run("../cli.ts", "ci", "changes", "--paths", "a.ts").status).not.toBe(0);
+  });
+
   it("writes an HTML report with local baselines and a default output path", ({
     onTestFinished,
   }) => {
