@@ -6,6 +6,7 @@ import { Button } from "@mydevstudio/ui/button";
 import { ArrowLeft, ArrowRight, Eye, FileText, Globe, House, Plus } from "@mydevstudio/ui/icons";
 
 import { PageOptionsButton, SitePreview, SiteTools } from "./SiteTools";
+import { sitePanel } from "./styles";
 
 type Page = {
   id: string;
@@ -58,7 +59,7 @@ export function SiteBuilder({
             </div>
           </header>
           {error}
-          <section className="grid gap-md rounded-xl border border-border bg-card p-lg" id="pages">
+          <section className={sitePanel} id="pages">
             <div>
               <h2 className="text-xl font-semibold">
                 Pages <small>{pages.length}</small>

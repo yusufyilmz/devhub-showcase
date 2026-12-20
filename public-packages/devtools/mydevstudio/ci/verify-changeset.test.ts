@@ -105,6 +105,7 @@ describe("verify:changeset", () => {
       "public-packages/ui/src/link.test.tsx",
       "public-packages/ui/src/link.stories.tsx",
       "public-packages/devtools/mydevstudio/ci/check.ts",
+      "public-packages/devtools/pack/release.mjs",
     ]) {
       f.write(path, "export {};");
     }

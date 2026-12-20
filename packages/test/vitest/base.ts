@@ -90,6 +90,8 @@ export const baseConfig = defineConfig({
 
   test: {
     hookTimeout: 30_000,
+    // Worker threads start faster than forked processes; no test here needs process.chdir.
+    pool: "threads",
     testTimeout: 30_000,
   },
 });

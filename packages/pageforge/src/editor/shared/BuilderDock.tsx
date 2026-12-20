@@ -6,8 +6,6 @@ import { type ReactNode, useEffect, useId, useRef } from "react";
 import { Button } from "@mydevstudio/ui/button";
 import { DockedDrawer } from "@mydevstudio/ui/drawer";
 import {
-  ArrowDown,
-  ArrowUp,
   Box,
   FileText,
   Globe,
@@ -159,44 +157,5 @@ export function BuilderDock<T extends keyof typeof tools>({
         {footer && <div data-drawer-footer="">{footer}</div>}
       </DockedDrawer>
     </div>
-  );
-}
-
-export function MoveButtons({
-  index,
-  count,
-  label,
-  move,
-}: {
-  index: number;
-  count: number;
-  label: string;
-  move: (step: number) => void;
-}) {
-  return (
-    <>
-      <Button
-        aria-label={`Move ${label} up`}
-        disabled={index === 0}
-        onClick={() => move(-1)}
-        presentation="icon"
-        size="sm"
-        type="button"
-        variant="ghost"
-      >
-        <ArrowUp />
-      </Button>
-      <Button
-        aria-label={`Move ${label} down`}
-        disabled={index === count - 1}
-        onClick={() => move(1)}
-        presentation="icon"
-        size="sm"
-        type="button"
-        variant="ghost"
-      >
-        <ArrowDown />
-      </Button>
-    </>
   );
 }

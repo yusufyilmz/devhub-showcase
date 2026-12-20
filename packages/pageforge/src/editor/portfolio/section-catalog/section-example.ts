@@ -4,15 +4,19 @@ import {
   type CustomSection,
   getSectionRenderers,
 } from "@internal/types";
+import type { SectionProps } from "@mydevstudio/ui/sections";
 
 import { type StoryContent, sectionContent } from "../../../sections/section-content";
-import type { SectionProps } from "../sections/types";
+
+export type SectionExample = Pick<SectionProps, "anchors" | "language" | "preview"> & {
+  section: CustomSection;
+};
 
 export function createSectionExample(
   type: AuthorableSectionType,
   state: "default" | "compact" | "empty" = "default",
   assetUrl = (file: string) => `/examples/${file}.svg`,
-): SectionProps {
+): SectionExample {
   const sample: StoryContent = sectionContent(assetUrl)[type];
   const empty = state === "empty";
   const section: CustomSection = {

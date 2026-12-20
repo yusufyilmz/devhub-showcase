@@ -11,10 +11,10 @@ import {
   resolveSectionSource,
   type SectionRendererId,
 } from "@internal/types";
+import { CustomPortfolioSection } from "@mydevstudio/ui/sections";
 import { SortableList } from "@mydevstudio/ui/sortable-list";
 
-import { CustomPortfolioSection } from "./sections/configured/CustomPortfolioSection";
-import { ConfiguredSection } from "./sections/configured/configured-section";
+import { ConfiguredSection } from "./ConfiguredSection";
 
 export type ArrangePortfolioSections = {
   disabled?: boolean;

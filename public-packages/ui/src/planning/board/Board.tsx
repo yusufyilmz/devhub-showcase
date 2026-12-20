@@ -1,7 +1,7 @@
 import { type ReactNode, useId } from "react";
 
 import { Separator } from "../../layout/separator";
-import { SectionHeading, type SectionHeadingProps } from "../../sections/section-heading";
+import { SectionHeading, type SectionHeadingProps } from "../../sections/core/section-heading";
 import { cn } from "../../styles/cn";
 
 export type BoardProps = {

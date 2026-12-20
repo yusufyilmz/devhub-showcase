@@ -14,14 +14,14 @@ export function Steps({ items, current, onStepChange, className, ...props }: Ste
 
   return (
     <Timeline {...props} className={cn("@container/steps", className)} data-slot="steps">
-      {items.map(({ id, title, description, icon, controls, disabled }, index) => {
+      {items.map(({ id, title, description, content, icon, controls, disabled }, index) => {
         const active = index === current;
         const row = cn(
           "relative flex min-h-11 w-full items-start gap-s rounded-lg px-1 py-1.5 text-start text-sm font-medium text-muted-foreground",
           "@max-[6rem]/steps:flex-col @max-[6rem]/steps:items-center @max-[6rem]/steps:gap-1 @max-[6rem]/steps:text-center @max-[6rem]/steps:text-xs",
           active && "font-semibold text-foreground",
         );
-        const content = (
+        const rowContent = (
           <>
             <span
               aria-hidden="true"
@@ -34,14 +34,18 @@ export function Steps({ items, current, onStepChange, className, ...props }: Ste
             >
               {icon ?? index + 1}
             </span>
-            <span className="my-auto min-w-0 wrap-anywhere">
-              {title}
-              {description && (
-                <span className="mt-1 block text-xs font-normal text-muted-foreground">
-                  {description}
-                </span>
-              )}
-            </span>
+            {!onStepChange && content != null ? (
+              content
+            ) : (
+              <span className="my-auto min-w-0 wrap-anywhere">
+                {title}
+                {description && (
+                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                    {description}
+                  </span>
+                )}
+              </span>
+            )}
           </>
         );
 
@@ -68,10 +72,10 @@ export function Steps({ items, current, onStepChange, className, ...props }: Ste
                 type="button"
                 variant="unstyled"
               >
-                {content}
+                {rowContent}
               </Button>
             ) : (
-              <div className={row}>{content}</div>
+              <div className={row}>{rowContent}</div>
             )}
           </li>
         );

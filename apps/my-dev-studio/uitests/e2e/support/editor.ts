@@ -1,8 +1,13 @@
 import type { Page } from "@playwright/test";
 
+export async function selectEditorOption(page: Page, field: string, option: string) {
+  await page.getByRole("combobox", { exact: true, name: field }).click();
+  await page.getByRole("option", { exact: true, name: option }).click();
+}
+
 export async function selectEditorSection(page: Page, section: string) {
-  const picker = page.getByRole("combobox", { name: "Editor section" });
-  if (await picker.isVisible()) await picker.selectOption(section);
+  const picker = page.getByRole("combobox", { exact: true, name: "Editor section" });
+  if (await picker.isVisible()) await selectEditorOption(page, "Editor section", section);
   else
     await page
       .getByRole("navigation", { exact: true, name: "Editor sections" })

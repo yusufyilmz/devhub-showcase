@@ -1,15 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { JobTracker } from "./JobTracker";
-import { inProgress } from "./jobs.fixtures";
+import { JobTracker } from "@mydevstudio/ui/portfolio";
+
+import { inProgress, jobTrackerText } from "./jobs.fixtures";
 
 const meta = {
   args: {
     busy: false,
-    data: inProgress,
-    run: fn(async () => true),
+    groups: {
+      applied: inProgress.applications.slice(0, 1),
+      interview: inProgress.applications.slice(1),
+      saved: inProgress.jobs.slice(0, 1),
+    },
+    onStatusChange: fn(),
     statuses: ["applied", "interview"],
+    text: jobTrackerText,
   },
   component: JobTracker,
 } satisfies Meta<typeof JobTracker>;
@@ -28,15 +34,11 @@ export const Active: Story = {
       "Design Systems Lead",
     );
     await userEvent.click(canvas.getByRole("button", { name: "Mark interview" }));
-    await expect(args.run).toHaveBeenCalledWith({
-      action: "application",
-      id: "Frontend Engineer",
-      status: "interview",
-    });
+    await expect(args.onStatusChange).toHaveBeenCalledWith("Frontend Engineer", "interview");
   },
 };
 export const Empty: Story = {
-  args: { data: { applications: [], jobs: [] } },
+  args: { groups: { applied: [], interview: [], saved: [] } },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByText("No jobs yet")).toHaveLength(3);
   },

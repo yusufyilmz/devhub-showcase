@@ -17,12 +17,14 @@ import {
 import { Input } from "@mydevstudio/ui/input";
 import { Label } from "@mydevstudio/ui/label";
 import { SelectField, SelectGroup, SelectItem, SelectLabel } from "@mydevstudio/ui/select";
-import { Textarea } from "@mydevstudio/ui/textarea";
+import { TextField } from "@mydevstudio/ui/text-field";
 
 import { pageForgeStarters, pageForgeTemplateKey } from "../../templates/templates";
+import { SiteHandleField, SiteNameField } from "../shared/SiteFields";
 import { NavigationEditor } from "./NavigationEditor";
-import { SiteBuilder as SharedSiteBuilder } from "./SiteBuilder";
+import { SiteBuilder } from "./SiteBuilder";
 import { SiteMode } from "./SiteTools";
+import { sitePanel } from "./styles";
 
 type Site = { id: string; handle: string | null; settings: PageForgeSettings };
 type Page = { previewUrl?: string; id: string; title: string; slug: string };
@@ -31,8 +33,6 @@ type Manage = (
   id: string | undefined,
   form: FormData,
 ) => Promise<void>;
-
-const panel = "grid gap-md rounded-xl border border-border bg-card p-lg";
 
 const field = "grid gap-xs";
 
@@ -49,24 +49,40 @@ export function FormError({ error }: { error?: string }) {
   return error && Object.hasOwn(messages, error) ? <p role="alert">{messages[error]}</p> : null;
 }
 
+function PageAction({
+  icon,
+  title,
+  children,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details>
+      <summary>
+        {icon}
+        <span>{title}</span>
+        <ChevronRight />
+      </summary>
+      {children}
+    </details>
+  );
+}
+
 function PageFields({ title, slug }: { title?: string; slug?: string }) {
   return (
     <div className="grid gap-sm">
-      <Label className={field}>
-        Page name
-        <Input defaultValue={title} maxLength={120} name="title" required />
-      </Label>
-      <Label className={field}>
-        Page slug
-        <Input
-          autoCapitalize="none"
-          defaultValue={slug}
-          maxLength={64}
-          name="slug"
-          pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*"
-          required
-        />
-      </Label>
+      <TextField defaultValue={title} label="Page name" maxLength={120} name="title" required />
+      <TextField
+        autoCapitalize="none"
+        defaultValue={slug}
+        label="Page slug"
+        maxLength={64}
+        name="slug"
+        pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*"
+        required
+      />
     </div>
   );
 }
@@ -121,19 +137,14 @@ export function SiteEditor({
     (a, b) => Number(b.id === settings.homePageId) - Number(a.id === settings.homePageId),
   );
   return (
-    <SharedSiteBuilder
+    <SiteBuilder
       add={
         <>
           <Button href={links.create} variant="outline">
             <Plus />
             New blank page
           </Button>
-          <details>
-            <summary>
-              <Link2 />
-              <span>Create a page with a custom URL</span>
-              <ChevronRight />
-            </summary>
+          <PageAction icon={<Link2 />} title="Create a page with a custom URL">
             <form action={manage.bind(null, "create", undefined)} data-new-page="">
               <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
               <PageFields />
@@ -141,13 +152,8 @@ export function SiteEditor({
                 <Button type="submit">Create page</Button>
               </div>
             </form>
-          </details>
-          <details>
-            <summary className="cursor-pointer">
-              <PanelsTopLeft />
-              <span>Add a page from a template</span>
-              <ChevronRight />
-            </summary>
+          </PageAction>
+          <PageAction icon={<PanelsTopLeft />} title="Add a page from a template">
             <form action={addTemplate} className="grid gap-sm pt-sm">
               <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
               <Label className={field}>
@@ -168,22 +174,19 @@ export function SiteEditor({
                   ))}
                 </SelectField>
               </Label>
-              <Label className={field}>
-                New page slug
-                <Input maxLength={64} name="slug" required />
-              </Label>
+              <TextField label="New page slug" maxLength={64} name="slug" required />
               <div>
                 <Button type="submit" variant="outline">
                   Apply page template
                 </Button>
               </div>
             </form>
-          </details>
+          </PageAction>
         </>
       }
       archived={
         archived.length > 0 && (
-          <section className={panel}>
+          <section className={sitePanel}>
             <h2 className="text-xl font-semibold">Archived pages</h2>
             <ul className="grid gap-xs">
               {archived.map((page) => (
@@ -210,30 +213,22 @@ export function SiteEditor({
       more={
         <>
           <nav aria-label="Site tools">
-            <Button href={links.collections} variant="outline">
-              <Layers />
-              Collections
-              <ChevronRight />
-            </Button>
-            <Button href={links.apps} variant="outline">
-              <LayoutGrid />
-              App pages
-              <ChevronRight />
-            </Button>
-            <Button href={links.languages} variant="outline">
-              <Languages />
-              Languages
-              <ChevronRight />
-            </Button>
-            {customDomains && handle && (
-              <Button href={links.domains} variant="outline">
-                <Globe />
-                Custom domain
+            {[
+              { href: links.collections, icon: <Layers />, label: "Collections" },
+              { href: links.apps, icon: <LayoutGrid />, label: "App pages" },
+              { href: links.languages, icon: <Languages />, label: "Languages" },
+              ...(customDomains && handle
+                ? [{ href: links.domains, icon: <Globe />, label: "Custom domain" }]
+                : []),
+            ].map(({ href, icon, label }) => (
+              <Button href={href} key={label} variant="outline">
+                {icon}
+                {label}
                 <ChevronRight />
               </Button>
-            )}
+            ))}
           </nav>
-          <section className={panel}>
+          <section className={sitePanel}>
             <h2 className="text-xl font-semibold">Export site</h2>
             <Button className="w-fit" href={links.export} variant="outline">
               <Download />
@@ -268,7 +263,7 @@ export function SiteEditor({
       settings={
         <>
           {claimHandle && (
-            <section className={panel} id="public-handle">
+            <section className={sitePanel} id="public-handle">
               <h2 className="text-xl font-semibold">Public address</h2>
               <p>
                 Choose the site handle before publishing. Previous handles continue to lead to the
@@ -276,43 +271,30 @@ export function SiteEditor({
               </p>
               {handleSaved && <p role="status">Public address saved.</p>}
               <form action={claimHandle} className="grid max-w-md gap-sm">
-                <Label className={field}>
-                  Site handle
-                  <Input
-                    autoCapitalize="none"
-                    defaultValue={handle ?? ""}
-                    maxLength={50}
-                    minLength={3}
-                    name="handle"
-                    pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*"
-                    required
-                  />
-                </Label>
+                <SiteHandleField
+                  defaultValue={handle ?? ""}
+                  pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*"
+                />
                 <Button className="w-fit" type="submit">
                   Save handle
                 </Button>
               </form>
             </section>
           )}
-          <section className={panel} id="settings">
+          <section className={sitePanel} id="settings">
             <h2 className="font-semibold">Site details</h2>
             <form action={save} className="grid gap-md" id="site-settings">
-              <Label className={field}>
-                Site name
-                <Input defaultValue={settings.title} maxLength={120} name="title" required />
-              </Label>
+              <SiteNameField defaultValue={settings.title} />
               <div className="grid gap-md">
                 <SiteMode />
-                <Label className={field}>
-                  Language code
-                  <Input
-                    defaultValue={settings.language ?? "en"}
-                    maxLength={35}
-                    name="language"
-                    placeholder="en, tr, or es"
-                    required
-                  />
-                </Label>
+                <TextField
+                  defaultValue={settings.language ?? "en"}
+                  label="Language code"
+                  maxLength={35}
+                  name="language"
+                  placeholder="en, tr, or es"
+                  required
+                />
               </div>
               <Label className={field}>
                 Homepage
@@ -334,10 +316,13 @@ export function SiteEditor({
                 pages={pages}
                 selected={settings.navigation}
               />
-              <Label className={field}>
-                Footer
-                <Textarea defaultValue={settings.footer} maxLength={300} name="footer" />
-              </Label>
+              <TextField
+                defaultValue={settings.footer}
+                label="Footer"
+                maxLength={300}
+                name="footer"
+                textarea
+              />
               <div>
                 <Button type="submit">Save site settings</Button>
               </div>
@@ -372,12 +357,7 @@ function PageManagement({
   const otherPages = pages.filter(({ id }) => id !== page.id);
   return (
     <>
-      <details>
-        <summary className="cursor-pointer">
-          <Pencil />
-          <span>Rename</span>
-          <ChevronRight />
-        </summary>
+      <PageAction icon={<Pencil />} title="Rename">
         <form
           action={manage.bind(null, "rename", page.id)}
           aria-label="Rename page"
@@ -388,13 +368,8 @@ function PageManagement({
             <Button type="submit">Save name and slug</Button>
           </div>
         </form>
-      </details>
-      <details>
-        <summary className="cursor-pointer">
-          <Copy />
-          <span>Duplicate</span>
-          <ChevronRight />
-        </summary>
+      </PageAction>
+      <PageAction icon={<Copy />} title="Duplicate">
         <form action={manage.bind(null, "duplicate", page.id)} className="grid gap-sm pt-sm">
           <Input name="requestId" type="hidden" value={crypto.randomUUID()} />
           <PageFields title={`${page.title} copy`.slice(0, 120)} />
@@ -402,13 +377,8 @@ function PageManagement({
             <Button type="submit">Duplicate page</Button>
           </div>
         </form>
-      </details>
-      <details>
-        <summary className="cursor-pointer">
-          <Archive />
-          <span>Archive</span>
-          <ChevronRight />
-        </summary>
+      </PageAction>
+      <PageAction icon={<Archive />} title="Archive">
         <form action={manage.bind(null, "archive", page.id)} className="grid gap-sm pt-sm">
           <p>
             Archiving removes this page from navigation and preserves its draft history. Withdraw
@@ -439,7 +409,7 @@ function PageManagement({
             </Button>
           </div>
         </form>
-      </details>
+      </PageAction>
     </>
   );
 }

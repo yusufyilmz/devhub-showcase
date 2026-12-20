@@ -31,6 +31,20 @@ type Story = StoryObj<Extract<TextFieldProps, { textarea?: false }>>;
 
 export const Default: Story = {};
 
+export const FormDescription: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("textbox", { name: "Project name" })).toHaveAccessibleDescription(
+      "Visible on your public site. Choose a unique project name.",
+    );
+  },
+  render: (args) => (
+    <>
+      <p id="project-visibility">Visible on your public site.</p>
+      <TextField {...args} aria-describedby="project-visibility" />
+    </>
+  ),
+};
+
 export const Variants: Story = {
   decorators: [(Story) => <div className="grid w-[310px] gap-md">{Story()}</div>],
   render: (args) => (

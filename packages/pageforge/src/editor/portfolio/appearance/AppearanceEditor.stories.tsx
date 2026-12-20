@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, screen } from "storybook/test";
 
 import type { PortfolioProfile } from "@internal/types";
 
@@ -46,7 +46,9 @@ export const Default: StoryObj<typeof meta> = {
       "data-mode",
       "dark",
     );
-    await expect(canvas.getByRole("combobox", { name: "Default color mode" })).toHaveValue("light");
+    await expect(canvas.getByRole("combobox", { name: "Default color mode" })).toHaveTextContent(
+      "Light",
+    );
     await expect(canvas.getByRole("radio", { name: "Soft violet" })).toBeChecked();
   },
 };
@@ -54,10 +56,8 @@ export const Default: StoryObj<typeof meta> = {
 export const HeroBackground: StoryObj<typeof meta> = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("checkbox", { name: "Use hero background" }));
-    await userEvent.selectOptions(
-      canvas.getByRole("combobox", { name: "Background type" }),
-      "video",
-    );
+    await userEvent.click(canvas.getByRole("combobox", { name: "Background type" }));
+    await userEvent.click(await screen.findByRole("option", { name: "Video" }));
     await expect(canvas.getByLabelText("Video poster URL")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Remove hero background" }));
     await expect(canvas.queryByLabelText("Video poster URL")).not.toBeInTheDocument();

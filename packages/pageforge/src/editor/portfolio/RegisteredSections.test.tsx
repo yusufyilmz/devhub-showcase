@@ -16,9 +16,13 @@ import {
 } from "@internal/types";
 
 import { importPageForge, parseSectionFile } from "../../portfolio/import-sections";
+import { getPortfolioResources } from "../../portfolio/resources";
+import { ConfiguredSection } from "./ConfiguredSection";
+import { EngineerPage } from "./EngineerPage";
+import { PortfolioLayout } from "./PortfolioLayout";
+import { portfolioRenderers } from "./portfolio-renderers";
 import { RegisteredSections } from "./RegisteredSections";
 import { createSectionExample } from "./section-catalog/section-example";
-import { ConfiguredSection } from "./sections/configured/configured-section";
 
 const profile = createEmptyProfile({ email: "studio@example.test" });
 const legacyFile = readFileSync(
@@ -101,6 +105,54 @@ describe("Portfolio section rendering", () => {
       expect(html).toContain("My answer");
     },
   );
+
+  it("mounts the same saved sections and localized platform links in both layout adapters", () => {
+    const saved = {
+      ...profile,
+      customSections: [sample],
+      name: "Alex Morgan",
+      portfolioLanguage: "tr" as const,
+    };
+    const designer = renderToStaticMarkup(
+      <PortfolioLayout profile={{ ...saved, portfolioType: "designer" }} username="alex-morgan" />,
+    );
+    const engineer = renderToStaticMarkup(
+      <EngineerPage
+        profile={{ ...saved, portfolioType: "engineer" }}
+        resources={getPortfolioResources(saved)}
+      />,
+    );
+    for (const html of [designer, engineer]) {
+      expect(html).toContain(`id="${sample.id}"`);
+      expect(html).toContain('href="/login"');
+      expect(html).toContain("Siteni oluştur");
+      expect(html).toContain('aria-label="AM · Alex Morgan"');
+    }
+    expect(designer).toContain('href="/alex-morgan/cv.pdf"');
+    expect(engineer).toContain('href="#summary"');
+  });
+
+  it("keeps private projects out of both default work layouts", () => {
+    const views = portfolioRenderers({
+      ...profile,
+      projects: [true, false].map((visible) => ({
+        company: "Studio",
+        description: visible ? "Published work" : "Unpublished work",
+        experienceId: null,
+        id: visible ? "shared" : "draft",
+        name: "Project",
+        public: visible,
+        skills: [],
+        sourceUrl: null,
+        url: null,
+      })),
+    });
+    for (const view of [views["project-list"], views["project-gallery"]]) {
+      const html = renderToStaticMarkup(view);
+      expect(html).toContain("Published work");
+      expect(html).not.toContain("Unpublished work");
+    }
+  });
 
   it("filters old project layouts before applying custom preview anchors", () => {
     const saved = profileSchema.parse({

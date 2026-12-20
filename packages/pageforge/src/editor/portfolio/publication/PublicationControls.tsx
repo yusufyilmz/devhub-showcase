@@ -2,12 +2,9 @@
 import { useEffect, useState } from "react";
 
 import { projectPublicProfile } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { PublicationControls as Controls } from "@mydevstudio/ui/portfolio";
 
-import { ProposalComparison } from "../ProposalComparison";
 import { PublicationSchedule } from "./PublicationSchedule";
-import { publicationStyles } from "./styles";
 import type { PublicationProps, PublicationStatus } from "./types";
 
 /** Publication is an explicit action against the current saved revision. */
@@ -70,122 +67,73 @@ export function PublicationControls({
     }
   }
   const blocked = disabled || busy || dirty || !status || stale;
+  const refresh = async () => {
+    setBusy(true);
+    setError("");
+    setReview(false);
+    try {
+      setStatus(await load());
+    } catch {
+      setStatus(null);
+      setError("Could not read publication status.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const requiresPassword = profile.publicationVisibility === "password";
   return (
-    <div className={publicationStyles.root}>
-      <h3>Public website and CV</h3>
-      <p>{publicationMessage(status)}</p>
-      {status?.published && (
-        <Button
-          href={`/${status.published.username}`}
-          rel="noopener noreferrer"
-          target="_blank"
-          variant="outline"
-        >
-          Open published portfolio ↗
-        </Button>
-      )}
-      <p>
-        Website and CV field selections are independent. A detail hidden on the website can still
-        appear in the public CV if its CV setting allows it.
-      </p>
-      {dirty && <p>Save your draft before reviewing publication.</p>}
-      {stale && status && <p>The saved revision changed. Reload the editor before publishing.</p>}
-      {error && <p role="alert">{error}</p>}
-      <Button
-        disabled={disabled || busy}
-        onClick={async () => {
-          setBusy(true);
-          setError("");
-          setReview(false);
-          try {
-            setStatus(await load());
-          } catch {
-            setStatus(null);
-            setError("Could not read publication status.");
-          } finally {
-            setBusy(false);
-          }
-        }}
-        type="button"
-        variant="outline"
-      >
-        Refresh publication status
-      </Button>
-      {!review ? (
-        <Button disabled={blocked} onClick={() => setReview(true)} type="button">
-          Review publication
-        </Button>
-      ) : (
-        <div>
-          <p>
-            Publish saved revision {revision}? Only permitted website and CV fields will be copied
-            to public snapshots. Review Field visibility and Preview before confirming. Publishing
-            applies the saved access policy to both snapshots.
-          </p>
-          <details>
-            <summary>Review website snapshot changes</summary>
-            <ProposalComparison
-              after={projectPublicProfile(profile, "website")}
-              before={status?.published?.profile ?? null}
-            />
-          </details>
-          <details>
-            <summary>Review public CV snapshot changes</summary>
-            <ProposalComparison
-              after={projectPublicProfile(profile, "cv")}
-              before={status?.publishedCv ?? null}
-            />
-          </details>
-          {profile.publicationVisibility === "password" && (
-            <TextField
-              autoComplete="new-password"
-              helperText="Use 12–128 characters. Leave blank to keep the current password if one is set. Republishing ends previous visitor sessions."
-              label="Publication password"
-              maxLength={128}
-              onChange={(event) => setPassword(event.target.value)}
-              type="password"
-              value={password}
-            />
-          )}
-          <Button
-            disabled={blocked || (password.length > 0 && password.length < 12)}
-            onClick={() => update(true)}
-            type="button"
-          >
-            Confirm publication
-          </Button>
-          <Button
-            disabled={busy}
-            onClick={() => {
-              setReview(false);
-              setPassword("");
-            }}
-            type="button"
-            variant="outline"
-          >
-            Cancel publication
-          </Button>
-        </div>
-      )}
-      {scheduling && profile.publicationVisibility !== "password" && (
-        <PublicationSchedule
-          blocked={blocked}
-          key={`${revision}-${status?.published?.updated_at ?? "private"}`}
-          onScheduled={() => setReview(false)}
-          reviewing={review}
-          revision={revision}
-          scheduling={scheduling}
-        />
-      )}
-      {status?.published && (
-        <Button disabled={blocked} onClick={() => update(false)} type="button" variant="outline">
-          Withdraw public website and CV
-        </Button>
-      )}
-    </div>
+    <Controls
+      blocked={blocked}
+      busy={busy}
+      comparison={
+        review
+          ? {
+              cv: {
+                after: projectPublicProfile(profile, "cv"),
+                before: status?.publishedCv ?? null,
+              },
+              website: {
+                after: projectPublicProfile(profile, "website"),
+                before: status?.published?.profile ?? null,
+              },
+            }
+          : undefined
+      }
+      dirty={dirty}
+      error={error}
+      message={publicationMessage(status)}
+      onCancel={() => {
+        setReview(false);
+        setPassword("");
+      }}
+      onPasswordChange={setPassword}
+      onPublish={() => update(true)}
+      onRefresh={refresh}
+      onReview={() => setReview(true)}
+      onWithdraw={() => update(false)}
+      password={password}
+      publishDisabled={blocked || (password.length > 0 && password.length < 12)}
+      publishedHref={status?.published ? `/${status.published.username}` : undefined}
+      refreshDisabled={disabled || busy}
+      requiresPassword={requiresPassword}
+      revision={revision}
+      schedule={
+        scheduling &&
+        !requiresPassword && (
+          <PublicationSchedule
+            blocked={blocked}
+            key={`${revision}-${status?.published?.updated_at ?? "private"}`}
+            onScheduled={() => setReview(false)}
+            reviewing={review}
+            revision={revision}
+            scheduling={scheduling}
+          />
+        )
+      }
+      stale={Boolean(stale && status)}
+    />
   );
 }
-
 function publicationMessage(status: PublicationStatus | null) {
   if (status?.published)
     return `Published revision ${status.published.revision}. Saving edits keeps this public version unchanged.`;

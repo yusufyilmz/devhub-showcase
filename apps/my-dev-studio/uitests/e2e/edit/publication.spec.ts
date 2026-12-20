@@ -1,4 +1,4 @@
-import { openEditor, selectEditorSection } from "../support/editor";
+import { openEditor, selectEditorOption, selectEditorSection } from "../support/editor";
 import { expect, test } from "../support/fixture-owners";
 import { confirmPublication } from "../support/publication";
 
@@ -55,7 +55,7 @@ test("private saves, explicit snapshots, independent fields, rename and withdraw
     200,
   );
   await selectEditorSection(page, "Field visibility");
-  await page.getByRole("combobox", { name: "Portfolio discovery" }).selectOption("unlisted");
+  await selectEditorOption(page, "Portfolio discovery", "Unlisted · accessible by link");
   await page.getByRole("button", { exact: true, name: "Save changes" }).click();
   await expect(page.locator(".editor-success")).toContainText("Saved privately");
   const locationTag = `<loc>http://localhost:3100/${username}</loc>`;

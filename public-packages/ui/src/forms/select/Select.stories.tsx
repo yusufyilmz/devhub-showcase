@@ -266,7 +266,7 @@ export const FormField: Story = {
   },
   render: () => (
     <form>
-      <SelectField aria-label="Filter by tag" emptyLabel="All tags" name="tag">
+      <SelectField emptyLabel="All tags" label="Filter by tag" name="tag">
         <SelectItem value="projects">Projects</SelectItem>
         <SelectItem value="events">Events</SelectItem>
       </SelectField>

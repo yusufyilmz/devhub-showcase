@@ -1,32 +1,25 @@
-import "./engineer-page.css";
-
 import type { ComponentProps, ReactNode } from "react";
 
-import type { PageResources } from "@internal/types";
-import { getPortfolioCopy, type PortfolioProfile, type SectionRendererId } from "@internal/types";
-import { ScrollButton } from "@mydevstudio/ui/scroll-button";
+import type { PageResources, PortfolioProfile, SectionRendererId } from "@internal/types";
+import {
+  AboutMeSection,
+  EducationsSection,
+  EngineerLayout,
+  ExperienceSection,
+  ProjectsSection,
+  ReferralSection,
+  SkillSection,
+  SummarySection,
+} from "@mydevstudio/ui/portfolio";
 
-import { HeroSurface } from "./chrome/hero/hero-surface";
-import { PortfolioFooter, PortfolioFooterPlatform } from "./chrome/PortfolioFooter";
-import { PortfolioHeader } from "./chrome/PortfolioHeader";
-import { PortfolioThemeToggle } from "./chrome/PortfolioThemeToggle";
+import { getPortfolioChrome } from "./chrome/portfolio-chrome";
 import {
   type ArrangePortfolioSections,
   type PortfolioCustomRenderer,
   RegisteredSections,
 } from "./RegisteredSections";
-import { AboutMeSection } from "./sections/about/AboutMeSection";
-import { EducationsSection } from "./sections/education/EducationSection";
-import { ExperienceSection } from "./sections/experience/ExperienceSection";
-import { ProjectsSection } from "./sections/projects/ProjectsSection";
-import { ReferralSection } from "./sections/referrals/ReferralSection";
-import { SkillSection } from "./sections/skills/SkillSection";
-import { SummarySection } from "./sections/summary/SummarySection";
 
 export type { ArrangePortfolioSections };
-
-/** Same column as .portfolio-inner so the header and footer edges line up with the sections. */
-const sectionColumn = "w-full max-w-[1200px] px-[22px] md:px-10";
 
 /** Section anchors for the scroll control; ids match the portfolio section ids. */
 const engineerSectionIds = [
@@ -65,7 +58,8 @@ export function EngineerPage({
   chat?: ReactNode;
 }) {
   const { experiences, projects, skills, educations } = resources;
-  const text = getPortfolioCopy(profile.portfolioLanguage);
+  const chrome = getPortfolioChrome(profile);
+  const text = chrome.labels;
   const sectionLinks = [
     { href: "#about-me", label: text.about, show: true },
     { href: "#experiences", label: text.experience, show: experiences.length > 0 },
@@ -90,56 +84,24 @@ export function EngineerPage({
     ),
   };
   return (
-    <>
-      <PortfolioHeader
-        actions={
-          <PortfolioThemeToggle labels={{ dark: text.switchDark, light: text.switchLight }} />
-        }
-        contentClassName={sectionColumn}
-        cta={{ href: "/login", label: text.createCv }}
-        homeHref="#summary"
-        links={sectionLinks}
-        menuLabel={text.menu}
-        navigationLabel={text.sections}
-        profile={profile}
-        variant="user"
+    <EngineerLayout
+      {...chrome}
+      chat={extras ? chat : undefined}
+      cta={{ href: "/login", label: text.createCv }}
+      featured={featured}
+      links={sectionLinks}
+      ownerLink={ownerLink}
+      profile={profile}
+      scrollSectionIds={extras ? engineerSectionIds : undefined}
+      summary={<SummarySection featured={featured} profile={profile} variant={heroVariant} />}
+    >
+      <RegisteredSections
+        arrange={arrange}
+        customSection={customSection}
+        profile={sourceProfile}
+        renderers={renderers}
       />
-      {ownerLink}
-      <main
-        className="portfolio-main [width:100%] [overflow:clip] [&[data-featured]_.section-heading_h2]:[font-weight:650]"
-        data-featured={featured || undefined}
-        id="main-content"
-      >
-        <HeroSurface
-          labels={{ pause: text.pauseBackground, play: text.playBackground }}
-          media={profile.hero}
-        >
-          <SummarySection featured={featured} profile={profile} variant={heroVariant} />
-        </HeroSurface>
-        <div className="portfolio-inner">
-          <RegisteredSections
-            arrange={arrange}
-            customSection={customSection}
-            profile={sourceProfile}
-            renderers={renderers}
-          />
-          {extras && <ReferralSection language={profile.portfolioLanguage} referrals={referrals} />}
-        </div>
-      </main>
-      {extras && (
-        <>
-          <ScrollButton sectionIds={engineerSectionIds} />
-          {chat}
-        </>
-      )}
-      <PortfolioFooter
-        contentClassName={sectionColumn}
-        explore={sectionLinks}
-        platform={
-          <PortfolioFooterPlatform locale={profile.portfolioLanguage === "tr" ? "tr" : "en"} />
-        }
-        profile={profile}
-      />
-    </>
+      {extras && <ReferralSection language={profile.portfolioLanguage} referrals={referrals} />}
+    </EngineerLayout>
   );
 }

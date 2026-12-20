@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@internal/types";
 
+import { chooseOption } from "../../../__mocks__/select";
 import { RevisionHistory } from "./RevisionHistory";
 
 describe("restore reviewed saved work", () => {
@@ -27,7 +28,7 @@ describe("restore reviewed saved work", () => {
     await waitFor(() =>
       expect(screen.getByRole("combobox").closest("fieldset")?.disabled).toBe(false),
     );
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "1" } });
+    chooseOption("Saved revision", "Revision 1 · 2026-11-03");
     fireEvent.click(screen.getByRole("button", { name: "Inspect revision" }));
     await screen.findByRole("button", { name: "Restore reviewed revision to draft" });
     expect(onChange).not.toHaveBeenCalled();

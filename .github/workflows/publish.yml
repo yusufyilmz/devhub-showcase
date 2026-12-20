@@ -14,12 +14,6 @@ on:
   push:
     branches: [ main ]
     paths: [ ".changeset/**", "public-packages/*/package.json" ]
-  # A skip marker on the version commit can suppress a push workflow too.
-  # Handle only a completed merge on the default branch. Never check out a PR head here.
-  pull_request_target:
-    types: [ closed ]
-    branches: [ main ]
-    paths: [ "public-packages/*/CHANGELOG.md" ]
 
 permissions:
   contents: read
@@ -31,14 +25,9 @@ concurrency:
 jobs:
   packages:
     name: Validate npm archives
-    if: >-
-      github.event_name != 'pull_request_target' ||
-      (github.repository == 'yusufyilmz/mydevstudio' && github.ref == 'refs/heads/main' &&
-       github.event.pull_request.merged == true &&
-       github.event.pull_request.user.login == 'github-actions[bot]' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       github.event.pull_request.head.ref == 'changeset-release/main' &&
-       github.event.pull_request.merge_commit_sha == github.sha)
+    permissions:
+      contents: read
+      pull-requests: read
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -60,9 +49,20 @@ jobs:
         id: mode
         if: github.event_name == 'push'
         uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+      - name: Confirm the pushed commit merged the Changesets PR
+        id: merge
+        if: >-
+          github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+          github.repository == 'yusufyilmz/mydevstudio' && github.event.forced == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
+            node public-packages/devtools/pack/release.mjs --check-merge >> "$GITHUB_OUTPUT"
       - name: Select version increases from the merged release
         id: release
-        if: github.event_name == 'pull_request_target'
+        if: steps.merge.outputs.merge == github.sha
         run: |
           before=$(git rev-parse HEAD^1)
           node "$GITHUB_WORKSPACE/public-packages/devtools/pack/release.mjs" --check-version "$before" >> "$GITHUB_OUTPUT"
@@ -96,6 +96,7 @@ jobs:
     outputs:
       digest: ${{ steps.checksums.outputs.digest }}
       mode: ${{ steps.mode.outputs.mode }}
+      merge: ${{ steps.merge.outputs.merge }}
       releases: ${{ steps.release.outputs.releases }}
 
   version:
@@ -127,15 +128,15 @@ jobs:
         with:
           script: pnpm changeset:version
           pr-title: "chore: release shared packages"
-          # The merge event above is independent of the skip marker.
+          # Keep the skip marker out of the PR title and the resulting merge commit.
           commit-message: "chore: release shared packages [skip ci]"
 
   publish:
     name: Publish validated packages
     needs: packages
     if: >-
-      github.event_name == 'pull_request_target' && github.ref == 'refs/heads/main' &&
-      github.event.pull_request.merged == true && github.event.pull_request.merge_commit_sha == github.sha &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.event.forced == false && needs.packages.outputs.merge == github.sha &&
       github.repository == 'yusufyilmz/mydevstudio' && github.event.repository.private == false &&
       needs.packages.outputs.releases != ''
     environment: npm
@@ -174,6 +175,7 @@ jobs:
       - name: Publish with npm trusted publishing or an initial release token
         env:
           NPM_RELEASE_DIR: ${{ runner.temp }}/npm-release
+          NPM_RELEASE_MERGE: ${{ needs.packages.outputs.merge }}
           NPM_RELEASE_PACKAGES: ${{ needs.packages.outputs.releases }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: node public-packages/devtools/pack/release.mjs

@@ -128,7 +128,7 @@ register(
 );
 
 function privateView(component, relatedTests) {
-  const view = `packages/pageforge/src/editor/preview/${component}`;
+  const view = `public-packages/ui/src/sections/${component}`;
   const target =
     component === "planning/DailyTasks"
       ? "calendar/DayTasks"
@@ -260,7 +260,7 @@ register("Workout", "State", workout, {
 register(
   "SetDetail",
   "Mode",
-  { ...workout, source: "packages/pageforge/src/editor/preview/fitness/SetDetail.tsx" },
+  { ...workout, source: "public-packages/ui/src/sections/fitness/SetDetail.tsx" },
   {
     Entry: "Change repetitions and kilograms. Check invalid values cannot be submitted.",
     Logged: "Compare read-only results to the confirmed set.",

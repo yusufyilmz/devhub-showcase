@@ -44,6 +44,26 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+export const ReadOnlyContent: Story = {
+  args: {
+    items: [
+      {
+        content: (
+          <div>
+            <h3 className="font-semibold">Choose a layout</h3>
+            <a className="underline" href="#templates">
+              Browse templates
+            </a>
+          </div>
+        ),
+        id: "choose",
+        title: "Choose a layout",
+      },
+      ...numbered.slice(1),
+    ],
+  },
+};
+
 export const WithIcons: Story = {
   args: {
     "aria-label": "Appearance",

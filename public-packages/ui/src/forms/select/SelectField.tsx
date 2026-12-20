@@ -2,6 +2,8 @@
 
 import { type ReactNode, useId, useState } from "react";
 
+import { cn } from "../../styles/cn";
+import { Label } from "../label";
 import {
   Select,
   SelectContent,
@@ -15,6 +17,10 @@ export type SelectFieldProps = Pick<
   SelectTriggerProps,
   "id" | "aria-label" | "aria-describedby" | "aria-invalid" | "className" | "disabled" | "size"
 > & {
+  /** Visible label linked to the trigger. Omit when the parent supplies a label. */
+  label?: string;
+  labelClassName?: string;
+  inline?: boolean;
   name?: string;
   value?: string;
   defaultValue?: string;
@@ -27,6 +33,11 @@ export type SelectFieldProps = Pick<
 };
 
 export function SelectField({
+  label,
+  labelClassName,
+  inline,
+  id,
+  className,
   name,
   value,
   defaultValue,
@@ -38,11 +49,13 @@ export function SelectField({
   disabled,
   ...trigger
 }: SelectFieldProps) {
+  const fieldId = useId();
+  const triggerId = id ?? (label ? fieldId : undefined);
   const emptyKey = useId();
   const [local, setLocal] = useState(defaultValue ?? "");
   const selected = value ?? local;
   const empty = emptyLabel !== undefined && selected === "";
-  return (
+  const field = (
     <>
       <Select
         disabled={disabled}
@@ -55,7 +68,7 @@ export function SelectField({
         required={required}
         value={empty ? emptyKey : selected}
       >
-        <SelectTrigger {...trigger}>
+        <SelectTrigger {...trigger} className={cn(label && "w-full", className)} id={triggerId}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
@@ -67,5 +80,14 @@ export function SelectField({
         <input disabled={disabled} name={name} type="hidden" value={selected} />
       )}
     </>
+  );
+  if (!label) return field;
+  return (
+    <div className={cn("min-w-0 gap-xs", inline ? "flex items-center" : "grid")}>
+      <Label className={labelClassName} htmlFor={triggerId}>
+        {label}
+      </Label>
+      {field}
+    </div>
   );
 }

@@ -1,0 +1,64 @@
+/* Section view styles travel with the components in both portfolios and Storybook. */
+ul.section-view-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--spacing-s);
+  padding: 0;
+  margin: 0;
+}
+[data-direction="column"] > section > ul.section-view-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-direction="row"] > .section-view-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--spacing-md);
+}
+.section-view-grid > li::marker {
+  content: "";
+}
+.section-view-grid > li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.section-view-gallery img {
+  width: 100%;
+  height: auto;
+}
+.section-item-card[data-slot="card"] {
+  gap: 0.5rem;
+  height: 100%;
+  padding: clamp(0.875rem, var(--spacing-sm), 1.5rem);
+}
+.section-item-card > h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.section-item-card > p,
+.section-view-accordion details > div {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.section-view-carousel {
+  gap: var(--spacing-s);
+  min-width: 0;
+}
+.section-view-accordion .section-disclosure-card[data-slot="card"] {
+  padding: 0;
+}
+.section-view-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.section-view-controls {
+  display: flex;
+  gap: var(--spacing-xs);
+  justify-content: flex-end;
+}
+
+.folio-section .section-view-grid > li {
+  padding: 0;
+  margin: 0;
+}

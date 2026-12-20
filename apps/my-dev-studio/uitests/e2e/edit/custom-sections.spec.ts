@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { openEditor, selectEditorSection } from "../support/editor";
+import { openEditor, selectEditorOption, selectEditorSection } from "../support/editor";
 import { confirmPublication } from "../support/publication";
 
 test("owner saves custom sections, reorders, duplicates and removes them, and visitors see the result", async ({
@@ -37,7 +37,7 @@ test("owner saves custom sections, reorders, duplicates and removes them, and vi
   await selectEditorSection(page, "Custom sections");
   await page.getByRole("button", { exact: true, name: "Add custom section" }).click();
   await page.getByRole("textbox", { exact: true, name: "Section name" }).fill("Community work");
-  await page.getByLabel("Section display").selectOption("accordion");
+  await selectEditorOption(page, "Section display", "accordion");
   await page.getByRole("button", { exact: true, name: "+ Add section items" }).click();
   await page.getByRole("textbox", { exact: true, name: "Item title" }).fill("Mentoring");
   await page

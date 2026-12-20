@@ -1,10 +1,10 @@
 "use client";
-import "./workflow.css";
 
-import { Button } from "@mydevstudio/ui/button";
+import { AssistantFeedback as Feedback } from "@mydevstudio/ui/assistant-feedback";
+import { AssistantFeedbackItem } from "@mydevstudio/ui/assistant-feedback-item";
+import { AssistantTools as TaskFields } from "@mydevstudio/ui/portfolio/controls";
 
-import { SelectField } from "./PortfolioFields";
-import type { AssistantFeedbackProps, AssistantToolsProps, PublishedSourcesProps } from "./types";
+import type { AssistantFeedbackProps, AssistantToolsProps } from "./types";
 export function AssistantTools({ profile, value, onChange, disabled }: AssistantToolsProps) {
   const writing =
     value?.kind === "writing"
@@ -23,84 +23,22 @@ export function AssistantTools({ profile, value, onChange, disabled }: Assistant
           title: `${item.position} · ${item.company}`,
         }));
   return (
-    <fieldset
-      className="grid min-w-0 gap-s rounded-xl border bg-card p-md text-card-foreground sm:grid-cols-2"
+    <TaskFields
       disabled={disabled}
-    >
-      <legend className="px-xs text-base font-semibold">Assistant task</legend>
-      <SelectField
-        label="What do you want help with?"
-        onChange={(kind) =>
-          onChange(
-            kind === "edit" ? undefined : kind === "feedback" ? { kind: "feedback" } : writing,
-          )
-        }
-        value={value?.kind ?? "edit"}
-      >
-        <option value="edit">General editing</option>
-        <option value="writing">Improve selected writing</option>
-        <option value="feedback">Review portfolio quality</option>
-      </SelectField>
-      {value?.kind === "writing" && (
-        <>
-          <SelectField
-            label="Source field"
-            onChange={(field) =>
-              onChange({ ...writing, field: field as typeof writing.field, itemId: undefined })
-            }
-            value={writing.field}
-          >
-            <option value="summary">Summary</option>
-            <option value="projects">Project description</option>
-            <option value="experiences">Experience bullets</option>
-          </SelectField>
-          {writing.field !== "summary" && (
-            <SelectField
-              label="Source item"
-              onChange={(itemId) => onChange({ ...writing, itemId })}
-              value={writing.itemId ?? ""}
-            >
-              <option value="">Select an item</option>
-              {items.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.title}
-                </option>
-              ))}
-            </SelectField>
-          )}
-          <SelectField
-            label="Writing tone"
-            onChange={(tone) => onChange({ ...writing, tone: tone as typeof writing.tone })}
-            value={writing.tone}
-          >
-            <option value="professional">Professional</option>
-            <option value="friendly">Friendly</option>
-            <option value="direct">Direct</option>
-          </SelectField>
-          <SelectField
-            label="Writing length"
-            onChange={(length) => onChange({ ...writing, length: length as typeof writing.length })}
-            value={writing.length}
-          >
-            <option value="concise">Concise</option>
-            <option value="standard">Standard</option>
-            <option value="detailed">Detailed</option>
-          </SelectField>
-          <p>
-            Only the selected source text is sent for rewriting. Verify that the alternative
-            preserves every fact before accepting.
-          </p>
-        </>
-      )}
-      {value?.kind === "feedback" && (
-        <p>
-          Assess supplied content by section. Missing facts become recommendations requiring your
-          input, never invented achievements. Analysis does not change your draft.
-        </p>
-      )}
-    </fieldset>
+      items={items}
+      kind={value?.kind ?? "edit"}
+      onFieldChange={(field) => onChange({ ...writing, field, itemId: undefined })}
+      onItemChange={(itemId) => onChange({ ...writing, itemId })}
+      onKindChange={(kind) =>
+        onChange(kind === "edit" ? undefined : kind === "feedback" ? { kind: "feedback" } : writing)
+      }
+      onLengthChange={(length) => onChange({ ...writing, length })}
+      onToneChange={(tone) => onChange({ ...writing, tone })}
+      writing={writing}
+    />
   );
 }
+
 const destinations: Record<string, string> = {
   appearance: "Appearance",
   customSections: "Custom sections",
@@ -112,59 +50,23 @@ const destinations: Record<string, string> = {
   skills: "Skills",
 };
 export function AssistantFeedback({ feedback, onNavigate, editorHref }: AssistantFeedbackProps) {
-  if (!feedback.length) return null;
   return (
-    <section aria-label="Portfolio feedback" className="grid gap-s">
-      <h3>Feedback by section</h3>
+    <Feedback aria-label="Portfolio feedback">
       {feedback.map((item) => (
-        <article
-          className="grid justify-items-start gap-s rounded-xl border bg-card p-md text-card-foreground"
+        <AssistantFeedbackItem
+          editHref={editorHref}
+          editLabel={onNavigate ? `Edit ${item.field}` : `Open editor to review ${item.field}`}
+          field={item.field}
+          issue={item.issue}
           key={`${item.field}:${item.issue}`}
-        >
-          <h4>{item.field}</h4>
-          <p>{item.issue}</p>
-          <p>{item.recommendation}</p>
-          <p>
-            {item.needsInput
-              ? "Needs your facts or decision"
-              : "Supported improvement; review any proposed edit below"}
-          </p>
-          {onNavigate ? (
-            <Button
-              onClick={() => onNavigate(destinations[item.field] ?? "Profile")}
-              type="button"
-              variant="outline"
-            >
-              Edit {item.field}
-            </Button>
-          ) : (
-            editorHref && (
-              <Button href={editorHref} variant="outline">
-                Open editor to review {item.field}
-              </Button>
-            )
-          )}
-        </article>
+          onEdit={onNavigate ? () => onNavigate(destinations[item.field] ?? "Profile") : undefined}
+          recommendation={item.recommendation}
+          resolution={item.needsInput ? "needs-input" : "supported"}
+          resolutionLabel={
+            item.needsInput ? undefined : "Supported improvement; review any proposed edit below"
+          }
+        />
       ))}
-    </section>
-  );
-}
-
-export function PublishedSources({ sources }: PublishedSourcesProps) {
-  const allowed = sources.filter((source) =>
-    /^\/[a-zA-Z0-9_-]+#[a-zA-Z0-9%_-]+$/.test(source.href),
-  );
-  if (!allowed.length) return null;
-  return (
-    <nav
-      aria-label="Published portfolio sources"
-      className="published-sources mb-sm flex shrink-0 gap-xs overflow-x-auto text-xs"
-    >
-      {allowed.map((source) => (
-        <Button href={source.href} key={source.href} variant="outline">
-          {source.label}
-        </Button>
-      ))}
-    </nav>
+    </Feedback>
   );
 }

@@ -1,4 +1,4 @@
-import type { CustomSection, PortfolioProfile } from "@internal/types";
+import type { CustomSection, PortfolioProfile, SectionSourceField } from "@internal/types";
 export type CustomSectionsEditorOptions = {
   focused?: boolean;
   libraryDefaultOpen?: boolean;
@@ -27,4 +27,10 @@ export type SectionSettingsEditorOptions = {
 export type SectionTemplatesEditorOptions = {
   profile: PortfolioProfile;
   onChange: (profile: PortfolioProfile) => void;
+};
+
+export type SectionEditorProps = {
+  section: CustomSection;
+  onChange: (section: CustomSection) => void;
+  sourceItems?: Partial<Record<SectionSourceField, { id: string; title: string }[]>>;
 };

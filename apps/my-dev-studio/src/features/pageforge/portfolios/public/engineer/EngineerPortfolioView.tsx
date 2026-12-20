@@ -4,13 +4,10 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { ChatSection } from "@internal/assistant/chat/ui";
 import { getPortfolioResources } from "@internal/pageforge/portfolio";
-import {
-  type ArrangePortfolioSections,
-  EngineerPage,
-  PortfolioSources,
-} from "@internal/pageforge/portfolio/ui";
+import { type ArrangePortfolioSections, EngineerPage } from "@internal/pageforge/portfolio/ui";
 import type { ChatMessage } from "@internal/types";
 import { type PortfolioProfile, publicChatSources, selectPortfolioContent } from "@internal/types";
+import { PortfolioSources } from "@mydevstudio/ui/portfolio/controls";
 
 interface EngineerPortfolioProps {
   arrange?: ArrangePortfolioSections;

@@ -1144,7 +1144,7 @@ Return to the [manual testing index](#index).
 
 ### Source reorganization checks
 
-CV imports and PDF rendering live in `packages/assistant/src/cv`. The portfolio settings editor lives in `packages/pageforge/src/editor/portfolio/cv-settings-editor`. DevHub owns the CV generator and its integration tests.
+CV imports and PDF rendering live in `packages/assistant/src/cv`. The portfolio settings adapter in `packages/pageforge/src/editor/portfolio/cv-settings-editor` supplies the controls in `public-packages/ui/src/portfolio/cv`. DevHub owns the CV generator and its integration tests.
 
 Run `pnpm --filter @internal/assistant typecheck`, `pnpm check:exports` and `pnpm exec vitest run --project @internal/assistant --project my-dev-studio --project @mydevstudio/devtools packages/assistant/src/cv apps/my-dev-studio/src/app/cv.pdf/route.test.ts public-packages/devtools/mydevstudio/generators/cv.test.ts`. Check the rendered PDF and editor interactions separately in the matching preview.
 
@@ -2536,9 +2536,9 @@ Run `pnpm --filter my-dev-studio build:e2e` and then `pnpm --filter my-dev-studi
 ### Related evidence and detail
 
 - Schema and limits: `packages/types/src/page/pageforge/schema.ts`; database checks, the gallery image approval gate and the public image allowlist: `apps/my-dev-studio/supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql`. The migration was checked against a disposable local Postgres 16 with stub tables. It has not been applied to a Supabase project.
-- Gallery rendering and editing: `packages/pageforge/src/editor/original/gallery/GalleryContent.tsx`, `packages/pageforge/src/editor/original/GalleryImagesEditor.tsx`; editor uploads use `Accept: application/json` on `apps/my-dev-studio/src/app/api/studio/sites/[siteId]/assets/route.ts`.
+- Gallery rendering and editing: `public-packages/ui/src/sections/composition/GalleryContent.tsx`, `packages/pageforge/src/editor/page-builder/original/GalleryImagesEditor.tsx`; editor uploads use `Accept: application/json` on `apps/my-dev-studio/src/app/api/studio/sites/[siteId]/assets/route.ts`.
 - Starters: `packages/pageforge/src/templates/block-templates.ts`, shared helpers in `starter-kit.ts`.
-- Rendering and editing: `packages/pageforge/src/editor/original/list/ListContent.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
+- Rendering and editing: `public-packages/ui/src/sections/composition/ListContent.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
 - Automated: `packages/pageforge/src/templates/templates.test.ts`, `block-templates.test.ts`, `packages/pageforge/src/transfer/transfer.test.ts`, `pageforge.test.ts` (list and gallery sections), `list-content.test.tsx`, `gallery-content.test.tsx`, `gallery-images-editor.test.tsx`, assets `route.test.ts`.
 - The AI assistant still proposes hero, text and CTA sections only.
 - Brand logos are not bundled. Platform links use generic icons next to the platform name.
@@ -3396,7 +3396,7 @@ Return to the [manual testing index](#index).
 Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story data. No account is needed for Storybook. Where a step calls for Studio, use a disposable signed-in draft.
 
 1. [Open the fixture](http://localhost:6006/?path=/story/ui-actions-button--variants) at `/?path=/story/ui-actions-button--variants`. Compare the destructive button in Light, Dark and Copper. **Expected:** The fill and label resolve from the active semantic theme, with readable contrast in the default Light and Dark examples. **Manual result:** **Not run**.
-2. [Open the fixture](http://localhost:6006/?path=/story/ui-actions-cta-block--compact) at `/?path=/story/ui-actions-cta-block--compact`. Keep the compact CTA at 343 px and resize the outer viewport above and below 640 px. **Expected:** The standard compact CTA keeps 24 px padding at both widths and the action rail stays 293 px wide when the container is 343 px. **Manual result:** **Not run**.
+2. [Open the fixture](http://localhost:6006/?path=/story/ui-blocks-cta-block--compact) at `/?path=/story/ui-blocks-cta-block--compact`. Keep the compact CTA at 343 px and resize the outer viewport above and below 640 px. **Expected:** The standard compact CTA keeps 24 px padding at both widths and the action rail stays 293 px wide when the container is 343 px. **Manual result:** **Not run**.
 
 ## shared-buttons
 
@@ -3483,7 +3483,8 @@ Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run 
 | 13 | [Changeset coverage](../../public-packages/devtools/mydevstudio/ci/verify-changeset.ts) | Local CLI | In a clean disposable checkout edit a UI component. Run `pnpm verify:changeset`, add a note for services only, then add a UI patch note and rerun. | The first two runs name the missing UI changeset. The last succeeds. All notes and manifests stay intact. | Passed in [Git fixtures](../../public-packages/devtools/mydevstudio/ci/verify-changeset.test.ts). |
 | 14 | [Public package boundaries](../../turbo.json) | Local CLI | Run `pnpm check:boundaries` and `pnpm build:public`. In a disposable checkout, import a private workspace in UI and repeat the boundary check. | All three public packages compile and the forbidden import fails. | Build and boundary checks passed. Turbo rejected the private dependency in a two-package fixture. |
 | 15 | [Release PRs](https://github.com/yusufyilmz/mydevstudio/pulls) | `/yusufyilmz/mydevstudio/pulls` | Merge an approved feature PR with a changeset. Inspect the bot's release PR and its Checks tab. | The bot updates one release PR with versions and changelogs. No PR checks need approval. The feature merge and review approval publish nothing. | **Not run** |
-| 16 | [Package workflow runs](https://github.com/yusufyilmz/mydevstudio/actions/workflows/publish.yml) | `/yusufyilmz/mydevstudio/actions/workflows/publish.yml` | When authorized to release, merge the bot PR into `main`. Compare the workflow commit and npm integrity with the merged commit and validated archives. | Only packages with consumed notes and increased versions publish automatically. A retry skips identical versions and stops on conflicting bytes. Closed, unmerged or forked PRs cannot publish. | Local [release tests](../../public-packages/devtools/pack/release.node-test.mjs) passed. Hosted merge and retry **Not run**. |
+| 16 | [Package workflow runs](https://github.com/yusufyilmz/mydevstudio/actions/workflows/publish.yml) | `/yusufyilmz/mydevstudio/actions/workflows/publish.yml` | When authorized to release, merge the bot PR into `main`. Compare the workflow commit and npm integrity with the merged commit and validated archives. | Only packages with consumed notes and increased versions publish automatically. A retry skips identical versions and stops on conflicting bytes. Closed, unmerged or forked PRs cannot publish. | The local merge check selected release PR #274 and skipped feature PR #273. Local [release tests](../../public-packages/devtools/pack/release.node-test.mjs) passed. Hosted merge and retry **Not run**. |
+| 17 | [Local release](../../public-packages/devtools/mydevstudio/publish/force.ts) | Local CLI | Run `pnpm devtools publish --force --dry-run` with and without pending notes. | Preview version bumps or missing releases without editing files, committing, tagging or uploading. | Previewed three missing versions. Pending notes and publishing covered by [simulated tests](../../public-packages/devtools/mydevstudio/publish/force.test.ts). Live publication **Not run**. |
 
 Package and component generators use `public-packages/devtools/generators/config.ts`. CV generation uses `public-packages/devtools/mydevstudio/generators/cv.ts`. Library configs import `@mydevstudio/devtools/tsdown` and extend [shared TypeScript presets](../../public-packages/devtools/README.md#shared-presets). Import shared fixtures from `@internal/test/fixtures/*`. These tooling changes do not change owner, other-user or signed-out access policy; login-specific checks remain in the [local development guide](#local-development).
 
@@ -3560,7 +3561,7 @@ Start `pnpm storybook` locally. Use the fictional story data and switch between 
 Start local Storybook with `pnpm storybook`. Use the fixture copy in Light and Dark. Check current Actions evidence by [master ID](../../DESIGN.md#look-up-a-record).
 
 1. Open [Selection Action Bar](http://127.0.0.1:6006/?path=/story/ui-actions-selection-action-bar--stacked) at `/?path=/story/ui-actions-selection-action-bar--stacked`. Tab to **Choose a different template** and press Enter. Expect the fixture callback to fire and the selection copy to stay visible. Manual result **Not run**.
-2. Open [Compact CTA](http://127.0.0.1:6006/?path=/story/ui-actions-cta-block--compact) at `/?path=/story/ui-actions-cta-block--compact`. Inspect both 343 px specimens. Expect long Turkish labels to wrap within each button and both buttons to fit the content rail. Manual result **Not run**.
+2. Open [Compact CTA](http://127.0.0.1:6006/?path=/story/ui-blocks-cta-block--compact) at `/?path=/story/ui-blocks-cta-block--compact`. Inspect both 343 px specimens. Expect long Turkish labels to wrap within each button and both buttons to fit the content rail. Manual result **Not run**.
 
 ## ui-feedback-review-checks
 

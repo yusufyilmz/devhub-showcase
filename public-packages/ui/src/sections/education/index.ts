@@ -1,0 +1,1 @@
+export { StudiesSection } from "./StudiesSection";

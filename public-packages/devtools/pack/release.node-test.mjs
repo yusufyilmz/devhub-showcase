@@ -12,25 +12,26 @@ describe("npm release authorization", () => {
     const repository = "yusufyilmz/mydevstudio";
     const head = { ref: "changeset-release/main", repo: { full_name: repository } };
     const pr = {
-      base: { ref: "main" },
+      base: { ref: "main", repo: { full_name: repository } },
       head,
       merge_commit_sha: sha,
-      merged: true,
+      merged_at: "2026-12-20T18:22:45Z",
+      state: "closed",
       user: { login: "github-actions[bot]" },
     };
-    const valid = { action: "closed", pull_request: pr };
-    assert.ok(isReleaseMerge(valid, sha));
-    assert.ok(!isReleaseMerge(valid, "b".repeat(40)));
-    assert.ok(!isReleaseMerge({ ...valid, action: "opened" }, sha));
+    assert.ok(isReleaseMerge(pr, sha));
+    assert.ok(!isReleaseMerge(pr, "b".repeat(40)));
     for (const change of [
-      { merged: false },
+      { merged_at: null },
+      { state: "open" },
+      { base: { ...pr.base, repo: { full_name: "fork/mydevstudio" } } },
       { base: { ref: "other" } },
       { user: { login: "other" } },
       { head: { ...head, ref: "other" } },
       { head: { ...head, repo: { full_name: "fork/mydevstudio" } } },
       { head: { ...head, repo: null } },
     ]) {
-      assert.ok(!isReleaseMerge({ ...valid, pull_request: { ...pr, ...change } }, sha));
+      assert.ok(!isReleaseMerge({ ...pr, ...change }, sha));
     }
   });
 });

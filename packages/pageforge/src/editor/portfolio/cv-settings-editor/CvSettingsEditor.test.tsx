@@ -4,18 +4,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@internal/types";
 
+import { chooseOption } from "../../../__mocks__/select";
 import { CvSettingsEditor } from "./CvSettingsEditor";
 
 describe("CvSettingsEditor", () => {
   afterEach(cleanup);
 
-  it("uses a native select to change PDF page size", () => {
+  it("changes PDF page size using the page size menu", () => {
     const onChange = vi.fn();
     render(<CvSettingsEditor onChange={onChange} profile={profile} />);
-    const pageSize = screen.getByRole("combobox", { name: "Page size" });
-
-    expect(pageSize.tagName).toBe("SELECT");
-    fireEvent.change(pageSize, { target: { value: "LETTER" } });
+    chooseOption("Page size", "US Letter");
 
     expect(onChange).toHaveBeenCalledWith(
       expect.objectContaining({ cvSettings: expect.objectContaining({ pageSize: "LETTER" }) }),

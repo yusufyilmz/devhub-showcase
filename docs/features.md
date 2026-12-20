@@ -57,7 +57,7 @@ Confirmed owners can use `/studio/jobs` to keep private saved searches, matches,
 
 LinkedIn email alerts can be forwarded to a private inbox when the inbound relay is configured. Owners review imported links and choose what to keep. A reviewed job can be saved without a score. See [LinkedIn alert setup and verification](testing/manual-testing.md#linkedin-job-alerts).
 
-Code: the Job Hunter UI lives in `packages/pageforge/src/editor/portfolio/jobs`. The Studio app owns `/studio/jobs`, `/api/jobs`, and the inbound email and scheduled worker routes. Shared listing and email parsing code lives in `packages/lib/src/services/jobs`.
+Code: the Job Hunter views live in `public-packages/ui/src/portfolio/jobs`. PageForge binds job data and actions in `packages/pageforge/src/editor/portfolio/jobs`. The Studio app owns `/studio/jobs`, `/api/jobs`, and the inbound email and scheduled worker routes. Shared listing and email parsing code lives in `packages/lib/src/services/jobs`.
 
 ## Personal workspaces and sharing
 

@@ -1,5 +1,11 @@
 # @mydevstudio/ui
 
+## 0.2.1
+
+### Patch Changes
+
+- e9f36df: Update changesets
+
 ## 0.2.0
 
 ### Minor Changes

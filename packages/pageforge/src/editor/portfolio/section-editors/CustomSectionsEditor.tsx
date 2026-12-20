@@ -19,8 +19,9 @@ import {
 import { Button } from "@mydevstudio/ui/button";
 import { Checkbox } from "@mydevstudio/ui/checkbox";
 import { Label } from "@mydevstudio/ui/label";
+import { EditorField } from "@mydevstudio/ui/portfolio/controls";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
-import { EditorField, SelectField } from "../PortfolioFields";
 import { LiveSectionPreview } from "../section-catalog/LiveSectionPreview";
 import { SectionCatalog } from "../section-catalog/SectionCatalog";
 import { EditSection } from "./controls/EditSection";
@@ -112,31 +113,31 @@ export function CustomSectionsEditor({
       <div className="grid gap-3">
         <SelectField
           label="Section starter"
-          onChange={(value) => {
+          onValueChange={(value) => {
             setStarter(value as AuthorableSectionType);
             setStarterLayout(undefined);
           }}
           value={starter}
         >
           {authorableSectionTypes.map((type) => (
-            <option key={type} value={type}>
+            <SelectItem key={type} value={type}>
               {authorableSections[type].name}
-            </option>
+            </SelectItem>
           ))}
         </SelectField>
         {starterLayouts.length > 0 && (
           <SelectField
+            emptyLabel="Default layout"
             label="Section layout"
-            onChange={(value) =>
+            onValueChange={(value) =>
               setStarterLayout(starterLayouts.find(({ id }) => id === value)?.id)
             }
             value={starterLayout ?? ""}
           >
-            <option value="">Default layout</option>
             {starterLayouts.map(({ id, label }) => (
-              <option key={id} value={id}>
+              <SelectItem key={id} value={id}>
                 {label}
-              </option>
+              </SelectItem>
             ))}
           </SelectField>
         )}
@@ -296,7 +297,7 @@ function SectionEditor({
       />
       <SelectField
         label="Section type"
-        onChange={(value) => {
+        onValueChange={(value) => {
           const next = value as AuthorableSectionType;
           onChange({
             ...section,
@@ -310,9 +311,9 @@ function SectionEditor({
         value={type}
       >
         {authorableSectionTypes.map((value) => (
-          <option key={value} value={value}>
+          <SelectItem key={value} value={value}>
             {authorableSections[value].name}
-          </option>
+          </SelectItem>
         ))}
       </SelectField>
       <Label>

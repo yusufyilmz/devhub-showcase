@@ -31,6 +31,8 @@ function publicPackages() {
 }
 
 function ships(name: string, path: string) {
+  // The workflow's upload guard runs after packaging and is never part of the archive.
+  if (name === "@mydevstudio/devtools" && path === "pack/release.mjs") return false;
   if (/\.(?:test|node-test|spec|stories|examples|figma)\./.test(path)) return false;
   if (/^(?:mydevstudio|src\/(?:assets|story-helpers))\//.test(path)) return false;
   if (/\.mdx?$/.test(path))

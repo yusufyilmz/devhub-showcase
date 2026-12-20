@@ -18,17 +18,3 @@ export type RecoveryOptions = {
   dirty: boolean;
   onRestore: (value: RecoveryValue) => void;
 };
-export type RecoveryStatus = "checking" | "idle" | "pending" | "saving" | "saved" | "failed";
-
-export type RecoveryController = {
-  stop: () => void;
-  status: RecoveryStatus;
-  candidate: RecoveryRecord | null;
-  stale: boolean;
-  discard: () => void;
-  saved: (revision: number) => void;
-  conflict: () => void;
-  retry: () => void;
-  restore: () => void;
-};
-export type DraftRecoveryProps = { recovery: RecoveryController; disabled?: boolean };

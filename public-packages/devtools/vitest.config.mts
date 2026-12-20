@@ -5,7 +5,7 @@ export default defineConfig({
     include: ["**/*.test.ts"],
     maxWorkers: process.env.CI ? 2 : 4,
     name: "@mydevstudio/devtools",
-    // The CLI fixtures launch multiple Node and Git processes alongside other Turbo suites.
-    testTimeout: 30_000,
+    // CLI fixtures spawn Node and Git processes; in a loaded full run they take ~4x longer than alone.
+    testTimeout: 60_000,
   },
 });

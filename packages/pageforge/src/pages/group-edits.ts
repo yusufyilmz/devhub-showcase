@@ -62,6 +62,23 @@ function insertBefore<T extends { id: string }>(items: T[], item: T, beforeId?: 
   items.splice(index, 0, item);
 }
 
+/** Resolve the containing row, slot and placement in document order. */
+export function sectionLocation(page: Page, sectionId: string) {
+  for (const group of page.document.groups) {
+    for (const slot of group.slots) {
+      const placement = slot.placements.find((item) => item.sectionId === sectionId);
+      if (placement) return { group, placement, slot };
+    }
+  }
+  return undefined;
+}
+
+export function insertionSides(row: Page["document"]["groups"][number]) {
+  return row.slots.length === 2
+    ? (["above", "below"] as const)
+    : (["above", "below", "left", "right"] as const);
+}
+
 function locate(page: Page, placementId: string) {
   for (const row of page.document.groups) {
     for (const { placements } of row.slots) {

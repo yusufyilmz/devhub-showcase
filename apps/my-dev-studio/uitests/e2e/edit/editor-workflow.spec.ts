@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { urls } from "@internal/config/urls";
 
-import { openDraftTools, openEditor } from "../support/editor";
+import { openDraftTools, openEditor, selectEditorOption } from "../support/editor";
 
 test("guided setup recovers unsaved work and reconciles a newer save from another tab", async ({
   page,
@@ -108,20 +108,23 @@ test("guided setup recovers unsaved work and reconciles a newer save from anothe
   await page.getByRole("button", { name: "Questions on the left" }).press("Enter");
   await expect(page.locator('[data-section-layout="faq-reversed"]')).toBeVisible();
   await page.getByRole("button", { name: "Add to portfolio" }).click();
-  await expect(page.getByLabel("Section type")).toHaveValue("faq");
-  await expect(page.getByLabel("Block layout")).toHaveValue("faq-reversed");
+  await expect(page.getByRole("combobox", { exact: true, name: "Section type" })).toHaveText("FAQ");
+  await expect(page.getByRole("combobox", { exact: true, name: "Block layout" })).toHaveText(
+    "Questions on the left",
+  );
   expect(saves).toBe(0);
 
-  const library = page.getByLabel("Section starter");
-  await library.selectOption("heading");
+  await selectEditorOption(page, "Section starter", "Heading");
   await page.getByRole("button", { exact: true, name: "Add custom section" }).click();
   await page.getByRole("textbox", { name: "Section name" }).fill("Featured work");
-  await expect(page.getByLabel("Section display")).toBeVisible();
+  await expect(page.getByRole("combobox", { exact: true, name: "Section display" })).toBeVisible();
   await page
     .getByRole("navigation", { name: "Custom sections in your draft" })
     .getByRole("button", { name: "Featured work" })
     .click();
-  await expect(page.getByLabel("Section type")).toHaveValue("heading");
+  await expect(page.getByRole("combobox", { exact: true, name: "Section type" })).toHaveText(
+    "Heading",
+  );
 
   await page.getByRole("button", { name: "Review draft" }).click();
   await expect(page.getByRole("dialog", { name: "Review your draft" })).toBeVisible();

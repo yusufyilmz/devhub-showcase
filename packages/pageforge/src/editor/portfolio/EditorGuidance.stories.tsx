@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { profile } from "@internal/types";
+import { EditorGuidance } from "@mydevstudio/ui/portfolio/controls";
 
-import { EditorGuidance } from "./EditorGuidance";
+import { portfolioCompletion } from "./completion";
 import { usePortfolioHistory } from "./use-portfolio-history";
 
 const meta = {
@@ -16,10 +17,10 @@ function Example() {
     <EditorGuidance
       canRedo={canRedo}
       canUndo={canUndo}
+      items={portfolioCompletion(draft)}
       onNavigate={() => {
         /* Navigation is supplied by the app. */
       }}
-      profile={draft}
       redo={redo}
       undo={undo}
     />

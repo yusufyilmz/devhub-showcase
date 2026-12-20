@@ -1,9 +1,9 @@
 import type { PageForgePageDraft, PageForgeTransferDraft } from "@internal/types/page";
 import { Button } from "@mydevstudio/ui/button";
-import { Input } from "@mydevstudio/ui/input";
 import { Label } from "@mydevstudio/ui/label";
 
-const panel = "grid gap-md rounded-xl border border-border bg-card p-lg";
+import { SiteHandleField } from "../shared/SiteFields";
+import { sitePanel } from "./styles";
 
 function reviewSections(
   design: PageForgePageDraft | undefined,
@@ -121,7 +121,7 @@ export function ReviewDraft({
   apply: (form: FormData) => Promise<void>;
 }) {
   return (
-    <section aria-label="Reviewed draft" className={panel}>
+    <section aria-label="Reviewed draft" className={sitePanel}>
       <h2 className="text-xl font-semibold">Review {result.draft.settings.title}</h2>
       <ul className="list-inside list-disc text-sm text-muted-foreground">
         {result.warnings.map((warning) => (
@@ -183,16 +183,7 @@ export function ReviewDraft({
         {result.fields.map((field) => (
           <input key={field} name="field" type="hidden" value={field} />
         ))}
-        <Label className="grid gap-xs">
-          Site handle
-          <Input
-            maxLength={50}
-            minLength={3}
-            name="handle"
-            pattern="[a-z0-9]+(-[a-z0-9]+)*"
-            required
-          />
-        </Label>
+        <SiteHandleField pattern="[a-z0-9]+(-[a-z0-9]+)*" />
         <Label className="flex items-center gap-sm">
           <input name="confirmed" required type="checkbox" value="yes" />
           Copy the reviewed content into a new private draft

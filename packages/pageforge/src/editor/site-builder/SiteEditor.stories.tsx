@@ -54,3 +54,21 @@ export const ExportSite: StoryObj<typeof meta> = {
     await expect(consent).toBeChecked();
   },
 };
+
+export const SiteNavigation: StoryObj<typeof meta> = {
+  args: {
+    claimHandle: async () => {},
+    pages: [
+      ...meta.args.pages,
+      { id: "10000000-0000-4000-8000-000000000003", slug: "about", title: "About" },
+    ],
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Settings" }));
+    await expect(await screen.findByRole("textbox", { name: "Site handle" })).toHaveValue("coast");
+    await userEvent.click(screen.getByRole("switch", { name: "Show About in navigation" }));
+    const move = screen.getByRole("button", { name: "Move About up" });
+    await userEvent.click(move);
+    await expect(move).toBeDisabled();
+  },
+};

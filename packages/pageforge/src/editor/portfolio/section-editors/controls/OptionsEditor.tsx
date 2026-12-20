@@ -1,7 +1,12 @@
 import { authorableSections, getSectionLayouts, type SectionOptions } from "@internal/types";
+import {
+  EditorField,
+  editorPanelStyles,
+  optionsEditorStyles,
+  SectionFields,
+} from "@mydevstudio/ui/portfolio/controls";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
-import { EditorField, SelectField } from "../../PortfolioFields";
-import { editorPanelStyles, optionsEditorStyles } from "./styles";
 import type { OptionsEditorOptions } from "./types";
 
 export function OptionsEditor({ section, type, onChange }: OptionsEditorOptions) {
@@ -27,13 +32,15 @@ export function OptionsEditor({ section, type, onChange }: OptionsEditorOptions)
         {!cinematic && (
           <SelectField
             label="Text alignment"
-            onChange={(alignment) =>
+            onValueChange={(alignment) =>
               change({ alignment: alignment as SectionOptions["alignment"] })
             }
             value={options.alignment ?? "left"}
           >
             {["left", "center", "right"].map((value) => (
-              <option key={value}>{value}</option>
+              <SelectItem key={value} value={value}>
+                {value}
+              </SelectItem>
             ))}
           </SelectField>
         )}
@@ -108,38 +115,22 @@ function SectionViewFields({
           value={options.actionUrl ?? ""}
         />
       )}
-      {view === "map" && <MapCoordinateFields change={change} options={options} />}
+      {view === "map" && (
+        <SectionFields variant="coordinates" {...coordinateFields(options, change)} />
+      )}
     </>
   );
 }
 
-function toCoordinate(value: string) {
-  return value === "" ? undefined : Number(value);
-}
-
-function MapCoordinateFields({
-  change,
-  options,
-}: {
-  change: (patch: Partial<SectionOptions>) => void;
-  options: SectionOptions;
-}) {
-  return (
-    <>
-      <EditorField
-        label="Latitude"
-        onChange={(value) => change({ latitude: toCoordinate(value) })}
-        type="number"
-        value={options.latitude?.toString() ?? ""}
-      />
-      <EditorField
-        label="Longitude"
-        onChange={(value) => change({ longitude: toCoordinate(value) })}
-        type="number"
-        value={options.longitude?.toString() ?? ""}
-      />
-    </>
-  );
+export function coordinateFields(
+  options: SectionOptions,
+  change: (patch: Partial<SectionOptions>) => void,
+) {
+  const coordinate = (key: "latitude" | "longitude") => ({
+    onChange: (value: string) => change({ [key]: value === "" ? undefined : Number(value) }),
+    value: options[key]?.toString() ?? "",
+  });
+  return { latitude: coordinate("latitude"), longitude: coordinate("longitude") };
 }
 
 function HeroBackgroundFields({
@@ -157,11 +148,13 @@ function HeroBackgroundFields({
     <>
       <SelectField
         label="Background type"
-        onChange={(value) => onChange({ ...settings, kind: value === "gif" ? "gif" : "video" })}
+        onValueChange={(value) =>
+          onChange({ ...settings, kind: value === "gif" ? "gif" : "video" })
+        }
         value={settings.kind}
       >
-        <option value="video">Video</option>
-        <option value="gif">Animated GIF</option>
+        <SelectItem value="video">Video</SelectItem>
+        <SelectItem value="gif">Animated GIF</SelectItem>
       </SelectField>
       <EditorField
         hint="Use a direct public video or GIF file URL. Leave empty to show the still image or solid background."
@@ -179,7 +172,7 @@ function HeroBackgroundFields({
       />
       <SelectField
         label="Background position"
-        onChange={(value) =>
+        onValueChange={(value) =>
           onChange({
             ...settings,
             position: value === "top" || value === "bottom" ? value : "center",
@@ -187,19 +180,19 @@ function HeroBackgroundFields({
         }
         value={settings.position ?? "center"}
       >
-        <option value="center">Center</option>
-        <option value="top">Top</option>
-        <option value="bottom">Bottom</option>
+        <SelectItem value="center">Center</SelectItem>
+        <SelectItem value="top">Top</SelectItem>
+        <SelectItem value="bottom">Bottom</SelectItem>
       </SelectField>
       <SelectField
         label="Background overlay"
-        onChange={(value) =>
+        onValueChange={(value) =>
           onChange({ ...settings, overlay: value === "strong" ? "strong" : "soft" })
         }
         value={settings.overlay ?? "soft"}
       >
-        <option value="soft">Soft contrast</option>
-        <option value="strong">Strong contrast</option>
+        <SelectItem value="soft">Soft contrast</SelectItem>
+        <SelectItem value="strong">Strong contrast</SelectItem>
       </SelectField>
     </>
   );
@@ -216,15 +209,15 @@ function SectionLayoutField({
   if (!layouts.length) return null;
   return (
     <SelectField
+      emptyLabel="Default layout"
       label="Block layout"
-      onChange={(value) => onChange({ layout: layouts.find(({ id }) => id === value)?.id })}
+      onValueChange={(value) => onChange({ layout: layouts.find(({ id }) => id === value)?.id })}
       value={section.options?.layout ?? ""}
     >
-      <option value="">Default layout</option>
       {layouts.map(({ id, label }) => (
-        <option key={id} value={id}>
+        <SelectItem key={id} value={id}>
           {label}
-        </option>
+        </SelectItem>
       ))}
     </SelectField>
   );
@@ -241,11 +234,13 @@ function SectionColumnsField({
   return (
     <SelectField
       label="Columns"
-      onChange={(value) => onChange({ columns: Number(value) as 1 | 2 | 3 | 4 })}
+      onValueChange={(value) => onChange({ columns: Number(value) as 1 | 2 | 3 | 4 })}
       value={String(options.columns ?? 3)}
     >
       {[1, 2, 3, 4].map((value) => (
-        <option key={value}>{value}</option>
+        <SelectItem key={value} value={String(value)}>
+          {value}
+        </SelectItem>
       ))}
     </SelectField>
   );

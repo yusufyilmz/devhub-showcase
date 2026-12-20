@@ -7,11 +7,9 @@ import {
   type PageForgeAsset,
 } from "@internal/types/page";
 import { Button } from "@mydevstudio/ui/button";
-import { Input } from "@mydevstudio/ui/input";
-import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { TextField } from "@mydevstudio/ui/text-field";
 
-import { Choice } from "./ContentControls";
+import { AssetField, Choice } from "../shared/DesignFields";
 
 type Values = Record<string, unknown>;
 type Options<S extends z.ZodObject> = { value?: z.output<S>; write: (value?: z.output<S>) => void };
@@ -46,20 +44,18 @@ function Control(props: ControlProps) {
     );
   if (option instanceof z.ZodNumber)
     return (
-      <label className="grid gap-xs text-sm">
-        {label}
-        <Input
-          max={option.maxValue ?? undefined}
-          min={option.minValue ?? undefined}
-          onChange={(event) =>
-            change(event.target.value === "" ? undefined : event.target.valueAsNumber)
-          }
-          placeholder={t.default}
-          step={option.isInt ? 1 : "any"}
-          type="number"
-          value={typeof current === "number" ? current : ""}
-        />
-      </label>
+      <TextField
+        label={label}
+        max={option.maxValue ?? undefined}
+        min={option.minValue ?? undefined}
+        onChange={(event) =>
+          change(event.target.value === "" ? undefined : event.target.valueAsNumber)
+        }
+        placeholder={t.default}
+        step={option.isInt ? 1 : "any"}
+        type="number"
+        value={typeof current === "number" ? current : ""}
+      />
     );
 
   if (option instanceof z.ZodObject) return <Nested {...props} shape={option.shape} />;
@@ -181,28 +177,16 @@ function MotionFields({
         }
       />
       {value && (approved.length > 0 || value.assetId) && (
-        <Label className="grid gap-xs text-sm">
-          {a.poster}
-          <SelectField
-            aria-label={a.poster}
-            className="w-full"
-            onValueChange={(id) => {
-              const poster = approved.find((asset) => asset.id === id);
-              change(poster ? { ...value, assetId: poster.id } : { kind: value.kind });
-            }}
-            value={value.assetId ?? "default"}
-          >
-            <SelectItem value="default">{t.default}</SelectItem>
-            {approved.map(({ id, label }) => (
-              <SelectItem key={id} value={id}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectField>
-          {value.assetId && !approved.some(({ id }) => id === value.assetId) && (
-            <span role="status">{a.mediaMissing}</span>
-          )}
-        </Label>
+        <AssetField
+          assets={approved}
+          empty={t.default}
+          label={a.poster}
+          missing={a.mediaMissing}
+          value={value.assetId}
+          write={(poster) =>
+            change(poster ? { ...value, assetId: poster.id } : { kind: value.kind })
+          }
+        />
       )}
     </>
   );

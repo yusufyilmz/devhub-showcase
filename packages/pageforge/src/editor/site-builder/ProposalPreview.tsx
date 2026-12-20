@@ -1,42 +1,51 @@
 import type { PageForgeSection } from "@internal/types";
+import { AssistantProposal } from "@mydevstudio/ui/assistant-proposal";
 
 import type { PageForgeAssistantProposal } from "../../pages/assistant-contract";
 
 function Copy({ section }: { section: PageForgeSection }) {
   return (
-    <div className="grid gap-xs whitespace-pre-wrap wrap-break-word">
-      {section.heading && <p className="font-medium">{section.heading}</p>}
-      <p>{section.kind === "cta" ? section.label : section.body}</p>
-    </div>
+    <span className="grid gap-xs whitespace-pre-wrap wrap-break-word">
+      {section.heading && <span className="font-medium">{section.heading}</span>}
+      <span>{section.kind === "cta" ? section.label : section.body}</span>
+    </span>
   );
 }
 
 export function ProposalPreview({ proposal }: { proposal: PageForgeAssistantProposal }) {
+  const review = {
+    className: "bg-transparent p-0 shadow-none inset-ring-0 sm:p-0",
+    facts: [...new Set(proposal.missingFacts)],
+    status: null,
+    summary: proposal.summary,
+  };
+
+  if (proposal.kind === "section") {
+    return (
+      <AssistantProposal
+        {...review}
+        currentCopy={<Copy section={proposal.before} />}
+        currentLabel="Current copy"
+        suggestedCopy={<Copy section={proposal.section} />}
+        suggestedLabel="Proposed copy"
+        title="Review the section change"
+      />
+    );
+  }
+
+  const { pages, settings } = proposal.draft;
   return (
-    <>
-      <h2 className="text-xl font-semibold">
-        {proposal.kind === "site" ? proposal.draft.settings.title : "Review the section change"}
-      </h2>
-      <p>{proposal.summary}</p>
-      {proposal.missingFacts.length > 0 && (
-        <div>
-          <h3 className="font-semibold">Facts to confirm</h3>
-          <ul className="list-inside list-disc">
-            {proposal.missingFacts.map((fact, index) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: Model-provided facts can repeat.
-              <li key={index}>{fact}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {proposal.kind === "site" ? (
+    <AssistantProposal
+      {...review}
+      layout="review-content"
+      reviewContent={
         <div className="grid gap-sm">
-          <p>{proposal.draft.pages.length} pages</p>
-          {proposal.draft.pages.map((page) => (
+          <p>{pages.length} pages</p>
+          {pages.map((page) => (
             <details
               className="grid gap-sm rounded-md border border-border p-md"
               key={page.id}
-              open={page.id === proposal.draft.settings.homePageId}
+              open={page.id === settings.homePageId}
             >
               <summary className="cursor-pointer font-medium">
                 {page.document.title} · {page.slug}
@@ -47,18 +56,8 @@ export function ProposalPreview({ proposal }: { proposal: PageForgeAssistantProp
             </details>
           ))}
         </div>
-      ) : (
-        <div className="grid gap-md sm:grid-cols-2">
-          <div>
-            <h3 className="font-semibold">Current copy</h3>
-            <Copy section={proposal.before} />
-          </div>
-          <div>
-            <h3 className="font-semibold">Proposed copy</h3>
-            <Copy section={proposal.section} />
-          </div>
-        </div>
-      )}
-    </>
+      }
+      title={settings.title}
+    />
   );
 }

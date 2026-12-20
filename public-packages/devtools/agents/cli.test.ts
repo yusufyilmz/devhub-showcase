@@ -211,7 +211,7 @@ describe("AGENTS.md generation", () => {
     expect(read()).toBe(preview.stdout);
     expect(run().status).toBe(0);
     expect(read()).toContain("Shipping");
-  }, 15000);
+  });
 
   it("keeps local policy when its rules file disappears or a chosen command no longer exists", () => {
     write(".agents/rules.yaml", "constraints: Local policy\n");

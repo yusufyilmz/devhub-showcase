@@ -3,8 +3,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { isLocale, localeNames } from "@internal/config/i18n";
 import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
-import { PageForgeCollectionList } from "@internal/pageforge/original";
-import { PageDocument } from "@internal/pageforge/preview";
+import { PageDocument, PageForgeCollectionList } from "@internal/pageforge/preview";
 import { ReportPageForgeSite } from "@internal/pageforge/site-builder";
 import { Button } from "@mydevstudio/ui/button";
 

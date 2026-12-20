@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@internal/types";
 
+import { chooseOption } from "../../__mocks__/select";
 import { FieldVisibilityEditor } from "./FieldVisibilityEditor";
 
 describe("independent output fields", () => {
@@ -29,9 +30,7 @@ describe("independent output fields", () => {
   it("changes discovery only as a draft setting and does not expose it in a CV-only editor", () => {
     const onChange = vi.fn();
     const view = render(<FieldVisibilityEditor onChange={onChange} profile={profile} />);
-    fireEvent.change(screen.getByRole("combobox", { name: "Portfolio discovery" }), {
-      target: { value: "unlisted" },
-    });
+    chooseOption("Portfolio discovery", "Unlisted · accessible by link");
     expect(onChange).toHaveBeenCalledWith({ ...profile, publicationVisibility: "unlisted" });
     view.rerender(
       <FieldVisibilityEditor onChange={onChange} profile={profile} surfaces={["cv"]} />,

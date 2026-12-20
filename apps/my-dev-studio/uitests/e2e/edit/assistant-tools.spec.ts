@@ -1,5 +1,5 @@
 import { mockAssistantActions } from "../support/assistant-actions";
-import { openEditor, selectEditorSection } from "../support/editor";
+import { openEditor, selectEditorOption, selectEditorSection } from "../support/editor";
 import { expect, test } from "../support/fixture-owners";
 
 test("writing alternatives and section feedback require review and never autosave", async ({
@@ -43,9 +43,9 @@ test("writing alternatives and section feedback require review and never autosav
   await page.goto(`/${username}/edit`);
   await openEditor(page);
   await selectEditorSection(page, "AI assistant");
-  await page.getByRole("combobox", { name: /^What do you want help with/ }).selectOption("writing");
-  await page.getByRole("combobox", { name: /^Writing tone/ }).selectOption("friendly");
-  await page.getByRole("combobox", { name: /^Writing length/ }).selectOption("concise");
+  await selectEditorOption(page, "What do you want help with?", "Improve selected writing");
+  await selectEditorOption(page, "Writing tone", "Friendly");
+  await selectEditorOption(page, "Writing length", "Concise");
   await page.getByRole("button", { exact: true, name: "Generate proposal" }).click();
   await expect(page.getByText("A writing alternative", { exact: true })).toBeVisible();
   expect(selectedTask).toMatchObject({
@@ -60,9 +60,7 @@ test("writing alternatives and section feedback require review and never autosav
   await page.getByRole("checkbox", { exact: true, name: "summary" }).check();
   await page.getByRole("button", { exact: true, name: "Apply selected changes to draft" }).click();
   await page.getByRole("button", { exact: true, name: "Undo AI changes" }).click();
-  await page
-    .getByRole("combobox", { name: /^What do you want help with/ })
-    .selectOption("feedback");
+  await selectEditorOption(page, "What do you want help with?", "Review portfolio quality");
   await page.getByRole("button", { exact: true, name: "Generate proposal" }).click();
   await expect(page.getByRole("region", { name: "Portfolio feedback" })).toContainText(
     "No audience is supplied",

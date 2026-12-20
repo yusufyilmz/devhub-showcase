@@ -120,6 +120,7 @@
   "uiModels": {
     "files": {
       "displays/media/social-work.ts": "packages/types/src/section/social-work.ts",
+      "portfolio/languages.ts": "packages/types/src/portfolio/languages.ts",
       "theme/model/portfolio-themes.ts": "packages/types/src/portfolio/themes.ts",
       "theme/model/preferences.ts": "packages/runtime/src/storage/themePreferences.ts",
       "utils/initials.ts": "packages/types/src/portfolio/branding.ts",

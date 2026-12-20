@@ -1,1 +1,1 @@
-export { SortableList, type SortableListOptions } from "./SortableList";
+export { MoveButtons, moveItem, SortableList, type SortableListOptions } from "./SortableList";

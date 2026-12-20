@@ -3,8 +3,10 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@internal/types";
+import { PortfolioSources } from "@mydevstudio/ui/portfolio/controls";
 
-import { AssistantFeedback, AssistantTools, PublishedSources } from "./AssistantTools";
+import { chooseOption } from "../../__mocks__/select";
+import { AssistantFeedback, AssistantTools } from "./AssistantTools";
 
 describe("assistant tools", () => {
   afterEach(cleanup);
@@ -17,9 +19,7 @@ describe("assistant tools", () => {
         value={{ field: "summary", kind: "writing", length: "standard", tone: "professional" }}
       />,
     );
-    fireEvent.change(screen.getByRole("combobox", { name: /^Writing tone/ }), {
-      target: { value: "friendly" },
-    });
+    chooseOption("Writing tone", "Friendly");
     expect(onChange).toHaveBeenCalledWith(
       expect.objectContaining({ field: "summary", tone: "friendly" }),
     );
@@ -45,7 +45,8 @@ describe("assistant tools", () => {
   });
   it("renders only local published-source links, never executable or external URLs", () => {
     render(
-      <PublishedSources
+      <PortfolioSources
+        compact
         sources={[
           { href: "/alex#skills", label: "Skills" },
           { href: "javascript:alert(1)", label: "Bad" },

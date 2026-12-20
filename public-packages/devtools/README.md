@@ -66,7 +66,13 @@ The CLI uses [bundled check defaults](checks/configs/) in both the workspace and
 
 Run `pnpm verify:changeset` to [check each changed public package](mydevstudio/ci/verify-changeset.ts) against the changesets in the branch and working tree. It reports missing packages and invalid notes. Use `--since <ref>` to change the comparison from `origin/main`. Run `pnpm changeset:status` for version previews and `pnpm test:publish` for the separate archive checks.
 
-Use the [local command](mydevstudio/publish/cli.ts) for a first release. Point it at a trusted directory with `SHA512SUMS` and the matching archives. Each checksum line contains a SHA-512 hex digest, two spaces and a filename such as `ui.tgz`. Use `--checksums <path>` for a separate trusted copy.
+Run `pnpm devtools publish --force --dry-run` to preview pending bumps or, if there are no notes, see unpublished versions on npm. Run `pnpm devtools publish --force` to reuse your npm login, build only missing versions and publish them through Changesets with Git tags. This skips the temporary app installs and tests. CI still runs `pnpm test:publish`. Append `--push` to run `git push --follow-tags` after publication.
+
+For token authentication, set `NPM_TOKEN` or `NODE_AUTH_TOKEN` in your shell or the repository root's ignored `.env.local`. The command checks the shell, `.env.local` and `.env` in that order. It falls back to your existing npm login. Keep credentials out of tracked files.
+
+Pending notes are consumed in a local version commit. Commit unrelated edits first. Without pending notes, the command packs the current checkout using the existing versions, including any local source changes. Review your working tree first. Published versions cannot be overwritten.
+
+Use the [local command](mydevstudio/publish/cli.ts) with `--dir` for a first release. Point it at a trusted directory with `SHA512SUMS` and the matching archives. Each checksum line contains a SHA-512 hex digest, two spaces and a filename such as `ui.tgz`. Use `--checksums <path>` for a separate trusted copy.
 
 ```sh
 pnpm publish:packages --dir ./packages-to-release --version 0.1.0
@@ -75,7 +81,7 @@ pnpm publish:packages --dir ./packages-to-release --version 0.1.0 --package ui s
 
 The first command checks all listed archives offline. The second compares selected packages with npm and exits with code 2 if any are absent or pending. A conflict exits with code 1. The retired `dev-tools` package is always treated as submitted.
 
-Only `--publish` and `--resume` upload missing packages. Both require `--user <npm-account>` and default to `--tag latest`. Keep the `.tgz.accepted` receipts next to the archives. If npm accepted an upload before the command stopped, pass `--accepted ui` for that package to prevent another submission while npm processes it. Use the [release workflow](../../docs/deployments.md#npm-package-checks) for subsequent versions.
+In archive mode, only `--publish` and `--resume` upload missing packages. Both require `--user <npm-account>` and default to `--tag latest`. Keep the `.tgz.accepted` receipts next to the archives. If npm accepted an upload before the command stopped, pass `--accepted ui` for that package to prevent another submission while npm processes it. Use the [release workflow](../../docs/deployments.md#npm-package-checks) for subsequent versions.
 
 ## Agent instructions
 

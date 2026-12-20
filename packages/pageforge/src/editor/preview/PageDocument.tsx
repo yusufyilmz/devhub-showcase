@@ -7,22 +7,26 @@ import type {
   PageForgeSectionTheme,
 } from "@internal/types/page";
 import { Button } from "@mydevstudio/ui/button";
-import { cn } from "@mydevstudio/ui/cn";
 import { Pencil } from "@mydevstudio/ui/icons";
+import {
+  PageRow,
+  rowVisibility,
+  previewSpacing as spacing,
+  visibilityClasses,
+} from "@mydevstudio/ui/sections/preview";
 import { ThemeScope } from "@mydevstudio/ui/theme-scope";
 
-import { renderPage, resolveBuilderTheme } from "../../pages";
+import { type PageRenderers, renderPage, resolveBuilderTheme } from "../../pages";
+import { scopeProps } from "../shared/theme";
+import { ComposedSection } from "./ComposedSection";
+import type { CanvasTools } from "./canvas-layout";
+import { sectionLandmarks } from "./landmarks";
 import {
   PageForgePageComposition,
   type PageForgePageCompositionProps,
   PageForgePageFrame,
   PageForgeSectionView,
-} from "../original";
-import { shellWidth } from "../original/page-composition/PageComposition";
-import { ComposedSection, scopeProps } from "./ComposedSection";
-import { type CanvasTools, splitStyle } from "./canvas-layout";
-import { sectionLandmarks } from "./landmarks";
-import { rowVisibility, visibilityClasses } from "./visibility";
+} from "./PageComposition";
 
 type Props = Omit<PageForgePageCompositionProps, "content" | "assetUrl"> & {
   content: PageForgePageCompositionProps["content"] | PageForgePageDraft;
@@ -38,41 +42,7 @@ type Props = Omit<PageForgePageCompositionProps, "content" | "assetUrl"> & {
   editSection?: (key: string) => void;
   siteTheme?: PageForgeSectionTheme;
 };
-// An explicit choice stays fixed when the page density changes. A missing
-// choice follows the nearest ThemeScope, including a row-specific density.
-const spacing = {
-  none: "0",
-  normal: "calc(6 * var(--spacing))",
-  roomy: "calc(12 * var(--spacing))",
-  tight: "calc(2 * var(--spacing))",
-};
-type Group = PageForgePageDraft["document"]["groups"][number];
-const tint = "color-mix(in srgb, var(--primary) 10%, var(--background))";
-function rowBackground({ surface, backgroundAssetId }: Group, assetUrl: Props["assetUrl"]) {
-  const backgroundColor =
-    surface === "muted" ? "var(--muted)" : surface === "tinted" ? tint : undefined;
-  const layers: string[] = [];
-  // Keep the approved image visible through the authored surface.
-  const paint = (color: string) =>
-    backgroundAssetId ? `color-mix(in srgb, ${color} 76%, transparent)` : color;
-  if (surface === "gradient")
-    layers.push(
-      `linear-gradient(135deg, ${paint(tint)}, ${paint("var(--background)")} 58%, ${paint("var(--muted)")})`,
-    );
-  else if (backgroundAssetId && backgroundColor)
-    layers.push(`linear-gradient(${paint(backgroundColor)}, ${paint(backgroundColor)})`);
-  if (backgroundAssetId) layers.push(`url("${assetUrl(backgroundAssetId)}")`);
-  return { backgroundColor, backgroundImage: layers.join(", ") || undefined };
-}
-
-function rowStyle(group: Group, assetUrl: Props["assetUrl"]) {
-  const { gap, leftPercent, minHeight } = group;
-  return {
-    ...splitStyle(leftPercent ?? 50, gap ? spacing[gap] : "var(--spacing-lg)"),
-    ...rowBackground(group, assetUrl),
-    minHeight: minHeight === "half" ? "50svh" : minHeight === "full" ? "100svh" : minHeight,
-  };
-}
+type Placement = Parameters<PageRenderers<ReactElement>["section"]>[1];
 
 /** Render only after resolving resources against the host's own page and image lists. */
 export function PageDocument({ ownerPreview, allowEmailDraft, ...props }: Props) {
@@ -136,6 +106,48 @@ function renderDocument({
   ...host
 }: Props) {
   const { hero, landmarks } = pageOutline(content);
+  function sectionProps({ sectionId, presentation }: Placement) {
+    return {
+      assetUrl,
+      heroHeading: !host.embedded && sectionId === hero,
+      hrefForPage: host.hrefForPage,
+      language: host.settings.language,
+      padding: presentation.padding && spacing[presentation.padding],
+    };
+  }
+
+  function renderPlacement(placement: Placement, body: ReactElement) {
+    const { sectionId, presentation } = placement;
+    const visibility = visibilityClasses(device, placement.visibility);
+    return (
+      <ThemeScope
+        {...scopeProps(presentation.theme)}
+        className={
+          presentation.variant === "composition"
+            ? `@container/placement min-w-0 ${visibility}`
+            : visibility
+        }
+        data-design-item={editSection || editingId ? sectionId : undefined}
+        data-editing={editingId ? editingId === sectionId : undefined}
+        key={placement.id}
+      >
+        {editSection && (
+          <Button
+            aria-label="Edit section"
+            onClick={() => editSection(sectionId)}
+            presentation="icon"
+            size="sm"
+            title="Edit section"
+            variant="outline"
+          >
+            <Pencil />
+          </Button>
+        )}
+        {tools?.section?.(sectionId)}
+        {body}
+      </ThemeScope>
+    );
+  }
   return renderPage<ReactElement>(
     content,
     {
@@ -144,80 +156,37 @@ function renderDocument({
         if (device ? !visibility[device] : !Object.values(visibility).some(Boolean))
           return <Fragment key={group.id} />;
         return (
-          <div
-            className={cn(
-              "min-w-0",
-              group.width !== "bleed" && shellWidth,
-              visibilityClasses(device, visibility),
-            )}
+          <PageRow
+            backgroundUrl={group.backgroundAssetId && assetUrl(group.backgroundAssetId)}
+            className={visibilityClasses(device, visibility)}
+            gap={group.gap}
+            id={tools?.row ? group.id : undefined}
             key={group.id}
-          >
-            <ThemeScope
-              {...scopeProps(group.theme)}
-              className={cn(
-                "grid min-w-0 bg-cover bg-center",
-                slots.length === 2 && "@min-[48rem]:grid-cols-(--columns)",
-                group.width === "reading" && "mx-auto w-full max-w-prose",
-                group.minHeight && slots.length === 1 && "content-center",
-              )}
-              data-page-width={group.width ?? "contained"}
-              data-row={tools?.row ? group.id : undefined}
-              style={rowStyle(group, assetUrl)}
-            >
-              {slots.map((slot, i) =>
-                group.slots[i]?.id === group.pinSlotId ? (
-                  <div className="min-w-0" key={slot.key}>
-                    <div className="@min-[48rem]:sticky @min-[48rem]:top-(--spacing-xl)">
-                      {slot}
-                    </div>
-                  </div>
-                ) : (
-                  slot
-                ),
-              )}
-              {tools?.row?.(group)}
-            </ThemeScope>
-          </div>
+            leftPercent={group.leftPercent}
+            minHeight={group.minHeight}
+            pinnedIndex={group.slots.findIndex((slot) => slot.id === group.pinSlotId)}
+            scope={scopeProps(group.theme)}
+            slots={slots}
+            surface={group.surface}
+            tools={tools?.row?.(group)}
+            width={group.width}
+          />
         );
       },
       legacy: (section, placement) => {
         const { variant } = placement.presentation;
         if (variant === "composition") throw new Error("Missing legacy variant");
-        return (
-          <ThemeScope
-            className={visibilityClasses(device, placement.visibility)}
-            data-design-item={editSection || editingId ? section.id : undefined}
-            data-editing={editingId ? editingId === section.id : undefined}
-            key={placement.id}
-            {...scopeProps(placement.presentation.theme)}
-          >
-            {editSection && (
-              <Button
-                aria-label="Edit section"
-                onClick={() => editSection(section.id)}
-                presentation="icon"
-                size="sm"
-                title="Edit section"
-                variant="outline"
-              >
-                <Pencil />
-              </Button>
-            )}
-            {tools?.section?.(section.id)}
-            <PageForgeSectionView
-              assetUrl={assetUrl}
-              heroHeading={!host.embedded && section.id === hero}
-              hrefForPage={host.hrefForPage}
-              language={host.settings.language}
-              padding={placement.presentation.padding && spacing[placement.presentation.padding]}
-              placement={{
-                ...placement,
-                presentation: { ...placement.presentation, variant },
-                region: "main",
-              }}
-              section={section.document}
-            />
-          </ThemeScope>
+        return renderPlacement(
+          placement,
+          <PageForgeSectionView
+            {...sectionProps(placement)}
+            placement={{
+              ...placement,
+              presentation: { ...placement.presentation, variant },
+              region: "main",
+            }}
+            section={section.document}
+          />,
         );
       },
       original: (original) => (
@@ -245,43 +214,20 @@ function renderDocument({
           {children}
         </PageForgePageFrame>
       ),
-      section: (section, placement) => (
-        <ThemeScope
-          {...scopeProps(placement.presentation.theme)}
-          className={`@container/placement min-w-0 ${visibilityClasses(device, placement.visibility)}`}
-          data-design-item={editSection || editingId ? section.id : undefined}
-          data-editing={editingId ? editingId === section.id : undefined}
-          key={placement.id}
-        >
-          {editSection && (
-            <Button
-              aria-label="Edit section"
-              onClick={() => editSection(section.id)}
-              presentation="icon"
-              size="sm"
-              title="Edit section"
-              variant="outline"
-            >
-              <Pencil />
-            </Button>
-          )}
-          {tools?.section?.(section.id)}
+      section: (section, placement) =>
+        renderPlacement(
+          placement,
           <ComposedSection
+            {...sectionProps(placement)}
             allowEmailDraft={allowEmailDraft && !tools && !editSection}
-            assetUrl={assetUrl}
             collections={collections}
             device={device}
-            heroHeading={!host.embedded && section.id === hero}
-            hrefForPage={host.hrefForPage}
             landmarks={landmarks}
-            language={host.settings.language}
-            padding={placement.presentation.padding && spacing[placement.presentation.padding]}
             section={section}
             tools={editingId === section.id ? tools?.blocks : undefined}
             width={placement.presentation.width}
-          />
-        </ThemeScope>
-      ),
+          />,
+        ),
       slot: (slot, items) => (
         <ThemeScope
           {...scopeProps(slot.theme)}

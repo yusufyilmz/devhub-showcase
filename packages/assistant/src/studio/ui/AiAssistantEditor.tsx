@@ -5,7 +5,6 @@ import { type ComponentProps, useEffect, useRef, useState } from "react";
 
 import { useLocale, useMessages } from "@internal/config/i18n/react";
 import { AssistantFeedback, AssistantTools } from "@internal/pageforge/portfolio/assistant";
-import { ProposalComparison } from "@internal/pageforge/portfolio/proposal-comparison";
 import { chatStorage } from "@internal/runtime/storage";
 import { useAssistantActions } from "@internal/runtime/studio";
 import type { PortfolioProfile } from "@internal/types";
@@ -20,6 +19,7 @@ import { Button } from "@mydevstudio/ui/button";
 import { Card } from "@mydevstudio/ui/card";
 import { Checkbox } from "@mydevstudio/ui/checkbox";
 import { Label as LibraryLabel } from "@mydevstudio/ui/label";
+import { ProposalComparison } from "@mydevstudio/ui/portfolio/controls";
 import { Textarea as LibraryTextarea } from "@mydevstudio/ui/textarea";
 
 import { ChatScreen } from "../../chat/ui/ChatScreen";

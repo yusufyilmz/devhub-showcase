@@ -1,0 +1,25 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+import { PageRow } from "./PageRow";
+
+const intro = (
+  <h2 className="text-xl font-semibold" key="title">
+    Open studio
+  </h2>
+);
+const details = <p key="details">Visit the workshop on Saturday to see the new collection.</p>;
+const meta = {
+  args: { slots: [intro, details] },
+  component: PageRow,
+} satisfies Meta<typeof PageRow>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Contained: Story = {};
+export const Reading: Story = {
+  args: { slots: [details], surface: "muted", width: "reading" },
+};
+export const PinnedSplit: Story = {
+  args: { gap: "roomy", leftPercent: 33, pinnedIndex: 0, surface: "gradient", width: "bleed" },
+};

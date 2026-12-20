@@ -4,6 +4,7 @@ import styles from "./starter-gallery.module.css";
 import { type ReactNode, useState } from "react";
 
 import { Button } from "@mydevstudio/ui/button";
+import { CatalogItemCard } from "@mydevstudio/ui/catalog-card";
 import {
   ArrowLeft,
   Check,
@@ -11,10 +12,10 @@ import {
   Import,
   LayoutGrid,
   Lock,
-  Search,
   Sparkles,
 } from "@mydevstudio/ui/icons";
-import { Input } from "@mydevstudio/ui/input";
+import { SearchBar } from "@mydevstudio/ui/search-bar";
+import { WizardStepper } from "@mydevstudio/ui/wizard-stepper";
 
 import {
   type PageForgeStarter,
@@ -53,6 +54,27 @@ function title(s: PageForgeStarter) {
   const doc = s.pages[0]?.sections[0]?.document;
   return (doc && "heading" in doc && doc.heading) || s.label;
 }
+
+function SetupSteps({ href, configuring = false }: { href?: string; configuring?: boolean }) {
+  return (
+    <div className="mx-auto mb-xl flex max-w-xl flex-wrap items-center justify-center gap-md">
+      <WizardStepper
+        className="min-w-0 flex-1 basis-64 gap-xs border-0 bg-transparent p-0 shadow-none"
+        current={configuring ? 2 : 1}
+        label="Site setup"
+        steps={[{ href, title: "Choose a start" }, { title: "Make it yours" }]}
+      />
+      <span className="inline-flex items-center gap-xs text-sm text-muted-foreground">
+        <Lock size={14} /> Private draft
+      </span>
+    </div>
+  );
+}
+
+function pageCount({ pages }: PageForgeStarter) {
+  return `${pages.length} ${pages.length === 1 ? "page" : "pages"}`;
+}
+
 function Sample({ starter, large = false }: { starter: PageForgeStarter; large?: boolean }) {
   const sheet = (
     <>
@@ -74,55 +96,55 @@ function Sample({ starter, large = false }: { starter: PageForgeStarter; large?:
     </div>
   );
 }
-function Choice({
-  starter,
-  featured = false,
+function Choices({
   base,
+  starters,
+  featured = false,
 }: {
   base: string;
-  starter: PageForgeStarter;
+  starters: readonly PageForgeStarter[];
   featured?: boolean;
 }) {
-  const href = `${base}?starter=${starter.id}`;
-  const doc = starter.pages[0]?.sections[0]?.document;
   return (
-    <article data-featured={featured}>
-      <Sample large={featured} starter={starter} />
-      <div data-info="">
-        <small>
-          {starter.category ?? "Basics"} · {starter.pages.length}{" "}
-          {starter.pages.length === 1 ? "page" : "pages"}
-        </small>
-        <h2>{featured ? title(starter) : starter.label}</h2>
-        {featured && (
-          <>
-            <p>{(doc && "body" in doc && doc.body) || starter.label}</p>
-            <ul>
-              {starter.pages.map((page) => (
-                <li key={page.key}>
-                  <Check size={16} />
-                  {page.document.title}
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        <div data-actions="">
-          <Button
-            href={`${href}#apply-template`}
-            size="sm"
-            variant={featured ? "default" : "outline"}
-          >
-            {featured ? "Use this design" : "Use"}
-          </Button>
-          <Button href={`${href}&preview=1`} size="sm" variant={featured ? "outline" : "ghost"}>
-            Preview
-          </Button>
-        </div>
-      </div>
-    </article>
+    <div data-choices={featured ? "featured" : "grid"}>
+      {starters.map((starter) => {
+        const href = `${base}?starter=${starter.id}`;
+        const doc = starter.pages[0]?.sections[0]?.document;
+        return (
+          <CatalogItemCard
+            className="gap-md p-md text-left [&>div:last-child]:mt-auto"
+            key={starter.id}
+            kind="template"
+            kindLabel={`${starter.category ?? "Basics"} · ${pageCount(starter)}`}
+            preview={
+              <>
+                <Sample large={featured} starter={starter} />
+                {featured && (
+                  <ul className="mt-md flex flex-wrap gap-sm">
+                    {starter.pages.map((page) => (
+                      <li className="flex items-center gap-xs text-sm" key={page.key}>
+                        <Check className="text-primary" size={16} />
+                        {page.document.title}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            }
+            primaryAction={{
+              href: `${href}#apply-template`,
+              label: featured ? "Use this design" : "Use",
+            }}
+            secondaryAction={{ href: `${href}&preview=1`, label: "Preview" }}
+            summary={featured ? (doc && "body" in doc && doc.body) || starter.label : undefined}
+            title={featured ? title(starter) : starter.label}
+          />
+        );
+      })}
+    </div>
   );
 }
+
 const ordered = [...pageForgeStarters].sort(
   (a, b) => Number(b.id === "restaurant-menu") - Number(a.id === "restaurant-menu"),
 );
@@ -150,15 +172,7 @@ export function StarterGallery({
   return (
     <main className={styles.gallery} id="admin-content" tabIndex={-1}>
       <div data-shell="" id={current ? "apply-template" : undefined}>
-        <nav aria-label="Site setup">
-          <a aria-current={!current ? "step" : undefined} href={base}>
-            1　Choose a start
-          </a>
-          <span aria-current={current ? "step" : undefined}>2　Make it yours</span>
-          <span>
-            <Lock size={14} /> Private draft
-          </span>
-        </nav>
+        <SetupSteps configuring={!!current} href={base} />
         {current ? (
           <>
             <h1>Make it yours</h1>
@@ -172,8 +186,7 @@ export function StarterGallery({
                 <Sample large starter={current} />
                 <h2>{title(current)}</h2>
                 <p>
-                  {current.label} · {current.pages.length}{" "}
-                  {current.pages.length === 1 ? "page" : "pages"}
+                  {current.label} · {pageCount(current)}
                 </p>
                 <div data-actions="">
                   <Button href={`${base}?starter=${current.id}&preview=1`} variant="outline">
@@ -191,37 +204,23 @@ export function StarterGallery({
           <>
             <h1>Find your starting point</h1>
             <p>Every design opens as real pages you can edit.</p>
-            <div data-search="">
-              <Input
-                aria-label="Search templates"
-                icon={<Search />}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search restaurant, portfolio, studio…"
-                type="search"
-                value={search}
-              />
-            </div>
-            <div data-filters="">
-              {["All", ...pageForgeStarterCategories, "Basics"].map((name) => (
-                <Button
-                  aria-pressed={category === name}
-                  key={name}
-                  onClick={() => setCategory(name)}
-                  size="sm"
-                  variant={category === name ? "default" : "outline"}
-                >
-                  {name}
-                </Button>
-              ))}
-            </div>
+            <SearchBar
+              aria-label="Search templates"
+              categories={["All", ...pageForgeStarterCategories, "Basics"]}
+              className="mb-lg items-center border-0 bg-transparent p-0 shadow-none [&_fieldset]:justify-center"
+              layout="compact"
+              onCategoryChange={setCategory}
+              onChange={(event) => setSearch(event.target.value)}
+              onClear={() => setSearch("")}
+              placeholder="Search restaurant, portfolio, studio…"
+              selectedCategory={category}
+              showResultStatus={false}
+              value={search}
+            />
             {first ? (
               <>
-                <Choice base={base} featured starter={first} />
-                <div data-choices="">
-                  {rest.map((s) => (
-                    <Choice base={base} key={s.id} starter={s} />
-                  ))}
-                </div>
+                <Choices base={base} featured starters={[first]} />
+                <Choices base={base} starters={rest} />
               </>
             ) : (
               <div role="status">
@@ -277,13 +276,7 @@ export function StartSite({
               <Sample key={s.id} starter={s} />
             ))}
           </div>
-          <nav aria-label="Site setup">
-            <span aria-current="step">1　Choose a start</span>
-            <span>2　Make it yours</span>
-            <span>
-              <Lock size={14} /> Private draft
-            </span>
-          </nav>
+          <SetupSteps />
           <h1>Site Builder</h1>
           <p>
             Start with a design or build one page at a time.
@@ -323,11 +316,7 @@ export function StartSite({
             All templates →
           </Button>
         </div>
-        <div data-choices="">
-          {designs.map((starter) => (
-            <Choice base={base} key={starter.id} starter={starter} />
-          ))}
-        </div>
+        <Choices base={base} starters={designs} />
       </div>
     </main>
   );

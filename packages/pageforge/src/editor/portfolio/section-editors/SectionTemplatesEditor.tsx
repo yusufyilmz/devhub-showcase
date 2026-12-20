@@ -18,11 +18,12 @@ import { Card } from "@mydevstudio/ui/card";
 import { Checkbox } from "@mydevstudio/ui/checkbox";
 import { Input as LibraryInput } from "@mydevstudio/ui/input";
 import { Label as LibraryLabel } from "@mydevstudio/ui/label";
+import { SectionPreviewSurface } from "@mydevstudio/ui/portfolio/catalog";
+import { EditorField } from "@mydevstudio/ui/portfolio/controls";
+import { CustomPortfolioSection } from "@mydevstudio/ui/sections";
+import { SelectField, SelectItem } from "@mydevstudio/ui/select";
 
 import { importPageForge, parseSectionFile } from "../../../portfolio/index";
-import { EditorField, SelectField } from "../PortfolioFields";
-import { SectionPreviewSurface } from "../section-catalog/LiveSectionPreview";
-import { CustomPortfolioSection } from "../sections/configured/CustomPortfolioSection";
 import { sectionTemplatesEditorStyles } from "./styles";
 import type { SectionTemplatesEditorOptions } from "./types";
 
@@ -255,11 +256,11 @@ export function SectionTemplatesEditor({ profile, onChange }: SectionTemplatesEd
               </ol>
               <SelectField
                 label="Apply mode"
-                onChange={(value) => setMode(value as typeof mode)}
+                onValueChange={(value) => setMode(value as typeof mode)}
                 value={mode}
               >
-                <option value="append">Append sections</option>
-                <option value="replace">Replace custom sections</option>
+                <SelectItem value="append">Append sections</SelectItem>
+                <SelectItem value="replace">Replace custom sections</SelectItem>
               </SelectField>
               <Button
                 className={sectionTemplatesEditorStyles.element7}

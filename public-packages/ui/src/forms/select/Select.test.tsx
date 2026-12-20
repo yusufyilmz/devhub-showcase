@@ -10,6 +10,7 @@ import {
   type SelectTriggerProps,
   SelectValue,
 } from "./Select";
+import { SelectField } from "./SelectField";
 
 function DensitySelect({
   onValueChange,
@@ -39,6 +40,23 @@ describe("Select", () => {
   });
 
   afterEach(cleanup);
+
+  it("labels the field and submits the actual value for empty and populated choices", () => {
+    render(
+      <form aria-label="Job preferences">
+        <SelectField emptyLabel="Any" label="Workplace" name="workplace">
+          <SelectItem value="remote">Remote</SelectItem>
+        </SelectField>
+      </form>,
+    );
+    const form = screen.getByRole<HTMLFormElement>("form");
+    const trigger = screen.getByRole("combobox", { name: "Workplace" });
+    expect(screen.getByLabelText("Workplace")).toBe(trigger);
+    expect(new FormData(form).getAll("workplace")).toEqual([""]);
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    fireEvent.keyDown(screen.getByRole("option", { name: "Remote" }), { key: "Enter" });
+    expect(new FormData(form).getAll("workplace")).toEqual(["remote"]);
+  });
 
   it("shows the placeholder until a value is chosen", () => {
     render(<DensitySelect />);

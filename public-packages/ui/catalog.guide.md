@@ -10,7 +10,7 @@ Import `@mydevstudio/ui/foundation.css` once for Tailwind, tokens, shared styles
 
 ## Component index
 
-Add one row to [catalog.guide.md](catalog.guide.md) per public component in the same change as its export. Group rows by category and sort by component name within each category. Use the same display names in the catalog and Storybook. See the [UI conventions](../../docs/conventions.md#sharedui--reusable-interface) for folder layout, exports, and stories.
+Add one row to [catalog.guide.md](catalog.guide.md) per public component in the same change as its export. Group rows by category and sort by component name within each category. Use the same display names in the catalog and Storybook. See the [UI conventions](../../docs/conventions.md#public-packagesui--reusable-interface) for folder layout, exports, and stories.
 
 See the [Figma family register](docs/figma/ui-migration-register.csv) for master IDs and review gaps. The catalog uses the [build index](docs/storybook.md#register-and-id-verification). To open those exact URLs locally, run `pnpm --filter storybook-app exec storybook dev -p 6006`. The combined library can assign different IDs to stories with automatic titles.
 
@@ -49,12 +49,19 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | --- | --- | --- | --- | --- | --- |
 | ActionGroup | Group related actions inline or stacked, with an accessible name. | `@mydevstudio/ui/action-group` | [Entry](src/actions/action-group/index.ts) | [Default](http://localhost:6006/?path=/story/ui-actions-action-group--inline) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2935-2666) |
 | Button | Use for an action or a link. Supports compact sizes, icon controls and [appearance options](http://localhost:6006/?path=/story/ui-actions-button--expressive-button-appearances). | `@mydevstudio/ui/button` | [Entry](src/actions/button/index.ts) | [Default](http://localhost:6006/?path=/story/ui-actions-button--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=118-1103) |
-| CTABlock | Close a section with a call to action, optionally with a 400ms entrance. | `@mydevstudio/ui/cta-block` | [Entry](src/actions/cta-block/index.ts) | [Default](http://localhost:6006/?path=/story/ui-actions-cta-block--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=122-517) |
 | SegmentedControl | Switch between a few related views or filters, such as All, Drafts and Published. | `@mydevstudio/ui/segmented-control` | [Entry](src/actions/segmented-control/index.ts) | [Default](http://localhost:6006/?path=/story/ui-actions-segmented-control--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=795-13575) |
 | SelectionActionBar | Summarise a selection and offer the action that applies to it. | `@mydevstudio/ui/selection-action-bar` | [Entry](src/actions/selection-action-bar/index.ts) | [Default](http://localhost:6006/?path=/story/ui-actions-selection-action-bar--inline) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1334-2646) |
 | Toggle | Switch one control on or off with `aria-pressed`. | `@mydevstudio/ui/toggle` | [Entry](src/actions/toggle/index.ts) | [Default](http://localhost:6006/?path=/story/ui-actions-toggle--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=240-4069) |
 | ToggleGroup | Group related toggles with single or multiple selection. | `@mydevstudio/ui/toggle-group` | [Entry](src/actions/toggle-group/index.ts) | [Default](http://localhost:6006/?path=/story/ui-actions-toggle-group--single) | Pending |
 | Toolbar | Arrange related controls in a wrapping or stacked group. | `@mydevstudio/ui/toolbar` | [Entry](src/actions/toolbar/index.ts) | [Default](http://localhost:6006/?path=/story/ui-actions-toolbar--wrapping) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3425-37260) |
+
+### Blocks
+
+| Component | Description | Import | Source | Storybook | Figma |
+| --- | --- | --- | --- | --- | --- |
+| CTABlock | Close a section with a call to action, optionally with a 400ms entrance. | `@mydevstudio/ui/cta-block` | [Entry](src/blocks/cta-block/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-cta-block--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=122-517) |
+| HeroBlock | Introduce a page with a heading, copy, actions and a visual in split, centered, cover or cinematic layouts. | `@mydevstudio/ui/hero-block` | [Entry](src/blocks/hero-block/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-hero-block--default) | Pending |
+| HeroSurface | Place hero content over an image, GIF or video with an overlay and a play or pause control. | `@mydevstudio/ui/hero-surface` | [Entry](src/blocks/hero-surface/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-hero-surface--default) | Pending |
 
 ### Cards
 
@@ -323,17 +330,39 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 
 ### Sections
 
+Use [core](src/sections/core/index.ts) for the frame, slots and collection layouts. For saved content, [RenderSection](src/sections/RenderSection.tsx) selects a template from `@mydevstudio/ui/sections`. Import individual templates through a category such as `@mydevstudio/ui/sections/editorial`.
+
+| Category | Templates |
+| --- | --- |
+| [Editorial](src/sections/editorial/index.ts) | `AboutHeroSection`, `AboutSection`, `BlogPageSection`, `GalleryGridSection`, `HeroSection`, `InstagramSection`, `PinterestSection`, `PostsGridSection`, `TextSection`, `VideoSection`, `YouTubeSection` |
+| [Identity](src/sections/identity/index.ts) | `ProfileSection`, `TeamSection` |
+| [Services](src/sections/services/index.ts) | `FeaturesSection`, `PlansSection`, `PricingSection`, `ServicesSection` |
+| [Portfolio](src/sections/portfolio/index.ts) | `ProjectsSectionPresentation`, `ShowcaseSection`, `TechnicalSkillsSection`, `TimelineSection`, `WorkExperienceSection` |
+| [Contact](src/sections/contact/index.ts) | `ContactForm`, `ContactFormSection`, `ContactInfoSection`, `CTASection`, `MapSection`, `NewsletterSection`, `SocialLinksSection` |
+| [Education](src/sections/education/index.ts) | `StudiesSection` |
+| [Help](src/sections/help/index.ts) | `FAQBlock`, `FAQSection`, `HowToSection`, `LegalTextSection`, `QuickstartSection`, `TableOfContentsSection` |
+| [Commerce](src/sections/commerce/index.ts) | `MenuSection`, `PropertySection`, `ShopItemsSection` |
+| [Events](src/sections/events/index.ts) | `CalendarLinkSection` |
+| [Trust](src/sections/trust/index.ts) | `AwardsSection`, `ClientsSection`, `StatsSection`, `TestimonialsSection` |
+| [Career](src/sections/career/index.ts) | `CareersSection` |
+| [Structure](src/sections/structure/index.ts) | `AccordionSection`, `CustomSection`, `HeadingSection`, `TabsSection` |
+| [Productivity](src/sections/productivity/index.ts) | `DashboardSection` |
+
+[Composition](src/sections/composition/index.ts) and [preview](src/sections/preview/index.ts) provide views for original and grouped documents. [Planning](src/sections/planning/index.ts) and [fitness](src/sections/fitness/index.ts) accept host data and actions.
+
+Import [profile layouts and sections](src/portfolio/index.ts) from `@mydevstudio/ui/portfolio`. [Controls](src/portfolio/controls/index.ts), [appearance](src/portfolio/appearance/index.ts) and the [catalog](src/portfolio/catalog/index.ts) also have dedicated subpaths. Load `@mydevstudio/ui/portfolio/styles.css` for the portfolio palette.
+
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
-| CollectionGrid | Arrange equal-width items, such as cards, in one to four columns. | `@mydevstudio/ui/collection-grid` | [Entry](src/sections/collection-grid/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-collection-grid--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-1385) |
-| ContentGroup | Arrange related blocks as a stack, row, grid or split. | `@mydevstudio/ui/content-group` | [Entry](src/sections/content-group/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-content-group--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2571-3376) |
-| Section | Frame a page section with width, spacing, background, header and footer. | `@mydevstudio/ui/section` | [Entry](src/sections/section/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-1413) |
-| SectionBackground | Use one of six background presets or compose custom layers. | `@mydevstudio/ui/section-background` | [Entry](src/sections/section-background/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-background--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2537-1494) |
-| SectionContent | Hold the ordered blocks of a section body. | `@mydevstudio/ui/section-content` | [Entry](src/sections/section-content/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-content--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2571-3421) |
-| SectionFooter | Close a section with supporting text, actions and optional links. | `@mydevstudio/ui/section-footer` | [Entry](src/sections/section-footer/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-footer--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2571-3347) |
-| SectionHeader | Pair a section heading with stacked, inline or compact actions. | `@mydevstudio/ui/section-header` | [Entry](src/sections/section-header/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-header--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-1371) |
-| SectionHeading | Give a section a semantic heading with optional supporting content. | `@mydevstudio/ui/section-heading` | [Entry](src/sections/section-heading/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-heading--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332) |
-| SplitLayout | Place side content beside main content from tablet width, or stack them. | `@mydevstudio/ui/split-layout` | [Entry](src/sections/split-layout/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-split-layout--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2542-1390) |
+| CollectionGrid | Arrange equal-width items, such as cards, in one to four columns. | `@mydevstudio/ui/collection-grid` | [Entry](src/sections/core/collection-grid/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-collection-grid--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-1385) |
+| ContentGroup | Arrange related blocks as a stack, row, grid or split. | `@mydevstudio/ui/content-group` | [Entry](src/sections/core/content-group/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-content-group--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2571-3376) |
+| Section | Frame a page section with width, spacing, background, header and footer. | `@mydevstudio/ui/section` | [Entry](src/sections/core/section/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-1413) |
+| SectionBackground | Use one of six background presets or compose custom layers. | `@mydevstudio/ui/section-background` | [Entry](src/sections/core/section-background/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-background--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2537-1494) |
+| SectionContent | Hold the ordered blocks of a section body. | `@mydevstudio/ui/section-content` | [Entry](src/sections/core/section-content/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-content--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2571-3421) |
+| SectionFooter | Close a section with supporting text, actions and optional links. | `@mydevstudio/ui/section-footer` | [Entry](src/sections/core/section-footer/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-footer--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2571-3347) |
+| SectionHeader | Pair a section heading with stacked, inline or compact actions. | `@mydevstudio/ui/section-header` | [Entry](src/sections/core/section-header/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-header--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2540-1371) |
+| SectionHeading | Give a section a semantic heading with optional supporting content. | `@mydevstudio/ui/section-heading` | [Entry](src/sections/core/section-heading/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-section-heading--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=117-332) |
+| SplitLayout | Place side content beside main content from tablet width, or stack them. | `@mydevstudio/ui/split-layout` | [Entry](src/sections/core/split-layout/index.ts) | [Default](http://localhost:6006/?path=/story/ui-sections-split-layout--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2542-1390) |
 
 ### Socials
 

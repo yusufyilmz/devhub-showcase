@@ -9,7 +9,7 @@ for (const type of ["designer"]) {
     await expect(page.getByRole("heading", { exact: true, name: "About me" })).toHaveCount(0);
     const carousel = page.locator(".configured-section .section-view-carousel");
     await expect(carousel).toBeVisible();
-    await expect(carousel.locator(":scope > ul > li")).toHaveCount(1);
+    await expect(carousel.locator('[data-slot="carousel-item"]')).toHaveCount(1);
     const tabs = page.getByRole("tablist", { name: "Professional Experience" });
     await expect(tabs).toBeVisible();
     const second = tabs.getByRole("tab").nth(1);

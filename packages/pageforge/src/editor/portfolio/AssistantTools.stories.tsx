@@ -4,8 +4,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import type { AssistantTaskOptions } from "@internal/types";
 import { profile } from "@internal/types";
+import { PortfolioSources } from "@mydevstudio/ui/portfolio/controls";
 
-import { AssistantFeedback, AssistantTools, PublishedSources } from "./AssistantTools";
+import { AssistantFeedback, AssistantTools } from "./AssistantTools";
 
 function Example() {
   const [task, setTask] = useState<AssistantTaskOptions | undefined>();
@@ -23,7 +24,8 @@ function Example() {
           },
         ]}
       />
-      <PublishedSources
+      <PortfolioSources
+        compact
         sources={[
           { href: "/alex#projects", label: "Projects" },
           { href: "/alex#skills", label: "Skills" },

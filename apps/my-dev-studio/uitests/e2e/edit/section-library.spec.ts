@@ -42,7 +42,9 @@ test("owner creates a library section, saves a template, exports content, review
   await expect(page.getByRole("region", { name: "Pricing section example" })).toBeVisible();
   await page.getByRole("button", { name: "Plan comparison" }).click();
   await page.getByRole("button", { name: "Add to portfolio" }).click();
-  await expect(page.getByLabel("Block layout")).toHaveValue("pricing-comparison");
+  await expect(page.getByRole("combobox", { exact: true, name: "Block layout" })).toHaveText(
+    "Plan comparison",
+  );
   await page.getByRole("button", { name: "+ Add section items" }).click();
   await page.getByRole("textbox", { exact: true, name: "Item title" }).fill("Independent plan");
   await page.getByLabel("Item details").fill("A focused engagement.");

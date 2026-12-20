@@ -2,9 +2,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { draftStorage } from "@internal/runtime/storage";
+import type { RecoveryStatus } from "@mydevstudio/ui/portfolio";
 
 import { readRecovery } from "./storage";
-import type { RecoveryOptions, RecoveryRecord, RecoveryStatus } from "./types";
+import type { RecoveryOptions, RecoveryRecord } from "./types";
 
 export function useDraftRecovery(options: RecoveryOptions) {
   const { storageKey, revision, value, dirty } = options;

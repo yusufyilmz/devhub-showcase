@@ -44,7 +44,7 @@ export function IFramePreview({
 
   const initialScale = Number.isFinite(scale) ? Math.min(1, Math.max(0.25, scale)) : 1;
   return (
-    <PreviewFrame
+    <IFrameContent
       className={className}
       key={`${url}:${initialScale}`}
       scale={initialScale}
@@ -53,7 +53,7 @@ export function IFramePreview({
   );
 }
 
-function PreviewFrame({
+function IFrameContent({
   url,
   scale,
   className,

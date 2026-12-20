@@ -7,7 +7,7 @@ import { SegmentedControl } from "../../actions/segmented-control";
 import { Card } from "../../cards/card/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../forms/select";
 import { backgroundGradients, backgroundSurfaces } from "../../layout/background/styles";
-import { Section } from "../../sections/section";
+import { Section } from "../../sections/core/section";
 import { surfaceMaterials } from "../surface/surface";
 import { Marquee } from "./Marquee";
 import type { MarqueeProps } from "./types";

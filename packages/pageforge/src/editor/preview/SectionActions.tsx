@@ -12,6 +12,27 @@ type Action = Extract<Item, { destination: unknown }>;
 type Link = Extract<PageForgeSectionNode, { kind: "links" }>["items"][number];
 type Host = { hrefForPage: (id: string) => string | undefined };
 
+// Keep every original action unless the entire row can be represented as tool links.
+export function toolLinks(actions: Region["actions"]) {
+  const labels = new Set<string>();
+  const tools: { href: string; label: string }[] = [];
+  for (const action of actions ?? []) {
+    const links = "items" in action ? action.items : [action];
+    for (const link of links) {
+      if (
+        link.destination.type !== "external" ||
+        link.newTab ||
+        ("disabled" in link && link.disabled) ||
+        labels.has(link.label)
+      )
+        return [];
+      labels.add(link.label);
+      tools.push({ href: link.destination.url, label: link.label });
+    }
+  }
+  return tools;
+}
+
 function destination(item: Link, host: Host) {
   const target = item.destination;
   const href =

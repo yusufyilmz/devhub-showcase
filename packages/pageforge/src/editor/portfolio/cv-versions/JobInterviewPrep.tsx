@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import type { PortfolioProfile, suggestCvEvidence } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
+import { JobInterviewPrep as InterviewPrepView } from "@mydevstudio/ui/portfolio";
 
 import type { InterviewPrep, RequestInterviewPrep } from "./types";
 
@@ -53,35 +53,12 @@ export function JobInterviewPrep({
   }
 
   return (
-    <section aria-label="Interview preparation" className="grid min-w-0 gap-s">
-      <p>
-        Send the listing and up to ten selected evidence items to the AI provider for a private
-        interview brief. This uses one Studio Assistant attempt.
-      </p>
-      <Button
-        disabled={pending || choices.length > 10}
-        onClick={generate}
-        type="button"
-        variant="outline"
-      >
-        {pending ? "Preparing…" : "Draft interview prep"}
-      </Button>
-      {choices.length > 10 && <p>Select up to ten items for interview prep.</p>}
-      {error && <p role="alert">{error}</p>}
-      {prep && (
-        <div aria-live="polite">
-          <p>{prep.summary}</p>
-          <h4>Gaps to verify</h4>
-          <p>{prep.gaps.join(" ") || "No specific gaps identified from the supplied evidence."}</p>
-          <h4>Practice questions</h4>
-          <ol>
-            {prep.questions.map((question, index) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: The generated brief is replaced as one result.
-              <li key={index}>{question}</li>
-            ))}
-          </ol>
-        </div>
-      )}
-    </section>
+    <InterviewPrepView
+      error={error}
+      onGenerate={generate}
+      overLimit={choices.length > 10}
+      pending={pending}
+      prep={prep}
+    />
   );
 }

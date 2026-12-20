@@ -50,3 +50,21 @@ export const Supported: Story = {
     ),
   ],
 };
+
+export const EditorLink: Story = {
+  args: {
+    editHref: "/alex/edit",
+    editLabel: "Review work history",
+    field: "Experience",
+    onEdit: undefined,
+    resolution: "supported",
+    resolutionLabel: "Review the proposed change.",
+  },
+  decorators: Default.decorators,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Review work history" })).toHaveAttribute(
+      "href",
+      "/alex/edit",
+    );
+  },
+};

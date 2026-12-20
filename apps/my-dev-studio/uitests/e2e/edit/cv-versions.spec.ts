@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { urls } from "@internal/config/urls";
 
-import { openEditor, selectEditorSection } from "../support/editor";
+import { openEditor, selectEditorOption, selectEditorSection } from "../support/editor";
 
 test("private CV versions save and tailor evidence without publishing", async ({
   page,
@@ -24,6 +24,14 @@ test("private CV versions save and tailor evidence without publishing", async ({
       value: `base64-${Buffer.from(JSON.stringify({ access_token: token, expires_at: exp, expires_in: 3600, refresh_token: "fixture-refresh", token_type: "bearer", user: { email: "owner@example.test", id } })).toString("base64url")}`,
     },
   ]);
+
+  async function expectSavedVersions() {
+    await page.getByRole("combobox", { exact: true, name: "Selected CV version" }).click();
+    const versions = page.getByRole("listbox").getByRole("option");
+    await expect(versions).toHaveCount(3);
+    await expect(versions.first()).toHaveText("Choose a version");
+    await page.keyboard.press("Escape");
+  }
 
   let profileWrites = 0;
   page.on("request", (request) => {
@@ -47,7 +55,7 @@ test("private CV versions save and tailor evidence without publishing", async ({
   await selectEditorSection(page, "CV versions");
   await page.getByRole("button", { name: "Create fresh version from profile" }).click();
   await page.getByRole("textbox", { name: /Version title/ }).fill("Private version title");
-  await page.getByRole("combobox", { name: /Version layout/ }).selectOption("ats");
+  await selectEditorOption(page, "Version layout", "ATS-friendly");
   await page.getByRole("button", { exact: true, name: "Save CV versions" }).click();
   await expect(page.getByRole("textbox", { name: /Version title/ })).toHaveValue(
     "Private version title",
@@ -70,14 +78,10 @@ test("private CV versions save and tailor evidence without publishing", async ({
   await expect(page.getByText("How did you test the frontend?")).toBeVisible();
   await page.getByRole("button", { name: "Create reviewed job version" }).click();
   await page.getByRole("button", { exact: true, name: "Save CV versions" }).click();
-  await expect(
-    page.getByRole("combobox", { name: /Selected CV version/ }).locator("option"),
-  ).toHaveCount(3);
+  await expectSavedVersions();
   expect(profileWrites).toBe(0);
   await page.reload();
   await openEditor(page);
   await selectEditorSection(page, "CV versions");
-  await expect(
-    page.getByRole("combobox", { name: /Selected CV version/ }).locator("option"),
-  ).toHaveCount(3);
+  await expectSavedVersions();
 });
