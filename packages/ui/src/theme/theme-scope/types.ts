@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 
-import type { AppearanceValue, EffectPreference } from "@shared/config/theme";
-import type { ThemePreferences } from "@shared/runtime/storage";
+import type { AppearanceValue, EffectPreference } from "../model/appearance";
+import type { ThemePreferences } from "../model/preferences";
 
 export type ThemeScopeMode = "light" | "dark";
 export type ThemeScopeBrand = AppearanceValue<"brand">;

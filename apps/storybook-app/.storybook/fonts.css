@@ -1,3 +1,5 @@
+@import "../../my-dev-studio/src/app/fonts/thai.css";
+
 /* The app loads Geist with next/font. Storybook loads the same files, so type matches. */
 @font-face {
   font-family: "Geist";

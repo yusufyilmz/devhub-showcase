@@ -4,15 +4,26 @@ import { useRouter } from "next/navigation";
 
 import { ArrowLeft, CircleAlert, House } from "lucide-react";
 
-import { useMessages } from "@shared/i18n/react";
-
 import { Button } from "../../actions/button";
 import { recoveryPageStyles } from "./styles";
 
-export function ErrorPage() {
+const defaults = {
+  eyebrow: "Server error",
+  goBack: "Go Back",
+  goHome: "Go Home",
+  message: "Something went wrong. Please try again later.",
+  title: "Internal Server Error",
+};
+
+export function ErrorPage({
+  labels,
+  homeHref = "/",
+}: {
+  labels?: Partial<typeof defaults>;
+  homeHref?: string;
+}) {
   const router = useRouter();
-  const { pages } = useMessages();
-  const { errorPage } = pages;
+  const errorPage = { ...defaults, ...labels };
 
   return (
     <div className={recoveryPageStyles.shell}>
@@ -35,7 +46,7 @@ export function ErrorPage() {
           </Button>
           <Button
             className={recoveryPageStyles.button}
-            onClick={() => router.replace("/")}
+            onClick={() => router.replace(homeHref)}
             size="lg"
             startIcon={<House />}
             variant="outline"

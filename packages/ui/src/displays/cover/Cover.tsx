@@ -2,9 +2,8 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { Upload } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type CoverProps = Omit<ComponentProps<"div">, "children"> & {

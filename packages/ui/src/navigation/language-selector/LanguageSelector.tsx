@@ -4,8 +4,6 @@ import { useState } from "react";
 
 import { Check, ChevronDown, Globe } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import {
   DropdownMenu,
@@ -13,6 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../../overlays/dropdown-menu";
+import { cn } from "../../styles/cn";
 import { navigationMenuShadow } from "../menu-styles";
 
 export type LanguageSelectorOption = {

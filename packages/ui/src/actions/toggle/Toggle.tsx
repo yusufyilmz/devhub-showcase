@@ -4,8 +4,7 @@ import type { ComponentProps } from "react";
 
 import { Toggle as TogglePrimitive } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { toggleBase, toggleSizes } from "./styles";
 
 export type ToggleProps = Omit<ComponentProps<typeof TogglePrimitive.Root>, "onChange"> & {

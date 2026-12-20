@@ -322,6 +322,10 @@
   },
   "overrides": [
     {
+      "includes": ["apps/storybook-app/**/*.css"],
+      "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } }
+    },
+    {
       "includes": ["**/AGENTS.md"],
       "linter": { "rules": { "nursery": { "useSingleTopLevelHeading": "off" } } }
     },

@@ -1,6 +1,10 @@
 import type { CSSProperties } from "react";
 
-import { getPortfolioThemeVariables, getThemePalette, portfolioThemes } from "@shared/types";
+import {
+  getPortfolioThemeVariables,
+  getThemePalette,
+  portfolioThemes,
+} from "../model/portfolio-themes";
 
 const preferenceNames: Record<string, string> = {
   brand: "Brand palette",
@@ -8,6 +12,7 @@ const preferenceNames: Record<string, string> = {
   ease: "Easing",
   font: "Font",
   mono: "Monospace",
+  "noto-sans-thai": "Noto Sans Thai",
   "portfolio-theme": "Portfolio preset",
   radius: "Corners",
   saas: "SaaS",

@@ -18,7 +18,7 @@ const meta = {
     width: "contained",
   },
   component: ComposedSection,
-  title: "PageForge/Editor/Pricing Comparison",
+  title: "PageForge/Preview/Pricing Comparison",
 } satisfies Meta<typeof ComposedSection>;
 
 export default meta;

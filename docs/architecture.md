@@ -11,14 +11,15 @@ Use this guide for package ownership, request boundaries and data flow. For a ne
 | `apps/my-dev-studio` | Next.js routes, Studio-only views, request/session bindings in domain services |
 | `apps/storybook-app` | Stories for shared UI |
 | [`packages/pageforge`](../packages/pageforge/README.md#where-to-make-changes) | Site, page and section builders, template selection, previews and document operations. Only `src/editor` depends on the UI. See [PageForge placement](conventions.md#pageforge) for Studio and lib responsibilities. |
-| `packages/ui`, `packages/i18n` | Reusable controls, layouts and styling in UI. English and Turkish interface messages in i18n. Keep authored portfolio content in the profile. |
+| `packages/ui`, `packages/i18n` | Reusable controls, layouts, theme tokens and foundation CSS in UI. English and Turkish interface messages in i18n. Keep authored portfolio content in the profile. |
 | `packages/config`, `packages/env` | Non-text defaults and portfolio templates in config. Environment access in env. Keep credentials server-side. |
 | `packages/types`, `packages/utils` | Shared validation and contracts in types. Domain-independent helpers in utils. |
 | `packages/lib`, `packages/auth` | Domain operations and private persistence in lib. Identity and session integration in auth. |
 | `packages/assistant` | Chat screens, companion guides, model orchestration, proposals and PDF rendering. Domain services authorize persisted changes. |
 | `packages/runtime` | Browser hooks and stores. Exclude private payloads from telemetry. |
 | `packages/billing`, `packages/notifications`, `packages/trello` | Billing, notification and Trello integrations respectively |
-| `tools/test-fixtures` | Reusable test data |
+| [`tools/dev-tools`](../tools/dev-tools/README.md) | Reusable commands, checks, generators and deployment tools. Optional integrations resolve through the configured host. |
+| `tools/test` | Reusable test data, test setup and mocks |
 | `apps/my-dev-studio/supabase` | Studio configuration, schema and access policies |
 
 See [placement examples](conventions.md#examples) for imports and [enforced boundaries](#enforced-workspace-boundaries) for dependency rules.
@@ -34,7 +35,7 @@ A service entry point can expose the types, schemas, and domain errors needed by
 ## Enforced workspace boundaries
 
 - `pnpm check:boundaries` checks that imports stay inside their workspace or use declared package dependencies. Turbo's `shared` and `app` tags also prevent shared packages from depending on apps, including through another package. [Turbo configuration](../turbo.json)
-- `pnpm check:architecture` checks source-level rules. Shared packages cannot import apps, `@shared/types` cannot import `@shared/config`, and only lib can import its database, repository, and cache implementations. [Dependency Cruiser configuration](../.dependency-cruiser.cjs)
+- `pnpm check:architecture` runs `pnpm check:imports` and `pnpm check:circular`. `check:imports` checks source-level rules. Shared packages cannot import apps, `@shared/types` cannot import `@shared/config`, and only lib can import its database, repository, and cache implementations. [Dependency Cruiser configuration](../tools/configs/.dependency-cruiser.cjs)
 
 See [dependency conventions](conventions.md#tooling-and-dependencies) for declarations, test fixtures, and import examples.
 
@@ -66,11 +67,11 @@ Arrows mean **imports/declares a dependency on**. These views show selected inte
 flowchart TD
   App["apps/my-dev-studio"] --> UI["packages/ui"]
   App --> Assistant["packages/assistant"]
-  UI --> Config["packages/config"]
-  UI --> Lib["packages/lib"]
-  UI --> Types["packages/types"]
+  App --> Config["packages/config"]
+  App --> Runtime["packages/runtime"]
+  App --> Types["packages/types"]
   App --> I18n["packages/i18n"]
-  UI --> I18n
+  Runtime --> Types
   Assistant --> Config
   Assistant --> Types
 ```

@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { type AxiosResponseHeaders } from "axios";
 
 import { emitHttpIn, emitHttpOut } from "../index";
 
@@ -31,7 +31,7 @@ axiosServices.interceptors.response.use(
       const resLike = new Response(
         typeof response.data === "string" ? response.data : JSON.stringify(response.data),
         {
-          headers: new Headers(response.headers as any),
+          headers: new Headers(response.headers as AxiosResponseHeaders),
           status: response.status,
         },
       );

@@ -5,6 +5,8 @@ import { PlatformLayout } from "@shared/ui/platform-layout";
 import { Section } from "@shared/ui/section";
 import { SectionHeading } from "@shared/ui/section-heading";
 
+import { platformLayoutLabels } from "@/lib/i18n/layout-labels";
+
 export function LegalPage({
   policy,
   locale = "en",
@@ -15,7 +17,11 @@ export function LegalPage({
   const legal = getMessages(locale).legal;
   const document = legal[policy];
   return (
-    <PlatformLayout contentId="legal-content" locale={locale} mainClassName="px-md py-xl sm:py-2xl">
+    <PlatformLayout
+      contentId="legal-content"
+      {...platformLayoutLabels(locale)}
+      mainClassName="px-md py-xl sm:py-2xl"
+    >
       <Section
         aria-labelledby="legal-heading"
         className="px-0 py-0"

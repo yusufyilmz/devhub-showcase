@@ -8,10 +8,9 @@ import { type DayButton, DayPicker, getDefaultClassNames, labelDayButton } from 
 
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button, buttonVariants } from "../../actions/button";
 import { EventCalendar, type EventCalendarProps } from "../../planning/event-calendar";
+import { cn } from "../../styles/cn";
 
 const calendarButtonMotion =
   "duration-[calc(var(--transition-fast)*var(--motion-scale,1))] ease-(--ease-in-out)";

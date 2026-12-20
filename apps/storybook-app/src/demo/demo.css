@@ -72,10 +72,6 @@
     &:hover {
       box-shadow: var(--shadow);
     }
-    .button-icon {
-      width: 18px;
-      height: 18px;
-    }
   }
 
   @media (max-width: 1024px) {

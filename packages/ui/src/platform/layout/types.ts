@@ -1,18 +1,24 @@
 import type { ReactNode } from "react";
 
-import type { Locale } from "@shared/i18n";
+import type { ProductFooterProps } from "../../layout/footer/ProductFooter";
+import type { ThemeToggleOptions } from "../../navigation/theme-toggle";
+import type { headerLabels } from "./labels";
 
 export type PlatformHeaderProps = {
+  homeHref?: string;
+  labels?: Partial<typeof headerLabels> & { skip?: string };
+  companionLabels?: ThemeToggleOptions["companionLabels"];
   accountMenu?: ReactNode;
   action?: { href: string; signedIn: boolean };
-  /** On the homepage, keep fragment-only links so navigating never reloads the document. */
-  homePage?: boolean;
+  links?: { href: string; label: string }[];
   headerLanguage?: ReactNode;
-  locale?: Locale;
 };
 
-export type PlatformFooterProps = Pick<PlatformHeaderProps, "action" | "locale"> & {
+export type PlatformFooterProps = {
   createHref?: string;
+  homeHref?: string;
+  footerGroups?: ProductFooterProps["footerGroups"];
+  footerLabels?: ProductFooterProps["footerLabels"];
   footerLanguage?: ReactNode;
 };
 

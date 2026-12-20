@@ -5,10 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-const tokens = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  "../../../../theme/src/tokens/color",
-);
+const tokens = resolve(dirname(fileURLToPath(import.meta.url)), "color");
 const rules = ["primitives.css", "platform.css", "palettes.css", "themes.css"].flatMap((file) => {
   const css = readFileSync(resolve(tokens, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector = "", body = ""]) => ({
@@ -73,8 +70,6 @@ describe("Reconciled palette roles", () => {
       expect(role("--primary")).toBe(primary);
       expect(role("--ring")).toBe(primary);
       expect(role("--muted-foreground")).toBe(muted);
-      expect(role("--sidebar-primary")).toBe(primary);
-      expect(role("--sidebar-ring")).toBe(primary);
       expect(contrast(role("--primary-foreground"), primary)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(muted, role("--background"))).toBeGreaterThanOrEqual(4.5);
       expect(contrast(primary, role("--background"))).toBeGreaterThanOrEqual(3);
@@ -93,7 +88,6 @@ describe("Reconciled palette roles", () => {
     const light = palette("light", "white");
     expect(light("--muted-foreground")).toBe("#595959");
     expect(light("--ring")).toBe("#595959");
-    expect(light("--sidebar-ring")).toBe("#595959");
     const dark = palette("dark", "white");
     expect(dark("--accent-foreground")).toBe("#151515");
     expect(contrast(dark("--accent-foreground"), dark("--accent"))).toBeGreaterThanOrEqual(4.5);
@@ -131,10 +125,9 @@ const surfaces = ["--background", "--card", "--muted"] as const;
 describe("Corrected light palettes", () => {
   it.each(corrected)("%s keeps primary, muted text and focus readable", (brand, hex) => {
     const role = palette("light", brand);
-    for (const name of ["--primary", "--ring", "--muted-foreground", "--sidebar-primary"]) {
+    for (const name of ["--primary", "--ring", "--muted-foreground"]) {
       expect(role(name), name).toBe(hex);
     }
-    expect(role("--sidebar-ring")).toBe(hex);
     expect(contrast(role("--primary-foreground"), hex)).toBeGreaterThanOrEqual(4.5);
     for (const surface of surfaces) {
       expect(contrast(hex, role(surface)), surface).toBeGreaterThanOrEqual(4.5);
@@ -147,7 +140,7 @@ describe("Corrected light palettes", () => {
 
   it("studio keeps its primary and corrects muted text and focus", () => {
     const role = palette("light", "studio");
-    for (const name of ["--muted-foreground", "--ring", "--sidebar-ring"]) {
+    for (const name of ["--muted-foreground", "--ring"]) {
       expect(role(name), name).toBe("#045b9c");
     }
     for (const surface of surfaces) {

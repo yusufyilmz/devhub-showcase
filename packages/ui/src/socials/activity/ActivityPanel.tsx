@@ -5,10 +5,9 @@ import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from "rea
 import { ExternalLink, Settings } from "lucide-react";
 import { Popover } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { usePortalScope } from "../../overlays/portal-scope";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { ActivityItem } from "./ActivityItem";
 import { ActivityItemLoading } from "./ActivityItemLoading";

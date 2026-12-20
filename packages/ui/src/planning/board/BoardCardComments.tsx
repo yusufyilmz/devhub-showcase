@@ -1,9 +1,8 @@
 import { Plus, Reply } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Comments, type CommentsProps } from "../../socials/comment";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type BoardCardCommentsState = "loading" | "empty" | "error" | "ready";

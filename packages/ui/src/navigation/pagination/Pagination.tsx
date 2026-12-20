@@ -2,9 +2,8 @@ import type { ComponentProps } from "react";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
+import { cn } from "../../styles/cn";
 
 export type PaginationProps = Omit<ComponentProps<"nav">, "onChange"> & {
   /** Current page, starting at 1. */

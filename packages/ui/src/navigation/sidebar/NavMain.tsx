@@ -5,14 +5,13 @@ import { useContext, useState } from "react";
 
 import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
-
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../../overlays/dropdown-menu";
+import { cn } from "../../styles/cn";
 import { SidebarCollapsedContext } from "./collapsed-context";
 import { SidebarNavRow } from "./SidebarNavRow";
 

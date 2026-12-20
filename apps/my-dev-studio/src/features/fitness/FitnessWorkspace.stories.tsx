@@ -27,7 +27,7 @@ const day: Day = {
 const meta = {
   args: { accountId: "fixture", request: async (_url, _options) => Response.json(day) },
   component: FitnessWorkspace,
-  title: "Studio/Fitness/Workspace",
+  title: "App/Fitness/Fitness Workspace",
 } satisfies Meta<typeof FitnessWorkspace>;
 export default meta;
 type Story = StoryObj<typeof meta>;

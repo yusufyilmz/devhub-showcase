@@ -4,7 +4,6 @@
   "private": true,
   "exports": {
     ".": "./src/index.ts",
-    "./appearance": "./src/appearance.ts",
     "./api": "./src/api/index.ts",
     "./calendar": "./src/calendar/index.ts",
     "./chat": "./src/chat/index.ts",
@@ -21,28 +20,26 @@
     "./section/authorable": "./src/section/authorable-sections.ts",
     "./task": "./src/task/index.ts",
     "./workspace": "./src/workspace/index.ts",
-    "./db": "./src/db/index.ts",
     "./supabase": "./src/supabase/index.ts"
   },
   "main": "src/index.ts",
   "scripts": {
     "build": "tsdown",
-    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "lint": "biome lint .",
     "lint:check": "biome lint .",
     "lint:fix": "biome lint --write .",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "types:check": "pnpm typecheck"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@shared/ui": "workspace:*",
     "@supabase/supabase-js": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@shared/tsdown-config": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",

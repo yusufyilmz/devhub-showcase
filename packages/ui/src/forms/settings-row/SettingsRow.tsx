@@ -3,8 +3,7 @@
 import type { ReactNode } from "react";
 import { useId } from "react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { Switch } from "../switch";
 

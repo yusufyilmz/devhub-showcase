@@ -2,35 +2,27 @@
   "name": "@shared/config",
   "version": "1.0.0",
   "private": true,
-  "imports": {
-    "#theme-presets": "./src/theme/presets.ts"
-  },
   "exports": {
     ".": "./src/index.ts",
     "./variables": "./src/variables/index.ts",
     "./urls": "./src/urls/index.ts",
-    "./profile": "./src/profile/index.ts",
     "./portfolios": "./src/portfolio/index.ts",
-    "./copy": "./src/copy/index.ts",
-    "./storage": "./src/storage/index.ts",
-    "./theme": "./src/theme/index.ts"
+    "./copy": "./src/copy/index.ts"
   },
   "main": "src/index.ts",
   "scripts": {
     "build": "tsdown",
-    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "lint": "biome lint .",
     "lint:check": "biome lint .",
     "lint:fix": "biome lint --write .",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "types:check": "pnpm typecheck"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@shared/env": "workspace:*",
-    "@shared/tsdown-config": "workspace:*",
     "@shared/types": "workspace:*",
     "@shared/typescript-config": "workspace:*",
     "@shared/utils": "workspace:*",

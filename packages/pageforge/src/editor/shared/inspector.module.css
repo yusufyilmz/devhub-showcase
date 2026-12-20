@@ -1,3 +1,7 @@
+.setting [data-setting-header] > span:first-child {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
 .theme [data-slot="theme-customizer"],
 .theme [data-slot="palette-picker"],
 :is(.tiles, .trio)[data-slot="layout-picker"] {
@@ -189,10 +193,6 @@
   align-items: center;
   font-size: 0.8125rem;
   font-weight: 600;
-}
-.setting [data-setting-header] > span:first-child {
-  flex: 1;
-  overflow-wrap: anywhere;
 }
 .setting [data-changed] {
   font-size: 0.7rem;

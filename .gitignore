@@ -12,9 +12,6 @@ tsconfig.tsbuildinfo
 /.next/
 /out/
 
-# production
-/build
-
 # debug
 npm-debug.log*
 yarn-debug.log*
@@ -93,10 +90,6 @@ docs/references/figma-v12/
 debug-storybook.log
 .agents/handoffs/
 
-catalog.template.md
-!/packages/assistant/catalog.template.md
-!/packages/pageforge/catalog.template.md
-!/packages/ui/catalog.template.md
 debug-storybook.log
 
 
@@ -105,3 +98,4 @@ error.log
 my-reviews.md
 
 wip
+*.zip

@@ -2,8 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { safeLink } from "@shared/utils";
-
+import { safeLink } from "../../utils/safe-link";
 import { GalleryItem } from "../gallery/GalleryItem";
 import {
   Carousel,

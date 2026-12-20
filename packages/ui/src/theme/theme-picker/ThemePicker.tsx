@@ -4,11 +4,10 @@ import { useId } from "react";
 
 import { RotateCcw } from "lucide-react";
 
-import { type PortfolioTheme, portfolioThemes } from "@shared/types";
-
 import { ChoiceTiles } from "../../editors/ChoiceTiles";
 import { Typography } from "../../typography/typography";
 import { portfolioPreviewStyle } from "../appearance/styles";
+import { type PortfolioTheme, portfolioThemes } from "../model/portfolio-themes";
 
 export type ThemePickerProps = {
   title: string;

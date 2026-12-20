@@ -4,11 +4,9 @@ import { type ComponentProps, useState } from "react";
 
 import { ArrowUpRight, MapPin } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-import { getPortfolioCopy, type PortfolioLanguage } from "@shared/types";
-
 import { Button, buttonVariants } from "../../actions/button";
 import { Spinner } from "../../feedback/spinner";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type LocationMapProps = Omit<ComponentProps<"div">, "title"> & {
@@ -16,18 +14,12 @@ export type LocationMapProps = Omit<ComponentProps<"div">, "title"> & {
   longitude: number;
   /** Place name shown before the map loads and used as the iframe title. */
   title: string;
-  language?: PortfolioLanguage;
+  loadingLabel?: string;
   loadLabel?: string;
   viewLabel?: string;
 };
 
 type MapStatus = "idle" | "loading" | "ready";
-
-const loadingLabels: Record<PortfolioLanguage, string> = {
-  en: "Loading map…",
-  es: "Cargando mapa…",
-  tr: "Harita yükleniyor…",
-};
 
 /**
  * An OpenStreetMap embed that loads only after the visitor asks, so no third-party
@@ -37,7 +29,7 @@ export function LocationMap({
   latitude,
   longitude,
   title,
-  language,
+  loadingLabel,
   loadLabel,
   viewLabel,
   className,
@@ -56,8 +48,8 @@ export function LocationMap({
     <MapPreview
       className={className}
       key={`${latitude}:${longitude}`}
-      language={language}
       latitude={latitude}
+      loadingLabel={loadingLabel}
       loadLabel={loadLabel}
       longitude={longitude}
       title={title}
@@ -71,28 +63,25 @@ function MapPreview({
   latitude,
   longitude,
   title,
-  language,
+  loadingLabel,
   loadLabel,
   viewLabel,
   className,
   ...props
 }: LocationMapProps) {
-  const text = getPortfolioCopy(language);
   const [status, setStatus] = useState<MapStatus>("idle");
   const embedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${Math.max(-180, longitude - 0.01)},${Math.max(-90, latitude - 0.01)},${Math.min(180, longitude + 0.01)},${Math.min(90, latitude + 0.01)}&layer=mapnik&marker=${latitude},${longitude}`;
   const viewUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=16/${latitude}/${longitude}`;
 
-  const loadingLabel = (language && loadingLabels[language]) || loadingLabels.en;
-
   return (
     <LocationMapSurface
       className={className}
-      loadingLabel={loadingLabel}
-      loadLabel={loadLabel ?? text.loadMap}
+      loadingLabel={loadingLabel ?? "Loading map…"}
+      loadLabel={loadLabel ?? "Load location map"}
       onLoadMap={() => setStatus("loading")}
       status={status}
       title={title}
-      viewLabel={viewLabel ?? text.viewMap}
+      viewLabel={viewLabel ?? "View location on OpenStreetMap"}
       viewUrl={viewUrl}
       {...props}
     >

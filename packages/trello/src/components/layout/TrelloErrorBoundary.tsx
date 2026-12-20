@@ -4,10 +4,10 @@ import type { FC, ReactNode } from "react";
 import { Component, type ErrorInfo, useMemo, useState } from "react";
 
 import { useNotification } from "@shared/runtime/notifications";
-import { cn } from "@shared/theme/cn";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@shared/ui/accordion";
 import { Alert } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
+import { cn } from "@shared/ui/cn";
 import { Dialog, DialogContent } from "@shared/ui/dialog";
 import { Flex } from "@shared/ui/flex";
 import { Typography } from "@shared/ui/typography";

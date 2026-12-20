@@ -2,11 +2,10 @@ import type { ComponentProps } from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-import { safeLink } from "@shared/utils";
-
 import { buttonVariants } from "../../actions/button";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
+import { safeLink } from "../../utils/safe-link";
 
 export type ItemContentProps = ComponentProps<"div"> & {
   /** Short label such as a role, category or name. Omit to hide it. */
@@ -39,10 +38,10 @@ export function ItemContent({
 }: ItemContentProps) {
   const paragraphs = body.split(/\n\s*\n/).filter(Boolean);
   const prose = paragraphs.map((paragraph, index) => (
-    // biome-ignore lint/suspicious/noArrayIndexKey: paragraphs are split from text in order; the text has no stable id.
     <Typography
       as="p"
       className="text-base leading-relaxed text-muted-foreground"
+      // biome-ignore lint/suspicious/noArrayIndexKey: paragraphs are split from text in order; the text has no stable id.
       key={index}
       variant="inherit"
     >

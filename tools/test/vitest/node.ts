@@ -9,11 +9,9 @@ export interface PackageConfigOptions {
   name?: string;
 }
 
-/**
- * Worker cap for one package's test run. CI uses 2 workers; locally 6 measured fastest on
- * an 8-core machine (see the plan's P1.4 evidence).
- */
-export const maxWorkers = process.env.CI ? 2 : 6;
+// Turbo runs several workspaces at once. Keep the cap aligned with UI and dev-tools
+// so the root Vitest run can schedule all three in the same sequence group.
+export const maxWorkers = process.env.CI ? 2 : 4;
 
 /** Unit tests in the Node environment. Opt into jsdom per file with a pragma or use defineReactConfig. */
 export function defineNodeConfig({ exclude = [], name }: PackageConfigOptions = {}) {

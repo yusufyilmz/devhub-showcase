@@ -49,7 +49,7 @@ const meta = {
     selectedId: null,
   },
   component: FitnessDay,
-  title: "Studio/Fitness/Day",
+  title: "App/Fitness/Fitness Day",
 } satisfies Meta<typeof FitnessDay>;
 export default meta;
 type Story = StoryObj<typeof meta>;

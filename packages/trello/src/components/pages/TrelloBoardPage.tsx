@@ -5,7 +5,7 @@ import { type FC, type ReactNode, useEffect, useState } from "react";
 import { shallow } from "zustand/shallow";
 
 import { useNotification } from "@shared/runtime/notifications";
-import { cn } from "@shared/theme/cn";
+import { cn } from "@shared/ui/cn";
 import { Flex } from "@shared/ui/flex";
 import { Typography } from "@shared/ui/typography";
 import { logger } from "@shared/utils/client-logger";

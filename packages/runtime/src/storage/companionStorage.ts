@@ -1,7 +1,6 @@
-import { storage } from "@shared/config/storage";
-
 import { accountPreferenceSession } from "./accountPreferenceSession";
 import { localStorageBase, sessionStorageBase } from "./browserStorage";
+import { storage } from "./local-storage";
 
 type Side = "left" | "right";
 export type TipSettings = { enabled: boolean; seen: string[]; last: number; day?: string };

@@ -1,8 +1,7 @@
 "use client";
 
-import { cn } from "@shared/theme/cn";
-
 import { Input } from "../../forms/input";
+import { cn } from "../../styles/cn";
 import { Label } from "../label";
 
 export type OptionSelectorOptionProps = {

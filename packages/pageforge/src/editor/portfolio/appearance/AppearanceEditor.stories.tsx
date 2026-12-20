@@ -33,7 +33,7 @@ function Example() {
 
 const meta = {
   component: Example,
-  title: "PageForge/Portfolio/Appearance",
+  title: "PageForge/Portfolio/Appearance/Appearance Editor",
 } satisfies Meta<typeof Example>;
 
 export default meta;

@@ -3,11 +3,10 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
-import { type AppearanceValues, appearanceOptions } from "@shared/config/theme";
-
 import { Mail } from "../../icons";
 import type { ControlledAppearanceOptionsProps } from "../appearance/AppearanceOptions";
 import { updateAppearance } from "../appearance/options";
+import { type AppearanceValues, appearanceOptions } from "../model/appearance";
 import { ThemeScope } from "../theme-scope";
 import { ThemeCustomizer } from "./ThemeCustomizer";
 

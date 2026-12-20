@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { useState } from "react";
 
 import { urls } from "@shared/config/urls";
 import { useMessages } from "@shared/i18n/react";
@@ -9,15 +9,6 @@ import { useStudioRequest } from "@shared/runtime/studio";
 import { useUserConfigStore } from "@shared/runtime/user";
 import { cvPath, isPlaceholderUsername } from "@shared/types";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@shared/ui/dropdown-menu";
-import {
   BookmarkIcon,
   BriefcaseIcon,
   ClipboardListIcon,
@@ -25,13 +16,11 @@ import {
   FoldersIcon,
   LayoutDashboardIcon,
   LinkedInIcon,
-  LogOutIcon,
   MessageCircleIcon,
   PencilIcon,
   SettingsIcon,
 } from "@shared/ui/icons";
 import { ProfileMenu as ProfileMenuView } from "@shared/ui/profile-menu";
-import { UserMenuTrigger } from "@shared/ui/user-menu-trigger";
 
 export function ProfileMenu({
   canAccessTrello,
@@ -108,68 +97,24 @@ export function ProfileMenu({
   const billing = {
     id: "billing",
     items: [{ href: "/studio/billing", icon: CreditCardIcon, label: labels.plan }],
-    label: undefined,
   };
 
   const handle = username && !isPlaceholderUsername(username) ? `@${username}` : undefined;
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <UserMenuTrigger
-            aria-label={labels.profileMenu}
-            className="size-10 shrink-0 justify-center p-0"
-            initials={initials}
-            layout="compact"
-            name={labels.profile}
-          />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="end"
-          className="max-w-[calc(100vw-1.5rem)] border-none bg-transparent p-0 shadow-none"
-          collisionPadding={12}
-          sideOffset={10}
-        >
-          <ProfileMenuView
-            aria-label={labels.profileMenu}
-            footer={
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  destructive
-                  disabled={busy}
-                  icon={<LogOutIcon aria-hidden="true" />}
-                  onSelect={signOut}
-                >
-                  {busy ? labels.signingOut : labels.signOut}
-                </DropdownMenuItem>
-              </>
-            }
-            handle={handle}
-            initials={initials}
-            name={labels.profile}
-            role="group"
-          >
-            {[portfolio, jobs, billing].map((group, index) => (
-              <Fragment key={group.id}>
-                {index > 0 && <DropdownMenuSeparator />}
-                <DropdownMenuGroup>
-                  {group.label && <DropdownMenuLabel>{group.label}</DropdownMenuLabel>}
-                  {group.items.map(({ href, icon: Icon, label }) => (
-                    <DropdownMenuItem asChild key={href}>
-                      <a href={href}>
-                        <Icon aria-hidden="true" />
-                        {label}
-                      </a>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuGroup>
-              </Fragment>
-            ))}
-          </ProfileMenuView>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <ProfileMenuView
+        aria-label={labels.profileMenu}
+        groups={[portfolio, jobs, billing]}
+        handle={handle}
+        initials={initials}
+        name={labels.profile}
+        signOut={{
+          disabled: busy,
+          label: busy ? labels.signingOut : labels.signOut,
+          onSelect: signOut,
+        }}
+      />
       {failure ? <span role="alert">{failure}</span> : null}
     </>
   );

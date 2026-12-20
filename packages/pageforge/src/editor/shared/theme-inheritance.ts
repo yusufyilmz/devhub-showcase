@@ -1,6 +1,6 @@
-import { interfaceThemePresets } from "@shared/config/theme";
 import type { PageForgeSectionTheme as Theme } from "@shared/types/page";
 import { getPortfolioThemeAppearance } from "@shared/types/portfolio/themes";
+import { interfaceThemePresets } from "@shared/ui/theme/appearance";
 
 export function presetValues(theme: Theme): Theme {
   const portfolio = theme["portfolio-theme"];

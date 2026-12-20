@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { appearanceOptions } from "../../appearance";
+import { appearanceOptions } from "@shared/ui/theme/appearance";
 
 export const pageForgeDeviceVisibilitySchema = z.strictObject({
   desktop: z.boolean().optional(),

@@ -108,6 +108,7 @@ function AccountPanel({ compact = false, label }: { compact?: boolean; label?: s
       handle="@adalovelace"
       initials="AL"
       name="Ada Lovelace"
+      presentation="panel"
       viewport={compact ? "mobile" : "desktop"}
     >
       <ProfileMenuGroup label="Workspace">

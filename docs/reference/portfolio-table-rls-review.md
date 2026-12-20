@@ -1,6 +1,8 @@
 # Portfolio table RLS review
 
-Supabase reports RLS disabled on the following existing public tables: `project_skills`, `achievements`, `certifications`, `challenges`, `characteristics`, `companies`, `educations`, `experiences`, `languages`, `projects`, `referrals`, `reviews`, and `skills`.
+> Historical review. Confirm the current schema, policies and ownership tests before using these findings. The SQL below is incomplete without the corresponding access policies.
+
+The original review reported RLS disabled on the following existing public tables: `project_skills`, `achievements`, `certifications`, `challenges`, `characteristics`, `companies`, `educations`, `experiences`, `languages`, `projects`, `referrals`, `reviews`, and `skills`.
 
 This means database access can bypass the application's owner guard. The new portfolio editor uses a separate RLS-protected table. Earlier policies should be reviewed separately, with a database backup and an inventory of current grants and consumers.
 

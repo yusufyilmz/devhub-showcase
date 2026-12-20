@@ -1,8 +1,8 @@
 import { type ReactNode, useLayoutEffect, useMemo } from "react";
 
-import { appearanceOptions, interfaceThemePresets } from "@shared/config/theme";
 import { StudioRequestProvider } from "@shared/runtime/studio";
 import { LucideProvider } from "@shared/ui/icons";
+import { appearanceOptions, interfaceThemePresets } from "@shared/ui/theme/appearance";
 
 import { iconSizes, iconStrokes } from "../settings";
 

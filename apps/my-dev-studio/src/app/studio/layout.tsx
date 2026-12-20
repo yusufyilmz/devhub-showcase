@@ -18,6 +18,7 @@ import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import { sitePath, sitesPath } from "@/features/pageforge/routes";
 import { getHomeAction } from "@/features/platform/home/get-home-links";
 import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { studioLayoutLabels } from "@/lib/i18n/layout-labels";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },
@@ -49,8 +50,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <PageLanguage locale={locale} saveLocaleAction={saveAccountLocaleAction} />
         )
       }
-      links={links}
-      locale={locale}
+      {...studioLayoutLabels(locale, links)}
       showFooter={!editor}
       tools={
         <>

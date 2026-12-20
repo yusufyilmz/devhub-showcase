@@ -7,6 +7,6 @@
       "main": false
     }
   },
-  "ignoreCommand": "sh ../../tools/cli/ci/ignore-build.sh",
+  "ignoreCommand": "sh ../../tools/dev-tools/ci/ignore-build.sh",
   "installCommand": "pnpm install --frozen-lockfile"
 }

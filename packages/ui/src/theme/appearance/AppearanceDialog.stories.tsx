@@ -3,9 +3,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
 
-import { type AppearanceValues, appearanceOptions } from "@shared/config/theme";
-
 import { Button } from "../../actions/button";
+import { type AppearanceValues, appearanceOptions } from "../model/appearance";
 import { ThemeScope } from "../theme-scope";
 import { AppearanceDialog, type AppearanceDialogProps } from "./AppearanceDialog";
 import {

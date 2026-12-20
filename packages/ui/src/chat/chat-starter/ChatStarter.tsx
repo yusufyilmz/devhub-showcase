@@ -10,13 +10,12 @@ import {
   TextAlignStart,
 } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { LightingLayer } from "../../effects/surface/LightingLayer";
 import { resolveSurface, surfaceAttributes } from "../../effects/surface/surface";
 import type { EffectComposition } from "../../effects/surface/types";
 import { EffectLayer } from "../../layout/background/EffectLayers";
+import { cn } from "../../styles/cn";
 
 export type ChatStarterIcon = "pen" | "lines" | "layout";
 

@@ -1,6 +1,5 @@
-import { getMessages, type Locale } from "@shared/i18n";
+import { format, getMessages, type Locale } from "@shared/i18n";
 import {
-  LibraryPicker,
   SectionCatalogPreview,
   sectionExamples,
 } from "@shared/pageforge/portfolio/section-catalog";
@@ -10,10 +9,11 @@ import {
   type CustomSection,
   type PageAction,
 } from "@shared/types";
-import { HomeLibrarySection } from "@shared/ui/home-section";
+import { LibraryPicker } from "@shared/ui/library-picker";
 
 import { SectionGallery } from "./SectionGallery";
 import { SectionVariantPreview } from "./SectionVariantPreview";
+import { HomeLibrarySection } from "./sections/HomeLibrarySection";
 
 const samples: CustomSection[] = [
   {
@@ -107,13 +107,14 @@ const samples: CustomSection[] = [
 ];
 
 /** Featured fixtures first, then every other registered example, each with its layouts. */
-function libraryExamples(label: string) {
+function libraryExamples(label: string, previewLabel: string) {
   const featured = samples.map((section) => {
     const exampleId = section.sectionType ?? "custom";
     return {
       content: <SectionVariantPreview exampleId={exampleId} label={label} section={section} />,
       description: section.title,
       id: exampleId,
+      previewLabel: format(previewLabel, { title: authorableSections[exampleId].name }),
       thumbnail: <SectionCatalogPreview type={exampleId} />,
       title: authorableSections[exampleId].name,
     };
@@ -127,6 +128,7 @@ function libraryExamples(label: string) {
         content: <SectionVariantPreview exampleId={id} label={label} />,
         description,
         id,
+        previewLabel: format(previewLabel, { title: name }),
         thumbnail: <SectionCatalogPreview type={id} />,
         title: name,
       })),
@@ -134,9 +136,21 @@ function libraryExamples(label: string) {
 }
 
 export function SectionLibrary({ action, locale }: { action: PageAction; locale: Locale }) {
+  const {
+    homeLanding,
+    homeLibrarySection: { picker },
+  } = getMessages(locale).home;
   return (
     <HomeLibrarySection action={action} count={authorableSectionTypes.length} locale={locale}>
-      <LibraryPicker items={libraryExamples(getMessages(locale).home.homeLanding.variants)} />
+      <LibraryPicker
+        className="home-library-demo"
+        emptyMessage={picker.empty}
+        filterLabel={picker.filter}
+        footer={picker.note}
+        items={libraryExamples(homeLanding.variants, picker.previewLabel)}
+        previewTitle={picker.previewTitle}
+        resultsLabel={picker.results}
+      />
       <div className="mt-md flex justify-center">
         <SectionGallery />
       </div>

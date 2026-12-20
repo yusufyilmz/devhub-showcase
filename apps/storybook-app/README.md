@@ -17,8 +17,8 @@ STORYBOOK_SCOPE=combined pnpm test:storybook \
   packages/ui/src/sections/section-heading/SectionHeading.stories.tsx
 ```
 
-Run browser tests after installing Chromium with `pnpm exec playwright install chromium`. The [UI QA guide](../../docs/designs/ui-storybook-qa.md) covers category checks, visual baselines, and Code Connect.
+Run browser tests after installing Chromium with `pnpm exec playwright install chromium`. The [UI QA guide](../../packages/ui/docs/storybook.md) covers category checks, visual baselines, and Code Connect.
 
-All scopes use `@shared/theme/foundation.css`. The CLI defaults to `current` for focused previews. Use `combined` for deployment, Studio views and browser tests, and `ui` for Chromatic snapshots.
+All scopes use `@shared/ui/foundation.css`. The CLI defaults to `current` for focused previews. Use `combined` for deployment, Studio views and browser tests, and `ui` for Chromatic snapshots.
 
 Keep stories next to the components they document. The `dev` and `build` scripts still target the separate Vite shell.

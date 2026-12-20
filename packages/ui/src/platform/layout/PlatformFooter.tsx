@@ -2,17 +2,19 @@ import { ProductFooter } from "../../layout/footer/ProductFooter";
 import type { PlatformFooterProps } from "./types";
 
 export function PlatformFooter({
-  action = { href: "/login", signedIn: false },
+  footerGroups,
   createHref,
   footerLanguage,
-  locale,
+  homeHref,
+  footerLabels,
 }: PlatformFooterProps) {
   return (
     <ProductFooter
-      action={action}
       createHref={createHref}
+      footerGroups={footerGroups}
+      footerLabels={footerLabels}
+      homeHref={homeHref}
       language={footerLanguage}
-      locale={locale}
     />
   );
 }

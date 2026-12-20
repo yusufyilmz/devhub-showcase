@@ -1,53 +1,44 @@
 # Standards for repository skills
 
-## Trigger metadata
+## Frontmatter
 
-`SKILL.md` begins at byte one with YAML frontmatter. Required fields:
+`SKILL.md` starts at byte one with YAML frontmatter:
 
 ```yaml
 ---
 name: example-skill
-description: Create example outputs for a specific recurring repo task. Use when asked to perform this task, improve that output, or verify its workflow.
+description: Create example outputs for a recurring repo task. Use when asked to perform this task, improve its output or check its result.
 ---
 ```
 
-The folder name and `name` should match, using lowercase kebab-case. Write the description in terms of **user intent and activation conditions**, not the skill's internal contents. Avoid generic triggers like “use for everything”.
+| Field | Rule |
+| --- | --- |
+| `name` | Matches the folder. 1–64 lowercase letters or digits with single hyphens. Quote names YAML reads as numbers or booleans. |
+| `description` | Nonblank string up to 1,024 characters. |
+| `compatibility` | Optional, 1–500 characters. |
+| `license`, `allowed-tools` | Optional strings. Quote numeric metadata values. |
+| `disable-model-invocation` | Optional. When `true`, Claude Code runs the skill only when the user types its name. Keep the existing value unless asked. |
 
-## Design and progressive disclosure
+Preserve fields that belong to another host, including `agents/openai.yaml`.
 
-- `SKILL.md` contains the minimal complete contract: goal, prerequisites, steps, acceptance and stop conditions.
-- `references/` holds detailed schemas, examples, repo maps and known constraints, linked from the entry skill. Do not load every reference for every use.
-- `workflows/` holds reusable procedures with concrete entry/exit criteria and rollback rules. It is fine to keep a simple skill in one file.
-- `scripts/` is for deterministic operations that would otherwise be reimplemented, especially validation/scaffolding. Prefer the existing `pnpm cli:skills` commands to writing a duplicate tool.
-- `assets/` contains templates and fixtures only when they materially improve output. Never commit secrets, private customer content or compiled binaries.
-- Keep instructions concise and actionable. The repository validator warns above 800 lines or 65,536 bytes and checks placeholders and local Markdown links.
+The description is all an agent sees when choosing a skill. Say what the skill does and name the requests, files or symptoms that should trigger it. If a neighboring skill is easily confused with it, say what to skip.
 
-## Repository-specific correctness
+## Files
 
-- Follow `AGENTS.md` and `docs/conventions.md` before prescribing code paths.
-- Use `apps/my-dev-studio/src/app` for routes, `apps/my-dev-studio/src/features` for app-only screens and their server bindings.
-- Use `packages/ui` for portable primitives, `packages/assistant` for assistant and studio compositions, and `packages/lib` for portable domain services.
-- Do not hand-edit generated package catalogs or invent deep package exports.
-- Keep auth, tenant identity and secrets server-side. No production changes, automatic merging or external tool actions without the user's authorization.
-- For changing app behavior, include colocated tests and a manual guide with an entry in `docs/testing/manual-testing.md#index`.
-- Reuse existing repo validation, not a duplicate global toolchain.
+- `SKILL.md` covers the common case: goal, steps, how to verify and when to stop. Keep it within 500 lines and aim for fewer than 5,000 body tokens.
+- `references/` holds facts needed for some tasks. `workflows/` holds longer procedures. Say in `SKILL.md` when to open each one. A short skill needs neither.
+- `scripts/` holds deterministic work that agents would otherwise rewrite. Document inputs and failures, and colocate a test. Check `pnpm skills` for an existing command first.
+- `assets/` holds templates and fixtures used in the output. Keep secrets, customer content and compiled binaries out.
 
-## Quality evaluation
+## Writing
 
-Test each skill with at least three hypothetical requests:
+- Explain why a rule exists. A reader who knows the reason can handle cases the rule did not foresee.
+- State each rule once and link to it elsewhere. Link to `AGENTS.md`, `docs/conventions.md` and the [workspace map](../../repo-architecture/references/workspace.md) instead of copying package rules that will drift.
+- Leave out general knowledge the agent already has. Keep repository facts, traps and commands.
+- Avoid dated status, ticket progress and local preview IDs. They go stale quickly.
+- Write original text. Check the license before including outside material, and avoid runtime dependencies on upstream repositories or network access.
+- Mark quoted examples clearly and remove scaffold placeholders. The [project settings](../../../../repo-cli.json) list retired names and editor requirements.
 
-| Case | What to inspect | Passing result |
-| --- | --- | --- |
-| Positive | Explicit task matching the description | Skill activates, reads the required repo files and produces the expected artifact |
-| Negative | Similar words, different intent | Skill does not hijack unrelated work |
-| Edge | Existing file, conflict, missing tool or incomplete evidence | Skill preserves data, reports uncertainty and follows safe fallback |
+## What the checks prove
 
-If an actual agent runtime is available, compare baseline (without instruction) and skill-assisted behavior. If not, review the prompts manually and label that evaluation as not executed.
-
-Evaluate the generated artifact itself, not just whether it follows a template: is the trigger useful, are paths real, are commands current, can another agent follow it, and are stop conditions explicit?
-
-## Attribution and portability
-
-Write original, repo-specific instructions. Use ideas from general planning and authoring methodologies without blindly copying third-party prose or code. Check upstream permissions before incorporating external material. Do not require upstream repositories, packages, network access or undocumented agents at runtime.
-
-The skill validator checks frontmatter, local links, size and placeholders. It does **not** prove activation, compatibility with every agent runtime, or functional correctness. Validate those separately when possible.
+`pnpm check:skills` validates frontmatter, links, size and placeholders and runs the helper tests. It also warns above 800 lines or 65,536 bytes. It cannot show that a skill triggers, works in every runtime or gives correct advice.

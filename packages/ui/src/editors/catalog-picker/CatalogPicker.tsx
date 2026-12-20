@@ -1,10 +1,9 @@
 import { type ComponentProps, type ComponentPropsWithoutRef, type ReactNode, useId } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Label } from "../../forms/label";
 import { SearchBar } from "../../navigation/search-bar";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type CatalogPickerViewport = "wide" | "compact" | "desktop" | "mobile" | "auto";

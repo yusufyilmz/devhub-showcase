@@ -4,10 +4,9 @@ import { type KeyboardEvent, type ReactNode, type RefObject, useRef, useState } 
 
 import { ArrowUp, Square } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Input } from "../../forms/input";
+import { cn } from "../../styles/cn";
 import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "../agent-avatar";
 
 export type ChatInputProps = {

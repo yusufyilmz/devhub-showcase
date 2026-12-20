@@ -5,8 +5,7 @@ import type { ComponentProps } from "react";
 import { ChevronDown } from "lucide-react";
 import { Accordion as AccordionPrimitive } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { disclosureIndicator } from "../disclosure-item/styles";
 
 /**

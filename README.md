@@ -2,7 +2,7 @@
 
 DevHub Showcase contains the MyDevStudio Next.js app and a Storybook workspace for shared UI.
 
-- **MyDevStudio** (`apps/my-dev-studio`) is a multiuser portfolio and CV platform: public pages, a private editing studio, reusable sections, PDF generation, and optional AI features. It is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case) and a single **Studio** workspace are rolling out behind the `PAGEFORGE_BUILDER` flag. See [product direction](.agents/skills/mydevstudio-product-direction/references/product-model.md).
+- **MyDevStudio** (`apps/my-dev-studio`) is a multiuser portfolio and CV platform: public pages, a private editing studio, reusable sections, PDF generation, and optional AI features. It is becoming a site platform: **PageForge** (site builder; Portfolio Builder is one use case) and a single **Studio** workspace are rolling out behind the `PAGEFORGE_BUILDER` flag. See [product direction](.agents/skills/repo-product-direction/references/product-model.md).
 
 [MyDevStudio](https://mydevstudio.vercel.app) · [My Fitness Studio](https://myfitnessstudio.vercel.app) · [Yusuf's portfolio](https://yusufdevhub.vercel.app) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -43,22 +43,22 @@ pnpm --filter my-dev-studio dev
 
 MyDevStudio serves <http://localhost:3001>. `pnpm dev:setup` copies the safe root [.env.development](.env.development) defaults to `apps/my-dev-studio/.env.development.local` only when that file does not exist. Repeating the command preserves it byte-for-byte. Next.js loads environment files from the app directory; it does not load root environment files. Exported shell variables, `.env.development.local`, `.env.local`, `.env.development`, then `.env` take precedence in that order during development. Restart the server after edits.
 
-For optional integrations, consult [.env.example](.env.example) and add only the settings you need to the ignored app file. Never commit it. For local authentication, install Docker and the Supabase CLI, run `pnpm devstudio:db:start` from the repository root, then run `pnpm dev:setup --supabase` before creating the app environment file. This reads only the running local stack's URL and public key; it does not start containers, reset data, link a hosted project or create users. If the file already exists, edit its local Supabase settings manually. See [local login setup](/docs/dev-studio/google-login.md#local-testing-without-google-oauth) and the [manual setup checks](docs/testing/manual-testing.md#local-development).
+For optional integrations, consult [.env.example](.env.example) and add only the settings you need to the ignored app file. Never commit it. For local authentication, install Docker and the Supabase CLI, run `pnpm supabase:start` from the repository root, then run `pnpm dev:setup --supabase` before creating the app environment file. This reads only the running local stack's URL and public key; it does not start containers, reset data, link a hosted project or create users. If the file already exists, edit its local Supabase settings manually. See [local login setup](/docs/dev-studio/google-login.md#local-testing-without-google-oauth) and the [manual setup checks](docs/testing/manual-testing.md#local-development).
 
 ### Local database commands
 
 Run database helpers from the repository root. MyDevStudio uses API/Postgres ports 54321/54322. Start and restart skip Supabase Studio and the image transformation service. Stop the project's stack before switching between startup modes.
 
-| Action                  | Command                        |
-| ----------------------- | ------------------------------ |
-| Start                   | `pnpm devstudio:db:start`      |
-| Start with all services | `pnpm devstudio:db:start:full` |
-| Status                  | `pnpm devstudio:db:status`     |
-| Apply local migrations  | `pnpm devstudio:db:migrate`    |
-| Stop                    | `pnpm devstudio:db:stop`       |
-| Restart                 | `pnpm devstudio:db:restart`    |
+| Action                  | Command                    |
+| ----------------------- | -------------------------- |
+| Start                   | `pnpm supabase:start`      |
+| Start with all services | `pnpm supabase:start:full` |
+| Status                  | `pnpm supabase:status`     |
+| Apply local migrations  | `pnpm supabase:migrate`    |
+| Stop                    | `pnpm supabase:stop`       |
+| Restart                 | `pnpm supabase:restart`    |
 
-Run `pnpm supabase:setup` to start the local stack if needed and apply local migrations. For the Supabase Studio dashboard, run `pnpm supabase:start:full` and then `pnpm supabase:studio`. Use `pnpm supabase:connect` separately to link a hosted project for type generation.
+Run `pnpm supabase:setup` to start the local stack if needed and apply local migrations. For the Supabase Studio dashboard, run `pnpm supabase:start:full` and then `pnpm supabase:studio`. After adding a migration, apply it and run `pnpm supabase:typegen` to update `packages/types/src/supabase/database.generated.ts` from the local database. Custom column types stay in `types.ts` beside it. Use `pnpm supabase:connect` separately to link a hosted project.
 
 ### Application environment
 
@@ -75,21 +75,28 @@ Use [.env.example](.env.example) for current defaults. Do not expose OpenAI, Red
 
 ## Everyday commands
 
-Shared workspace tooling lives in [`tools/cli`](tools/cli/README.md) (`@shared/cli`) and [`tools/test`](tools/test/README.md) (`@shared/test`), alongside the TypeScript configuration package. CLI tooling owns repository scripts, Turbo generators and tsdown defaults. Test tooling owns reusable fixtures, Storybook helpers, setup and framework mocks. See [tooling verification](docs/testing/manual-testing.md#shared-tooling).
+[Development tools](tools/dev-tools/README.md) live in one package, `@shared/dev-tools`. Run `pnpm exec dev-tools check-boundaries` or `pnpm exec dev-tools check-unused --docs`. Each category has a Commander entry under `tools/dev-tools/checks/check-<name>.ts`. Edit the command groups in [turbo.json](turbo.json) and project settings in [repo-cli.json](repo-cli.json). Run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` or `pnpm health --list` to see the configured tasks.
+
+[Shared test tooling](tools/test/README.md) (`@shared/test`) provides fixtures, Storybook helpers, setup and framework mocks. See [tooling verification](docs/testing/manual-testing.md#shared-tooling).
 
 Run these from the repository root.
 
 | Command | Purpose |
 | --- | --- |
 | `pnpm dev` | Start workspace development through Turborepo |
-| `pnpm clean:all --dry-run` | Preview generated files and folders across the repository |
-| `pnpm clean:all` | Remove local build output, caches, coverage, reports, test results and generated screenshots. Stop running builds and dev servers first. Dependencies, tracked files, screenshot baselines and CV exports stay in place. |
+| `pnpm clean` | Remove build output such as `.next`, `dist` and `storybook-static` |
+| `pnpm clean:artifacts` | Remove test results, coverage, reports and generated screenshots |
+| `pnpm clean:cache` | Remove Next.js, Storybook, Vite, Vitest and local Turbo caches |
+| `pnpm clean:all` | Remove all of the above. Stop running builds and dev servers first. Dependencies, tracked files, screenshot baselines and CV exports stay in place. Add `--dry-run` to any clean command to preview it. |
 | `pnpm --filter my-dev-studio dev` | MyDevStudio on port 3001 |
-| `pnpm check:quick` | Combined Biome, complexity and export checks |
+| `pnpm check` | Before commit, check staged files and secrets without writing fixes |
+| `pnpm check:quick` | While editing, run Biome, complexity and export checks across the repository |
+| `pnpm health` | Write a [repository health report](#repository-health) with findings for review. |
 | `pnpm verify:affected` | Quick checks, root and affected types, affected tests |
-| `pnpm check` | Full static checks, including architecture and cycles |
-| `pnpm verify` / `pnpm verify:full` | Full verification / verification plus maintenance audits |
-| `pnpm audit:quality` | Package lint, duplicates and dependency hygiene |
+| `pnpm check:project` | Full static checks, including architecture and cycles, then root and workspace types |
+| `pnpm verify` | Run static and security checks, then typecheck the root and affected workspaces and run affected tests |
+| `pnpm verify:full` | Run static and security checks, all typechecks and tests, production and Storybook builds, then maintenance audits |
+| `pnpm quality:audit` | Package lint, duplicates and dependency hygiene. The `pnpm audit:quality` alias still works. |
 | `pnpm check:format` / `pnpm format` | Check / write formatting |
 | `pnpm lint` / `pnpm lint:fix` | Check / fix lint issues |
 | `pnpm test` / `pnpm test:watch` | Unit tests / watch mode |
@@ -103,6 +110,23 @@ Run these from the repository root.
 | `pnpm cv:generate` | Generate a local PDF from a public profile |
 
 See [testing](docs/testing.md) for browser prerequisites and coverage limitations. Package-specific aliases may differ from root commands; root `format:check`, `lint:check` and `assist:check` are not the documented entry points.
+
+### Repository health
+
+Run `pnpm health` from the root. Open `reports/health/latest.md` for the summary and `reports/health/latest.json` for the full list of scan findings. Each run replaces both local files. Findings are advisory. A missing build is marked skipped. A failure to collect or write the report exits nonzero. Individual checks and `pnpm verify` keep their own exit codes.
+
+The report covers the checks in `//#health:tasks` and its nested groups in [turbo.json](turbo.json). Turbo shares one source scan across unused CSS, large files and TODOs. Rerun a flagged command for details. The existing `pnpm check:health` alias also works.
+
+| Command | What to review |
+| --- | --- |
+| `pnpm check:css` | Custom classes and CSS variables without a literal reference. Check dynamic and external uses before removing anything. |
+| `pnpm check:bundle-size` | Total uncompressed JS and CSS in the latest Studio production build. Growth above 10% since the previous measured build is flagged. Run `pnpm build:studio` to refresh the assets. |
+| `pnpm check:i18n` | English and Turkish message keys, placeholders and formatting |
+| `pnpm check:licenses` | Installed dependency licenses outside a short list of common permissive identifiers. Review these manually for compatibility. |
+| `pnpm check:env` | Schema keys missing from the root and Studio examples or public runtime bindings. Local secret values are never read. |
+| `pnpm check:file-size` | Source files over 500 lines |
+| `pnpm check:todos` | Locations of TODO and FIXME comments |
+| `pnpm check:accessibility` | Static Biome accessibility rules in apps and packages. Browser and keyboard testing remain separate. |
 
 ## Architecture
 
@@ -160,8 +184,10 @@ See [docs/README.md](docs/README.md) for the full index, including [guided setup
 
 | Guide | Read it for |
 | --- | --- |
-| [Shared packages](docs/reference/shared-packages.md) | - |
-| [Tailwind](docs/reference/tailwind.md) | Shared CSS pipeline and theme tokens |
+| [UI](packages/ui/README.md) | Installation, theme setup, labels and routes |
+| [PageForge](packages/pageforge/README.md#section-builder-reference) | Section Builder, backgrounds and the family inventory |
+| [Shared packages](docs/reference/shared-packages.md) | App integration and authentication |
+| [Tailwind](packages/ui/docs/styling.md) | Shared CSS pipeline and theme tokens |
 | [Portfolio table RLS review](docs/reference/portfolio-table-rls-review.md) | Historical security findings to revalidate |
 
 ## CV generation
@@ -178,7 +204,7 @@ The generator does not overwrite existing output. See [personal workspaces](/doc
 
 ## CI and deployment
 
-[CI / CD](.github/workflows/ci.yml) runs code quality, unit tests, the production build and the Storybook build in separate jobs. The `Verify` job requires the unit, production build and Storybook build jobs. The [Studio browser workflow](.github/workflows/e2e.yml) has its own reports and runs without blocking verification.
+[CI / CD](.github/workflows/ci.yml) requires unit tests and the combined production and Storybook build for `Verify`. Code quality and secret scanning report separately. The [PR health workflow](.github/workflows/pr-health.yml) updates one advisory comment with health and audit results for the latest checked commit. The [Studio browser workflow](.github/workflows/e2e.yml) has its own reports and runs without blocking verification.
 
 The checked-in workflow can deploy MyDevStudio on eligible pushes to `main` after verification. See the [repository deployment guide](docs/deployments.md) for setup and release verification.
 

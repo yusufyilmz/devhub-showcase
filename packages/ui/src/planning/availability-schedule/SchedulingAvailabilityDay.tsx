@@ -2,10 +2,9 @@ import type { ReactNode } from "react";
 
 import { Plus } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Switch } from "../../forms/switch";
+import { cn } from "../../styles/cn";
 
 export type SchedulingAvailabilityDayLayout = "wide" | "compact";
 export type SchedulingAvailabilityDayState = "available" | "split" | "unavailable" | "invalid";

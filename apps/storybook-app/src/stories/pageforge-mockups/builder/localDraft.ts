@@ -1,4 +1,3 @@
-import { isAppearanceKey, isAppearanceValue } from "@shared/config/theme";
 import { localStorageBase } from "@shared/runtime/browser-storage";
 import {
   pageForgeBuilderTypeSchema,
@@ -7,6 +6,7 @@ import {
   pageForgeSectionLayoutSchema,
 } from "@shared/types/page";
 import type { PreviewAppearance } from "@shared/ui/preview-toolbar";
+import { isAppearanceKey, isAppearanceValue } from "@shared/ui/theme/appearance";
 
 import { allocate, type Sheet, slots } from "./fixtures";
 import { type Group, type Item, library, locate, type Page } from "./pageModel";

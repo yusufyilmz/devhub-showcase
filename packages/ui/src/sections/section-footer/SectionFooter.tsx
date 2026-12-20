@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Separator } from "../../layout/separator";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type SectionFooterLayout = "inline" | "stacked";

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 const layouts = {
   column: "grid-cols-1",

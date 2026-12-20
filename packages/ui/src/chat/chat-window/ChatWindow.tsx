@@ -4,8 +4,7 @@ import "../chat-motion.css";
 
 import { type ReactNode, type Ref, useId, useRef } from "react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { AssistantGlyph } from "../chat-assistant-glyph";
 import { ChatContextBadge } from "../chat-context-badge";

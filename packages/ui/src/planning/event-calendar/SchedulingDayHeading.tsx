@@ -1,4 +1,4 @@
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 export type SchedulingDayHeadingState = "default" | "selected";
 

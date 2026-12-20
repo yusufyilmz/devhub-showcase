@@ -34,18 +34,22 @@
   transition: opacity 160ms ease;
 }
 .appearance-launcher .appearance-quick-actions .theme-toggle {
+  width: 32px;
+  min-width: 32px;
+  height: 36px;
+  min-height: 36px;
   margin: 0;
   color: var(--foreground);
   background: transparent;
   border: 0;
   border-radius: 8px;
 }
-.appearance-launcher .appearance-quick-actions .theme-toggle:hover {
-  background: color-mix(in srgb, var(--primary) 12%, var(--popover));
-}
 .appearance-launcher .theme-toggle:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -2px;
+}
+.appearance-launcher .appearance-quick-actions .theme-toggle:hover {
+  background: color-mix(in srgb, var(--primary) 12%, var(--popover));
 }
 .appearance-launcher:hover .appearance-quick-actions,
 .appearance-launcher:focus-within .appearance-quick-actions,
@@ -117,10 +121,4 @@
   padding: 8px 12px;
   font-size: 12px;
   border-radius: 8px;
-}
-.appearance-launcher .appearance-quick-actions .theme-toggle {
-  width: 32px;
-  min-width: 32px;
-  height: 36px;
-  min-height: 36px;
 }

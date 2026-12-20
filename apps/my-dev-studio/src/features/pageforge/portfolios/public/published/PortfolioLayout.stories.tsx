@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { PortfolioLayout } from "@shared/pageforge/portfolio/ui";
-import { pageProfile } from "@shared/test-fixtures/page-profile";
+import { pageProfile } from "@shared/test/fixtures/page-profile";
 
 const meta = {
   args: { profile: pageProfile, username: "alex-morgan" },
@@ -10,7 +10,7 @@ const meta = {
   decorators: [(Story) => <Story />],
   id: "apps-my-dev-studio-views-published-portfolio-layout",
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "PageForge/Portfolio/Published/Portfolio Layout",
+  title: "PageForge/Portfolios/Public/Published/Portfolio Layout",
 } satisfies Meta<typeof PortfolioLayout>;
 
 export default meta;

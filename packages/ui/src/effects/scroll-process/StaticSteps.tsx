@@ -1,8 +1,7 @@
 // biome-ignore-all lint/a11y/useSemanticElements: the steps form a named group, not form fields, so fieldset would imply controls.
 import type { ComponentProps } from "react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import type { ScrollProcessProps, ScrollProcessStep } from "./types";
 

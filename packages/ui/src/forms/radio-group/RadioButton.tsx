@@ -3,10 +3,9 @@
 import type { ReactNode } from "react";
 import { useContext, useId } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Input } from "../../forms/input";
 import { Label } from "../../forms/label";
+import { cn } from "../../styles/cn";
 import { RadioGroupContext, RadioGroupItem } from "../radio-group/RadioGroup";
 import { radioControlClassName } from "./styles";
 

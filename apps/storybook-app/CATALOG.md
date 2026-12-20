@@ -1,8 +1,8 @@
-<!-- Generated from tools/cli/catalog/templates/package.md.hbs, package.json, the pnpm-workspace.yaml catalog, and declared public exports. Run pnpm generate:catalogs. -->
+<!-- Generated from the catalog template, package manifest and declared public exports. Edit the sources and regenerate this catalog. -->
 
 # storybook-app catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent lookup catalog "storybook-app" --package storybook-app --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup symbol '<ExportName>' --package storybook-app`. Follow `hasMore` with `--cursor`; use `--max-tokens` to control output size. Excerpts support discovery; read required instructions and source contracts. See the [AI quick start](../../.agents/README.md) and [full CLI usage](../../tools/cli/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent lookup "storybook-app" --package storybook-app --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup '<ExportName>' --package storybook-app`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 ## Generated package reference
 
@@ -14,6 +14,7 @@ No public package export map or main entry is declared.
 | `build-storybook`    | `storybook build`                                                                                                                                                                                                                                                      |
 | `build-storybook:ui` | `STORYBOOK_SCOPE=ui storybook build`                                                                                                                                                                                                                                   |
 | `chromatic`          | `chromatic`                                                                                                                                                                                                                                                            |
+| `depcheck`           | `dev-tools check-depcheck --workspace "$PWD"`                                                                                                                                                                                                                          |
 | `dev`                | `vite`                                                                                                                                                                                                                                                                 |
 | `format`             | `biome format --write .`                                                                                                                                                                                                                                               |
 | `format:check`       | `biome format .`                                                                                                                                                                                                                                                       |
@@ -30,19 +31,17 @@ No public package export map or main entry is declared.
 
 | Dependency                   | Declared version | Kind            |
 | ---------------------------- | ---------------- | --------------- |
-| `@shared/config`             | `workspace:*`    | dependencies    |
 | `@shared/pageforge`          | `workspace:*`    | dependencies    |
 | `@shared/runtime`            | `workspace:*`    | dependencies    |
-| `@shared/theme`              | `workspace:*`    | dependencies    |
 | `@shared/types`              | `workspace:*`    | dependencies    |
 | `@shared/ui`                 | `workspace:*`    | dependencies    |
 | `react`                      | `19.3.1`         | dependencies    |
 | `react-dom`                  | `19.3.1`         | dependencies    |
 | `@chromatic-com/storybook`   | `^5.6.1`         | devDependencies |
 | `@shared/billing`            | `workspace:*`    | devDependencies |
-| `@storybook/addon-a11y`      | `^11.0.5`        | devDependencies |
-| `@storybook/addon-vitest`    | `^11.0.5`        | devDependencies |
-| `@storybook/react-vite`      | `^11.0.5`        | devDependencies |
+| `@storybook/addon-a11y`      | `^11.0.7`        | devDependencies |
+| `@storybook/addon-vitest`    | `^11.0.7`        | devDependencies |
+| `@storybook/react-vite`      | `^11.0.7`        | devDependencies |
 | `@tailwindcss/vite`          | `4.3.5`          | devDependencies |
 | `@testing-library/react`     | `16.3.3`         | devDependencies |
 | `@types/node`                | `26.6.12`        | devDependencies |
@@ -51,7 +50,7 @@ No public package export map or main entry is declared.
 | `@vitejs/plugin-react`       | `^6.3.1`         | devDependencies |
 | `@vitest/browser-playwright` | `5.1.2`          | devDependencies |
 | `react-docgen`               | `^8.0.5`         | devDependencies |
-| `storybook`                  | `^11.0.5`        | devDependencies |
-| `typescript`                 | `7.0.2`          | devDependencies |
-| `vite`                       | `^8.4.2`         | devDependencies |
+| `storybook`                  | `^11.0.7`        | devDependencies |
+| `typescript`                 | `7.1.2`          | devDependencies |
+| `vite`                       | `^8.4.4`         | devDependencies |
 | `vitest`                     | `5.1.2`          | devDependencies |

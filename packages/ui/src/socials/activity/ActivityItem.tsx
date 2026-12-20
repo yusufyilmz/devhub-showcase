@@ -2,10 +2,9 @@ import type { ReactNode } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Avatar } from "../../feedback/avatar";
+import { cn } from "../../styles/cn";
 
 export const activityItemVariants = cva(
   "flex w-full min-w-0 items-center gap-sm rounded-md p-s text-left transition-colors motion-duration-fast",

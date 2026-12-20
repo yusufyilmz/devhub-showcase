@@ -76,7 +76,7 @@ The sticky reference is visible on the Magic Portfolio **About** page. On the ot
 
 ## Page review order
 
-After the [Sections checks](2026-12-12-ui-sections.md), trace one Engineer portfolio through the public page, preview, editor and creation flow. Continue P1B.5–10 with the homepage, [platform pages](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681cb953f000cb6909bde), [user sites](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681a0a939000c4a5db396), templates, user apps and final cover and organization checks. Verify template previews and starters before guided creation, then address confirmed editor gaps. Use the [current Figma pages](../../docs/designs/README.md#figma-library) and keep each result on its owning task.
+After the [Sections checks](2026-12-12-ui-sections.md), trace one Engineer portfolio through the public page, preview, editor and creation flow. Continue P1B.5–10 with the homepage, [platform pages](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681cb953f000cb6909bde), [user sites](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb5681a0a939000c4a5db396), templates, user apps and final cover and organization checks. Verify template previews and starters before guided creation, then address confirmed editor gaps. Use the [current Figma pages](../../DESIGN.md#figma-library) and keep each result on its owning task.
 
 ## Implementation plan
 

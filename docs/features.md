@@ -38,7 +38,7 @@ Code: portfolio setup and the companion are shared Studio compositions in `@shar
 
 ## Private tools and Site imports
 
-Use Quick edits on `/studio/calendar` for the selected day's tasks. Fitness agenda opens `/studio/fitness` for scheduled workouts, meal checklists and reminders. Fitness requires the Supabase database connection and task tables. [Device notifications](notifications.md) also require explicit enrollment, push keys and a scheduler. The [Trello directory](testing/manual-testing.md#pageforge-section-authoring) uses the administrator's configured account.
+Use Quick edits on `/studio/calendar` for the selected day's tasks. Fitness agenda opens `/studio/fitness` for scheduled workouts, meal checklists and reminders. Fitness requires the Supabase database connection and task tables. [Device notifications](../packages/notifications/README.md#studio-fitness-reminders) also require explicit enrollment, push keys and a scheduler. The [Trello directory](testing/manual-testing.md#trello) uses the administrator's configured account.
 
 In Page Builder, Catalog → Import shop or event converts reviewed source data into editable cards, filters and links. Sellers and organizers handle checkout and registration. Private Studio data stays outside Site documents.
 
@@ -75,6 +75,8 @@ See [personal workspace setup](/docs/dev-studio/multiuser-cvs.md) and [Google lo
 Themes work with all six layouts in light/dark mode. Appearance thumbnails and preview mode are local previews; changing preview mode does not silently change the saved default. The homepage and editor use platform styling rather than inheriting the portfolio theme. Visitor overrides remain scoped to profiles/examples.
 
 Existing documents default to Engineer, Studio, English and Classic where settings are absent. A new user's first layout selection suggests a CV format; later layout changes preserve their chosen CV format. Layout and theme changes do not publish, change usernames or replace profile content.
+
+A curated profession preset changes only the portfolio type, section display and order. It keeps content, private projects, hidden sections, item selection, custom sections, theme and CV settings. The ATS-friendly formats use one selectable text column with visible URLs and clear headings. Applicant tracking systems differ, so compatibility is not guaranteed.
 
 Names, biographies, project descriptions, skills, and qualifications stay as entered. The English and Turkish platform catalogs supply interface text on localized surfaces, including the homepage at `/` and `/tr`. Portfolio and PDF language choices are saved independently and also offer Spanish. Follow the [interface-text convention](conventions.md#interface-text) when adding product text to a page.
 
@@ -118,7 +120,7 @@ Transfer requires a verified recipient and revision checks. An untouched private
 
 Platform administrators can open **Trello boards** from the Studio profile menu, browse the connected account's open boards, and create private boards with starter lists or an empty layout. Select **Open board** to work inside Studio. You can edit or delete a board, add lists, create and edit cards, delete cards, reorder cards by dragging, move cards between lists by dragging or using the card's list selector, and read or post comments. **Open in Trello** remains available for member management and other Trello settings.
 
-Set `TRELLO_API_KEY` and a Trello token with read and write access in `TRELLO_API_TOKEN` on the server. Set `TRELLO_WORKSPACE_ID` to choose the destination workspace. When omitted, Trello chooses the default destination for the connected account.
+See the [Studio Trello setup](../packages/trello/README.md#studio-setup) for credentials and workspace selection.
 
 ## AI knowledge and chat
 

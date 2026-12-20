@@ -5,17 +5,18 @@
 Use this index when the owning guide is unclear. For a known Markdown link with a fragment, read the matching heading through its subsections. For an unknown topic, search sections from the repository root:
 
 ```sh
-pnpm --silent lookup docs "where code goes" --limit 1 --max-tokens 1000
+pnpm --silent lookup "where code goes" --limit 1 --max-tokens 1000
 ```
 
-Open the matching source when editing it. For Figma inventory data, use the [record lookup](designs/figma-ledgers.md#look-up-a-record).
+Open the matching source when editing it. For Figma inventory data, use the [record lookup](../DESIGN.md#look-up-a-record).
 
 ## Hubs
 
 - [Placement conventions](conventions.md#where-code-goes) for a new file, [workspace ownership](architecture.md#workspace-ownership) for a package move, [enforced boundaries](architecture.md#enforced-workspace-boundaries) for a dependency change.
 - [Feature availability](features.md#availability) for product claims, [Studio guides](dev-studio/README.md) for implementation details.
 - [Focused tests](testing.md#focused-runs), [CI jobs](testing.md#parallel-ci-jobs), [deployments](deployments.md), [logging and monitoring](observability.md).
-- [Design and Figma](designs/README.md), [Trello integration](trello/README.md).
+- [Evidence records](evidence/README.md) for dated rollout and handoff notes.
+- [Design and Figma](../DESIGN.md#figma-library), [Trello integration](../packages/trello/README.md).
 
 ## App guides
 
@@ -38,4 +39,12 @@ For another feature, substitute its heading, such as `onboarding`, `job-hunter` 
 
 ## Reference
 
-[Shared package reuse](reference/shared-packages.md) · [Tailwind](reference/tailwind.md) · [historical portfolio RLS review](reference/portfolio-table-rls-review.md).
+| Task | Start here |
+| --- | --- |
+| Install UI or customize a control | [UI guide](../packages/ui/README.md) · [Styles and themes](../packages/ui/docs/styling.md) · [Component index](../packages/ui/CATALOG.md#component-index) |
+| Design a screen or check an effect | [Design rules](../DESIGN.md) · [Figma library](../DESIGN.md#figma-library) · [Storybook and Code Connect](../packages/ui/docs/storybook.md) |
+| Build a page or change a section | [PageForge guide](../packages/pageforge/README.md#section-builder-reference) · [Section contract](../packages/pageforge/docs/section-contract.md) · [Family inventory](../packages/pageforge/docs/section-builder-inventory.md) |
+| Connect an app to shared services | [Shared packages in MyDevStudio](reference/shared-packages.md) |
+| Review server access and publishing | [PageForge release boundaries](reference/pageforge-release-boundaries.md) · [Historical portfolio RLS review](reference/portfolio-table-rls-review.md) |
+
+Keep package setup and implementation guides beside their code. Use `docs/reference` for decisions spanning apps and packages. [DESIGN.md](../DESIGN.md#ui-review) covers design reviews. The UI package owns the [Figma family register](../packages/ui/docs/figma/ui-migration-register.csv).

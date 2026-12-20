@@ -1,7 +1,5 @@
 import { ArrowRightLeft, MessageSquare, Paperclip } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Avatar } from "../../feedback/avatar";
 import { Badge } from "../../feedback/badge";
@@ -14,6 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../../overlays/dropdown-menu";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { BoardMove } from "./BoardControls";
 

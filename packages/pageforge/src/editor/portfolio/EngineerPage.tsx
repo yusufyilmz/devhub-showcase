@@ -5,11 +5,11 @@ import type { ComponentProps, ReactNode } from "react";
 import type { PageResources } from "@shared/types";
 import { getPortfolioCopy, type PortfolioProfile, type SectionRendererId } from "@shared/types";
 import { ScrollButton } from "@shared/ui/scroll-button";
-import { ThemeToggle } from "@shared/ui/theme-toggle";
 
 import { HeroSurface } from "./chrome/hero/hero-surface";
 import { PortfolioFooter, PortfolioFooterPlatform } from "./chrome/PortfolioFooter";
 import { PortfolioHeader } from "./chrome/PortfolioHeader";
+import { PortfolioThemeToggle } from "./chrome/PortfolioThemeToggle";
 import {
   type ArrangePortfolioSections,
   type PortfolioCustomRenderer,
@@ -90,7 +90,9 @@ export function EngineerPage({
   return (
     <>
       <PortfolioHeader
-        actions={<ThemeToggle labels={{ dark: text.switchDark, light: text.switchLight }} />}
+        actions={
+          <PortfolioThemeToggle labels={{ dark: text.switchDark, light: text.switchLight }} />
+        }
         contentClassName={sectionColumn}
         cta={{ href: "/login", label: text.createCv }}
         homeHref="#summary"

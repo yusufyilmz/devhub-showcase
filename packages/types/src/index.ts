@@ -2,7 +2,6 @@ export * from "./api";
 export * from "./calendar";
 export * from "./chat";
 export { type ChatCategory, type CVModel, type CvExtraction, cvExtractionSchema } from "./cv";
-export * from "./db";
 export * from "./fitness";
 export { applicationDraft } from "./jobs";
 export * from "./nutrition";

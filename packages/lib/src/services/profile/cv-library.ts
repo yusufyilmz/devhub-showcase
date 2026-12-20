@@ -79,7 +79,7 @@ export async function saveCvLibrary(input: unknown): Promise<CvLibraryResult> {
     const document = {
       revision: parsed.revision + 1,
       updated_at: new Date().toISOString(),
-      variants: parsed.variants as unknown as Json,
+      variants: parsed.variants as unknown as NonNullable<Json>,
     };
     const result =
       parsed.revision === 0

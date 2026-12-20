@@ -1,7 +1,5 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
-import type { PortfolioProfile } from "@shared/types";
-
 export type FooterViewport = "desktop" | "mobile" | "responsive";
 
 export type FooterLink = { id?: string; href: string; label: ReactNode; external?: boolean };
@@ -11,16 +9,21 @@ export type FooterLinkGroup = {
   links: readonly FooterLink[];
 };
 
-type FooterProfile = Pick<
-  PortfolioProfile,
-  | "email"
-  | "footer"
-  | "github"
-  | "linkedin"
-  | "name"
-  | "portfolioLanguage"
-  | "website"
-  | "websiteFields"
+type FooterProfile = {
+  name: string;
+  email: string;
+  website: string;
+  github: string;
+  linkedin: string;
+  websiteFields?: Partial<Record<"email" | "website" | "github" | "linkedin", boolean>>;
+  footer?: {
+    description?: string;
+    links?: readonly { id?: string; href: string; label: string }[];
+  };
+};
+
+export type FooterLabels = Partial<
+  Record<"explore" | "contact" | "website" | "footer" | "createCv" | "footerNavigation", string>
 >;
 
 export interface FooterProps extends HTMLAttributes<HTMLElement> {
@@ -31,12 +34,14 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
   contentClassName?: string;
   /** Copyright line supplied by the app. Takes precedence over credit. */
   copyright?: string;
+  createHref?: string;
   credit?: ReactNode;
   description?: ReactNode;
   /** In-page links for the portfolio's Explore column. */
   explore?: readonly FooterLink[];
   groups?: readonly FooterLinkGroup[];
   /** Custom navigation takes precedence over link groups. */
+  labels?: FooterLabels;
   navigation?: ReactNode;
   navigationLabel?: string;
   /** MyDevStudio invitation beside the navigation columns. */

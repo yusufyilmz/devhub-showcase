@@ -40,7 +40,7 @@ const meta = {
     usage: null,
   },
   component: SiteEditor,
-  title: "PageForge/Site/Site Editor",
+  title: "PageForge/Site Builder/Site Editor",
 } satisfies Meta<typeof SiteEditor>;
 export default meta;
 export const ExportSite: StoryObj<typeof meta> = {

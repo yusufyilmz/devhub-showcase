@@ -1,6 +1,5 @@
-import { storage } from "@shared/config/storage";
-
 import { sessionStorageBase } from "./browserStorage";
+import { storage } from "./local-storage";
 
 const prefix = `${storage.draftRecovery}:`;
 

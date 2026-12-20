@@ -2,11 +2,10 @@
 
 import { Search, X } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Chip } from "../../feedback/chip";
 import { Input, type InputFieldProps } from "../../forms/input/input";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type SearchBarProps = Omit<InputFieldProps, "onReset" | "textarea" | "type" | "unstyled"> & {

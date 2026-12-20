@@ -1,8 +1,8 @@
-<!-- Generated from tools/cli/catalog/templates/package.md.hbs, package.json, the pnpm-workspace.yaml catalog, and declared public exports. Run pnpm generate:catalogs. -->
+<!-- Generated from the catalog template, package manifest and declared public exports. Edit the sources and regenerate this catalog. -->
 
 # Runtime catalog
 
-> **AI lookup guide:** From the repository root, run `pnpm --silent lookup catalog "storage" --package @shared/runtime --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup symbol '<ExportName>' --package @shared/runtime`. Follow `hasMore` with `--cursor`; use `--max-tokens` to control output size. Excerpts support discovery; read required instructions and source contracts. See the [AI quick start](../../.agents/README.md) and [full CLI usage](../../tools/cli/README.md#token-bounded-repository-lookup).
+> **AI lookup guide:** From the repository root, run `pnpm --silent lookup "storage" --package @shared/runtime --limit 2` to read relevant excerpts. Verify an exact export with `pnpm --silent lookup '<ExportName>' --package @shared/runtime`. Pass a result ID to the same command for details. Follow `hasMore` with `--cursor` and control output with `--max-tokens`. Check instructions and source contracts. See the [AI quick start](../../.agents/README.md). See [full CLI usage](../../tools/dev-tools/README.md#token-bounded-repository-lookup).
 
 Browser helpers for `@shared/runtime`. These hooks do not choose an API URL or authorize a user.
 
@@ -21,7 +21,7 @@ Browser helpers for `@shared/runtime`. These hooks do not choose an API URL or a
 
 ## Browser storage
 
-`browserStorage.ts` defines the shared namespace, version and safe access to local and session storage. Import the feature adapter from `@shared/runtime/storage`.
+`local-storage.ts` defines the shared namespace and version. `browserStorage.ts` provides safe access to local and session storage. Import the feature adapter from `@shared/runtime/storage`.
 
 - `themeStorage` stores mode and appearance in local storage. `themeBootstrapScript` applies them before paint, and `useThemeStore` exposes them in React.
 - `userStorage` persists the display cache for `useUserConfigStore` in local storage. Authorization remains on the server.
@@ -43,37 +43,35 @@ Browser helpers for `@shared/runtime`. These hooks do not choose an API URL or a
 | `@shared/runtime/debounced`                  | `./src/debounced/index.ts`                  | `useDebouncedFetch`, `useDebouncedGet`, `useDebouncedPatch`, `useDebouncedPost`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `@shared/runtime/http`                       | `./src/http/index.ts`                       | `type DebouncedFetchProps`, `type DebouncedFetchReturn`, `type FetchProps`, `type FetchReturn`, `type UseApiRequestProps`, `type UseApiRequestReturn`, `type UseDebouncedApiRequestProps`, `type UseDebouncedApiRequestReturn`, `useApiRequest`, `useDebouncedApiRequest`, `useDebouncedFetch`, `useDebouncedGet`, `useDebouncedPatch`, `useDebouncedPost`, `useFetch`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `@shared/runtime/notifications`              | `./src/notifications/index.ts`              | `NotificationContext`, `NotificationProvider`, `type NotificationContextProps`, `type NotificationType`, `useNotification`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `@shared/runtime/storage`                    | `./src/storage/index.ts`                    | `accountPreferenceSession`, `chatStorage`, `cleanThemePreferences`, `companionStorage`, `draftStorage`, `storage`, `themeBootstrapScript`, `themeOptions`, `themePreferenceAliases`, `themeStorage`, `type StoredUser`, `type ThemeMode`, `type ThemeOverrides`, `type ThemePreferences`, `type TipSettings`, `type VisitorMessage`, `userStorage`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `@shared/runtime/storage`                    | `./src/storage/index.ts`                    | `accountPreferenceSession`, `chatStorage`, `cleanThemePreferences`, `companionStorage`, `draftStorage`, `storage`, `themeBootstrapScript`, `themeOptions`, `themePreferenceAliases`, `themeStorage`, `type Storage`, `type StoredUser`, `type ThemeMode`, `type ThemeOverrides`, `type ThemePreferences`, `type TipSettings`, `type VisitorMessage`, `userStorage`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `@shared/runtime/studio`                     | `./src/studio/index.ts`                     | `AssistantActionsContext`, `AssistantActionsProvider`, `CvLibraryContext`, `CvLibraryProvider`, `HeroImageUploadContext`, `HeroImageUploadProvider`, `PortfolioActionsContext`, `PortfolioActionsProvider`, `SectionLibraryContext`, `SectionLibraryProvider`, `StudioRequestContext`, `StudioRequestProvider`, `defaultStudioRequest`, `heroImageLimits`, `isAllowedHeroImage`, `type AssistantActionResult`, `type AssistantActions`, `type CvImportExtractActionResult`, `type CvImportStatusActionResult`, `type CvLibrary`, `type CvLibraryResult`, `type GoogleImportActionResult`, `type GoogleSetupActionResult`, `type HeroImageUpload`, `type InterviewPrepInput`, `type InterviewPrepResult`, `type PortfolioActions`, `type ProfileActionResult`, `type ProfileSaveInput`, `type PublicationChangeInput`, `type ScheduleActionResult`, `type ScheduleChangeInput`, `type SectionLibrary`, `type StudioRequest`, `uploadHeroImage`, `useAssistantActions`, `useCvLibrary`, `useHeroImageUpload`, `usePortfolioActions`, `useSectionLibrary`, `useStudioRequest` |
 | `@shared/runtime/user`                       | `./src/user/index.ts`                       | `ThemeContext`, `ThemeProvider`, `type ResolvedTheme`, `type StoredUser`, `type ThemeProviderOptions`, `useThemeStore`, `useUserConfigStore`, `useUserStorageSync`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 Symbol names are read statically from TypeScript declarations without executing their implementation modules. Wildcard package paths, external star re-exports and non-code assets are not expanded into symbol claims. Verify source contracts before importing.
 
-| Script         | Command                                                                   |
-| -------------- | ------------------------------------------------------------------------- |
-| `build`        | `tsdown`                                                                  |
-| `clean`        | `node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"` |
-| `format`       | `biome format --write .`                                                  |
-| `format:check` | `biome format .`                                                          |
-| `lint`         | `biome lint .`                                                            |
-| `lint:check`   | `biome lint .`                                                            |
-| `lint:fix`     | `biome lint --write .`                                                    |
-| `test`         | `vitest run`                                                              |
-| `typecheck`    | `tsc --noEmit`                                                            |
-| `types:check`  | `pnpm typecheck`                                                          |
+| Script         | Command                                       |
+| -------------- | --------------------------------------------- |
+| `build`        | `tsdown`                                      |
+| `depcheck`     | `dev-tools check-depcheck --workspace "$PWD"` |
+| `format`       | `biome format --write .`                      |
+| `format:check` | `biome format .`                              |
+| `lint`         | `biome lint .`                                |
+| `lint:check`   | `biome lint .`                                |
+| `lint:fix`     | `biome lint --write .`                        |
+| `test`         | `vitest run`                                  |
+| `typecheck`    | `tsc --noEmit`                                |
 
 | Dependency                  | Declared version | Kind            |
 | --------------------------- | ---------------- | --------------- |
 | `@shared/auth`              | `workspace:*`    | dependencies    |
-| `@shared/config`            | `workspace:*`    | dependencies    |
 | `@shared/types`             | `workspace:*`    | dependencies    |
+| `@shared/ui`                | `workspace:*`    | dependencies    |
 | `@shared/utils`             | `workspace:*`    | dependencies    |
 | `react`                     | `19.3.1`         | dependencies    |
 | `zustand`                   | `5.1.0`          | dependencies    |
-| `@shared/tsdown-config`     | `workspace:*`    | devDependencies |
 | `@shared/typescript-config` | `workspace:*`    | devDependencies |
 | `@testing-library/react`    | `16.3.3`         | devDependencies |
 | `@types/node`               | `26.6.12`        | devDependencies |
 | `@types/react`              | `19.3.3`         | devDependencies |
-| `typescript`                | `7.0.2`          | devDependencies |
+| `typescript`                | `7.1.2`          | devDependencies |
 | `vitest`                    | `5.1.2`          | devDependencies |

@@ -1,8 +1,7 @@
 "use client";
 
-import { cn } from "@shared/theme/cn";
-import { portfolioAccents } from "@shared/types";
-
+import { cn } from "../../styles/cn";
+import { portfolioAccents } from "../../theme/model/portfolio-themes";
 import { PalettePicker, type PalettePickerProps } from "../../theme/palette-picker";
 
 const looks = [

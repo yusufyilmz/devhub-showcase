@@ -182,7 +182,7 @@ describe("ThemeScope", () => {
     expect(element.dataset.spacing).toBe("spacious");
     expect(element.dataset.transition).toBe("bouncy");
     expect(element.dataset.containerSize).toBe("large");
-    expect(element.style.getPropertyValue("--text-scale")).toBe("1.1");
+    expect(element.style.getPropertyValue("--scale-factor")).toBe("1.1");
     expect(element.hasAttribute("data-shadow")).toBe(false);
   });
 

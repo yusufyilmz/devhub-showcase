@@ -1,4 +1,5 @@
 export * from "./access";
+export { getNameInitials } from "./branding";
 export {
   formatPortfolioPeriod,
   getPortfolioCopy,

@@ -12,7 +12,7 @@ const viewport = instance.getEnum("Viewport", {
 });
 
 export default {
-  example: figma.code`<ProfileMenu${renderProp("viewport", viewport)} initials="YY"${renderProp("name", instance.getString("Name#801:36"))}${renderProp("handle", instance.getString("Handle#801:39"))}>{/* menu items */}</ProfileMenu>`,
+  example: figma.code`<ProfileMenu presentation="panel"${renderProp("viewport", viewport)} initials="YY"${renderProp("name", instance.getString("Name#801:36"))}${renderProp("handle", instance.getString("Handle#801:39"))}>{/* menu items */}</ProfileMenu>`,
   id: "mydevstudio-v2-profile-menu",
   imports: ['import { ProfileMenu } from "@shared/ui/profile-menu";'],
   metadata: { nestable: true },

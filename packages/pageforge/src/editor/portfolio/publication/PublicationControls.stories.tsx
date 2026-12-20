@@ -6,7 +6,7 @@ import { PublicationControls } from "./PublicationControls";
 
 const meta = {
   component: PublicationControls,
-  title: "PageForge/Portfolio/Publication/Editor",
+  title: "PageForge/Portfolio/Publication/Publication Controls",
 } satisfies Meta<typeof PublicationControls>;
 export default meta;
 export const SavedDraft: StoryObj<typeof meta> = {

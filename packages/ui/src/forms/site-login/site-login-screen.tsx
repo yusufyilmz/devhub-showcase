@@ -2,84 +2,97 @@
 
 import type { ReactNode } from "react";
 
-import { urls } from "@shared/config/urls";
-import { useMessages } from "@shared/i18n/react";
-
+import { type loginLabels, loginLegal, siteLoginText } from "./labels";
 import { LoginPanel } from "./login-panel";
 import { LoginTitle } from "./login-title";
-import { type LoginSiteId, loginSiteSettings } from "./site-settings";
+
+export type LoginRoutes = {
+  backHref: string;
+  sessionEndpoint: string;
+  successPath: string;
+  privacyHref: string;
+  termsHref: string;
+  /** Supply only when the host enables its local development login. */
+  localTestEndpoint?: string;
+};
 
 function resolveLoginError(errors: Record<string, string>, error?: string) {
   return typeof error === "string" && Object.hasOwn(errors, error) ? (errors[error] ?? "") : "";
 }
 
 export function SiteLoginScreen({
-  site,
+  routes,
+  contentId,
+  siteText: overrides,
+  legal: legalOverrides,
+  labels,
   initialError,
   errorCode,
   brandActions,
   authFailed = false,
-  googleEnabled = true,
-  signInWithGoogle,
-  localTestLogin = false,
+  googleAction,
 }: {
-  site: LoginSiteId;
+  routes: LoginRoutes;
+  contentId?: string;
+  siteText?: Partial<Omit<typeof siteLoginText, "errors">> & { errors?: Record<string, string> };
+  legal?: Partial<typeof loginLegal>;
+  labels?: Partial<typeof loginLabels>;
   initialError?: string;
   errorCode?: string;
   brandActions?: ReactNode;
   authFailed?: boolean;
-  googleEnabled?: boolean;
-  signInWithGoogle?: (formData: FormData) => Promise<void>;
-  localTestLogin?: boolean;
+  googleAction?: string | ((formData: FormData) => Promise<void>);
 }) {
-  const siteText = useMessages().login.siteLoginScreen[site];
-  const legal = useMessages().legal;
-  const settings = loginSiteSettings[site];
+  const siteText = {
+    ...siteLoginText,
+    ...overrides,
+    errors: { ...siteLoginText.errors, ...overrides?.errors },
+  };
+  const legal = { ...loginLegal, ...legalOverrides };
   const resolvedError =
     initialError ?? resolveLoginError(siteText.errors, authFailed ? "google_failed" : errorCode);
 
   return (
     <LoginPanel
-      animateVisual={site === "my-dev-studio"}
-      backHref={settings.backHref}
+      animateVisual
+      backHref={routes.backHref}
       backLabel={siteText.backLabel}
       brand={siteText.brand}
       brandActions={brandActions}
-      contentId={settings.contentId}
+      contentId={contentId}
       description={siteText.description}
       eyebrow={siteText.eyebrow}
-      googleAction={googleEnabled ? (signInWithGoogle ?? urls.auth.google()) : undefined}
+      googleAction={googleAction}
       initialError={resolvedError}
-      localTestLogin={localTestLogin}
+      labels={labels}
+      localTestEndpoint={routes.localTestEndpoint}
       notice={
-        site === "my-dev-studio" ? (
-          <div className="grid gap-xs text-xs leading-relaxed text-muted-foreground">
-            {googleEnabled && <p>{legal.googleNotice}</p>}
-            <p>
-              {legal.notice}{" "}
-              <a
-                className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                href="/auth/privacy"
-              >
-                {legal.privacy.title}
-              </a>{" "}
-              {legal.and}{" "}
-              <a
-                className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                href="/auth/terms"
-              >
-                {legal.terms.title}
-              </a>
-              .
-            </p>
-          </div>
-        ) : undefined
+        <div className="grid gap-xs text-xs leading-relaxed text-muted-foreground">
+          {googleAction && <p>{legal.googleNotice}</p>}
+          <p>
+            {legal.notice}{" "}
+            <a
+              className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              href={routes.privacyHref}
+            >
+              {legal.privacy.title}
+            </a>{" "}
+            {legal.and}{" "}
+            <a
+              className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              href={routes.termsHref}
+            >
+              {legal.terms.title}
+            </a>
+            .
+          </p>
+        </div>
       }
-      sessionEndpoint={urls.auth.session()}
+      sessionEndpoint={routes.sessionEndpoint}
       showProviderIcon={false}
       submitLabel={siteText.submitLabel}
-      successPath={settings.successPath}
-      title={<LoginTitle emphasis={settings.titleEmphasis} lines={siteText.titleLines} />}
+      successPath={routes.successPath}
+      title={<LoginTitle emphasis="second" lines={siteText.titleLines} />}
     />
   );
 }

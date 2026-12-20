@@ -4,9 +4,8 @@ import { type KeyboardEvent, useId, useState } from "react";
 
 import { ThumbsUp, X } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { ActivityItem, ActivityItemLoading } from "../activity";
 

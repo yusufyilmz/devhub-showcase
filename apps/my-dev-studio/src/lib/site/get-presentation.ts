@@ -1,5 +1,5 @@
-import { storage } from "@shared/config";
 import type { Locale } from "@shared/i18n";
+import { storage } from "@shared/runtime/storage";
 import type { ProfileSnapshot } from "@shared/types";
 
 import { getExampleForPath } from "@/features/platform/examples/data";

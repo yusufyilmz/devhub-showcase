@@ -1,0 +1,12 @@
+# Evidence records
+
+## When to read
+
+Open a record to see what was done on a past date. Records are not current instructions. Check the live environment before acting on one.
+
+| Record | What it shows |
+| --- | --- |
+| [Publication rollout, 2026-11-04](2026-11-04-publication-rollout.md) | Publication migrations and the scheduled worker applied to production |
+| [Notion testing handoff, 2026-12-06](2026-12-06-notion-testing-handoff.md) | Notion tasks still waiting for their **How to test** section |
+
+Name new records `YYYY-MM-DD-topic.md`. Keep a record only if it holds something that git, CI or the [manual checklists](../testing/manual-testing.md#contents) do not. Delete it once it is superseded.

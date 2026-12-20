@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { ActionGroup } from "../../actions/action-group";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { Card } from "./Card";
 

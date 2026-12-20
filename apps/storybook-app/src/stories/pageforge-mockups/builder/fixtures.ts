@@ -1,4 +1,3 @@
-import type { AppearanceValues } from "@shared/config/theme";
 import {
   applySectionCommands,
   copySection,
@@ -17,6 +16,7 @@ import type {
   PageForgeSectionDraft,
   PageForgeSectionLayout,
 } from "@shared/types/page";
+import type { AppearanceValues } from "@shared/ui/theme/appearance";
 
 // Files and crop positions belong to this local playground, outside the saved site schema.
 export type Photo = {

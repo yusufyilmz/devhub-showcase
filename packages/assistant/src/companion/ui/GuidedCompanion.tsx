@@ -238,6 +238,7 @@ function CompanionSession({
         guide && <GuideDialog activity={activity} agent={agent} guide={guide} state={state} />
       }
       href={href}
+      labels={copy}
       name={label}
       notice={
         current && (

@@ -6,16 +6,22 @@ import type { ComponentProps, CSSProperties, MouseEvent, PointerEvent, ReactNode
 
 import { ArrowLeftRight, MoveDiagonal } from "lucide-react";
 
-import { useMessages } from "@shared/i18n/react";
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
+import { cn } from "../../styles/cn";
 import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "../agent-avatar";
 import { compactLauncherSize, launcherZoomStep } from "./sizing";
 import { useCompanionDock } from "./use-companion-dock";
 
+const controlLabels = {
+  moveLeft: "Move companion to the left",
+  moveRight: "Move companion to the right",
+  zoomIn: "Zoom in",
+  zoomOut: "Zoom out",
+};
+
 export type AgentCompanionProps = Omit<ComponentProps<"div">, "children"> & {
   agent?: AgentAvatarAgent;
+  labels?: Partial<typeof controlLabels>;
   /** Name shown on hover and read by assistive technology. Defaults from `agent`. */
   name?: string;
   /**
@@ -122,8 +128,18 @@ function Launcher({
   );
 }
 
-function Controls({ dock, extra, zoom }: { dock: Dock; extra?: ReactNode; zoom?: boolean }) {
-  const copy = useMessages().chat.companion;
+function Controls({
+  dock,
+  extra,
+  zoom,
+  labels,
+}: {
+  dock: Dock;
+  extra?: ReactNode;
+  zoom?: boolean;
+  labels?: AgentCompanionProps["labels"];
+}) {
+  const copy = { ...controlLabels, ...labels };
   const opposite = dock.side === "left" ? "right" : "left";
   return (
     <div data-slot="agent-companion-controls">
@@ -199,6 +215,7 @@ export function AgentCompanion({
   size,
   defaultSide = "right",
   controls = true,
+  labels,
   zoomControls,
   unread,
   extraControls,
@@ -239,7 +256,7 @@ export function AgentCompanion({
         onOpen={onOpen}
       />
       {floating && controls ? (
-        <Controls dock={dock} extra={extraControls} zoom={zoomControls} />
+        <Controls dock={dock} extra={extraControls} labels={labels} zoom={zoomControls} />
       ) : null}
       {floating && !controls && extraControls ? (
         <div data-slot="agent-companion-controls">{extraControls}</div>

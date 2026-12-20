@@ -12,9 +12,8 @@ import {
   useTransform,
 } from "framer-motion";
 
-import { cn } from "@shared/theme/cn";
-
 import { motionDurations, motionEasings } from "../../motion/tokens";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { OrbitNode, orbitRadius } from "./OrbitNode";
 import { orbitRotation, scrollTargetForStep, stepIndexForProgress } from "./scroll-process-math";

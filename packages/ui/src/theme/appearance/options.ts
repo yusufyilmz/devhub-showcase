@@ -5,9 +5,8 @@ import {
   appearanceOptions,
   type EffectVariable,
   effectGroups,
-} from "@shared/config/theme";
-import { themePreferenceAliases } from "@shared/runtime/storage";
-
+} from "../model/appearance";
+import { themePreferenceAliases } from "../model/preferences";
 import { appearanceLabel } from "./styles";
 
 export type AppearancePreference = Exclude<AppearanceKey, "accent" | "mode">;

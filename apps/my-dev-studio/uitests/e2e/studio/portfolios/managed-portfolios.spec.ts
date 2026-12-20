@@ -133,10 +133,13 @@ test("an administrator creates, edits, publishes, hides and transfers an importe
 });
 
 test("admin appearance controls stay separate and compact", async ({ page, seedOwner }) => {
-  await seedOwner("manager");
+  const { username } = await seedOwner("manager");
   await page.goto("/studio/portfolios");
   const launcher = page.getByRole("button", { name: "Appearance controls" });
-  const profileMenu = page.getByRole("button", { exact: true, name: "Profile menu" });
+  const profileMenu = page.getByRole("button", {
+    exact: true,
+    name: `Profile menu, ${username?.slice(0, 2).toUpperCase() ?? "U"}`,
+  });
   const settings = page.getByRole("button", { exact: true, name: "Theme settings" });
   await launcher.click();
   await expect(settings).toBeVisible();
@@ -178,6 +181,9 @@ test("admin appearance controls stay separate and compact", async ({ page, seedO
     page.getByRole("heading", { exact: true, name: "Manage portfolios" }),
   ).toBeInViewport();
   await settings.click();
-  await page.getByRole("button", { name: "Reset appearance" }).click();
+  await page
+    .getByRole("button", { name: "Reset appearance" })
+    .filter({ hasText: "Reset appearance" })
+    .click();
   await page.keyboard.press("Escape");
 });

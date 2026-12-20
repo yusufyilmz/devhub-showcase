@@ -16,7 +16,7 @@ export async function ensureUserProfile(
   if (existing.data) return new SupabaseProfileRepository(client, existing.data.id);
   const id = crypto.randomUUID();
   const { error } = await client.from("portfolio_profiles").insert({
-    document: createEmptyProfile(user) as unknown as Json,
+    document: createEmptyProfile(user) as unknown as NonNullable<Json>,
     id,
     owner_id: user.id,
   });

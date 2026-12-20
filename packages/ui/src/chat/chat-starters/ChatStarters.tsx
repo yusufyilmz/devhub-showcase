@@ -2,10 +2,9 @@
 
 import { useId } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { effectCompositionNames } from "../../effects/surface/surface";
 import type { EffectComposition } from "../../effects/surface/types";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { ChatStarter, type ChatStarterIcon } from "../chat-starter";
 

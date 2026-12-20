@@ -7,6 +7,7 @@ import { SectionHeading } from "@shared/ui/section-heading";
 import { isWebLink } from "../../is-web-link";
 import { PreviewEmbed } from "../content/PreviewEmbed";
 import { SectionFrame } from "../frame/section-frame";
+import { loadingLabels } from "../map-labels";
 import type { SectionProps } from "../types";
 
 const locationLabels = {
@@ -64,8 +65,8 @@ function ContactLocation({
           <PreviewEmbed>
             <LocationMap
               className="[&>div:first-child]:h-[230px]"
-              language={language}
               latitude={latitude}
+              loadingLabel={loadingLabels[language ?? "en"]}
               loadLabel={labels.loadMap}
               longitude={longitude}
               title={place.value || place.title}

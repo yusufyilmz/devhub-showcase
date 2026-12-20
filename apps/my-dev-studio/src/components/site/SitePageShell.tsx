@@ -4,9 +4,10 @@ import { usePathname } from "next/navigation";
 import { type ComponentProps, useState } from "react";
 
 import { Navigator } from "@shared/ui/navigator";
-import { PageShell } from "@shared/ui/page-shell";
 
 import { getRouteAppearance } from "@/lib/site/site-paths";
+
+import { PageShell } from "./page-shell";
 
 type SitePageShellProps = ComponentProps<typeof PageShell> & { customDomain: boolean };
 const portfolioAnchor = (index: number) => `page-section-${index}`;

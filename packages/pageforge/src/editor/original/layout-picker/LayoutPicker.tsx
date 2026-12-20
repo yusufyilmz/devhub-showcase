@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 
-import { cn } from "@shared/theme/cn";
 import { type PageForgePage, pageForgeLayoutMoves, pageForgeLayouts } from "@shared/types";
 import { Button } from "@shared/ui/button";
+import { cn } from "@shared/ui/cn";
 import { LayoutPicker } from "@shared/ui/layout-picker";
 
 type Layout = PageForgePage["layout"];

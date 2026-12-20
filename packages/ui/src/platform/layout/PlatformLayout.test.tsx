@@ -2,19 +2,50 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { useThemeStore } from "@shared/runtime/user";
-
 import { PlatformLayout } from "./index";
 
 describe("PlatformLayout", () => {
-  afterEach(() => {
-    cleanup();
-    useThemeStore.setState({ activeMode: null });
+  afterEach(cleanup);
+
+  it("uses the host's navigation and footer destinations", () => {
+    render(
+      <PlatformLayout
+        action={{ href: "/tr/giris", signedIn: false }}
+        footerGroups={[{ links: [{ href: "/tr/terms", label: "Terms" }], title: "Policies" }]}
+        homeHref="/tr"
+        links={[{ href: "/tr/auctions", label: "Auctions" }]}
+      >
+        Market
+      </PlatformLayout>,
+    );
+    expect(screen.getByRole("link", { name: "Auctions" }).getAttribute("href")).toBe(
+      "/tr/auctions",
+    );
+    expect(screen.getByRole("link", { name: "Terms" }).getAttribute("href")).toBe("/tr/terms");
+    expect(
+      document.querySelector('a[href^="/studio"],a[href^="/auth"],a[href="/login"]'),
+    ).toBeNull();
   });
 
   it("keeps the home anchors, guest destinations and one skip target", () => {
     render(
-      <PlatformLayout contentId="home-content" createHref="/studio/sites/new" homePage>
+      <PlatformLayout
+        action={{ href: "/login", signedIn: false }}
+        contentId="home-content"
+        createHref="/studio/sites/new"
+        footerGroups={[
+          {
+            links: ["/auth/privacy", "/auth/terms", "/studio/billing"].map((href) => ({
+              href,
+              label: href,
+            })),
+            title: "Policies",
+          },
+        ]}
+        links={["examples", "start", "features", "themes", "section-library", "questions"].map(
+          (id) => ({ href: `#${id}`, label: id }),
+        )}
+      >
         Home
       </PlatformLayout>,
     );
@@ -36,7 +67,9 @@ describe("PlatformLayout", () => {
     for (const href of ["/studio/sites/new", "/auth/privacy", "/auth/terms", "/studio/billing"])
       expect(footer.querySelector(`a[href="${href}"]`)).toBeTruthy();
     fireEvent.click(within(footer).getByRole("button", { name: "Light" }));
-    expect(useThemeStore.getState().activeMode).toBe("light");
+    expect(within(footer).getByRole("button", { name: "Light" }).getAttribute("aria-pressed")).toBe(
+      "true",
+    );
   });
 
   it("links back to the localized home and respects signed-in destinations", () => {
@@ -44,12 +77,26 @@ describe("PlatformLayout", () => {
       <PlatformLayout
         accountMenu={<button type="button">Account</button>}
         action={{ href: "/avery/edit", signedIn: true }}
-        locale="tr"
+        footerGroups={[
+          {
+            links: [
+              { href: "/tr/privacy", label: "Gizlilik" },
+              { href: "/avery/edit", label: "Hesabım" },
+            ],
+            title: "Hesap",
+          },
+        ]}
+        homeHref="/tr"
+        labels={{ skip: "İçeriğe geç" }}
+        links={[{ href: "/tr#examples", label: "Örnekler" }]}
       >
         Legal
       </PlatformLayout>,
     );
     const header = screen.getByRole("banner");
+    expect(screen.getByRole("link", { name: "İçeriğe geç" })).toBeTruthy();
+    expect(within(header).getByRole("link", { name: "Örnekler" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Gizlilik" })).toBeTruthy();
     expect(header.querySelector('a[href="/tr#examples"]')).toBeTruthy();
     expect(header.querySelector('a[href="/avery/edit"]')).toBeTruthy();
     expect(screen.getByRole("button", { name: "Account" })).toBeTruthy();

@@ -1,56 +1,47 @@
-# Workflow: create or refine a skill
+# Create or refine a skill
 
-## 1. Define the contract
+## 1. Define the task
 
-Capture the requested outcome, expected user phrasing, input/output shape, failure cases, safety boundaries and what this skill will **not** do. Confirm that this is reusable work rather than a one-off task.
+Write down the outcome, the phrases a user would type, the expected output, the failure cases and what the skill will not do. When refining, read every file in the skill and list what is stale, repeated or missing before editing.
 
-Locate existing relevant skills by searching `.agents/skills` or running:
+## 2. Write trigger cases
+
+| Case | Example for a billing skill | Passing result |
+| --- | --- | --- |
+| Match | "the Stripe webhook runs twice, can you fix it" | The skill triggers and leads to the right files. |
+| Near miss | "write the pricing page copy" | The skill stays out of the way. |
+| Difficult | Existing files, a missing tool or incomplete evidence | Work is preserved and the gap is reported. |
+
+Use realistic wording. Cases that are obviously unrelated prove nothing. Add a security case when the skill touches auth, ownership or production.
+
+## 3. Write
+
+For a new skill, scaffold it, fill in `SKILL.md` first and delete the empty files you do not need:
 
 ```sh
-pnpm --silent lookup skills "specific topic" --limit 2
+pnpm skills scaffold short-skill-name --description "What it does. Use when ..."
 ```
 
-Read matching `SKILL.md` plus only the applicable references. Prefer updating one existing skill if its scope already covers the request; avoid duplicate triggers.
+Move detail into linked files only when it is not needed every time. Then reread the result as an agent with no context from this session.
 
-## 2. Establish behavior examples
-
-Write 2–4 test prompts:
-
-- A clear positive request that should use the new skill.
-- A neighboring but unrelated request that should not.
-- A conflict/error request (existing folder, unavailable tool, unsaved modifications).
-- When relevant, a security-sensitive example.
-
-For each, record the expected decision, artifact path and safe failure. If the runtime supports skill invocation testing, execute these prompts; otherwise mark them **reviewed only**.
-
-## 3. Scaffold
-
-From the verified checkout:
+## 4. Check
 
 ```sh
-pnpm cli:skills scaffold short-skill-name --description "Specific capability. Use when ..."
-```
-
-Keep the generated structure and fill the content. Delete empty redundant files rather than leaving scaffold placeholders in checked-in skills.
-
-## 4. Write and package
-
-Write `SKILL.md` first. Include exact actionable sequence, repo-specific commands, validation, and links to detailed references and workflows. Put huge examples outside the entry file. Add deterministic scripts only after deciding what repeated operation they replace.
-
-Read an example from another repo skill before selecting conventions. Keep relative Markdown links correct from each file's directory.
-
-## 5. Test and refine
-
-Run:
-
-```sh
-pnpm cli:skills validate
+pnpm check:skills
 pnpm check:docs
-pnpm cli:skills symlink --dry-run
+pnpm check:links
+pnpm audit:skills
+pnpm skills symlink --dry-run
 ```
 
-Run relevant script tests if scripts exist. Review generated skill behavior against all prompts. Does the agent choose the right scope, obey security boundaries, avoid extra work, and produce a verifiable result? Rewrite the trigger or instructions if not.
+`audit:skills` compares sizes and suggests overlaps. Read both passages before merging them, since some repetition is deliberate routing. Preview frontmatter formatting with `pnpm fix:skills --dry-run`.
 
-## 6. Handoff
+## 5. Test the behavior
 
-Provide a concise file inventory, example invocation, checks actually run, and any runtime limitation. Preserve unrelated files and obtain approval for PR merge or deployment when needed.
+If the runtime can run the skill and you are allowed to start agents, run each case with and without it and compare the results. Otherwise read the cases against the text and label them **reviewed only**.
+
+Judge the output: did it use real paths and commands, stay in scope, avoid extra work and report what it could not verify? If not, change the trigger or instructions and repeat.
+
+## 6. Report
+
+Name the files changed, checks run, trigger cases executed or reviewed, and remaining limits.

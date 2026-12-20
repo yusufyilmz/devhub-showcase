@@ -1,8 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Avatar } from "../../feedback/avatar";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type CardContentLayout = "overlay" | "split" | "stacked";

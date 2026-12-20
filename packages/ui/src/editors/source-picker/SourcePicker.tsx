@@ -4,11 +4,10 @@ import { type ReactNode, useId } from "react";
 
 import { FileText } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Checkbox } from "../../forms/checkbox";
 import { Input } from "../../forms/input";
 import { Label } from "../../forms/label";
+import { cn } from "../../styles/cn";
 
 export type SourcePickerOption<Id extends string = string> = {
   id: Id;

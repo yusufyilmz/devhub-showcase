@@ -12,9 +12,9 @@ Use this guide to check how CI selects a production release and to find the work
 | `packages/**`, `tools/**`, workspace build configuration and GitHub workflows/actions | Selected |
 | Changes limited to Storybook or documentation | Skipped |
 
-The [change selector](../tools/cli/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
+The [change selector](../tools/dev-tools/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
 
-**Verify** requires the unit, workspace build and Storybook build jobs. Code quality and Studio Playwright report separately. Draft PRs run code quality and unit checks before the full gate starts on ready-for-review.
+**Verify** requires unit tests and a successful `pnpm build:verify` run covering production and Storybook. Code quality, secret scanning and the [advisory PR report](../.github/workflows/pr-health.yml) report separately. Draft PRs run lint, typechecks and unit tests until marked ready for review.
 
 ## Existing deployment target and configuration
 
@@ -33,7 +33,7 @@ Check the selected app and Verify result for the release commit before changing 
 ## Free-only controls and their limits
 
 - Every job requires a public repository and uses only standard `ubuntu-latest`. Jobs skip if the repository becomes private. Tests check this policy across all workflow files, including new jobs.
-- No workflow uploads Actions artifacts. Browser diagnostics remain in logs, and local Playwright reports remain available when tests run locally. The standalone browser workflow is manual-only; ready-for-review PR and main CI run the non-blocking Studio browser suite.
+- Only the [Studio browser workflow](../.github/workflows/e2e.yml) uploads Actions artifacts, and it currently runs by manual dispatch only. CI has it switched off with `if: false` on the `browser-studio` job.
 - The repository cache ceiling is **10 GB**, GitHub's included per-repository allowance. Verification jobs cache pnpm dependencies, the build job saves a Next.js incremental cache, and browser jobs only restore that cache; deployment jobs do not create additional caches. Do not raise the ceiling for this zero-spend policy.
 - Actions are pinned to full commit IDs, Vercel CLI to a reviewed exact version, jobs have timeouts and PR verification cancels obsolete PR runs.
 - A repository workflow cannot promise future pricing or enforce account-wide billing. For a hard stop, open [GitHub Budgets and alerts](https://github.com/settings/billing/budgets), choose Actions, set the budget to **$0** and enable **Stop usage when budget limit is reached**, where available. Verify the scope covers this repository/account. This personal-account setting is not exposed by the connected APIs and must be confirmed in GitHub's UI. No paid plan has been enabled by this work.
@@ -52,9 +52,9 @@ Run `pnpm check` and `pnpm test` for workspace verification. Use actionlint for 
 Local selection previews do not deploy anything:
 
 ```sh
-node tools/cli/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
-node tools/cli/ci/changes.ts --paths packages/ui/src/example.tsx
-node tools/cli/ci/changes.ts --paths docs/example.md
+node tools/dev-tools/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
+node tools/dev-tools/ci/changes.ts --paths packages/ui/src/example.tsx
+node tools/dev-tools/ci/changes.ts --paths docs/example.md
 ```
 
 See the [manual acceptance guide](testing/manual-testing.md#deployments) for links, expected results and the distinction between local tests, configuration changes and a real post-merge production deployment.

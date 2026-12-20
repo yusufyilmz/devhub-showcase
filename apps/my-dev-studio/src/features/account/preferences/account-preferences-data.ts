@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { isAppearanceKey, isAppearanceValue } from "@shared/config/theme";
 import { isLocale } from "@shared/i18n";
 import { readAccountPreferenceRows } from "@shared/lib/services/account-preferences";
+import { isAppearanceKey, isAppearanceValue } from "@shared/ui/theme/appearance";
 
 export type AccountPreferencesData = { accountId: string; preferences: Record<string, unknown> };
 

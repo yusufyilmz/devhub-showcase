@@ -1,4 +1,3 @@
-export { LibraryPicker } from "./LibraryPicker";
 export { LiveSectionPreview, type LiveSectionPreviewProps } from "./LiveSectionPreview";
 export { sectionExamples } from "./preview-examples";
 export { SectionCatalog } from "./SectionCatalog";

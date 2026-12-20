@@ -2,10 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("visitors reach login and cannot open an editor", async ({ page }) => {
   await page.goto("/");
-  await page
-    .getByRole("link", { name: /^Create a page/ })
-    .first()
-    .click();
+  await page.locator(".home-hero").getByRole("link", { name: "Create your website" }).click();
   await expect(page).toHaveURL("/login?next=%2Fstudio%2Fsites%2Fnew");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Welcome to your");
   await expect(page.getByLabel("Email", { exact: true })).toBeVisible();
@@ -13,6 +10,26 @@ test("visitors reach login and cannot open an editor", async ({ page }) => {
   await page.goto("/yusufyilmz/edit");
   await expect(page).toHaveURL("/login");
   await expect(page.getByLabel("Password", { exact: true })).toBeVisible();
+});
+
+test.describe("Turkish login", () => {
+  test.use({ locale: "tr-TR" });
+
+  test("the app supplies translated labels and callback errors", async ({ page }) => {
+    await page.goto("/login?error=failed");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Portfolyo stüdyona");
+    await expect(page.getByLabel("E-posta", { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("alert")).toContainText(
+      "Google ile giriş tamamlanamadı",
+    );
+    await page.getByRole("button", { name: "Şifreyi göster" }).click();
+    await expect(page.getByLabel("Şifre", { exact: true })).toHaveAttribute("type", "text");
+    await expect(page.getByRole("link", { name: "Gizlilik Politikası" })).toHaveAttribute(
+      "href",
+      "/auth/privacy",
+    );
+    await expect(page.getByRole("button", { name: "Stüdyoyu aç →" })).toBeVisible();
+  });
 });
 
 test("the desktop login illustration animates on load and respects reduced motion", async ({

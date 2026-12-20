@@ -2,6 +2,8 @@
 
 The [Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041) is the scope for these checks. Use [the extractor](figma-design-library.mjs) to read the current masters before editing a category. It outputs JavaScript for the connected Figma Plugin API. Node alone has no access to the open file.
 
+For a read-only duplicate review, run `node packages/ui/tools/audit-duplicate-components.cjs` to print the [audit script](audit-duplicate-components.cjs) for the connected Figma file. Compare the returned candidates with their actual roles and consumers using the [Figma workflow](../../../.agents/skills/design-director/workflows/figma.md) before proposing a merge.
+
 ## Run a category check
 
 From the repository root, choose the output you need.
@@ -19,7 +21,7 @@ node packages/ui/tools/figma-design-library.mjs "Display & Media" 950:18612 950:
 
 1. Pass the emitted script to Figma's `use_figma` on file `KAr3jKpPrQdfRX4tJ2lR1O`. The default and current migration scope is page `1174:1041`. The optional `--page` flag takes a stable page ID. A missing target fails explicitly. Omit the category to inventory all masters, including icons. Run `--full` by category because a single detailed request for the entire page can time out. For large batches, filter the result inside the script before returning it to the client. A full page of raw layer data can exceed response limits. Narrow the category to a family or variant for unfiltered details.
 2. Use `get_interaction_context` in detail mode for the corresponding board and any linked reference. Check the truncation flag. Inspect destination masters for actual changes to scale, position, color and effects. The starting frame alone can omit every hover style.
-3. Match tokens and layout to existing UI v2 primitives. Compare the browser's computed values against each relevant layer in the matching mode. Verify focus, hover, press, disabled, loading and reduced motion where applicable. Keep user events, consent and keyboard behavior intact.
+3. Match tokens and layout to existing ui primitives. Compare the browser's computed values against each relevant layer in the matching mode. Verify focus, hover, press, disabled, loading and reduced motion where applicable. Keep user events, consent and keyboard behavior intact.
 4. Keep focused stories and add one `AllVariants` export per component story group. Run the relevant Storybook interaction tests and verify the resulting index.
 
 ## Look up one variable or frame
@@ -40,7 +42,7 @@ For aliases, use `v.resolveForConsumer(node)` on the actual consuming layer in t
 
 ## Handoff and comparison
 
-Run the following checks before the code handoff in the [design workflow](../../../.agents/skills/mydevstudio-design-director/workflows/ten-step-figma-workflow.md). Use the [migration register](../../../docs/designs/ui-migration-register.csv) for identity and status.
+Run the following checks before the code handoff in the [design-to-code parity workflow](../../../.agents/skills/design-director/references/parity.md). Use the [migration register](../docs/figma/ui-migration-register.csv) for identity and status.
 
 ```sh
 node --test packages/ui/tools/figma-design-library.test.mjs
@@ -71,7 +73,7 @@ Keep only tested values in the [comparison script](compare-design-library.mjs). 
 
 ## Refresh the effects audit for this page
 
-Run `pnpm check:ui-effects --figma-script --design-library` and pass the emitted JavaScript to `use_figma`. The page filter intersects mapped node IDs with component sets and masters on `1174:1041`. The result includes every scoped target, even one without effects. For those IDs only, replace the entries in the [effects snapshot](../../../tools/cli/checks/ui-effects/figma-snapshot.json) with returned flags, removing a stale entry if a target is present without flags. Preserve other pages and the original baseline date. Update `designLibraryReadOn`. Stop on missing nodes or truncated output and narrow the read before changing the snapshot.
+Run `pnpm check:ui-effects --figma-script --design-library` and pass the emitted JavaScript to `use_figma`. The page filter intersects mapped node IDs with component sets and masters on `1174:1041`. The result includes every scoped target, even one without effects. For those IDs only, replace the entries in the [effects snapshot](../../../tools/configs/ui-effects/figma-snapshot.json) with returned flags, removing a stale entry if a target is present without flags. Preserve other pages and the original baseline date. Update `designLibraryReadOn`. Stop on missing nodes or truncated output and narrow the read before changing the snapshot.
 
 The December 12 read returned 156 targets, 95 with flags. The repeated scoped export matched all 156. Run `pnpm check:ui-effects` to see the repository-wide findings. It uses class-name matching and can flag nested artwork, wrapper components or delegated styles. Verify the actual layer and its owner before changing any style or exception.
 

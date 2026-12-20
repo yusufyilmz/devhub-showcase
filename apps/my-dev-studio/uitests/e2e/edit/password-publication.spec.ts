@@ -54,9 +54,7 @@ test("protected publication gates pages, CV and generated assets and revokes old
     expect(await anonymous.json()).toBeNull();
     await tab.getByLabel("Portfolio password").fill("wrong-password");
     await tab.getByRole("button", { name: "Unlock portfolio" }).click();
-    await expect(tab.locator(".portfolio-password-gate").getByRole("alert")).toContainText(
-      "Could not unlock",
-    );
+    await expect(tab.getByRole("main").getByRole("alert")).toContainText("Could not unlock");
     await tab.getByLabel("Portfolio password").fill("fictional-portfolio-password");
     await tab.getByRole("button", { name: "Unlock portfolio" }).click();
     await expect(tab).toHaveURL(`http://localhost:3100/${username}`);

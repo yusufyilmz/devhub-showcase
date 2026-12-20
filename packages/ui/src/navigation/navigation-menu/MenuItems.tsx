@@ -1,8 +1,7 @@
 import type { ComponentProps, ElementType, ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
+import { cn } from "../../styles/cn";
 
 export type MenuItemsItem = {
   label: string;

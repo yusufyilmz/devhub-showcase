@@ -18,7 +18,7 @@ const meta = {
     };
   },
   component: CalendarWorkspace,
-  title: "Studio/Calendar/Workspace",
+  title: "App/Calendar/Calendar Workspace",
 } satisfies Meta<typeof CalendarWorkspace>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -13,15 +13,14 @@ on:
       application:
         description: Application to deploy after verification
         type: choice
-        options: [ all, studio, fitness ]
+        options: [ all, studio ]
         default: all
 
 permissions:
   contents: read
 
 # Pull requests and manual runs replace an older run of the same ref.
-# Pushes to main keep a unique group so a later push cannot cancel a release
-# that may only affect the other app.
+# Keep main releases independent so a later docs-only push cannot cancel a deployment.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name == 'push' && github.run_id || github.ref }}
   cancel-in-progress: ${{ github.event_name != 'push' }}
@@ -38,7 +37,6 @@ jobs:
 
     outputs:
       studio: ${{ steps.apps.outputs.studio }}
-      fitness: ${{ steps.apps.outputs.fitness }}
 
     steps:
       - name: Checkout
@@ -55,7 +53,7 @@ jobs:
 
       - name: Detect changed applications
         id: apps
-        run: node tools/cli/ci/changes.ts
+        run: node tools/dev-tools/ci/changes.ts
 
   # ----------------------------------------
   # Code quality, security and build
@@ -94,9 +92,26 @@ jobs:
       - name: Code quality
         if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
         run: pnpm check:ci
-      - name: Full lint diagnostics on failure
-        if: ${{ failure() && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
-        run: pnpm exec biome check . --diagnostic-level=error --max-diagnostics=none
+
+  secrets:
+    name: Secret Scan
+    if: ${{ github.event.repository.private == false && (github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout with history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan secrets
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
 
   unit:
     if: ${{ github.event.repository.private == false }}
@@ -128,7 +143,7 @@ jobs:
 
   build:
     if: ${{ github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
-    name: Production monorepo build
+    name: Production and Storybook builds
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -159,36 +174,8 @@ jobs:
           key: ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}-${{ github.job }}
           restore-keys: |
             ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-
-      - name: Build monorepo
-        run: pnpm build
-
-  storybook:
-    if: ${{ github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
-    name: Build Storybook
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      NEXT_TELEMETRY_DISABLED: "1"
-      TURBO_TELEMETRY_DISABLED: "1"
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: 12.26.0
-          cache: false
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Build Storybook
-        run: pnpm build:storybook
+      - name: Build production and Storybook
+        run: pnpm build:verify
 
   browser-studio:
     # Switched off for now. Restore the condition to run Studio browser and visual tests:
@@ -208,7 +195,7 @@ jobs:
   verify:
     name: Verify
     # Code quality reports separately so it cannot block deployment.
-    needs: [ unit, build, storybook ]
+    needs: [ unit, build ]
     if: ${{ !cancelled() && github.event.repository.private == false && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -217,11 +204,9 @@ jobs:
         env:
           UNIT_RESULT: ${{ needs.unit.result }}
           BUILD_RESULT: ${{ needs.build.result }}
-          STORYBOOK_RESULT: ${{ needs.storybook.result }}
         run: |
           test "$UNIT_RESULT" = success
           test "$BUILD_RESULT" = success
-          test "$STORYBOOK_RESULT" = success
 
   deploy-studio:
     name: Deploy Studio

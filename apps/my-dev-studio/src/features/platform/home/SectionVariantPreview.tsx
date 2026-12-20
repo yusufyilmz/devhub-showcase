@@ -12,8 +12,9 @@ import {
   type CustomSection,
   getSectionRenderers,
 } from "@shared/types";
-import { SharedPreviewThemeFrame } from "@shared/ui/home-section";
 import { ToggleGroup, ToggleGroupItem } from "@shared/ui/toggle-group";
+
+import { SharedPreviewThemeFrame } from "./sections/PreviewTheme";
 
 function rendererLabel(id: string) {
   const words = id.replaceAll("-", " ");

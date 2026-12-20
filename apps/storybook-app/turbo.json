@@ -26,8 +26,7 @@
         "$TURBO_ROOT$/apps/my-dev-studio/src/**",
         "$TURBO_ROOT$/packages/*/package.json",
         "$TURBO_ROOT$/packages/*/src/**",
-        "$TURBO_ROOT$/tools/test/fixtures/**",
-        "$TURBO_ROOT$/tools/test-fixtures/*.ts"
+        "$TURBO_ROOT$/tools/test/fixtures/**"
       ]
     }
   }

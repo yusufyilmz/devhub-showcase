@@ -10,7 +10,7 @@ const meta = {
   component: HomePage,
   decorators: [(Story) => <Story />],
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "Apps/My Dev Studio/Views/Home/Home Page",
+  title: "App/Platform/Home/Home Page",
 } satisfies Meta<typeof HomePage>;
 
 export default meta;

@@ -4,11 +4,10 @@ import { type ReactNode, useId, useRef, useState } from "react";
 
 import { ArrowRightLeft, Check, X } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Textarea } from "../../forms/textarea";
 import { MenuItem } from "../../overlays/menu-item";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import type { BoardCardProps } from "./BoardCard";
 import type { BoardColumnProps } from "./BoardColumn";

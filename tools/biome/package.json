@@ -8,5 +8,8 @@
     "./ui.json": "./biome.ui.json",
     "./nextjs.json": "./biome.nextjs.json",
     "./no-self-import.template.json": "./no-self-import.template.json"
+  },
+  "scripts": {
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\""
   }
 }

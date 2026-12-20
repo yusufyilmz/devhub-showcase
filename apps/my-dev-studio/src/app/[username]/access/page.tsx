@@ -17,8 +17,8 @@ export default async function AccessPage({ params }: { params: Promise<{ usernam
   if (!(await readPortfolioAccessStatus(username))) notFound();
   return (
     <PortfolioPasswordGate
+      successPath={`/${encodeURIComponent(username)}`}
       unlock={unlockPortfolioAction.bind(null, username)}
-      username={username}
     />
   );
 }

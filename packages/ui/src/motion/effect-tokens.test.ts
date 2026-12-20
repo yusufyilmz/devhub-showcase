@@ -3,9 +3,9 @@ import { dirname, resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { effectGroups, effectOptions } from "@shared/config/theme";
+import { effectGroups, effectOptions } from "../theme/model/appearance";
 
-const file = resolve(import.meta.dirname, "../../../theme/src/tokens/effects/index.css");
+const file = resolve(import.meta.dirname, "../styles/tokens/effects/index.css");
 
 function levels(css: string) {
   const blocks = new Map<string, Map<string, string>>();
@@ -82,7 +82,7 @@ describe("shared effect tokens", async () => {
     const names = effectGroups.flatMap(([, keys]) => keys);
     expect([...names].sort()).toEqual(Object.keys(effectOptions).sort());
     const motion = await readFile(
-      resolve(import.meta.dirname, "../../../theme/src/tokens/motion.css"),
+      resolve(import.meta.dirname, "../styles/tokens/motion.css"),
       "utf8",
     );
     const combined = effects + motion;

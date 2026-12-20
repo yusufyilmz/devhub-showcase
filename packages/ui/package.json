@@ -5,6 +5,7 @@
   "sideEffects": [
     "**/*.css"
   ],
+  "type": "module",
   "exports": {
     "./seo": "./src/utils/seo/index.ts",
     "./seo/image": "./src/utils/seo/share-image.tsx",
@@ -38,6 +39,10 @@
     "./board-card-comments": "./src/planning/board/index.ts",
     "./board-column": "./src/planning/board/index.ts",
     "./brand": "./src/navigation/brand/index.ts",
+    "./browser-base.css": {
+      "types": "./src/styles/foundation.css.d.ts",
+      "default": "./src/styles/foundation/browser-base.css"
+    },
     "./button": "./src/actions/button/index.ts",
     "./calendar": "./src/forms/calendar/index.ts",
     "./card": "./src/cards/card/index.ts",
@@ -61,12 +66,17 @@
     "./chat-window": "./src/chat/chat-window/index.ts",
     "./checkbox": "./src/forms/checkbox/index.ts",
     "./chip": "./src/feedback/chip/index.ts",
+    "./cn": "./src/styles/cn.ts",
     "./code": "./src/displays/code/index.ts",
     "./code-block": "./src/displays/code/CodeBlock.tsx",
     "./collapsible": "./src/collections/disclosure-item/Collapsible.tsx",
     "./collection-grid": "./src/sections/collection-grid/index.ts",
     "./color-picker": "./src/theme/color-picker/index.ts",
     "./command": "./src/overlays/command/index.ts",
+    "./document.css": {
+      "types": "./src/styles/foundation.css.d.ts",
+      "default": "./src/styles/foundation/document.css"
+    },
     "./not-found": "./src/feedback/not-found/index.ts",
     "./not-found-page": "./src/layout/page-variants/NotFoundPage.tsx",
     "./error-page": "./src/layout/page-variants/ErrorPage.tsx",
@@ -91,6 +101,7 @@
     "./empty-state": "./src/feedback/empty-state/index.ts",
     "./event-calendar": "./src/planning/event-calendar/index.ts",
     "./eyebrow": "./src/typography/eyebrow/index.ts",
+    "./faq-list": "./src/collections/faq-list/index.ts",
     "./feature-guide": "./src/chat/feature-guide/index.ts",
     "./file-upload": "./src/forms/file-upload/index.ts",
     "./flex": "./src/layout/flex/index.ts",
@@ -103,7 +114,6 @@
     },
     "./gallery": "./src/collections/gallery/index.ts",
     "./header": "./src/layout/header/index.ts",
-    "./home-section": "./src/platform/home-section/index.ts",
     "./hover-card": "./src/overlays/hover-card/index.ts",
     "./hover-overlay-card": "./src/cards/hover-overlay-card/index.ts",
     "./icons": "./src/icons/index.ts",
@@ -116,6 +126,7 @@
     "./label": "./src/forms/label/index.ts",
     "./language-selector": "./src/navigation/language-selector/index.ts",
     "./layout-picker": "./src/editors/layout-picker/index.ts",
+    "./library-picker": "./src/editors/library-picker/index.ts",
     "./lightbox": "./src/displays/lightbox/index.ts",
     "./link": "./src/navigation/link/index.ts",
     "./list": "./src/collections/list/index.ts",
@@ -145,18 +156,30 @@
     "./notifications": "./src/socials/notifications/index.ts",
     "./option-selector": "./src/forms/option-selector/index.ts",
     "./page-heading": "./src/typography/page-heading/index.ts",
-    "./page-shell": "./src/layout/page-shell/index.ts",
     "./pagination": "./src/navigation/pagination/index.ts",
     "./palette-picker": "./src/theme/palette-picker/index.ts",
     "./paper": "./src/layout/paper/index.ts",
     "./platform-layout": "./src/platform/layout/index.ts",
+    "./platform-rgb.css": {
+      "types": "./src/styles/foundation.css.d.ts",
+      "default": "./src/styles/foundation/platform-rgb.css"
+    },
+    "./platform.css": {
+      "types": "./src/styles/foundation.css.d.ts",
+      "default": "./src/styles/tokens/color/platform.css"
+    },
     "./popover": "./src/overlays/popover/index.ts",
+    "./portfolio.css": {
+      "types": "./src/styles/foundation.css.d.ts",
+      "default": "./src/styles/tokens/color/portfolio.css"
+    },
     "./preview-frame": "./src/editors/preview-frame/index.ts",
     "./preview-toolbar": "./src/layout/preview-toolbar/index.ts",
     "./portfolio-password-gate": "./src/forms/portfolio-password-gate/index.ts",
     "./profile-menu": "./src/navigation/profile-menu/index.ts",
     "./profile-menu-backdrop": "./src/navigation/profile-menu/ProfileMenuBackdrop.tsx",
     "./progress": "./src/feedback/progress/index.ts",
+    "./public-page-unavailable": "./src/layout/page-variants/PublicPageUnavailable.tsx",
     "./quick-link-item": "./src/navigation/quick-links/QuickLinkItem.tsx",
     "./quick-links": "./src/navigation/quick-links/index.ts",
     "./radio-button": "./src/forms/radio-group/RadioButton.tsx",
@@ -171,8 +194,6 @@
     "./scheduling-event": "./src/planning/event-calendar/index.ts",
     "./scheduling-time-window": "./src/planning/availability-schedule/index.ts",
     "./scroll-area": "./src/layout/scroll-area/index.ts",
-    "./review-section": "./src/sections/review-section/index.ts",
-    "./review-button": "./src/sections/review-section/index.ts",
     "./scroll-button": "./src/effects/scroll-button/index.ts",
     "./scroll-process": "./src/effects/scroll-process/index.ts",
     "./scroll-progress": "./src/effects/scroll-progress/index.ts",
@@ -214,7 +235,9 @@
     "./team-switcher": "./src/navigation/sidebar/TeamSwitcher.tsx",
     "./text-field": "./src/forms/text-field/index.ts",
     "./textarea": "./src/forms/textarea/index.ts",
+    "./theme/appearance": "./src/theme/model/appearance.ts",
     "./theme/context": "./src/navigation/theme-toggle/theme-context.ts",
+    "./theme-choices": "./src/theme/theme-choices/index.ts",
     "./theme-customizer": "./src/theme/theme-customizer/index.ts",
     "./theme-mode-switch": "./src/navigation/theme-mode-switch/index.ts",
     "./theme-picker": "./src/theme/theme-picker/index.ts",
@@ -225,6 +248,10 @@
     "./toast": "./src/feedback/toast/index.ts",
     "./toggle": "./src/actions/toggle/index.ts",
     "./toggle-group": "./src/actions/toggle-group/index.ts",
+    "./tokens.css": {
+      "types": "./src/styles/foundation.css.d.ts",
+      "default": "./src/styles/tokens/index.css"
+    },
     "./toolbar": "./src/actions/toolbar/index.ts",
     "./tooltip": "./src/overlays/tooltip/index.ts",
     "./training-week-day": "./src/planning/week-selector/day.ts",
@@ -236,9 +263,21 @@
     "./video-player": "./src/displays/video-player/index.ts",
     "./week-selector": "./src/planning/week-selector/index.ts",
     "./wizard-stepper": "./src/navigation/wizard-stepper/index.ts",
-    "./wordmark": "./src/navigation/brand/Wordmark.tsx"
+    "./wordmark": "./src/navigation/brand/Wordmark.tsx",
+    "./mouse-circle": "./src/effects/mouse-circle/index.ts",
+    "./choice-tiles": "./src/editors/ChoiceTiles.tsx"
   },
+  "files": [
+    "docs/styling.md",
+    "src",
+    "!src/**/*.test.*",
+    "!src/**/*.stories.*",
+    "!src/**/*.figma.*",
+    "!src/story-helpers",
+    "!src/**/*.md"
+  ],
   "scripts": {
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
     "generate:portfolio-tokens": "node scripts/generate-portfolio-tokens.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
@@ -246,41 +285,44 @@
   "dependencies": {
     "@radix-ui/react-dialog": "catalog:",
     "@radix-ui/react-hover-card": "catalog:",
-    "@shared/config": "workspace:*",
-    "@shared/i18n": "workspace:*",
-    "@shared/runtime": "workspace:*",
-    "@shared/theme": "workspace:*",
-    "@shared/types": "workspace:*",
-    "@shared/utils": "workspace:*",
     "@tanstack/react-table": "catalog:",
-    "@testing-library/dom": "catalog:",
     "class-variance-authority": "catalog:",
     "cmdk": "catalog:",
+    "cn": "catalog:",
     "embla-carousel-react": "catalog:",
     "framer-motion": "catalog:",
     "input-otp": "catalog:",
     "lucide-react": "catalog:",
-    "next": "catalog:",
     "radix-ui": "catalog:",
-    "react": "catalog:",
     "react-day-picker": "catalog:",
-    "react-dom": "catalog:",
     "react-hook-form": "catalog:",
     "react-resizable-panels": "catalog:",
+    "shadcn": "catalog:",
+    "tailwindcss": "catalog:",
+    "tw-animate-css": "catalog:",
     "vaul": "catalog:"
   },
   "devDependencies": {
     "@playwright/test": "catalog:",
-    "@shared/typescript-config": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/node": "catalog:",
+    "@testing-library/dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@types/jsdom": "catalog:",
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "jsdom": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "next": "catalog:uiPeers",
+    "react": "catalog:uiPeers",
+    "react-dom": "catalog:uiPeers"
   }
 }

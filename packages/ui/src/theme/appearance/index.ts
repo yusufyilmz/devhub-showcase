@@ -9,8 +9,8 @@ export {
   effectGroups,
   effectIntensities,
   effectOptions,
-} from "@shared/config/theme";
-
+} from "../model/appearance";
 export { AppearanceDialog, type AppearanceDialogProps } from "./AppearanceDialog";
 export * from "./AppearanceOptions";
+export { CompanionSettings, type CompanionSettingsLabels } from "./CompanionSettings";
 export * from "./options";

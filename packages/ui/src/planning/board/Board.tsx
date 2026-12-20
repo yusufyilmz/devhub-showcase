@@ -1,9 +1,8 @@
 import { type ReactNode, useId } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Separator } from "../../layout/separator";
 import { SectionHeading, type SectionHeadingProps } from "../../sections/section-heading";
+import { cn } from "../../styles/cn";
 
 export type BoardProps = {
   /** Ordered BoardColumn elements. The host owns drag, selection and persistence. */

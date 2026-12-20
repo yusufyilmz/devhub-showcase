@@ -1,5 +1,7 @@
 # Biome helpers
 
+Read this when configuring the rule that prevents a package from importing itself.
+
 ## Package self-import rule
 
 Each workspace package under `packages/*` has a nested `biome.json` that extends the repo root (`"extends": "//"`) and configures `style/noRestrictedImports` so source files cannot import the package’s own published alias (for example `@shared/ui/**` inside `packages/ui`).

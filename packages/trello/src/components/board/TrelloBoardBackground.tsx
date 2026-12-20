@@ -2,7 +2,7 @@
 
 import type { CSSProperties, FC, ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "@shared/ui/cn";
 
 import type { TrelloBoard } from "../../types";
 // ✅ PURE UI COMPONENTS - Framework agnostic!

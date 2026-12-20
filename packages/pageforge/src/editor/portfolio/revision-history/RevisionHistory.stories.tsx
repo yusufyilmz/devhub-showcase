@@ -7,7 +7,7 @@ import { RevisionHistory } from "./RevisionHistory";
 
 const meta = {
   component: RevisionHistory,
-  title: "PageForge/Portfolio/Revision History/Editor",
+  title: "PageForge/Portfolio/Revision History",
 } satisfies Meta<typeof RevisionHistory>;
 export default meta;
 export const Default: StoryObj<typeof meta> = {

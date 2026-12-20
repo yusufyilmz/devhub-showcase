@@ -2,9 +2,8 @@
 
 import { type CSSProperties, createContext, useContext } from "react";
 
-import { effectOptions, isAppearanceValue } from "@shared/config/theme";
-import { getPortfolioThemeVariables } from "@shared/types";
-
+import { effectOptions, isAppearanceValue } from "../model/appearance";
+import { getPortfolioThemeVariables } from "../model/portfolio-themes";
 import type { ThemeScopeValue } from "./types";
 
 export const ThemeScopeContext = createContext<ThemeScopeValue | null>(null);
@@ -44,7 +43,7 @@ export function themeScopeAttributes({ mode, theme, brand, appearance }: ThemeSc
     if (value) attributes[`data-${key === "container" ? "container-size" : key}`] = value;
   }
   const scale = Number(appearance.scale);
-  if (Number.isFinite(scale)) style["--text-scale"] = String(scale / 100);
+  if (Number.isFinite(scale)) style["--scale-factor"] = String(scale / 100);
   return { ...attributes, ...(Object.keys(style).length && { style: style as CSSProperties }) };
 }
 

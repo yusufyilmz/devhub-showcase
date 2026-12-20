@@ -149,7 +149,7 @@ const CvImportEditor = dynamic(
   { loading: () => null },
 );
 const CvSettingsEditor = dynamic(
-  () => import("@shared/ui/studio").then((module) => module.CvSettingsEditor),
+  () => import("@shared/pageforge/portfolio/cv-settings").then((module) => module.CvSettingsEditor),
   { loading: () => null },
 );
 const PrivateCvVersions = dynamic(
@@ -183,7 +183,8 @@ const LanguageSettingsEditor = dynamic(
   { loading: () => null },
 );
 const LayoutEditor = dynamic(
-  () => import("@shared/ui/studio").then((module) => module.LayoutEditor),
+  () =>
+    import("@shared/pageforge/portfolio/templates").then((module) => module.PortfolioLayoutEditor),
   { loading: () => null },
 );
 

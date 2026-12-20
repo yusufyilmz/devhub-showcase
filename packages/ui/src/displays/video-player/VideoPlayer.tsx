@@ -1,7 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Media } from "../media/Media";
 import { isNativeVideo } from "../media/sources";
 

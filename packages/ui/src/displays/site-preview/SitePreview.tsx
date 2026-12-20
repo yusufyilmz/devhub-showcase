@@ -2,9 +2,8 @@
 
 import { useRef } from "react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../navigation/tabs";
+import { cn } from "../../styles/cn";
 import type { SitePreviewProps, SitePreviewView } from "./types";
 
 const views = [

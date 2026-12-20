@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 
 import { LayoutTemplate } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type SelectionActionBarProps = {

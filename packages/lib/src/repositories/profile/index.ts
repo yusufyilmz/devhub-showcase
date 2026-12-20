@@ -53,7 +53,7 @@ export class SupabaseProfileRepository implements ProfileRepository {
     const { data, error } = await this.client
       .from("portfolio_profiles")
       .update({
-        document: profile as unknown as Json,
+        document: profile as unknown as NonNullable<Json>,
         ...(username === undefined ? {} : { username }),
         revision: revision + 1,
         updated_at: new Date().toISOString(),

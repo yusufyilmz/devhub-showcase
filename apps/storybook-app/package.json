@@ -8,6 +8,7 @@
     "build-storybook": "storybook build",
     "build-storybook:ui": "STORYBOOK_SCOPE=ui storybook build",
     "chromatic": "chromatic",
+    "depcheck": "dev-tools check-depcheck --workspace \"$PWD\"",
     "dev": "vite",
     "format": "biome format --write .",
     "format:check": "biome format .",
@@ -23,10 +24,8 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@shared/config": "workspace:*",
     "@shared/pageforge": "workspace:*",
     "@shared/runtime": "workspace:*",
-    "@shared/theme": "workspace:*",
     "@shared/types": "workspace:*",
     "@shared/ui": "workspace:*",
     "react": "catalog:",

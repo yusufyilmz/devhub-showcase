@@ -2,10 +2,9 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { Plus } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Card } from "../../cards/card";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { PlanningEmpty } from "../PlanningEmpty";
 import { AgendaEntry, type AgendaEntryState } from "./AgendaEntry";

@@ -4,7 +4,10 @@ import { cn } from "cn";
 
 import { applyPortfolioTemplate, portfolioTemplates } from "@shared/config";
 import { Button } from "@shared/ui/button";
+import { Card } from "@shared/ui/card";
+import { Typography } from "@shared/ui/typography";
 
+import { LayoutEditor } from "./layout-editor";
 import type { TemplatePickerProps } from "./types";
 
 const schematicLayout: Record<string, string> = {
@@ -18,19 +21,21 @@ const schematicLayout: Record<string, string> = {
 
 export function TemplatePicker({ profile, onChange }: TemplatePickerProps) {
   return (
-    <section aria-label="Curated profession templates">
-      <h2>Start with a composition</h2>
-      <p>
+    <section aria-label="Curated profession templates" className="grid min-w-0 gap-s">
+      <Typography as="h2" variant="h6">
+        Start with a composition
+      </Typography>
+      <Typography as="p" className="text-muted-foreground" variant="inherit">
         Change the arrangement, not your story. Content, hidden sections, private projects and PDF
         preferences are retained. Preview links open fictional examples.
-      </p>
-      <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
+      </Typography>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-md">
         {portfolioTemplates.map((template) => (
-          <article className="rounded-xl border border-border bg-card p-[18px]" key={template.id}>
+          <Card className="grid min-w-0 content-start gap-sm p-md" key={template.id} layout="plain">
             <div
               aria-hidden="true"
               className={cn(
-                "grid h-[100px] gap-2 rounded-lg bg-secondary p-3 [&_i]:rounded-sm [&_i]:bg-primary/30 [&_span]:rounded-sm [&_span]:bg-border",
+                "grid h-24 gap-xs rounded-lg bg-secondary p-sm [&_i]:rounded-sm [&_i]:bg-primary/30 [&_span]:rounded-sm [&_span]:bg-border",
                 schematicLayout[template.id] ?? "grid-cols-2 [&_i]:col-span-full",
               )}
             >
@@ -39,11 +44,13 @@ export function TemplatePicker({ profile, onChange }: TemplatePickerProps) {
               <span />
               <span />
             </div>
-            <h3 className="mt-[18px] mb-2 text-[17px] font-semibold">{template.name}</h3>
-            <p className="text-[13px] leading-relaxed text-muted-foreground">
+            <Typography as="h3" className="font-semibold" variant="inherit">
+              {template.name}
+            </Typography>
+            <Typography as="p" className="text-sm text-muted-foreground" variant="inherit">
               {template.description}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            </Typography>
+            <div className="flex flex-wrap gap-xs">
               <Button
                 onClick={() => onChange(applyPortfolioTemplate(profile, template.id))}
                 type="button"
@@ -60,9 +67,13 @@ export function TemplatePicker({ profile, onChange }: TemplatePickerProps) {
                 Preview ↗
               </Button>
             </div>
-          </article>
+          </Card>
         ))}
       </div>
     </section>
   );
+}
+
+export function PortfolioLayoutEditor(props: TemplatePickerProps) {
+  return <LayoutEditor {...props} templates={<TemplatePicker {...props} />} />;
 }

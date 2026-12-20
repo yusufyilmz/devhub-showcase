@@ -35,7 +35,7 @@ export async function createManaged(
   const { data, error } = await admin.client
     .from("portfolio_profiles")
     .insert({
-      document: profile as unknown as Json,
+      document: profile as unknown as NonNullable<Json>,
       managed_by: admin.user.id,
       owner_id: null,
       username,

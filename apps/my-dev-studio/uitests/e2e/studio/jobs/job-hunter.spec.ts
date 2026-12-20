@@ -1,4 +1,6 @@
-import { type BrowserContext, expect, type TestInfo, test } from "@playwright/test";
+import type { BrowserContext, TestInfo } from "@playwright/test";
+
+import { expect, test } from "../../support/fixture-owners";
 
 async function signIn(context: BrowserContext, info: TestInfo) {
   const mobile = info.project.name.startsWith("mobile");
@@ -101,13 +103,10 @@ test("matches can be saved and an external application tracked", async ({
   await expect(interviews).toContainText("Fixture Software Engineer");
 });
 
-test("the profile menu opens job settings and other account pages", async ({
-  page,
-  context,
-}, info) => {
+test("the profile menu opens job settings and other account pages", async ({ page, seedOwner }) => {
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Profile menu" })).toHaveCount(0);
-  await signIn(context, info);
+  await seedOwner("workspace");
   await page.goto("/");
   const menu = page.getByRole("button", { name: "Profile menu" });
   await expect(menu).toBeVisible();

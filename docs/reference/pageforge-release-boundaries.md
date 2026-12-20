@@ -4,6 +4,8 @@
 
 This decision record guides the generic workspace, database and publishing work. The [sizing prototype](../../tools/test/fixtures/pageforge-release-sizing.mjs) exercises the proposed data split with disposable data.
 
+For the editable document and its rendering rules, see the [PageForge section contract](../../packages/pageforge/docs/section-contract.md). This record covers what the hosting app must enforce when reading and publishing those documents.
+
 ## Routes and identity
 
 | Surface | Route | Authority |

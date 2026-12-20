@@ -1,5 +1,4 @@
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Eyebrow } from "../../typography/eyebrow";
 import { headingTextEffect, textEffectClass } from "../../typography/heading-styles";
 import { Typography } from "../../typography/typography";

@@ -2,21 +2,23 @@
 
 import type { ComponentProps } from "react";
 
-import { useNotification } from "@shared/runtime/notifications";
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Toast } from "./Toast";
 
 const types = { error: "danger", info: "info", success: "success", warning: "warning" } as const;
 
-export type NotificationViewportProps = Omit<ComponentProps<"div">, "children">;
+export type NotificationViewportProps = Omit<ComponentProps<"div">, "children"> & {
+  notification: { open: boolean; message: string; severity: keyof typeof types };
+  onDismiss: () => void;
+};
 
-/**
- * Draws the notification held by `NotificationProvider` from `@shared/runtime/notifications`
- * as a toast pinned to the bottom of the screen. Place it inside that provider.
- */
-export function NotificationViewport({ className, ...props }: NotificationViewportProps) {
-  const { close, notification } = useNotification();
+/** Display a host-managed notification and delegate dismissal to the host. */
+export function NotificationViewport({
+  className,
+  notification,
+  onDismiss,
+  ...props
+}: NotificationViewportProps) {
   return (
     <div
       className={cn(
@@ -29,7 +31,7 @@ export function NotificationViewport({ className, ...props }: NotificationViewpo
       {notification.open && (
         <Toast
           className="motion-reveal max-w-md"
-          onClose={close}
+          onClose={onDismiss}
           presentation="toast"
           showClose
           title={notification.message}

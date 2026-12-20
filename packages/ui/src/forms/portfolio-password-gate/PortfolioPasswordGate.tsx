@@ -9,17 +9,17 @@ export type PortfolioUnlock = (
 
 export function PortfolioPasswordGate({
   unlock,
-  username,
+  successPath,
 }: {
   unlock: PortfolioUnlock;
-  username: string;
+  successPath: string;
 }) {
   return (
     <PasswordGate
       unlock={async (password) => {
         const result = await unlock(password);
         if (!result.ok) throw new Error(result.error);
-        window.location.replace(`/${encodeURIComponent(username)}`);
+        window.location.replace(successPath);
       }}
     />
   );

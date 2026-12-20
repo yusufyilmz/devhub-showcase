@@ -1,30 +1,29 @@
-# Lookup commands
+# Lookup options
 
-Run these from the repository root with Node from `.nvmrc` and pnpm from the root `packageManager`. `pnpm lookup` and `pnpm cli:lookup` are the same script. Flags shown here are the ones that keep stdout small.
+Use Node from `.nvmrc` and the repository pnpm version. Run `pnpm --silent lookup "Button"` for one JSON page across symbols, catalogs, capabilities, docs, skills, design and Figma. Search text uses every query word. Export names are case-sensitive.
 
-| Need | Command |
-| --- | --- |
-| A control, section, or catalog row | `pnpm --silent lookup catalog "<two words>" --package @shared/ui --limit 1 --max-tokens 1000` |
-| A declared export | `pnpm --silent lookup symbol ExactName --package @shared/ui --limit 1 --max-tokens 1000` |
-| A skill | `pnpm --silent lookup skills "<two words>" --limit 1 --max-tokens 1000` |
-| A doc under `docs/` | `pnpm --silent lookup docs "<two words>" --limit 1 --max-tokens 1000` |
-| A rule in `DESIGN.md` | `pnpm --silent lookup design "<word>" --limit 1 --max-tokens 1000` |
-| The rest of a record | `pnpm --silent lookup section '<id>' --max-tokens 4000` |
+| Option                  | Meaning                                                                |
+| ----------------------- | ---------------------------------------------------------------------- |
+| `--root <path>`         | Select a project instead of discovering it from the current directory. |
+| `--package <name>`      | Match an exact package.                                                |
+| `--audience <value>`    | Filter by UI, SERVER or SHARED.                                        |
+| `--limit <number>`      | Return at most this many matches, default 14.                          |
+| `--max-tokens <number>` | Limit the whole response, default 4000.                                |
+| `--cursor <cursor>`     | Continue with the same query and filters.                              |
 
-Replace `@shared/ui` with the package that owns the question. Catalog and symbol searches without `--package` scan more files and return more text. Default budgets are 2500 tokens for catalog, skills, docs, design, and section, and 1500 for symbol and capability. Pass `--max-tokens 1000` on the first query anyway.
+For a complete record run `pnpm --silent lookup '<id>'` with a current result or locator ID.
 
-Use `capability` only for a compact capability row. In this repository it searches catalog excerpts. It does not prove a public import. There is no separate `.ai` catalog source here. `.ai/manifest.json` applies to bundled projects, not to day-to-day MyDevStudio discovery.
+## Symbol usage
 
-JSON is the default. Do not add `--format text` for a smaller result. Both formats count the final stdout, and text repeats the metadata before the excerpt.
+Each symbol match carries a `usage` object. A search page returns a compact form to save tokens. Pass the result ID as the query for the full form.
 
-Useful fields: `status`, `hasMore`, `cursor`, `results[].artifact`, `results[].id`, `results[].content`, `results[].package`, `results[].subpath`, `locator.id`, `suggestions`. `accounting.tokens` is the estimate for that stdout. `accounting.estimate` says it is not a billed-token count.
+| Field | Search page | Result ID |
+| --- | --- | --- |
+| `usedIn` | `count` of importing files outside the symbol's folder and their `owners` (workspaces) | Adds the first 25 `files` |
+| `stories`, `figma` | Storybook and Figma Code Connect files beside the symbol | Adds `storyNames` and `figmaLinks` |
+| `catalogs` | `CATALOG.md` files that mention it | Same |
+| `docs`, `skills`, `tests` | Counts under `counts` | Paths, up to 25. Docs and skills that name it in code or headings come first |
+| `props` | Not shown | Props read from `<Name>Props`: `own` as `name?: type`, and `from` for referenced types |
+| `hints` | What looks missing, such as no story, no Code Connect file, no test, unused, unlisted or only mentioned in passing | Same |
 
-| Exit | Meaning                                                 |
-| ---- | ------------------------------------------------------- |
-| 0    | At least one match. Several symbol owners still exit 0. |
-| 1    | The command or option is invalid.                       |
-| 2    | The argument, artifact, or cursor is invalid.           |
-| 3    | No match.                                               |
-| 4    | The budget cannot hold the next complete record.        |
-
-The full option list is [token-bounded repository lookup](../../../../tools/cli/README.md#token-bounded-repository-lookup). Open that section only when a flag above is not enough. Do not open the rest of the CLI readme for a normal search.
+Evidence records and plans are skipped. Usage is left out when a query matches more than 20 symbols.

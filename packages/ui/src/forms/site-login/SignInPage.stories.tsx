@@ -7,8 +7,14 @@ import { SiteLoginScreen } from "./site-login-screen";
 const meta = {
   args: {
     brandActions: <ThemeToggle />,
-    signInWithGoogle: fn(async () => {}),
-    site: "my-dev-studio",
+    googleAction: fn(async () => {}),
+    routes: {
+      backHref: "/",
+      privacyHref: "/auth/privacy",
+      sessionEndpoint: "#storybook-session",
+      successPath: "/studio",
+      termsHref: "/auth/terms",
+    },
   },
   component: SiteLoginScreen,
   parameters: { layout: "fullscreen", pageCanvas: true },
@@ -28,4 +34,39 @@ export const Default: Story = {
   },
 };
 export const SignInError: Story = { args: { errorCode: "google_failed" } };
-export const PasswordOnly: Story = { args: { googleEnabled: false } };
+export const PasswordOnly: Story = { args: { googleAction: undefined } };
+
+export const CustomCopy: Story = {
+  args: {
+    googleAction: undefined,
+    labels: { password: "Account password" },
+    legal: { terms: { title: "Membership terms" } },
+    routes: {
+      backHref: "/auctions",
+      privacyHref: "/policies/privacy",
+      sessionEndpoint: "/accounts/sign-in",
+      successPath: "/account/bids",
+      termsHref: "/policies/terms",
+    },
+    siteText: {
+      backLabel: "Back to auctions",
+      brand: "Auction House",
+      description: "Sign in to follow auctions and review your bids.",
+      eyebrow: "BIDDER ACCOUNT",
+      submitLabel: "Sign in",
+      titleLines: ["Welcome back to", "the auction room."],
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByLabelText("Account password")).toBeVisible();
+    await expect(canvas.getByLabelText("Email")).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Membership terms" })).toHaveAttribute(
+      "href",
+      "/policies/terms",
+    );
+    await expect(canvas.getByRole("link", { name: "Back to auctions" })).toHaveAttribute(
+      "href",
+      "/auctions",
+    );
+  },
+};

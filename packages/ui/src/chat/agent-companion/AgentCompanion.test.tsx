@@ -7,6 +7,12 @@ import { AgentCompanion } from "./AgentCompanion";
 describe("AgentCompanion", () => {
   afterEach(cleanup);
 
+  it("accepts translated controls without a provider", () => {
+    render(<AgentCompanion labels={{ zoomIn: "Büyüt" }} zoomControls />);
+    expect(screen.getByRole("button", { name: "Büyüt" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Zoom out" })).toBeTruthy();
+  });
+
   it("provides an unbranded assistant without a product-specific icon or label", () => {
     render(<AgentCompanion agent="neutral" onOpen={vi.fn()} placement="inline" />);
     const launcher = screen.getByRole("button", { name: "Open Assistant" });

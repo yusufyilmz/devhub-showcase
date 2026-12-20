@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { MAX_CV_BYTES, validateCvFile } from "@shared/lib/services/cv-file";
 import { applyCvDraft, createCvDraft, cvReviewNotes } from "@shared/lib/services/cv-import";
-import { extractedCv } from "@shared/test-fixtures/cv-import-fixture";
+import { extractedCv } from "@shared/test/fixtures/cv-import-fixture";
 import { profile, validateProfile } from "@shared/types";
 import { cvExtractionSchema } from "@shared/types/cv";
 

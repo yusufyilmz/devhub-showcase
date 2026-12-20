@@ -41,6 +41,13 @@
 .site header > div:first-child {
   min-width: 0;
 }
+.site [data-page] a {
+  max-width: 100%;
+  min-height: 2.5rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 .site header a:first-child:has(+ h1) {
   padding-left: 0;
 }
@@ -140,13 +147,6 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
-.site [data-page] a {
-  max-width: 100%;
-  min-height: 2.5rem;
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-
 .site [data-drawer-body] > div:not([hidden]),
 .site nav,
 .site [data-new-page] {

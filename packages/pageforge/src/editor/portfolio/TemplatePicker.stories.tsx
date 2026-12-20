@@ -1,10 +1,12 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn } from "storybook/test";
 
+import { applyPortfolioTemplate } from "@shared/config";
 import { profile } from "@shared/types";
 
-import { TemplatePicker } from "./TemplatePicker";
+import { PortfolioLayoutEditor, TemplatePicker } from "./TemplatePicker";
 
 function Example() {
   const [draft, setDraft] = useState(profile);
@@ -16,3 +18,14 @@ const meta = {
 } satisfies Meta<typeof Example>;
 export default meta;
 export const Default: StoryObj<typeof meta> = {};
+
+export const InLayoutEditor: StoryObj<typeof PortfolioLayoutEditor> = {
+  args: { onChange: fn(), profile },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Use consultant template" }));
+    await expect(args.onChange).toHaveBeenCalledWith(
+      applyPortfolioTemplate(args.profile, "consultant"),
+    );
+  },
+  render: (args) => <PortfolioLayoutEditor {...args} />,
+};

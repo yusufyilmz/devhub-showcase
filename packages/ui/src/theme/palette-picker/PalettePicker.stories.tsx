@@ -3,11 +3,10 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { themeOptions } from "@shared/config/theme";
-import { portfolioAccents } from "@shared/types";
-
 import { themePalette } from "../appearance/options";
 import { appearanceLabel } from "../appearance/styles";
+import { themeOptions } from "../model/appearance";
+import { portfolioAccents } from "../model/portfolio-themes";
 import { paletteOptions } from "./options";
 import { PalettePicker } from "./PalettePicker";
 

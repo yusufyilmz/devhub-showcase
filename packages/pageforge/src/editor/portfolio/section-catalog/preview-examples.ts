@@ -9,7 +9,7 @@ import type {
   ProjectWithCompanyAndSkills,
   Referral,
   Skill,
-} from "@shared/types/db";
+} from "@shared/types/portfolio";
 
 import { sectionDescriptions } from "./section-descriptions";
 

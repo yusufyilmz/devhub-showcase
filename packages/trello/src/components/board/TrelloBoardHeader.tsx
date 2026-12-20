@@ -4,9 +4,9 @@ import type { CSSProperties, FC } from "react";
 
 import { shallow } from "zustand/shallow";
 
-import { cn } from "@shared/theme/cn";
 import { Avatar } from "@shared/ui/avatar";
 import { Button } from "@shared/ui/button";
+import { cn } from "@shared/ui/cn";
 import { Flex } from "@shared/ui/flex";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
 import { Typography } from "@shared/ui/typography";

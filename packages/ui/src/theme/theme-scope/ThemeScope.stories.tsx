@@ -3,15 +3,14 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { SegmentedControl } from "../../actions/segmented-control";
+import { Eyebrow } from "../../typography/eyebrow";
+import { Body2, Heading3 } from "../../typography/typography";
 import {
   type AppearanceValue,
   appearanceOptions,
   interfaceThemePresets,
-} from "@shared/config/theme";
-
-import { SegmentedControl } from "../../actions/segmented-control";
-import { Eyebrow } from "../../typography/eyebrow";
-import { Body2, Heading3 } from "../../typography/typography";
+} from "../model/appearance";
 import { ThemeScope, useThemeScope } from "./index";
 
 function Sample({ label, theme }: { label: string; theme?: AppearanceValue<"theme"> }) {

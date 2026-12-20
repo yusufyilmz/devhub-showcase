@@ -1,20 +1,28 @@
 ---
 name: create-subagent
-description: "Create or revise scoped Claude Code project agents, including
-  read-only reviewers and authorized implementers."
+description: "Create or revise Claude Code project agents in .agents/agents. Use when
+  asked for a new subagent, a read-only reviewer or a delegated implementer, or
+  to change an agent's tools, scope or trigger."
 ---
 
 # Create a scoped project agent
 
-Inspect existing definitions in `.agents/agents`. Claude discovers them through `.claude/agents`. For another runtime, verify its own configuration format first.
+Choose a subagent when a bounded task benefits from its own context, fewer tools or parallel work. Put guidance that the main session should follow in a [skill](../create-skill/SKILL.md). Do a one-time action directly.
 
-Define a narrow mission, paths, acceptance criteria, tools and evidence to return. Follow the [agent format](references/claude-agent-format.md) and [creation workflow](workflows/create-and-review.md). Scaffold from the repo root:
+1. Read the existing definitions in `.agents/agents`. Extend one if its mission already fits. Claude Code finds them through the `.claude/agents` link.
+2. Define one mission, the paths it covers, what it must not do and the evidence it returns. See the [agent format](references/claude-agent-format.md).
+3. Scaffold from the repository root. Existing files are never overwritten.
 
-```sh
-node .agents/skills/create-subagent/scripts/scaffold-agent.mjs <name> \
-  --description "<when to use>" --mission "<outcome>" --scope "<repo path>" --mode review
-```
+   ```sh
+   node .agents/skills/create-subagent/scripts/scaffold-agent.mjs <name> \
+     --description "<what it does and when to use it>" --mission "<outcome>" \
+     --scope "<one repo path>" --mode review
+   ```
 
-Review mode grants Read, Grep and Glob. Choose implementation mode only for explicitly authorized edits and shell execution. Preserve existing definitions. Tool access alone grants no permission to merge, deploy or approve work.
+   `review` grants Read, Grep and Glob. Use `--mode implementation` only when edits and shell commands are authorized.
 
-Inspect generated frontmatter and instructions. Run `pnpm check:skills` (includes scaffolder tests) and `pnpm check:docs`. Test a scoped task in the intended runtime when available. Report observed checks and unverified behavior. Plan task completion requires verified evidence from the worker.
+4. Tailor the generated file. Replace general steps with the files, risks, checks and report fields for this mission.
+5. Run `pnpm agents` to add the agent to the root guide, which lists every file in `.agents/agents`.
+6. Run `pnpm check:skills`, which includes the scaffolder tests, and `pnpm check:docs`. Then [review its behavior](workflows/create-and-review.md).
+
+Tool access is not permission to merge, deploy, change production data or approve work. Those need an explicit request from the user.

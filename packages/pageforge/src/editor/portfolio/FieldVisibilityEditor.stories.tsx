@@ -12,7 +12,7 @@ function Example() {
 }
 const meta = {
   component: Example,
-  title: "PageForge/Portfolio/Field Visibility",
+  title: "PageForge/Portfolio/Field Visibility Editor",
 } satisfies Meta<typeof Example>;
 export default meta;
 export const Default: StoryObj<typeof meta> = {};

@@ -2,7 +2,7 @@
 
 import "./appearance-options.css";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 
 import {
   Blend,
@@ -17,28 +17,27 @@ import {
   Type,
 } from "lucide-react";
 
+import { Button } from "../../actions/button";
+import { ScrollProcess } from "../../effects/scroll-process";
+import { useRootAttribute } from "../../hooks/useRootAttribute";
+import { SearchBar } from "../../navigation/search-bar";
+import { useThemeControls } from "../../navigation/theme-toggle/theme-context";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../../overlays/tooltip";
+import { Typography } from "../../typography/typography";
+import { ColorPicker } from "../color-picker";
 import {
   type AppearanceMode,
   type AppearanceValue,
   interfaceThemePresets,
   isAppearanceValue,
   themeOptions,
-} from "@shared/config/theme";
-import { cleanThemePreferences } from "@shared/runtime/storage";
-import { useThemeStore } from "@shared/runtime/user";
-import { getPortfolioThemeAppearance } from "@shared/types";
-
-import { Button } from "../../actions/button";
-import { ScrollProcess } from "../../effects/scroll-process";
-import { useRootAttribute } from "../../hooks/useRootAttribute";
-import { SearchBar } from "../../navigation/search-bar";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../../overlays/tooltip";
-import { Typography } from "../../typography/typography";
-import { ColorPicker } from "../color-picker";
+} from "../model/appearance";
+import { getPortfolioThemeAppearance } from "../model/portfolio-themes";
+import { cleanThemePreferences } from "../model/preferences";
 import { PalettePicker, paletteOptions } from "../palette-picker";
 import { ThemePicker } from "../theme-picker";
 import { useThemeScopeValue } from "../theme-scope/context";
-import { CompanionSettings } from "./CompanionSettings";
+import { CompanionSettings, type CompanionSettingsLabels } from "./CompanionSettings";
 import { EffectOverrides } from "./EffectOverrides";
 import {
   type AppearancePreference,
@@ -53,44 +52,30 @@ import {
 } from "./options";
 import { appearanceLabel, appearanceSample } from "./styles";
 
-export type { AppearanceMode } from "@shared/config/theme";
-
+export type { AppearanceMode } from "../model/appearance";
 export type { AppearancePreference } from "./options";
-
-function chooseAppearance<K extends AppearancePreference>(
-  preference: K,
-  value?: AppearanceValue<K>,
-) {
-  if (preference === "portfolio-theme" && isAppearanceValue("portfolio-theme", value)) {
-    useThemeStore.getState().setThemePreferences({
-      ...getPortfolioThemeAppearance(value),
-      "portfolio-theme": value,
-    });
-    return;
-  }
-  useThemeStore.setState((state) => ({
-    themePreferences: updateAppearance(
-      cleanThemePreferences(state.themePreferences),
-      preference,
-      value,
-    ),
-  }));
-}
 
 /** Personal editor state. Controlled section editors keep their own draft values. */
 export function useAppearanceSettings() {
-  const mode = useThemeStore((state) => state.activeMode);
-  const values = useThemeStore((state) => state.themePreferences);
-  const onModeChange = useThemeStore((state) => state.setActiveMode);
-  useEffect(() => {
-    if (!useThemeStore.persist.hasHydrated()) useThemeStore.persist.rehydrate();
-  }, []);
+  const { preferences } = useThemeControls();
+  const values = cleanThemePreferences(preferences.values);
+  function onValueChange<K extends AppearancePreference>(key: K, value?: AppearanceValue<K>) {
+    if (key === "portfolio-theme" && isAppearanceValue("portfolio-theme", value)) {
+      preferences.setValues({
+        ...values,
+        ...getPortfolioThemeAppearance(value),
+        "portfolio-theme": value,
+      });
+    } else {
+      preferences.setValues(updateAppearance(values, key, value));
+    }
+  }
   return {
-    mode: mode ?? "system",
-    onModeChange,
-    onReset: () => useThemeStore.setState({ activeMode: null, themePreferences: {} }),
-    onValueChange: chooseAppearance,
-    values: cleanThemePreferences(values),
+    mode: preferences.activeMode ?? "system",
+    onModeChange: preferences.setMode,
+    onReset: preferences.reset,
+    onValueChange,
+    values,
   };
 }
 
@@ -522,11 +507,13 @@ export function ControlledAppearanceOptions({
 
 /** Compatibility wrapper for personal appearance preferences. */
 export function AppearanceOptions({
+  companionLabels,
   includeOtherPreferences = true,
   onModeChange,
   onPreferenceChange,
   onReset,
 }: {
+  companionLabels?: CompanionSettingsLabels;
   includeOtherPreferences?: boolean;
   onModeChange?: (value: AppearanceMode) => void;
   onPreferenceChange?: PreferenceChange;
@@ -540,14 +527,14 @@ export function AppearanceOptions({
       onModeChange={onModeChange ?? settings.onModeChange}
       onReset={onReset ?? settings.onReset}
       onValueChange={(key, value) => {
-        chooseAppearance(key, value);
+        settings.onValueChange(key, value);
         onPreferenceChange?.(key);
       }}
       renderField={(key, _label, control) =>
         key === "companion" ? (
           <div className="grid gap-sm" key={key}>
             {control}
-            <CompanionSettings />
+            <CompanionSettings labels={companionLabels} />
           </div>
         ) : (
           control

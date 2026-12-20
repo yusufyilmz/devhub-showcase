@@ -4,8 +4,7 @@ import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { SegmentedToggleGroup } from "./SegmentedToggleGroup";
 
 export type SegmentedControlOption = {

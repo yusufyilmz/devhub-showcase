@@ -88,7 +88,7 @@ export const Portfolio: Story = {
     description: "Thoughtfully built. Always evolving.",
     groups: portfolioGroups,
     navigationLabel: "Portfolio footer",
-    platform: <FooterPlatform />,
+    platform: <FooterPlatform actionHref="/login" />,
   },
 };
 
@@ -101,7 +101,7 @@ export const SavedPortfolio: Story = {
     explore: [{ href: "#work", label: "Work" }],
     groups: undefined,
     navigationLabel: undefined,
-    platform: <FooterPlatform />,
+    platform: <FooterPlatform actionHref="/login" />,
     profile: {
       email: "hello@avery.example",
       footer: {

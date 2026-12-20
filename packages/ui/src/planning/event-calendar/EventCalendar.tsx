@@ -4,10 +4,9 @@ import { type ComponentProps, useRef } from "react";
 
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { SegmentedControl } from "../../actions/segmented-control";
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { DayAgenda } from "./DayAgenda";
 import { longDay, parseDate, periodTitle, WEEKDAYS, weekdayIndex, weekOf } from "./dates";

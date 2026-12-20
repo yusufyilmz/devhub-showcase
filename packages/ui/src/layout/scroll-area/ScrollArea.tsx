@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
+import { cn } from "../../styles/cn";
 
 export interface ScrollAreaProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   children?: ReactNode;

@@ -1,6 +1,6 @@
 # Design Director Token-Efficient Figma Audit Plan
 
-**Goal:** `mydevstudio-design-director` can run a read-only batch audit of one Figma UI category and return compact, actionable violations with reusable evidence, using fewer tool calls and smaller responses than the current full-hierarchy review, without changing any Figma component.
+**Goal:** `design-director` can run a read-only batch audit of one Figma UI category and return compact, actionable violations with reusable evidence, using fewer tool calls and smaller responses than the current full-hierarchy review, without changing any Figma component.
 
 **Status:** Proposed. No implementation or verification has run.
 
@@ -12,7 +12,7 @@
 - Separate structural audits, visual reviews and mutations in the routing contract.
 - Load only task-relevant references.
 - Pilot on one existing UI category, then compare tool-call counts, response sizes and results.
-- Update the [master UI audit](../../docs/designs/ui-token-effect-audit.md) to use the new workflow.
+- Update the [master UI audit](../../DESIGN.md#ui-review) to use the new workflow.
 
 **Out of scope:**
 
@@ -23,10 +23,10 @@
 
 **Repository context:**
 
-- Skill: `.agents/skills/mydevstudio-design-director/` (SKILL.md 64 lines; `references/` 7 files; `workflows/` 7 files; `agents/openai.yaml`; no `scripts/` folder yet).
-- Mutation and routing rules: `workflows/execution-modes.md` (baseline and dependency gate, coverage and evidence).
-- Review plan: `docs/designs/ui-token-effect-audit.md`.
-- Figma library map: `references/figma-library-map.md`.
+- Skill: [Design Director](../skills/design-director/SKILL.md).
+- Mutation and routing rules: [modes](../skills/design-director/SKILL.md#choose-a-mode) and [native workflow](../skills/design-director/workflows/figma.md).
+- Review plan: `DESIGN.md#ui-review`.
+- Figma library map: [current library](../../DESIGN.md#figma-library).
 - Working tree already has unrelated staged and unstaged changes (plans, background styles, `docs/testing/manual-testing.md`). Do not touch or stage them.
 
 ## Architecture and boundaries
@@ -56,13 +56,13 @@ An audit never proposes edits inside its own output. Violations route to `review
 - A record is reused only when the fingerprint and audit version still match. Any change to a dependency invalidates the family and every family that instances it.
 - Records live in a single file under `.agents/plans/` (path decided in P2.1), not in the skill folder.
 
-**Reference loading.** The skill SKILL.md keeps the mode table and safeguards. Each mode names its own reference files. `batch-audit` loads only `execution-modes.md` (audit section), the audit script for the requested check, and the evidence record. Visual rubric and craftsmanship references load only for `review` or mutating modes.
+**Reference loading.** Keep the mode table and safeguards in the skill entry point. The proposed `batch-audit` should load only the relevant audit procedure, script and evidence record. Use the visual and native workflows for findings that need closer inspection.
 
 **Safeguards preserved.** Baseline and dependency gate, no automatic aesthetic overhaul, no paid AI credits, no global restore, no publish without approval, accessibility checks in review mode.
 
 ## Evidence and prerequisites
 
-- Read before editing: `AGENTS.md`, the relevant skill headings in `execution-modes.md`, `figma-craftsmanship.md`, `design-review-rubric.md`, `figma-library-map.md`, the review plan.
+- Read the applicable `AGENTS.md` instructions, [Design Director](../skills/design-director/SKILL.md), the [Figma workflow](../skills/design-director/workflows/figma.md) and the [UI review](../../DESIGN.md#ui-review) before editing.
 - Measure the current baseline on the pilot category before writing any script: number of `use_figma` calls, total response size (characters), wall time, and the violation list produced by a manual full-hierarchy review. Record these numbers in the evidence file.
 - Unknown until P1: which UI category has the smallest stable footprint. Recommended pilot: **Feedback** (Progress, 13 masters, 48 nodes) from the review plan. Confirm with the user if another category is preferred.
 - Unknown until P1: whether Figma's Plugin API exposes all checks needed (component property definitions, variable bindings per paint, auto-layout settings). Check via `figma-use` docs before scripting; a check that is not available is recorded as Not verified, not guessed.
@@ -85,19 +85,19 @@ An audit never proposes edits inside its own output. Violations route to `review
 
 **Paths:**
 
-- `.agents/skills/mydevstudio-design-director/workflows/batch-audit.md` (new)
+- `.agents/skills/design-director/workflows/batch-audit.md` (new)
 - `.agents/plans/2026-12-08-design-director-audit-evidence.md` (new, initially empty table)
 
 **Procedure:**
 
 1. Write the record format, fingerprint rules and invalidation rules.
-2. Write a test scenario in `references/evaluation.md`: unchanged family reuses record; changed dependency invalidates it; changed script hash invalidates it.
+2. Write a test scenario in `docs/testing/design-director.md`: unchanged family reuses record; changed dependency invalidates it; changed script hash invalidates it.
 
 **Acceptance:** Format and invalidation rules are written and reviewed; evaluation scenarios exist for reuse and invalidation.
 
 ### Step 3: Audit scripts
 
-**Paths:** `.agents/skills/mydevstudio-design-director/scripts/audit-component-integrity.js`, `audit-variables.js`, `audit-layouts.js`, `audit-instances.js`, `audit-changes.js` (new).
+**Paths:** `.agents/skills/design-director/scripts/audit-component-integrity.js`, `audit-variables.js`, `audit-layouts.js`, `audit-instances.js`, `audit-changes.js` (new).
 
 **Procedure:**
 
@@ -112,9 +112,9 @@ An audit never proposes edits inside its own output. Violations route to `review
 
 **Paths:**
 
-- `.agents/skills/mydevstudio-design-director/SKILL.md` (add mode row; keep under the current size)
-- `.agents/skills/mydevstudio-design-director/workflows/execution-modes.md` (audit section)
-- `.agents/skills/mydevstudio-design-director/agents/openai.yaml` (only if it lists modes)
+- `.agents/skills/design-director/SKILL.md` (add mode row; keep under the current size)
+- `.agents/skills/design-director/workflows/figma.md` (audit handoff)
+- `.agents/skills/design-director/agents/openai.yaml` (only if it lists modes)
 
 **Procedure:**
 
@@ -146,7 +146,7 @@ An audit never proposes edits inside its own output. Violations route to `review
 
 ### Step 7: Update the master UI audit
 
-**Paths:** `docs/designs/ui-token-effect-audit.md`
+**Paths:** `DESIGN.md#ui-review`
 
 **Procedure:**
 
@@ -158,15 +158,15 @@ An audit never proposes edits inside its own output. Violations route to `review
 
 ### Step 7a: Token-efficiency trims (from review)
 
-**Paths:** `.agents/skills/mydevstudio-design-director/SKILL.md`, `workflows/execution-modes.md`, `workflows/ten-step-figma-workflow.md`, `references/community-techniques.md`, `references/figma-library-map.md`, `references/figma-craftsmanship.md`, `README.md`.
+**Paths:** `.agents/skills/design-director/SKILL.md`, `workflows/figma.md`, `workflows/art-direction.md`, `references/parity.md` and the project’s `DESIGN.md`.
 
 **Procedure:**
 
-1. Keep each safeguard in one place (execution-modes.md); link to it from SKILL.md.
-2. Merge community lenses into the ten-step workflow; delete the duplicate imagery and camera text.
-3. Split `figma-library-map.md` into a short index plus per-category files.
-4. Keep only one audit-before-building section (craftsmanship or ten-step).
-5. Trim README to setup only.
+1. Keep common safeguards in the entry point and native safeguards in the Figma workflow.
+2. Keep composition guidance in the art direction workflow. Remove duplicate examples.
+3. Use the Figma index in `DESIGN.md` for current project references.
+4. Keep the reuse check in the entry point and link to it from the audit workflow.
+5. Keep project setup in the repository guides.
 6. Target: SKILL.md under 4 KB; always-loaded set under 6 KB. Record before and after sizes.
 
 **Acceptance:** Sizes recorded; no safeguard removed; all links resolve; skill checks run.
@@ -175,7 +175,7 @@ An audit never proposes edits inside its own output. Violations route to `review
 
 **Procedure:**
 
-1. Run the repository skill checks when available (docs, local-link, skill checks) as described in SKILL.md.
+1. Run the checks for skills, documentation and local links from the root verification gates.
 2. Confirm every script is read-only by searching for mutating Plugin API calls.
 3. Confirm no file outside the listed paths changed (`git status`).
 
@@ -206,14 +206,14 @@ An audit never proposes edits inside its own output. Violations route to `review
 
 - [ ] **P1.1** Capture baseline on the pilot category: calls, bytes, time, ground-truth violations (no Figma mutation)
 - [ ] **P2.1** Create the audit evidence file with record format, fingerprint and invalidation rules
-- [ ] **P2.2** Add audit evaluation scenarios for reuse and invalidation to `references/evaluation.md`
+- [ ] **P2.2** Add audit evaluation scenarios for reuse and invalidation to `docs/testing/design-director.md`
 - [ ] **P3.1** Write `audit-component-integrity.js` and match pilot ground truth
 - [ ] **P3.2** Write `audit-variables.js` and match pilot ground truth
 - [ ] **P3.3** Write `audit-layouts.js` and match pilot ground truth
 - [ ] **P3.4** Write `audit-instances.js` and match pilot ground truth
 - [ ] **P3.5** Write `audit-changes.js` and match pilot ground truth
 - [ ] **P3.6** Confirm all scripts are read-only
-- [ ] **P4.1** Add `batch-audit` mode, routing and reference-loading rules to SKILL.md and execution-modes.md
+- [ ] **P4.1** Add `batch-audit` mode, routing and reference-loading rules to the entry point and Figma workflow
 - [ ] **P5.1** Cold batch-audit run on the pilot; record calls, bytes and results
 - [ ] **P5.2** Warm re-run shows evidence reuse with zero re-audits for unchanged families
 - [ ] **P5.3** Simulated dependency change triggers invalidation

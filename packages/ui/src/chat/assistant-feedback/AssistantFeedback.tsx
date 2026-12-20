@@ -1,7 +1,6 @@
 import { Children, type ComponentProps, type ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 
 export type AssistantFeedbackProps = Omit<ComponentProps<"section">, "children"> & {

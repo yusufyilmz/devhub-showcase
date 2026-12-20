@@ -23,7 +23,7 @@ const meta = {
       />
     );
   },
-  title: "PageForge/Portfolio/Custom Sections Editor",
+  title: "PageForge/Portfolio/Section Editors/Custom Sections Editor",
 } satisfies Meta<typeof CustomSectionsEditor>;
 export default meta;
 type Story = StoryObj<typeof meta>;

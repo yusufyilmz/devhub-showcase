@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { getNameInitials } from "@shared/config";
 import { getMessages, type Locale } from "@shared/i18n";
-import { cn } from "@shared/theme/cn";
 import { profile as fallback, getPortfolioCopy, type PortfolioProfile } from "@shared/types";
+import { getNameInitials } from "@shared/types/portfolio";
 import { Brand } from "@shared/ui/brand";
+import { cn } from "@shared/ui/cn";
 import { Footer } from "@shared/ui/footer";
 import { Wordmark } from "@shared/ui/wordmark";
 

@@ -1,5 +1,3 @@
-import "./editor-controls.css";
-
 import { authorableSections, getSectionLayouts, type SectionOptions } from "@shared/types";
 
 import { EditorField, SelectField } from "../../PortfolioFields";

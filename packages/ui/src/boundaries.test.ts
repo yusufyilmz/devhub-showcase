@@ -8,16 +8,16 @@ import manifest from "../package.json";
 
 // dependency-cruiser cannot read this workspace's TypeScript version, so the boundary lives here.
 const root = resolve(import.meta.dirname, "..");
-const allowedShared = /^@shared\/(config|runtime|theme|types|i18n|ui|utils)(\/|$)/;
+const allowedShared = /^@shared\/ui(\/|$)/;
 const imports = /(?:from\s+|import\s*\(\s*|import\s+|@import\s+)["']([^"']+)["']/g;
 
 async function sources() {
   const names = await readdir(resolve(root, "src"), { recursive: true });
-  return names.filter((name) => /\.(tsx?|css)$/.test(name) && !name.endsWith(".test.ts"));
+  return names.filter((name) => /\.(tsx?|css)$/.test(name));
 }
 
-describe("UI v2 package boundaries", () => {
-  it("imports no v1, domain or app code", async () => {
+describe("UI package boundaries", () => {
+  it("imports no other workspace or app code", async () => {
     const violations: string[] = [];
     for (const name of await sources()) {
       const file = resolve(root, "src", name);
@@ -33,9 +33,22 @@ describe("UI v2 package boundaries", () => {
     expect(violations).toEqual([]);
   });
 
-  it("declares only allowed workspace dependencies", () => {
-    const shared = Object.keys(manifest.dependencies).filter((name) => name.startsWith("@shared/"));
-    expect(shared.filter((name) => !allowedShared.test(name))).toEqual([]);
+  it("declares zero workspace dependencies", () => {
+    for (const group of [
+      "dependencies",
+      "devDependencies",
+      "peerDependencies",
+      "optionalDependencies",
+    ] as const) {
+      const entries: Record<string, string> =
+        group in manifest ? manifest[group as "dependencies" | "devDependencies"] : {};
+      expect(
+        Object.entries(entries).filter(
+          ([name, version]) =>
+            name.startsWith("@shared/") || /^(workspace|link|file):/.test(version),
+        ),
+      ).toEqual([]);
+    }
   });
 
   it("lists each category once in the component catalog", async () => {

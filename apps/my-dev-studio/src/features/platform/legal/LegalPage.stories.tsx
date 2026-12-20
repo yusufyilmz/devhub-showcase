@@ -7,7 +7,7 @@ const meta = {
   component: LegalPage,
   decorators: [(Story) => <Story />],
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "Apps/My Dev Studio/Views/Legal/Legal Page",
+  title: "App/Platform/Legal/Legal Page",
 } satisfies Meta<typeof LegalPage>;
 export default meta;
 type Story = StoryObj<typeof meta>;

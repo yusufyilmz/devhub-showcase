@@ -1,13 +1,13 @@
-import { storage } from "@shared/config/storage";
+import { getPortfolioThemeVariables, portfolioThemes } from "@shared/types";
 import {
   type AppearanceMode,
   appearanceOptions,
   interfaceThemePresets,
-} from "@shared/config/theme";
-import { getPortfolioThemeVariables, portfolioThemes } from "@shared/types";
+} from "@shared/ui/theme/appearance";
 
 import { accountPreferenceSession } from "./accountPreferenceSession";
 import { localStorageBase, versionedStorage } from "./browserStorage";
+import { storage } from "./local-storage";
 import { type ThemePreferences, themePreferenceAliases } from "./themePreferences";
 
 export type ThemeMode = AppearanceMode;
@@ -96,7 +96,7 @@ export function themeBootstrapScript(fallback: ThemeMode, accountTheme?: ThemeOv
       defaults[key] = root.getAttribute(attribute);
       root.setAttribute(attribute, alias ?? value);
       if (key === "scale" && Number.isFinite(Number(value))) {
-        root.style.setProperty("--text-scale", String(Number(value) / 100));
+        root.style.setProperty("--scale-factor", String(Number(value) / 100));
       }
     }
     root.dataset.appearanceDefaults = JSON.stringify(defaults);

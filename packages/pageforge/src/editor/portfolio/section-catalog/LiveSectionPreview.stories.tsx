@@ -5,7 +5,7 @@ import { LiveSectionPreview } from "./LiveSectionPreview";
 const meta = {
   component: LiveSectionPreview,
   parameters: { layout: "padded" },
-  title: "PageForge/Portfolio/Section Examples",
+  title: "PageForge/Portfolio/Section Catalog/Live Section Preview",
 } satisfies Meta<typeof LiveSectionPreview>;
 
 export default meta;

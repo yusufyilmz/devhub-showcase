@@ -1,7 +1,7 @@
 import { cn } from "cn";
 import { ArrowUpRight, Menu } from "lucide-react";
 
-import { getNameInitials } from "@shared/config";
+import { getNameInitials } from "@shared/types/portfolio";
 import { Brand } from "@shared/ui/brand";
 import { Button } from "@shared/ui/button";
 import {

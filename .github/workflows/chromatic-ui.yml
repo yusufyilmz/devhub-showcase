@@ -1,4 +1,4 @@
-name: UI v2 visual tests
+name: UI visual tests
 
 # Chromatic compares screenshots of the packages/ui stories only. It runs on push, which
 # keeps baselines tied to real commits, and only when something that changes their look changed.
@@ -13,7 +13,6 @@ on:
       - "!packages/ui/src/**/*.figma.batch.ts"
       - "!packages/ui/src/**/*.figma.batch.json"
       - "!packages/ui/src/**/*.md"
-      - "packages/theme/src/**"
       - "apps/storybook-app/.storybook/**"
       - ".github/workflows/chromatic-ui.yml"
   workflow_dispatch:
@@ -27,7 +26,7 @@ concurrency:
 
 jobs:
   chromatic:
-    name: Chromatic (UI v2)
+    name: Chromatic (UI)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     if: ${{ github.event.repository.private == false }}
@@ -66,7 +65,7 @@ jobs:
         if: env.CHROMATIC_PROJECT_TOKEN != ''
         run: pnpm install --frozen-lockfile
 
-      - name: Build the UI v2 Storybook
+      - name: Build the UI Storybook
         if: env.CHROMATIC_PROJECT_TOKEN != ''
         run: pnpm --filter storybook-app build-storybook --stats-json
 
@@ -80,7 +79,6 @@ jobs:
           onlyChanged: true
           # CSS pulled in with @import is outside the story import graph, so capture everything.
           externals: |
-            packages/theme/src/**/*.css
             packages/ui/src/**/*.css
           autoAcceptChanges: main
           exitZeroOnChanges: true

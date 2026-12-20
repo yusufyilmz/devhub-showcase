@@ -1,7 +1,5 @@
 "use client";
 
-import "./editor-controls.css";
-
 import { useState } from "react";
 
 import { Button } from "@shared/ui/button";

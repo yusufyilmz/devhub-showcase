@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { ReviewSection } from "@shared/ui/review-section";
-
 import { readWorkspaceSnapshot, requireWorkspace } from "@/features/auth/get-auth";
 import { StudioProfileEditor } from "@/features/pageforge/portfolios/editor/StudioProfileEditor";
+import { ReviewSection } from "@/features/pageforge/portfolios/review-section";
 import { loadPendingPortfolioReviews } from "@/features/reviews/get-service";
 
 import {

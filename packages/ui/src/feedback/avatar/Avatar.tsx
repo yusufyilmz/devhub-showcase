@@ -4,9 +4,8 @@ import { type ComponentProps, useState } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@shared/theme/cn";
-
 import { isMediaUrl } from "../../displays/media/sources";
+import { cn } from "../../styles/cn";
 
 export const avatarVariants = cva(
   "relative inline-flex shrink-0 items-center justify-center overflow-visible rounded-full bg-muted font-normal text-muted-foreground shadow-md select-none",

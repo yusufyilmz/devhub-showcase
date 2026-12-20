@@ -136,7 +136,7 @@ export function ChatScreen({
           }
           settings={
             <>
-              <ThemeToggle />
+              <ThemeToggle companionLabels={help} />
               {accountMenu}
             </>
           }

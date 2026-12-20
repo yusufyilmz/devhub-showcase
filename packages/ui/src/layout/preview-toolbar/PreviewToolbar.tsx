@@ -1,7 +1,6 @@
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { Toolbar } from "../../actions/toolbar";
+import { cn } from "../../styles/cn";
 
 export const previewDevices = ["desktop", "phone"] as const;
 export const previewAppearances = ["light", "dark"] as const;

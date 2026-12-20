@@ -1,0 +1,102 @@
+{
+  "agents": {
+    "commands": {
+      "agents": "Regenerate this guide after changing its inputs",
+      "build:studio": "Build MyDevStudio for production",
+      "check": "Check staged changes without writing",
+      "check:agents": "Check AGENTS.md without writing",
+      "check:quick": "Check lint, complexity and package exports",
+      "dev:studio": "Start MyDevStudio on port 3001",
+      "generate:artifacts": "Regenerate package catalogs and this guide",
+      "generate:catalogs": "Regenerate package catalogs",
+      "health": "Run maintenance checks and save the report",
+      "lookup": "Add a query to search all repository references",
+      "storybook": "Start Storybook on port 6006",
+      "supabase:start": "Start the local Studio database",
+      "supabase:start:full": "Include Supabase Studio",
+      "test": "Run workspace tests with Turbo",
+      "test:affected": "Test affected workspaces",
+      "test:unit": "Run the unit projects in one Vitest invocation",
+      "typecheck": "Check root and workspace types",
+      "verify": "Run static and security checks, then affected typechecks and tests",
+      "verify:affected": "Run quick checks, affected types and tests",
+      "verify:full": "Run static and security checks, all typechecks and tests, builds and maintenance audits"
+    }
+  },
+  "checks": { "secrets": "check:secrets:worktree" },
+  "exports": {
+    "@shared/lib": ["./src/index.ts", "./src/services/"]
+  },
+  "generators": {
+    "componentDirectory": "packages/ui/src/core",
+    "configScope": "@shared",
+    "scope": "@shared"
+  },
+  "health": {
+    "accessibility": ["apps", "packages"],
+    "buildDirectory": "apps/my-dev-studio/.next",
+    "examples": [".env.example", "apps/my-dev-studio/.env.example"],
+    "externalClasses": ["rdp-", "sb-"],
+    "keptCss": [],
+    "schemas": ["packages/env/src/index.ts", "packages/env/src/supabase-public.ts"],
+    "sources": ["apps", "packages", "tools"]
+  },
+  "hostManifest": "apps/my-dev-studio/package.json",
+  "i18n": { "files": ["packages/i18n/src/messages.test.ts"], "project": "@shared/i18n" },
+  "skills": {
+    "optionalAliases": [".cursor/skills"],
+    "requiredAliases": [".claude/skills", ".codex/skills"],
+    "retiredPackages": {
+      "@shared/ui_old": "@shared/ui",
+      "@shared/ui-v2": "@shared/ui"
+    }
+  },
+  "staged": {
+    "skipAgents": [
+      "apps/*/src/**/*.{js,jsx,ts,tsx,css}",
+      "apps/*/uitests/**/*.{ts,tsx}",
+      "packages/*/src/**/*.{js,jsx,ts,tsx,css}"
+    ],
+    "skipCatalogs": [
+      "apps/*/src/**/*.{js,jsx,ts,tsx,css}",
+      "apps/*/uitests/**/*.{ts,tsx}",
+      "docs/**/*.{md,mdx}"
+    ]
+  },
+  "storybook": {
+    "directory": "apps/storybook-app",
+    "exclude": ["storybook-app.mdx"],
+    "prefixes": {
+      "apps/my-dev-studio/src/features/": "apps/my-dev-studio/src/",
+      "apps/my-dev-studio/src/features/pageforge/": "packages/pageforge/src/",
+      "apps/my-dev-studio/src/features/portfolios/public/": "packages/pageforge/src/portfolio/",
+      "apps/storybook-app/src/stories/pageforge-guide.": "packages/pageforge/src/start-here.",
+      "apps/storybook-app/src/stories/pageforge-mockups/": "packages/pageforge/src/trials/",
+      "packages/pageforge/src/editor/": "packages/pageforge/src/"
+    },
+    "roots": {
+      "assistant": "Assistant",
+      "my-dev-studio": "App",
+      "my-fitness-app": "Fitness",
+      "pageforge": "PageForge",
+      "storybook-app": "Storybook",
+      "trello": "Trello",
+      "ui": "UI"
+    },
+    "titles": {
+      "App/Site/Page Shell": "UI/Layout/Page Shell",
+      "PageForge/Page Builder": "PageForge/Original/Page Builder",
+      "PageForge/Portfolio/CV Settings Editor": "Studio/cv-settings-editor/CvSettingsEditor",
+      "PageForge/Portfolio/Layout Editor": "Studio/layout-editor/LayoutEditor",
+      "PageForge/Portfolios/Managed Portfolios/Transfer Portfolio": "Studio/transfer-portfolio/TransferPortfolio",
+      "PageForge/Portfolios/Review Section": "UI/Sections/Review Section",
+      "PageForge/Site Builder/Create Page Form": "PageForge/Site/Create Page Form",
+      "PageForge/Site Builder/Site Apps View": "PageForge/Site/Apps",
+      "PageForge/Site Builder/Site Languages": "PageForge/Site/Languages",
+      "PageForge/Site Builder/Sites View": "PageForge/Live builders",
+      "PageForge/Start Here": "PageForge/Start here",
+      "PageForge/Trials/Page Forge": "PageForge/Trials/Builders"
+    }
+  },
+  "uiPackage": "@shared/ui"
+}

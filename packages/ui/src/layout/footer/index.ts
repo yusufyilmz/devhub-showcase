@@ -1,5 +1,6 @@
 export { Footer, FooterPlatform } from "./Footer";
 export type {
+  FooterLabels,
   FooterLink,
   FooterLinkGroup,
   FooterOptions,

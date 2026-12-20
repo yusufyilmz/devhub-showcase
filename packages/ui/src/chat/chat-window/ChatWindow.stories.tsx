@@ -3,10 +3,9 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor } from "storybook/test";
 
-import { cn } from "@shared/theme/cn";
-
 import { Button } from "../../actions/button";
 import { figmaDesign } from "../../story-helpers/figmaDesign";
+import { cn } from "../../styles/cn";
 import { ChatBubble } from "../chat-bubble";
 import type { ChatStarterOption } from "../chat-starters";
 import { ChatWindow, type ChatWindowProps } from "./ChatWindow";

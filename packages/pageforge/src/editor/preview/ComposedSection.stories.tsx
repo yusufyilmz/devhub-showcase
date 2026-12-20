@@ -26,7 +26,7 @@ const meta = {
     width: "contained",
   },
   component: ComposedSection,
-  title: "PageForge/Editor/Composed Section",
+  title: "PageForge/Preview/Composed Section",
 } satisfies Meta<typeof ComposedSection>;
 export default meta;
 type Story = StoryObj<typeof meta>;

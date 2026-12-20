@@ -1,4 +1,3 @@
-import type { AppearanceValues } from "@shared/config/theme";
 import {
   applySectionCommands,
   copySection,
@@ -12,6 +11,7 @@ import {
   type PageForgeSectionDraft,
   pageForgePageDraftSchema,
 } from "@shared/types/page";
+import type { AppearanceValues } from "@shared/ui/theme/appearance";
 
 import type { Space } from "./appearance";
 import { allocate, editHeading, examples, type Sheet, slots } from "./fixtures";

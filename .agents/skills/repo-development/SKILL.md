@@ -1,10 +1,31 @@
 ---
 name: repo-development
-description: Use when implementing changes in MyDevStudio or choosing workspace
-  scripts and coding conventions.
-disable-model-invocation: true
+description: Use when implementing or debugging MyDevStudio features across
+  routes, auth, services, client state, assistant, CVs, translations, config,
+  Trello or utilities, including changes that span packages.
 ---
 
-# MyDevStudio development
+# Develop MyDevStudio
 
-Read the affected app or package skill from [AGENTS.md](../../../AGENTS.md#package-and-app-skills). Use [code placement and conventions](../../../docs/conventions.md) for ownership and imports. Use the [development workflow](../mydevstudio-development/references/workflow.md) for the checkout's setup and commands. Before finishing, use the verification gates for the changed behavior.
+Follow root and scoped `AGENTS.md` and the [engineering conventions](../../../docs/conventions.md). Trace the requested behavior from each caller to its owner. Confirm the public export, implementation and nearest test before editing.
+
+## Decision map
+
+For stored fields, start with [compatibility](references/persisted-fields.md). Open only the workflows for contracts that change.
+
+| Change                                                     | Workflow                            |
+| ---------------------------------------------------------- | ----------------------------------- |
+| Routes, actions, screens, profile saves or editor recovery | [Studio](workflows/studio.md)       |
+| Sign-in, sessions, origins or consent                      | [Auth](workflows/auth.md)           |
+| Services, persistence, owner checks or quotas              | [Lib](workflows/lib.md)             |
+| Browser hooks, stores or draft storage                     | [Runtime](workflows/runtime.md)     |
+| Chat, proposals, CV import or extraction                   | [Assistant](workflows/assistant.md) |
+| CV layout, visibility or downloads                         | [PDF](workflows/cv-pdf.md)          |
+| Interface labels or locale                                 | [i18n](workflows/i18n.md)           |
+| Site URLs, companion copy or defaults                      | [Config](workflows/config.md)       |
+| Trello boards, cards or API                                | [Trello](workflows/trello.md)       |
+| Generic helpers or logging                                 | [Utils](workflows/utils.md)         |
+
+Use the [skill map](../../../AGENTS.md#package-and-app-skills) for UI, Storybook, sections and design. Use [repo-workflow](../repo-workflow/SKILL.md) for setup, commands and failing checks.
+
+Use fictional fixtures and stub providers. Run focused tests, affected typechecks and the [verification gates](../../../AGENTS.md#verification-gates). Report results and gaps.

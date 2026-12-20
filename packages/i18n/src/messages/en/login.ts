@@ -1,6 +1,23 @@
 const googleFailed = "Google sign in did not complete. Try again or use your password.";
 
 export const loginEn = {
+  form: {
+    access: "Workspace access",
+    email: "Email",
+    emailPlaceholder: "you@example.com",
+    failure: "Could not sign in.",
+    google: "Continue with Google",
+    hidePassword: "Hide password",
+    localFailure: "Local login failed.",
+    localLogin: "Continue as local test user",
+    localNotice: "Development only · Uses your local Supabase test account",
+    orEmail: "or sign in with email",
+    password: "Password",
+    showPassword: "Show password",
+    signingIn: "Signing in…",
+    visualDescription: "Sign in to access your saved work and manage your account.",
+    visualTitle: "Pick up where you left off.",
+  },
   siteLoginScreen: {
     "my-dev-studio": {
       backLabel: "← Back to portfolio",

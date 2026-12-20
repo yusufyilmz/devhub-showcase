@@ -12,7 +12,7 @@ const checkout = {
 const meta = {
   args: { entries: [{ content: <p>Sample order · €18</p>, id: "sample" }], label: "Bag" },
   component: BasketCollection,
-  title: "PageForge/Editor/Basket and payment",
+  title: "PageForge/Preview/Basket Collection",
 } satisfies Meta<typeof BasketCollection>;
 export default meta;
 type Story = StoryObj<typeof meta>;

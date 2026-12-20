@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { SectionHeading, type SectionHeadingProps } from "../section-heading";
 
 export type SectionHeaderLayout = "stacked" | "inline" | "compact";

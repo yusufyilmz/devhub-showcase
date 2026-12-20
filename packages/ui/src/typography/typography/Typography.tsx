@@ -1,5 +1,4 @@
-import { cn } from "@shared/theme/cn";
-
+import { cn } from "../../styles/cn";
 import { typographyVariants } from "./styles";
 import type { TypographyProps } from "./types";
 

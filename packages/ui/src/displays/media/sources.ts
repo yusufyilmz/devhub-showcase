@@ -1,4 +1,4 @@
-import { safeLink } from "@shared/utils";
+import { safeLink } from "../../utils/safe-link";
 export function isNativeVideo(url: string | undefined): url is string {
   return Boolean(url && safeLink(url) && /\.(mp4|webm|ogg|ogv)(?:[?#]|$)/i.test(url));
 }

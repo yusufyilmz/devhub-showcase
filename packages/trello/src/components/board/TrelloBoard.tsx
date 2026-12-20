@@ -2,9 +2,9 @@ import { type CSSProperties, type FC, useEffect, useState } from "react";
 
 import { shallow } from "zustand/shallow";
 
-import { cn } from "@shared/theme/cn";
 import { Alert } from "@shared/ui/alert";
 import { Button } from "@shared/ui/button";
+import { cn } from "@shared/ui/cn";
 import { Flex } from "@shared/ui/flex";
 import { TextField } from "@shared/ui/text-field";
 import { Typography } from "@shared/ui/typography";

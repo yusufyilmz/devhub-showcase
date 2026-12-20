@@ -1,21 +1,24 @@
 ---
 name: create-plan
-description: "Write, resume or verify implementation plans with stable task IDs
-  under .agents/plans."
+description: "Write, resume or check off implementation plans in .agents/plans. Use when
+  asked to plan a feature or refactor, continue an existing plan, record progress
+  or check whether a plan is done."
 ---
 
 # Plan and track implementation
 
-Read the existing plan, applicable instructions and affected source. Follow the [planning and execution workflow](workflows/plan-and-execute.md). For a new plan, use the [template](references/plan-template.md) at `.agents/plans/YYYY-MM-DD-short-slug.md`.
+Plans outlive a session, so the next reader must be able to tell what is done and why from the file alone.
 
-Define the goal, scope, risks, ownership boundaries and observable acceptance criteria. Order tasks by dependency with verified paths, commands and expected results. Include red/green/refactor for code and separate validation, documentation, review and rollout tasks where applicable.
+- **New plan.** Read the affected source first, then fill the [template](references/plan-template.md) at `.agents/plans/YYYY-MM-DD-short-slug.md`. The [workflow](workflows/plan-and-execute.md#write) covers ordering and scope.
+- **Existing plan.** Check its claims against the current code before continuing. A ticked box from an older session is a claim, not proof. Follow [execution](workflows/plan-and-execute.md#execute) and keep existing IDs, states and evidence.
+- **"Is this plan done?"** Compare each acceptance criterion with the code and tests, then report done, open and superseded items. Change the file only when asked.
 
-End with a single `## Execution checklist` using stable unique IDs: `- [ ] **P1.1** Description`. Preserve existing IDs, states and evidence on resume. Add IDs in place for legacy tasks.
+Keep one `## Execution checklist` with stable, unique IDs: `- [ ] **P1.1** Description`. Only the `## Completion evidence` table follows it.
 
-After verifying the acceptance criteria, record the observed result:
+Tick a task after you have seen its acceptance criterion pass:
 
 ```sh
 node .agents/skills/create-plan/scripts/mark-task.mjs <plan-path> --id P1.1 --evidence "<observed result>"
 ```
 
-The helper records supplied evidence. If unavailable, update the same checklist manually. Keep unverified tasks open and include verified plan updates with the implementation when committing is authorized.
+The helper ticks the box and stores the evidence you give it. It runs no checks. Evidence is one line of up to 500 characters without `|`. If the helper cannot run, edit the same checklist and table by hand.

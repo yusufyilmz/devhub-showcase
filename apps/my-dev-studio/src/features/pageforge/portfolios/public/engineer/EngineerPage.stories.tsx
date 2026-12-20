@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { getPortfolioResources } from "@shared/pageforge/portfolio";
 import { EngineerPage } from "@shared/pageforge/portfolio/ui";
-import { pageProfile } from "@shared/test-fixtures/page-profile";
+import { pageProfile } from "@shared/test/fixtures/page-profile";
 import type { PortfolioProfile } from "@shared/types";
 
 const meta = {
@@ -22,7 +22,7 @@ const meta = {
   decorators: [(Story) => <Story />],
   id: "apps-my-dev-studio-views-porfolio-engineer-engineer-page",
   parameters: { layout: "fullscreen", pageCanvas: true },
-  title: "PageForge/Portfolio/Engineer/Engineer Page",
+  title: "PageForge/Portfolios/Public/Engineer/Engineer Page",
 } satisfies Meta<typeof EngineerPage>;
 
 export default meta;

@@ -1,12 +1,18 @@
 import { ProductFooter } from "../../layout/footer/ProductFooter";
 import type { StudioFooterProps } from "./types";
 
-export function StudioFooter({ locale, footerLanguage }: StudioFooterProps) {
+export function StudioFooter({
+  homeHref,
+  footerGroups,
+  footerLabels,
+  footerLanguage,
+}: StudioFooterProps) {
   return (
     <ProductFooter
-      action={{ href: "/studio", signedIn: true }}
+      footerGroups={footerGroups}
+      footerLabels={footerLabels}
+      homeHref={homeHref}
       language={footerLanguage}
-      locale={locale}
     />
   );
 }

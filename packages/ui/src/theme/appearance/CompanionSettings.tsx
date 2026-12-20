@@ -1,10 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
-
-import { useMessages } from "@shared/i18n/react";
-import { accountPreferenceSession, companionStorage } from "@shared/runtime/storage";
 
 import { Button } from "../../actions/button";
+import { useCompanionLayout } from "../../chat/agent-companion/layout-storage";
 import {
   clampLauncherSize,
   compactLauncherSize,
@@ -13,17 +10,20 @@ import {
   minLauncherSize,
 } from "../../chat/agent-companion/sizing";
 
-export function CompanionSettings() {
-  const copy = useMessages().chat.companion;
-  const [layout, setLayout] = useState<ReturnType<typeof companionStorage.readLayout>>();
-  useEffect(() => {
-    const refresh = () => setLayout(companionStorage.readLayout("studio"));
-    refresh();
-    return accountPreferenceSession.subscribe(refresh);
-  }, []);
+const defaults = {
+  hide: "Hide companion",
+  settings: "Companion",
+  show: "Show companion",
+};
+
+export type CompanionSettingsLabels = Partial<typeof defaults>;
+
+export function CompanionSettings({ labels }: { labels?: CompanionSettingsLabels }) {
+  const copy = { ...defaults, ...labels };
+  const { layout, save } = useCompanionLayout("studio");
   const size = layout?.size ?? compactLauncherSize;
   function change(patch: { hidden?: boolean; size?: number }) {
-    companionStorage.writeLayout("studio", { x: 1, y: 1, ...layout, ...patch });
+    save({ x: 1, y: 1, ...layout, ...patch });
   }
   return (
     <div className="flex flex-wrap items-center gap-xs">
