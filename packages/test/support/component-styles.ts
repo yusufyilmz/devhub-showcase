@@ -4,18 +4,52 @@ import { relative, resolve } from "node:path";
 
 import { type BuildOptions, build, type Plugin } from "esbuild";
 
-function classSelectors(css: string) {
-  const rules = css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(?:^|[;{}])\s*([^;{}]+)(?=\{)/g);
-  const classes = new Set<string>();
+// Split on separators that sit outside parentheses and attribute brackets.
+function splitTopLevel(selector: string, separator: RegExp) {
+  const parts: string[] = [];
+  let depth = 0;
+  let current = "";
 
-  for (const [, selector = ""] of rules) {
-    if (selector.startsWith("@")) continue;
-    for (const match of selector.matchAll(/\.-?[a-zA-Z_][\w-]*/g)) {
-      classes.add(match[0].slice(1));
+  for (const char of selector) {
+    if (char === "(" || char === "[") depth += 1;
+    if (char === ")" || char === "]") depth -= 1;
+    if (depth === 0 && separator.test(char)) {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+      continue;
+    }
+    current += char;
+  }
+
+  if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+const classPattern = /\.-?[a-zA-Z_][\w-]*/g;
+const hasClass = /\.-?[a-zA-Z_]/;
+const contextPseudo = /:(?:not|has)\([^)]*\)/g;
+
+// A rule applies only where every class in its selector is used, such as
+// `.library-section.section-type-plans` or `.about-intro .eyebrow`. A selector scoped
+// by an element or attribute (`:root[data-theme] .eyebrow`) only restyles a class.
+function classScopes(css: string) {
+  const rules = css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(?:^|[;{}])\s*([^;{}]+)(?=\{)/g);
+  const scopes = new Map<string, string[]>();
+
+  for (const [, selectorList = ""] of rules) {
+    if (selectorList.startsWith("@")) continue;
+    for (const selector of splitTopLevel(selectorList, /,/)) {
+      const [scope = ""] = splitTopLevel(selector, /[\s>+~]/);
+      if (!hasClass.test(scope.replace(contextPseudo, ""))) continue;
+      const classes = Array.from(
+        selector.replace(contextPseudo, "").matchAll(classPattern),
+        ([name]) => name.slice(1),
+      );
+      scopes.set([...new Set(classes)].sort().join(" "), [...new Set(classes)]);
     }
   }
 
-  return classes;
+  return [...scopes.values()];
 }
 
 export function componentStyleFiles(source: string, exclude: string[] = []) {
@@ -45,16 +79,14 @@ function uncoveredClasses(
     ).flat(),
   );
 
-  return stylesheets.flatMap(({ file, classes }) =>
-    cssInputs.has(file)
-      ? []
-      : [...classes]
-          .filter((className) => tokens.has(className))
-          .map((className) => ({ className, file })),
-  );
+  return stylesheets.flatMap(({ file, scopes }) => {
+    if (cssInputs.has(file)) return [];
+    const used = scopes.filter((classes) => classes.every((className) => tokens.has(className)));
+    return [...new Set(used.flat())].map((className) => ({ className, file }));
+  });
 }
 
-type ComponentStylesheet = { file: string; classes: ReadonlySet<string> };
+type ComponentStylesheet = { file: string; scopes: readonly (readonly string[])[] };
 
 interface StylesheetAuditOptions extends Pick<BuildOptions, "stdin"> {
   entryPoints?: string[];
@@ -80,9 +112,9 @@ export async function findMissingStyles({
   stylesheetFiles,
   stdin,
 }: StylesheetAuditOptions) {
-  const stylesheets = stylesheetFiles.map((file) => ({
-    classes: classSelectors(readFileSync(file, "utf8")),
+  const stylesheets = [...new Set(stylesheetFiles)].map((file) => ({
     file,
+    scopes: classScopes(readFileSync(file, "utf8")),
   }));
   const result = await build({
     absWorkingDir: root,

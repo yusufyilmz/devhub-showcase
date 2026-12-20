@@ -1,3 +1,5 @@
+import "./services-section.css";
+
 import { SectionItemContent } from "../content/SectionItemContent";
 import { Section } from "../core/section";
 import type { SectionProps } from "../types";

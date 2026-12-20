@@ -1,3 +1,5 @@
+import "../core/section-views.css";
+
 import { cn } from "cn";
 import { ArrowUpRight, Check } from "lucide-react";
 

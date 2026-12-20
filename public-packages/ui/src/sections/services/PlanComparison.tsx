@@ -1,3 +1,5 @@
+import "./plans-section.css";
+
 import { cn } from "cn";
 import { Check } from "lucide-react";
 

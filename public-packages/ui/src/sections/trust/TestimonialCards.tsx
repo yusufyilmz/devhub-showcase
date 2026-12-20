@@ -1,3 +1,5 @@
+import "../core/section-views.css";
+
 import type { CSSProperties } from "react";
 
 import { Quote } from "lucide-react";
