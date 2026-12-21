@@ -16,9 +16,9 @@ export default {
     </CommandGroup>
   </CommandList>
 </Command>`,
-  id: "mydevstudio-v2-command",
+  id: "mystudio-v2-command",
   imports: [
-    'import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@mydevstudio/ui/command";',
+    'import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@mystudio/ui/command";',
   ],
   metadata: { nestable: false },
 };

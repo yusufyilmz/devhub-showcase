@@ -13,7 +13,7 @@ const options = [
   "--mission",
   "Find concrete tenant isolation regressions and return evidence.",
   "--scope",
-  "apps/mydevstudio/src/features/auth",
+  "apps/devstudio/src/features/auth",
 ];
 
 function run(root, ...args) {

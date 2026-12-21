@@ -5,7 +5,7 @@ Store each agent in `.agents/agents/<kebab-case-name>.md`. `.claude/agents` is a
 ```md
 ---
 name: access-reviewer
-description: Review MyDevStudio server changes for authorization regressions. Use when a diff touches identity, permissions or ownership.
+description: Review MyStudio server changes for authorization regressions. Use when a diff touches identity, permissions or ownership.
 tools: Read, Grep, Glob
 model: inherit
 ---

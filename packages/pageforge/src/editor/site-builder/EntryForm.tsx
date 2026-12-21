@@ -1,9 +1,9 @@
 import type { PageForgeCollectionDraft } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { Input } from "@mydevstudio/ui/input";
-import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { Input } from "@mystudio/ui/input";
+import { Label } from "@mystudio/ui/label";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { sitePanel } from "./styles";
 

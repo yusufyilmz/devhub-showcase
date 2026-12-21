@@ -1,7 +1,7 @@
 ---
-"@mydevstudio/devtools": minor
-"@mydevstudio/services": minor
-"@mydevstudio/ui": minor
+"@mystudio/devtools": minor
+"@mystudio/services": minor
+"@mystudio/ui": minor
 ---
 
 Restructure

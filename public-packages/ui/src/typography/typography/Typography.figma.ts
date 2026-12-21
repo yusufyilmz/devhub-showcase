@@ -11,6 +11,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<Typography${renderProp("variant", typeof variant === "string" ? variant : undefined)}>{${JSON.stringify(text)}}</Typography>`,
-  id: "mydevstudio-typography",
-  imports: ['import { Typography } from "@mydevstudio/ui/typography";'],
+  id: "mystudio-typography",
+  imports: ['import { Typography } from "@mystudio/ui/typography";'],
 };

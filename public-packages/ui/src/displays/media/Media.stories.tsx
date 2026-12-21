@@ -152,7 +152,7 @@ const portfolio = {
   details: {
     description: "A personal portfolio with projects and a CV.",
     label: "Portfolio",
-    link: { href: "https://mydevstudio.vercel.app/yusufyilmz", label: "View a portfolio" },
+    link: { href: "https://mystudio.vercel.app/yusufyilmz", label: "View a portfolio" },
     title: "Ideas made real.",
   },
   imageUrl: "/examples/orbit-brand.svg",

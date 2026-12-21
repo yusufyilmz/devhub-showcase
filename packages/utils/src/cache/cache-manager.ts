@@ -17,7 +17,7 @@ export interface CacheInfo {
   size: number;
 }
 
-const CACHE_PREFIX = "mydevstudio";
+const CACHE_PREFIX = "mystudio";
 
 /**
  * Get information about all caches

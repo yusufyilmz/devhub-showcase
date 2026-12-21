@@ -14,7 +14,7 @@ const showEditAction = instance.getBoolean("Show edit action");
 
 export default {
   example: figma.code`<AssistantFeedbackItem${renderProp("field", instance.getString("Field"))}${renderProp("issue", instance.getString("Issue"))}${renderProp("recommendation", instance.getString("Recommendation"))}${renderProp("resolution", resolution)}${renderProp("showEditAction", showEditAction)} onEdit={edit} />`,
-  id: "mydevstudio-v2-assistant-feedback-item",
-  imports: ['import { AssistantFeedbackItem } from "@mydevstudio/ui/assistant-feedback-item";'],
+  id: "mystudio-v2-assistant-feedback-item",
+  imports: ['import { AssistantFeedbackItem } from "@mystudio/ui/assistant-feedback-item";'],
   metadata: { nestable: true },
 };

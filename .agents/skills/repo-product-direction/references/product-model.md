@@ -4,7 +4,7 @@ Sources of truth, in order: the Notion ticket you are implementing, the [Product
 
 ## What we are building
 
-**MyDevStudio** is the umbrella brand. It hosts three products:
+**MyStudio** is the umbrella brand. It hosts three products:
 
 | Product | What it is | Where it lives |
 | --- | --- | --- |
@@ -43,6 +43,6 @@ Compatibility: keep `/s/{handle}`, `/p/{id}`, `/{username}/edit`, `/{username}/c
 The Notion board ("Devhub showcase") has two kinds of tickets, ordered by **Implementation order**:
 
 - **Feature tickets** (`PFG-0xx`, e.g. PFG-026 Studio home, PFG-027 Create a draft page) own shared behavior, routes and data contracts.
-- **V12 screen tickets** (`V12 · ...`, e.g. PFG-043 MyDevStudio home) own one screen's content, visual states and evidence. Each names the V12 mockup locator, where to start in the repo, existing visual anchors and acceptance criteria.
+- **V12 screen tickets** (`V12 · ...`, e.g. PFG-043 MyStudio home) own one screen's content, visual states and evidence. Each names the V12 mockup locator, where to start in the repo, existing visual anchors and acceptance criteria.
 
 Some feature tickets carry a dated "Implementation review" note that lists what was missing at that time. Read it first, then check each gap against the current code.

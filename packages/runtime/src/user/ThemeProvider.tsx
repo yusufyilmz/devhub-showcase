@@ -8,7 +8,7 @@ import {
   interfaceThemePresets,
   isAppearanceValue,
   themeOptions,
-} from "@mydevstudio/ui/theme/appearance";
+} from "@mystudio/ui/theme/appearance";
 
 import { accountPreferenceSession } from "../storage/accountPreferenceSession";
 import { themePreferenceAliases } from "../storage/themePreferences";

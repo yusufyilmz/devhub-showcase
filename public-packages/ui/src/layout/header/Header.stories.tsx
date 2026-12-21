@@ -175,7 +175,7 @@ export const Default: Story = {
         leading={
           <>
             <MenuTrigger items={publicLinks} title="Menu" />
-            <Brand className="@sm:hidden" href="#" kind="mark" label="mydevstudio home" />
+            <Brand className="@sm:hidden" href="#" kind="mark" label="mystudio home" />
             <div className="hidden @sm:block">{args.leading}</div>
           </>
         }
@@ -289,7 +289,7 @@ export const Mobile: Story = {
         leading={
           <>
             <MenuTrigger items={publicLinks} title="Studio" />
-            <Brand href="#" kind="mark" label="mydevstudio home" />
+            <Brand href="#" kind="mark" label="mystudio home" />
           </>
         }
         settings={appearance}
@@ -313,7 +313,7 @@ export const Mobile: Story = {
           leading={
             <>
               <MenuTrigger items={publicLinks} title="Menu" />
-              <Brand href="#" kind="mark" label="mydevstudio home" />
+              <Brand href="#" kind="mark" label="mystudio home" />
             </>
           }
           settings={appearance}
@@ -460,7 +460,7 @@ export const AllVariants: Story = {
               leading={
                 <>
                   <MenuTrigger items={publicLinks} title="Menu" />
-                  <Brand href="#" kind="mark" label="mydevstudio home" />
+                  <Brand href="#" kind="mark" label="mystudio home" />
                 </>
               }
               settings={appearance}

@@ -25,6 +25,6 @@ const rows = state === "results" ? figma.code`{exampleRows}` : "";
 
 export default {
   example: figma.code`<CatalogPicker${renderProp("filterLabel", instance.getString("Filter label"))}${renderProp("viewport", viewport)}${renderProp("state", state)}${headingProp} query={query} onQueryChange={setQuery} preview={preview}>${rows}</CatalogPicker>`,
-  id: "mydevstudio-v2-catalog-picker",
-  imports: ['import { CatalogPicker } from "@mydevstudio/ui/catalog-picker";'],
+  id: "mystudio-v2-catalog-picker",
+  imports: ['import { CatalogPicker } from "@mystudio/ui/catalog-picker";'],
 };

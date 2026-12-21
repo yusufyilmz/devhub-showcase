@@ -3,10 +3,10 @@ import styles from "./playground.module.css";
 import { useState } from "react";
 
 import type { SectionCommand } from "@internal/pageforge/sections";
-import { Button } from "@mydevstudio/ui/button";
-import { Check, Pencil, Sparkles, X } from "@mydevstudio/ui/icons";
-import { Input } from "@mydevstudio/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "@mydevstudio/ui/popover";
+import { Button } from "@mystudio/ui/button";
+import { Check, Pencil, Sparkles, X } from "@mystudio/ui/icons";
+import { Input } from "@mystudio/ui/input";
+import { Popover, PopoverContent, PopoverTrigger } from "@mystudio/ui/popover";
 
 import type { CopyField } from "./copyFields";
 import type { Photo } from "./fixtures";

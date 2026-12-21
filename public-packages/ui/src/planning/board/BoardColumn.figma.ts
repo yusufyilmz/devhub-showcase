@@ -56,7 +56,7 @@ export default {
   example: withCards
     ? figma.code`<BoardColumn${props}>{cards}</BoardColumn>`
     : figma.code`<BoardColumn${props} />`,
-  id: "mydevstudio-v2-board-column",
-  imports: ['import { BoardColumn } from "@mydevstudio/ui/board-column";'],
+  id: "mystudio-v2-board-column",
+  imports: ['import { BoardColumn } from "@mystudio/ui/board-column";'],
   metadata: { nestable: true },
 };

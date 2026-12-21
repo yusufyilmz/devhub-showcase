@@ -2,7 +2,7 @@
 
 import { useMessages } from "@internal/config/i18n/react";
 import { type PageForgeSectionNode, pageForgeGroupSettingsSchema } from "@internal/types/page";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { cardCollections } from "../../sections/block-layout";
 import { Choice } from "../shared/DesignFields";

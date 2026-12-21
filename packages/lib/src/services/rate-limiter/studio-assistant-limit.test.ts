@@ -51,7 +51,7 @@ describe("Shared daily budgets", () => {
     await allowPortfolioChat("main", "192.0.2.2");
     const [first, second] = evaluate.mock.calls.map((call) => call[1]);
     expect(first[0]).not.toBe(second[0]);
-    expect(first.slice(-2)).toEqual(["mydevstudio:chat:main", "mydevstudio:chat:global"]);
+    expect(first.slice(-2)).toEqual(["mystudio:chat:main", "mystudio:chat:global"]);
     expect(first.slice(-2)).toEqual(second.slice(-2));
     expect(JSON.stringify(first)).not.toContain("192.0.2.1");
   });

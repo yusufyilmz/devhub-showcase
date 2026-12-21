@@ -6,6 +6,6 @@ import figma from "figma";
 
 export default {
   example: figma.code`<Navigator items={items} />`,
-  id: "mydevstudio-v2-navigator",
-  imports: ['import { Navigator } from "@mydevstudio/ui/navigator";'],
+  id: "mystudio-v2-navigator",
+  imports: ['import { Navigator } from "@mystudio/ui/navigator";'],
 };

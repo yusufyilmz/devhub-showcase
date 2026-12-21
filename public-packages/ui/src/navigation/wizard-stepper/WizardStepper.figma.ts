@@ -12,6 +12,6 @@ const error = instance.getEnum("state", { error: true, normal: false });
 
 export default {
   example: figma.code`<WizardStepper${renderProp("viewport", viewport)}${renderProp("current", current)}${error ? " error errorMessage={stepError}" : ""} steps={steps} />`,
-  id: "mydevstudio-v2-wizard-stepper",
-  imports: ['import { WizardStepper } from "@mydevstudio/ui/wizard-stepper";'],
+  id: "mystudio-v2-wizard-stepper",
+  imports: ['import { WizardStepper } from "@mystudio/ui/wizard-stepper";'],
 };

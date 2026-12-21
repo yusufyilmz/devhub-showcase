@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<X />`,
-  id: "mydevstudio-v2-icon-x",
+  id: "mystudio-v2-icon-x",
   imports: ['import { X } from "lucide-react";'],
   metadata: { nestable: true },
 };

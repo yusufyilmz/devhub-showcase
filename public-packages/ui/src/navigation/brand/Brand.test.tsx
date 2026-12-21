@@ -9,7 +9,7 @@ describe("Brand", () => {
 
   it("links the wordmark and names an icon-only mark", () => {
     const { unmount } = render(<Brand href="/" />);
-    expect(screen.getByRole("link", { name: "mydevstudio." }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("link", { name: "mystudio." }).getAttribute("href")).toBe("/");
     unmount();
 
     render(<Brand href="/" kind="mark" label="Home" />);

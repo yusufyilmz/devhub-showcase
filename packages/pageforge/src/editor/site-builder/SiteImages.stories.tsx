@@ -21,7 +21,7 @@ const meta = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3127-36713",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3127-36713",
     },
   },
   title: "PageForge/Site Builder/Site Images",
@@ -56,7 +56,7 @@ export const ConversionUnavailable: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=3127-37720",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3127-37720",
     },
   },
   play: async ({ canvas, canvasElement }) => {

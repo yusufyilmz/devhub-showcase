@@ -2,7 +2,7 @@ import { authorableSections } from "@internal/types";
 import {
   SectionCatalogPreview as Preview,
   type SectionPreviewKind,
-} from "@mydevstudio/ui/portfolio/catalog";
+} from "@mystudio/ui/portfolio/catalog";
 
 import type { SectionExampleId, viewOnlySectionExamples } from "./preview-examples";
 

@@ -4,8 +4,8 @@ import {
   editorPanelStyles,
   optionsEditorStyles,
   SectionFields,
-} from "@mydevstudio/ui/portfolio/controls";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+} from "@mystudio/ui/portfolio/controls";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
 
 import type { OptionsEditorOptions } from "./types";
 

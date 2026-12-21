@@ -17,7 +17,7 @@ const media = instance.getEnum("Media", {
 
 export default {
   example: figma.code`<HoverOverlayCard${renderProp("state", state)}${renderProp("media", media)}${renderProp("title", instance.getString("title"))}${renderProp("description", instance.getString("description"))} />`,
-  id: "mydevstudio-v2-hover-overlay-card",
-  imports: ['import { HoverOverlayCard } from "@mydevstudio/ui/hover-overlay-card";'],
+  id: "mystudio-v2-hover-overlay-card",
+  imports: ['import { HoverOverlayCard } from "@mystudio/ui/hover-overlay-card";'],
   metadata: { nestable: false },
 };

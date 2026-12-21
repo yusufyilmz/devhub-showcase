@@ -14,13 +14,13 @@ import {
   aiEditProposalSchema,
   applyAiEdit,
 } from "@internal/types";
-import { AssistantProposal } from "@mydevstudio/ui/assistant-proposal";
-import { Button } from "@mydevstudio/ui/button";
-import { Card } from "@mydevstudio/ui/card";
-import { Checkbox } from "@mydevstudio/ui/checkbox";
-import { Label as LibraryLabel } from "@mydevstudio/ui/label";
-import { ProposalComparison } from "@mydevstudio/ui/portfolio/controls";
-import { Textarea as LibraryTextarea } from "@mydevstudio/ui/textarea";
+import { AssistantProposal } from "@mystudio/ui/assistant-proposal";
+import { Button } from "@mystudio/ui/button";
+import { Card } from "@mystudio/ui/card";
+import { Checkbox } from "@mystudio/ui/checkbox";
+import { Label as LibraryLabel } from "@mystudio/ui/label";
+import { ProposalComparison } from "@mystudio/ui/portfolio/controls";
+import { Textarea as LibraryTextarea } from "@mystudio/ui/textarea";
 
 import { ChatScreen } from "../../chat/ui/ChatScreen";
 import { isWorkspaceCommand } from "./account-preference-command";

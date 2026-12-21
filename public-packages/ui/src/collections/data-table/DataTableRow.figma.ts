@@ -14,6 +14,6 @@ const state = instance.getEnum("state", {
 
 export default {
   example: figma.code`<table><tbody><DataTableRow state=${JSON.stringify(state)}><td>${instance.getString("Header")}</td></DataTableRow></tbody></table>`,
-  id: "mydevstudio-v2-data-table-row",
-  imports: ['import { DataTableRow } from "@mydevstudio/ui/data-table";'],
+  id: "mystudio-v2-data-table-row",
+  imports: ['import { DataTableRow } from "@mystudio/ui/data-table";'],
 };

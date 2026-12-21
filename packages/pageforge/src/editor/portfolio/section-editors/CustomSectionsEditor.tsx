@@ -16,11 +16,11 @@ import {
   type SectionComposition,
   type SectionOptions,
 } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { Checkbox } from "@mydevstudio/ui/checkbox";
-import { Label } from "@mydevstudio/ui/label";
-import { EditorField } from "@mydevstudio/ui/portfolio/controls";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Button } from "@mystudio/ui/button";
+import { Checkbox } from "@mystudio/ui/checkbox";
+import { Label } from "@mystudio/ui/label";
+import { EditorField } from "@mystudio/ui/portfolio/controls";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
 
 import { LiveSectionPreview } from "../section-catalog/LiveSectionPreview";
 import { SectionCatalog } from "../section-catalog/SectionCatalog";

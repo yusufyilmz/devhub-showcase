@@ -11,7 +11,7 @@ const state = instance.getEnum("State", { Completed: "completed", Pending: "pend
 
 export default {
   example: figma.code`<SchedulingActivityRow${renderProp("time", instance.getString("Time"))}${renderProp("title", instance.getString("Title"))}${renderProp("description", instance.getString("Description"))}${renderProp("layout", layout)}${renderProp("state", state)} onCompletedChange={onCompletedChange} onOpen={onOpen} />`,
-  id: "mydevstudio-v2-scheduling-activity-row",
-  imports: ['import { SchedulingActivityRow } from "@mydevstudio/ui/scheduling-activity-row";'],
+  id: "mystudio-v2-scheduling-activity-row",
+  imports: ['import { SchedulingActivityRow } from "@mystudio/ui/scheduling-activity-row";'],
   metadata: { nestable: true },
 };

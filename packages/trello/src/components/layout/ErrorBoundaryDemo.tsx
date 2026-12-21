@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { Button } from "@mydevstudio/ui/button";
-import { Typography } from "@mydevstudio/ui/typography";
+import { Button } from "@mystudio/ui/button";
+import { Typography } from "@mystudio/ui/typography";
 
 import { TrelloErrorBoundary } from "./TrelloErrorBoundary";
 

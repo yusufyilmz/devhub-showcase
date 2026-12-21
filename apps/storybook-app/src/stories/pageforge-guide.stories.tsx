@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { FileText, Globe, Layers } from "@mydevstudio/ui/icons";
+import { FileText, Globe, Layers } from "@mystudio/ui/icons";
 
 import { GuidePage, guideParameters, StoryLink } from "../guide/guide";
 import { storyHref } from "../links";
@@ -13,7 +13,7 @@ const meta = {
 } satisfies Meta;
 
 export default meta;
-const prefix = "apps-mydevstudio-views-pageforge";
+const prefix = "apps-mystudio-views-pageforge";
 const builders = [
   {
     description: "Manage the pages in a site. Choose Home or Menu to open that page.",

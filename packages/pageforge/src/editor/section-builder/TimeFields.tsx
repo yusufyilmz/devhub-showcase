@@ -4,8 +4,8 @@ import { useId, useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import { type PageForgeSectionNode as Node, pageForgeSectionBlocks } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { SwitchField } from "./ContentControls";
 

@@ -25,7 +25,7 @@ export const LocalLogin: Story = { args: { localTestEndpoint: "#storybook-local-
 export const WithError: Story = {
   args: { initialError: "The sign-in session expired. Please try again." },
 };
-export const Branded: Story = { args: { brand: "MyDevStudio", eyebrow: "YOUR PRIVATE WORKSPACE" } };
+export const Branded: Story = { args: { brand: "Mystudio", eyebrow: "YOUR PRIVATE WORKSPACE" } };
 export const WithNotice: Story = {
   args: {
     notice: <p className="text-xs text-muted-foreground">Review the policies before continuing.</p>,

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-import { PublicationSchedule as Schedule } from "@mydevstudio/ui/portfolio";
+import { PublicationSchedule as Schedule } from "@mystudio/ui/portfolio";
 
 import { scheduledInstant } from "./schedule-time";
 import type { PublicationScheduleProps, PublicationScheduleRecord } from "./types";

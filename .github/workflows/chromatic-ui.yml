@@ -67,7 +67,7 @@ jobs:
 
       - name: Build the UI Storybook
         if: env.CHROMATIC_PROJECT_TOKEN != ''
-        run: pnpm --filter storybook-app build-storybook --stats-json
+        run: pnpm --filter storybook build-storybook --stats-json
 
       - name: Run Chromatic
         if: env.CHROMATIC_PROJECT_TOKEN != ''

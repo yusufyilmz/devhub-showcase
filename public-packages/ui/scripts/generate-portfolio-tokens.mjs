@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 import { getThemePalette, portfolioAccents } from "../src/theme/model/portfolio-themes.ts";
 
-const file = new URL(import.meta.resolve("@mydevstudio/ui/portfolio.css"));
+const file = new URL(import.meta.resolve("@mystudio/ui/portfolio.css"));
 const roles = {
   bg: "background",
   border: "border",
@@ -13,7 +13,7 @@ const roles = {
 };
 
 const lines = [
-  "/* Generated from the UI theme model. Run pnpm --filter @mydevstudio/ui generate:portfolio-tokens. */",
+  "/* Generated from the UI theme model. Run pnpm --filter @mystudio/ui generate:portfolio-tokens. */",
   ":root {",
 ];
 for (const mode of ["light", "dark"]) {
@@ -42,7 +42,7 @@ const css = `${lines.join("\n")}\n`;
 if (process.argv.includes("--check")) {
   if (readFileSync(file, "utf8") !== css) {
     throw new Error(
-      "Portfolio tokens are stale. Run pnpm --filter @mydevstudio/ui generate:portfolio-tokens.",
+      "Portfolio tokens are stale. Run pnpm --filter @mystudio/ui generate:portfolio-tokens.",
     );
   }
 } else {

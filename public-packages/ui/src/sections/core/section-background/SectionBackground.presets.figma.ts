@@ -16,6 +16,6 @@ const preset = instance.getEnum("Preset", {
 });
 export default {
   example: figma.code`<SectionBackground preset="${preset}"/>`,
-  id: "mydevstudio-v2-section-background-presets",
-  imports: ['import { SectionBackground } from "@mydevstudio/ui/section-background";'],
+  id: "mystudio-v2-section-background-presets",
+  imports: ['import { SectionBackground } from "@mystudio/ui/section-background";'],
 };

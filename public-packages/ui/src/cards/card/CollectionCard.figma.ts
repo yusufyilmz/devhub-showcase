@@ -25,7 +25,7 @@ const status = instance.getBoolean("Show status") ? nested("Status") : undefined
 const actions = instance.getBoolean("Show actions") ? nested("Actions") : undefined;
 export default {
   example: figma.code`<CollectionCard${renderProp("title", title)}${renderProp("metadata", metadata)}${media ? figma.code` media={${media}}` : ""}${status ? figma.code` status={${status}}` : ""}${actions ? figma.code` actions={${actions}}` : ""} />`,
-  id: "mydevstudio-v2-collection-entry-card",
-  imports: ['import { CollectionCard } from "@mydevstudio/ui/card";'],
+  id: "mystudio-v2-collection-entry-card",
+  imports: ['import { CollectionCard } from "@mystudio/ui/card";'],
   metadata: { nestable: true },
 };

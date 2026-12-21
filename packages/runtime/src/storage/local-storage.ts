@@ -8,7 +8,7 @@ export type Storage = {
   name: string;
 };
 
-const name = "mydevstudio";
+const name = "mystudio";
 
 export const storage: Storage = {
   agentCompanion: `${name}:agent-companion`,

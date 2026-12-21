@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<NavigationMenuPanel>${figma.properties.children(["Destinations", "Resources", "Featured template"])}</NavigationMenuPanel>`,
-  id: "mydevstudio-v2-navigation-menu-panel",
-  imports: ['import { NavigationMenuPanel } from "@mydevstudio/ui/navigation-menu";'],
+  id: "mystudio-v2-navigation-menu-panel",
+  imports: ['import { NavigationMenuPanel } from "@mystudio/ui/navigation-menu";'],
   metadata: { nestable: true },
 };

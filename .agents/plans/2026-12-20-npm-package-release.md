@@ -4,14 +4,14 @@
 
 | Workspace | Current package | Role |
 | --- | --- | --- |
-| [public-packages/devtools](../../public-packages/devtools/package.json) | `@mydevstudio/devtools` | CLI, generators and shared development presets |
-| [public-packages/ui](../../public-packages/ui/package.json) | `@mydevstudio/ui` | Live UI for Studio and Storybook |
-| [public-packages/services](../../public-packages/services/package.json) | `@mydevstudio/services` | One package for auth, billing, Redis cache, rate limiting and notifications |
+| [public-packages/devtools](../../public-packages/devtools/package.json) | `@mystudio/devtools` | CLI, generators and shared development presets |
+| [public-packages/ui](../../public-packages/ui/package.json) | `@mystudio/ui` | Live UI for Studio and Storybook |
+| [public-packages/services](../../public-packages/services/package.json) | `@mystudio/services` | One package for auth, billing, Redis cache, rate limiting and notifications |
 | 8 packages in `packages/*` and 1 tool in `tools/*` | `@internal/<name>` | Private workspaces in their original directories |
 
-**Publication** — The migration check found UI, services and the earlier `@mydevstudio/dev-tools` name at `0.1.0` on npm. The new `@mydevstudio/devtools` name returned 404. Its first minor changeset proposes `0.1.0`. Confirm npm access before merging the release PR.
+**Publication** — The migration check found UI, services and the earlier `@mystudio/dev-tools` name at `0.1.0` on npm. The new `@mystudio/devtools` name returned 404. Its first minor changeset proposes `0.1.0`. Confirm npm access before merging the release PR.
 
-**Goal** — A developer can install each package independently. Existing UI subpaths become imports such as `@mydevstudio/ui/button` and `@mydevstudio/ui/foundation.css`. Keep the `devtools`, `cli-agents` and `cli-lookup` executable names and the original seven CLI helpers. Add the [shared presets](../../public-packages/devtools/README.md#shared-presets) to the same package.
+**Goal** — A developer can install each package independently. Existing UI subpaths become imports such as `@mystudio/ui/button` and `@mystudio/ui/foundation.css`. Keep the `devtools`, `cli-agents` and `cli-lookup` executable names and the original seven CLI helpers. Add the [shared presets](../../public-packages/devtools/README.md#shared-presets) to the same package.
 
 ## Internal package names
 
@@ -23,19 +23,19 @@ Keep the existing package name after the slash. Biome and TypeScript presets now
 
 The former environment and translation workspaces are now `@internal/config/env`, `@internal/config/i18n` and `@internal/config/i18n/react`. Keep server validation and React bindings on separate entry points.
 
-Keep the names and directories of `mydevstudio`, `storybook-app` and the workspace root unchanged.
+Keep the names and directories of `mystudio`, `storybook` and the workspace root unchanged.
 
 ## CLI and private packages
 
 1. Discover `public-packages/*` in [pnpm](../../pnpm-workspace.yaml), [Vitest](../../vitest.config.mts), [repository lookup](../../public-packages/devtools/lookup/repository.test.ts), Turbo, CI and repository checks. Keep [UI boundary tests](../../public-packages/ui/src/boundaries.test.ts) and package checks independent of private dependencies. Skip empty private placeholders during catalog generation.
-2. Run the CLI from [public-packages/devtools](../../public-packages/devtools/README.md). Keep the TypeScript, Biome and tsdown presets with their owners and check presets in [configs](../../public-packages/devtools/checks/configs/). [Pack the defaults](../../public-packages/devtools/pack/pack-templates.ts) into `dist`. [Resolve check overrides](../../public-packages/devtools/shared/configs.ts) and design baselines from the [Studio configuration](../../public-packages/devtools/mydevstudio/configs/). Keep tsdown optional for CLI users.
+2. Run the CLI from [public-packages/devtools](../../public-packages/devtools/README.md). Keep the TypeScript, Biome and tsdown presets with their owners and check presets in [configs](../../public-packages/devtools/checks/configs/). [Pack the defaults](../../public-packages/devtools/pack/pack-templates.ts) into `dist`. [Resolve check overrides](../../public-packages/devtools/shared/configs.ts) and design baselines from the [Studio configuration](../../public-packages/devtools/mystudio/configs). Keep tsdown optional for CLI users.
 3. In [generator settings](../../repo-cli.json), keep `scope` at `@internal` and set `devToolsVersion` to `workspace:*`. Keep workspace dependencies, imports, aliases, mocks, Next.js transpilation, checks, [Storybook aliases](../../apps/storybook-app/.storybook/tooling/monorepo-aliases.ts), CI, agent rules and guides in sync. Run `pnpm install --offline`, `pnpm generate:artifacts` and `pnpm install --frozen-lockfile` after package changes.
 4. Run `pnpm test:publish` to [check the archives](../../public-packages/devtools/pack/npm-packages.node-test.mjs). Build [temporary public copies](../../public-packages/devtools/pack/candidate.mjs) using each private manifest's version. Run all three publication previews offline with `--dry-run`, a disabled registry address and no credentials. Check the name, version and archive checksum before installation. Verify all three CLI commands, the agent preview, installed check defaults, preset imports and strict TypeScript declarations in a disposable project. Check the CLI without tsdown before installing the optional peer and using the library build helper. Install the UI archive separately and verify every exported entry, including CSS. The [GitHub workflow](../../.github/workflows/publish.yml) separates read-only archive validation from release PR creation and npm publication on `main`.
 
 ## Services migration
 
 1. Keep a single private [services workspace](../../public-packages/services/README.md). Expose `/auth`, `/billing`, `/cache`, `/cache/memory`, `/rate-limiter` and `/notifications` plus specific browser, server and worker paths. Use a flat folder for each service. Keep index files limited to exports. Install optional providers only where needed.
-2. Keep account provisioning, local login settings, Google origin and validated Supabase configuration with the host. Preserve server verification, session refresh, origin checks, sign-out on failure and owner guards. Use `@mydevstudio/ui/billing` for reusable controls and `@mydevstudio/services/billing` and its subpaths for metering and Stripe. Studio owns session binding, account actions, portfolio rules, plan limits, the storage adapter, credentials and signed webhook verification. Studio quota policies remain in `@internal/lib/services/rate-limits`.
+2. Keep account provisioning, local login settings, Google origin and validated Supabase configuration with the host. Preserve server verification, session refresh, origin checks, sign-out on failure and owner guards. Use `@mystudio/ui/billing` for reusable controls and `@mystudio/services/billing` and its subpaths for metering and Stripe. Studio owns session binding, account actions, portfolio rules, plan limits, the storage adapter, credentials and signed webhook verification. Studio quota policies remain in `@internal/lib/services/rate-limits`.
 3. Exercise all installed entry points in the [services manifest](../../public-packages/services/package.json). Check the portable paths, including the in-memory cache and rate limiter, without optional providers. Then install the providers and exercise Redis and the server paths. Compare strict type diagnostics with Next.js and Supabase alone. Resolve upstream declaration incompatibilities before publication. Run auth route, callback, billing, job and notification tests with affected typechecks and application builds.
 
 ## UI migration
@@ -70,7 +70,7 @@ The final rehearsal archives were 329,997 bytes for UI, 135,996 for devtools and
 
 ## Release steps
 
-1. **Confirm scope access.** After signing in, check the account with `npm whoami`. Verify the publishing account controls the `@mydevstudio` scope or has permission to publish each approved package. If the organization still needs to be created, obtain approval first. Check `npm view @mydevstudio/ui versions --json`, `npm view @mydevstudio/devtools versions --json` and `npm view @mydevstudio/services versions --json` before selecting versions. Keep the approved names and use local archives while access is pending.
+1. **Confirm scope access.** After signing in, check the account with `npm whoami`. Verify the publishing account controls the `@mystudio` scope or has permission to publish each approved package. If the organization still needs to be created, obtain approval first. Check `npm view @mystudio/ui versions --json`, `npm view @mystudio/devtools versions --json` and `npm view @mystudio/services versions --json` before selecting versions. Keep the approved names and use local archives while access is pending.
 2. **Prepare the public documentation.** Review all three package READMEs from an installed project. Replace repository-only relative links with accessible links or concise instructions. Use the approved names in install commands, imports and examples. Document UI source distribution, Next.js transpilation, CSS setup, host assets, Node 26 for the CLI and which checks need host tools or project files.
 3. **Prepare release candidates.** Record the packages and bump types with `pnpm changeset`. Preview them with `pnpm changeset:status`. Review the generated release PR. Only the packaging step removes the private flag and sets public access on temporary copies. Preserve the CLI and services `publishConfig` mappings. Rebuild catalogs and the lockfile if names or dependencies change.
 4. **Validate each exact archive.** Run the checks below in a clean checkout. Use separate empty directories outside the workspace for each install. Recheck the UI example with default Turbopack on a machine that permits local workers. Scan extracted files with `gitleaks dir --redact <directory>`. Inspect each archive using `npm publish ./<archive>.tgz --access public --dry-run` and verify the intended name, version and files.
@@ -80,11 +80,11 @@ The final rehearsal archives were 329,997 bytes for UI, 135,996 for devtools and
 
 | Check | Command or procedure | Acceptance |
 | --- | --- | --- |
-| Discovery | `pnpm --filter @mydevstudio/ui --filter @mydevstudio/devtools --filter @mydevstudio/services list --depth -1` and `pnpm --silent lookup Button --package @mydevstudio/ui --limit 1 --max-tokens 1000` | All three shared directories appear once. Lookup returns `@mydevstudio/ui/button`. |
+| Discovery | `pnpm --filter @mystudio/ui --filter @mystudio/devtools --filter @mystudio/services list --depth -1` and `pnpm --silent lookup Button --package @mystudio/ui --limit 1 --max-tokens 1000` | All three shared directories appear once. Lookup returns `@mystudio/ui/button`. |
 | Internal workspaces | `pnpm --filter '@internal/*' list --depth -1`, `pnpm typecheck` and `pnpm test` | All 9 remaining internal names resolve once in their existing directories. Verify privacy, unchanged subpaths, host integrations and tests in both apps. |
-| Package tests | `pnpm exec vitest run --project @mydevstudio/ui --project @mydevstudio/devtools --project @mydevstudio/services public-packages/services/src public-packages/ui/src/boundaries.test.ts public-packages/devtools/cli.test.ts public-packages/devtools/generators/cv.test.ts public-packages/devtools/checks/ui-effects/check.test.ts` | All three projects run, including archive and host snapshot tests. |
+| Package tests | `pnpm exec vitest run --project @mystudio/ui --project @mystudio/devtools --project @mystudio/services public-packages/services/src public-packages/ui/src/boundaries.test.ts public-packages/devtools/cli.test.ts public-packages/devtools/generators/cv.test.ts public-packages/devtools/checks/ui-effects/check.test.ts` | All three projects run, including archive and host snapshot tests. |
 | Package types | `pnpm exec tsc --noEmit -p .` inside each directory | All three exit successfully. |
-| Consumers | `pnpm build:studio`, `pnpm build:storybook`, `pnpm figma:parse`, `pnpm check:ui-effects` | Both apps build, all 28 links resolve, stories and mappings are discovered, and the effects check covers the moved components. |
+| Consumers | `pnpm build:devstudio`, `pnpm build:storybook`, `pnpm figma:parse`, `pnpm check:ui-effects` | Both apps build, all 28 links resolve, stories and mappings are discovered, and the effects check covers the moved components. |
 | Workspace checks | `pnpm check:catalogs`, `pnpm check:boundaries`, `pnpm check:architecture`, `pnpm check:exports`, `pnpm check:imports`, `pnpm check:agents`, `pnpm check:skills`, `pnpm check:docs`, `pnpm check:links`, `pnpm check:quick`, `pnpm verify` | Confirm both scopes are included. Run `pnpm verify:full` before a PR. |
 | Pack | `pnpm --dir public-packages/services pack --pack-destination <output>`, `pnpm --dir public-packages/ui pack --pack-destination <output>` and `pnpm --dir public-packages/devtools pack --pack-destination <output>` | Check names, versions, MIT licenses, resolved catalog versions and compiled CLI mappings. Reject `@internal/*` or `@shared/*` dependency entries, workspace protocols, app media, story fixtures and repository design snapshots. |
 | Independent installs | `npm install /absolute/path/to/archive.tgz` in each consumer | Test all subpaths and examples with the approved npm names. Publish only the tested archives. |
@@ -97,8 +97,8 @@ The UI move and consumer checks are local. Publication still requires separate a
 - [x] **P1.2** Fix the installed CLI type declarations and separate host design data from the package.
 - [x] **P1.3** Install both archives in fresh consumers and verify the examples and archive scans.
 - [x] **P1.4** Cover all three scopes and `public-packages/*` discovery. Add private dependency checks, the UI placeholder and validation-only CI.
-- [x] **P1.5** Move the CLI to `public-packages/devtools` as `@mydevstudio/devtools` and verify config resolution and executables.
-- [x] **P1.6** Move UI to `public-packages/ui` as `@mydevstudio/ui` and verify imports, assets, stories and Figma mappings.
+- [x] **P1.5** Move the CLI to `public-packages/devtools` as `@mystudio/devtools` and verify config resolution and executables.
+- [x] **P1.6** Move UI to `public-packages/ui` as `@mystudio/ui` and verify imports, assets, stories and Figma mappings.
 - [x] **P1.7** Refresh references, the lockfile and generated artifacts after the UI move. Verify workspace discovery and both app builds.
 - [x] **P1.8** Rename the 16 internal packages to `@internal/*` with their consumers, generator defaults, checks and tests. Leave all 16 private.
 - [x] **P1.9** Regenerate the lockfile, catalogs and guides after the internal rename. Check for stale names, run workspace tests and rebuild both apps.
@@ -120,7 +120,7 @@ The UI move and consumer checks are local. Publication still requires separate a
 | P1.4 | The 72 focused tests passed, including lookup, CLI and Storybook discovery, workflow permissions, catalog behavior and UI boundaries. The offline npm dry run matched the installed archive by name, version and SHA-512 checksum. The UI packing preview listed only its license and manifest. The GitHub job has only been checked locally. |
 | P1.5 | pnpm test:publish installed the CLI offline in a fresh project. All three commands, the agent preview, bundled configuration, seven runtime exports and strict TypeScript declarations passed. The source import check also passed. |
 | P1.6 | The private UI archive installed in a fresh project. All 238 runtime targets were preserved and all imports typechecked. Eight workspaces resolve the new name, all 28 asset links resolve and all 1,292 UI story IDs remain available. Local Code Connect parsing, 226 effects checks and 149 browser comparisons passed. No Figma edits or publication. |
-| P1.7 | The frozen offline install, generated catalogs and agent guide, package lookup, workspace typecheck, Studio build and Storybook build passed. Button resolves to `@mydevstudio/ui/button` under `public-packages/ui/src`. |
+| P1.7 | The frozen offline install, generated catalogs and agent guide, package lookup, workspace typecheck, Studio build and Storybook build passed. Button resolves to `@mystudio/ui/button` under `public-packages/ui/src`. |
 | P1.8 | pnpm listed exactly 16 @internal packages. All are private. Workspace boundary checks covered 21 workspaces and the Studio and Storybook builds passed. |
 | P1.9 | Frozen offline install, 20 catalogs, agent guide, docs, links, skills, all 21 dependency checks and both app builds passed. TURBO_CONCURRENCY=1 pnpm verify passed all 17 type and 17 test tasks after a CLI timeout under load. The CLI passed 425 tests. Gitleaks found no issues in the 142,596-byte CLI archive. |
 | P1.10 | All 96 services tests passed. The archive ran with and without optional integrations, including Stripe. |

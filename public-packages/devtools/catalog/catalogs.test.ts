@@ -74,7 +74,7 @@ describe("workspace catalog generation", () => {
   });
   it("links to the CLI guide from nested tools and single-package catalog runs", () => {
     write("pnpm-workspace.yaml", "packages: [packages/*, tools/*, tools/group/*]\n");
-    write("tools/group/core/package.json", manifest("@mydevstudio/devtools", { exports: null }));
+    write("tools/group/core/package.json", manifest("@mystudio/devtools", { exports: null }));
     write("tools/group/core/README.md", "# CLI\n");
     generateCatalogs({ root });
     const guide = "tools/group/core/README.md#token-bounded-repository-lookup";

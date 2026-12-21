@@ -13,15 +13,15 @@ import {
   type SectionTemplateFile,
   sectionTemplateFileSchema,
 } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { Card } from "@mydevstudio/ui/card";
-import { Checkbox } from "@mydevstudio/ui/checkbox";
-import { Input as LibraryInput } from "@mydevstudio/ui/input";
-import { Label as LibraryLabel } from "@mydevstudio/ui/label";
-import { SectionPreviewSurface } from "@mydevstudio/ui/portfolio/catalog";
-import { EditorField } from "@mydevstudio/ui/portfolio/controls";
-import { CustomPortfolioSection } from "@mydevstudio/ui/sections";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Button } from "@mystudio/ui/button";
+import { Card } from "@mystudio/ui/card";
+import { Checkbox } from "@mystudio/ui/checkbox";
+import { Input as LibraryInput } from "@mystudio/ui/input";
+import { Label as LibraryLabel } from "@mystudio/ui/label";
+import { SectionPreviewSurface } from "@mystudio/ui/portfolio/catalog";
+import { EditorField } from "@mystudio/ui/portfolio/controls";
+import { CustomPortfolioSection } from "@mystudio/ui/sections";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
 
 import { importPageForge, parseSectionFile } from "../../../portfolio/index";
 import { sectionTemplatesEditorStyles } from "./styles";
@@ -33,7 +33,7 @@ function download(document: SectionTemplateFile) {
   );
   const link = window.document.createElement("a");
   link.href = url;
-  link.download = "mydevstudio-sections.json";
+  link.download = "mystudio-sections.json";
   link.click();
   URL.revokeObjectURL(url);
 }

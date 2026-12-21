@@ -9,18 +9,18 @@ vi.mock("../../../db/clients/server", () => ({
   createClient: async () => mocks.client,
 }));
 
-vi.mock("@mydevstudio/services/auth", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@mydevstudio/services/auth")>()),
+vi.mock("@mystudio/services/auth", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@mystudio/services/auth")>()),
   requireConfirmedUser: mocks.requireConfirmedUser,
 }));
 
-import { AuthAccessError } from "@mydevstudio/services/auth";
+import { AuthAccessError } from "@mystudio/services/auth";
 
 import { loadSectionLibrary, saveSectionLibrary } from "./section-library";
 
 const owner = { id: "owner-1" };
 const template = {
-  format: "mydevstudio.sections",
+  format: "mystudio.sections",
   id: "11111111-1111-4111-8111-111111111111",
   includesContent: false,
   name: "Pricing preset",

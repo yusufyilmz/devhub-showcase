@@ -17,7 +17,7 @@ const state = instance.getEnum("state", {
 
 export default {
   example: figma.code`<SchedulingAgendaEntry${renderProp("time", instance.getString("Time"))}${renderProp("title", instance.getString("Title"))}${instance.getBoolean("Show detail") ? renderProp("detail", instance.getString("Detail")) : figma.code` showDetail={false}`}${instance.getBoolean("Show completion") ? figma.code` onCompletedChange={onCompletedChange}` : figma.code` showCompletion={false}`}${renderProp("state", state)} onOpen={onOpen} />`,
-  id: "mydevstudio-v2-scheduling-agenda-entry",
-  imports: ['import { SchedulingAgendaEntry } from "@mydevstudio/ui/scheduling-agenda-entry";'],
+  id: "mystudio-v2-scheduling-agenda-entry",
+  imports: ['import { SchedulingAgendaEntry } from "@mystudio/ui/scheduling-agenda-entry";'],
   metadata: { nestable: true },
 };

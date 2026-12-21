@@ -162,7 +162,7 @@ export const portfolioExamples = {
     items: [
       {
         body: "Design system, page creation and an evolving product workspace.",
-        title: "MyDevStudio",
+        title: "MyStudio",
       },
       {
         body: "Reusable website sections, editor workflows and publishing.",

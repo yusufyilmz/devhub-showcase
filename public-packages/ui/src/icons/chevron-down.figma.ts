@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<ChevronDown />`,
-  id: "mydevstudio-v2-icon-chevron-down",
+  id: "mystudio-v2-icon-chevron-down",
   imports: ['import { ChevronDown } from "lucide-react";'],
   metadata: { nestable: true },
 };

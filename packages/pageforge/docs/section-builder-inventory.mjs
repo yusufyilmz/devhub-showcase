@@ -447,8 +447,8 @@ const stories = storyFiles.flatMap((f) => f.stories);
 deepStrictEqual([storyFiles.length, stories.length], [131, 417]);
 ok(storyFiles.every((f) => f.stories.length));
 const support = {
-  "faq.tsx": "apps/mydevstudio/src/features/platform/home/sections/HomeFAQSection.tsx",
-  "hero.tsx": "apps/mydevstudio/src/features/platform/home/sections/HomeHeroSection.tsx",
+  "faq.tsx": "apps/devstudio/src/features/platform/home/sections/HomeFAQSection.tsx",
+  "hero.tsx": "apps/devstudio/src/features/platform/home/sections/HomeHeroSection.tsx",
   "renderers.tsx": `${sections}RenderSection.tsx`,
   "section-content-frame.tsx": `${sections}core/section-frame.tsx`,
 };
@@ -473,7 +473,7 @@ strictEqual(sources.filter((s) => s.class === "support").length, 6);
 const recipeGroups = {
   "authored sample": "@internal/pageforge/sections",
   "authored starter": "@internal/pageforge/sections",
-  "portfolio renderer": "@mydevstudio/ui/sections",
+  "portfolio renderer": "@mystudio/ui/sections",
   "retained source": "@internal/pageforge/portfolio/section-catalog",
 };
 for (const family of families) {

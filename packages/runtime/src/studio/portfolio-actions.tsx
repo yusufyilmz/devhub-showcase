@@ -12,7 +12,7 @@ import type {
   PublicationChangeResult,
   PublicationStatusResult,
 } from "@internal/types";
-import type { GoogleProfileCategory } from "@mydevstudio/services/auth/providers";
+import type { GoogleProfileCategory } from "@mystudio/services/auth/providers";
 
 export type PublicationChangeInput = {
   publish: boolean;

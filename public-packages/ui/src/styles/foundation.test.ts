@@ -43,12 +43,12 @@ describe("UI foundation entry points", () => {
       "browser-base.css",
       "document.css",
     ]) {
-      expect(resolveUI(`@mydevstudio/ui/${entry}`)).toContain(resolve(root, "src"));
+      expect(resolveUI(`@mystudio/ui/${entry}`)).toContain(resolve(root, "src"));
     }
   });
 
   it("compiles the UI foundation with density and mode utilities", async () => {
-    const entry = resolveUI("@mydevstudio/ui/foundation.css");
+    const entry = resolveUI("@mystudio/ui/foundation.css");
     const css = await readFile(entry, "utf8");
     const compiler = await compile(css, {
       base: dirname(entry),

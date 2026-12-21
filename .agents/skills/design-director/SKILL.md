@@ -1,6 +1,6 @@
 ---
 name: design-director
-description: Use for MyDevStudio or PageForge design inventories, category tasks, creating or updating editable pages, Figma reviews and full user journeys. Covers templates, sections, components, variants, reuse, visual critique, polish, accessibility, motion, library organization, duplicate audits, variable migration, tokens, effects, Code Connect, design handoff and comparing or syncing published Figma releases into React. Skip unrelated backend, test and code maintenance.
+description: Use for MyStudio or PageForge design inventories, category tasks, creating or updating editable pages, Figma reviews and full user journeys. Covers templates, sections, components, variants, reuse, visual critique, polish, accessibility, motion, library organization, duplicate audits, variable migration, tokens, effects, Code Connect, design handoff and comparing or syncing published Figma releases into React. Skip unrelated backend, test and code maintenance.
 ---
 
 # Design Director

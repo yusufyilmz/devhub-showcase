@@ -2,15 +2,9 @@ import { useState } from "react";
 
 import type { SectionCommand } from "@internal/pageforge/sections";
 import type { PageForgeSectionDraft, PageForgeSectionNode } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Card } from "@mydevstudio/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@mydevstudio/ui/select";
+import { Button } from "@mystudio/ui/button";
+import { Card } from "@mystudio/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@mystudio/ui/select";
 
 import { Choices } from "./Choices";
 import { CardThemeControls, VisualPicker } from "./InspectorControls";

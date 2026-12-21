@@ -11,6 +11,10 @@
               {
                 "group": ["@internal/trello", "@internal/trello/**"],
                 "message": "Use relative imports within @internal/trello instead of the package alias."
+              },
+              {
+                "group": ["devstudio", "devstudio/**", "devportfolio", "devportfolio/**"],
+                "message": "Apps are entry points. Never import from them; move shared code into a package."
               }
             ]
           }

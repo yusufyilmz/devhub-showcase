@@ -35,7 +35,7 @@ function prepareArchive(folder, dir, scratch) {
   candidate.devDependencies = undefined;
   candidate.scripts = undefined;
   writeFileSync(file, `${JSON.stringify(candidate, null, 2)}\n`);
-  if (candidate.name !== "@mydevstudio/services") {
+  if (candidate.name !== "@mystudio/services") {
     copyFileSync(join(folder, "docs/npm.md"), join(stage, "README.md"));
   }
   const output = execFileSync(

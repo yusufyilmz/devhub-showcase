@@ -22,7 +22,7 @@ const disabled = instance.getEnum("State", {
 
 export default {
   example: figma.code`<LanguageSelector${renderProp("presentation", presentation)}${renderProp("disabled", disabled)}${renderProp("label", label)}${renderProp("value", locale)} options={options} />`,
-  id: "mydevstudio-v2-language-selector",
-  imports: ['import { LanguageSelector } from "@mydevstudio/ui/language-selector";'],
+  id: "mystudio-v2-language-selector",
+  imports: ['import { LanguageSelector } from "@mystudio/ui/language-selector";'],
   metadata: { nestable: true },
 };

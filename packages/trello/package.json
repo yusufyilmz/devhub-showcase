@@ -24,13 +24,13 @@
     "@internal/config": "workspace:*",
     "@internal/runtime": "workspace:*",
     "@internal/utils": "workspace:*",
-    "@mydevstudio/ui": "workspace:*",
+    "@mystudio/ui": "workspace:*",
     "react": "catalog:",
     "uuid": "catalog:",
     "zustand": "catalog:"
   },
   "devDependencies": {
-    "@mydevstudio/devtools": "workspace:*",
+    "@mystudio/devtools": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",

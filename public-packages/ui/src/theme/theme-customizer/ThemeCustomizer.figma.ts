@@ -21,6 +21,6 @@ const slots = [
 
 export default {
   example: figma.code`<ThemeCustomizer${renderProp("title", instance.getString("Title"))}${renderProp("description", instance.getString("Description"))}${renderProp("viewport", viewport)}${slots} mode={mode} values={overrides} onModeChange={setMode} onValueChange={setOverride} />`,
-  id: "mydevstudio-v2-theme-customizer",
-  imports: ['import { ThemeCustomizer } from "@mydevstudio/ui/theme-customizer";'],
+  id: "mystudio-v2-theme-customizer",
+  imports: ['import { ThemeCustomizer } from "@mystudio/ui/theme-customizer";'],
 };

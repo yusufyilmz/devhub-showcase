@@ -1,14 +1,14 @@
-# <img src="public-packages/ui/src/assets/studio/studio-icon.svg" width="32" height="32" alt=""> MyDevStudio
+# <img src="public-packages/ui/src/assets/studio/studio-icon.svg" width="32" height="32" alt=""> MyStudio
 
-MyDevStudio is a Next.js application for building websites, portfolios and PDF CVs in one private workspace. Arrange pages and sections in **PageForge**, then review and publish from **Studio**. Saving your next edit leaves the live version untouched.
+MyStudio is a turborepo application for building websites, portfolios and PDF CVs in one private workspace. Arrange pages and sections in **PageForge**, then review and publish from **Studio**. Saving your next edit leaves the live version untouched.
 
-[**Live app**](https://mydevstudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mydevstudio/) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
+[**Live app**](https://mystudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mystudio/) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
 
-[MyDevPortfolio](apps/mydevportfolio/README.md) is a separate portfolio and CV editor on port 3002. Run `pnpm dev:both` to use it alongside Studio on port 3001. Studio keeps the public URLs and original editor.
+[MyDevPortfolio](apps/devportfolio/README.md) is a separate portfolio and CV editor on port 3002. Run `pnpm dev:both` to use it alongside Studio on port 3001. Studio keeps the public URLs and original editor.
 
 ## What it does
 
-Open [Maya Chen’s sample portfolio](https://mydevstudio.vercel.app/portfolios/examples/maya-chen) and choose **Download CV**. The cards on the website and the entries in the PDF come from the same fictional profile. Owners can include a project on the website, leave it off the CV and prepare a private version for a specific job. Publishing updates both visitor-facing outputs together.
+Open [Maya Chen’s sample portfolio](https://mystudio.vercel.app/portfolios/examples/maya-chen) and choose **Download CV**. The cards on the website and the entries in the PDF come from the same fictional profile. Owners can include a project on the website, leave it off the CV and prepare a private version for a specific job. Publishing updates both visitor-facing outputs together.
 
 ```mermaid
 flowchart TD
@@ -33,7 +33,7 @@ The homepage and examples work without credentials. Supabase stores account data
 
 ## Building a site with PageForge
 
-Try [Olive Kitchen in Storybook](https://yusufyilmz.github.io/mydevstudio/?path=/story/pageforge-start-here--start-here) without an account. Follow a restaurant site from the page list down to a single menu item.
+Try [Olive Kitchen in Storybook](https://yusufyilmz.github.io/mystudio/?path=/story/pageforge-start-here--start-here) without an account. Follow a restaurant site from the page list down to a single menu item.
 
 1. **Site Builder** — Start with a blank site or a template. Add Home and Menu, choose the homepage, arrange the navigation and set a theme.
 2. **Page Builder** — Place a full-width hero above two columns. Move sections by dragging or using the keyboard, undo a change and check the phone layout.
@@ -68,7 +68,7 @@ sequenceDiagram
 
 The editor uses stable IDs at `/studio/sites/{siteId}/pages/{pageId}`. Visitors open `/{handle}` or `/{handle}/{slug}`. Publication checks the owner, revisions, address, homepage and image approvals. Owners can restore an eligible release or withdraw the site while keeping the draft.
 
-[Follow a design save](packages/pageforge/README.md#follow-a-design-save) · [Review the release rules](docs/reference/pageforge-release-boundaries.md) · [Read the browser tests](apps/mydevstudio/uitests/e2e/studio/pageforge/blank-site.spec.ts)
+[Follow a design save](packages/pageforge/README.md#follow-a-design-save) · [Review the release rules](docs/reference/pageforge-release-boundaries.md) · [Read the browser tests](apps/devstudio/uitests/e2e/studio/pageforge/blank-site.spec.ts)
 
 ### Reusing content and designs
 
@@ -78,7 +78,7 @@ The editor uses stable IDs at `/studio/sites/{siteId}/pages/{pageId}`. Visitors 
 
 ## Architecture
 
-The [pnpm workspace](pnpm-workspace.yaml) uses Turborepo, TypeScript, React and Tailwind CSS. One [Next.js App Router application](apps/mydevstudio/src/app) serves three kinds of pages.
+The [pnpm workspace](pnpm-workspace.yaml) uses Turborepo, TypeScript, React and Tailwind CSS. One [Next.js App Router application](apps/devstudio/src/app) serves three kinds of pages.
 
 - **Platform** — English and Turkish homepages at `/` and `/tr`, examples and sign-in.
 - **Studio** — The signed-in workspace at `/studio`, the portfolio editor at `/{username}/edit` and tools such as `/studio/jobs` and `/studio/fitness`.
@@ -88,7 +88,7 @@ The arrows show selected workspace dependencies. Storybook can render the same e
 
 ```mermaid
 flowchart TD
-    App["MyDevStudio app"] --> Editor["PageForge editors"]
+    App["MyStudio app"] --> Editor["PageForge editors"]
     Storybook["Storybook"] --> Editor
     Storybook --> UI["Shared UI"]
     Editor --> UI
@@ -100,23 +100,23 @@ flowchart TD
 
 | Where to work | Responsibility |
 | --- | --- |
-| [Studio app](apps/mydevstudio/README.md) and [Supabase](apps/mydevstudio/supabase) | Routes, Server Actions, session handling, migrations and row-level security policies. |
+| [Studio app](apps/devstudio/README.md) and [Supabase](apps/devstudio/supabase) | Routes, Server Actions, session handling, migrations and row-level security policies. |
 | [PageForge](packages/pageforge/README.md) and [Storybook](apps/storybook-app/README.md) | Editors, document previews and interactive examples. The owner preview and published site share a page renderer. |
 | [Domain services](packages/lib/CATALOG.md) and [Assistant](packages/assistant/README.md) | Ownership checks, revision handling and persistence. The assistant prepares proposals and renders PDFs. |
 | [Types](packages/types/README.md), [config](packages/config/README.md) and [runtime](packages/runtime/CATALOG.md) | Document schemas, environment validation, translations, browser hooks and stores. |
-| [Test tooling](public-packages/devtools/vitest/README.md) and [browser journeys](apps/mydevstudio/uitests/e2e) | Fictional accounts, provider mocks, shared fixtures and Playwright scenarios. |
+| [Test tooling](public-packages/devtools/vitest/README.md) and [browser journeys](apps/devstudio/uitests/e2e) | Fictional accounts, provider mocks, shared fixtures and Playwright scenarios. |
 
 The server verifies the session and checks access to each private resource. Supabase enforces row-level security in PostgreSQL. A missing or private username never falls back to another person’s portfolio. See [request and data flows](docs/architecture.md) and the [workspace map](packages/README.md).
 
 ### Shared packages
 
-The root, `apps/` and `packages/` are private. `public-packages/` contains the three public npm packages. Run `pnpm build:public` to compile them and `pnpm check:boundaries` to check that none depends on a private workspace. Local imports use source files. The npm packages expose JavaScript and type declarations from `dist/`.
+The root, `apps/` and `packages/` are private. `public-packages/` contains the three public npm packages. Run `pnpm build:public` to compile them and `pnpm check:boundaries` to check that none depends on a private workspace. Local imports use source files. The npm packages expose JavaScript and type declarations from `dist/`. apps/storybook-app/README.md
 
 | npm | What ships | Start here |
 | --- | --- | --- |
-| [`@mydevstudio/ui`](https://www.npmjs.com/package/@mydevstudio/ui) | React components, layout and section primitives, theme tokens, motion and effects. | [Next.js setup](public-packages/ui/docs/npm.md) · [Component index](public-packages/ui/CATALOG.md#component-index) |
-| [`@mydevstudio/services`](https://www.npmjs.com/package/@mydevstudio/services) | Authentication, billing, caching, rate limits, HTTP helpers and notifications. | [Entry points and optional providers](public-packages/services/README.md) |
-| [`@mydevstudio/devtools`](https://www.npmjs.com/package/@mydevstudio/devtools) | Workspace lookup, catalog and instruction generators, checks and reusable presets. | [CLI setup](public-packages/devtools/docs/npm.md) · [Commands](public-packages/devtools/README.md) |
+| [`@mystudio/ui`](https://www.npmjs.com/package/@mystudio/ui) | React components, layout and section primitives, theme tokens, motion and effects. | [Next.js setup](public-packages/ui/docs/npm.md) · [Component index](public-packages/ui/CATALOG.md#component-index) |
+| [`@mystudio/services`](https://www.npmjs.com/package/@mystudio/services) | Authentication, billing, caching, rate limits, HTTP helpers and notifications. | [Entry points and optional providers](public-packages/services/README.md) |
+| [`@mystudio/devtools`](https://www.npmjs.com/package/@mystudio/devtools) | Workspace lookup, catalog and instruction generators, checks and reusable presets. | [CLI setup](public-packages/devtools/docs/npm.md) · [Commands](public-packages/devtools/README.md) |
 
 The [design system](DESIGN.md) pairs [theme tokens](public-packages/ui/docs/styling.md) with [Storybook states and Figma Code Connect mappings](public-packages/ui/docs/storybook.md). In Storybook, switch brands, color modes, density and motion to compare the same component across themes.
 
@@ -125,8 +125,8 @@ The [design system](DESIGN.md) pairs [theme tokens](public-packages/ui/docs/styl
 Use the Node version in [`.nvmrc`](.nvmrc) and install the pnpm version from `packageManager` in [`package.json`](package.json). The example uses nvm to select Node.
 
 ```sh
-git clone https://github.com/yusufyilmz/mydevstudio.git
-cd mydevstudio
+git clone https://github.com/yusufyilmz/mystudio.git
+cd mystudio
 nvm install
 pnpm install --frozen-lockfile
 ```
@@ -135,7 +135,7 @@ For the public demo, run these two commands. For local sign-in, go straight to [
 
 ```sh
 pnpm dev:setup
-pnpm dev:studio
+pnpm dev:devstudio
 ```
 
 Open [the homepage](http://localhost:3001/) or [the sample portfolio](http://localhost:3001/portfolios/examples/maya-chen). In another terminal, run `pnpm storybook` for [local Storybook](http://localhost:6006/).
@@ -149,7 +149,7 @@ pnpm supabase:setup
 pnpm dev:setup --supabase
 ```
 
-Setup reads the local URL and public key. It does not create an account. Follow [local login without Google OAuth](docs/dev-studio/google-login.md#local-testing-without-google-oauth) to create a confirmed test user, or [configure Google sign-in](docs/dev-studio/google-login.md). Run `pnpm dev:studio` and open [Studio](http://localhost:3001/studio).
+Setup reads the local URL and public key. It does not create an account. Follow [local login without Google OAuth](docs/dev-studio/google-login.md#local-testing-without-google-oauth) to create a confirmed test user, or [configure Google sign-in](docs/dev-studio/google-login.md). Run `pnpm dev:devstudio` and open [Studio](http://localhost:3001/studio).
 
 | Task | Root command |
 | --- | --- |
@@ -159,7 +159,7 @@ Setup reads the local URL and public key. It does not create an account. Follow 
 
 ### Application environment
 
-`pnpm dev:setup` creates `apps/mydevstudio/.env.development.local` from [development defaults](.env.development) **only if the file is missing**. If you started with the public demo, use `pnpm supabase:status` to fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in that file. Restart the dev server after edits.
+`pnpm dev:setup` creates `apps/devstudio/.env.development.local` from [development defaults](.env.development) **only if the file is missing**. If you started with the public demo, use `pnpm supabase:status` to fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in that file. Restart the dev server after edits.
 
 Use [the environment example](.env.example) and [configuration guide](docs/conventions.md#environment-configuration) for optional services. Keep credentials out of Git and server secrets out of `NEXT_PUBLIC_*` variables.
 
@@ -169,13 +169,13 @@ Run commands from the repository root. Start with [focused tests](docs/testing.m
 
 | Goal | Command |
 | --- | --- |
-| Look up a component and its usage | `pnpm --silent lookup Button --package @mydevstudio/ui --limit 1` |
+| Look up a component and its usage | `pnpm --silent lookup Button --package @mystudio/ui --limit 1` |
 | Check Markdown and local links | `pnpm check:docs` and `pnpm check:links` |
 | Check lint, complexity and package exports | `pnpm check:quick` |
 | Run Vitest or test a Storybook file | `pnpm test:unit` or `pnpm test:storybook <story-file>` |
 | Run Studio browser journeys | Follow the [Playwright setup](docs/testing.md#focused-runs), then `pnpm test:e2e` |
 | Check staged files or verify affected workspaces | `pnpm check` or `pnpm verify` |
-| Build the app or Storybook | `pnpm build:studio` or `pnpm build:storybook` |
+| Build the app or Storybook | `pnpm build:devstudio` or `pnpm build:storybook` |
 | Run full checks, tests, builds and maintenance audits | `pnpm verify:full` |
 | Record a package change and preview pending versions | `pnpm changeset`, then `pnpm changeset:status` |
 | Check that every changed public package has a [changeset](docs/deployments.md#npm-package-checks) | `pnpm verify:changeset` |
@@ -187,7 +187,7 @@ Run commands from the repository root. Start with [focused tests](docs/testing.m
 
 ### CV generation
 
-Run `pnpm cv:generate` to choose a public profile and output path, or use `pnpm cv:generate --args output/my-cv.pdf main` for the main profile. The [generator](public-packages/devtools/mydevstudio/generators/cv.ts) uses the [PDF template](packages/assistant/templates/cv.json.hbs) and refuses to overwrite an existing file. Download private versions from Studio.
+Run `pnpm cv:generate` to choose a public profile and output path, or use `pnpm cv:generate --args output/my-cv.pdf main` for the main profile. The [generator](public-packages/devtools/mystudio/generators/cv.ts) uses the [PDF template](packages/assistant/templates/cv.json.hbs) and refuses to overwrite an existing file. Download private versions from Studio.
 
 ## CI and deployment
 

@@ -8,7 +8,7 @@ Use this guide for package ownership, request boundaries and data flow. For a ne
 
 | Owner | Responsibility |
 | --- | --- |
-| `apps/mydevstudio` | Next.js routes, Studio-only views, request/session bindings in domain services |
+| `apps/devstudio` | Next.js routes, Studio-only views, request/session bindings in domain services |
 | `apps/storybook-app` | Stories for shared UI |
 | [`packages/pageforge`](../packages/pageforge/README.md#where-to-make-changes) | Site, page and section builders, template selection, previews and document operations. Only `src/editor` depends on the UI. See [PageForge placement](conventions.md#pageforge) for Studio and lib responsibilities. |
 | `packages/config/src/i18n` | English and Turkish interface messages. Keep authored portfolio content in the profile. |
@@ -19,16 +19,16 @@ Use this guide for package ownership, request boundaries and data flow. For a ne
 | `packages/assistant` | Chat screens, companion guides, model orchestration, proposals and PDF rendering. Domain services authorize persisted changes. |
 | `packages/runtime` | Browser hooks and stores. Exclude private payloads from telemetry. |
 | `packages/trello` | Board integration |
-| [`public-packages/devtools`](../public-packages/devtools/README.md) | Reusable commands, generators, deployment tools and [TypeScript, Biome, tsdown and check presets](../public-packages/devtools/README.md#shared-presets). The [Studio tools](../public-packages/devtools/README.md#studio-tools) stay out of the npm build. [Design snapshots](../public-packages/devtools/mydevstudio/configs/ui-effects/) live with Studio’s check settings. |
-| [`public-packages/ui`](../public-packages/ui/README.md) | Reusable controls, layouts, theme tokens and foundation CSS. Import through the [`@mydevstudio/ui` subpaths](../public-packages/ui/package.json). |
+| [`public-packages/devtools`](../public-packages/devtools/README.md) | Reusable commands, generators, deployment tools and [TypeScript, Biome, tsdown and check presets](../public-packages/devtools/README.md#shared-presets). The [Studio tools](../public-packages/devtools/README.md#studio-tools) stay out of the npm build. [Design snapshots](../public-packages/devtools/mystudio/configs/ui-effects) live with Studio’s check settings. |
+| [`public-packages/ui`](../public-packages/ui/README.md) | Reusable controls, layouts, theme tokens and foundation CSS. Import through the [`@mystudio/ui` subpaths](../public-packages/ui/package.json). |
 | [`packages/test`](../packages/test/README.md) | Reusable test data, test setup and mocks |
-| `apps/mydevstudio/supabase` | Studio configuration, schema and access policies |
+| `apps/devstudio/supabase` | Studio configuration, schema and access policies |
 
 See [placement examples](conventions.md#examples) for imports and [enforced boundaries](#enforced-workspace-boundaries) for dependency rules.
 
 ## Service and persistence boundary
 
-Studio and its internal packages call domain operations through `@internal/lib/services/*`, such as `@internal/lib/services/profile` and `@internal/lib/services/workspace`. App adapters bind the request, session, and app configuration. Domain services validate inputs and own the operation. Implementations and tests are grouped by domain within `packages/lib/src/services` and `packages/lib/src/repositories`. Services use private implementations in `db/` and `repositories/`. The host supplies validated settings to `@mydevstudio/services` for auth, billing, Redis and notifications. Studio supplies the session client for billing reads, service credentials for usage and webhook writes, and the Stripe return path. The [Studio billing feature](../apps/mydevstudio/src/features/billing) owns plan rules, assignment and database queries. It supplies labels, usage values and callbacks to `@mydevstudio/ui/billing`.
+Studio and its internal packages call domain operations through `@internal/lib/services/*`, such as `@internal/lib/services/profile` and `@internal/lib/services/workspace`. App adapters bind the request, session, and app configuration. Domain services validate inputs and own the operation. Implementations and tests are grouped by domain within `packages/lib/src/services` and `packages/lib/src/repositories`. Services use private implementations in `db/` and `repositories/`. The host supplies validated settings to `@mystudio/services` for auth, billing, Redis and notifications. Studio supplies the session client for billing reads, service credentials for usage and webhook writes, and the Stripe return path. The [Studio billing feature](../apps/devstudio/src/features/billing) owns plan rules, assignment and database queries. It supplies labels, usage values and callbacks to `@mystudio/ui/billing`.
 
 A service entry point can expose the types, schemas, and domain errors needed by its callers. Define shared contracts in `@internal/types` and re-export the relevant ones through the service when useful. [The lib export map](../packages/lib/package.json) lists supported imports, and [the services catalog](../packages/lib/CATALOG.md) lists the available operations.
 
@@ -36,10 +36,10 @@ A service entry point can expose the types, schemas, and domain errors needed by
 
 ## Enforced workspace boundaries
 
-Only the `@mydevstudio/*` workspaces in `public-packages/` publish to npm. The repository root, applications in `apps/` and internal libraries in `packages/` have `"private": true`. The `pnpm create-package` generator creates a private library by default.
+Only the `@mystudio/*` workspaces in `public-packages/` publish to npm. The repository root, applications in `apps/` and internal libraries in `packages/` have `"private": true`. The `pnpm create-package` generator creates a private library by default.
 
 - `pnpm check:boundaries` checks that imports stay inside their workspace or use declared dependencies. [Turbo’s rules](../turbo.json) prevent packages tagged `public` from depending on `private` or `app` workspaces, even indirectly. Internal libraries carry the `private` tag and cannot depend on apps. Each app has both `private` and `app` tags.
-- `pnpm check:architecture` runs `pnpm check:boundaries`, `pnpm check:imports` and `pnpm check:circular`. The [Studio import rules](../public-packages/devtools/mydevstudio/configs/.dependency-cruiser.cjs) extend the [shared rules](../public-packages/devtools/checks/configs/.dependency-cruiser.cjs). Public packages are independent of one another, `@internal/types` cannot import `@internal/config`, and only lib can import its database and repository implementations.
+- `pnpm check:architecture` runs `pnpm check:boundaries`, `pnpm check:imports` and `pnpm check:circular`. The [Studio import rules](../public-packages/devtools/mystudio/configs/.dependency-cruiser.cjs) extend the [shared rules](../public-packages/devtools/checks/configs/.dependency-cruiser.cjs). Public packages are independent of one another, `@internal/types` cannot import `@internal/config`, and only lib can import its database and repository implementations.
 - Biome rejects imports from `@internal/*` and app code throughout `public-packages/`, including stories and tests. Dependency Cruiser also checks resolved paths into `packages/` and `apps/`.
 
 See [dependency conventions](conventions.md#tooling-and-dependencies) for declarations, test fixtures, and import examples.
@@ -64,13 +64,13 @@ The browser owns display/interaction, but the server and database enforce access
 
 ## Package dependency diagrams
 
-Arrows mean **imports/declares a dependency on**. These views show selected internal runtime dependencies from package manifests, not every external dependency or build-tool edge. `apps/mydevstudio` composes both groups.
+Arrows mean **imports/declares a dependency on**. These views show selected internal runtime dependencies from package manifests, not every external dependency or build-tool edge. `apps/devstudio` composes both groups.
 
 ### Presentation and document packages
 
 ```mermaid
 flowchart TD
-  App["apps/mydevstudio"] --> UI["public-packages/ui"]
+  App["apps/devstudio"] --> UI["public-packages/ui"]
   App --> Assistant["packages/assistant"]
   App --> Config["packages/config"]
   App --> Runtime["packages/runtime"]
@@ -80,13 +80,13 @@ flowchart TD
   Assistant --> Types
 ```
 
-PDF generation in `packages/assistant` uses profile and section contracts from `packages/types`. Studio's portfolio metadata and branding live in `apps/mydevstudio/src/features/pageforge/portfolios/public` and use reusable SEO helpers from `public-packages/ui`.
+PDF generation in `packages/assistant` uses profile and section contracts from `packages/types`. Studio's portfolio metadata and branding live in `apps/devstudio/src/features/pageforge/portfolios/public` and use reusable SEO helpers from `public-packages/ui`.
 
 ### Services and authorization packages
 
 ```mermaid
 flowchart TD
-  App["apps/mydevstudio"] --> Assistant["packages/assistant"]
+  App["apps/devstudio"] --> Assistant["packages/assistant"]
   App --> Services["packages/lib"]
   Assistant --> Services
   Services --> Shared["public-packages/services"]

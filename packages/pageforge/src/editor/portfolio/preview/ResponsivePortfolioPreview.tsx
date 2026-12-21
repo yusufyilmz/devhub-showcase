@@ -3,7 +3,7 @@ import { useMemo } from "react";
 
 import { useIsMobile } from "@internal/runtime/browser";
 import { getPortfolioThemeVariables, getPreviewAccent } from "@internal/types";
-import { ResponsivePortfolioPreview as Preview } from "@mydevstudio/ui/portfolio";
+import { ResponsivePortfolioPreview as Preview } from "@mystudio/ui/portfolio";
 
 import type { ResponsivePortfolioPreviewProps } from "./types";
 

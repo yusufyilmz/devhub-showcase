@@ -16,7 +16,7 @@ const cover = instance.getBoolean("Show cover") ? instance.getSlot("Cover") : un
 
 export default {
   example: figma.code`<Section${renderProp("layout", layout)}${cover?.length ? figma.code` cover={<>${cover}</>}` : ""}>{/* SectionContent */}</Section>`,
-  id: "mydevstudio-v2-section",
-  imports: ['import { Section } from "@mydevstudio/ui/section";'],
+  id: "mystudio-v2-section",
+  imports: ['import { Section } from "@mystudio/ui/section";'],
   metadata: { nestable: true },
 };

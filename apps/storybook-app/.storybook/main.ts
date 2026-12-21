@@ -8,7 +8,7 @@ import { skipExtraSnapshots } from "./tooling/chromatic-default-stories.ts";
 import { getMonorepoAliases } from "./tooling/monorepo-aliases.ts";
 
 const storybookDir = fileURLToPath(new URL("./", import.meta.url));
-const studioDir = fileURLToPath(new URL("../../mydevstudio/", import.meta.url));
+const studioDir = fileURLToPath(new URL("../../mystudio/", import.meta.url));
 const artworkDir = fileURLToPath(
   new URL("../../../public-packages/ui/src/assets/artwork", import.meta.url),
 );
@@ -27,9 +27,9 @@ const guideOrder = [
   "storybook-foundations--motion",
   "storybook-foundations--themes",
   "pageforge-start-here--start-here",
-  "apps-mydevstudio-views-pageforge-site-builder--pages",
-  "apps-mydevstudio-views-pageforge-site-builder--page-editor",
-  "apps-mydevstudio-views-pageforge-site-builder--section-editor",
+  "apps-mystudio-views-pageforge-site-builder--pages",
+  "apps-mystudio-views-pageforge-site-builder--page-editor",
+  "apps-mystudio-views-pageforge-site-builder--section-editor",
 ];
 
 function guideRank(id: string) {
@@ -75,7 +75,7 @@ const config: StorybookConfig = {
       { find: "/artwork", replacement: artworkDir },
       ...existing,
       ...getMonorepoAliases(),
-      // Studio stories use the app's tsconfig paths (apps/mydevstudio/tsconfig.json).
+      // Studio stories use the app's tsconfig paths (apps/devstudio/tsconfig.json).
       { find: /^@\/features\//, replacement: `${studioDir}src/features/` },
       { find: /^@\/i18n\//, replacement: `${studioDir}src/i18n/` },
       { find: /^@\/layout\//, replacement: `${studioDir}src/layout/` },

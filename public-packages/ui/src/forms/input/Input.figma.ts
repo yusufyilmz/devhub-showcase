@@ -16,7 +16,7 @@ const icon = instance.getBoolean("Show leading icon") ? " icon={icon}" : "";
 
 export default {
   example: figma.code`<Input${renderProp("textarea", textarea || undefined)}${renderProp("aria-label", text)}${renderProp("aria-invalid", state === "invalid" || undefined)}${renderProp("disabled", state === "disabled" || undefined)}${renderProp("density", density === "comfortable" ? "comfortable" : undefined)}${renderProp("size", size === "lg" ? "lg" : undefined)}${renderProp(hasValue ? "defaultValue" : "placeholder", text)}${icon} />`,
-  id: "mydevstudio-v2-input",
-  imports: ['import { Input } from "@mydevstudio/ui/input";'],
+  id: "mystudio-v2-input",
+  imports: ['import { Input } from "@mystudio/ui/input";'],
   metadata: { nestable: true },
 };

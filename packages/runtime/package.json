@@ -34,13 +34,13 @@
     "@internal/config": "workspace:*",
     "@internal/types": "workspace:*",
     "@internal/utils": "workspace:*",
-    "@mydevstudio/services": "workspace:*",
-    "@mydevstudio/ui": "workspace:*",
+    "@mystudio/services": "workspace:*",
+    "@mystudio/ui": "workspace:*",
     "react": "catalog:",
     "zustand": "catalog:"
   },
   "devDependencies": {
-    "@mydevstudio/devtools": "workspace:*",
+    "@mystudio/devtools": "workspace:*",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",

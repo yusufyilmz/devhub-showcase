@@ -19,9 +19,9 @@ export const loginEn = {
     visualTitle: "Pick up where you left off.",
   },
   siteLoginScreen: {
-    mydevstudio: {
+    mystudio: {
       backLabel: "← Back to portfolio",
-      brand: "↗ MyDevStudio",
+      brand: "↗ MyStudio",
       description:
         "Sign in to create your portfolio and downloadable CV. Your information stays private until you publish it.",
       errors: {

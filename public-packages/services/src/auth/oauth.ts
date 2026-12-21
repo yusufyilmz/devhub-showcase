@@ -1,4 +1,4 @@
-export const oauthLotCookie = "mydevstudio_oauth_lot";
+export const oauthLotCookie = "mystudio_oauth_lot";
 
 export function authCallbackPath(locale: string) {
   return `/${locale}/auth/callback`;

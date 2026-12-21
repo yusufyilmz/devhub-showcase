@@ -1,10 +1,10 @@
 "use client";
 
 import type { PageForgeSection } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { Label } from "@mystudio/ui/label";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { TextField } from "@mystudio/ui/text-field";
 
 export type PageForgeMenu = NonNullable<Extract<PageForgeSection, { kind: "text" }>["menu"]>;
 

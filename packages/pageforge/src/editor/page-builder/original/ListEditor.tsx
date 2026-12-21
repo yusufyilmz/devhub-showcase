@@ -6,13 +6,13 @@ import {
   pageForgeListIcons,
   pageForgeListLimits,
 } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { Checkbox } from "@mydevstudio/ui/checkbox";
-import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { MoveButtons, moveItem } from "@mydevstudio/ui/sortable-list";
-import { TextField } from "@mydevstudio/ui/text-field";
-import { Textarea } from "@mydevstudio/ui/textarea";
+import { Button } from "@mystudio/ui/button";
+import { Checkbox } from "@mystudio/ui/checkbox";
+import { Label } from "@mystudio/ui/label";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { MoveButtons, moveItem } from "@mystudio/ui/sortable-list";
+import { TextField } from "@mystudio/ui/text-field";
+import { Textarea } from "@mystudio/ui/textarea";
 
 /** Field names change with the variant so owners know what each field shows. */
 const fieldLabels: Record<string, { meta: string; body: string; url: string }> = {

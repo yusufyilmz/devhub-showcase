@@ -1,3 +1,3 @@
-import { defineNodeConfig } from "@mydevstudio/devtools/vitest/node.config";
+import { defineNodeConfig } from "@mystudio/devtools/vitest/node.config";
 
 export default defineNodeConfig();

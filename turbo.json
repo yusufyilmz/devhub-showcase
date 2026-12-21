@@ -243,7 +243,7 @@
       "outputs": []
     },
     "lint:fix": { "cache": false, "description": "Lint a package and write safe fixes." },
-    "mydevstudio#start": {
+    "mystudio#start": {
       "cache": false,
       "description": "Serve Studio with its runtime feature settings.",
       "interruptible": true,

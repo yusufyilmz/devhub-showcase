@@ -1,12 +1,12 @@
 # Section system
 
-For the current Section Builder, use the [PageForge reference](../../packages/pageforge/README.md#section-builder-reference). This guide covers how MyDevStudio integrates section and portfolio features.
+For the current Section Builder, use the [PageForge reference](../../packages/pageforge/README.md#section-builder-reference). This guide covers how MyStudio integrates section and portfolio features.
 
 The section system includes a shared registry, reusable views, validated display settings, custom sections and a private template library. Existing documents retain their layout defaults. Section configuration lives in the profile document; saved templates use their own table and migration. See [features](../features.md) for the product overview.
 
 ## Architecture decision
 
-Keep MyDevStudio as the application and adapt useful PageForge building blocks incrementally. The PageForge source review covered its PageBuilder, ContentBlock and ContentSection types, SectionSettings, explicit and automatic registries, UniversalPage/UniversalSections, custom section factory and representative section components.
+Keep MyStudio as the application and adapt useful PageForge building blocks incrementally. The PageForge source review covered its PageBuilder, ContentBlock and ContentSection types, SectionSettings, explicit and automatic registries, UniversalPage/UniversalSections, custom section factory and representative section components.
 
 PageForge provides useful composition and settings concepts, but has overlapping rendering paths, inconsistent section names between registries and types, and a Once UI styling dependency. The current app already has portfolio ownership, managed profiles, CV generation, language/theme preferences and browser coverage. Moving those flows into PageForge would expand the migration substantially.
 
@@ -14,7 +14,7 @@ This foundation introduces the composition concepts without copying PageForge im
 
 ## Shared model and boundaries
 
-The registry and JSON model live in @internal/config. The shared validator is exported from @internal/lib/section. The portfolio app composes the renderer dispatcher; reusable views live in @mydevstudio/ui and section renderer/editor pairs live in @mydevstudio/ui/sections. Shared content does not import React, Next.js, authentication or database clients.
+The registry and JSON model live in @internal/config. The shared validator is exported from @internal/lib/section. The portfolio app composes the renderer dispatcher; reusable views live in @mystudio/ui and section renderer/editor pairs live in @mystudio/ui/sections. Shared content does not import React, Next.js, authentication or database clients.
 
 A normalized section contains:
 
@@ -49,7 +49,7 @@ Public project filtering stays in the existing server rendering/resource adapter
 
 ## Shared view primitives
 
-The section-views entrypoint in @mydevstudio/ui provides SectionGrid (cards or gallery), SectionAccordion, SectionTabs and SectionCarousel. Each takes a label and stable, uniquely identified items with a title and React content. The existing @mydevstudio/ui timeline and cards remain available; they are not duplicated.
+The section-views entrypoint in @mystudio/ui provides SectionGrid (cards or gallery), SectionAccordion, SectionTabs and SectionCarousel. Each takes a label and stable, uniquely identified items with a title and React content. The existing @mystudio/ui timeline and cards remain available; they are not duplicated.
 
 Tabs support arrow keys, Home and End. Accordions use native details/summary. Carousels use scroll snap, swipe and manual controls without autoplay; arrow movement respects reduced motion and accepts localized control labels. These primitives contain no authentication, fetching or portfolio data access. Callers must supply only authorized content.
 
@@ -69,11 +69,11 @@ The Section order editor supports pointer/touch dragging, move buttons and handl
 
 An explicit order applies across all four portfolio layouts. The introduction, contact area, footer and original testimonials retain fixed positions; empty sections are skipped. Reset removes the override: Designer defaults to projects first, other layouts to About. Changing layout preserves an explicit order until reset. PDF order remains controlled by its own format.
 
-The reusable SortableList and moveItem exports in @mydevstudio/ui/sortable-list accept uniquely identified items and delegate persistence to the caller. They contain no portfolio/auth logic and announce position changes accessibly.
+The reusable SortableList and moveItem exports in @mystudio/ui/sortable-list accept uniquely identified items and delegate persistence to the caller. They contain no portfolio/auth logic and announce position changes accessibly.
 
 ## Custom sections
 
-The Custom sections editor creates named portfolio sections with list as the default view. Cards, accordion, tabs and carousel reuse @mydevstudio/ui. Each section has visibility and an ordered collection of titled plain-text items with optional HTTP or HTTPS links. HTML and executable component configuration are not accepted. Text is escaped by React; draft previews also omit unsafe links.
+The Custom sections editor creates named portfolio sections with list as the default view. Cards, accordion, tabs and carousel reuse @mystudio/ui. Each section has visibility and an ordered collection of titled plain-text items with optional HTTP or HTTPS links. HTML and executable component configuration are not accepted. Text is escaped by React; draft previews also omit unsafe links.
 
 Custom section IDs use a custom- prefix and a UUID. Item IDs are UUIDs. Duplicating creates independent section and item IDs while retaining content and display choices. Removing a section also removes its ordering reference. Normal save, discard, revision checks, portfolio ownership and managed editing apply.
 
@@ -95,18 +95,18 @@ References for YouTube behavior: [official embed guidance](https://support.googl
 
 ## Complete library and templates
 
-All 42 PageForge section families now have explicit renderer/editor folders in @mydevstudio/ui/sections, alongside native custom/services/social sections. New sectionType and compatible options/source fields extend custom sections without changing earlier instances.
+All 42 PageForge section families now have explicit renderer/editor folders in @mystudio/ui/sections, alongside native custom/services/social sections. New sectionType and compatible options/source fields extend custom sections without changing earlier instances.
 
 Templates are versioned JSON and are saved separately to an account-private library with owner RLS and optimistic revisions. Export defaults to configuration only. Native and compatible PageForge imports are reviewed before applying fresh section/item IDs to a draft; identity, sharing and CV content remain independent. Profile-source bindings are resolved from the current canonical document and public project filtering applies independently of the built-in project section selection.
 
 ## Component reuse and stories
 
-[MyDevStudio homepage sections](../../apps/mydevstudio/src/features/platform/home/sections) own the page layout, styles, localized content, sample sites and preview theme. The homepage and the PageForge section settings editor both use `@mydevstudio/ui/library-picker`. The app supplies searchable example names, descriptions and thumbnails, and PageForge renders the selected layout. The editor supplies its settings panel and uses the picker without search.
+[MyStudio homepage sections](../../apps/devstudio/src/features/platform/home/sections) own the page layout, styles, localized content, sample sites and preview theme. The homepage and the PageForge section settings editor both use `@mystudio/ui/library-picker`. The app supplies searchable example names, descriptions and thumbnails, and PageForge renders the selected layout. The editor supplies its settings panel and uses the picker without search.
 
-`@mydevstudio/ui/faq-list` renders the supplied questions and answers. `@mydevstudio/ui/theme-choices` displays theme tiles or accent swatches and reports selections to the caller. The homepage applies those choices to both previews without saving them. The published section schema and registry are unchanged.
+`@mystudio/ui/faq-list` renders the supplied questions and answers. `@mystudio/ui/theme-choices` displays theme tiles or accent swatches and reports selections to the caller. The homepage applies those choices to both previews without saving them. The published section schema and registry are unchanged.
 
 Each registered authorable section has colocated Default, Compact and Empty stories. Shared UI stories cover the controls and compositions independently. Use the Storybook brand and mode toolbar to review semantic controls. Homepage and section stories use a scoped portfolio palette; they do not load portfolio global CSS into primitive stories.
 
 ## PageForge list sections
 
-PageForge site sections have five kinds: `hero`, `text`, `cta`, `list` and `gallery`. A list holds up to 24 items. Each item has a title plus optional body, meta, HTTPS URL, icon (from `pageForgeListIcons`) and highlight. The placement variant selects the renderer: `features`, `pricing`, `testimonials`, `stats`, `faq`, `links`, `logos` or `steps`. A gallery holds up to 48 site image references (`assetId`, `alt`, optional `caption`) shown as `grid`, `masonry` or `featured`, with the shared lightbox. Gallery images use the same approval gate and public-asset allowlist as hero images through `private.pageforge_section_asset_ids`. Transfer files never carry them. The TypeScript schema in `packages/types/src/page/pageforge/schema.ts` and the database checks in `apps/mydevstudio/supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql` must change together. Block-based starters live in `packages/pageforge/src/templates/block-templates.ts`. Manual checks: [block templates guide](../testing/manual-testing.md#pageforge-block-templates).
+PageForge site sections have five kinds: `hero`, `text`, `cta`, `list` and `gallery`. A list holds up to 24 items. Each item has a title plus optional body, meta, HTTPS URL, icon (from `pageForgeListIcons`) and highlight. The placement variant selects the renderer: `features`, `pricing`, `testimonials`, `stats`, `faq`, `links`, `logos` or `steps`. A gallery holds up to 48 site image references (`assetId`, `alt`, optional `caption`) shown as `grid`, `masonry` or `featured`, with the shared lightbox. Gallery images use the same approval gate and public-asset allowlist as hero images through `private.pageforge_section_asset_ids`. Transfer files never carry them. The TypeScript schema in `packages/types/src/page/pageforge/schema.ts` and the database checks in `apps/devstudio/supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql` must change together. Block-based starters live in `packages/pageforge/src/templates/block-templates.ts`. Manual checks: [block templates guide](../testing/manual-testing.md#pageforge-block-templates).

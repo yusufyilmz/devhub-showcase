@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createHistory, recordChange, redo, undo } from "@internal/pageforge/sections";
 import { instantiatePageForgeTemplate } from "@internal/pageforge/templates";
 import type { PageForgeBuilderRecord } from "@internal/types/page";
-import { AuthAccessError } from "@mydevstudio/services/auth";
+import { AuthAccessError } from "@mystudio/services/auth";
 
 import { getPageForgeDrafts } from "./drafts";
 

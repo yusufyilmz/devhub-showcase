@@ -14,6 +14,6 @@ const look = figma.selectedInstance.getEnum("Look", {
 
 export default {
   example: figma.code`<LookPicker${figma.helpers.react.renderProp("value", look)} onChange={setLook} />`,
-  id: "mydevstudio-v2-look-picker",
-  imports: ['import { LookPicker } from "@mydevstudio/ui/look-picker";'],
+  id: "mystudio-v2-look-picker",
+  imports: ['import { LookPicker } from "@mystudio/ui/look-picker";'],
 };

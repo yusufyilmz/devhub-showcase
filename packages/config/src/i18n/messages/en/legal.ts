@@ -1,22 +1,22 @@
 export const legalEn = {
   and: "and",
-  back: "Back to MyDevStudio",
+  back: "Back to MyStudio",
   contact: "Privacy and account requests",
   contactDescription:
-    "MyDevStudio is maintained by Yusuf Yılmaz. For access, correction, export, deletion or other account questions, email:",
+    "MyStudio is maintained by Yusuf Yılmaz. For access, correction, export, deletion or other account questions, email:",
   googleNotice:
     "Google sign-in shares your name, profile picture and email address to identify your account. Importing additional profile details is a separate, optional step.",
   lastUpdated: "Last updated: 5 December 2026",
   notice: "Before continuing, review our",
   privacy: {
-    description: "How MyDevStudio and PageForge use your information and the choices you have.",
+    description: "How MyStudio and PageForge use your information and the choices you have.",
     sections: [
       {
         body: "We process account identifiers, sign-in details, preferences and the content you choose to save, such as website drafts, portfolio information, CVs and workspace records. Requests also involve technical information needed to operate and protect the service, such as IP addresses and error information.",
         title: "Information we process",
       },
       {
-        body: "Google provides your basic identity, including your name, email address and profile picture, to authenticate your account through Supabase. Signing in does not publish a website or give MyDevStudio access to your Gmail mailbox. Importing additional Google profile details requires a separate permission step; you review the available details before applying them to a draft.",
+        body: "Google provides your basic identity, including your name, email address and profile picture, to authenticate your account through Supabase. Signing in does not publish a website or give MyStudio access to your Gmail mailbox. Importing additional Google profile details requires a separate permission step; you review the available details before applying them to a draft.",
         title: "Sign in with Google",
       },
       {
@@ -28,7 +28,7 @@ export const legalEn = {
         title: "Optional integrations and AI",
       },
       {
-        body: "MyDevStudio uses Vercel for hosting and Supabase for authentication and storage. Configured features may also use OpenAI, Stripe, Redis infrastructure and connected providers such as Google or Trello. Providers process information needed to deliver their services and may operate outside your country. MyDevStudio does not sell your personal information. Google user data is used for the features you request, not for advertising or training generalized AI models.",
+        body: "MyStudio uses Vercel for hosting and Supabase for authentication and storage. Configured features may also use OpenAI, Stripe, Redis infrastructure and connected providers such as Google or Trello. Providers process information needed to deliver their services and may operate outside your country. MyStudio does not sell your personal information. Google user data is used for the features you request, not for advertising or training generalized AI models.",
         title: "Service providers",
       },
       {
@@ -36,7 +36,7 @@ export const legalEn = {
         title: "Cookies and browser storage",
       },
       {
-        body: "Saved account data is retained to provide your workspace. You can edit your content, change publication settings and request access, export, correction or deletion by contacting the maintainer below. Some records may need to be retained for security, billing or legal obligations; backup removal follows the relevant provider's retention process. You can revoke Google access in your Google Account connections. Revoking access does not itself delete information already saved in MyDevStudio.",
+        body: "Saved account data is retained to provide your workspace. You can edit your content, change publication settings and request access, export, correction or deletion by contacting the maintainer below. Some records may need to be retained for security, billing or legal obligations; backup removal follows the relevant provider's retention process. You can revoke Google access in your Google Account connections. Revoking access does not itself delete information already saved in MyStudio.",
         title: "Retention, deletion and your choices",
       },
       {
@@ -48,15 +48,14 @@ export const legalEn = {
   },
   signIn: "Sign in",
   terms: {
-    description:
-      "The terms for using MyDevStudio, PageForge and their connected workspace features.",
+    description: "The terms for using MyStudio, PageForge and their connected workspace features.",
     sections: [
       {
-        body: "By using MyDevStudio, you agree to these terms. MyDevStudio provides tools to create websites, portfolios and CVs and to use optional workspace features. You are responsible for keeping your account secure and for activity performed through it. Do not impersonate another person or access accounts and information without authorization.",
+        body: "By using MyStudio, you agree to these terms. MyStudio provides tools to create websites, portfolios and CVs and to use optional workspace features. You are responsible for keeping your account secure and for activity performed through it. Do not impersonate another person or access accounts and information without authorization.",
         title: "Using the service",
       },
       {
-        body: "You keep ownership of the content you submit. You permit MyDevStudio and its service providers to store, process and display that content as needed to provide the features you request. Only upload content you have permission to use. Check accuracy, copyright, personal information and publication settings before sharing. You are responsible for your published content and for obtaining any permissions it requires.",
+        body: "You keep ownership of the content you submit. You permit MyStudio and its service providers to store, process and display that content as needed to provide the features you request. Only upload content you have permission to use. Check accuracy, copyright, personal information and publication settings before sharing. You are responsible for your published content and for obtaining any permissions it requires.",
         title: "Your content and publication",
       },
       {
@@ -64,7 +63,7 @@ export const legalEn = {
         title: "Acceptable use",
       },
       {
-        body: "AI output can be incomplete or incorrect. Review it before relying on it, applying edits or publishing. Connecting an external service is optional and is also subject to that provider's terms and availability. MyDevStudio cannot guarantee third-party results, uninterrupted integrations or that generated content is suitable for your particular purpose.",
+        body: "AI output can be incomplete or incorrect. Review it before relying on it, applying edits or publishing. Connecting an external service is optional and is also subject to that provider's terms and availability. MyStudio cannot guarantee third-party results, uninterrupted integrations or that generated content is suitable for your particular purpose.",
         title: "AI and connected services",
       },
       {
@@ -72,7 +71,7 @@ export const legalEn = {
         title: "Plans and payments",
       },
       {
-        body: "Features may change or become unavailable, especially during preview releases. Keep your own copies of important work. You can stop using MyDevStudio, unpublish your content and contact the maintainer to request account deletion. Necessary restrictions or closure do not remove rights or obligations that continue under applicable law.",
+        body: "Features may change or become unavailable, especially during preview releases. Keep your own copies of important work. You can stop using MyStudio, unpublish your content and contact the maintainer to request account deletion. Necessary restrictions or closure do not remove rights or obligations that continue under applicable law.",
         title: "Availability and account closure",
       },
       {

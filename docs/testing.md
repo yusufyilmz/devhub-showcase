@@ -2,7 +2,7 @@
 
 ## When to read
 
-Use this guide to choose a check, run one suite or interpret CI. Run commands at the repository root with the toolchain in [package.json](../package.json). See the [Vitest projects](../vitest.config.mts), [Storybook browser tests](../vitest.storybook.config.mts) and [Playwright configuration](../apps/mydevstudio/playwright.config.ts) for exact settings.
+Use this guide to choose a check, run one suite or interpret CI. Run commands at the repository root with the toolchain in [package.json](../package.json). See the [Vitest projects](../vitest.config.mts), [Storybook browser tests](../vitest.storybook.config.mts) and [Playwright configuration](../apps/devstudio/playwright.config.ts) for exact settings.
 
 ## Manual feature catalog
 
@@ -79,33 +79,33 @@ Use existing fixtures and test helpers. Add regression coverage for behavior cha
 Run one unit file or use `pnpm test:watch` during development:
 
 ```sh
-pnpm exec vitest run --project mydevstudio "apps/mydevstudio/src/app/(platform)/page.test.tsx"
+pnpm exec vitest run --project mystudio "apps/devstudio/src/app/(platform)/page.test.tsx"
 ```
 
 For Studio browser tests, build the fixture app after application changes and install Chromium once:
 
 ```sh
-pnpm --filter mydevstudio build:e2e
+pnpm --filter mystudio build:e2e
 pnpm exec playwright install chromium
-pnpm --filter mydevstudio exec playwright test uitests/e2e/home --project=desktop-chromium
+pnpm --filter mystudio exec playwright test uitests/e2e/home --project=desktop-chromium
 ```
 
-Use `pnpm --filter mydevstudio test:e2e` for all desktop and mobile journeys or `pnpm --filter mydevstudio test:ui` for visual snapshots.
+Use `pnpm --filter mystudio test:e2e` for all desktop and mobile journeys or `pnpm --filter mystudio test:ui` for visual snapshots.
 
 ## Test performance rules
 
 - Benchmark the same command, machine and pass/fail set before and after each change. Record wall time, CPU and the Vitest phase split. Repeat runs and compare against an isolated baseline so edits stay intact. Count actual setup calls before sharing expensive fixtures.
 - Run `pnpm test --force --summarize` to benchmark without Turbo cache hits. Turbo can run five workspaces at once. Each Vitest project allows four workers locally and two in CI. Keep [shared tests](/public-packages/devtools/vitest/shared.ts), [UI](../public-packages/ui/vitest.config.mts) and [devtools](../public-packages/devtools/vitest.config.mts) aligned so `pnpm test:unit` can schedule them together.
-- UI uses `vmForks` for component tests (`.test.tsx`). Each file gets a fresh VM context while workers reuse the DOM setup. Node tests (`.test.ts`) use `forks` because Tailwind needs native module hooks. Run `pnpm exec vitest run --project @mydevstudio/ui` to cover both groups.
+- UI uses `vmForks` for component tests (`.test.tsx`). Each file gets a fresh VM context while workers reuse the DOM setup. Node tests (`.test.ts`) use `forks` because Tailwind needs native module hooks. Run `pnpm exec vitest run --project @mystudio/ui` to cover both groups.
 - Use `defineNodeConfig` or `defineReactConfig` from `packages/test/vitest/` for packages that share the test setup. Register packages in the root project list. Resolve migrations and fixtures from `import.meta.url` and load DOM matchers only when `window` exists.
 - Pass each Vitest file as a separate argument. If zsh’s lazy Node loader fails, use `pnpm exec node`. Report interrupted runs as inconclusive and record the actual failing tests for the comparison.
 - The PGlite migration suite was removed in December 2026. Browser fixtures and unit tests cannot establish deployed RLS behavior. Reintroducing database tests requires an owner.
 
 ## Browser environment
 
-Keep ports **3100** (fixture-built Studio) and **3101** (in-memory fixture transport) free. Use the configured localhost origins and synthetic accounts. [Playwright server setup](../apps/mydevstudio/playwright.config.ts)
+Keep ports **3100** (fixture-built Studio) and **3101** (in-memory fixture transport) free. Use the configured localhost origins and synthetic accounts. [Playwright server setup](../apps/devstudio/playwright.config.ts)
 
-Group Studio browser tests by page under [uitests/e2e](../apps/mydevstudio/uitests/e2e). A journey that starts in the editor stays in `edit/` even when it verifies the public page. For UI changes check mobile overflow, focus order, labels, empty/error states and reduced motion.
+Group Studio browser tests by page under [uitests/e2e](../apps/devstudio/uitests/e2e). A journey that starts in the editor stays in `edit/` even when it verifies the public page. For UI changes check mobile overflow, focus order, labels, empty/error states and reduced motion.
 
 ## Browser coverage and fixture contract
 
@@ -149,4 +149,4 @@ Distinguish local checks, GitHub `Verify`, deployed smoke checks and external-se
 
 The [UI visual tests workflow](../.github/workflows/chromatic-ui.yml) sends screenshots of the `public-packages/ui` stories to Chromatic when UI components, the theme or the Storybook setup change, and only for the affected stories (CSS changes capture all of them). Only one story per component is captured: `Default`, or the first one when there is none. Changes on `main` become the baseline; changes on other branches wait for review in Chromatic and do not fail the run. The run is skipped until the `CHROMATIC_PROJECT_TOKEN` repository secret exists.
 
-To build the same Storybook locally: `pnpm --filter storybook-app build-storybook:ui`. A manual `npx chromatic` run from `apps/storybook-app` uses that script through `chromatic.config.json`, so `@mydevstudio/ui` stories are not sent. For `pnpm --filter storybook-app chromatic`, set `CHROMATIC_PROJECT_TOKEN` in your shell or in the git-ignored `apps/storybook-app/.env`; never put the token in a script.
+To build the same Storybook locally: `pnpm --filter storybook build-storybook:ui`. A manual `npx chromatic` run from `apps/storybook-app` uses that script through `chromatic.config.json`, so `@mystudio/ui` stories are not sent. For `pnpm --filter storybook chromatic`, set `CHROMATIC_PROJECT_TOKEN` in your shell or in the git-ignored `apps/storybook-app/.env`; never put the token in a script.

@@ -6,7 +6,7 @@ type LibraryConfigOptions = {
 };
 
 const neverBundle = [
-  /^@(?:internal|mydevstudio|shared)\//,
+  /^@(?:internal|mystudio|shared)\//,
   /^next(\/|$)/,
   "react",
   "react-dom",

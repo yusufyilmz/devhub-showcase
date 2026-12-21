@@ -6,9 +6,9 @@ import { shallow } from "zustand/shallow";
 
 import { useNotification } from "@internal/runtime/notifications";
 import { logger } from "@internal/utils/client-logger";
-import { cn } from "@mydevstudio/ui/cn";
-import { Flex } from "@mydevstudio/ui/flex";
-import { Typography } from "@mydevstudio/ui/typography";
+import { cn } from "@mystudio/ui/cn";
+import { Flex } from "@mystudio/ui/flex";
+import { Typography } from "@mystudio/ui/typography";
 
 import {
   initializeApiService,

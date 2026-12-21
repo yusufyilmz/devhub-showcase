@@ -4,8 +4,8 @@ import {
   pageForgeGroupSettingsSchema,
   pageForgeSectionLimits,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { LayoutGrid, Type } from "@mydevstudio/ui/icons";
+import { Button } from "@mystudio/ui/button";
+import { LayoutGrid, Type } from "@mystudio/ui/icons";
 
 import {
   acceptsKind,

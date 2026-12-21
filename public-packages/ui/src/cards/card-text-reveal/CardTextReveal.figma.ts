@@ -13,7 +13,7 @@ const state = instance.getEnum("state", {
 
 export default {
   example: figma.code`<CardTextReveal${renderProp("state", state)} title="Heading">{/* Revealed text */}</CardTextReveal>`,
-  id: "mydevstudio-v2-card-text-reveal",
-  imports: ['import { CardTextReveal } from "@mydevstudio/ui/card-text-reveal";'],
+  id: "mystudio-v2-card-text-reveal",
+  imports: ['import { CardTextReveal } from "@mystudio/ui/card-text-reveal";'],
   metadata: { nestable: true },
 };

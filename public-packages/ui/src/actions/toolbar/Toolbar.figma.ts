@@ -10,7 +10,7 @@ const items = buttonSlot(figma.selectedInstance, "Items");
 
 export default {
   example: figma.code`<Toolbar>${items}</Toolbar>`,
-  id: "mydevstudio-v2-toolbar",
-  imports: ['import { Toolbar } from "@mydevstudio/ui/toolbar";'],
+  id: "mystudio-v2-toolbar",
+  imports: ['import { Toolbar } from "@mystudio/ui/toolbar";'],
   metadata: { nestable: true },
 };

@@ -22,9 +22,9 @@ export default {
     <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
   </ContextMenuContent>
 </ContextMenu>`,
-  id: "mydevstudio-v2-context-menu",
+  id: "mystudio-v2-context-menu",
   imports: [
-    'import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@mydevstudio/ui/context-menu";',
+    'import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from "@mystudio/ui/context-menu";',
   ],
   metadata: { nestable: false },
 };

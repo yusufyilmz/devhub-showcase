@@ -22,7 +22,7 @@ function renderGlyph(
 }
 
 export const legacyButtonTemplate = {
-  id: "mydevstudio-v2-button",
+  id: "mystudio-v2-button",
   render(instance: figma.InstanceHandle, iconLabel?: string) {
     const { renderProp } = figma.helpers.react;
     const variant = instance.getEnum("Type", {
@@ -58,7 +58,7 @@ export const legacyButtonTemplate = {
 
     return {
       example: figma.code`<Button${renderProp("presentation", iconControl ? "icon" : undefined)}${renderProp("variant", variant)}${renderProp("size", iconControl ? undefined : size)}${renderProp("disabled", disabled)}${renderProp("aria-label", iconOnly ? accessibleName : undefined)}>${glyph.example}${iconOnly ? "" : label}</Button>`,
-      imports: ['import { Button } from "@mydevstudio/ui/button";', ...glyph.imports],
+      imports: ['import { Button } from "@mystudio/ui/button";', ...glyph.imports],
       metadata: { nestable: true },
     };
   },

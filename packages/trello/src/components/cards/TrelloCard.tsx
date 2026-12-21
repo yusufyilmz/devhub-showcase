@@ -4,8 +4,8 @@ import type { CSSProperties } from "react";
 import { type DragEvent, type FC, useState } from "react";
 
 import { logger } from "@internal/utils/client-logger";
-import { Button } from "@mydevstudio/ui/button";
-import { Typography } from "@mydevstudio/ui/typography";
+import { Button } from "@mystudio/ui/button";
+import { Typography } from "@mystudio/ui/typography";
 
 import { trelloActions } from "../../stores/trelloStore";
 import type { TrelloCard as TrelloCardType } from "../../types";
@@ -105,7 +105,7 @@ export const TrelloCard: FC<TrelloCardProps> = ({
   const handleDragStart = (e: DragEvent<HTMLDivElement>) => {
     if (onOpen) {
       e.dataTransfer.effectAllowed = "move";
-      e.dataTransfer.setData("application/x-mydevstudio-trello-card", card.id);
+      e.dataTransfer.setData("application/x-mystudio-trello-card", card.id);
     }
     e.dataTransfer.setData(
       "text/plain",

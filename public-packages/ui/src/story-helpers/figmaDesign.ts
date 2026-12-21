@@ -2,6 +2,6 @@
 export function figmaDesign(node: `${number}:${number}`) {
   return {
     type: "figma",
-    url: `https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=${node.replace(":", "-")}`,
+    url: `https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=${node.replace(":", "-")}`,
   } as const;
 }

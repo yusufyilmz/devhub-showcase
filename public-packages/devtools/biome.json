@@ -17,8 +17,12 @@
                 "group": [
                   "@internal/**",
                   "@/**",
-                  "mydevstudio",
-                  "mydevstudio/**",
+                  "mystudio",
+                  "mystudio/**",
+                  "devstudio",
+                  "devstudio/**",
+                  "devportfolio",
+                  "devportfolio/**",
                   "storybook-app",
                   "storybook-app/**",
                   "apps/**",
@@ -30,8 +34,8 @@
                 "message": "Keep shared packages independent. Pass app and internal dependencies in from the host."
               },
               {
-                "group": ["@mydevstudio/devtools", "@mydevstudio/devtools/**"],
-                "message": "Use relative imports within @mydevstudio/devtools instead of the package alias."
+                "group": ["@mystudio/devtools", "@mystudio/devtools/**"],
+                "message": "Use relative imports within @mystudio/devtools instead of the package alias."
               }
             ]
           }

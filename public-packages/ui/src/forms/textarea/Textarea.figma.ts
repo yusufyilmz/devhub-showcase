@@ -13,6 +13,6 @@ const hasValue = state === "filled" || state === "focused" || state === "invalid
 
 export default {
   example: figma.code`<Textarea${renderProp("aria-label", text)}${renderProp("aria-invalid", state === "invalid" || undefined)}${renderProp("disabled", state === "disabled" || undefined)}${renderProp("size", size === "portfolio" ? "portfolio" : undefined)}${renderProp(hasValue ? "defaultValue" : "placeholder", text)} />`,
-  id: "mydevstudio-v2-textarea",
-  imports: ['import { Textarea } from "@mydevstudio/ui/textarea";'],
+  id: "mystudio-v2-textarea",
+  imports: ['import { Textarea } from "@mystudio/ui/textarea";'],
 };

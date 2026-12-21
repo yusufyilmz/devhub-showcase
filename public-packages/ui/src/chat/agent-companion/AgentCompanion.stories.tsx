@@ -68,7 +68,7 @@ function Screen({
   return (
     <div className="flex min-h-[520px] w-[320px] flex-col rounded-xl border border-border bg-background p-4 text-foreground">
       <div className="border-b border-border pb-3">
-        <p className="text-sm font-semibold">MyDevStudio</p>
+        <p className="text-sm font-semibold">Mystudio</p>
         <p className="text-xs text-muted-foreground">{kicker}</p>
       </div>
       <h2 className="mt-4 text-xl font-semibold">{title}</h2>
@@ -284,7 +284,7 @@ export const CompactDock: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=4390-5924",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=4390-5924",
     },
     layout: "fullscreen",
   },

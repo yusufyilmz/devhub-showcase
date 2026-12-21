@@ -303,7 +303,7 @@ function PagePreview({ initialAppearance }: { initialAppearance: PreviewAppearan
               </Typography>
             </div>
           }
-          copyright="© 2026 MyDevStudio"
+          copyright="© 2026 MyStudio"
           navigation={
             <nav
               aria-label="Site footer"

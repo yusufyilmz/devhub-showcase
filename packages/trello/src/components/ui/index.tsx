@@ -1,9 +1,9 @@
 import type React from "react";
 import type { JSX } from "react";
 
-import { Flex, type FlexProps } from "@mydevstudio/ui/flex";
-import { TextField } from "@mydevstudio/ui/text-field";
-import { Textarea } from "@mydevstudio/ui/textarea";
+import { Flex, type FlexProps } from "@mystudio/ui/flex";
+import { TextField } from "@mystudio/ui/text-field";
+import { Textarea } from "@mystudio/ui/textarea";
 
 type BaseTextProps = React.HTMLAttributes<HTMLElement> & {
   color?: string;

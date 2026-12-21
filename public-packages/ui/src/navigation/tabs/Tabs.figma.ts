@@ -51,6 +51,6 @@ export default {
   <TabsContent value="account">Update your profile and preferences.</TabsContent>
   <TabsContent value="security">Manage your password and sign-in.</TabsContent>
 </Tabs>`,
-  id: "mydevstudio-v2-tabs",
-  imports: ['import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mydevstudio/ui/tabs";'],
+  id: "mystudio-v2-tabs",
+  imports: ['import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mystudio/ui/tabs";'],
 };

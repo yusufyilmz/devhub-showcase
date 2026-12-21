@@ -3,7 +3,7 @@
 import { type ComponentPropsWithoutRef, useSyncExternalStore } from "react";
 
 import { type PageForgeSettings, pageForgeSectionThemeSchema } from "@internal/types/page";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { scopeProps } from "../shared/theme";
 

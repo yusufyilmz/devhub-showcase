@@ -1,10 +1,10 @@
 {
-  "name": "@mydevstudio/devtools",
+  "name": "@mystudio/devtools",
   "version": "0.2.0",
   "description": "Repository CLI, code generators and reusable TypeScript, Biome and tsdown presets.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yusufyilmz/mydevstudio.git",
+    "url": "git+https://github.com/yusufyilmz/mystudio.git",
     "directory": "public-packages/devtools"
   },
   "license": "MIT",
@@ -35,7 +35,7 @@
     "./mocks/*": "./mocks/*.ts"
   },
   "bin": {
-    "devtools": "./mydevstudio/cli.ts"
+    "devtools": "./mystudio/cli.ts"
   },
   "files": [
     "dist"

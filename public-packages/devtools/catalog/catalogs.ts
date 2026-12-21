@@ -264,7 +264,7 @@ export function generateCatalogs(options: CatalogOptions = {}): CatalogResult {
   const document = workspaceDocument(root);
   const catalogs = workspaceCatalogs(document);
   const workspaces = discover(root, workspacePatterns(document));
-  const cli = workspaces.find((pkg) => pkg.manifest.name === "@mydevstudio/devtools");
+  const cli = workspaces.find((pkg) => pkg.manifest.name === "@mystudio/devtools");
   const cliReadme =
     cli && fs.existsSync(path.join(cli.directory, "README.md")) ? `${cli.relative}/README.md` : "";
   const selected = workspaces.filter(

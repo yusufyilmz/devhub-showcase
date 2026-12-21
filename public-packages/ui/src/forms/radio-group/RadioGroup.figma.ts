@@ -23,9 +23,9 @@ export default {
   example: figma.code`<RadioGroup aria-label="Visibility" name="visibility"${renderProp("defaultValue", selected)}>
   ${options}
 </RadioGroup>`,
-  id: "mydevstudio-v2-radio-group",
+  id: "mystudio-v2-radio-group",
   imports: [
-    'import { RadioGroup } from "@mydevstudio/ui/radio-group";',
-    'import { RadioButton } from "@mydevstudio/ui/radio-button";',
+    'import { RadioGroup } from "@mystudio/ui/radio-group";',
+    'import { RadioButton } from "@mystudio/ui/radio-button";',
   ],
 };

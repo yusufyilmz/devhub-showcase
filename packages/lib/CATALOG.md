@@ -61,7 +61,7 @@ Public profile reads use separate explicit website/CV snapshots. Canonical repos
 
 Task validation preserves earlier basic details, standalone exercise prescriptions/set history and postponed-workout details without rewriting stored JSON. Workspace writes retain owner filters, atomic transactions and revision conflict guards.
 
-Use `@mydevstudio/services/billing` for plan periods and usage reservations and `@mydevstudio/ui/billing` for display. Studio owns account and portfolio rules.
+Use `@mystudio/services/billing` for plan periods and usage reservations and `@mystudio/ui/billing` for display. Studio owns account and portfolio rules.
 
 ## Shared app backends
 
@@ -109,7 +109,7 @@ Each domain contains its implementation files and colocated tests. `index.ts` is
 | `@internal/lib/services/referral-category` | `src/services/pageforge/portfolio/referral-category.ts` | Referral category guard |
 | `@internal/types` | `src/types/index.ts` | Shared domain, chat, database and resource models |
 
-Import `Database` and `Json` through `@internal/types/supabase`. Private typed clients bind `@mydevstudio/services/auth/client` and `@mydevstudio/services/auth/server` to the validated host settings.
+Import `Database` and `Json` through `@internal/types/supabase`. Private typed clients bind `@mystudio/services/auth/client` and `@mystudio/services/auth/server` to the validated host settings.
 
 ## Redis cache and attempt limits
 
@@ -125,7 +125,7 @@ Import Studio quota helpers from `@internal/lib/services/rate-limits`.
 
 The attempt helpers use atomic Redis Lua scripts and return booleans. They do not authorize callers. Routes bind verified identities and handle Redis failures without granting access. Server configuration is `REDIS_URL`, `REDIS_TOKEN`, and optional `CV_IMPORT_DAILY_LIMIT`.
 
-For a Redis cache, import `RedisCacheClient` from `@mydevstudio/services/cache` and supply the REST URL, token and key prefix. For a single fixed window, `RateLimiter` from `@mydevstudio/services/rate-limiter` throws when the limit is exceeded. Browser service-worker caching belongs to `@internal/utils/cache`.
+For a Redis cache, import `RedisCacheClient` from `@mystudio/services/cache` and supply the REST URL, token and key prefix. For a single fixed window, `RateLimiter` from `@mystudio/services/rate-limiter` throws when the limit is exceeded. Browser service-worker caching belongs to `@internal/utils/cache`.
 
 ## Updating this catalog
 

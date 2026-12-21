@@ -20,7 +20,7 @@ const shiny = instance.getBoolean("Shiny");
 
 export default {
   example: figma.code`<Tag${renderProp("variant", variant)}${renderProp("size", size)}${renderProp("label", instance.getString("Label"))}${renderProp("shiny", shiny)}${showRemove ? figma.code` onRemove={() => {}}` : undefined} />`,
-  id: "mydevstudio-v2-tag",
-  imports: ['import { Tag } from "@mydevstudio/ui/tag";'],
+  id: "mystudio-v2-tag",
+  imports: ['import { Tag } from "@mystudio/ui/tag";'],
   metadata: { nestable: true },
 };

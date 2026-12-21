@@ -411,7 +411,7 @@ export function importPageForge(
   const warnings: string[] = [];
   const sections = blocks.map((block) => convertBlock(block, newId, warnings, base));
   const document = sectionTemplateFileSchema.parse({
-    format: "mydevstudio.sections",
+    format: "mystudio.sections",
     includesContent: true,
     name: "PageForge import",
     sections,

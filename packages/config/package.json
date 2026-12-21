@@ -32,7 +32,7 @@
   },
   "devDependencies": {
     "@internal/types": "workspace:*",
-    "@mydevstudio/devtools": "workspace:*",
+    "@mystudio/devtools": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "tsdown": "catalog:",

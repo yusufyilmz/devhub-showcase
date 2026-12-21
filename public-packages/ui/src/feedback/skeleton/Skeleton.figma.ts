@@ -14,7 +14,7 @@ const shape = instance.getEnum("shape", {
 
 export default {
   example: figma.code`<Skeleton${renderProp("shape", shape)} />`,
-  id: "mydevstudio-v2-skeleton",
-  imports: ['import { Skeleton } from "@mydevstudio/ui/skeleton";'],
+  id: "mystudio-v2-skeleton",
+  imports: ['import { Skeleton } from "@mystudio/ui/skeleton";'],
   metadata: { nestable: true },
 };

@@ -10,7 +10,7 @@ const columns = instance.getEnum("Columns", { "1": 1, "2": 2, "3": 3, "4": 4 });
 
 export default {
   example: figma.code`<CollectionGrid${renderProp("columns", columns)}>{/* Items */}</CollectionGrid>`,
-  id: "mydevstudio-v2-collection-grid",
-  imports: ['import { CollectionGrid } from "@mydevstudio/ui/collection-grid";'],
+  id: "mystudio-v2-collection-grid",
+  imports: ['import { CollectionGrid } from "@mystudio/ui/collection-grid";'],
   metadata: { nestable: true },
 };

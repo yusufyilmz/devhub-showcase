@@ -12,8 +12,12 @@
                 "group": [
                   "@internal/**",
                   "@/**",
-                  "mydevstudio",
-                  "mydevstudio/**",
+                  "mystudio",
+                  "mystudio/**",
+                  "devstudio",
+                  "devstudio/**",
+                  "devportfolio",
+                  "devportfolio/**",
                   "storybook-app",
                   "storybook-app/**",
                   "apps/**",
@@ -26,12 +30,12 @@
               },
               {
                 "group": [
-                  "@mydevstudio/services",
-                  "@mydevstudio/services/**",
-                  "@mydevstudio/ui/login",
-                  "@mydevstudio/ui/login/**"
+                  "@mystudio/services",
+                  "@mystudio/services/**",
+                  "@mystudio/ui/login",
+                  "@mystudio/ui/login/**"
                 ],
-                "message": "Use relative imports within @mydevstudio/services instead of the package alias."
+                "message": "Use relative imports within @mystudio/services instead of the package alias."
               }
             ]
           }

@@ -7,7 +7,7 @@ import { MessageCircle, UserRoundPlus } from "lucide-react";
 
 import { type ChatIdentity, PortfolioChatProvider, useChatState } from "@internal/runtime/chat";
 import type { ChatMessage, ChatType } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
+import { Button } from "@mystudio/ui/button";
 
 import { portfolioGuide } from "../../companion/guides";
 import { GuidedCompanion } from "../../companion/ui/GuidedCompanion";

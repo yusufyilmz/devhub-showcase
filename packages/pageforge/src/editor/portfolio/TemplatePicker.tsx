@@ -1,6 +1,6 @@
 "use client";
 import { applyPortfolioTemplate, portfolioTemplates } from "@internal/config";
-import { TemplatePicker as Templates } from "@mydevstudio/ui/portfolio/controls";
+import { TemplatePicker as Templates } from "@mystudio/ui/portfolio/controls";
 
 import { LayoutEditor } from "./layout-editor";
 import type { PortfolioEditorProps } from "./types";

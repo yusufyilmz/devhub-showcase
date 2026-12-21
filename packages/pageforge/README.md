@@ -12,7 +12,7 @@ Find which builder owns an edit, trace a draft save or compare a site preview wi
 
 Studio supplies authorized data and actions. [Saving a design](#follow-a-design-save) updates the private draft. Visitors see the last [published release](#save-a-design-and-publish-it).
 
-[PageForge → Start here](http://127.0.0.1:6006/?path=/story/pageforge-start-here--start-here) · [Site Builder](http://127.0.0.1:6006/?path=/story/apps-mydevstudio-views-pageforge-site-builder--pages) · [Page Builder](http://127.0.0.1:6006/?path=/story/apps-mydevstudio-views-pageforge-site-builder--page-editor) · [Section Builder](http://127.0.0.1:6006/?path=/story/apps-mydevstudio-views-pageforge-site-builder--section-editor) · [Earlier mockups](../../apps/storybook-app/src/stories/pageforge-mockups/README.md) · [Package guide and API lookup](CATALOG.md)
+[PageForge → Start here](http://127.0.0.1:6006/?path=/story/pageforge-start-here--start-here) · [Site Builder](http://127.0.0.1:6006/?path=/story/apps-mystudio-views-pageforge-site-builder--pages) · [Page Builder](http://127.0.0.1:6006/?path=/story/apps-mystudio-views-pageforge-site-builder--page-editor) · [Section Builder](http://127.0.0.1:6006/?path=/story/apps-mystudio-views-pageforge-site-builder--section-editor) · [Earlier mockups](../../../apps/storybook-app/src/stories/pageforge-mockups/README.md [Package guide and API lookup](CATALOG.md)
 
 [Arrange sections](#arrange-sections-in-page-builder) · [Build a full-width hero](#build-a-full-width-hero) · [Where to make changes](#where-to-make-changes) · [File placement and naming](../../docs/conventions.md#pageforge)
 
@@ -187,11 +187,11 @@ Start in **PageForge** for the editing experience, **Studio** for the website an
 
 | What you want to do | Start here |
 | --- | --- |
-| Open an editor or connect a save button | [Studio routes and actions](../../apps/mydevstudio/src/app/studio/sites) → [Studio views](../../apps/mydevstudio/src/features/pageforge) → [PageForge editors](src/editor) |
-| Handle sign-in, feature flags or URL generation | [Studio services](../../apps/mydevstudio/src/features/pageforge) |
-| Change who can load a draft or how it gets stored | [Lib services](../lib/src/services/pageforge) → [Private repositories](../lib/src/repositories/pageforge) → [Database migrations](../../apps/mydevstudio/supabase/migrations) |
-| Upload a draft image, export a site or [request a proposal](../../apps/mydevstudio/src/app/api/studio/sites/assistant/route.ts) | [Owner API](../../apps/mydevstudio/src/app/api/studio/sites) |
-| Serve a published image or accept a visitor report | [Visitor API](../../apps/mydevstudio/src/app/api/pageforge) |
+| Open an editor or connect a save button | [Studio routes and actions](../../apps/devstudio/src/app/studio/sites) → [Studio views](../../apps/devstudio/src/features/pageforge) → [PageForge editors](src/editor) |
+| Handle sign-in, feature flags or URL generation | [Studio services](../../apps/devstudio/src/features/pageforge) |
+| Change who can load a draft or how it gets stored | [Lib services](../lib/src/services/pageforge) → [Private repositories](../lib/src/repositories/pageforge) → [Database migrations](../../apps/devstudio/supabase/migrations) |
+| Upload a draft image, export a site or [request a proposal](../../apps/devstudio/src/app/api/studio/sites/assistant/route.ts) | [Owner API](../../apps/devstudio/src/app/api/studio/sites) |
+| Serve a published image or accept a visitor report | [Visitor API](../../apps/devstudio/src/app/api/pageforge) |
 
 ### Inside the editor
 
@@ -217,7 +217,7 @@ Both page editors use the same [preview controls](src/editor/preview/use-preview
 
 The [page editor](src/pages/editor.ts) applies a batch of group edits to a copy and validates the whole draft before adding one history entry. Moves preserve placement and section IDs. Duplication assigns fresh IDs to the placement, section and nested content. An invalid target or a page limit violation leaves the original draft intact.
 
-The [edit route](../../apps/mydevstudio/src/app/studio/sites/%5BsiteId%5D/pages/%5BpageId%5D/page.tsx) opens Page Builder for saved designs. Before the first grouped save, it can open the original editor with `?builder=original`. Both editors receive links and save actions from Studio. Only the modules under `src/editor` import React components.
+The [edit route](../../apps/devstudio/src/app/studio/sites/%5BsiteId%5D/pages/%5BpageId%5D/page.tsx) opens Page Builder for saved designs. Before the first grouped save, it can open the original editor with `?builder=original`. Both editors receive links and save actions from Studio. Only the modules under `src/editor` import React components.
 
 ### Portfolio
 
@@ -227,17 +227,17 @@ The [portfolio editor](src/editor/portfolio/editor.ts) combines profile fields, 
 
 | What stays in Studio | Where it lives |
 | --- | --- |
-| Public routes, visitor chat access and the renderer for saved registered sections | [Portfolio views](../../apps/mydevstudio/src/features/pageforge/portfolios/public) and [chat access](../../apps/mydevstudio/src/features/assistant/visitor-chat). [Assistant](../assistant/README.md) owns the chat screens. |
-| Profile access, branding, metadata and resource loading | [Portfolio services](../../apps/mydevstudio/src/features/pageforge/portfolios/public) |
-| Profile editor integration, authorization, saves and revision checks | [Profile edit route](../../apps/mydevstudio/src/app/%5Busername%5D/edit) and [profile services](../../apps/mydevstudio/src/features/pageforge/portfolios) |
-| Managed portfolios, example pages and CV download routes | [Studio portfolios](../../apps/mydevstudio/src/app/studio/portfolios) and [public portfolios](../../apps/mydevstudio/src/app/(platform)/portfolios) |
+| Public routes, visitor chat access and the renderer for saved registered sections | [Portfolio views](../../apps/devstudio/src/features/pageforge/portfolios/public) and [chat access](../../apps/devstudio/src/features/assistant/visitor-chat). [Assistant](../assistant/README.md) owns the chat screens. |
+| Profile access, branding, metadata and resource loading | [Portfolio services](../../apps/devstudio/src/features/pageforge/portfolios/public) |
+| Profile editor integration, authorization, saves and revision checks | [Profile edit route](../../apps/devstudio/src/app/%5Busername%5D/edit) and [profile services](../../apps/devstudio/src/features/pageforge/portfolios) |
+| Managed portfolios, example pages and CV download routes | [Studio portfolios](../../apps/devstudio/src/app/studio/portfolios) and [public portfolios](../../apps/devstudio/src/app/(platform)/portfolios) |
 
 ### Follow a design save
 
-1. [Page Builder](src/editor/page-builder/PageBuilder.tsx) calls the save callback supplied by Studio. The [Studio view](../../apps/mydevstudio/src/features/pageforge/page-builder/DesignBuilder.tsx) supplies the links for this site and page.
-2. The [Server Action](../../apps/mydevstudio/src/app/studio/sites/%5BsiteId%5D/pages/%5BpageId%5D/actions.ts) delegates to [save-design.ts](../../apps/mydevstudio/src/features/pageforge/page-builder/save-design.ts), which calls [`requirePageForgeBuilder`](../../apps/mydevstudio/src/features/pageforge/access/builder-access.ts) and checks the submitted design against available pages and images.
+1. [Page Builder](src/editor/page-builder/PageBuilder.tsx) calls the save callback supplied by Studio. The [Studio view](../../apps/devstudio/src/features/pageforge/page-builder/DesignBuilder.tsx) supplies the links for this site and page.
+2. The [Server Action](../../apps/devstudio/src/app/studio/sites/%5BsiteId%5D/pages/%5BpageId%5D/actions.ts) delegates to [save-design.ts](../../apps/devstudio/src/features/pageforge/page-builder/save-design.ts), which calls [`requirePageForgeBuilder`](../../apps/devstudio/src/features/pageforge/access/builder-access.ts) and checks the submitted design against available pages and images.
 3. The [draft service](../lib/src/services/pageforge/drafts.ts) opens the confirmed owner's draft workspace. Its [repository](../lib/src/repositories/pageforge/drafts.ts) passes the base page revision and expected design revision to `pageforge_save_builder_record`.
-4. Saving updates a private draft. [Visitor pages](../../apps/mydevstudio/src/features/pageforge/public-site) keep reading the [published release](../../apps/mydevstudio/src/features/pageforge/public-site/public-release.ts) until the owner publishes again.
+4. Saving updates a private draft. [Visitor pages](../../apps/devstudio/src/features/pageforge/public-site) keep reading the [published release](../../apps/devstudio/src/features/pageforge/public-site/public-release.ts) until the owner publishes again.
 
 ## Editing flow
 
@@ -245,19 +245,19 @@ The [portfolio editor](src/editor/portfolio/editor.ts) combines profile fields, 
 2. [Page Builder](src/editor/page-builder) opens that page directly. Choose **Add** or click a section in the preview. The fixed tools sit on the right on desktop and along the bottom on phones. Drawers open over the preview. Click outside or press Escape to close one. For an original draft, **Return to original editor** remains available until the first grouped save.
 3. [Section Builder](src/editor/section-builder) edits the selected section. **Done** returns changes to the page. Selecting a different section also applies valid edits to the page draft. **Cancel** discards edits to the current section. Choose **Save design** before returning to **Site Builder**. Reopen the page to continue editing or choose **Preview** to inspect the saved version.
 
-**Review & publish** opens the site review. **Publish reviewed draft** replaces the visitor version only after the review and image checks pass. If another editor saved changes, reload and review them first. Restoring an older release changes what visitors see and keeps the private draft. The [Studio story](http://localhost:6006/?path=/story/apps-mydevstudio-views-pageforge-page-builder--connected-design) simulates saving. Storybook experiments stay in the browser.
+**Review & publish** opens the site review. **Publish reviewed draft** replaces the visitor version only after the review and image checks pass. If another editor saved changes, reload and review them first. Restoring an older release changes what visitors see and keeps the private draft. The [Studio story](http://localhost:6006/?path=/story/apps-mystudio-views-pageforge-page-builder--connected-design) simulates saving. Storybook experiments stay in the browser.
 
 ### Rollout and recovery
 
-Deploy compatible readers first. After the list and gallery migration, install the builder records migration below followed by [grouped releases](../../apps/mydevstudio/supabase/migrations/20261214100000_pageforge_grouped_releases.sql) and the [empty group release guard](../../apps/mydevstudio/supabase/migrations/20261216100000_pageforge_prune_empty_release_groups.sql) in migration order before enabling writes. Publishing removes groups with no visible children and rejects links to them. Test a private save against an existing release before opening publishing. For rollback, pause writes and publishing with `private.pageforge_rollout.writes_enabled` and `publishing_enabled`. Keep both readers and the stored documents. Use **Restore release** with publishing enabled to return visitors to an earlier snapshot. Hosted rollout is pending.
+Deploy compatible readers first. After the list and gallery migration, install the builder records migration below followed by [grouped releases](../../apps/devstudio/supabase/migrations/20261214100000_pageforge_grouped_releases.sql) and the [empty group release guard](../../apps/devstudio/supabase/migrations/20261216100000_pageforge_prune_empty_release_groups.sql) in migration order before enabling writes. Publishing removes groups with no visible children and rejects links to them. Test a private save against an existing release before opening publishing. For rollback, pause writes and publishing with `private.pageforge_rollout.writes_enabled` and `publishing_enabled`. Keep both readers and the stored documents. Use **Restore release** with publishing enabled to return visitors to an earlier snapshot. Hosted rollout is pending.
 
 The [builder record](../types/src/page/pageforge/builder.ts) has its own version 1 envelope. The [page](../types/src/page/pageforge/page-draft.ts) and [composed section](../types/src/page/pageforge/section-draft.ts) documents inside it use version 2. A grouped page can also display an original v1 section.
 
-The [migration](../../apps/mydevstudio/supabase/migrations/20261214090000_pageforge_builder_records.sql) stores records in a private table keyed by site, kind and record ID. Use `getPageForgeDrafts()` from the [owner service](../lib/src/services/pageforge/drafts.ts). A new record starts with expected revision 0. Updates use the last read revision. Page drafts also require the source page revision. Reload on conflict. Widget IDs without a verified owner lookup are rejected.
+The [migration](../../apps/devstudio/supabase/migrations/20261214090000_pageforge_builder_records.sql) stores records in a private table keyed by site, kind and record ID. Use `getPageForgeDrafts()` from the [owner service](../lib/src/services/pageforge/drafts.ts). A new record starts with expected revision 0. Updates use the last read revision. Page drafts also require the source page revision. Reload on conflict. Widget IDs without a verified owner lookup are rejected.
 
 ## Coverage and next steps
 
-The [Page Builder board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43031f7bdb568158b943000cc72b09b8) and [Section Builder board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb56813db715000ca2576752) track delivery. The [Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2135-843) defines visual examples. A ticket records planned implementation and does not imply design approval or production availability.
+The [Page Builder board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43031f7bdb568158b943000cc72b09b8) and [Section Builder board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb56813db715000ca2576752) track delivery. The [Figma library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2135-843) defines visual examples. A ticket records planned implementation and does not imply design approval or production availability.
 
 | Work | Tickets |
 | --- | --- |
@@ -288,5 +288,5 @@ Follow the [page](../../docs/testing/manual-testing.md#pageforge-page-builder), 
 
 ```sh
 pnpm exec vitest run --project @internal/pageforge --project @internal/types packages/pageforge/src packages/types/src/page/pageforge
-pnpm exec vitest run --project mydevstudio apps/mydevstudio/supabase/tests/pageforge-builder.test.ts apps/mydevstudio/src/features/pageforge
+pnpm exec vitest run --project mystudio apps/devstudio/supabase/tests/pageforge-builder.test.ts apps/devstudio/src/features/pageforge
 ```

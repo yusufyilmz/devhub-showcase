@@ -8,6 +8,6 @@ const source = figma.selectedInstance.getString("Code");
 
 export default {
   example: figma.code`<CodeBlock>{${JSON.stringify(source)}}</CodeBlock>`,
-  id: "mydevstudio-v2-code-block",
-  imports: ['import { CodeBlock } from "@mydevstudio/ui/code-block";'],
+  id: "mystudio-v2-code-block",
+  imports: ['import { CodeBlock } from "@mystudio/ui/code-block";'],
 };

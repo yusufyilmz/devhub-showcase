@@ -46,7 +46,7 @@ const items = instance.getEnum("State", {
 
 export default {
   example: figma.code`<Notifications${renderProp("defaultOpen", isOpen)}${renderProp("state", state)}${renderProp("unreadCount", hasUnread ? 1 : 0)}${items} />`,
-  id: "mydevstudio-v2-notifications",
-  imports: ['import { Notifications } from "@mydevstudio/ui/notifications";'],
+  id: "mystudio-v2-notifications",
+  imports: ['import { Notifications } from "@mystudio/ui/notifications";'],
   metadata: { nestable: true },
 };

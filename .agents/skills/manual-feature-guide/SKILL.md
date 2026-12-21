@@ -16,7 +16,7 @@ awk -v topic='onboarding' '/^## / { if (show) exit; show = ($0 == "## " topic) }
 
 ## Steps
 
-1. **Read the diff.** List the routes, controls, permissions and saved data it changes. Take URLs from `apps/mydevstudio/src/app` and control names from the component or its `en` messages. Never guess either.
+1. **Read the diff.** List the routes, controls, permissions and saved data it changes. Take URLs from `apps/devstudio/src/app` and control names from the component or its `en` messages. Never guess either.
 2. **Find the section.** Search for the feature name, route and controls. Update a section that already covers it. Otherwise copy the [template](../../../docs/testing/manual-testing.md#template) to a new `## short-kebab-name` heading. Link the [shared prerequisites](../../../docs/testing/manual-testing.md#before-you-start) instead of repeating them.
 3. **Write the steps.** Put the main task first, then the contract's access, persistence and failure checks that the change can affect. Add empty and long content, phone width, keyboard, and light and dark themes for UI changes.
 4. **Reset old results.** When a change alters a step, set its result back to **Not run**. The old result describes the old behavior.

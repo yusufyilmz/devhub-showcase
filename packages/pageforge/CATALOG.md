@@ -16,22 +16,22 @@ See [package.json](package.json) for exports, scripts and dependencies.
 
 See the [visual guide](README.md) for the page and section hierarchy, preview controls and storage boundaries.
 
-Use `@internal/pageforge/templates` for the shared v1 site and page starters, section presets and template keys. Studio and the preview stories use the same definitions. Use `@internal/pageforge/portfolio` for portfolio data mapping and imports and `@internal/pageforge/portfolio/ui` for profile selection and creation. Import portable layouts from `@mydevstudio/ui/portfolio`, source links from `@mydevstudio/ui/portfolio/controls` and template rendering from `@mydevstudio/ui/sections`. Use `@internal/pageforge/transfer` for site cloning and file transfers. Draft persistence stays in `@internal/lib`.
+Use `@internal/pageforge/templates` for the shared v1 site and page starters, section presets and template keys. Studio and the preview stories use the same definitions. Use `@internal/pageforge/portfolio` for portfolio data mapping and imports and `@internal/pageforge/portfolio/ui` for profile selection and creation. Import portable layouts from `@mystudio/ui/portfolio`, source links from `@mystudio/ui/portfolio/controls` and template rendering from `@mystudio/ui/sections`. Use `@internal/pageforge/transfer` for site cloning and file transfers. Draft persistence stays in `@internal/lib`.
 
 Use `@internal/pageforge/sections` for the portable section builder, catalog entries and block layout operations. The strict document and block types live in `@internal/types/page`. The private builder service stores v2 drafts separately from v1 saves and releases.
 
 Use `@internal/pageforge/pages` to edit, validate and render draft pages and resolve inherited theme values. `readPage` and `serializePage` support existing pages and v2 groups with ordered slots. `renderPage` delegates v1 pages to their original renderer and resolves each visible v2 placement by ID. The host owns access, asset approval and persistence.
 
-Use `@mydevstudio/ui/portfolio/controls` for text and multiline inputs. Load `@internal/pageforge/portfolio/section-editors` for profile editing and `@internal/pageforge/portfolio/section-catalog` for browsing examples. Published layouts resolve saved portfolio sections through `@internal/pageforge/portfolio/ui`.
+Use `@mystudio/ui/portfolio/controls` for text and multiline inputs. Load `@internal/pageforge/portfolio/section-editors` for profile editing and `@internal/pageforge/portfolio/section-catalog` for browsing examples. Published layouts resolve saved portfolio sections through `@internal/pageforge/portfolio/ui`.
 
 ## Editor components
 
 | Task | Import | Source |
 | --- | --- | --- |
-| Render the editor workspace and profile fields | `@mydevstudio/ui/portfolio` | [Workspace](../../public-packages/ui/src/portfolio/workspace/EditorWorkspace.tsx) |
+| Render the editor workspace and profile fields | `@mystudio/ui/portfolio` | [Workspace](../../public-packages/ui/src/portfolio/workspace/EditorWorkspace.tsx) |
 | Calculate profile completion, undo edits and recover drafts | `@internal/pageforge/portfolio/editor` | [Editor operations](src/editor/portfolio/editor.ts) |
 | Choose a portfolio theme, accent and hero background | `@internal/pageforge/portfolio/appearance` | [Appearance editor](src/editor/portfolio/appearance/AppearanceEditor.tsx) |
-| Apply portfolio presets and palette variables | `@mydevstudio/ui/portfolio/styles.css` | [Portfolio styles](../../public-packages/ui/src/portfolio/layouts/portfolio.css) |
+| Apply portfolio presets and palette variables | `@mystudio/ui/portfolio/styles.css` | [Portfolio styles](../../public-packages/ui/src/portfolio/layouts/portfolio.css) |
 | Preview a private draft at different widths | `@internal/pageforge/portfolio/preview` | [Responsive preview](src/editor/portfolio/preview/ResponsivePortfolioPreview.tsx) |
 | Review publication and schedule changes | `@internal/pageforge/portfolio/publication` | [Publication controls](src/editor/portfolio/publication/PublicationControls.tsx) |
 | Review and restore earlier drafts | `@internal/pageforge/portfolio/revision-history` | [Revision history](src/editor/portfolio/revision-history/RevisionHistory.tsx) |

@@ -147,7 +147,7 @@ export const AsymmetricGallery: Story = {
 export const Indexes: Story = {
   ...gallery("Project index", "Case index"),
   play: async ({ canvas, canvasElement }) => {
-    for (const name of ["MyDevStudio", "Harbor Coffee"]) {
+    for (const name of ["MyStudio", "Harbor Coffee"]) {
       const link = canvas.getByRole("link", { name });
       const target = link.getAttribute("href");
       if (!target) throw new Error("Missing index destination");

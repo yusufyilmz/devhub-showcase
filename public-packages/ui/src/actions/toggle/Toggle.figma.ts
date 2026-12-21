@@ -12,9 +12,9 @@ const iconOnly = presentation === "icon";
 
 export default {
   example: figma.code`<Toggle${renderProp("presentation", presentation)}${renderProp("aria-label", iconOnly ? "Bold" : undefined)}${renderProp("defaultPressed", state === "pressed")}${renderProp("disabled", state === "disabled")}>${iconOnly ? figma.code`<Bold aria-hidden="true" />` : instance.getString("Label")}</Toggle>`,
-  id: "mydevstudio-v2-toggle-button",
+  id: "mystudio-v2-toggle-button",
   imports: [
-    'import { Toggle } from "@mydevstudio/ui/toggle";',
+    'import { Toggle } from "@mystudio/ui/toggle";',
     ...(iconOnly ? ['import { Bold } from "lucide-react";'] : []),
   ],
   metadata: { nestable: true },

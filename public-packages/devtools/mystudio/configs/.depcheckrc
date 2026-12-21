@@ -1,0 +1,74 @@
+# Configuring parsers replaces depcheck's defaults. Preserve them and include
+# CSS so package @imports such as the Studio fonts count as dependencies.
+parsers:
+  "**/*.{js,mjs,cjs,jsx}": jsx
+  "**/*.{coffee,litcoffee,coffee.md}": coffee
+  "**/*.graphql": graphql
+  "**/.storybook/main.js": storybook
+  "**/tsconfig*.json": tsconfig
+  "**/*.{cts,mts,ts,tsx}": typescript
+  "**/*.{sass,scss,css}": sass
+  "**/*.vue": vue
+  "**/*.svelte": svelte
+ignores:
+  - "@babel/parser"
+  - "@chromatic-com/storybook"
+  # Run as a CLI by apps/storybook-app scripts, not imported by the root workspace.
+  - "chromatic"
+  - "@electric-sql/pglite"
+  - "@fixtures/*"
+  - "@playwright/test"
+  - "@internal/assistant"
+  - "@mystudio/devtools"
+  - "figma"
+  - "@figma/code-connect"
+  - "@internal/config"
+  - "@internal/lib"
+  - "@storybook/addon-a11y"
+  - "@storybook/addon-vitest"
+  - "@tailwindcss/postcss"
+  - "@testing-library/dom"
+  - "@testing-library/react"
+  - "@tsdown/css"
+  - "@types/node"
+  - "@types/react"
+  - "@types/react-dom"
+  - "@testing-library/jest-dom"
+  # Host binaries invoked indirectly by the devtools commands.
+  - depcheck
+  - dependency-cruiser
+  - jscpd
+  - knip
+  - markdownlint-cli2
+  - glob
+  - js-tiktoken
+  - js-yaml
+  - markdownlint-cli2-formatter-pretty
+  - pino-pretty
+  - postcss
+  - react
+  - react-dom
+  - remark-gfm
+  - remark-math
+  - remark-parse
+  - shadcn
+  - tailwindcss
+  - tsdown
+  - tsx
+  - tw-animate-css
+  - typescript
+  - unified
+  - vitest
+skip-missing: false
+ignore-patterns:
+  - node_modules
+  - .next
+  - .turbo
+  - dist
+  - build
+  - coverage
+  - reports
+  - storybook-static
+  - playwright-report
+  - test-results
+  - wip

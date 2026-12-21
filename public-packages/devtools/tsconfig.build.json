@@ -10,7 +10,7 @@
     "node_modules",
     "**/*.test.ts",
     "**/vitest.config.ts",
-    "mydevstudio",
+    "mystudio",
     "mocks",
     "support",
     "vitest",

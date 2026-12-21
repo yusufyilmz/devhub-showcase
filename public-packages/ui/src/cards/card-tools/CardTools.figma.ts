@@ -13,7 +13,7 @@ const state = instance.getEnum("state", {
 
 export default {
   example: figma.code`<CardTools${renderProp("state", state)}${renderProp("title", instance.getString("Title"))}${renderProp("description", instance.getString("Description"))} tools={[]} />`,
-  id: "mydevstudio-v2-card-tools",
-  imports: ['import { CardTools } from "@mydevstudio/ui/card-tools";'],
+  id: "mystudio-v2-card-tools",
+  imports: ['import { CardTools } from "@mystudio/ui/card-tools";'],
   metadata: { nestable: true },
 };

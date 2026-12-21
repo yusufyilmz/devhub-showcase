@@ -4,11 +4,11 @@ import { useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeSectionTheme as Theme } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Dialog, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
-import { Check } from "@mydevstudio/ui/icons";
-import { PreviewToolbar } from "@mydevstudio/ui/preview-toolbar";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+import { Button } from "@mystudio/ui/button";
+import { Dialog, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
+import { Check } from "@mystudio/ui/icons";
+import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { usePreviewControls } from "../preview/use-preview-controls";
 import { resetThemeSetting } from "../shared/theme";

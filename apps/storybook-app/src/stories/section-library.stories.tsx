@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { SectionHeading } from "@mydevstudio/ui/section-heading";
+import { SectionHeading } from "@mystudio/ui/section-heading";
 
 import { sectionLibrary } from "../../.storybook/section-library";
 import { figmaNode, storyHref } from "../links";

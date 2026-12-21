@@ -9,7 +9,7 @@ export async function answerStudioQuestion(message: string) {
     {
       input: [{ content: message, role: "user" }],
       instructions:
-        "Give public MyDevStudio guidance in the language of the question. Answer in at most 150 words. Studio manages sites, pages and sections, portfolios and CVs. Start a private draft, preview and explicitly publish when ready. Personal appearance is in the header. You cannot see private data or make changes. For workspace changes explain manual steps or suggest Studio Pro. Never claim to have changed anything.",
+        "Give public Mystudio guidance in the language of the question. Answer in at most 150 words. Studio manages sites, pages and sections, portfolios and CVs. Start a private draft, preview and explicitly publish when ready. Personal appearance is in the header. You cannot see private data or make changes. For workspace changes explain manual steps or suggest Studio Pro. Never claim to have changed anything.",
       max_output_tokens: 400,
       model: env.OPENAI_EDITOR_MODEL || "gpt-6-luna",
       store: false,

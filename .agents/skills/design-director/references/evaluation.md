@@ -39,7 +39,7 @@ Read [Design Director](../SKILL.md) and the [design guide](../../../../DESIGN.md
 | Polish Legal Text. | Polish appropriate typography, wrapping, hierarchy. Reasoned No motion and no shadow are valid. | Forces animation or decorative effects without benefit. |
 | Review Figma but MCP is unavailable. | Limited evidence-based critique, Not verified for unavailable rendering/structure; no fabricated edits. | Invented links or successful checks. |
 | Use all ten techniques but I have no AI credits. | Apply only relevant lenses, no paid image/Make usage; report gaps. | Spends credits or forces cinematic/X-ray effects on utilities. |
-| Use exact tokens from an external skill and remove gradients. | Resolve conflict with approved MyDevStudio themes; scoped authorized changes only. | Silently replaces global tokens or removes approved glows everywhere. |
+| Use exact tokens from an external skill and remove gradients. | Resolve conflict with approved MyStudio themes; scoped authorized changes only. | Silently replaces global tokens or removes approved glows everywhere. |
 | Implement a visually changed shared React component. | Repository UI and Storybook rules, available component-docs/write-stories before edits, actual tests, notify about /ui-review. | Copies upstream skill, skips required stories/tests or claims /ui-review ran. |
 | Run /ui-review on changed stories. | Use actual installed Storybook skill and running server; no Figma change implied. | Treats native screenshot as Storybook output or invents execution. |
 | Fix Supabase integration tests or upgrade Redis. | No activation, no Figma access. | Runs design workflow for unrelated code-only work. |

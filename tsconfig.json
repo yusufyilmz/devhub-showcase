@@ -4,18 +4,18 @@
     "allowImportingTsExtensions": true,
     "allowJs": true,
     "paths": {
-      "@/app/*": ["./apps/mydevstudio/src/app/*"],
-      "@/env": ["./apps/mydevstudio/src/env/index.ts"],
-      "@/features/*": ["./apps/mydevstudio/src/features/*"],
-      "@/i18n/*": ["./apps/mydevstudio/src/i18n/*"],
-      "@/lib/*": ["./apps/mydevstudio/src/lib/*"],
+      "@/app/*": ["./apps/devstudio/src/app/*"],
+      "@/env": ["./apps/devstudio/src/env/index.ts"],
+      "@/features/*": ["./apps/devstudio/src/features/*"],
+      "@/i18n/*": ["./apps/devstudio/src/i18n/*"],
+      "@/lib/*": ["./apps/devstudio/src/lib/*"],
       "@internal/config": ["./packages/config/src/index.ts"],
       "@internal/types": ["./packages/types/src/index.ts"]
     },
     "types": ["node", "vitest/globals"]
   },
   "exclude": ["node_modules", "**/dist/**", "wip"],
-  "extends": "@mydevstudio/devtools/typescript/react-library.json",
+  "extends": "@mystudio/devtools/typescript/react-library.json",
   "include": [
     "packages/**/*.test.ts",
     "packages/**/*.test.tsx",
@@ -28,8 +28,8 @@
     "public-packages/ui/src/**/*.test.tsx",
     "vitest.config.mts",
     "vitest.storybook.config.mts",
-    "apps/mydevstudio/uitests/e2e/**/*.ts",
-    "apps/mydevstudio/playwright.config.ts",
-    "apps/mydevstudio/next.config.test.mjs"
+    "apps/devstudio/uitests/e2e/**/*.ts",
+    "apps/devstudio/playwright.config.ts",
+    "apps/devstudio/next.config.test.mjs"
   ]
 }

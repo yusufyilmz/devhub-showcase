@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@internal/types";
-import { runPremiumOperation } from "@mydevstudio/services/billing";
+import { runPremiumOperation } from "@mystudio/services/billing";
 
 const mocks = vi.hoisted(() => ({
   answer: vi.fn(),

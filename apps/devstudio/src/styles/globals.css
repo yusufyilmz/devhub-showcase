@@ -1,0 +1,10 @@
+@import "@mystudio/ui/foundation.css";
+@import "../fonts/thai.css";
+@import "@mystudio/ui/browser-base.css";
+@import "@mystudio/ui/document.css";
+@import "@mystudio/ui/portfolio/styles.css";
+
+@source "..";
+@source "../../../../packages/pageforge/src";
+@source "../../../../packages/assistant/src";
+@source "../../../../packages/trello/src";

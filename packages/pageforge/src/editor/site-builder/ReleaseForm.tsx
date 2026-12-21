@@ -1,4 +1,4 @@
-import { Input } from "@mydevstudio/ui/input";
+import { Input } from "@mystudio/ui/input";
 export function ReleaseForm({
   action,
   token,

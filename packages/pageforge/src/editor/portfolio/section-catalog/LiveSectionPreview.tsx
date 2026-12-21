@@ -12,9 +12,9 @@ import {
   ReferralSection,
   SkillSection,
   SummarySection,
-} from "@mydevstudio/ui/portfolio";
-import { SectionPreviewSurface } from "@mydevstudio/ui/portfolio/catalog";
-import { CustomPortfolioSection } from "@mydevstudio/ui/sections";
+} from "@mystudio/ui/portfolio";
+import { SectionPreviewSurface } from "@mystudio/ui/portfolio/catalog";
+import { CustomPortfolioSection } from "@mystudio/ui/sections";
 
 import { ConfiguredSection } from "../ConfiguredSection";
 import {

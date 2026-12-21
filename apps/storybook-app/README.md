@@ -1,4 +1,4 @@
-# MyDevStudio Storybook
+# MyStudio Storybook
 
 | From the repository root | Library |
 | --- | --- |
@@ -9,7 +9,7 @@ Open [PageForge → Start here](http://127.0.0.1:6006/?path=/story/pageforge-sta
 [Foundations](http://localhost:6006/?path=/story/storybook-foundations--overview) displays the shared tokens. Use the toolbar to select brand, light/dark mode, density, radius, viewport and motion. Stories with fixed inline scopes can compare palettes on the same canvas. Storybook does not write portfolio preferences.
 
 ```sh
-STORYBOOK_SCOPE=combined pnpm --filter storybook-app build-storybook
+STORYBOOK_SCOPE=combined pnpm --filter storybook build-storybook
 STORYBOOK_SCOPE=combined pnpm test:storybook \
   apps/storybook-app/src/stories/welcome.stories.tsx \
   apps/storybook-app/src/stories/foundations.stories.tsx \
@@ -19,6 +19,6 @@ STORYBOOK_SCOPE=combined pnpm test:storybook \
 
 Run browser tests after installing Chromium with `pnpm exec playwright install chromium`. The [UI QA guide](../../public-packages/ui/docs/storybook.md) covers category checks, visual baselines, and Code Connect.
 
-All scopes use `@mydevstudio/ui/foundation.css`. The CLI defaults to `current` for focused previews. Use `combined` for deployment, Studio views and browser tests, and `ui` for Chromatic snapshots.
+All scopes use `@mystudio/ui/foundation.css`. The CLI defaults to `current` for focused previews. Use `combined` for deployment, Studio views and browser tests, and `ui` for Chromatic snapshots.
 
 Keep stories next to the components they document. The `dev` and `build` scripts still target the separate Vite shell.

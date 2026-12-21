@@ -144,7 +144,7 @@ describe("workspace verification scripts", () => {
     expect(tasks["//#verify:tests"].dependsOn).toEqual(["//#verify:types"]);
     expect(tasks["//#verify:types"].dependsOn).toEqual(["//#verify:checks"]);
     expect(scripts["verify:types"]).toBe("pnpm typecheck:affected");
-    expect(scripts["verify:tests"]).toBe("pnpm test:affected");
+    expect(scripts["verify:tests"]).toBe("vitest run --changed=main");
     expect(scripts["typecheck:affected"]).toBe("tsc --noEmit && turbo run typecheck --affected");
     expect(scripts["test:affected"]).toBe("turbo run test --affected --concurrency=2");
     expect(tasks["//#verify:full:tasks"].dependsOn).toEqual(["//#verify:builds"]);
@@ -157,10 +157,10 @@ describe("workspace verification scripts", () => {
     expect(turboConfig.global.ui).toBe("tui");
     expect(turboConfig.tasks["//#check:security"].cache).toBe(false);
     expect(turboConfig.tasks["//#check:secrets"].cache).toBe(false);
-    expect(scripts["build:verify"]).toBe("turbo run build storybook-app#build-storybook");
+    expect(scripts["build:verify"]).toBe("turbo run build storybook#build-storybook");
     expect(scripts["verify:full"]).toBe("devtools verify --full");
     expect(scripts["verify:full:types"]).toBe("devtools check-types");
-    expect(scripts["verify:full:tests"]).toBe("devtools check-unit");
+    expect(scripts["verify:full:tests"]).toBe("vitest run");
     expect(scripts["verify:builds"]).toBe("devtools check-build --storybook");
     expect(scripts["verify:affected"]).toBe(
       "pnpm check:quick && pnpm typecheck:affected && pnpm test:affected",

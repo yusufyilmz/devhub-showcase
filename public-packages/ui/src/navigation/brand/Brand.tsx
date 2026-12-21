@@ -19,7 +19,7 @@ export type BrandProps = Omit<ComponentProps<"a">, "children"> & {
 export function Brand({
   className,
   kind = "platform",
-  label = "mydevstudio.",
+  label = "mystudio.",
   initials = "",
   href,
   ...props
@@ -51,7 +51,7 @@ export function Brand({
       ) : null}
       {kind === "platform" ? (
         <span className="truncate text-[length:calc(1.1875rem*var(--text-scale))] leading-none font-semibold tracking-tighter text-foreground">
-          {label === "mydevstudio." ? (
+          {label === "mystudio." ? (
             <>
               mydev<span className="font-normal">studio</span>
               <b className="text-primary">.</b>

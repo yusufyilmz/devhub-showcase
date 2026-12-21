@@ -10,7 +10,7 @@ const size = instance.getEnum("size", { lg: "lg", md: "md" });
 
 export default {
   example: figma.code`<Wordmark${renderProp("size", size)}${renderProp("initials", instance.getString("Initials"))} />`,
-  id: "mydevstudio-v2-wordmark",
-  imports: ['import { Wordmark } from "@mydevstudio/ui/brand";'],
+  id: "mystudio-v2-wordmark",
+  imports: ['import { Wordmark } from "@mystudio/ui/brand";'],
   metadata: { nestable: true },
 };

@@ -3,11 +3,11 @@
 import { type FormEvent, startTransition, useActionState, useState } from "react";
 
 import { getMessages, type Locale } from "@internal/config/i18n";
-import { Button } from "@mydevstudio/ui/button";
-import { Checkbox } from "@mydevstudio/ui/checkbox";
-import { ArrowRight, FileText, Lock } from "@mydevstudio/ui/icons";
-import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { Button } from "@mystudio/ui/button";
+import { Checkbox } from "@mystudio/ui/checkbox";
+import { ArrowRight, FileText, Lock } from "@mystudio/ui/icons";
+import { Label } from "@mystudio/ui/label";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
 
 import { SiteHandleField, SiteNameField } from "../shared/SiteFields";
 

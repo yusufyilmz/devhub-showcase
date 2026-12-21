@@ -12,7 +12,7 @@ import type {
 import { AssistantActionsProvider } from "@internal/runtime/studio";
 import type { ProfileSnapshot } from "@internal/types";
 import { editCvPath } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
+import { Button } from "@mystudio/ui/button";
 
 import { AiAssistantEditor } from "./AiAssistantEditor";
 

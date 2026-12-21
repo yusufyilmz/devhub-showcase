@@ -5,9 +5,9 @@ import { type CSSProperties, type FC, type ReactNode, useEffect, useRef, useStat
 import { shallow } from "zustand/shallow";
 
 import { logger } from "@internal/utils/client-logger";
-import { cn } from "@mydevstudio/ui/cn";
-import { Flex } from "@mydevstudio/ui/flex";
-import { Typography } from "@mydevstudio/ui/typography";
+import { cn } from "@mystudio/ui/cn";
+import { Flex } from "@mystudio/ui/flex";
+import { Typography } from "@mystudio/ui/typography";
 
 import { useTrelloStoreReady } from "../../hooks/useTrelloStoreReady";
 import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";

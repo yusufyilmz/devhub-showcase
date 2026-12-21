@@ -16,7 +16,7 @@ const icon = swap("Icon");
 
 export default {
   example: figma.code`<SelectionActionBar${renderProp("layout", layout)}${renderProp("title", instance.getString("Title"))}${renderProp("detail", detail)}${icon ? figma.code` icon={${icon}}` : ""} />`,
-  id: "mydevstudio-v2-selection-action-bar",
-  imports: ['import { SelectionActionBar } from "@mydevstudio/ui/selection-action-bar";'],
+  id: "mystudio-v2-selection-action-bar",
+  imports: ['import { SelectionActionBar } from "@mystudio/ui/selection-action-bar";'],
   metadata: { nestable: true },
 };

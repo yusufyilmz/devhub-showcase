@@ -25,7 +25,7 @@ function hasDesign(site: Site) {
 // Leave room for multipart fields below Studio's 4 MB server action limit.
 export const pageForgeTransferByteLimit = 3_900_000;
 const original = z.strictObject({
-  format: z.literal("mydevstudio.pageforge-site"),
+  format: z.literal("mystudio.pageforge-site"),
   includesContent: z.boolean(),
   site: pageForgeSiteSchema,
   version: z.literal(1),
@@ -181,7 +181,7 @@ export function createPageForgeTransfer(site: Site, includesContent: boolean) {
     slug: includesContent ? page.slug : `page-${index + 1}`,
   }));
   return pageForgeTransferSchema.parse({
-    format: "mydevstudio.pageforge-site",
+    format: "mystudio.pageforge-site",
     includesContent,
     site: {
       ...(resources && { resources }),

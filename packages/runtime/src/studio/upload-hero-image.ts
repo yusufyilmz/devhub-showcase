@@ -1,5 +1,5 @@
 import { env } from "@internal/config/env";
-import { createClient } from "@mydevstudio/services/auth/client";
+import { createClient } from "@mystudio/services/auth/client";
 
 import { isAllowedHeroImage } from "./hero-image-upload";
 

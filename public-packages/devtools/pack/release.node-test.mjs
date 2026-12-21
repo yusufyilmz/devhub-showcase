@@ -9,7 +9,7 @@ import { isReleaseMerge, needsPublish, retainCandidate } from "./release.mjs";
 describe("npm release authorization", () => {
   it("requires the bot's merged release from this repository at the event SHA on main", () => {
     const sha = "a".repeat(40);
-    const repository = "yusufyilmz/mydevstudio";
+    const repository = "yusufyilmz/mystudio";
     const head = { ref: "changeset-release/main", repo: { full_name: repository } };
     const pr = {
       base: { ref: "main", repo: { full_name: repository } },
@@ -24,11 +24,11 @@ describe("npm release authorization", () => {
     for (const change of [
       { merged_at: null },
       { state: "open" },
-      { base: { ...pr.base, repo: { full_name: "fork/mydevstudio" } } },
+      { base: { ...pr.base, repo: { full_name: "fork/mystudio" } } },
       { base: { ref: "other" } },
       { user: { login: "other" } },
       { head: { ...head, ref: "other" } },
-      { head: { ...head, repo: { full_name: "fork/mydevstudio" } } },
+      { head: { ...head, repo: { full_name: "fork/mystudio" } } },
       { head: { ...head, repo: null } },
     ]) {
       assert.ok(!isReleaseMerge({ ...pr, ...change }, sha));
@@ -52,7 +52,7 @@ describe("npm release candidates", () => {
 });
 
 describe("npm release preflight", () => {
-  const name = "@mydevstudio/services";
+  const name = "@mystudio/services";
   const releaseVersion = "1.2.3";
   const integrity = "fixture";
   const metadata = (latest, digest) =>

@@ -18,7 +18,7 @@ const multiple =
 
 export default {
   example: figma.code`<Lightbox${renderProp("index", 0)}${renderProp("label", label)}${renderProp("showImageLabels", showImageLabels)} items={[{ id: "preview", title: "${title}", description: "${description}", content: <img alt="" />${showActionLink ? ', href: "#"' : ""} }${multiple ? ', { id: "next", title: "Next preview", content: <img alt="" /> }' : ""}]} onIndexChange={() => {}} />`,
-  id: "mydevstudio-v2-lightbox",
-  imports: ['import { Lightbox } from "@mydevstudio/ui/lightbox";'],
+  id: "mystudio-v2-lightbox",
+  imports: ['import { Lightbox } from "@mystudio/ui/lightbox";'],
   metadata: { nestable: false },
 };

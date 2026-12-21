@@ -17,6 +17,6 @@ const statusProp = showStatus ? "" : " showResultStatus={false}";
 
 export default {
   example: figma.code`<SearchBar${renderProp("layout", layout)}${state === "loading" ? " loading" : ""}${state === "filtered" ? " onReset={clearFilters}" : ""}${filters}${resultCount}${statusProp} aria-label="Search" placeholder="Search" value={query} onChange={(event) => setQuery(event.currentTarget.value)} />`,
-  id: "mydevstudio-v2-search-filter-toolbar",
-  imports: ['import { SearchBar } from "@mydevstudio/ui/search-bar";'],
+  id: "mystudio-v2-search-filter-toolbar",
+  imports: ['import { SearchBar } from "@mystudio/ui/search-bar";'],
 };

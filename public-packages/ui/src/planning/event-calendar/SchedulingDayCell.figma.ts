@@ -22,7 +22,7 @@ const titles = [first && "firstEventTitle", second && "secondEventTitle"].filter
 
 export default {
   example: figma.code`<SchedulingDayCell${renderProp("date", instance.getString("Date"))}${renderProp("presentation", presentation)}${renderProp("state", state)}${renderProp("moreLabel", instance.getBoolean("Show overflow") ? instance.getString("Overflow") : undefined)}${renderProp("count", presentation === "compact" && Number.isFinite(count) ? count : undefined)}${titles.length ? figma.code` events={[${titles.join(", ")}]}` : ""} onSelect={onSelect} />`,
-  id: "mydevstudio-v2-scheduling-day-cell",
-  imports: ['import { SchedulingDayCell } from "@mydevstudio/ui/scheduling-day-cell";'],
+  id: "mystudio-v2-scheduling-day-cell",
+  imports: ['import { SchedulingDayCell } from "@mystudio/ui/scheduling-day-cell";'],
   metadata: { nestable: true },
 };

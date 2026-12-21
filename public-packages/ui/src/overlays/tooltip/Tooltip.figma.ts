@@ -41,7 +41,7 @@ export default {
   ${triggerExample ? figma.code`<TooltipTrigger asChild>${triggerExample}</TooltipTrigger>` : ""}
   <TooltipContent${renderProp("side", side)}${arrow === "false" ? " arrow={false}" : ""}>${label}</TooltipContent>
 </Tooltip>`,
-  id: "mydevstudio-v2-tooltip",
-  imports: ['import { Tooltip, TooltipContent, TooltipTrigger } from "@mydevstudio/ui/tooltip";'],
+  id: "mystudio-v2-tooltip",
+  imports: ['import { Tooltip, TooltipContent, TooltipTrigger } from "@mystudio/ui/tooltip";'],
   metadata: { nestable: true },
 };

@@ -1,6 +1,6 @@
 # Section package and templates
 
-@mydevstudio/ui/sections exposes an explicit renderer registry, a separate editor registry, individual section entrypoints and styles.css. Public rendering imports the renderers entrypoint; the editor imports editors. The package depends on content and portable components, not Next.js routes, auth or database clients.
+@mystudio/ui/sections exposes an explicit renderer registry, a separate editor registry, individual section entrypoints and styles.css. Public rendering imports the renderers entrypoint; the editor imports editors. The package depends on content and portable components, not Next.js routes, auth or database clients.
 
 ## Saved data and compatibility
 
@@ -14,7 +14,7 @@ The Templates editor saves up to five templates to a separate account-private po
 
 Configuration templates omit authored items, personal section names, descriptions, media, contact details and profile bindings by default. The explicit Include authored content, media and bindings option includes those fields for saving/export. The library is saved immediately by its own button; applying changes only the current portfolio draft, which still needs Save changes. Templates do not change identity, username, auth, sharing, CV content or account ownership.
 
-Export uses the versioned mydevstudio.sections format, version 1, with name, includesContent and sections. Each file is validated and limited to 160,000 characters of normalized JSON data. Input files are limited to 500 KB. Unsupported versions, unknown types, unsafe links, duplicate IDs and prototype properties are rejected before any draft is changed.
+Export uses the versioned mystudio.sections format, version 1, with name, includesContent and sections. Each file is validated and limited to 160,000 characters of normalized JSON data. Input files are limited to 500 KB. Unsupported versions, unknown types, unsafe links, duplicate IDs and prototype properties are rejected before any draft is changed.
 
 Applying can append or replace custom sections. Replace requests explicit confirmation. Both create fresh section and item IDs. Source bindings rebind to the current profile with all current/future compatible items, and the review calls this out. Private projects stay excluded. Built-in sections remain in place.
 

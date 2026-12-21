@@ -1,0 +1,54 @@
+{
+  "name": "devportfolio",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "build:e2e": "node uitests/build-fixture-app.mjs",
+    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
+    "dev": "next dev --hostname=127.0.0.1 --port=3002",
+    "lint": "biome lint .",
+    "start": "next start --port=3002",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:watch": "vitest",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-thai": "catalog:",
+    "@fontsource/sarabun": "catalog:",
+    "@internal/assistant": "workspace:*",
+    "@internal/config": "workspace:*",
+    "@internal/lib": "workspace:*",
+    "@internal/pageforge": "workspace:*",
+    "@internal/runtime": "workspace:*",
+    "@internal/types": "workspace:*",
+    "@mystudio/services": "workspace:*",
+    "@mystudio/ui": "workspace:*",
+    "@supabase/ssr": "catalog:",
+    "@supabase/supabase-js": "catalog:",
+    "lucide-react": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sharp": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@mystudio/devtools": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@storybook/react-vite": "catalog:",
+    "@tailwindcss/postcss": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "postcss": "catalog:",
+    "storybook": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

@@ -7,9 +7,9 @@ import type {
   PageForgeSectionNode,
 } from "@internal/types/page";
 import { pageForgeSectionBlocks } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Eye, EyeOff } from "@mydevstudio/ui/icons";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { Eye, EyeOff } from "@mystudio/ui/icons";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { Choice, StylePicker } from "../shared/DesignFields";
 import { BindingFields } from "./BindingFields";

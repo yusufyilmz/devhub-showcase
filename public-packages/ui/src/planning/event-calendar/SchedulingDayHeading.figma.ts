@@ -10,7 +10,7 @@ const state = instance.getEnum("state", { default: "default", selected: "selecte
 
 export default {
   example: figma.code`<SchedulingDayHeading${renderProp("weekday", instance.getString("Weekday"))}${renderProp("date", instance.getString("Date"))}${renderProp("state", state)} />`,
-  id: "mydevstudio-v2-scheduling-day-heading",
-  imports: ['import { SchedulingDayHeading } from "@mydevstudio/ui/scheduling-day-heading";'],
+  id: "mystudio-v2-scheduling-day-heading",
+  imports: ['import { SchedulingDayHeading } from "@mystudio/ui/scheduling-day-heading";'],
   metadata: { nestable: true },
 };

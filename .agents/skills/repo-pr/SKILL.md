@@ -1,10 +1,10 @@
 ---
 name: repo-pr
-description: Use when preparing, opening or updating a MyDevStudio pull request, writing its description, or working out why its CI checks fail or did not run.
+description: Use when preparing, opening or updating a MyStudio pull request, writing its description, or working out why its CI checks fail or did not run.
 disable-model-invocation: true
 ---
 
-# MyDevStudio pull requests
+# MyStudio pull requests
 
 Commit, push, open, edit, mark ready or merge only what the request names. "Prepare a PR" means a verified diff and a written description, not a published PR.
 

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 
-import { subscriptionFingerprint } from "@mydevstudio/services/notifications/server";
+import { subscriptionFingerprint } from "@mystudio/services/notifications/server";
 
 import {
   deviceEnabled,

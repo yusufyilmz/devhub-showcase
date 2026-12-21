@@ -20,6 +20,6 @@ const itemIds =
 
 export default {
   example: figma.code`<SourcePicker${renderProp("showHeading", instance.getBoolean("Show heading"))}${source}${items}${itemIds} options={sourceOptions} onSourceChange={setSource} onItemIdsChange={setItemIds} />`,
-  id: "mydevstudio-v2-source-picker",
-  imports: ['import { SourcePicker } from "@mydevstudio/ui/source-picker";'],
+  id: "mystudio-v2-source-picker",
+  imports: ['import { SourcePicker } from "@mystudio/ui/source-picker";'],
 };

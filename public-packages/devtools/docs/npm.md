@@ -1,9 +1,9 @@
-# @mydevstudio/devtools
+# @mystudio/devtools
 
 A Node.js 26+ command line toolkit for TypeScript workspaces. Install it in the repository that owns your source files and configuration.
 
 ```sh
-npm install --save-dev @mydevstudio/devtools
+npm install --save-dev @mystudio/devtools
 npx devtools --help
 npx cli-agents --dry-run
 npx cli-lookup Button --limit 3
@@ -13,10 +13,10 @@ Run these commands at the project root. `cli-agents --dry-run` previews agent in
 
 ## Shared presets
 
-- In `tsconfig.json`, set `"extends": "@mydevstudio/devtools/typescript/react-library.json"` for React libraries. The TypeScript directory also exports `base.json`, `build.json`, `library.json`, `nextjs.json` and `node.json`.
-- In `biome.json`, set `"extends": ["@mydevstudio/devtools/biome/nextjs.json"]`. Node and UI presets are available under the same directory.
-- For library builds, install `tsdown` and import `defineLibraryConfig` from `@mydevstudio/devtools/tsdown`. Other commands do not require tsdown.
-- For dependency checks, extend `@mydevstudio/devtools/checks/dependency-cruiser.cjs` from a CommonJS configuration.
+- In `tsconfig.json`, set `"extends": "@mystudio/devtools/typescript/react-library.json"` for React libraries. The TypeScript directory also exports `base.json`, `build.json`, `library.json`, `nextjs.json` and `node.json`.
+- In `biome.json`, set `"extends": ["@mystudio/devtools/biome/nextjs.json"]`. Node and UI presets are available under the same directory.
+- For library builds, install `tsdown` and import `defineLibraryConfig` from `@mystudio/devtools/tsdown`. Other commands do not require tsdown.
+- For dependency checks, extend `@mystudio/devtools/checks/dependency-cruiser.cjs` from a CommonJS configuration.
 
 ## Host configuration
 

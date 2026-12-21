@@ -18,7 +18,7 @@ const mode = instance.getEnum("Mode", {
 
 export default {
   example: figma.code`<RevealCard${renderProp("mode", mode)}${renderProp("defaultExpanded", state === "expanded")}${renderProp("heading", instance.getString("Heading"))}${renderProp("brief", instance.getString("Brief"))}${renderProp("details", instance.getString("Details"))} />`,
-  id: "mydevstudio-v2-reveal-card",
-  imports: ['import { RevealCard } from "@mydevstudio/ui/reveal-card";'],
+  id: "mystudio-v2-reveal-card",
+  imports: ['import { RevealCard } from "@mystudio/ui/reveal-card";'],
   metadata: { nestable: false },
 };

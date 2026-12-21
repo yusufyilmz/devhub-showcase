@@ -1,7 +1,7 @@
 import figma from "figma";
 
 export const mediaTemplate = {
-  id: "mydevstudio-v2-media",
+  id: "mystudio-v2-media",
   render(instance: figma.InstanceHandle) {
     const type = instance.getEnum("type", { image: "image", social: "social", video: "video" });
     const hover = instance.getPropertyValue("state") === "cover-hover";
@@ -27,7 +27,7 @@ export const mediaTemplate = {
           : 'sourceUrl="https://www.instagram.com/p/ABC123/"';
     return {
       example: figma.code`<Media title="Example project" ${source}${figma.helpers.react.renderProp("data-state", hover ? "cover-hover" : undefined)}${figma.helpers.react.renderProp("caption", caption)}${details ? figma.code` details={${JSON.stringify(details)}}` : undefined} />`,
-      imports: ['import { Media } from "@mydevstudio/ui/media";'],
+      imports: ['import { Media } from "@mystudio/ui/media";'],
       metadata: { nestable: true },
     };
   },

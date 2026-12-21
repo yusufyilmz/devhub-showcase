@@ -50,7 +50,7 @@ const en = {
   letsTalk: "Let’s talk",
   loadMap: "Load location map",
   loadVideo: "Load YouTube video",
-  madeWith: "Made with MyDevStudio",
+  madeWith: "Made with MyStudio",
   menu: "Menu",
   navEducation: "Education",
 
@@ -146,7 +146,7 @@ const es: PortfolioMessages = {
   letsTalk: "Hablemos",
   loadMap: "Cargar mapa",
   loadVideo: "Cargar vídeo de YouTube",
-  madeWith: "Creado con MyDevStudio",
+  madeWith: "Creado con MyStudio",
   menu: "Menú",
   navEducation: "Formación",
 
@@ -240,7 +240,7 @@ const tr: PortfolioMessages = {
   letsTalk: "Konuşalım",
   loadMap: "Konum haritasını yükle",
   loadVideo: "YouTube videosunu yükle",
-  madeWith: "MyDevStudio ile hazırlandı",
+  madeWith: "MyStudio ile hazırlandı",
   menu: "Menü",
   navEducation: "Eğitim",
 

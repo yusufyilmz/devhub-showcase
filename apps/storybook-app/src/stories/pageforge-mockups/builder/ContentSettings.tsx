@@ -9,9 +9,9 @@ import {
   sectionCapabilities,
 } from "@internal/pageforge/sections";
 import type { PageForgeSectionDraft, PageForgeSectionNode } from "@internal/types/page";
-import { AgentCompanion } from "@mydevstudio/ui/agent-companion";
-import { AssistantProposal } from "@mydevstudio/ui/assistant-proposal";
-import { Button } from "@mydevstudio/ui/button";
+import { AgentCompanion } from "@mystudio/ui/agent-companion";
+import { AssistantProposal } from "@mystudio/ui/assistant-proposal";
+import { Button } from "@mystudio/ui/button";
 
 import { Choices } from "./Choices";
 import { allocate, artwork } from "./fixtures";

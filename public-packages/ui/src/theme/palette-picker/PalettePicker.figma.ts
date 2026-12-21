@@ -20,6 +20,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<PalettePicker${renderProp("label", palette)}${chip ? ' variant="chip"' : ""} options={options} value={value} onChange={setValue} />`,
-  id: "mydevstudio-v2-palette-picker",
-  imports: ['import { PalettePicker } from "@mydevstudio/ui/palette-picker";'],
+  id: "mystudio-v2-palette-picker",
+  imports: ['import { PalettePicker } from "@mystudio/ui/palette-picker";'],
 };

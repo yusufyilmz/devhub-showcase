@@ -25,12 +25,10 @@ const placeholder = state === "empty" ? text : undefined;
 
 export default {
   example: figma.code`<ChatInput${renderProp("layout", layout)} value={draft}${renderProp("placeholder", placeholder)}${renderProp("busy", busy || undefined)}${badgeCode ? figma.code` badge={${badgeCode}}` : undefined} onChange={setDraft} onSubmit={send}${busy ? " onStop={stop}" : undefined} />`,
-  id: "mydevstudio-v2-chat-input",
+  id: "mystudio-v2-chat-input",
   imports: [
-    'import { ChatInput } from "@mydevstudio/ui/chat-input";',
-    ...(badgeCode
-      ? ['import { ChatContextBadge } from "@mydevstudio/ui/chat-context-badge";']
-      : []),
+    'import { ChatInput } from "@mystudio/ui/chat-input";',
+    ...(badgeCode ? ['import { ChatContextBadge } from "@mystudio/ui/chat-context-badge";'] : []),
   ],
   metadata: { nestable: true, props: { busy, placeholder, value } },
 };

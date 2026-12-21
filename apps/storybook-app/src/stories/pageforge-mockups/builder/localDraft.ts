@@ -5,8 +5,8 @@ import {
   pageForgeSectionDraftSchema,
   pageForgeSectionLayoutSchema,
 } from "@internal/types/page";
-import type { PreviewAppearance } from "@mydevstudio/ui/preview-toolbar";
-import { isAppearanceKey, isAppearanceValue } from "@mydevstudio/ui/theme/appearance";
+import type { PreviewAppearance } from "@mystudio/ui/preview-toolbar";
+import { isAppearanceKey, isAppearanceValue } from "@mystudio/ui/theme/appearance";
 
 import { allocate, type Sheet, slots } from "./fixtures";
 import { type Group, type Item, library, locate, type Page } from "./pageModel";

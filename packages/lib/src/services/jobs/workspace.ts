@@ -5,7 +5,7 @@ import type { Json, SupabaseDbClient } from "@internal/types/supabase";
 import {
   subscriptionFingerprint,
   validatePushSubscription,
-} from "@mydevstudio/services/notifications/server";
+} from "@mystudio/services/notifications/server";
 
 import { getProfileWorkspaceClient } from "../profile/workspace-client";
 import { allowJobAssistant } from "../rate-limiter/studio-assistant-limit";

@@ -124,7 +124,7 @@ export const chatEn = {
     failed: "Couldn’t load notifications.",
     free: "questions left today · 80 words per question, 150 per answer · Resets at 00:00 UTC",
     guide: "Open feature guide",
-    guideTitle: "MyDevStudio feature guide",
+    guideTitle: "MyStudio feature guide",
     hide: "Hide companion",
     job: "Job Hunter",
     limit: "Daily limit reached. Try again at 00:00 UTC.",

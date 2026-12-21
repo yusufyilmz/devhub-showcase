@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<SectionContent>{/* Blocks */}</SectionContent>`,
-  id: "mydevstudio-v2-section-content",
-  imports: ['import { SectionContent } from "@mydevstudio/ui/section-content";'],
+  id: "mystudio-v2-section-content",
+  imports: ['import { SectionContent } from "@mystudio/ui/section-content";'],
   metadata: { nestable: true },
 };

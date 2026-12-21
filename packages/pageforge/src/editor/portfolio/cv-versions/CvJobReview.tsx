@@ -2,7 +2,7 @@
 import { useState } from "react";
 
 import { suggestCvEvidence, tailorCvVariant } from "@internal/types";
-import { CvJobReview as Review } from "@mydevstudio/ui/portfolio";
+import { CvJobReview as Review } from "@mystudio/ui/portfolio";
 
 import { JobInterviewPrep } from "./JobInterviewPrep";
 import type { CvJobReviewProps } from "./types";

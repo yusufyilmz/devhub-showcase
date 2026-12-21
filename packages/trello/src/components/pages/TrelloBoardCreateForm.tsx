@@ -2,13 +2,13 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 
-import { Alert } from "@mydevstudio/ui/alert";
-import { Button } from "@mydevstudio/ui/button";
-import { Card, CardBody } from "@mydevstudio/ui/card";
-import { Input } from "@mydevstudio/ui/input";
-import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { Textarea } from "@mydevstudio/ui/textarea";
+import { Alert } from "@mystudio/ui/alert";
+import { Button } from "@mystudio/ui/button";
+import { Card, CardBody } from "@mystudio/ui/card";
+import { Input } from "@mystudio/ui/input";
+import { Label } from "@mystudio/ui/label";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { Textarea } from "@mystudio/ui/textarea";
 
 import {
   BOARD_DESCRIPTION_LIMIT,

@@ -24,9 +24,9 @@ export const portfolioVisitorFeatures = groupEntries("Explore this portfolio", [
   [
     "create",
     "Create a portfolio",
-    "Want your own portfolio and CV? Visit MyDevStudio to see the layouts and get started.",
+    "Want your own portfolio and CV? Visit Mystudio to see the layouts and get started.",
     undefined,
     "/",
-    "Open MyDevStudio",
+    "Open Mystudio",
   ],
 ]);

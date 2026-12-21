@@ -18,7 +18,7 @@ const layout = instance.getEnum("layout", {
 
 export default {
   example: figma.code`<QuickLinks${renderProp("layout", layout)} aria-label="Quick links">${renderLayers(slotLayers(instance, "Links"), withTemplate(quickLinkTemplate))}</QuickLinks>`,
-  id: "mydevstudio-v2-quick-links",
-  imports: ['import { QuickLinks } from "@mydevstudio/ui/quick-links";'],
+  id: "mystudio-v2-quick-links",
+  imports: ['import { QuickLinks } from "@mystudio/ui/quick-links";'],
   metadata: { nestable: true },
 };

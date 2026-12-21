@@ -61,8 +61,8 @@ const portfolioGroups: FooterLinkGroup[] = [
 
 const meta = {
   args: {
-    brand: <Brand href="#" label="mydevstudio." />,
-    copyright: "© 2026 MyDevStudio",
+    brand: <Brand href="#" label="mystudio." />,
+    copyright: "© 2026 MyStudio",
     description: "Build something that feels like you, and manage it all in one place.",
     groups: publicGroups,
     navigationLabel: "Footer",
@@ -80,7 +80,7 @@ type Story = StoryObj<typeof meta>;
 /** The public footer: logo and tagline, three link columns, then copyright and settings. */
 export const Default: Story = {};
 
-/** The portfolio footer: initials, Explore and Contact columns and a MyDevStudio invitation. */
+/** The portfolio footer: initials, Explore and Contact columns and a MyStudio invitation. */
 export const Portfolio: Story = {
   args: {
     brand: <Brand href="#" initials="YY." kind="portfolio" />,

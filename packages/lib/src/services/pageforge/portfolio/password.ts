@@ -20,7 +20,7 @@ export async function verifyPortfolioPassword(password: string, digest: string) 
   return timingSafeEqual(await derive(password, salt), Buffer.from(expected, "hex"));
 }
 function signingKey(secret: string) {
-  return createHmac("sha256", secret).update("mydevstudio:portfolio-access:key:v1").digest();
+  return createHmac("sha256", secret).update("mystudio:portfolio-access:key:v1").digest();
 }
 function signature(id: string, version: string, expires: string, secret: string) {
   return createHmac("sha256", signingKey(secret))

@@ -16,6 +16,6 @@ const preview =
 
 export default {
   example: figma.code`<PreviewFrame${renderProp("address", instance.getString("Address"))}${renderProp("footerNote", instance.getString("Footer note"))}${renderProp("device", device)}${renderProp("mode", mode)}>${preview}</PreviewFrame>`,
-  id: "mydevstudio-v2-preview-frame",
-  imports: ['import { PreviewFrame } from "@mydevstudio/ui/preview-frame";'],
+  id: "mystudio-v2-preview-frame",
+  imports: ['import { PreviewFrame } from "@mystudio/ui/preview-frame";'],
 };

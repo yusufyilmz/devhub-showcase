@@ -68,7 +68,7 @@
   --radius-m: 4px;
 }
 
-:root[data-platform="mydevstudio"][data-portfolio-theme]:not(:has(.admin-shell)) {
+:root[data-platform="mystudio"][data-portfolio-theme]:not(:has(.admin-shell)) {
   --radius: var(--portfolio-radius);
   --radius-2xl: var(--portfolio-radius);
   --radius-lg: var(--portfolio-radius);

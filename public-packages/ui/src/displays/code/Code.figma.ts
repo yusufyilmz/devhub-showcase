@@ -21,6 +21,6 @@ const text = instance.getString("Text");
 
 export default {
   example: figma.code`<Code${renderProp("type", type)}${renderProp("size", size)}>{${JSON.stringify(text)}}</Code>`,
-  id: "mydevstudio-v2-code",
-  imports: ['import { Code } from "@mydevstudio/ui/code";'],
+  id: "mystudio-v2-code",
+  imports: ['import { Code } from "@mystudio/ui/code";'],
 };

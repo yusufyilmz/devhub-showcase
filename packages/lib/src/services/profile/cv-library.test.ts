@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createCvVariant, profile } from "@internal/types";
 import type { SupabaseDbClient } from "@internal/types/supabase";
-import { AuthAccessError } from "@mydevstudio/services/auth";
+import { AuthAccessError } from "@mystudio/services/auth";
 
 const mocks = vi.hoisted(() => ({
   client: { from: vi.fn() },
@@ -13,8 +13,8 @@ vi.mock("../../db/clients/server", () => ({
   createClient: async () => mocks.client,
 }));
 
-vi.mock("@mydevstudio/services/auth", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@mydevstudio/services/auth")>()),
+vi.mock("@mystudio/services/auth", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@mystudio/services/auth")>()),
   requireConfirmedUser: mocks.requireConfirmedUser,
 }));
 

@@ -15,7 +15,7 @@ const pattern = instance.getEnum("pattern", {
 
 export default {
   example: figma.code`<Card${renderProp("pattern", pattern)} />`,
-  id: "mydevstudio-v2-card-pattern",
-  imports: ['import { Card } from "@mydevstudio/ui/card";'],
+  id: "mystudio-v2-card-pattern",
+  imports: ['import { Card } from "@mystudio/ui/card";'],
   metadata: { nestable: true },
 };

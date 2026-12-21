@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<PopoverContent title="Reading view" description="Choose how content appears in your workspace." />`,
-  id: "mydevstudio-v2-popover",
-  imports: ['import { PopoverContent } from "@mydevstudio/ui/popover";'],
+  id: "mystudio-v2-popover",
+  imports: ['import { PopoverContent } from "@mystudio/ui/popover";'],
   metadata: { nestable: true },
 };

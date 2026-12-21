@@ -9,16 +9,16 @@ import {
   type PageForgeSectionComposition,
   pageForgeSectionCompositionSchema,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Card } from "@mydevstudio/ui/card";
-import { CollectionGrid } from "@mydevstudio/ui/collection-grid";
-import { ContentGroup } from "@mydevstudio/ui/content-group";
-import { Media } from "@mydevstudio/ui/media";
-import { Section } from "@mydevstudio/ui/section";
-import { SectionBackground } from "@mydevstudio/ui/section-background";
-import { SectionContent } from "@mydevstudio/ui/section-content";
-import { SectionHeader } from "@mydevstudio/ui/section-header";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+import { Button } from "@mystudio/ui/button";
+import { Card } from "@mystudio/ui/card";
+import { CollectionGrid } from "@mystudio/ui/collection-grid";
+import { ContentGroup } from "@mystudio/ui/content-group";
+import { Media } from "@mystudio/ui/media";
+import { Section } from "@mystudio/ui/section";
+import { SectionBackground } from "@mystudio/ui/section-background";
+import { SectionContent } from "@mystudio/ui/section-content";
+import { SectionHeader } from "@mystudio/ui/section-header";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 const legacyServices = {
   body: "A focused set of services for teams building useful digital products.",

@@ -4,12 +4,12 @@ import { type FormEvent, useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeAsset } from "@internal/types";
-import { Alert } from "@mydevstudio/ui/alert";
-import { Button } from "@mydevstudio/ui/button";
-import { Eye, ImageIcon, Upload, Video } from "@mydevstudio/ui/icons";
-import { Input } from "@mydevstudio/ui/input";
-import { RadioButton, RadioGroup } from "@mydevstudio/ui/radio-group";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Alert } from "@mystudio/ui/alert";
+import { Button } from "@mystudio/ui/button";
+import { Eye, ImageIcon, Upload, Video } from "@mystudio/ui/icons";
+import { Input } from "@mystudio/ui/input";
+import { RadioButton, RadioGroup } from "@mystudio/ui/radio-group";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { sitePanel } from "./styles";
 

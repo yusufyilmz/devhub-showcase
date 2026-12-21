@@ -20,7 +20,7 @@ const state = instance.getEnum("state", {
 
 export default {
   example: figma.code`<CatalogItemCard${renderProp("kind", kind)}${renderProp("state", state)}${renderProp("title", instance.getString("Title"))}${renderProp("summary", instance.getString("Summary"))}${renderProp("metadata", instance.getString("Metadata"))} />`,
-  id: "mydevstudio-v2-catalog-card",
-  imports: ['import { CatalogItemCard } from "@mydevstudio/ui/catalog-card";'],
+  id: "mystudio-v2-catalog-card",
+  imports: ['import { CatalogItemCard } from "@mystudio/ui/catalog-card";'],
   metadata: { nestable: false },
 };

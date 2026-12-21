@@ -6,7 +6,7 @@ import { PreviewFrame } from "./PreviewFrame";
 
 const meta = {
   args: {
-    address: "mydevstudio.app/your-site",
+    address: "mystudio.app/your-site",
     children: <p>A live section preview</p>,
     footerNote: "Publishing is separate.",
   },
@@ -14,7 +14,7 @@ const meta = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=864-17254",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=864-17254",
     },
   },
   title: "UI/Editors/Preview Frame",

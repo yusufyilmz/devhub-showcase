@@ -15,6 +15,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<SettingsRow${renderProp("title", title)}${renderProp("description", showDescription ? description : undefined)}${icon ? figma.code` icon={${icon}}` : undefined}${renderProp("variant", control)}${control === "switch" ? " defaultChecked" : ""} />`,
-  id: "mydevstudio-v2-settings-row",
-  imports: ['import { SettingsRow } from "@mydevstudio/ui/settings-row";'],
+  id: "mystudio-v2-settings-row",
+  imports: ['import { SettingsRow } from "@mystudio/ui/settings-row";'],
 };

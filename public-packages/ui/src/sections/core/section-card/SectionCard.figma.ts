@@ -18,7 +18,7 @@ function example() {
 
 export default {
   example: example(),
-  id: "mydevstudio-v2-section-card",
-  imports: ['import { Card } from "@mydevstudio/ui/card";'],
+  id: "mystudio-v2-section-card",
+  imports: ['import { Card } from "@mystudio/ui/card";'],
   metadata: { nestable: true },
 };

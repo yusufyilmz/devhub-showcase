@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { draftStorage } from "@internal/runtime/storage";
-import type { RecoveryStatus } from "@mydevstudio/ui/portfolio";
+import type { RecoveryStatus } from "@mystudio/ui/portfolio";
 
 import { readRecovery } from "./storage";
 import type { RecoveryOptions, RecoveryRecord } from "./types";

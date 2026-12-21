@@ -42,8 +42,8 @@
     "@internal/pageforge": "workspace:*",
     "@internal/runtime": "workspace:*",
     "@internal/types": "workspace:*",
-    "@mydevstudio/services": "workspace:*",
-    "@mydevstudio/ui": "workspace:*",
+    "@mystudio/services": "workspace:*",
+    "@mystudio/ui": "workspace:*",
     "compromise": "catalog:",
     "handlebars": "catalog:",
     "js-tiktoken": "catalog:",
@@ -55,7 +55,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@mydevstudio/devtools": "workspace:*",
+    "@mystudio/devtools": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",

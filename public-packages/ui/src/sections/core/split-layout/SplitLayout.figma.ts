@@ -14,7 +14,7 @@ const layout = instance.getEnum("Layout", {
 
 export default {
   example: figma.code`<SplitLayout${renderProp("layout", layout)} aside={<>{/* SectionHeader */}</>}>{/* Content */}</SplitLayout>`,
-  id: "mydevstudio-v2-split-layout",
-  imports: ['import { SplitLayout } from "@mydevstudio/ui/split-layout";'],
+  id: "mystudio-v2-split-layout",
+  imports: ['import { SplitLayout } from "@mystudio/ui/split-layout";'],
   metadata: { nestable: true },
 };

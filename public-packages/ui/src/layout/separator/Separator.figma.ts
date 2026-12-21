@@ -13,7 +13,7 @@ const orientation = instance.getEnum("orientation", {
 
 export default {
   example: figma.code`<Separator${renderProp("orientation", orientation)} />`,
-  id: "mydevstudio-v2-separator",
-  imports: ['import { Separator } from "@mydevstudio/ui/separator";'],
+  id: "mystudio-v2-separator",
+  imports: ['import { Separator } from "@mystudio/ui/separator";'],
   metadata: { nestable: true },
 };

@@ -5,9 +5,9 @@ import {
   type PortfolioEntryId,
   portfolioSectionLabels,
 } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { Card } from "@mydevstudio/ui/card";
-import { SortableList } from "@mydevstudio/ui/sortable-list";
+import { Button } from "@mystudio/ui/button";
+import { Card } from "@mystudio/ui/card";
+import { SortableList } from "@mystudio/ui/sortable-list";
 
 import { sectionOrderEditorStyles } from "./styles";
 import type { SectionOrderEditorOptions } from "./types";

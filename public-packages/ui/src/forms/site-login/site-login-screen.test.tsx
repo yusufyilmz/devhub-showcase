@@ -49,9 +49,9 @@ describe("SiteLoginScreen", () => {
     expect(fetcher).toHaveBeenLastCalledWith("/dev/login", { method: "POST" });
   });
 
-  it("renders shared login chrome and site copy for MyDevStudio", () => {
+  it("renders shared login chrome and site copy for Mystudio", () => {
     render(<SiteLoginScreen routes={routes} />);
-    expect(screen.getAllByText(/MyDevStudio/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Mystudio/i).length).toBeGreaterThan(0);
     expect(screen.getByRole("heading").textContent).toContain("portfolio studio.");
     expect(screen.getByText(/Open studio/i)).toBeTruthy();
   });

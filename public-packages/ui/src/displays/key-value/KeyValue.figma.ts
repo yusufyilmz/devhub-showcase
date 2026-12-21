@@ -12,6 +12,6 @@ export default {
   example: figma.code`<dl>
   <KeyValue label=${JSON.stringify(label)} value=${JSON.stringify(value)} />
 </dl>`,
-  id: "mydevstudio-v2-detail-fact",
-  imports: ['import { KeyValue } from "@mydevstudio/ui/key-value";'],
+  id: "mystudio-v2-detail-fact",
+  imports: ['import { KeyValue } from "@mystudio/ui/key-value";'],
 };

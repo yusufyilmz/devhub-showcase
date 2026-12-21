@@ -44,7 +44,7 @@ export const pagesEn = {
     eyebrow: "Page unavailable",
     goHome: "Go to homepage",
     message:
-      "If you own this page, sign in to check its visibility. Otherwise, you can return to MyDevStudio.",
+      "If you own this page, sign in to check its visibility. Otherwise, you can return to MyStudio.",
     signIn: "Owner sign in",
     title: "This page isn’t available.",
   },

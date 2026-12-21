@@ -5,7 +5,7 @@ import { getPortfolioCopy, portfolioTypes } from "@internal/types";
 import {
   LayoutEditor as LayoutControls,
   PortfolioFooterEditor,
-} from "@mydevstudio/ui/portfolio/controls";
+} from "@mystudio/ui/portfolio/controls";
 
 import type { PortfolioEditorProps } from "../types";
 

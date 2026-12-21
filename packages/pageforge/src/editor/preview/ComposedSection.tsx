@@ -8,14 +8,14 @@ import type {
   PageForgeSectionNode,
   PlacementWidth,
 } from "@internal/types/page";
-import { AccordionCollection } from "@mydevstudio/ui/accordion";
-import { ContentGroup } from "@mydevstudio/ui/content-group";
-import { Gallery, GalleryItem } from "@mydevstudio/ui/gallery";
-import { ItemCollections, ItemContent } from "@mydevstudio/ui/item-collections";
-import { Media } from "@mydevstudio/ui/media";
-import { Section } from "@mydevstudio/ui/section";
-import { SectionBackground } from "@mydevstudio/ui/section-background";
-import { SectionContent } from "@mydevstudio/ui/section-content";
+import { AccordionCollection } from "@mystudio/ui/accordion";
+import { ContentGroup } from "@mystudio/ui/content-group";
+import { Gallery, GalleryItem } from "@mystudio/ui/gallery";
+import { ItemCollections, ItemContent } from "@mystudio/ui/item-collections";
+import { Media } from "@mystudio/ui/media";
+import { Section } from "@mystudio/ui/section";
+import { SectionBackground } from "@mystudio/ui/section-background";
+import { SectionContent } from "@mystudio/ui/section-content";
 import {
   BasketCollection,
   MotionBackground,
@@ -27,8 +27,8 @@ import {
   SurfaceCard,
   semanticCopy,
   visibilityClasses,
-} from "@mydevstudio/ui/sections/preview";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+} from "@mystudio/ui/sections/preview";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { resolveBoundText } from "../../pages";
 import { isSearchCollection } from "../../sections/block-layout";

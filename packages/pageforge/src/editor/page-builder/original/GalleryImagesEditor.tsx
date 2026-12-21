@@ -9,12 +9,12 @@ import {
   type PageForgeGallerySection,
   pageForgeGalleryLimits,
 } from "@internal/types";
-import { Badge } from "@mydevstudio/ui/badge";
-import { Button } from "@mydevstudio/ui/button";
-import { Input } from "@mydevstudio/ui/input";
-import { Label } from "@mydevstudio/ui/label";
-import { MoveButtons, moveItem } from "@mydevstudio/ui/sortable-list";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Badge } from "@mystudio/ui/badge";
+import { Button } from "@mystudio/ui/button";
+import { Input } from "@mystudio/ui/input";
+import { Label } from "@mystudio/ui/label";
+import { MoveButtons, moveItem } from "@mystudio/ui/sortable-list";
+import { TextField } from "@mystudio/ui/text-field";
 
 export type GalleryActions = {
   assetUrl: (id: string) => string;

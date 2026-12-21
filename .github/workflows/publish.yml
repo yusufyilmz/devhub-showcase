@@ -53,7 +53,7 @@ jobs:
         id: merge
         if: >-
           github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-          github.repository == 'yusufyilmz/mydevstudio' && github.event.forced == false
+          github.repository == 'yusufyilmz/mystudio' && github.event.forced == false
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -72,8 +72,8 @@ jobs:
       - run: pnpm changeset:status ${{ github.event_name == 'pull_request' && '--since origin/main' || '' }}
       - run: pnpm check:security
       - run: pnpm check:boundaries
-      - run: pnpm --filter '@mydevstudio/*' typecheck
-      - run: pnpm exec vitest run --project @mydevstudio/devtools --project @mydevstudio/services --project @mydevstudio/ui --maxWorkers=3
+      - run: pnpm --filter '@mystudio/*' typecheck
+      - run: pnpm exec vitest run --project @mystudio/devtools --project @mystudio/services --project @mystudio/ui --maxWorkers=3
       - run: node --test public-packages/devtools/pack/release.node-test.mjs
       - name: Validate archives and run the npm publication dry run
         env:
@@ -104,7 +104,7 @@ jobs:
     needs: packages
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      github.repository == 'yusufyilmz/mydevstudio' && needs.packages.outputs.mode == 'version'
+      github.repository == 'yusufyilmz/mystudio' && needs.packages.outputs.mode == 'version'
     permissions:
       contents: write
       pull-requests: write
@@ -137,7 +137,7 @@ jobs:
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
       github.event.forced == false && needs.packages.outputs.merge == github.sha &&
-      github.repository == 'yusufyilmz/mydevstudio' && github.event.repository.private == false &&
+      github.repository == 'yusufyilmz/mystudio' && github.event.repository.private == false &&
       needs.packages.outputs.releases != ''
     environment: npm
     permissions:

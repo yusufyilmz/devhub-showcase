@@ -36,12 +36,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@mydevstudio/ui": "workspace:*",
+    "@mystudio/ui": "workspace:*",
     "@supabase/supabase-js": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@mydevstudio/devtools": "workspace:*",
+    "@mystudio/devtools": "workspace:*",
     "@types/node": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",

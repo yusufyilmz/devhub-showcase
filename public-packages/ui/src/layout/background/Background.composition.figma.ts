@@ -16,7 +16,7 @@ const composition = instance.getEnum("composition", {
 });
 export default {
   example: figma.code`<Background${renderProp("composition", composition)} />`,
-  id: "mydevstudio-v2-background-composition",
-  imports: ['import { Background } from "@mydevstudio/ui/background";'],
+  id: "mystudio-v2-background-composition",
+  imports: ['import { Background } from "@mystudio/ui/background";'],
   metadata: { nestable: true },
 };

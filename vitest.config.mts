@@ -14,7 +14,7 @@ export default defineConfig({
     maxWorkers,
 
     projects: [
-      // Apps: mydevstudio, mydevportfolio and the Storybook host.
+      // Apps: mystudio, mydevportfolio and the Storybook host.
       "apps/*/vitest.config.mts",
       // Private workspace libraries: assistant, config, lib, pageforge, runtime, trello, types, utils.
       "packages/*/vitest.config.mts",

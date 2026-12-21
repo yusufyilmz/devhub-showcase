@@ -6,6 +6,6 @@ import figma from "figma";
 
 export default {
   example: figma.code`<ControlledAppearanceOptions mode={mode} values={overrides} onModeChange={setMode} onValueChange={setOverride} />`,
-  id: "mydevstudio-v2-controlled-appearance-options",
-  imports: ['import { ControlledAppearanceOptions } from "@mydevstudio/ui/appearance-options";'],
+  id: "mystudio-v2-controlled-appearance-options",
+  imports: ['import { ControlledAppearanceOptions } from "@mystudio/ui/appearance-options";'],
 };

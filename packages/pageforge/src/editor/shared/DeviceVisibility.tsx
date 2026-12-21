@@ -1,8 +1,8 @@
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeDevice } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Label } from "@mydevstudio/ui/label";
-import { Switch } from "@mydevstudio/ui/switch";
+import { Button } from "@mystudio/ui/button";
+import { Label } from "@mystudio/ui/label";
+import { Switch } from "@mystudio/ui/switch";
 
 type Visibility = Partial<Record<PageForgeDevice, boolean>>;
 

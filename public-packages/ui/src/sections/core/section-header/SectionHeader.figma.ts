@@ -15,7 +15,7 @@ const actionsVisible = instance.getBoolean("Show actions");
 
 export default {
   example: figma.code`<SectionHeader id="section-heading" level={2} title="Section title"${renderProp("layout", layout)}${actionsVisible ? figma.code` actions={<>{/* Header actions */}</>}` : undefined} />`,
-  id: "mydevstudio-v2-section-header",
-  imports: ['import { SectionHeader } from "@mydevstudio/ui/section-header";'],
+  id: "mystudio-v2-section-header",
+  imports: ['import { SectionHeader } from "@mystudio/ui/section-header";'],
   metadata: { nestable: true },
 };

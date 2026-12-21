@@ -24,7 +24,7 @@ const showClose = instance.getBoolean("Show close");
 
 export default {
   example: figma.code`<Toast${renderProp("type", type)}${renderProp("presentation", presentation)}${renderProp("title", instance.getString("Title"))}${renderProp("description", description)}${renderProp("showDescription", showDescription)}${renderProp("showClose", showClose)} />`,
-  id: "mydevstudio-v2-toast",
-  imports: ['import { Toast } from "@mydevstudio/ui/toast";'],
+  id: "mystudio-v2-toast",
+  imports: ['import { Toast } from "@mystudio/ui/toast";'],
   metadata: { nestable: true },
 };

@@ -43,14 +43,14 @@ catalog:
   remark-gfm: "4.0.1"
   remark-parse: "11.0.0"
   unified: "11.0.5"
-  tsx: "4.23.15"
+  tsx: "latest"
   sharp: 0.35.6
   stripe: 23.3.0
   "@playwright/test": "1.66.0"
   "@biomejs/biome": "2.6.10"
-  "@changesets/cli": "3.2.0"
-  "@changesets/parse": "1.1.0"
-  "@electric-sql/pglite": "0.6.3"
+  "@changesets/cli": "latest"
+  "@changesets/parse": "latest"
+  "@electric-sql/pglite": "latest"
   "@supabase/ssr": "0.12.7"
   "@supabase/supabase-js": "2.120.0"
   "@testing-library/jest-dom": "8.0.0"
@@ -77,24 +77,24 @@ catalog:
   "@tailwindcss/node": "4.3.5"
   "@tailwindcss/postcss": "4.3.5"
   "@tailwindcss/vite": "4.3.5"
-  "tsdown": "0.23.10"
-  "turbo": "2.11.14"
-  "typescript": "7.1.2"
+  "tsdown": "latest"
+  "turbo": "latest"
+  "typescript": "latest"
   "uuid": "14.0.3"
-  "vitest": "5.1.2"
+  "vitest": "latest"
   "zod": "4.6.7"
   "zustand": "5.1.0"
 
   "handlebars": "4.7.10"
   "pdfmake": "0.3.16"
   "@types/pdfmake": "0.3.3"
-  "markdownlint-cli2": "0.24.2"
+  "markdownlint-cli2": "latest"
   "js-yaml": "^5.6.0"
   "yaml": "^2.9.1"
-  "husky": "^9.1.7"
-  "knip": ^6.56.2
-  "jscpd": ^5.4.4
-  "lint-staged": ^17.7.0
+  "husky": "latest"
+  "knip": "latest"
+  "jscpd": "latest"
+  "lint-staged": "latest"
   "class-variance-authority": "^0.7.1"
   "framer-motion": ^15.0.3
   "@vitest/browser-playwright": 5.1.2
@@ -109,7 +109,7 @@ catalog:
   "lucide-react": ^1.94.0
   "short-uuid": "^6.0.3"
   "flat": "^6.0.1"
-  "beautify-console-log": "^1.4.0"
+  "beautify-console-log": "latest"
   "drizzle-orm": "0.45.4"
   "postgres": "4.3.0"
   "commander": "^15.1.0"
@@ -120,11 +120,11 @@ catalog:
   "@tsdown/css": ^0.23.10
   "cmdk": "^1.1.1"
   "depcheck": "^1.4.7"
-  "dependency-cruiser": "^18.9.1"
+  "dependency-cruiser": "latest"
   "embla-carousel-react": "^8.6.0"
   "glob": ^15.0.8
   "input-otp": "^1.5.0"
-  "markdownlint-cli2-formatter-pretty": "^0.0.10"
+  "markdownlint-cli2-formatter-pretty": "latest"
   "react-day-picker": ^10.0.3
   "react-hook-form": "^7.93.0"
   "react-resizable-panels": ^4.27.5
@@ -134,8 +134,7 @@ catalog:
   "shadcn": ^4.24.1
   "tw-animate-css": ^1.5.0
   "vaul": "^1.1.2"
-  "@figma/code-connect": ^2.2.0
-
+  "@figma/code-connect": "latest"
   "@testing-library/dom": "10.4.2"
   "@types/jsdom": "30.0.0"
   "radix-ui": ^1.9.1

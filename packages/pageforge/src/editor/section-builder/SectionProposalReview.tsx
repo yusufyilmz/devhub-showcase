@@ -4,9 +4,9 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeSectionDraft } from "@internal/types/page";
-import { AssistantProposal } from "@mydevstudio/ui/assistant-proposal";
-import { Button } from "@mydevstudio/ui/button";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { AssistantProposal } from "@mystudio/ui/assistant-proposal";
+import { Button } from "@mystudio/ui/button";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { applySectionCommands } from "../../sections/commands";
 

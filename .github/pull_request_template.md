@@ -23,10 +23,10 @@
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Open screen](https://mydevstudio.vercel.app/yusufyilmaz/edit) | `/yusufyilmaz/edit` | Open the affected route with the stated account or fixture. | Describe the initial state. | Not run |
-| 2 | [Open screen](https://mydevstudio.vercel.app/yusufyilmaz/edit) | `/yusufyilmaz/edit` | Perform the primary action using the visible control name. | Describe the resulting UI and saved data. | Not run |
-| 3 | [Open screen](https://mydevstudio.vercel.app/yusufyilmaz/edit) | `/yusufyilmaz/edit` | Reload, go back, or retry a failure as relevant. | Describe preservation or recovery behavior. | Not run |
-| 4 | [Open screen](https://mydevstudio.vercel.app/yusufyilmaz/edit) | `/yusufyilmaz/edit` | Verify access and public/private behavior when relevant. | Describe what an owner and visitor can see. | Not run |
+| 1 | [Open screen](https://mystudio.vercel.app/yusufyilmaz/edit) | `/yusufyilmaz/edit` | Open the affected route with the stated account or fixture. | Describe the initial state. | Not run |
+| 2 | [Open screen](https://mystudio.vercel.app/yusufyilmaz/edit) | `/yusufyilmaz/edit` | Perform the primary action using the visible control name. | Describe the resulting UI and saved data. | Not run |
+| 3 | [Open screen](https://mystudio.vercel.app/yusufyilmaz/edit) | `/yusufyilmaz/edit` | Reload, go back, or retry a failure as relevant. | Describe preservation or recovery behavior. | Not run |
+| 4 | [Open screen](https://mystudio.vercel.app/yusufyilmaz/edit) | `/yusufyilmaz/edit` | Verify access and public/private behavior when relevant. | Describe what an owner and visitor can see. | Not run |
 
 ## Section and visual checks
 
@@ -52,7 +52,7 @@
 | `pnpm check` | Not run | TODO: Provide reason |
 | `pnpm test` or relevant focused unit tests | Not run | TODO: Provide reason |
 | `pnpm check:docs` for documentation changes | Not run | TODO: Provide reason |
-| `pnpm --filter mydevstudio build` when app behavior changes | Not run | TODO: Provide reason |
+| `pnpm --filter mystudio build` when app behavior changes | Not run | TODO: Provide reason |
 | `pnpm exec playwright test <affected specs>` when browser behavior changes | Not run | TODO: Provide reason |
 
 Studio browser tests run manually through the **Browser tests** workflow in GitHub Actions. Automatic runs are disabled. Report local tests, PR checks and deployed verification separately.

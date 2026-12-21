@@ -9,7 +9,7 @@ import {
   SetupNavigation,
   type SetupStage,
   setupStages,
-} from "@mydevstudio/ui/portfolio/controls";
+} from "@mystudio/ui/portfolio/controls";
 
 function Example() {
   const [draft, setDraft] = useState({ ...profile, name: "Alex Demo" });

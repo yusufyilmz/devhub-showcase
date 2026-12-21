@@ -9,8 +9,8 @@ Use lookup to select relevant context from catalogs, skills, documentation and d
 Use Node from `.nvmrc` (currently 26.13.1), pnpm from `package.json` (currently 12.26.0), and installed workspace dependencies. Run from the repository root:
 
 ```sh
-pnpm --silent lookup "button" --package @mydevstudio/ui --limit 2
-pnpm --silent lookup Button --package @mydevstudio/ui
+pnpm --silent lookup "button" --package @mystudio/ui --limit 2
+pnpm --silent lookup Button --package @mystudio/ui
 pnpm --silent lookup "companion" --package @internal/assistant --limit 2
 pnpm --silent lookup "workspace" --limit 2
 pnpm --silent lookup "revision conflicts" --limit 2
@@ -26,7 +26,7 @@ Use the [workspace map](skills/repo-architecture/references/workspace.md) to cho
 ## Keep context small and complete
 
 1. Start with a few specific keywords and `--limit 1` or `--limit 2`. Text searches are case-insensitive lexical AND matches; every word must match. Use fewer words if there is no result.
-2. Use `--package @mydevstudio/ui` or another exact owner when searching catalogs or symbols. Choose `--max-tokens` for the final stdout budget. Counts use `cl100k_base`; they estimate this encoding, not billed conversation tokens.
+2. Use `--package @mystudio/ui` or another exact owner when searching catalogs or symbols. Choose `--max-tokens` for the final stdout budget. Counts use `cl100k_base`; they estimate this encoding, not billed conversation tokens.
 3. Inspect `status`, `hasMore` and `results`. A first page is not exhaustive. Continue the same query and filters with `--cursor '<cursor>'`; the limit and budget may change.
 4. Retrieve an ID with `pnpm --silent lookup '<id>' --max-tokens 4000`. If a complete record exceeds the budget, use its `locator.id` and increase the budget. Never treat a budget error as evidence that a rule or export is absent.
 5. Read mandatory project/skill instructions and the relevant source contracts before changing code. Catalog excerpts are discovery context; declared exports still need contract verification. Repeat the original query when source edits invalidate an ID or cursor.

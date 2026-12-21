@@ -1,5 +1,5 @@
 import { type PortfolioProfile, selectPortfolioContent } from "@internal/types";
-import { PortfolioLayout as PortfolioView } from "@mydevstudio/ui/portfolio";
+import { PortfolioLayout as PortfolioView } from "@mystudio/ui/portfolio";
 
 import { getPortfolioChrome } from "./chrome/portfolio-chrome";
 import { portfolioRenderers } from "./portfolio-renderers";

@@ -247,7 +247,7 @@ export const profile: PortfolioProfile = {
       name: "DevHub Showcase",
       public: true,
       skills: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "MUI", "Tailwind CSS"],
-      sourceUrl: "https://github.com/yusufyilmz/mydevstudio",
+      sourceUrl: "https://github.com/yusufyilmz/mystudio",
       url: "https://yusufdevhub.vercel.app",
     },
     {

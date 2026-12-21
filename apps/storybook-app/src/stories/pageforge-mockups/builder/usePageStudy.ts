@@ -7,7 +7,7 @@ import {
   redo,
   undo,
 } from "@internal/pageforge/sections";
-import type { PreviewAppearance } from "@mydevstudio/ui/preview-toolbar";
+import type { PreviewAppearance } from "@mystudio/ui/preview-toolbar";
 
 import type { Sheet } from "./fixtures";
 import type { Picking } from "./InlineText";

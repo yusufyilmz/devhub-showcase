@@ -1,5 +1,5 @@
 import type { AssistantTaskOptions, PortfolioProfile } from "@internal/types";
-import type { CompletionItem as ChecklistItem } from "@mydevstudio/ui/portfolio/controls";
+import type { CompletionItem as ChecklistItem } from "@mystudio/ui/portfolio/controls";
 
 export type PortfolioEditorProps = {
   profile: PortfolioProfile;

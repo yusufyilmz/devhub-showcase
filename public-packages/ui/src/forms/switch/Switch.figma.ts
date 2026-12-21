@@ -11,6 +11,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<Switch aria-label="Public profile"${renderProp("defaultChecked", state === "on" ? true : undefined)}${renderProp("disabled", disabled)} />`,
-  id: "mydevstudio-v2-switch",
-  imports: ['import { Switch } from "@mydevstudio/ui/switch";'],
+  id: "mystudio-v2-switch",
+  imports: ['import { Switch } from "@mystudio/ui/switch";'],
 };

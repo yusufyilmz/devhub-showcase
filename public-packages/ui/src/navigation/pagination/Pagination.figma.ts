@@ -13,7 +13,7 @@ const viewport = instance.getEnum("viewport", {
 
 export default {
   example: figma.code`<Pagination${renderProp("viewport", viewport)} page={1} pageCount={12} />`,
-  id: "mydevstudio-v2-pagination",
-  imports: ['import { Pagination } from "@mydevstudio/ui/pagination";'],
+  id: "mystudio-v2-pagination",
+  imports: ['import { Pagination } from "@mystudio/ui/pagination";'],
   metadata: { nestable: true },
 };

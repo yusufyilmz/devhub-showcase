@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<LinkedInIcon />`,
-  id: "mydevstudio-v2-icon-linkedin",
-  imports: ['import { LinkedInIcon } from "@mydevstudio/ui/icons";'],
+  id: "mystudio-v2-icon-linkedin",
+  imports: ['import { LinkedInIcon } from "@mystudio/ui/icons";'],
   metadata: { nestable: true },
 };

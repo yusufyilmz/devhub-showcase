@@ -11,8 +11,8 @@ import {
   resolveSectionSource,
   type SectionRendererId,
 } from "@internal/types";
-import { CustomPortfolioSection } from "@mydevstudio/ui/sections";
-import { SortableList } from "@mydevstudio/ui/sortable-list";
+import { CustomPortfolioSection } from "@mystudio/ui/sections";
+import { SortableList } from "@mystudio/ui/sortable-list";
 
 import { ConfiguredSection } from "./ConfiguredSection";
 

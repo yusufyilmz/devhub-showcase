@@ -57,4 +57,4 @@ export function resolveLocale(sources: LocaleSources): Locale {
 }
 
 /** Cookie written by the language switcher and read when no route or account choice applies. */
-export const localeCookieName = "mydevstudio-locale";
+export const localeCookieName = "mystudio-locale";

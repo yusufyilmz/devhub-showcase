@@ -3,8 +3,8 @@ import styles from "./starter-gallery.module.css";
 
 import { type ReactNode, useState } from "react";
 
-import { Button } from "@mydevstudio/ui/button";
-import { CatalogItemCard } from "@mydevstudio/ui/catalog-card";
+import { Button } from "@mystudio/ui/button";
+import { CatalogItemCard } from "@mystudio/ui/catalog-card";
 import {
   ArrowLeft,
   Check,
@@ -13,9 +13,9 @@ import {
   LayoutGrid,
   Lock,
   Sparkles,
-} from "@mydevstudio/ui/icons";
-import { SearchBar } from "@mydevstudio/ui/search-bar";
-import { WizardStepper } from "@mydevstudio/ui/wizard-stepper";
+} from "@mystudio/ui/icons";
+import { SearchBar } from "@mystudio/ui/search-bar";
+import { WizardStepper } from "@mystudio/ui/wizard-stepper";
 
 import {
   type PageForgeStarter,

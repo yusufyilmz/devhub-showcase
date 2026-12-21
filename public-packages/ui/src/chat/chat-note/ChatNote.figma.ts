@@ -10,7 +10,7 @@ const details = instance.getEnum("details", { false: false, true: true });
 
 export default {
   example: figma.code`<ChatNote${renderProp("note", instance.getString("Note"))}${details ? figma.code` details="Sources and data use"` : undefined} />`,
-  id: "mydevstudio-v2-chat-note",
-  imports: ['import { ChatNote } from "@mydevstudio/ui/chat-note";'],
+  id: "mystudio-v2-chat-note",
+  imports: ['import { ChatNote } from "@mystudio/ui/chat-note";'],
   metadata: { nestable: true },
 };

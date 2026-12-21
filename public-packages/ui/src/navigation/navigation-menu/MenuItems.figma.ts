@@ -10,7 +10,7 @@ const layout = instance.getEnum("layout", { horizontal: "horizontal", vertical: 
 
 export default {
   example: figma.code`<MenuItems aria-label="Portfolio sections"${renderProp("layout", layout)} items={[{ label: "About", href: "#about", active: true }]} />`,
-  id: "mydevstudio-v2-menu-items",
-  imports: ['import { MenuItems } from "@mydevstudio/ui/navigation-menu";'],
+  id: "mystudio-v2-menu-items",
+  imports: ['import { MenuItems } from "@mystudio/ui/navigation-menu";'],
   metadata: { nestable: true },
 };

@@ -14,7 +14,7 @@ const mode = instance.getEnum("Mode", {
 
 export default {
   example: figma.code`<ThemeModeSwitch${renderProp("defaultValue", mode)} />`,
-  id: "mydevstudio-v2-theme-mode-switch",
-  imports: ['import { ThemeModeSwitch } from "@mydevstudio/ui/theme-mode-switch";'],
+  id: "mystudio-v2-theme-mode-switch",
+  imports: ['import { ThemeModeSwitch } from "@mystudio/ui/theme-mode-switch";'],
   metadata: { nestable: true },
 };

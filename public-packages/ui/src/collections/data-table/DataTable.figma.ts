@@ -13,6 +13,6 @@ const state = instance.getEnum("state", {
 
 export default {
   example: figma.code`<DataTable caption="Portfolio sections" columns={sectionColumns} data={${state === "empty" ? "[]" : "sectionRows"}}${state === "selected" ? ' getRowId={(row) => row.id} selectedRowIds={["cover"]}' : ""} />`,
-  id: "mydevstudio-v2-data-table",
-  imports: ['import { DataTable } from "@mydevstudio/ui/data-table";'],
+  id: "mystudio-v2-data-table",
+  imports: ['import { DataTable } from "@mystudio/ui/data-table";'],
 };

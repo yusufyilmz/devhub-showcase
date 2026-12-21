@@ -22,7 +22,7 @@ const content = buttonSlot(instance, "Content");
 
 export default {
   example: figma.code`<Flex${renderProp("direction", direction)}${renderProp("gap", gap)}${renderProp("wrap", wrap === "true" || undefined)}>${content}</Flex>`,
-  id: "mydevstudio-v2-flex",
-  imports: ['import { Flex } from "@mydevstudio/ui/flex";'],
+  id: "mystudio-v2-flex",
+  imports: ['import { Flex } from "@mystudio/ui/flex";'],
   metadata: { nestable: true },
 };

@@ -16,6 +16,6 @@ const active = instance.getEnum("state", {
 
 export default {
   example: figma.code`<FolderStackItem active={${JSON.stringify(active)}} direction="vertical" index={0} entry={{ id: "folder", title: ${JSON.stringify(title)}, metadata: ${JSON.stringify(metadata)}, content: null }} />`,
-  id: "mydevstudio-v2-folder-stack-item",
-  imports: ['import { FolderStackItem } from "@mydevstudio/ui/folder-stack";'],
+  id: "mystudio-v2-folder-stack-item",
+  imports: ['import { FolderStackItem } from "@mystudio/ui/folder-stack";'],
 };

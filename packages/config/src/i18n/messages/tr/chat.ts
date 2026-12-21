@@ -127,7 +127,7 @@ export const chatTr: ChatMessages = {
     failed: "Bildirimler alınamadı.",
     free: "soru hakkın kaldı · Soru başına 80, yanıt başına 150 kelime · 00:00 UTC’de yenilenir",
     guide: "Özellik rehberini aç",
-    guideTitle: "MyDevStudio özellik rehberi",
+    guideTitle: "MyStudio özellik rehberi",
     hide: "Asistanı gizle",
     job: "İş arama",
     limit: "Günlük sınır doldu. 00:00 UTC’de tekrar dene.",

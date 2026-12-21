@@ -16,4 +16,4 @@ Run `pnpm test` from the repository root. Fixture data is fictional and carries 
 
 Playwright configs import `generateE2EConfig` from `devtools/playwright`. It defaults to desktop Chromium and Pixel 7, finds tests in the app's `e2e` folder, and captures screenshots and traces on failure. Pass app-specific server settings, a base URL, and any overrides as a Playwright config.
 
-Build Studio before running `pnpm test:e2e:studio` from the repository root.
+Build Studio before running `pnpm test:e2e:devstudio` from the repository root.

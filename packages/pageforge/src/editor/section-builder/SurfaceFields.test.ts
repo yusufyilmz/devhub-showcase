@@ -6,8 +6,8 @@ import {
   pageForgeSectionBackgroundSchema as background,
   pageForgeSectionCardSchema as card,
 } from "@internal/types/page";
-import type { BackgroundProps } from "@mydevstudio/ui/background";
-import type { CardContentProps, CardProps } from "@mydevstudio/ui/card";
+import type { BackgroundProps } from "@mystudio/ui/background";
+import type { CardContentProps, CardProps } from "@mystudio/ui/card";
 
 type Paint = z.output<typeof background>;
 type Surface = z.output<typeof card>;

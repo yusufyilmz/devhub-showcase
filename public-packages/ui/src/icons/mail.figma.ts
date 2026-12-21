@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<Mail />`,
-  id: "mydevstudio-v2-icon-mail",
+  id: "mystudio-v2-icon-mail",
   imports: ['import { Mail } from "lucide-react";'],
   metadata: { nestable: true },
 };

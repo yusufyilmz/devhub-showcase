@@ -56,7 +56,7 @@ function example() {
 
 export default {
   example: example(),
-  id: `mydevstudio-v2-${moduleName}`,
-  imports: [`import { ${component} } from "@mydevstudio/ui/${moduleName}";`],
+  id: `mystudio-v2-${moduleName}`,
+  imports: [`import { ${component} } from "@mystudio/ui/${moduleName}";`],
   metadata: { nestable: true },
 };

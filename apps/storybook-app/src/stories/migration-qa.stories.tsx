@@ -3,9 +3,9 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
-import { Button } from "@mydevstudio/ui/button";
-import { SectionHeading } from "@mydevstudio/ui/section-heading";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+import { Button } from "@mystudio/ui/button";
+import { SectionHeading } from "@mystudio/ui/section-heading";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 const meta = {
   parameters: { a11y: { test: "error" }, layout: "fullscreen" },

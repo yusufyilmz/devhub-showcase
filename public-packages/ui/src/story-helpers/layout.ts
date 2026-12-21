@@ -45,7 +45,7 @@ export function exampleFooter(accountHref: string, turkish = false) {
         { href: "/auth/terms", label: turkish ? "Hizmet Koşulları" : "Terms of Service" },
         {
           external: true,
-          href: "https://github.com/yusufyilmz/mydevstudio",
+          href: "https://github.com/yusufyilmz/mystudio",
           label: turkish ? "GitHub'da kaynak kodu" : "Source on GitHub",
         },
       ],

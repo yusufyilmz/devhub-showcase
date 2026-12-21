@@ -1,6 +1,6 @@
 # Visual direction
 
-The deployed homepage at <https://mydevstudio.vercel.app/> is the quality bar. Open it in the same appearance and viewport as your change and compare. [DESIGN.md](../../../../DESIGN.md) holds the token and component rules; this file explains the character those rules produce.
+The deployed homepage at <https://mystudio.vercel.app/> is the quality bar. Open it in the same appearance and viewport as your change and compare. [DESIGN.md](../../../../DESIGN.md) holds the token and component rules; this file explains the character those rules produce.
 
 ## The character
 
@@ -33,7 +33,7 @@ See [theming](theming.md) for scopes, tokens and appearance controls.
 - Replacing a styled composition with new bare markup plus an ad-hoc stylesheet. Result: "basic and ugly" sections next to a polished page.
 - A second hex palette in a component stylesheet instead of the theme functions. Result: previews ignore the visitor's theme.
 - "Previews" that are only a heading and a few text lines, or color panels with a label. Every preview needs navigation, representative content and media.
-- Native `<button>`, `<input>`, `<details>` controls. Reuse the matching `@mydevstudio/ui` control such as `Button`, `Input`, `Toggle`, `RevealCard` or `Accordion`.
+- Native `<button>`, `<input>`, `<details>` controls. Reuse the matching `@mystudio/ui` control such as `Button`, `Input`, `Toggle`, `RevealCard` or `Accordion`.
 - Removing existing sections or features without saying so.
 
 ## Evidence

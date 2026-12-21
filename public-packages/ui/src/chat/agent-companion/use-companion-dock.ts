@@ -22,7 +22,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 /**
  * Position, docking side and size of the floating companion. Drag moves it, the resize
  * handle grows or shrinks it, and the result is saved per assistant for the next visit.
- * Ported from the live `@mydevstudio/ui` companion.
+ * Ported from the live `@mystudio/ui` companion.
  */
 export function useCompanionDock(
   agent: string,

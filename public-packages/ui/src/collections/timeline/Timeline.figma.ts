@@ -15,9 +15,9 @@ export default {
     <TimelineBody>A fictional milestone.</TimelineBody>
   </TimelineItem>
 </Timeline>`,
-  id: "mydevstudio-v2-timeline",
+  id: "mystudio-v2-timeline",
   imports: [
-    'import { Timeline } from "@mydevstudio/ui/timeline";',
-    'import { TimelineBody, TimelineHeader, TimelineItem } from "@mydevstudio/ui/timeline-item";',
+    'import { Timeline } from "@mystudio/ui/timeline";',
+    'import { TimelineBody, TimelineHeader, TimelineItem } from "@mystudio/ui/timeline-item";',
   ],
 };

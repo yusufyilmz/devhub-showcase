@@ -1,15 +1,15 @@
 {
   "agents": {
     "commands": {
-      "build:mydevportfolio": "Build the dedicated portfolio editor",
-      "build:studio": "Build MyDevStudio for production",
+      "build:devportfolio": "Build the dedicated portfolio editor",
+      "build:devstudio": "Build MyStudio for production",
       "check": "Check staged changes without writing",
       "check:agents": "Check AGENTS.md without writing",
       "check:health": "Run maintenance checks and save the report",
       "check:quick": "Check lint, complexity and package exports",
       "dev:both": "Start Studio and MyDevPortfolio together",
-      "dev:mydevportfolio": "Start MyDevPortfolio on port 3002",
-      "dev:studio": "Start MyDevStudio on port 3001",
+      "dev:devportfolio": "Start MyDevPortfolio on port 3002",
+      "dev:devstudio": "Start MyStudio on port 3001",
       "figma:diff": "For published Figma comparisons or syncs into code, use [Design Director](.agents/skills/design-director/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)",
       "generate:agents-md": "Regenerate this guide after changing its inputs",
       "generate:artifacts": "Regenerate package catalogs and this guide",
@@ -27,14 +27,14 @@
       "verify:full": "Run static and security checks, all typechecks and tests, builds and maintenance audits"
     }
   },
-  "catalogRenderer": "public-packages/devtools/mydevstudio/catalog/ui-registry.ts",
-  "checkConfigDirectory": "public-packages/devtools/mydevstudio/configs",
+  "catalogRenderer": "public-packages/devtools/mystudio/catalog/ui-registry.ts",
+  "checkConfigDirectory": "public-packages/devtools/mystudio/configs",
   "checks": { "secrets": "check:secrets:worktree" },
   "exports": {
     "@internal/lib": ["./src/index.ts", "./src/services/"]
   },
   "figma": {
-    "fileUrl": "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio",
+    "fileUrl": "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio",
     "pages": ["1174:1041", "1155:20897", "1155:20898", "1155:20899", "1155:20902", "2135:843"],
     "register": "public-packages/ui/docs/figma/ui-migration-register.csv"
   },
@@ -46,28 +46,28 @@
   },
   "health": {
     "accessibility": ["apps", "packages", "public-packages/ui"],
-    "buildDirectory": "apps/mydevstudio/.next",
-    "examples": [".env.example", "apps/mydevstudio/.env.example"],
+    "buildDirectory": "apps/devstudio/.next",
+    "examples": [".env.example", "apps/devstudio/.env.example"],
     "externalClasses": ["rdp-", "sb-"],
     "keptCss": [],
     "schemas": ["packages/config/src/env/index.ts", "packages/config/src/env/supabase-public.ts"],
     "sources": ["apps", "packages", "public-packages"]
   },
-  "hostManifest": "apps/mydevstudio/package.json",
+  "hostManifest": "apps/devstudio/package.json",
   "hostModules": {
     "authorableSections": "@internal/types/section/authorable",
     "cvRenderer": "@internal/assistant/cv",
     "portfolioThemes": "@internal/types/portfolio/themes",
     "publishedProfiles": "@internal/lib/services/published-profile",
-    "themeOptions": "@mydevstudio/ui/theme/appearance"
+    "themeOptions": "@mystudio/ui/theme/appearance"
   },
   "i18n": { "files": ["packages/config/src/i18n/messages.test.ts"], "project": "@internal/config" },
   "skills": {
     "optionalAliases": [".cursor/skills"],
     "requiredAliases": [".claude/skills", ".codex/skills"],
     "retiredPackages": {
-      "@shared/ui_old": "@mydevstudio/ui",
-      "@shared/ui-v2": "@mydevstudio/ui"
+      "@shared/ui_old": "@mystudio/ui",
+      "@shared/ui-v2": "@mystudio/ui"
     }
   },
   "staged": {
@@ -85,19 +85,18 @@
   },
   "storybook": {
     "directory": "apps/storybook-app",
-    "exclude": ["storybook-app.mdx"],
+    "exclude": ["storybook.mdx"],
     "prefixes": {
-      "apps/mydevstudio/src/features/": "apps/mydevstudio/src/",
-      "apps/mydevstudio/src/features/pageforge/": "packages/pageforge/src/",
-      "apps/mydevstudio/src/features/portfolios/public/": "packages/pageforge/src/portfolio/",
+      "apps/devstudio/src/features/": "apps/devstudio/src/",
+      "apps/devstudio/src/features/pageforge/": "packages/pageforge/src/",
+      "apps/devstudio/src/features/portfolios/public/": "packages/pageforge/src/portfolio/",
       "apps/storybook-app/src/stories/pageforge-guide.": "packages/pageforge/src/start-here.",
       "apps/storybook-app/src/stories/pageforge-mockups/": "packages/pageforge/src/trials/",
       "packages/pageforge/src/editor/": "packages/pageforge/src/"
     },
     "roots": {
       "assistant": "Assistant",
-      "my-fitness-app": "Fitness",
-      "mydevstudio": "App",
+      "devstudio": "App",
       "pageforge": "PageForge",
       "storybook-app": "Storybook",
       "trello": "Trello",
@@ -129,8 +128,8 @@
       "utils/initials.ts": "packages/types/src/portfolio/branding.ts",
       "utils/safe-link.ts": "packages/utils/src/helpers/safe-link.ts"
     },
-    "imports": { "@mydevstudio/ui/theme/appearance": "./appearance" }
+    "imports": { "@mystudio/ui/theme/appearance": "./appearance" }
   },
-  "uiPackage": "@mydevstudio/ui",
+  "uiPackage": "@mystudio/ui",
   "uiSource": "public-packages/ui/src"
 }

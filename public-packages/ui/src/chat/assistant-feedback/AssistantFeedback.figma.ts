@@ -12,7 +12,7 @@ export default {
   example: figma.code`<AssistantFeedback${figma.helpers.react.renderProp("heading", instance.getString("Heading"))}>
   ${renderLayers(slotLayers(instance, "Feedback entries"))}
 </AssistantFeedback>`,
-  id: "mydevstudio-v2-assistant-feedback",
-  imports: ['import { AssistantFeedback } from "@mydevstudio/ui/assistant-feedback";'],
+  id: "mystudio-v2-assistant-feedback",
+  imports: ['import { AssistantFeedback } from "@mystudio/ui/assistant-feedback";'],
   metadata: { nestable: true },
 };

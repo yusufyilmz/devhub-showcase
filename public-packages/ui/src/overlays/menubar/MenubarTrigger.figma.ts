@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<MenubarTrigger>File</MenubarTrigger>`,
-  id: "mydevstudio-v2-menubar-trigger",
-  imports: ['import { MenubarTrigger } from "@mydevstudio/ui/menubar";'],
+  id: "mystudio-v2-menubar-trigger",
+  imports: ['import { MenubarTrigger } from "@mystudio/ui/menubar";'],
   metadata: { nestable: true },
 };

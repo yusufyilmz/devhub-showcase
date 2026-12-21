@@ -20,8 +20,8 @@ export default {
     <SelectItem value="compact">Compact</SelectItem>
   </SelectContent>
 </Select>`,
-  id: "mydevstudio-v2-select",
+  id: "mystudio-v2-select",
   imports: [
-    'import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@mydevstudio/ui/select";',
+    'import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@mystudio/ui/select";',
   ],
 };

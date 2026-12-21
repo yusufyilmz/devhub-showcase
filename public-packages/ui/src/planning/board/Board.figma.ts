@@ -29,7 +29,7 @@ const header = instance.getBoolean("Show heading")
 
 export default {
   example: figma.code`<Board${header}>${columns?.length ? columns : figma.code`{columns.map(column => <BoardColumn key={column.id} {...column} />)}`}</Board>`,
-  id: "mydevstudio-v2-board",
-  imports: ['import { Board, BoardColumn } from "@mydevstudio/ui/board";'],
+  id: "mystudio-v2-board",
+  imports: ['import { Board, BoardColumn } from "@mystudio/ui/board";'],
   metadata: { nestable: true },
 };

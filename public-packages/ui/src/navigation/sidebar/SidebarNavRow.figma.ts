@@ -23,7 +23,7 @@ const endIcon = instance.getBoolean("Show end icon")
 
 export default {
   example: figma.code`<SidebarNavRow href="#"${icon?.type === "INSTANCE" && icon.hasCodeConnect() ? figma.code` icon={${icon.executeTemplate().example}}` : ""}${endIcon?.type === "INSTANCE" && endIcon.hasCodeConnect() ? figma.code` endIcon={${endIcon.executeTemplate().example}}` : ""}${renderProp("label", label)}${renderProp("active", state === "active")}${renderProp("collapsed", state === "collapsed")}${renderProp("showChevron", state === "open")} />`,
-  id: "mydevstudio-v2-sidebar-nav-row",
-  imports: ['import { SidebarNavRow } from "@mydevstudio/ui/sidebar";'],
+  id: "mystudio-v2-sidebar-nav-row",
+  imports: ['import { SidebarNavRow } from "@mystudio/ui/sidebar";'],
   metadata: { nestable: true },
 };

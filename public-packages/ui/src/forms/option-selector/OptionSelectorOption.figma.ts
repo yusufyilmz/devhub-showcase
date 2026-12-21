@@ -12,6 +12,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<OptionSelectorOption${renderProp("label", label)} name="colour"${renderProp("value", label.toLowerCase())}${renderProp("defaultChecked", state === "selected" ? true : undefined)}${renderProp("disabled", state === "unavailable" ? true : undefined)}${renderProp("swatch", style === "swatch" ? "#ea6852" : undefined)} />`,
-  id: "mydevstudio-v2-product-option",
-  imports: ['import { OptionSelectorOption } from "@mydevstudio/ui/option-selector";'],
+  id: "mystudio-v2-product-option",
+  imports: ['import { OptionSelectorOption } from "@mystudio/ui/option-selector";'],
 };

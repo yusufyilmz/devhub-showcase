@@ -28,11 +28,11 @@ export async function allowPortfolioChat(profileId: string, address: string) {
     (await redis.eval(
       script,
       [
-        `mydevstudio:chat:${profileId}:${visitor}`,
-        `mydevstudio:chat:hourly:${visitor}`,
-        `mydevstudio:chat:daily:${visitor}`,
-        `mydevstudio:chat:${profileId}`,
-        "mydevstudio:chat:global",
+        `mystudio:chat:${profileId}:${visitor}`,
+        `mystudio:chat:hourly:${visitor}`,
+        `mystudio:chat:daily:${visitor}`,
+        `mystudio:chat:${profileId}`,
+        "mystudio:chat:global",
       ],
       [],
     )) === 1

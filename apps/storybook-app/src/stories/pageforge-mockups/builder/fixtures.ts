@@ -16,7 +16,7 @@ import type {
   PageForgeSectionDraft,
   PageForgeSectionLayout,
 } from "@internal/types/page";
-import type { AppearanceValues } from "@mydevstudio/ui/theme/appearance";
+import type { AppearanceValues } from "@mystudio/ui/theme/appearance";
 
 // Files and crop positions belong to this local playground, outside the saved site schema.
 export type Photo = {

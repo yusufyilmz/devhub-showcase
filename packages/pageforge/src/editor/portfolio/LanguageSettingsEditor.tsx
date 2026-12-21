@@ -1,6 +1,6 @@
 "use client";
 import { languages } from "@internal/types";
-import { LanguageSettingsEditor as LanguageControls } from "@mydevstudio/ui/portfolio/controls";
+import { LanguageSettingsEditor as LanguageControls } from "@mystudio/ui/portfolio/controls";
 
 import type { PortfolioEditorProps } from "./types";
 export function LanguageSettingsEditor({ profile, onChange }: PortfolioEditorProps) {

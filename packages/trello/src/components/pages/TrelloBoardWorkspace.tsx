@@ -2,15 +2,15 @@
 
 import { type DragEvent, type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
-import { Alert } from "@mydevstudio/ui/alert";
-import { Button } from "@mydevstudio/ui/button";
-import { Card } from "@mydevstudio/ui/card";
-import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
-import { Input } from "@mydevstudio/ui/input";
-import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { Textarea } from "@mydevstudio/ui/textarea";
-import { Typography } from "@mydevstudio/ui/typography";
+import { Alert } from "@mystudio/ui/alert";
+import { Button } from "@mystudio/ui/button";
+import { Card } from "@mystudio/ui/card";
+import { Dialog, DialogContent } from "@mystudio/ui/dialog";
+import { Input } from "@mystudio/ui/input";
+import { Label } from "@mystudio/ui/label";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { Textarea } from "@mystudio/ui/textarea";
+import { Typography } from "@mystudio/ui/typography";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { BoardCommand, BoardCommandResult, BoardCommentsResult } from "../../board-workspace";
@@ -234,7 +234,7 @@ export function TrelloBoardWorkspace({
   function drop(event: DragEvent, listId: string, beforeCardId?: string) {
     event.preventDefault();
     event.stopPropagation();
-    const cardId = event.dataTransfer.getData("application/x-mydevstudio-trello-card");
+    const cardId = event.dataTransfer.getData("application/x-mystudio-trello-card");
     if (!cards.some(({ id }) => id === cardId) || cardId === beforeCardId) return;
     return submit({ beforeCardId, cardId, listId, type: "moveCard" });
   }
@@ -289,7 +289,7 @@ export function TrelloBoardWorkspace({
                 onDragOver={(event) => {
                   if (
                     !pending &&
-                    event.dataTransfer.types.includes("application/x-mydevstudio-trello-card")
+                    event.dataTransfer.types.includes("application/x-mystudio-trello-card")
                   )
                     event.preventDefault();
                 }}

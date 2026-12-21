@@ -2,7 +2,7 @@
 
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgePageDraft as Page, PageForgeAsset } from "@internal/types/page";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
 
 import { sectionName } from "../../pages/editor";
 import { AssetField, Choice, StylePicker } from "../shared/DesignFields";

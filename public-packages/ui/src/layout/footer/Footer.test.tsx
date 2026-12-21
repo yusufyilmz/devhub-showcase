@@ -119,7 +119,7 @@ describe("Footer", () => {
           <FooterPlatform
             actionHref="/register"
             actionLabel="Siteni oluştur"
-            description="MyDevStudio ile kendi siteni oluştur."
+            description="MyStudio ile kendi siteni oluştur."
             homeHref="/tr"
           />
         }
@@ -133,7 +133,7 @@ describe("Footer", () => {
     expect(navigation.queryByRole("link", { name: owner.email })).toBeNull();
     expect(screen.getByText("Studio credit")).toBeTruthy();
     expect(screen.getByText("Özenle hazırlandı. Sürekli gelişiyor.")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "MyDevStudio" }).getAttribute("href")).toBe("/tr");
+    expect(screen.getByRole("link", { name: "MyStudio" }).getAttribute("href")).toBe("/tr");
     expect(screen.getByRole("link", { name: "Siteni oluştur" }).getAttribute("href")).toBe(
       "/register",
     );

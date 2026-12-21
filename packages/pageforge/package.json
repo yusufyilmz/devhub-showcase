@@ -45,7 +45,7 @@
     "@internal/config": "workspace:*",
     "@internal/runtime": "workspace:*",
     "@internal/types": "workspace:*",
-    "@mydevstudio/ui": "workspace:*",
+    "@mystudio/ui": "workspace:*",
     "lucide-react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
@@ -55,7 +55,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
-    "@mydevstudio/devtools": "workspace:*",
+    "@mystudio/devtools": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",

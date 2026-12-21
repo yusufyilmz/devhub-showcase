@@ -3,7 +3,7 @@ import { z } from "zod";
 import { type CalendarItem, taskDraftSchema } from "@internal/types";
 import type { calendarRangeSchema } from "@internal/types/calendar";
 import type { Database } from "@internal/types/supabase";
-import { requireConfirmedUser } from "@mydevstudio/services/auth";
+import { requireConfirmedUser } from "@mystudio/services/auth";
 
 import { createClient } from "../../db/clients/server";
 

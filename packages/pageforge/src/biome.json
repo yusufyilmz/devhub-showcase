@@ -11,6 +11,10 @@
               {
                 "group": ["@internal/pageforge", "@internal/pageforge/**"],
                 "message": "Use relative imports within @internal/pageforge instead of the package alias."
+              },
+              {
+                "group": ["devstudio", "devstudio/**", "devportfolio", "devportfolio/**"],
+                "message": "Apps are entry points. Never import from them; move shared code into a package."
               }
             ]
           }

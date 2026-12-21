@@ -4,10 +4,10 @@ import { useActionState, useRef, useState } from "react";
 
 import { format, getMessages, type Locale, type Messages } from "@internal/config/i18n";
 import type { PageForgeSettings } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { ArrowDown, ArrowUp, Columns2, FileText, PanelTop, X } from "@mydevstudio/ui/icons";
-import { SectionHeading } from "@mydevstudio/ui/section-heading";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { ArrowDown, ArrowUp, Columns2, FileText, PanelTop, X } from "@mystudio/ui/icons";
+import { SectionHeading } from "@mystudio/ui/section-heading";
+import { TextField } from "@mystudio/ui/text-field";
 
 import {
   createStartingLayout,

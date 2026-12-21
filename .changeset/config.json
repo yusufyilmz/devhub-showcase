@@ -5,7 +5,7 @@
   "commit": false,
   "fixed": [],
   "format": false,
-  "ignore": ["@internal/*", "mydevstudio", "storybook-app"],
+  "ignore": ["@internal/*", "devstudio", "devportfolio", "storybook-app"],
   "linked": [],
   "privatePackages": { "tag": false, "version": false },
   "updateInternalDependencies": "patch"

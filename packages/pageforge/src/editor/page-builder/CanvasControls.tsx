@@ -2,9 +2,9 @@
 
 import { useRef } from "react";
 
-import { Button } from "@mydevstudio/ui/button";
-import { EyeOff, Plus, Trash2 } from "@mydevstudio/ui/icons";
-import { columns as tracks } from "@mydevstudio/ui/sections/preview";
+import { Button } from "@mystudio/ui/button";
+import { EyeOff, Plus, Trash2 } from "@mystudio/ui/icons";
+import { columns as tracks } from "@mystudio/ui/sections/preview";
 
 import type { Side } from "../../sections/block-layout";
 

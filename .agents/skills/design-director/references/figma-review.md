@@ -1,4 +1,4 @@
-# MyDevStudio Figma review
+# MyStudio Figma review
 
 ## When to read
 

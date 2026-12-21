@@ -14,7 +14,7 @@ const footerSummary = compactMonth ? instance.getString("Footer summary") : unde
 
 export default {
   example: figma.code`<EventCalendar${renderProp("view", view)}${renderProp("layout", layout)}${compactMonth && !showAgenda ? figma.code` showAgenda={false}` : ""}${renderProp("footerSummary", footerSummary === "2 more items in the day view" ? undefined : footerSummary)} selectedDate={selectedDate} events={events} timezone={timezone} onNavigate={onNavigate} onViewChange={setView} onSelectDate={setSelectedDate} onOpenDay={onOpenDay} onOpenEvent={onOpenEvent} onAddEvent={onAddEvent} />`,
-  id: "mydevstudio-v2-event-calendar",
-  imports: ['import { EventCalendar } from "@mydevstudio/ui/event-calendar";'],
+  id: "mystudio-v2-event-calendar",
+  imports: ['import { EventCalendar } from "@mystudio/ui/event-calendar";'],
   metadata: { nestable: true },
 };

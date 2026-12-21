@@ -1,6 +1,6 @@
 import type { Preview } from "@storybook/react-vite";
 
-import { appearanceOptions } from "@mydevstudio/ui/theme/appearance";
+import { appearanceOptions } from "@mystudio/ui/theme/appearance";
 
 // Storybook coerces bare numbers and drops decimal strings with units from shared URLs.
 export const iconSizes = [12, 16, 20, 24, 32, 40, 48, 64];

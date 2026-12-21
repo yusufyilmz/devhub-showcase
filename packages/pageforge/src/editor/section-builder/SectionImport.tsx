@@ -4,9 +4,9 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeAsset, PageForgeSectionDraft } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { ArrowLeft, Plus } from "@mydevstudio/ui/icons";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { ArrowLeft, Plus } from "@mystudio/ui/icons";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { sectionReferences } from "../../sections/identity";
 import { importSection } from "../../sections/import-section";

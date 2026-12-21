@@ -16,7 +16,7 @@ const hoverEffect = instance.getEnum("Hover effect", {
 
 export default {
   example: figma.code`<Card${renderProp("hoverEffect", hoverEffect)} />`,
-  id: "mydevstudio-v2-card-hover-effect",
-  imports: ['import { Card } from "@mydevstudio/ui/card";'],
+  id: "mystudio-v2-card-hover-effect",
+  imports: ['import { Card } from "@mystudio/ui/card";'],
   metadata: { nestable: true },
 };

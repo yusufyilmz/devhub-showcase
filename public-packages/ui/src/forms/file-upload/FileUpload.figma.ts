@@ -18,6 +18,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<FileUpload${renderProp("label", label)} name="cv"${renderProp("filename", state === "selected" ? filename : undefined)}${renderProp("disabled", state === "disabled" ? true : undefined)}${state === "invalid" ? renderProp("error", helpOrError) : renderProp("helperText", helpOrError)} />`,
-  id: "mydevstudio-v2-file-upload",
-  imports: ['import { FileUpload } from "@mydevstudio/ui/file-upload";'],
+  id: "mystudio-v2-file-upload",
+  imports: ['import { FileUpload } from "@mystudio/ui/file-upload";'],
 };

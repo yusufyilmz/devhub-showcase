@@ -1,6 +1,6 @@
 import { getMessages } from "@internal/config/i18n";
 import { getPortfolioCopy, type PortfolioProfile } from "@internal/types";
-import { FooterPlatform } from "@mydevstudio/ui/footer";
+import { FooterPlatform } from "@mystudio/ui/footer";
 
 import { PortfolioThemeToggle } from "./PortfolioThemeToggle";
 

@@ -18,7 +18,7 @@ Replace `https://your-app.example` and `YOUR_PROJECT_REF` with the actual deploy
 5. In your Supabase project's URL Configuration, set the production Site URL and allow these application callback URLs:
 
    ```text
-   https://mydevstudio.vercel.app/auth/callback
+   https://mystudio.vercel.app/auth/callback
    http://localhost:3001/auth/callback
    ```
 
@@ -28,17 +28,17 @@ Replace `https://your-app.example` and `YOUR_PROJECT_REF` with the actual deploy
 
 The provider consent screen is hosted by Google. Login-page text cannot configure its app name, logo or policy links. In [Google Auth Platform → Branding](https://console.cloud.google.com/auth/branding), select the Google Cloud project whose OAuth client is configured in Supabase and enter:
 
-| Field                 | MyDevStudio value                                                  |
+| Field                 | MyStudio value                                                     |
 | --------------------- | ------------------------------------------------------------------ |
-| App name              | `MyDevStudio`                                                      |
-| Application home page | `https://mydevstudio.vercel.app/`                                  |
-| Privacy policy        | `https://mydevstudio.vercel.app/auth/privacy`                      |
-| Terms of service      | `https://mydevstudio.vercel.app/auth/terms`                        |
+| App name              | `MyStudio`                                                         |
+| Application home page | `https://mystudio.vercel.app/`                                     |
+| Privacy policy        | `https://mystudio.vercel.app/auth/privacy`                         |
+| Terms of service      | `https://mystudio.vercel.app/auth/terms`                           |
 | User support email    | The maintainer's monitored support email shown on the policy pages |
 
 Use the actual canonical deployment domain if it differs. Deploy the pages through the normal reviewed process before registering these links. Confirm they load while signed out. The homepage footer and login page link to the same public policies. The policy pages describe the platform's practices; they are separate from legal sections users add to their own PageForge sites.
 
-Configure the corresponding authorized domains and follow Google's branding verification requirements for the app's audience and publishing status. Use MyDevStudio's own branding and policies. If an unrelated name appears, check the selected Google Cloud project and the OAuth client registered with Supabase.
+Configure the corresponding authorized domains and follow Google's branding verification requirements for the app's audience and publishing status. Use MyStudio's own branding and policies. If an unrelated name appears, check the selected Google Cloud project and the OAuth client registered with Supabase.
 
 Basic login requests identity only. Google provides name, profile picture and email for account identification. Additional Google profile import and Calendar/Tasks connections retain their separate permission steps. No page-creation or import flow is changed by the policy links. Previously authorized users may not see Google's consent screen again; the app retains the account picker and does not force repeated consent. To verify first consent, use a disposable Google account or revoke only that test account's connection at [Google Account connections](https://myaccount.google.com/connections), then sign in again.
 
@@ -58,11 +58,11 @@ References: [Supabase Google OAuth](https://supabase.com/docs/guides/auth/social
 
 ## Local testing without Google OAuth
 
-The MyDevStudio login page can show **Continue as local test user** when the app is running in development against **local Supabase**. This signs in through Supabase's normal email/password flow and still runs the standard confirmed-user workspace provisioning and ownership checks. It does not forge a session or make any existing portfolio accessible.
+The MyStudio login page can show **Continue as local test user** when the app is running in development against **local Supabase**. This signs in through Supabase's normal email/password flow and still runs the standard confirmed-user workspace provisioning and ownership checks. It does not forge a session or make any existing portfolio accessible.
 
-1. Start the full local stack with `pnpm supabase:start:full` and run the local database migrations required by MyDevStudio. If the stack is already running with the default services, stop it first with `pnpm supabase:stop`.
+1. Start the full local stack with `pnpm supabase:start:full` and run the local database migrations required by MyStudio. If the stack is already running with the default services, stop it first with `pnpm supabase:stop`.
 2. In the local Supabase Studio Auth users screen (usually `http://127.0.0.1:54323`), create a **confirmed**, disposable test user with an email address and password.
-3. Run `pnpm dev:setup --supabase` from the repository root to create `apps/mydevstudio/.env.development.local` with the local public key. Existing files are preserved; edit them manually when necessary. Set:
+3. Run `pnpm dev:setup --supabase` from the repository root to create `apps/devstudio/.env.development.local` with the local public key. Existing files are preserved; edit them manually when necessary. Set:
 
    ```dotenv
    NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
@@ -72,7 +72,7 @@ The MyDevStudio login page can show **Continue as local test user** when the app
    LOCAL_TEST_PASSWORD=<test user's password>
    ```
 
-4. Restart with `pnpm dev:studio` to bind to `127.0.0.1`, navigate to `http://localhost:3001/login`, and select **Continue as local test user**. It opens the normal studio with a disposable local user's workspace.
+4. Restart with `pnpm dev:devstudio` to bind to `127.0.0.1`, navigate to `http://localhost:3001/login`, and select **Continue as local test user**. It opens the normal studio with a disposable local user's workspace.
 5. Sign out normally when finished. Disable the shortcut by changing `LOCAL_TEST_LOGIN=false` or stopping the local Supabase stack.
 
 Never expose or forward the development port when the shortcut is enabled. The origin check protects browser requests. The loopback listener restricts network access. The shortcut is unavailable in production/test builds, when Supabase points to a hosted or non-loopback URL, or when the request is not from an exact same-origin loopback HTTP origin. It has no service-role dependency. Never add these credentials to Vercel, commit them, or copy a real user's credentials into this local-only setup. If you want to test the full real OAuth flow, continue using **Continue with Google**.

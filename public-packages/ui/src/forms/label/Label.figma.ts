@@ -11,6 +11,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<Label${renderProp("required", required)}>{${JSON.stringify(label)}}</Label>`,
-  id: "mydevstudio-v2-label",
-  imports: ['import { Label } from "@mydevstudio/ui/label";'],
+  id: "mystudio-v2-label",
+  imports: ['import { Label } from "@mystudio/ui/label";'],
 };

@@ -2,7 +2,7 @@
 
 ## When to read
 
-Read this to see what MyDevStudio currently does, which capabilities need OpenAI, Redis, or Stripe, and which flows are still local or sandbox-only. Use the linked manual guides when you need click-by-click checks. Start with [the README](../README.md) for setup and [architecture](architecture.md) for implementation boundaries.
+Read this to see what MyStudio currently does, which capabilities need OpenAI, Redis, or Stripe, and which flows are still local or sandbox-only. Use the linked manual guides when you need click-by-click checks. Start with [the README](../README.md) for setup and [architecture](architecture.md) for implementation boundaries.
 
 This is the current product overview. It describes repository behavior, not a guarantee that every external service is configured in a deployed environment.
 
@@ -27,7 +27,7 @@ This is the current product overview. It describes repository behavior, not a gu
 
 ## Guided setup and Studio preferences
 
-The public [Privacy Policy](https://mydevstudio.vercel.app/auth/privacy) and [Terms of Service](https://mydevstudio.vercel.app/auth/terms) are linked from sign-in and the homepage footer. Google sign-in explains the basic identity fields it receives; additional profile import remains a separate optional step. Google's own consent-screen branding requires [Google Cloud configuration](dev-studio/google-login.md#consent-screen-branding-and-policy-links). See the [policy testing guide](testing/manual-testing.md#auth-policies).
+The public [Privacy Policy](https://mystudio.vercel.app/auth/privacy) and [Terms of Service](https://mystudio.vercel.app/auth/terms) are linked from sign-in and the homepage footer. Google sign-in explains the basic identity fields it receives; additional profile import remains a separate optional step. Google's own consent-screen branding requires [Google Cloud configuration](dev-studio/google-login.md#consent-screen-branding-and-policy-links). See the [policy testing guide](testing/manual-testing.md#auth-policies).
 
 New owners and existing owners using **Start from scratch** enter the same setup modal. Choose a work type, which sets the starting layout, and optionally import a CV. Add or revise details on separate section screens, review the Website and CV previews, and save a private draft. See [guided setup](testing/manual-testing.md#onboarding).
 
@@ -149,13 +149,13 @@ See [AI foundation](/docs/dev-studio/portfolio-ai-foundation.md) for projections
 
 The platform homepage (`/` and `/tr`) has separate branding, metadata and theme storage and follows the V12 order: Aurora hero, five miniature website examples, assistant composer, six Studio feature cards, live theme preview, section explorer, FAQ and closing call to action. Its signed-in action resolves the user's editor without creating a workspace during the homepage read.
 
-With PageForge enabled (`PAGEFORGE_BUILDER`), **Create a page** opens `/studio/sites/new`; signed-out visitors sign in and return there. The restaurant, shop and services previews open their matching starter in `/studio/sites/templates`, the blog preview opens the template list, and the portfolio preview opens `/portfolios/examples/maya-chen`. Without PageForge the homepage keeps only the portfolio entry points. The miniature sites use fictional artwork from `apps/mydevstudio/public/examples` and real portfolio themes, so they follow light and dark mode.
+With PageForge enabled (`PAGEFORGE_BUILDER`), **Create a page** opens `/studio/sites/new`; signed-out visitors sign in and return there. The restaurant, shop and services previews open their matching starter in `/studio/sites/templates`, the blog preview opens the template list, and the portfolio preview opens `/portfolios/examples/maya-chen`. Without PageForge the homepage keeps only the portfolio entry points. The miniature sites use fictional artwork from `apps/devstudio/public/examples` and real portfolio themes, so they follow light and dark mode.
 
 The theme preview (Portfolio/CV tabs, eight themes, accents) and the section explorer share one demo theme and accent; the explorer renders registered sections with their supported layouts. These are local demos and never save changes.
 
-Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/mydevstudio/src/features/platform/examples/data.ts` and assets in `apps/mydevstudio/public/examples`.
+Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/devstudio/src/features/platform/examples/data.ts` and assets in `apps/devstudio/public/examples`.
 
-Homepage routes and metadata live under `apps/mydevstudio/src/app`. Update the [English](../packages/config/src/i18n/messages/en/home.ts) and [Turkish](../packages/config/src/i18n/messages/tr/home.ts) homepage catalogs together when changing visible feature cards, calls to action, or FAQ copy.
+Homepage routes and metadata live under `apps/devstudio/src/app`. Update the [English](../packages/config/src/i18n/messages/en/home.ts) and [Turkish](../packages/config/src/i18n/messages/tr/home.ts) homepage catalogs together when changing visible feature cards, calls to action, or FAQ copy.
 
 ## Search and public branding
 

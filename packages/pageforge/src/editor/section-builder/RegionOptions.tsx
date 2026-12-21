@@ -4,8 +4,8 @@ import {
   type PageForgeSectionDraft,
   pageForgeSectionFieldsSchema,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { Choice } from "../shared/DesignFields";
 import { ActionFields, type Dispatch, MediaFields, SwitchField } from "./ContentControls";

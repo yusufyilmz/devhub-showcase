@@ -88,7 +88,7 @@ export function PageHeader({
               </MobileMenu>
             </div>
             <Brand
-              aria-label="MyDevStudio"
+              aria-label="MyStudio"
               className={studio ? "max-lg:[&>span]:hidden" : "max-[560px]:[&>span]:hidden"}
               href={home}
             />

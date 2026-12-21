@@ -22,7 +22,7 @@ const content = renderLayers(slotLayers(instance, "Content"));
 
 export default {
   example: figma.code`<Paper${renderProp("borderRadius", borderRadius)}${renderProp("enhancedSurface", surface === "enhanced" || undefined)}${renderProp("glass", surface === "glass" || undefined)}${renderProp("highlight", highlight === "true" || undefined)}${renderProp("showTitle", showTitle)}${renderProp("showAccent", showAccent)}${renderProp("title", title)}>${content}</Paper>`,
-  id: "mydevstudio-v2-paper",
-  imports: ['import { Paper } from "@mydevstudio/ui/paper";'],
+  id: "mystudio-v2-paper",
+  imports: ['import { Paper } from "@mystudio/ui/paper";'],
   metadata: { nestable: true },
 };

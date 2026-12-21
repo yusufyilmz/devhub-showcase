@@ -9,12 +9,12 @@ import type {
   PageForgeSectionNode,
 } from "@internal/types/page";
 import { pageForgeSectionBlocks, pageForgeSectionLimits } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { EditorTreeItem } from "@mydevstudio/ui/catalog-picker";
-import { LayoutGrid } from "@mydevstudio/ui/icons";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { Switch } from "@mydevstudio/ui/switch";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { EditorTreeItem } from "@mystudio/ui/catalog-picker";
+import { LayoutGrid } from "@mystudio/ui/icons";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { Switch } from "@mystudio/ui/switch";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { canNest, locate } from "../../sections/block-layout";
 import { VisualPicker } from "../shared/DesignFields";

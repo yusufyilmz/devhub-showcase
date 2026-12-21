@@ -10,7 +10,7 @@ const ratio = instance.getEnum("ratio", { "1:1": "1:1", "4:3": "4:3", "16:9": "1
 
 export default {
   example: figma.code`<AspectRatio${renderProp("ratio", ratio)} />`,
-  id: "mydevstudio-v2-aspect-ratio",
-  imports: ['import { AspectRatio } from "@mydevstudio/ui/aspect-ratio";'],
+  id: "mystudio-v2-aspect-ratio",
+  imports: ['import { AspectRatio } from "@mystudio/ui/aspect-ratio";'],
   metadata: { nestable: true },
 };

@@ -3,9 +3,9 @@ import styles from "./playground.module.css";
 import { useId, useRef, useState } from "react";
 
 import type { PageForgeSectionDraft, PageForgeSectionNode } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { ChevronRight, Trash2 } from "@mydevstudio/ui/icons";
-import { Input } from "@mydevstudio/ui/input";
+import { Button } from "@mystudio/ui/button";
+import { ChevronRight, Trash2 } from "@mystudio/ui/icons";
+import { Input } from "@mystudio/ui/input";
 
 import { blockFields, type CopyField, headingFields, regionFields } from "./copyFields";
 import { allocate } from "./fixtures";

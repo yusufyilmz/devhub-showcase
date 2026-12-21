@@ -11,7 +11,7 @@ const showAction = instance.getBoolean("Show action");
 
 export default {
   example: figma.code`<AgentNotice${renderProp("type", type)}${renderProp("title", instance.getString("Title"))}${renderProp("message", instance.getString("Message"))}${renderProp("actionLabel", instance.getString("Action"))}${renderProp("showAction", showAction)} onAction={openWorkspace} onDismiss={dismiss} />`,
-  id: "mydevstudio-v2-agent-notice",
-  imports: ['import { AgentNotice } from "@mydevstudio/ui/agent-notice";'],
+  id: "mystudio-v2-agent-notice",
+  imports: ['import { AgentNotice } from "@mystudio/ui/agent-notice";'],
   metadata: { nestable: true },
 };

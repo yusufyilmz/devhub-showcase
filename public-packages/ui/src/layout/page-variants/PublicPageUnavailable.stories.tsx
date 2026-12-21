@@ -8,7 +8,7 @@ const meta = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=676-19817",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=676-19817",
     },
     layout: "fullscreen",
     pageCanvas: true,
@@ -45,7 +45,7 @@ export const Turkish: Story = {
       eyebrow: "Sayfa kullanılamıyor",
       goHome: "Ana sayfaya git",
       message:
-        "Bu sayfa size aitse görünürlüğünü kontrol etmek için giriş yapın. MyDevStudio ana sayfasına da dönebilirsiniz.",
+        "Bu sayfa size aitse görünürlüğünü kontrol etmek için giriş yapın. MyStudio ana sayfasına da dönebilirsiniz.",
       signIn: "Sayfa sahibi girişi",
       title: "Bu sayfa şu anda kullanılamıyor.",
     },

@@ -1,7 +1,7 @@
 import type { CustomSection } from "./custom-sections";
 
 export type SectionTemplateFile = {
-  format: "mydevstudio.sections";
+  format: "mystudio.sections";
   version: 1;
   name: string;
   includesContent: boolean;

@@ -20,11 +20,11 @@ const meta = {
     })),
   },
   component: TemplateLivePreview,
-  id: "apps-mydevstudio-views-pageforge-template-live-preview",
+  id: "apps-mystudio-views-pageforge-template-live-preview",
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=679-6154",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=679-6154",
     },
     layout: "fullscreen",
     pageCanvas: true,

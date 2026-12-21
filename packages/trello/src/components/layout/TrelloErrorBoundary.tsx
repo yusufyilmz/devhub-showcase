@@ -10,13 +10,13 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@mydevstudio/ui/accordion";
-import { Alert } from "@mydevstudio/ui/alert";
-import { Button } from "@mydevstudio/ui/button";
-import { cn } from "@mydevstudio/ui/cn";
-import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
-import { Flex } from "@mydevstudio/ui/flex";
-import { Typography } from "@mydevstudio/ui/typography";
+} from "@mystudio/ui/accordion";
+import { Alert } from "@mystudio/ui/alert";
+import { Button } from "@mystudio/ui/button";
+import { cn } from "@mystudio/ui/cn";
+import { Dialog, DialogContent } from "@mystudio/ui/dialog";
+import { Flex } from "@mystudio/ui/flex";
+import { Typography } from "@mystudio/ui/typography";
 
 interface TrelloErrorBoundaryState {
   error?: Error;

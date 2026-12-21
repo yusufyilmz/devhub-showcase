@@ -1,4 +1,4 @@
 interface:
   display_name: "Design Director"
   short_description: "Design editable pages and audit Figma, tokens and React"
-  default_prompt: "Use $design-director to review this MyDevStudio or PageForge target against its approved reference. Give a visual decision, evidence and the smallest fix per issue. Leave Figma, source and tickets unchanged."
+  default_prompt: "Use $design-director to review this MyStudio or PageForge target against its approved reference. Give a visual decision, evidence and the smallest fix per issue. Leave Figma, source and tickets unchanged."

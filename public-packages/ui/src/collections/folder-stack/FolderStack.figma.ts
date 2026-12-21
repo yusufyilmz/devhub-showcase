@@ -12,6 +12,6 @@ const direction = instance.getEnum("direction", {
 
 export default {
   example: figma.code`<FolderStack direction=${JSON.stringify(direction)} label="Project folders" resetLabel="Reset order" entries={[{ id: "signs", title: "Sign designs", metadata: "May 2025", content: <p>Sign designs</p> }, { id: "reading", title: "Reading room plans", metadata: "June 2025", content: <p>Reading room plans</p> }]} />`,
-  id: "mydevstudio-v2-folder-stack",
-  imports: ['import { FolderStack } from "@mydevstudio/ui/folder-stack";'],
+  id: "mystudio-v2-folder-stack",
+  imports: ['import { FolderStack } from "@mystudio/ui/folder-stack";'],
 };

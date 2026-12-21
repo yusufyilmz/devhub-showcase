@@ -31,7 +31,7 @@ const options = toggleGroup
 
 export default {
   example: figma.code`<SegmentedControl${renderProp("presentation", presentation)}${renderProp("aria-label", toggleGroup ? "Alignment" : "Show")}${renderProp("defaultValue", selected)}${renderProp("disabled", disabled)} options={${options}} />`,
-  id: "mydevstudio-v2-toggle-group",
-  imports: ['import { SegmentedControl } from "@mydevstudio/ui/segmented-control";'],
+  id: "mystudio-v2-toggle-group",
+  imports: ['import { SegmentedControl } from "@mystudio/ui/segmented-control";'],
   metadata: { nestable: false },
 };

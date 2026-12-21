@@ -18,7 +18,7 @@ const trend = instance.getEnum("trend", {
 
 export default {
   example: figma.code`<MetricCard${renderProp("view", view)}${renderProp("trend", trend)}${renderProp("label", instance.getString("Label"))}${renderProp("value", instance.getString("Value"))} />`,
-  id: "mydevstudio-v2-metric-card",
-  imports: ['import { MetricCard } from "@mydevstudio/ui/metric-card";'],
+  id: "mystudio-v2-metric-card",
+  imports: ['import { MetricCard } from "@mystudio/ui/metric-card";'],
   metadata: { nestable: true },
 };

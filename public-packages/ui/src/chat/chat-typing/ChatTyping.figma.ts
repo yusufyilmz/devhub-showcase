@@ -11,7 +11,7 @@ const bubble = instance.getEnum("bubble", { false: false, true: true });
 
 export default {
   example: figma.code`<ChatTyping${renderProp("size", size)}${renderProp("bubble", bubble)} />`,
-  id: "mydevstudio-v2-chat-typing",
-  imports: ['import { ChatTyping } from "@mydevstudio/ui/chat-typing";'],
+  id: "mystudio-v2-chat-typing",
+  imports: ['import { ChatTyping } from "@mystudio/ui/chat-typing";'],
   metadata: { nestable: true },
 };
