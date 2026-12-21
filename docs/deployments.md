@@ -55,9 +55,9 @@ npm publishes packages individually. If a run stops after a partial release, rer
 
 ## Existing deployment target and configuration
 
-| Application | Vercel project | Root directory   | Public URL                               |
-| ----------- | -------------- | ---------------- | ---------------------------------------- |
-| Mystudio    | `mystudio`     | `apps/devstudio` | [Mystudio](https://mystudio.vercel.app/) |
+| Application | Vercel project | Root directory   | Public URL                                  |
+| ----------- | -------------- | ---------------- | ------------------------------------------- |
+| Mystudio    | `mystudio`     | `apps/devstudio` | [Mystudio](https://mydevstudio.vercel.app/) |
 
 The [Studio deployment job](../.github/workflows/ci.yml) passes `VERCEL_TOKEN`, `VERCEL_ORG_ID` and the Studio `VERCEL_PROJECT_ID` to the [reusable deployment workflow](../.github/workflows/deploy-app.yml). That workflow checks for newer relevant main changes before publishing. The app's [Vercel configuration](../apps/devstudio/vercel.json) disables native main deployments. Native PR previews use the ignored-build check to skip unaffected changes.
 

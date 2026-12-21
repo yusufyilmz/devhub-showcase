@@ -160,6 +160,20 @@ describe("AGENTS.md generation", () => {
     expect(read()).toContain("brand%20colors.md");
   });
 
+  it("leaves out workspace guides when the project turns them off", () => {
+    write("modules/a/view/package.json", '{"name":"@market/view"}');
+    write("modules/a/view/README.md", "# Storefront\n\n## When to read\n\nChange a theme.");
+    write("repo-cli.json", '{"agents":{"workspaceGuides":false}}');
+
+    const result = run("--dry-run");
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).not.toContain("Workspace guides");
+    expect(result.stdout).toContain("[guide](modules/a/view/README.md)");
+
+    write("repo-cli.json", '{"agents":{"workspaceGuides":"no"}}');
+    expect(run("--dry-run").status).toBe(2);
+  });
+
   it("keeps nested workspaces under their owner when a sibling has the same prefix", () => {
     write(
       "package.json",

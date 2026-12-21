@@ -49,7 +49,7 @@ No Figma nodes were created, renamed, moved, deleted, rebound, or otherwise edit
 
 ## Browser and external reference
 
-- The [live MyStudio homepage](https://mystudio.vercel.app/) was opened and visually inspected. It supplies the existing brand and composition reference, including its private-draft positioning and example directions. No signed-in creation journey was tested.
+- The [live MyStudio homepage](https://mydevstudio.vercel.app/) was opened and visually inspected. It supplies the existing brand and composition reference, including its private-draft positioning and example directions. No signed-in creation journey was tested.
 - The [Once UI reference](https://once-ui.com/dashboard/stack?surfaces=agency&name=my-studio) was inspected in a public browser session through Idea, Surfaces, Services, Brand and Launch. Useful observed patterns: visual intents, optional suggestion input, editable recommendations, optional services, and final composition summary. Brand generation itself required an account and was skipped; no account or payment action occurred.
 
 The shortened MyStudio flow, proposed template families, prioritization and acceptance cases are our recommendations. They are not claims about measured retention, conversion, implementation status, or user approval.

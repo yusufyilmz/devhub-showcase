@@ -11,7 +11,7 @@ PageForge builds sites, including portfolios. Studio is the signed-in workspace 
 ### Apps and Packages
 
 - `apps/`
-  - [`devportfolio/`](apps/devportfolio/package.json) ([guide](apps/devportfolio/README.md))
+  - [`devportfolio/`](apps/devportfolio/package.json) ([instructions](apps/devportfolio/AGENTS.md)) ([guide](apps/devportfolio/README.md))
   - [`devstudio/`](apps/devstudio/package.json) ([instructions](apps/devstudio/AGENTS.md)) ([guide](apps/devstudio/README.md))
   - [`storybook-app/`](apps/storybook-app/package.json) ([guide](apps/storybook-app/README.md))
 - `packages/` ([guide](packages/README.md))
@@ -128,12 +128,12 @@ Read [engineering conventions](docs/conventions.md) before changing code or pack
 
 ### Placement and Public Interfaces
 
-- Keep Next.js entry points and route-bound Server Actions in `apps/devstudio/src/app`. Pass fetched data, navigation and actions into screens. Group screens, server bindings and tests by domain under `src/features/<domain>`. Use `src/layout` for page shells and menus, `src/i18n` for locale helpers, `src/styles` for global CSS and fonts, and `src/lib` across app features. Cache server-confirmed display fields with `useUserStorageSync` from `@internal/runtime/user`.
+- Keep Next.js entry points and route-bound Server Actions in `apps/devstudio/src/app`. Pass fetched data, navigation and actions into screens. Group screens, server bindings and tests by domain under `src/features/<domain>`. Use `src/components` for page shells and menus, `src/i18n` for locale helpers, `src/styles` for global CSS and fonts, and `src/lib` across app features. Cache server-confirmed display fields with `useUserStorageSync` from `@internal/runtime/user`.
 - Keep packages independent of apps. Import declared subpaths with at most two segments after the package name, such as `@internal/lib/services/profile`. Avoid forwarding modules, sibling source imports and deep aliases. Move exports, dependencies and callers together.
 - `lib` owns domain services, repositories, private database clients in `src/db` and Studio quota policies. Use `@mystudio/services` subpaths for auth, billing, Redis cache, fixed-window rate limiting and notifications. Keep services in flat domain folders with export-only index files and colocated tests. Keep billing presentation in `@mystudio/ui/billing` and app-specific plans, storage and actions in Studio’s `src/features/billing`. Never import `@internal/*` or app code from `public-packages/`. Group tests by domain. Keep schemas and document models in `types` independently of config. Import `Database` and `Json` from `@internal/types/supabase`. Generic helpers belong in `utils`. Use `@internal/lib/services/calendar` with Studio calendar service bindings.
 - Keep shared hooks, contexts, stores and state providers together in `packages/runtime/src/<domain>`. Import them from `@internal/runtime/<domain>`. Keep portable visual components and their presentation contracts in `public-packages/ui/src`.
 - Use `@internal/*` for private libraries and tools. Keep public npm packages under `public-packages/` with the `@mystudio` scope. Import UI through the public subpaths of `@mystudio/ui` in `public-packages/ui`.
-- Keep `@mystudio/services`, `@mystudio/ui` and `@mystudio/devtools` free of workspace dependencies. Services and UI may list `@mystudio/devtools` as a dev dependency for their Vitest config. Hosts supply routes, translations, storage and data. Keep commands under `public-packages/devtools` and reusable presets in `public-packages/devtools/configs`. Keep host overrides and Figma snapshots in `tools/configs`. Each standalone check has a Commander entry in `checks/check-<name>.ts`. Configure command groups in `turbo.json` and project settings in `repo-cli.json`. See [package integration](docs/reference/shared-packages.md) and [CLI tools](public-packages/devtools/README.md).
+- Keep `@mystudio/services`, `@mystudio/ui` and `@mystudio/devtools` free of workspace dependencies. Services and UI may list `@mystudio/devtools` as a dev dependency for their Vitest config. Hosts supply routes, translations, storage and data. Keep commands under `public-packages/devtools` and reusable presets in `public-packages/devtools/{biome,tsconfig,tsdown,vitest}`. Keep host overrides and Figma snapshots in `public-packages/devtools/mystudio/configs`. Each standalone check has a Commander entry in `checks/check-<name>.ts`. Configure command groups in `turbo.json` and project settings in `repo-cli.json`. See [package integration](docs/reference/shared-packages.md) and [CLI tools](public-packages/devtools/README.md).
 - Consult the owning catalog before changing exports. Edit package guidance in `catalog.guide.md`, the manifest and source exports as needed. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
 
 ### MyStudio Page Domains
@@ -151,14 +151,14 @@ Keep App and Workspace within Studio. Use one root `PageShell` for providers and
 ### Shared UI and PageForge
 
 - Search the [component catalog](public-packages/ui/CATALOG.md#component-index) and confirm [public exports](public-packages/ui/package.json). Use subpaths such as `@mystudio/ui/button` and `@mystudio/ui/card`. Read the [variant guide](DESIGN.md#card) for cards. Preserve legacy consumers until their screens migrate.
-- Extend existing styled compositions with [semantic tokens](public-packages/ui/src/styles/tokens/index.css). Compare light, dark and one alternate theme with the [live site](https://mystudio.vercel.app/). Use `gap-x-(--spacing-lg)` because `gap-x-lg` and `gap-y-sm` are absent from `spacing-utilities.css`. Storybook's `next/image` stand-in needs `absolute inset-0 size-full` for `fill`. Use generic glyphs with brand names in Lucide 1.x.
+- Extend existing styled compositions with [semantic tokens](public-packages/ui/src/styles/tokens/index.css). Compare light, dark and one alternate theme with the [live site](https://mydevstudio.vercel.app/). Use `gap-x-(--spacing-lg)` because `gap-x-lg` and `gap-y-sm` are absent from `spacing-utilities.css`. Storybook's `next/image` stand-in needs `absolute inset-0 size-full` for `fill`. Use generic glyphs with brand names in Lucide 1.x.
 - Put reusable sections, chat presentation and portable controls in UI. Keep homepage sections, preview data and styles in `apps/devstudio/src/features/platform/home`. Assistant workflows and PDF rendering belong in `assistant`. Keep routes, credentials and data access with their owners.
 - Build shared primitives in [UI sections](public-packages/ui/src/sections). Keep PageForge components in [the editor](packages/pageforge/src/editor). Align the [schema](packages/types/src/page/pageforge/schema.ts), SQL `site_sections_document_check`, `save_site_page` variant checks and [renderer](packages/pageforge/src/editor/preview/PageComposition.tsx). Starters use `starter-kit.ts` from `packages/pageforge/src/templates/block-templates.ts`.
 - Check `isPlaceholderUsername()` before linking public profiles with a default `cv-<uuid>` username. Match homepage and README claims to the [feature inventory](docs/features.md), including setup requirements. Keep both `packages/config/src/i18n/messages/{en,tr}/home.ts` FAQs aligned with visible feature cards.
 
 ### Environment and Database
 
-Studio binds `@internal/config/env` in `apps/devstudio/src/lib/env.ts`. Update the owning schema and environment example together. Studio uses `packages/config/src/env/index.ts`. Expose public keys through `experimental__runtimeEnv` and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
+Studio binds `@internal/config/env` in `apps/devstudio/src/env/index.ts`. Update the owning schema and environment example together. Studio uses `packages/config/src/env/index.ts`. Expose public keys through `experimental__runtimeEnv` and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
 
 Each app owns Supabase configuration and migrations in its `supabase/` directory. Add migrations under `supabase/migrations` and run the [app-specific local helpers](README.md#local-database-commands) from the root.
 
@@ -218,22 +218,6 @@ Use the [workflow index](docs/README.md#current-studio-workflows) to locate a ma
 - [Shared packages in MyStudio](docs/reference/shared-packages.md) — Use this guide to connect packages to a MyStudio app.
 - [Testing and verification](docs/testing.md) — Use this guide to choose a check, run one suite or interpret CI.
 - [Manual testing](docs/testing/manual-testing.md) — For a feature review, read the shared prerequisites and its checklist below.
-
-### Workspace guides
-
-- [Shared configuration](packages/config/README.md) — Find validated environment settings, English and Turkish messages, app URLs, site details, companion copy and portfolio templates.
-- [PageForge](packages/pageforge/README.md) — Find which builder owns an edit, trace a draft save or compare a site preview with its published page. [Browse docs](packages/pageforge/docs)
-  - [Portfolio presentation](packages/pageforge/docs/portfolio-presentation.md)
-  - [Section Builder inventory and migration evidence](packages/pageforge/docs/section-builder-inventory.md)
-  - [PageForge section composition contract](packages/pageforge/docs/section-contract.md)
-  - [Section support and removed implementations](packages/pageforge/docs/section-support.md)
-  - [PageForge section backgrounds and cards](packages/pageforge/docs/section-surfaces.md)
-- [Trello boards](packages/trello/README.md) — Connect Trello to Studio, change board actions or troubleshoot access to cards, lists and comments.
-- [Shared contracts](packages/types/README.md) — Find a shared type, validate a saved document or check compatibility with older data.
-- [Shared UI](public-packages/ui/README.md) — Find a reusable React component, load its styles or check how it works across themes. [Browse docs](public-packages/ui/docs)
-  - [@mystudio/ui](public-packages/ui/docs/npm.md)
-  - [UI Storybook and Code Connect QA](public-packages/ui/docs/storybook.md)
-  - [Styling and themes](public-packages/ui/docs/styling.md)
 
 <!-- END:generated-agents -->
 

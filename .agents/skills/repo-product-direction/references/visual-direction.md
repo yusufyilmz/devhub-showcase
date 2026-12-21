@@ -1,6 +1,6 @@
 # Visual direction
 
-The deployed homepage at <https://mystudio.vercel.app/> is the quality bar. Open it in the same appearance and viewport as your change and compare. [DESIGN.md](../../../../DESIGN.md) holds the token and component rules; this file explains the character those rules produce.
+The deployed homepage at <https://mydevstudio.vercel.app/> is the quality bar. Open it in the same appearance and viewport as your change and compare. [DESIGN.md](../../../../DESIGN.md) holds the token and component rules; this file explains the character those rules produce.
 
 ## The character
 

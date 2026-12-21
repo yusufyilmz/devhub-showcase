@@ -5,7 +5,7 @@ description: "Use when working from a Notion ticket or V12 mockup, or when addin
 
 # MyStudio product direction
 
-MyStudio is moving from a portfolio builder to a site platform. Every user-facing change must fit that product and match the finish of the deployed site at <https://mystudio.vercel.app/>.
+MyStudio is moving from a portfolio builder to a site platform. Every user-facing change must fit that product and match the finish of the deployed site at <https://mydevstudio.vercel.app/>.
 
 For design planning, visual review or Figma changes, use [Design Director](../design-director/SKILL.md) with [DESIGN.md](../../../DESIGN.md). For an inventory, [group screens and embedded views by journey](../design-director/references/design-direction.md#plan-by-user-task). For implementation, choose the [development workflow](../repo-development/SKILL.md#decision-map).
 

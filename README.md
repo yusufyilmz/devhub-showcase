@@ -2,7 +2,7 @@
 
 MyStudio is a turborepo application for building websites, portfolios and PDF CVs in one private workspace. Arrange pages and sections in **PageForge**, then review and publish from **Studio**. Saving your next edit leaves the live version untouched.
 
-[**Live app**](https://mystudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mystudio/) · [Products](#products-and-roadmap) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
+[**Live app**](https://mydevstudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mystudio/) · [Products](#products-and-roadmap) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
 
 [MyDevPortfolio](apps/devportfolio/README.md) is a separate portfolio and CV editor on port 3002. Run `pnpm dev:both` to use it alongside Studio on port 3001. Studio keeps the public URLs and original editor.
 
@@ -23,7 +23,7 @@ Fitness, assistant, calendar and board capabilities already have a place within 
 
 ## What it does
 
-Open [Maya Chen’s sample portfolio](https://mystudio.vercel.app/portfolios/examples/maya-chen) and choose **Download CV**. The cards on the website and the entries in the PDF come from the same fictional profile. Owners can include a project on the website, leave it off the CV and prepare a private version for a specific job. Publishing updates both visitor-facing outputs together.
+Open [Maya Chen’s sample portfolio](https://mydevstudio.vercel.app/portfolios/examples/maya-chen) and choose **Download CV**. The cards on the website and the entries in the PDF come from the same fictional profile. Owners can include a project on the website, leave it off the CV and prepare a private version for a specific job. Publishing updates both visitor-facing outputs together.
 
 ```mermaid
 flowchart TD

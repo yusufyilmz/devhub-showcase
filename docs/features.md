@@ -27,7 +27,7 @@ This is the current product overview. It describes repository behavior, not a gu
 
 ## Guided setup and Studio preferences
 
-The public [Privacy Policy](https://mystudio.vercel.app/auth/privacy) and [Terms of Service](https://mystudio.vercel.app/auth/terms) are linked from sign-in and the homepage footer. Google sign-in explains the basic identity fields it receives; additional profile import remains a separate optional step. Google's own consent-screen branding requires [Google Cloud configuration](dev-studio/google-login.md#consent-screen-branding-and-policy-links). See the [policy testing guide](testing/manual-testing.md#auth-policies).
+The public [Privacy Policy](https://mydevstudio.vercel.app/auth/privacy) and [Terms of Service](https://mydevstudio.vercel.app/auth/terms) are linked from sign-in and the homepage footer. Google sign-in explains the basic identity fields it receives; additional profile import remains a separate optional step. Google's own consent-screen branding requires [Google Cloud configuration](dev-studio/google-login.md#consent-screen-branding-and-policy-links). See the [policy testing guide](testing/manual-testing.md#auth-policies).
 
 New owners and existing owners using **Start from scratch** enter the same setup modal. Choose a work type, which sets the starting layout, and optionally import a CV. Add or revise details on separate section screens, review the Website and CV previews, and save a private draft. See [guided setup](testing/manual-testing.md#onboarding).
 

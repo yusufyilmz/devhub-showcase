@@ -283,6 +283,13 @@ function workspaces(root: string) {
   };
 }
 
+function showsWorkspaceGuides(root: string) {
+  const value: unknown =
+    JSON.parse(read(root, "repo-cli.json") ?? "{}").agents?.workspaceGuides ?? true;
+  if (typeof value !== "boolean") throw new Error("agents.workspaceGuides must be true or false");
+  return value;
+}
+
 export function discover(root: string, routes?: unknown) {
   const pkg = manifest(root, "package.json");
   const { packages, tree, guides } = workspaces(root);
@@ -297,7 +304,7 @@ export function discover(root: string, routes?: unknown) {
     sections: {
       ...repositoryConventions(root),
       agents: decisions(root, discoverMarkdown(root, ".agents/agents"), "Agent"),
-      docs: [docs(root), guides].filter(Boolean).join("\n\n"),
+      docs: [docs(root), showsWorkspaceGuides(root) && guides].filter(Boolean).join("\n\n"),
       install: `Install dependencies with ${code(install)}.`,
       overview: `${link(name, "package.json")}${overview ? ` — ${overview}` : ""}`,
       skills: decisions(

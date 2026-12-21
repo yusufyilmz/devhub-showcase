@@ -95,7 +95,7 @@ Run these commands at the project root. Add `--root <directory>` to target anoth
 
 The generator reads the root manifest, Node version files, lockfiles, pnpm or package.json workspaces, and the root README. It reads local skill and agent descriptions under `.agents/` and indexes Markdown under `docs/`. A nested README represents its directory. The generator never runs package scripts.
 
-To include a workspace README in **Topic Docs and When to Read**, add a `When to read` or `When to use` heading and describe the task in one short sentence. The generator links the workspace’s `docs/` directory and its top-level Markdown and MDX guides. If the directory has a README, it links that index in place of individual guides. Deeper files stay out of the list. Run `pnpm generate:agents-md` after changing these headings or links.
+To include a workspace README in **Topic Docs and When to Read**, add a `When to read` or `When to use` heading and describe the task in one short sentence. The generator links the workspace’s `docs/` directory and its top-level Markdown and MDX guides. If the directory has a README, it links that index in place of individual guides. Deeper files stay out of the list. Set `agents.workspaceGuides` to `false` in `repo-cli.json` to leave these guides out. Run `pnpm generate:agents-md` after changing these headings or links.
 
 The [agent template](agents/templates/template.hbs) defines the ten sections for every project. It groups workspace manifests in a folder tree with links to each scoped instruction file and README. A `docs/conventions.md` file provides the conventions link. A commits or pull requests heading in that file also supplies the PR link.
 

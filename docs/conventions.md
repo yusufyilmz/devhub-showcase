@@ -9,7 +9,7 @@ Use this guide for placement, dependencies, imports, localization or validation.
 For Studio, choose the first matching owner:
 
 1. URL, metadata, handler or Server Action → `apps/devstudio/src/app`.
-2. Studio-only screens, server bindings and tests → `src/features/<domain>`. Code shared across Studio features → `src/layout`, `src/i18n` or `src/lib`.
+2. Studio-only screens, server bindings and tests → `src/features/<domain>`. Code shared across Studio features → `src/components`, `src/i18n` or `src/lib`.
 3. PageForge builder, renderer or document operation → [PageForge](#pageforge).
 4. Chat screens, guide workflows and proposal review → [Assistant](../packages/assistant/README.md#integration-boundaries).
 5. Generic presentation → `@mystudio/ui`. Reusable server operations → `@internal/lib`. Shared contracts → `@internal/types`.
@@ -87,7 +87,7 @@ Load initial page data directly in Server Components. Where practical, return th
 
 ### `src/features` — Studio features
 
-Colocate screens, app-specific server bindings, contracts, tests and stories for each domain. Pass loaded data, links and route-bound actions into screens. Use `src/layout` for page shells and menus shared by multiple features, `src/i18n` for locale helpers, `src/styles` for global CSS and `src/lib` for app-wide infrastructure.
+Colocate screens, app-specific server bindings, contracts, tests and stories for each domain. Pass loaded data, links and route-bound actions into screens. Use `src/components` for page shells and menus shared by multiple features, `src/i18n` for locale helpers, `src/styles` for global CSS and `src/lib` for app-wide infrastructure.
 
 ### PageForge
 
@@ -319,7 +319,7 @@ Keep database migrations in the owning app's `supabase/migrations` directory. Af
 
 ## Environment configuration
 
-Studio binds the shared T3/Zod schema in `apps/devstudio/src/lib/env.ts`. Import validated settings through the app’s configured paths.
+Studio binds the shared T3/Zod schema in `apps/devstudio/src/env/index.ts`. Import validated settings through the app’s configured paths.
 
 Update the owning schema and its environment example together. Studio uses `packages/config/src/env/index.ts`. Public settings also need explicit `process.env.NEXT_PUBLIC_*` entries in `experimental__runtimeEnv` so Next.js can bundle them. Only intentionally public values belong in `client`; credentials stay in `server`.
 

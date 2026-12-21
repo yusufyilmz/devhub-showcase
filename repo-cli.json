@@ -25,7 +25,8 @@
       "verify": "Run static and security checks, then affected typechecks and tests",
       "verify:affected": "Run quick checks, affected types and tests",
       "verify:full": "Run static and security checks, all typechecks and tests, builds and maintenance audits"
-    }
+    },
+    "workspaceGuides": false
   },
   "catalogRenderer": "public-packages/devtools/mystudio/catalog/ui-registry.ts",
   "checkConfigDirectory": "public-packages/devtools/mystudio/configs",

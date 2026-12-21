@@ -18,11 +18,11 @@ Replace `https://your-app.example` and `YOUR_PROJECT_REF` with the actual deploy
 5. In your Supabase project's URL Configuration, set the production Site URL and allow these application callback URLs:
 
    ```text
-   https://mystudio.vercel.app/auth/callback
+   https://mydevstudio.vercel.app/auth/callback
    http://localhost:3001/auth/callback
    ```
 
-   Add exact callback URLs for any other domain you actually use, such as `https://devhub-showcase.vercel.app/auth/callback`. Both the Google application origin and Supabase redirect allow list must cover that domain. Avoid broad production wildcards.
+   Add exact callback URLs for any other domain you actually use, such as `https://mydevstudio.vercel.app/auth/callback`. Both the Google application origin and Supabase redirect allow list must cover that domain. Avoid broad production wildcards.
 
 ## Consent screen branding and policy links
 
@@ -31,9 +31,9 @@ The provider consent screen is hosted by Google. Login-page text cannot configur
 | Field                 | MyStudio value                                                     |
 | --------------------- | ------------------------------------------------------------------ |
 | App name              | `MyStudio`                                                         |
-| Application home page | `https://mystudio.vercel.app/`                                     |
-| Privacy policy        | `https://mystudio.vercel.app/auth/privacy`                         |
-| Terms of service      | `https://mystudio.vercel.app/auth/terms`                           |
+| Application home page | `https://mydevstudio.vercel.app/`                                  |
+| Privacy policy        | `https://mydevstudio.vercel.app/auth/privacy`                      |
+| Terms of service      | `https://mydevstudio.vercel.app/auth/terms`                        |
 | User support email    | The maintainer's monitored support email shown on the policy pages |
 
 Use the actual canonical deployment domain if it differs. Deploy the pages through the normal reviewed process before registering these links. Confirm they load while signed out. The homepage footer and login page link to the same public policies. The policy pages describe the platform's practices; they are separate from legal sections users add to their own PageForge sites.
