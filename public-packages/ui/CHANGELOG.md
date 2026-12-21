@@ -1,5 +1,11 @@
 # @mystudio/ui
 
+## 0.4.0
+
+### Minor Changes
+
+- c74c558: Restructure
+
 ## 0.3.0
 
 ### Minor Changes
