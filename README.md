@@ -31,7 +31,8 @@ mystudio/
 │   └── storybook-app/
 ├── packages/
 ├── public-packages/
-└── tools/
+├── docs/
+└── scripts/
 ```
 
 ## MyDevStudio
