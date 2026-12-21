@@ -1,5 +1,11 @@
 # @mystudio/devtools
 
+## 1.0.0
+
+### Major Changes
+
+- 42a217f: Initial package versions
+
 ## 0.3.0
 
 ### Minor Changes
