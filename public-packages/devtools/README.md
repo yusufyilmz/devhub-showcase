@@ -249,6 +249,7 @@ For a single app, the default host is the root `package.json` and `uiSource` def
 
 - `typegen` needs local Supabase, Biome and `supabase.typesFile`. It validates and formats the result before writing the file.
 - `sync-ui-models` copies the listed TypeScript sources and rewrites configured imports. Preview with `--dry-run`. `catalogs --ui` selects `uiPackage`.
+- `catalogs --ui` updates `CATALOG.md` when `uiPackage` is in the workspace. When it comes from npm, the command writes its component list to `UI-CATALOG.md` at the project root. In an existing file, put `<!-- BEGIN:component-catalog -->` and `<!-- END:component-catalog -->` around the list first. Text outside the markers is kept. Check it with `check-catalogs --ui`.
 - `check-ui-effects` reads `component-baseline.json`, `figma-snapshot.json` and `allowlist.json` from the `ui-effects/` folder under `checkConfigDirectory` (default `tools/configs`). For `--figma-script --design-library`, set the first ID in `figma.pages` to the client's design library page.
 
 Set `health.externalClasses` to class prefixes that other libraries add at runtime, such as `["rdp-"]`. The unused CSS check skips them. List unused names you want to keep in `health.keptCss`, such as `[".site-header", "--clr-*"]`. A trailing `*` keeps every name with that start.
@@ -257,7 +258,7 @@ Use `checks` to map command names to nested scripts. For example, `{"checks":{"s
 
 ## Checks and verification
 
-The package `@mystudio/devtools` provides the `devtools` executable. Run `pnpm exec devtools --help` to list its commands. The host can register shortcuts such as `pnpm check:boundaries` in its own manifest. Run `pnpm checks --help` to see the host's shortcuts.
+The package `@mystudio/devtools` provides the `devtools` executable. Run `pnpm exec devtools --help` to list its commands. Use `pnpm exec devtools help <command>` for the options of one command. The host can register shortcuts such as `pnpm check:boundaries` in its own manifest. Run `pnpm checks --help` to see the host's shortcuts.
 
 ```sh
 pnpm exec devtools check-boundaries
@@ -292,7 +293,7 @@ Append `--list` to any of these commands to preview its tasks. `pnpm check:healt
 
 ### Add or remove a check
 
-1. Add a flag to an existing category or create `checks/check-<name>.ts` with Commander. The [executable](cli.ts) discovers `check-<name>.ts` files automatically. Keep tests beside the command. Put reusable defaults in [checks/configs/](checks/configs/) and resolve them with `configFile()` from [shared/configs.ts](shared/configs.ts), as the [imports command](checks/check-imports.ts) does. Read project data from the host root.
+1. Add a flag to an existing category or create `checks/check-<name>.ts` with Commander. The [executable](cli.ts) discovers `check-<name>.ts` files automatically. Add its one-line summary to [help.ts](shared/help.ts). Keep tests beside the command. Put reusable defaults in [checks/configs/](checks/configs/) and resolve them with `configFile()` from [shared/configs.ts](shared/configs.ts), as the [imports command](checks/check-imports.ts) does. Read project data from the host root.
 2. Add a script such as `"check:unused:files": "devtools check-unused --files"` in the host [package.json](../../package.json). The [dispatcher](checks/cli.ts) discovers these commands. Keep root scripts for options or variants that should appear as distinct tasks.
 3. Register `//#check:<name>` under `tasks` in [turbo.json](../../turbo.json). Set `cache` to `false` for live checks. Add the task ID to the appropriate `dependsOn` list. Remove it from that list to stop running it in the group. For both verification modes, add parallel checks to `//#verify:checks` so they finish before TypeScript.
 4. Preview the group and run the standalone command. A health check can use [runHealthCheck](health/result.ts) to return details. One parent writes the report. Never include raw logs or secrets.

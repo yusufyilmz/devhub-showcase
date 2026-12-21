@@ -260,13 +260,16 @@ function checkUi(t, dir, entries, pkg, workspace) {
   for (const file of entries) {
     t.assert.match(
       file,
-      /^package\/(?:dist\/.*\.(?:js|d\.ts|css)|docs\/styling\.md|LICENSE|README\.md|package\.json)$/,
+      /^package\/(?:dist\/.*\.(?:js|d\.ts|css)|docs\/styling\.md|CATALOG\.md|LICENSE|README\.md|package\.json)$/,
     );
     t.assert.doesNotMatch(
       file,
       /\/(?:assets\/|story-|testing\.ts$)|\.(?:test|stories|examples|figma)\./,
     );
   }
+  const catalog = run(dir, "tar", "-xOzf", "package.tgz", "package/CATALOG.md");
+  t.assert.match(catalog, /<!-- BEGIN:component-catalog -->[\s\S]+<!-- END:component-catalog -->/);
+  t.assert.match(pkg.storybook.url, /^https:/);
   const peers = ["next", "react", "react-dom", "@types/react", "@types/react-dom"];
   install(
     dir,

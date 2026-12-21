@@ -70,7 +70,6 @@
     "@tailwindcss/node": "catalog:",
     "@testing-library/jest-dom": "catalog:",
     "@types/node": "catalog:",
-    "esbuild": "catalog:",
     "tsdown": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

@@ -5,7 +5,18 @@ import { Command, CommanderError, Option } from "commander";
 import { projectPath } from "../shared/project.ts";
 import { repoRoot } from "../shared/repository.ts";
 import { readSettings, settings } from "../shared/settings.ts";
-import { type CatalogOptions, generateCatalogs, type RegistryRenderer } from "./catalogs.ts";
+import {
+  type CatalogOptions,
+  generateCatalogs,
+  isWorkspacePackage,
+  type RegistryRenderer,
+} from "./catalogs.ts";
+import { generateInstalledCatalog } from "./installed.ts";
+
+interface CliOptions extends CatalogOptions {
+  /** The UI package comes from node_modules instead of this workspace. */
+  installed?: string;
+}
 
 // Only the invoking project selects executable code. --root may be an untrusted snapshot.
 const renderConfiguredRegistry: RegistryRenderer = (template, registry, owner) => {
@@ -16,8 +27,9 @@ const renderConfiguredRegistry: RegistryRenderer = (template, registry, owner) =
   return renderer(template, registry, owner);
 };
 
-function regenerationCommand(options: CatalogOptions) {
+function regenerationCommand(options: CliOptions) {
   const command = ["pnpm generate:catalogs"];
+  if (options.installed) command.push("--ui");
   for (const option of ["package", "root"] as const) {
     const value = options[option];
     if (!value) continue;
@@ -27,7 +39,7 @@ function regenerationCommand(options: CatalogOptions) {
   return command.join(" ");
 }
 
-function parseArguments(args: string[], checkOnly: boolean, preset?: string): CatalogOptions {
+function parseArguments(args: string[], checkOnly: boolean, preset?: string): CliOptions {
   const program = new Command(checkOnly ? "check-catalogs" : "catalogs")
     .description(
       checkOnly
@@ -36,7 +48,11 @@ function parseArguments(args: string[], checkOnly: boolean, preset?: string): Ca
     )
     .option("--package <name>", "Select a package by exact name")
     .option("--root <directory>", "Select another workspace")
-    .addOption(new Option("--ui", "Select the configured UI package").conflicts("package"))
+    .addOption(
+      new Option("--ui", "Select the configured UI package, from the workspace or npm").conflicts(
+        "package",
+      ),
+    )
     .addHelpText("after", "Keep package guidance in catalog.guide.md.")
     .exitOverride();
   if (!checkOnly) program.option("--check", "Check for stale catalogs without writing files");
@@ -56,9 +72,14 @@ function parseArguments(args: string[], checkOnly: boolean, preset?: string): Ca
     throw new Error("Configure uiPackage in repo-cli.json or select --package <name>.");
   if (preset && selected !== undefined && selected !== preset)
     throw new Error(`This alias only supports ${preset}`);
+  const installed =
+    values.ui && selected && !isWorkspacePackage(values.root ?? repoRoot, selected)
+      ? selected
+      : undefined;
   return {
     check: checkOnly || values.check,
-    package: selected ?? preset,
+    installed,
+    package: installed ? undefined : (selected ?? preset),
     root: values.root,
   };
 }
@@ -71,7 +92,9 @@ export function runCatalogCli(
 ) {
   try {
     const options = parseArguments(args, checkOnly, preset);
-    const result = generateCatalogs({ ...options, renderRegistry });
+    const result = options.installed
+      ? generateInstalledCatalog(options.root ?? repoRoot, options.installed, options.check)
+      : generateCatalogs({ ...options, renderRegistry });
     if (options.check && result.stale.length) {
       process.stderr.write(
         `Catalogs out of date: ${result.stale.join(", ")}\nRegenerate with ${regenerationCommand(options)}\n`,

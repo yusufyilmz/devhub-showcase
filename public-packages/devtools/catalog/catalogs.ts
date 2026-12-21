@@ -81,7 +81,7 @@ function inside(root: string, candidate: string) {
   const relative = path.relative(root, candidate);
   return relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
 }
-function safePath(root: string, target: string) {
+export function safePath(root: string, target: string) {
   if (!inside(root, fs.realpathSync(path.dirname(target))))
     throw new Error(`Unsafe catalog path: ${target}`);
   try {
@@ -255,6 +255,13 @@ function isPlaceholder({ directory, manifest }: WorkspacePackage) {
     fs
       .readdirSync(directory)
       .every((file) => ["package.json", "node_modules", ".turbo", ".DS_Store"].includes(file))
+  );
+}
+
+export function isWorkspacePackage(directory: string, name: string) {
+  const root = fs.realpathSync(directory);
+  return discover(root, workspacePatterns(workspaceDocument(root))).some(
+    (pkg) => pkg.manifest.name === name,
   );
 }
 

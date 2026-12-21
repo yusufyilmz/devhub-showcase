@@ -4,17 +4,20 @@ import { join } from "node:path";
 
 import { Command } from "commander";
 
-import { entry, extension, forward } from "./shared/commands.ts";
+import { addHelpCommand, entry, extension, forward } from "./shared/commands.ts";
+import { checkDescriptions, configureProgramHelp } from "./shared/help.ts";
 
 export const program = new Command("devtools")
-  .description("Run project tools, standalone checks and Turbo groups")
+  .description("Project tools, code checks and Git workflows in one command.")
   .enablePositionalOptions();
+configureProgramHelp(program);
 
 function register(name: string, description: string, module = `${name}/cli`, cwd?: string) {
   forward(program, name, description, entry(module, cwd));
 }
 
 program.commandsGroup("Project tools");
+addHelpCommand(program);
 register("agents", "Generate the repository agent guide");
 register("catalogs", "Generate package catalogs", "catalog/cli");
 register("ci", "Create Playwright summaries and visual reports", "ci/cli", process.cwd());
@@ -45,13 +48,7 @@ forward(program, "figma-diff", "Alias for figma diff", (args) => figma(["diff", 
 program.commandsGroup("Turbo groups");
 const groups = new Map<string, [string, string]>([
   ["check-staged", ["check", "Check staged changes"]],
-  [
-    "check-verify",
-    [
-      "verify",
-      "Run checks and affected types and tests, or use --full for all workspaces and builds",
-    ],
-  ],
+  ["check-verify", ["verify", "Check, typecheck and test affected code (--full for all)"]],
   ["check-health", ["health", "Collect maintenance reports"]],
 ]);
 for (const [file, [name, description]] of groups) register(name, description, `checks/${file}`);
@@ -60,6 +57,7 @@ program.commandsGroup("Standalone checks");
 for (const file of readdirSync(join(import.meta.dirname, "checks"), { withFileTypes: true })) {
   if (!file.isFile() || !file.name.endsWith(`.${extension}`)) continue;
   const name = file.name.slice(0, -extension.length - 1);
-  if (/^check-[a-z0-9-]+$/.test(name) && !groups.has(name)) register(name, "", `checks/${name}`);
+  if (/^check-[a-z0-9-]+$/.test(name) && !groups.has(name))
+    register(name, checkDescriptions[name] ?? "", `checks/${name}`);
 }
 if (import.meta.main) program.parse();

@@ -33,6 +33,8 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | [Entry grid](http://localhost:6006/?path=/story/ui-collections-item-collections--entry-grid) | Resize the grid. Check that card media, metadata and actions stay inside each card. | Not run |
 | [Section backgrounds](http://localhost:6006/?path=/story/ui-sections-section-background--presets) | Compare all six presets. Decoration stays behind content and does not intercept clicks. | Not run |
 
+Keep component rows inside the `component-catalog` markers. `devtools catalogs --ui` copies that block into apps that install this package from npm.
+
 ### Entry template
 
 ```markdown
@@ -42,6 +44,8 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | --- | --- | --- | --- | --- | --- |
 | Component name | When to use this component. | `@mystudio/ui/name` | [Entry](src/category/name/index.ts) | [Default](storybook-url) | Pending |
 ```
+
+<!-- BEGIN:component-catalog -->
 
 ### Actions
 
@@ -386,3 +390,5 @@ Import [profile layouts and sections](src/portfolio/index.ts) from `@mystudio/ui
 | Eyebrow | Label a section with a short editorial introduction. | `@mystudio/ui/eyebrow` | [Entry](src/typography/eyebrow/index.ts) | [Default](http://localhost:6006/?path=/story/ui-typography-eyebrow--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=947-18473) |
 | PageHeading | Introduce a page with responsive copy, breadcrumbs and actions. | `@mystudio/ui/page-heading` | [Entry](src/typography/page-heading/index.ts) | [Default](http://localhost:6006/?path=/story/ui-typography-page-heading--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=729-8114) |
 | Typography | Select a text role independently of its HTML element. | `@mystudio/ui/typography` | [Entry](src/typography/typography/index.ts) | [Default](http://localhost:6006/?path=/story/ui-typography-typography--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=947-18430) |
+
+<!-- END:component-catalog -->

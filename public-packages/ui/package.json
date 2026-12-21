@@ -308,6 +308,7 @@
     "./breadcrumb": "./src/navigation/breadcrumb/index.ts"
   },
   "files": [
+    "CATALOG.md",
     "docs/styling.md",
     "dist"
   ],
@@ -662,5 +663,8 @@
       "./choice-tiles": "./dist/editors/ChoiceTiles.js",
       "./breadcrumb": "./dist/navigation/breadcrumb/index.js"
     }
+  },
+  "storybook": {
+    "url": "https://yusufyilmz.github.io/mystudio/"
   }
 }
