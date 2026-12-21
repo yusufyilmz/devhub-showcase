@@ -1,5 +1,12 @@
 # @mystudio/devtools
 
+## 1.1.0
+
+### Minor Changes
+
+- a25058f: `devtools --help` now describes every check, uses color in the terminal and shows examples. `devtools help <command>` opens the help of one command, and `devtools --version` prints the installed version.
+- a25058f: `@mystudio/ui` now includes its component catalog. `devtools catalogs --ui` copies it into `UI-CATALOG.md` when the UI package is installed from npm, and keeps text outside the `component-catalog` markers.
+
 ## 1.0.0
 
 ### Major Changes

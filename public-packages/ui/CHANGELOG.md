@@ -1,5 +1,11 @@
 # @mystudio/ui
 
+## 1.1.0
+
+### Minor Changes
+
+- a25058f: `@mystudio/ui` now includes its component catalog. `devtools catalogs --ui` copies it into `UI-CATALOG.md` when the UI package is installed from npm, and keeps text outside the `component-catalog` markers.
+
 ## 1.0.0
 
 ### Major Changes
