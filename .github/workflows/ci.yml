@@ -186,7 +186,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            apps/my-dev-studio/.next/cache
+            apps/mydevstudio/.next/cache
             apps/mydevportfolio/.next/cache
           key: ${{ runner.os }}-next-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}-${{ github.job }}
           restore-keys: |
@@ -224,7 +224,7 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: Build each fixture host
         run: |
-          pnpm --filter my-dev-studio build:e2e
+          pnpm --filter mydevstudio build:e2e
           pnpm --filter mydevportfolio build:e2e
       - name: Test both apps with isolated accounts
         run: pnpm test:e2e:mydevportfolio

@@ -13,7 +13,7 @@ const meta = {
 } satisfies Meta;
 
 export default meta;
-const prefix = "apps-my-dev-studio-views-pageforge";
+const prefix = "apps-mydevstudio-views-pageforge";
 const builders = [
   {
     description: "Manage the pages in a site. Choose Home or Menu to open that page.",

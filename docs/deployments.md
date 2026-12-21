@@ -8,7 +8,7 @@ Use this guide to check how CI selects a production release and to find the work
 
 | Changed path | MyDevStudio deploy selection |
 | --- | --- |
-| `apps/my-dev-studio/**` | Selected |
+| `apps/mydevstudio/**` | Selected |
 | `packages/**`, `public-packages/**`, workspace build configuration and GitHub workflows/actions | Selected |
 | Changes limited to Storybook or documentation | Skipped |
 
@@ -57,9 +57,9 @@ npm publishes packages individually. If a run stops after a partial release, rer
 
 | Application | Vercel project | Root directory | Public URL |
 | --- | --- | --- | --- |
-| MyDevStudio | `mydevstudio` | `apps/my-dev-studio` | [MyDevStudio](https://mydevstudio.vercel.app/) |
+| MyDevStudio | `mydevstudio` | `apps/mydevstudio` | [MyDevStudio](https://mydevstudio.vercel.app/) |
 
-The [Studio deployment job](../.github/workflows/ci.yml) passes `VERCEL_TOKEN`, `VERCEL_ORG_ID` and the Studio `VERCEL_PROJECT_ID` to the [reusable deployment workflow](../.github/workflows/deploy-app.yml). That workflow checks for newer relevant main changes before publishing. The app's [Vercel configuration](../apps/my-dev-studio/vercel.json) disables native main deployments. Native PR previews use the ignored-build check to skip unaffected changes.
+The [Studio deployment job](../.github/workflows/ci.yml) passes `VERCEL_TOKEN`, `VERCEL_ORG_ID` and the Studio `VERCEL_PROJECT_ID` to the [reusable deployment workflow](../.github/workflows/deploy-app.yml). That workflow checks for newer relevant main changes before publishing. The app's [Vercel configuration](../apps/mydevstudio/vercel.json) disables native main deployments. Native PR previews use the ignored-build check to skip unaffected changes.
 
 The Studio Vercel build copies linked public assets into real files and directories before Next.js packages them. Run `vercel build` in a disposable checkout when testing locally, since this step replaces the links in that checkout.
 
@@ -89,7 +89,7 @@ Run `pnpm check` and `pnpm test` for workspace verification. Use actionlint for 
 Local selection previews do not deploy anything:
 
 ```sh
-node public-packages/devtools/mydevstudio/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
+node public-packages/devtools/mydevstudio/ci/changes.ts --paths apps/mydevstudio/src/app/layout.tsx
 node public-packages/devtools/mydevstudio/ci/changes.ts --paths public-packages/ui/src/example.tsx
 node public-packages/devtools/mydevstudio/ci/changes.ts --paths docs/example.md
 ```

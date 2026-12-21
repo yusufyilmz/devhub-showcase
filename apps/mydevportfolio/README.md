@@ -1,6 +1,6 @@
 # MyDevPortfolio
 
-Use this Next.js app to edit a portfolio and prepare its PDF CV. [Studio](../my-dev-studio/README.md) keeps the public site, CV, chat, assets, aliases, managed portfolios, PageForge sites and original editor. Both apps use the same Supabase project per environment. Each verifies its own session.
+Use this Next.js app to edit a portfolio and prepare its PDF CV. [Studio](../mydevstudio/README.md) keeps the public site, CV, chat, assets, aliases, managed portfolios, PageForge sites and original editor. Both apps use the same Supabase project per environment. Each verifies its own session.
 
 ## Run locally
 
@@ -29,7 +29,7 @@ Run `pnpm --filter mydevportfolio typecheck` and `pnpm --filter mydevportfolio t
 pnpm exec playwright install chromium
 pnpm --filter mydevportfolio build:e2e
 pnpm test:e2e:mydevportfolio
-pnpm --filter my-dev-studio build:e2e
+pnpm --filter mydevstudio build:e2e
 MYDEVPORTFOLIO_COMPAT=1 pnpm test:e2e:mydevportfolio
 ```
 

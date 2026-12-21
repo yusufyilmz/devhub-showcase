@@ -4,13 +4,13 @@
 // 54 distinct keys). Property names are case-sensitive, including State vs state.
 import { statSync } from "node:fs";
 
-const app = "apps/my-dev-studio/src";
+const app = "apps/mydevstudio/src";
 const planning = "public-packages/ui/src/planning";
 const services = "packages/lib/src/services";
 const assistant = "packages/assistant/src/studio/ui";
 const calendar = `${app}/features/calendar/components/CalendarWorkspace.tsx`;
 const calendarRoute = `${app}/app/studio/calendar/page.tsx`;
-const calendarFlow = "apps/my-dev-studio/uitests/e2e/calendar/my-calendar.spec.ts";
+const calendarFlow = "apps/mydevstudio/uitests/e2e/calendar/my-calendar.spec.ts";
 const calendarView = `${planning}/event-calendar/EventCalendar`;
 const taskForm = `${app}/features/calendar/components/TaskForm.tsx`;
 const checkboxTest = "public-packages/ui/src/forms/checkbox/Checkbox.test.tsx";

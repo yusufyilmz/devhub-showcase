@@ -46,14 +46,14 @@
   },
   "health": {
     "accessibility": ["apps", "packages", "public-packages/ui"],
-    "buildDirectory": "apps/my-dev-studio/.next",
-    "examples": [".env.example", "apps/my-dev-studio/.env.example"],
+    "buildDirectory": "apps/mydevstudio/.next",
+    "examples": [".env.example", "apps/mydevstudio/.env.example"],
     "externalClasses": ["rdp-", "sb-"],
     "keptCss": [],
     "schemas": ["packages/config/src/env/index.ts", "packages/config/src/env/supabase-public.ts"],
     "sources": ["apps", "packages", "public-packages"]
   },
-  "hostManifest": "apps/my-dev-studio/package.json",
+  "hostManifest": "apps/mydevstudio/package.json",
   "hostModules": {
     "authorableSections": "@internal/types/section/authorable",
     "cvRenderer": "@internal/assistant/cv",
@@ -87,17 +87,17 @@
     "directory": "apps/storybook-app",
     "exclude": ["storybook-app.mdx"],
     "prefixes": {
-      "apps/my-dev-studio/src/features/": "apps/my-dev-studio/src/",
-      "apps/my-dev-studio/src/features/pageforge/": "packages/pageforge/src/",
-      "apps/my-dev-studio/src/features/portfolios/public/": "packages/pageforge/src/portfolio/",
+      "apps/mydevstudio/src/features/": "apps/mydevstudio/src/",
+      "apps/mydevstudio/src/features/pageforge/": "packages/pageforge/src/",
+      "apps/mydevstudio/src/features/portfolios/public/": "packages/pageforge/src/portfolio/",
       "apps/storybook-app/src/stories/pageforge-guide.": "packages/pageforge/src/start-here.",
       "apps/storybook-app/src/stories/pageforge-mockups/": "packages/pageforge/src/trials/",
       "packages/pageforge/src/editor/": "packages/pageforge/src/"
     },
     "roots": {
       "assistant": "Assistant",
-      "my-dev-studio": "App",
       "my-fitness-app": "Fitness",
+      "mydevstudio": "App",
       "pageforge": "PageForge",
       "storybook-app": "Storybook",
       "trello": "Trello",

@@ -10,7 +10,7 @@ Use this guide to connect packages to a MyDevStudio app. To install UI on its ow
 | `@internal/types` | Saved document schemas and appearance choices | Application routes or React components |
 | `@internal/pageforge` | Site builders, templates and portfolio rendering | App routes or credentials |
 | `@internal/lib` | Portfolio repositories, ownership and provisioning | Application route implementations |
-| `apps/my-dev-studio` | Portfolio routes, page content and auth configuration | Other apps |
+| `apps/mydevstudio` | Portfolio routes, page content and auth configuration | Other apps |
 
 Authentication verifies identity. Application guards and database policies still authorize access. The portfolio's `requireWorkspace` and main-owner review moderation stay in the portfolio app. They are not part of generic sign in and must not be reused to authorize workouts.
 
@@ -53,7 +53,7 @@ Register each app's callback in Supabase and its origin in Google. Sharing auth 
 
 ## Billing in Studio
 
-The [Studio billing page](../../apps/my-dev-studio/src/features/billing/components/billing-settings.tsx) passes labels, prices, usage and actions to [`@mydevstudio/ui/billing`](../../public-packages/ui/src/displays/billing). Use `@mydevstudio/services/billing` for plan periods, usage tracking, pricing validation and safe redirects. Studio owns the plan names, feature limits, portfolio assignment and [Stripe storage adapter](../../apps/my-dev-studio/src/features/billing/services/stripe-store.ts). The [server binding](../../apps/my-dev-studio/src/features/billing/services/server.ts) supplies a session client for account actions and separate service settings for usage reservations. [Stripe settings](../../apps/my-dev-studio/src/features/billing/services/settings.ts) keep return paths and customer idempotency keys stable. The [webhook route](../../apps/my-dev-studio/src/app/api/billing/webhook/route.ts) verifies the signed raw body and rejects live events before synchronization.
+The [Studio billing page](../../apps/mydevstudio/src/features/billing/components/billing-settings.tsx) passes labels, prices, usage and actions to [`@mydevstudio/ui/billing`](../../public-packages/ui/src/displays/billing). Use `@mydevstudio/services/billing` for plan periods, usage tracking, pricing validation and safe redirects. Studio owns the plan names, feature limits, portfolio assignment and [Stripe storage adapter](../../apps/mydevstudio/src/features/billing/services/stripe-store.ts). The [server binding](../../apps/mydevstudio/src/features/billing/services/server.ts) supplies a session client for account actions and separate service settings for usage reservations. [Stripe settings](../../apps/mydevstudio/src/features/billing/services/settings.ts) keep return paths and customer idempotency keys stable. The [webhook route](../../apps/mydevstudio/src/app/api/billing/webhook/route.ts) verifies the signed raw body and rejects live events before synchronization.
 
 ## Components in another app
 
@@ -63,9 +63,9 @@ Use the [UI package guide](../../public-packages/ui/README.md) for installation,
 
 | Responsibility | Where to change it |
 | --- | --- |
-| Credential endpoints, legal links and translations | [Login route](../../apps/my-dev-studio/src/app/(platform)/login/page.tsx) and [layout labels](../../apps/my-dev-studio/src/i18n/layout-labels.ts) |
-| Saved preferences and notifications | [UI preferences](../../apps/my-dev-studio/src/components/ui-preferences/UiPreferences.tsx) and [page providers](../../apps/my-dev-studio/src/components/page-shell/PageProviders.tsx) |
-| App CSS and source scanning | [Studio global stylesheet](../../apps/my-dev-studio/src/styles/globals.css) loads the foundation, browser and document defaults, and PageForge portfolio styles. |
+| Credential endpoints, legal links and translations | [Login route](../../apps/mydevstudio/src/app/(platform)/login/page.tsx) and [layout labels](../../apps/mydevstudio/src/i18n/layout-labels.ts) |
+| Saved preferences and notifications | [UI preferences](../../apps/mydevstudio/src/components/ui-preferences/UiPreferences.tsx) and [page providers](../../apps/mydevstudio/src/components/page-shell/PageProviders.tsx) |
+| App CSS and source scanning | [Studio global stylesheet](../../apps/mydevstudio/src/styles/globals.css) loads the foundation, browser and document defaults, and PageForge portfolio styles. |
 | Page and section editing | [PageForge](../../packages/pageforge/README.md#section-builder-reference) owns builders, portfolio layout and PDF settings. |
 
 MyDevStudio uses the Tailwind PostCSS integration. Storybook uses [the Vite integration](../../apps/storybook-app/vite.config.ts). Dependency versions are pinned in the [workspace catalog](../../pnpm-workspace.yaml).
@@ -76,4 +76,4 @@ After changing a source in [the UI model list in `uiModels.files`](../../repo-cl
 
 ### Validate the integration
 
-Run `pnpm verify:affected` and the affected builds. [Shared component checks](../../apps/my-dev-studio/tests/ui-component-styles.test.ts) and [app view checks](../../apps/my-dev-studio/tests/component-styles.test.ts) detect missing stylesheets. Browser checks cover Chromium with desktop and mobile viewports. Record other browser results separately.
+Run `pnpm verify:affected` and the affected builds. [Shared component checks](../../apps/mydevstudio/tests/ui-component-styles.test.ts) and [app view checks](../../apps/mydevstudio/tests/component-styles.test.ts) detect missing stylesheets. Browser checks cover Chromium with desktop and mobile viewports. Record other browser results separately.

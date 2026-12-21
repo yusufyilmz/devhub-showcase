@@ -68,7 +68,7 @@ sequenceDiagram
 
 The editor uses stable IDs at `/studio/sites/{siteId}/pages/{pageId}`. Visitors open `/{handle}` or `/{handle}/{slug}`. Publication checks the owner, revisions, address, homepage and image approvals. Owners can restore an eligible release or withdraw the site while keeping the draft.
 
-[Follow a design save](packages/pageforge/README.md#follow-a-design-save) · [Review the release rules](docs/reference/pageforge-release-boundaries.md) · [Read the browser tests](apps/my-dev-studio/uitests/e2e/studio/pageforge/blank-site.spec.ts)
+[Follow a design save](packages/pageforge/README.md#follow-a-design-save) · [Review the release rules](docs/reference/pageforge-release-boundaries.md) · [Read the browser tests](apps/mydevstudio/uitests/e2e/studio/pageforge/blank-site.spec.ts)
 
 ### Reusing content and designs
 
@@ -78,7 +78,7 @@ The editor uses stable IDs at `/studio/sites/{siteId}/pages/{pageId}`. Visitors 
 
 ## Architecture
 
-The [pnpm workspace](pnpm-workspace.yaml) uses Turborepo, TypeScript, React and Tailwind CSS. One [Next.js App Router application](apps/my-dev-studio/src/app) serves three kinds of pages.
+The [pnpm workspace](pnpm-workspace.yaml) uses Turborepo, TypeScript, React and Tailwind CSS. One [Next.js App Router application](apps/mydevstudio/src/app) serves three kinds of pages.
 
 - **Platform** — English and Turkish homepages at `/` and `/tr`, examples and sign-in.
 - **Studio** — The signed-in workspace at `/studio`, the portfolio editor at `/{username}/edit` and tools such as `/studio/jobs` and `/studio/fitness`.
@@ -100,11 +100,11 @@ flowchart TD
 
 | Where to work | Responsibility |
 | --- | --- |
-| [Studio app](apps/my-dev-studio/README.md) and [Supabase](apps/my-dev-studio/supabase) | Routes, Server Actions, session handling, migrations and row-level security policies. |
+| [Studio app](apps/mydevstudio/README.md) and [Supabase](apps/mydevstudio/supabase) | Routes, Server Actions, session handling, migrations and row-level security policies. |
 | [PageForge](packages/pageforge/README.md) and [Storybook](apps/storybook-app/README.md) | Editors, document previews and interactive examples. The owner preview and published site share a page renderer. |
 | [Domain services](packages/lib/CATALOG.md) and [Assistant](packages/assistant/README.md) | Ownership checks, revision handling and persistence. The assistant prepares proposals and renders PDFs. |
 | [Types](packages/types/README.md), [config](packages/config/README.md) and [runtime](packages/runtime/CATALOG.md) | Document schemas, environment validation, translations, browser hooks and stores. |
-| [Test tooling](packages/test/README.md) and [browser journeys](apps/my-dev-studio/uitests/e2e) | Fictional accounts, provider mocks, shared fixtures and Playwright scenarios. |
+| [Test tooling](packages/test/README.md) and [browser journeys](apps/mydevstudio/uitests/e2e) | Fictional accounts, provider mocks, shared fixtures and Playwright scenarios. |
 
 The server verifies the session and checks access to each private resource. Supabase enforces row-level security in PostgreSQL. A missing or private username never falls back to another person’s portfolio. See [request and data flows](docs/architecture.md) and the [workspace map](packages/README.md).
 
@@ -159,7 +159,7 @@ Setup reads the local URL and public key. It does not create an account. Follow 
 
 ### Application environment
 
-`pnpm dev:setup` creates `apps/my-dev-studio/.env.development.local` from [development defaults](.env.development) **only if the file is missing**. If you started with the public demo, use `pnpm supabase:status` to fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in that file. Restart the dev server after edits.
+`pnpm dev:setup` creates `apps/mydevstudio/.env.development.local` from [development defaults](.env.development) **only if the file is missing**. If you started with the public demo, use `pnpm supabase:status` to fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in that file. Restart the dev server after edits.
 
 Use [the environment example](.env.example) and [configuration guide](docs/conventions.md#environment-configuration) for optional services. Keep credentials out of Git and server secrets out of `NEXT_PUBLIC_*` variables.
 

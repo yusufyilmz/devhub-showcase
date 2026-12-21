@@ -4,11 +4,11 @@
     "allowImportingTsExtensions": true,
     "allowJs": true,
     "paths": {
-      "@/app/*": ["./apps/my-dev-studio/src/app/*"],
-      "@/env": ["./apps/my-dev-studio/src/env/index.ts"],
-      "@/features/*": ["./apps/my-dev-studio/src/features/*"],
-      "@/i18n/*": ["./apps/my-dev-studio/src/i18n/*"],
-      "@/lib/*": ["./apps/my-dev-studio/src/lib/*"],
+      "@/app/*": ["./apps/mydevstudio/src/app/*"],
+      "@/env": ["./apps/mydevstudio/src/env/index.ts"],
+      "@/features/*": ["./apps/mydevstudio/src/features/*"],
+      "@/i18n/*": ["./apps/mydevstudio/src/i18n/*"],
+      "@/lib/*": ["./apps/mydevstudio/src/lib/*"],
       "@internal/config": ["./packages/config/src/index.ts"],
       "@internal/test/*": ["./packages/test/*.ts"],
       "@internal/types": ["./packages/types/src/index.ts"]
@@ -28,8 +28,8 @@
     "public-packages/ui/src/**/*.test.ts",
     "public-packages/ui/src/**/*.test.tsx",
     "vitest.config.mts",
-    "apps/my-dev-studio/uitests/e2e/**/*.ts",
-    "apps/my-dev-studio/playwright.config.ts",
-    "apps/my-dev-studio/next.config.test.mjs"
+    "apps/mydevstudio/uitests/e2e/**/*.ts",
+    "apps/mydevstudio/playwright.config.ts",
+    "apps/mydevstudio/next.config.test.mjs"
   ]
 }

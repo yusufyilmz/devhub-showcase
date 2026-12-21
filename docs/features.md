@@ -149,13 +149,13 @@ See [AI foundation](/docs/dev-studio/portfolio-ai-foundation.md) for projections
 
 The platform homepage (`/` and `/tr`) has separate branding, metadata and theme storage and follows the V12 order: Aurora hero, five miniature website examples, assistant composer, six Studio feature cards, live theme preview, section explorer, FAQ and closing call to action. Its signed-in action resolves the user's editor without creating a workspace during the homepage read.
 
-With PageForge enabled (`PAGEFORGE_BUILDER`), **Create a page** opens `/studio/sites/new`; signed-out visitors sign in and return there. The restaurant, shop and services previews open their matching starter in `/studio/sites/templates`, the blog preview opens the template list, and the portfolio preview opens `/portfolios/examples/maya-chen`. Without PageForge the homepage keeps only the portfolio entry points. The miniature sites use fictional artwork from `apps/my-dev-studio/public/examples` and real portfolio themes, so they follow light and dark mode.
+With PageForge enabled (`PAGEFORGE_BUILDER`), **Create a page** opens `/studio/sites/new`; signed-out visitors sign in and return there. The restaurant, shop and services previews open their matching starter in `/studio/sites/templates`, the blog preview opens the template list, and the portfolio preview opens `/portfolios/examples/maya-chen`. Without PageForge the homepage keeps only the portfolio entry points. The miniature sites use fictional artwork from `apps/mydevstudio/public/examples` and real portfolio themes, so they follow light and dark mode.
 
 The theme preview (Portfolio/CV tabs, eight themes, accents) and the section explorer share one demo theme and accent; the explorer renders registered sections with their supported layouts. These are local demos and never save changes.
 
-Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/my-dev-studio/src/features/platform/examples/data.ts` and assets in `apps/my-dev-studio/public/examples`.
+Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/mydevstudio/src/features/platform/examples/data.ts` and assets in `apps/mydevstudio/public/examples`.
 
-Homepage routes and metadata live under `apps/my-dev-studio/src/app`. Update the [English](../packages/config/src/i18n/messages/en/home.ts) and [Turkish](../packages/config/src/i18n/messages/tr/home.ts) homepage catalogs together when changing visible feature cards, calls to action, or FAQ copy.
+Homepage routes and metadata live under `apps/mydevstudio/src/app`. Update the [English](../packages/config/src/i18n/messages/en/home.ts) and [Turkish](../packages/config/src/i18n/messages/tr/home.ts) homepage catalogs together when changing visible feature cards, calls to action, or FAQ copy.
 
 ## Search and public branding
 

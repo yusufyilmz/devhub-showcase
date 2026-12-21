@@ -20,7 +20,7 @@ const meta = {
     })),
   },
   component: TemplateLivePreview,
-  id: "apps-my-dev-studio-views-pageforge-template-live-preview",
+  id: "apps-mydevstudio-views-pageforge-template-live-preview",
   parameters: {
     design: {
       type: "figma",

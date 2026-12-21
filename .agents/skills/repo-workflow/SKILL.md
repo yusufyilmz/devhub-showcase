@@ -9,7 +9,7 @@ description: Use when setting up the MyDevStudio workspace, choosing which check
 
 Follow [Start locally](../../../README.md#start-locally) with the Node version in `.nvmrc` and the pnpm version in `package.json`. The README also lists the [database](../../../README.md#local-database-commands) and [everyday](../../../README.md#everyday-commands) commands. These are easy to miss:
 
-- `pnpm start` runs `pnpm --filter my-dev-studio start` to serve the built app.
+- `pnpm start` runs `pnpm --filter mydevstudio start` to serve the built app.
 - `pnpm --filter storybook-app storybook:kill` stops Storybook on port 6006 and `storybook:clean` deletes its optimizer cache. Port 6006 may hold someone else's session, so check before stopping it.
 
 ## Choose checks

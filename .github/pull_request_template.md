@@ -52,7 +52,7 @@
 | `pnpm check` | Not run | TODO: Provide reason |
 | `pnpm test` or relevant focused unit tests | Not run | TODO: Provide reason |
 | `pnpm check:docs` for documentation changes | Not run | TODO: Provide reason |
-| `pnpm --filter my-dev-studio build` when app behavior changes | Not run | TODO: Provide reason |
+| `pnpm --filter mydevstudio build` when app behavior changes | Not run | TODO: Provide reason |
 | `pnpm exec playwright test <affected specs>` when browser behavior changes | Not run | TODO: Provide reason |
 
 Studio browser tests run manually through the **Browser tests** workflow in GitHub Actions. Automatic runs are disabled. Report local tests, PR checks and deployed verification separately.

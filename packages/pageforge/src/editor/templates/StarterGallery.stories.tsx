@@ -6,7 +6,7 @@ import { StarterGallery } from "./StarterGallery";
 const meta = {
   args: { sitesPath: "/studio/sites" },
   component: StarterGallery,
-  id: "apps-my-dev-studio-views-pageforge-starter-gallery",
+  id: "apps-mydevstudio-views-pageforge-starter-gallery",
   parameters: {
     design: {
       type: "figma",

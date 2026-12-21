@@ -8,17 +8,17 @@ describe("pathToMetaTitle", () => {
       "packages/pageforge/src/editor/portfolio/layout-editor/LayoutEditor.stories.tsx",
       "Studio/layout-editor/LayoutEditor",
     ],
-    ["apps/my-dev-studio/src/components/page-shell/page-shell.stories.tsx", "UI/Layout/Page Shell"],
+    ["apps/mydevstudio/src/components/page-shell/page-shell.stories.tsx", "UI/Layout/Page Shell"],
     [
       "packages/pageforge/src/editor/portfolio/cv-settings-editor/CvSettingsEditor.stories.tsx",
       "Studio/cv-settings-editor/CvSettingsEditor",
     ],
     [
-      "apps/my-dev-studio/src/features/pageforge/portfolios/review-section/ReviewSection.stories.tsx",
+      "apps/mydevstudio/src/features/pageforge/portfolios/review-section/ReviewSection.stories.tsx",
       "UI/Sections/Review Section",
     ],
     [
-      "apps/my-dev-studio/src/features/pageforge/portfolios/managed-portfolios/transfer-portfolio/TransferPortfolio.stories.tsx",
+      "apps/mydevstudio/src/features/pageforge/portfolios/managed-portfolios/transfer-portfolio/TransferPortfolio.stories.tsx",
       "Studio/transfer-portfolio/TransferPortfolio",
     ],
   ])("preserves the published story URL for %s", (file, title) => {
@@ -30,7 +30,7 @@ describe("pathToMetaTitle", () => {
     ["features/studio/components/StudioHome", "App/Studio/Studio Home"],
     ["components/error/ErrorPage", "App/Error/Error Page"],
   ])("groups MyDevStudio %s under App", (file, title) => {
-    expect(pathToMetaTitle(`apps/my-dev-studio/src/${file}.stories.tsx`)).toBe(title);
+    expect(pathToMetaTitle(`apps/mydevstudio/src/${file}.stories.tsx`)).toBe(title);
   });
 
   it("keeps feature folders in other packages", () => {
@@ -40,11 +40,11 @@ describe("pathToMetaTitle", () => {
   });
 
   it.each([
-    ["apps/my-dev-studio/src/features/pageforge/site-builder/SiteAppsView", "Site/Apps"],
-    ["apps/my-dev-studio/src/features/pageforge/site-builder/SiteLanguages", "Site/Languages"],
-    ["apps/my-dev-studio/src/features/pageforge/site-builder/SitesView", "Live builders"],
+    ["apps/mydevstudio/src/features/pageforge/site-builder/SiteAppsView", "Site/Apps"],
+    ["apps/mydevstudio/src/features/pageforge/site-builder/SiteLanguages", "Site/Languages"],
+    ["apps/mydevstudio/src/features/pageforge/site-builder/SitesView", "Live builders"],
     [
-      "apps/my-dev-studio/src/features/portfolios/public/engineer/EngineerPage",
+      "apps/mydevstudio/src/features/portfolios/public/engineer/EngineerPage",
       "Portfolio/Engineer/Engineer Page",
     ],
     ["packages/pageforge/src/editor/templates/StarterGallery", "Templates/Starter Gallery"],
@@ -108,7 +108,7 @@ describe("pathToMetaTitle", () => {
 
   it("preserves Storybook titles when a story moves into the app", () => {
     expect(
-      pathToMetaTitle("apps/my-dev-studio/src/features/billing/components/BillingPage.stories.tsx"),
+      pathToMetaTitle("apps/mydevstudio/src/features/billing/components/BillingPage.stories.tsx"),
     ).toBe("Storybook/Billing Page");
     expect(pathToMetaTitle("apps/storybook-app/src/stories/themes.stories.tsx")).toBe(
       "Storybook/Themes",

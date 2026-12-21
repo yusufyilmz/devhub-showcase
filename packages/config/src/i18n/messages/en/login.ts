@@ -19,7 +19,7 @@ export const loginEn = {
     visualTitle: "Pick up where you left off.",
   },
   siteLoginScreen: {
-    "my-dev-studio": {
+    mydevstudio: {
       backLabel: "← Back to portfolio",
       brand: "↗ MyDevStudio",
       description:

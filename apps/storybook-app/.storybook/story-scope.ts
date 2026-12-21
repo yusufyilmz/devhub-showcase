@@ -2,7 +2,7 @@ const current = "../../../public-packages/ui/src/**/*.stories.@(js|jsx|mjs|ts|ts
 const mockups = "../src/stories/pageforge-mockups/*.stories.tsx";
 const assistant = "../../../packages/assistant/src/**/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)";
 const pageforge = "../../../packages/pageforge/src/editor/**/*.stories.@(js|jsx|mjs|ts|tsx)";
-const studio = "../../../apps/my-dev-studio/src/**/*.stories.@(js|jsx|mjs|ts|tsx)";
+const studio = "../../../apps/mydevstudio/src/**/*.stories.@(js|jsx|mjs|ts|tsx)";
 
 export function storyGlobs(scope?: string) {
   switch (scope) {
@@ -24,10 +24,10 @@ export function storyGlobs(scope?: string) {
         pageforge,
         "../../../packages/trello/src/**/*.stories.tsx",
         "../src/stories/@(welcome|foundations|effects|pageforge-guide|migration-qa|section-library|themes).stories.tsx",
-        "../../../apps/my-dev-studio/src/components/page-shell/*.stories.tsx",
-        "../../../apps/my-dev-studio/src/features/pageforge/**/*.stories.tsx",
-        "../../../apps/my-dev-studio/src/features/@(billing|calendar|fitness)/**/*.stories.tsx",
-        "../../../apps/my-dev-studio/src/features/platform/home/**/*.stories.tsx",
+        "../../../apps/mydevstudio/src/components/page-shell/*.stories.tsx",
+        "../../../apps/mydevstudio/src/features/pageforge/**/*.stories.tsx",
+        "../../../apps/mydevstudio/src/features/@(billing|calendar|fitness)/**/*.stories.tsx",
+        "../../../apps/mydevstudio/src/features/platform/home/**/*.stories.tsx",
         mockups,
       ];
   }

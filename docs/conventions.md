@@ -8,7 +8,7 @@ Use this guide for placement, dependencies, imports, localization or validation.
 
 For Studio, choose the first matching owner:
 
-1. URL, metadata, handler or Server Action → `apps/my-dev-studio/src/app`.
+1. URL, metadata, handler or Server Action → `apps/mydevstudio/src/app`.
 2. Studio-only screens, server bindings and tests → `src/features/<domain>`. Code shared across Studio features → `src/layout`, `src/i18n` or `src/lib`.
 3. PageForge builder, renderer or document operation → [PageForge](#pageforge).
 4. Chat screens, guide workflows and proposal review → [Assistant](../packages/assistant/README.md#integration-boundaries).
@@ -97,9 +97,9 @@ Colocate screens, app-specific server bindings, contracts, tests and stories for
 | --- | --- | --- |
 | A builder, inspector or preview | [`packages/pageforge/src/editor`](../packages/pageforge/src/editor) | Resize handles and section selection |
 | What an edit means, independent of React or a signed-in user | [`packages/pageforge/src`](../packages/pageforge/src) under `pages`, `sections`, `templates`, `portfolio` or `transfer` | Theme inheritance, undo, clone and export |
-| How a screen connects to Studio | [`apps/my-dev-studio/src/features/pageforge`](../apps/my-dev-studio/src/features/pageforge) | Supply links, loaded data and callbacks to Page Builder |
-| How a Studio request uses the feature | [`apps/my-dev-studio/src/features/pageforge`](../apps/my-dev-studio/src/features/pageforge) | Check the feature flag, redirect to sign-in, resolve a domain or prepare an image |
-| A URL, Server Action or HTTP response | [`apps/my-dev-studio/src/app`](../apps/my-dev-studio/src/app) | Bind a save action, respond to a media request |
+| How a screen connects to Studio | [`apps/mydevstudio/src/features/pageforge`](../apps/mydevstudio/src/features/pageforge) | Supply links, loaded data and callbacks to Page Builder |
+| How a Studio request uses the feature | [`apps/mydevstudio/src/features/pageforge`](../apps/mydevstudio/src/features/pageforge) | Check the feature flag, redirect to sign-in, resolve a domain or prepare an image |
+| A URL, Server Action or HTTP response | [`apps/mydevstudio/src/app`](../apps/mydevstudio/src/app) | Bind a save action, respond to a media request |
 | A server operation and whose data it can use | [`packages/lib/src/services/pageforge`](../packages/lib/src/services/pageforge) | Open drafts for the confirmed owner or read a published release |
 | How to read or write data | [`packages/lib/src/repositories/pageforge`](../packages/lib/src/repositories/pageforge) | Run an owner-scoped query or pass revision checks to a database function |
 
@@ -110,11 +110,11 @@ Colocate screens, app-specific server bindings, contracts, tests and stories for
 - Use PascalCase for React files, such as `StarterApplyForm.tsx`, with matching `.stories.tsx` and `.test.tsx` names. Use kebab-case for plain TypeScript, such as `render-service.ts` or `save-design.ts`. Tests follow their source file's name, including when a test for a plain TypeScript hook uses JSX. Keep folder names in kebab-case and follow Next.js conventions for files like `page.tsx` and `layout.tsx`.
 - In Studio, group screens under `site-builder`, `page-builder`, `portfolio`, `assistant`, `publishing` or `public-site`. Section Builder opens inside Page Builder and lives in the [editor package](../packages/pageforge/src/editor/section-builder). Name Studio helpers for their job, such as `read-builder-page.ts`. Keep tests and stories beside their source.
 - Group Studio services by the same screen areas. Keep image processing shared by editors and visitors in `media`. Share builder access and sign-in return paths in `src/features/pageforge/access` and URL helpers in `src/features/pageforge/routes.ts`.
-- Portfolio is a PageForge feature. Put starters and conversions in [`src/portfolio`](../packages/pageforge/src/portfolio), and profile selection, saves and editor bindings in [`src/editor/portfolio`](../packages/pageforge/src/editor/portfolio). Keep portable portfolio layouts, controls and presentation types in [UI portfolio](../public-packages/ui/src/portfolio). Both preview and public layouts use the same [UI section renderer](../public-packages/ui/src/sections/RenderSection.tsx). Studio keeps request-bound portfolio code in [`src/features/pageforge/portfolios/public`](../apps/my-dev-studio/src/features/pageforge/portfolios/public) and [loads an authorized source](../apps/my-dev-studio/src/features/pageforge/site-builder/transfer-source.ts) before conversion. Put portfolio server operations and private data access under `pageforge/portfolio` in the [lib service](../packages/lib/src/services/pageforge/portfolio) and [repository](../packages/lib/src/repositories/pageforge/portfolio) layers.
+- Portfolio is a PageForge feature. Put starters and conversions in [`src/portfolio`](../packages/pageforge/src/portfolio), and profile selection, saves and editor bindings in [`src/editor/portfolio`](../packages/pageforge/src/editor/portfolio). Keep portable portfolio layouts, controls and presentation types in [UI portfolio](../public-packages/ui/src/portfolio). Both preview and public layouts use the same [UI section renderer](../public-packages/ui/src/sections/RenderSection.tsx). Studio keeps request-bound portfolio code in [`src/features/pageforge/portfolios/public`](../apps/mydevstudio/src/features/pageforge/portfolios/public) and [loads an authorized source](../apps/mydevstudio/src/features/pageforge/site-builder/transfer-source.ts) before conversion. Put portfolio server operations and private data access under `pageforge/portfolio` in the [lib service](../packages/lib/src/services/pageforge/portfolio) and [repository](../packages/lib/src/repositories/pageforge/portfolio) layers.
 - In lib, use the same domain name for related services and repositories, such as `drafts.ts`, `collections.ts`, `domains.ts` or `releases.ts`. Studio imports `@internal/lib/services/pageforge-drafts`. Only lib imports the private repository.
 - Inside PageForge, keep React in `editor`. Pass data and callbacks into the builders. Put shared document schemas in [`@internal/types/page`](../packages/types/src/page/pageforge) and generic controls in [`@mydevstudio/ui`](../public-packages/ui/src). Use the [declared PageForge exports](../packages/pageforge/package.json) from other workspaces.
 
-**Choosing a route.** Use [`src/app/studio/sites`](../apps/my-dev-studio/src/app/studio/sites) for owner pages and their Server Actions. For HTTP endpoints, choose by audience. [`src/app/api/studio/sites`](../apps/my-dev-studio/src/app/api/studio/sites) serves signed-in owners, including draft assets and exports. [`src/app/api/pageforge`](../apps/my-dev-studio/src/app/api/pageforge) serves visitors, including published media and reports. Keep [URL helpers](../apps/my-dev-studio/src/features/pageforge/routes.ts) in Studio. Verify access on the server for every entry point. Public reads use the published snapshot even when a newer draft exists.
+**Choosing a route.** Use [`src/app/studio/sites`](../apps/mydevstudio/src/app/studio/sites) for owner pages and their Server Actions. For HTTP endpoints, choose by audience. [`src/app/api/studio/sites`](../apps/mydevstudio/src/app/api/studio/sites) serves signed-in owners, including draft assets and exports. [`src/app/api/pageforge`](../apps/mydevstudio/src/app/api/pageforge) serves visitors, including published media and reports. Keep [URL helpers](../apps/mydevstudio/src/features/pageforge/routes.ts) in Studio. Verify access on the server for every entry point. Public reads use the published snapshot even when a newer draft exists.
 
 See the [PageForge folder map and save example](../packages/pageforge/README.md#where-to-make-changes).
 
@@ -154,7 +154,7 @@ Entries are server-safe unless their module starts with `"use client"`. Put hook
 
 #### Loading shared UI
 
-Load `@mydevstudio/ui/foundation.css` once per document. Studio loads [its global stylesheet](../apps/my-dev-studio/src/styles/globals.css). Use the [standalone package guide](../public-packages/ui/README.md) for host responsibilities and the [styling guide](../public-packages/ui/docs/styling.md) for source discovery and optional styles. Keep feature editors in their owning package.
+Load `@mydevstudio/ui/foundation.css` once per document. Studio loads [its global stylesheet](../apps/mydevstudio/src/styles/globals.css). Use the [standalone package guide](../public-packages/ui/README.md) for host responsibilities and the [styling guide](../public-packages/ui/docs/styling.md) for source discovery and optional styles. Keep feature editors in their owning package.
 
 #### Scoped themes
 
@@ -319,7 +319,7 @@ Keep database migrations in the owning app's `supabase/migrations` directory. Af
 
 ## Environment configuration
 
-Studio binds the shared T3/Zod schema in `apps/my-dev-studio/src/lib/env.ts`. Import validated settings through the app’s configured paths.
+Studio binds the shared T3/Zod schema in `apps/mydevstudio/src/lib/env.ts`. Import validated settings through the app’s configured paths.
 
 Update the owning schema and its environment example together. Studio uses `packages/config/src/env/index.ts`. Public settings also need explicit `process.env.NEXT_PUBLIC_*` entries in `experimental__runtimeEnv` so Next.js can bundle them. Only intentionally public values belong in `client`; credentials stay in `server`.
 

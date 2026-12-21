@@ -271,8 +271,8 @@ Check the [catalog](public-packages/ui/CATALOG.md#component-index) and [exports]
 
 | Surface | User goal | Design owner |
 | --- | --- | --- |
-| Platform | Understand MyDevStudio, explore examples or sign in | [Platform features](apps/my-dev-studio/src/features/platform) supply product content, navigation and calls to action. |
-| Studio | Manage sites, tools and account settings | [Studio](apps/my-dev-studio/src/features/studio) keeps navigation stable and makes the active workspace, selection and save status clear. |
+| Platform | Understand MyDevStudio, explore examples or sign in | [Platform features](apps/mydevstudio/src/features/platform) supply product content, navigation and calls to action. |
+| Studio | Manage sites, tools and account settings | [Studio](apps/mydevstudio/src/features/studio) keeps navigation stable and makes the active workspace, selection and save status clear. |
 | Site | Read or interact with a creator’s page | [PageForge](packages/pageforge/README.md) renders the creator’s content, layout and theme. Visibility and access depend on the site. |
 
 ### AI lookup guide
@@ -318,7 +318,7 @@ Reserve custom CSS for resets, tokens, fonts, third-party overrides and behavior
 
 Load [`@mydevstudio/ui/foundation.css`](public-packages/ui/src/styles/foundation.css) once. It includes Tailwind, tokens, surface rules and source discovery for UI. A host can opt into `@mydevstudio/ui/browser-base.css` and `@mydevstudio/ui/document.css`. The [`cn` helper](public-packages/ui/src/styles/cn.ts) merges classes without adding styles.
 
-MyDevStudio’s [global stylesheet](apps/my-dev-studio/src/styles/globals.css) scans app and feature package sources and imports `@mydevstudio/ui/portfolio/styles.css`. Keep the portfolio palette in its optional UI stylesheet so hosts can load the foundation independently.
+MyDevStudio’s [global stylesheet](apps/mydevstudio/src/styles/globals.css) scans app and feature package sources and imports `@mydevstudio/ui/portfolio/styles.css`. Keep the portfolio palette in its optional UI stylesheet so hosts can load the foundation independently.
 
 #### Where to edit
 
@@ -951,7 +951,7 @@ In [Navigation](public-packages/ui/CATALOG.md#navigation), keep related parts be
 
 #### Platform and Studio layouts
 
-Use one [PageShell](apps/my-dev-studio/src/components/page-shell/PageShell.tsx) for the document and its providers. [PlatformLayout](public-packages/ui/src/platform/layout/PlatformLayout.tsx) from `@mydevstudio/ui/platform-layout` supplies the main landmark for product content. [StudioLayout](public-packages/ui/src/studio/layout/StudioLayout.tsx) from `@mydevstudio/ui/studio-layout` links to the workspace screen’s own main landmark. Hide the footer in the portfolio editor. Both layouts compose the floating Header and responsive Footer. Supply account, language and permission-dependent controls from the app. Site pages keep their own branding and navigation.
+Use one [PageShell](apps/mydevstudio/src/components/page-shell/PageShell.tsx) for the document and its providers. [PlatformLayout](public-packages/ui/src/platform/layout/PlatformLayout.tsx) from `@mydevstudio/ui/platform-layout` supplies the main landmark for product content. [StudioLayout](public-packages/ui/src/studio/layout/StudioLayout.tsx) from `@mydevstudio/ui/studio-layout` links to the workspace screen’s own main landmark. Hide the footer in the portfolio editor. Both layouts compose the floating Header and responsive Footer. Supply account, language and permission-dependent controls from the app. Site pages keep their own branding and navigation.
 
 #### Header
 
@@ -1030,7 +1030,7 @@ The [Engineer portfolio](packages/pageforge/src/editor/portfolio/EngineerPage.ts
 
 #### Homepage and reusable controls
 
-The [homepage](apps/my-dev-studio/src/features/platform/home/HomePage.tsx) introduces the product, shows websites and Studio, then lets visitors try a theme and browse the library before the FAQ and final action. Preview changes stay inside the preview. The app supplies localized copy, examples, routes and sign-in state.
+The [homepage](apps/mydevstudio/src/features/platform/home/HomePage.tsx) introduces the product, shows websites and Studio, then lets visitors try a theme and browse the library before the FAQ and final action. Preview changes stay inside the preview. The app supplies localized copy, examples, routes and sign-in state.
 
 | Need | Reuse | Keep with the consumer |
 | --- | --- | --- |
@@ -1129,7 +1129,7 @@ For authentication, billing, AI and saved tasks, **visual polish must not change
 #### Component ownership and reuse
 
 1. Keep reusable controls and section primitives in [UI](public-packages/ui/README.md). UI has no workspace dependencies. Pass labels, routes, state and callbacks through its public API.
-2. Keep builders, templates and published portfolio rendering in [PageForge](packages/pageforge/README.md). Put MyDevStudio screen composition and server bindings in [app features](apps/my-dev-studio/src/features).
+2. Keep builders, templates and published portfolio rendering in [PageForge](packages/pageforge/README.md). Put MyDevStudio screen composition and server bindings in [app features](apps/mydevstudio/src/features).
 3. Cover reusable controls with [Storybook interactions](public-packages/ui/docs/storybook.md) using fictional data. Include a realistic composition and test the same behavior in the host.
 
 ### 12 Figma governance and visual acceptance
@@ -1393,7 +1393,7 @@ Use these names for Figma pages and compositions. Existing URLs stay the same.
 - [ ] **StudioLayout.** Compose [StudioHeader](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--header) with workspace links, optional search and tools, examples, help and theme mode. Include [StudioFooter](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--footer) and an editor composition with the footer hidden.
 - [ ] **[Footer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=713-5815).** Preserve the newer styling. Compare [all variants](http://localhost:6006/?path=/story/ui-layout-footer--all-variants), [saved portfolio](http://localhost:6006/?path=/story/ui-layout-footer--saved-portfolio) and [mobile](http://localhost:6006/?path=/story/ui-layout-footer--mobile). Cover owner or product identity, description, grouped links or custom navigation, Explore and contact links, optional action and platform invitation, credit or copyright, language and theme settings. Check missing optional content and stacked mobile rows.
 
-The [root PageShell](apps/my-dev-studio/src/components/page-shell/PageShell.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) scopes appearance. [Runtime storage](packages/runtime/src/storage/themeStorage.ts) owns saved preferences. Keep shared components independent of page ownership.
+The [root PageShell](apps/mydevstudio/src/components/page-shell/PageShell.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) scopes appearance. [Runtime storage](packages/runtime/src/storage/themeStorage.ts) owns saved preferences. Keep shared components independent of page ownership.
 
 ### Appearance and pickers
 
@@ -1508,7 +1508,7 @@ The following differences were open at the December review. Check the [live bind
 
 ### Recheck the foundations
 
-Run `pnpm --filter @mydevstudio/ui exec vitest run src/styles src/theme` for styles, palette and scope checks. When persisted options change, [synchronize the packaged model](docs/reference/shared-packages.md#synchronize-persisted-choices). Build with `pnpm --filter my-dev-studio build:e2e` and repeat the [appearance and portfolio checks](docs/testing/manual-testing.md#contents) for a named theme and a published page without a brand override.
+Run `pnpm --filter @mydevstudio/ui exec vitest run src/styles src/theme` for styles, palette and scope checks. When persisted options change, [synchronize the packaged model](docs/reference/shared-packages.md#synchronize-persisted-choices). Build with `pnpm --filter mydevstudio build:e2e` and repeat the [appearance and portfolio checks](docs/testing/manual-testing.md#contents) for a named theme and a published page without a brand override.
 
 The recorded workspace checks used Node 26.13.1 and pnpm 12.26.0. Frozen installation, exports, architecture, catalogs, 21 focused UI cases, typecheck, fixture and Storybook builds passed. The themes playground ran at 1440px and 390px. The design schema linter 0.4.0 reported zero errors and 18 warnings on the original review, then 19 warnings after the transparent ghost-button check. The earlier formatting run flagged two unrelated files on the baseline. These measurements apply only to that snapshot.
 

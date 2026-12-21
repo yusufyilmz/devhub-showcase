@@ -12,7 +12,7 @@ const meta = {
     requestId: "10000000-0000-4000-8000-000000000001",
   },
   component: StarterApplyForm,
-  id: "apps-my-dev-studio-views-pageforge-starter-apply-form",
+  id: "apps-mydevstudio-views-pageforge-starter-apply-form",
   title: "PageForge/Templates/Starter Apply Form",
 } satisfies Meta<typeof StarterApplyForm>;
 

@@ -49,7 +49,7 @@ export default async function LoginPage({
         termsHref: `${env.MYDEVSTUDIO_ORIGIN}/auth/terms`,
       }}
       siteText={{
-        ...login.siteLoginScreen["my-dev-studio"],
+        ...login.siteLoginScreen.mydevstudio,
         brand: "↗ MyDevPortfolio",
         submitLabel: tr ? "Portfolyomu aç →" : "Open my portfolio →",
       }}

@@ -6,5 +6,5 @@
 4. **Check the working tree.** Other agents may be editing the same checkout. Run `git status`, preserve staged and unstaged work, and never restore files you did not change.
 5. **Plan the gap** between existing behavior and the acceptance criteria. Name the existing composition you will extend for each region. Ask the user before removing a visible section or feature.
 6. **Implement** with the repository skills for each touched package. Keep copy in `@internal/config/i18n` for both English and Turkish.
-7. **Verify**: affected unit tests, typecheck, catalogs, and the browser screenshots described in [visual direction](../references/visual-direction.md#evidence). Run the relevant Playwright specs under `apps/my-dev-studio/uitests/e2e`.
+7. **Verify**: affected unit tests, typecheck, catalogs, and the browser screenshots described in [visual direction](../references/visual-direction.md#evidence). Run the relevant Playwright specs under `apps/mydevstudio/uitests/e2e`.
 8. **Report** what changed, what was removed, the commands run and any gaps. For roadmap features follow the [manual guide](../../manual-feature-guide/SKILL.md) for **How to test**. Change Verification or ticket status only when requested.

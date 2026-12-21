@@ -20,7 +20,7 @@ function versionFixture(fixture: ReturnType<typeof project>, env: NodeJS.Process
   fixture.write("pnpm-workspace.yaml", 'packages: ["public-packages/*", "apps/*", "packages/*"]');
   fixture.write(".changeset/config.json", JSON.stringify(yaml(".changeset/config.json")));
   for (const [dir, name] of [
-    ["apps/studio", "my-dev-studio"],
+    ["apps/studio", "mydevstudio"],
     ["apps/stories", "storybook-app"],
     ["packages/test", "@internal/test"],
   ]) {

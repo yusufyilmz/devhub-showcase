@@ -340,8 +340,8 @@
                     "group": [
                       "@internal/**",
                       "@/**",
-                      "my-dev-studio",
-                      "my-dev-studio/**",
+                      "mydevstudio",
+                      "mydevstudio/**",
                       "storybook-app",
                       "storybook-app/**",
                       "apps/**",

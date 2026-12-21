@@ -24,7 +24,7 @@ Keep the existing package name after the slash. Biome and TypeScript presets now
 
 The former environment and translation workspaces are now `@internal/config/env`, `@internal/config/i18n` and `@internal/config/i18n/react`. Keep server validation and React bindings on separate entry points.
 
-Keep the names and directories of `my-dev-studio`, `storybook-app` and the workspace root unchanged.
+Keep the names and directories of `mydevstudio`, `storybook-app` and the workspace root unchanged.
 
 ## CLI and private packages
 

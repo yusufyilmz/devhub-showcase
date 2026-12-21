@@ -9,7 +9,7 @@ import { repoRoot } from "../../shared/repository.ts";
 
 describe("Studio styles", () => {
   it("emits document and browser defaults once in the Studio stylesheet", async () => {
-    const entry = resolve(repoRoot, "apps/my-dev-studio/src/styles/globals.css");
+    const entry = resolve(repoRoot, "apps/mydevstudio/src/styles/globals.css");
     const compiler = await compile(await readFile(entry, "utf8"), {
       base: dirname(entry),
       onDependency() {},

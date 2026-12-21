@@ -11,7 +11,7 @@ const meta = {
     requestId: "11111111-1111-4111-8111-111111111111",
   },
   component: CreatePageForm,
-  id: "apps-my-dev-studio-views-pageforge-create-page-form",
+  id: "apps-mydevstudio-views-pageforge-create-page-form",
   title: "PageForge/Site/Create Page Form",
 } satisfies Meta<typeof CreatePageForm>;
 

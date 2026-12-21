@@ -633,7 +633,101 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.2.0(@noble/hashes@2.5.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
-  apps/my-dev-studio:
+  apps/mydevportfolio:
+    dependencies:
+      '@fontsource-variable/noto-sans-thai':
+        specifier: 'catalog:'
+        version: 5.3.1
+      '@fontsource/sarabun':
+        specifier: 'catalog:'
+        version: 5.3.1
+      '@internal/assistant':
+        specifier: workspace:*
+        version: link:../../packages/assistant
+      '@internal/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@internal/lib':
+        specifier: workspace:*
+        version: link:../../packages/lib
+      '@internal/pageforge':
+        specifier: workspace:*
+        version: link:../../packages/pageforge
+      '@internal/runtime':
+        specifier: workspace:*
+        version: link:../../packages/runtime
+      '@internal/types':
+        specifier: workspace:*
+        version: link:../../packages/types
+      '@mydevstudio/services':
+        specifier: workspace:*
+        version: link:../../public-packages/services
+      '@mydevstudio/ui':
+        specifier: workspace:*
+        version: link:../../public-packages/ui
+      '@supabase/ssr':
+        specifier: 'catalog:'
+        version: 0.12.7(@supabase/supabase-js@2.120.0(@opentelemetry/api@1.9.1))
+      '@supabase/supabase-js':
+        specifier: 'catalog:'
+        version: 2.120.0(@opentelemetry/api@1.9.1)
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.94.0(@types/react@19.3.3)(react@19.3.1)
+      next:
+        specifier: 'catalog:'
+        version: 16.5.1(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      sharp:
+        specifier: 'catalog:'
+        version: 0.35.6(@types/node@26.6.12)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@mydevstudio/devtools':
+        specifier: workspace:*
+        version: link:../../public-packages/devtools
+      '@playwright/test':
+        specifier: 'catalog:'
+        version: 1.66.0
+      '@storybook/react-vite':
+        specifier: 'catalog:'
+        version: 11.0.7(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-docgen@8.0.5(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.7(@types/react@19.3.3)(prettier@2.8.8)(react@19.3.1))(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+      '@tailwindcss/postcss':
+        specifier: 'catalog:'
+        version: 4.3.5
+      '@testing-library/react':
+        specifier: 'catalog:'
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      postcss:
+        specifier: 'catalog:'
+        version: 8.5.33
+      storybook:
+        specifier: 'catalog:'
+        version: 11.0.7(@types/react@19.3.3)(prettier@2.8.8)(react@19.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.2.0(@noble/hashes@2.5.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+
+  apps/mydevstudio:
     dependencies:
       '@fontsource-variable/noto-sans-thai':
         specifier: 'catalog:'
@@ -699,100 +793,6 @@ importers:
       '@internal/test':
         specifier: workspace:*
         version: link:../../packages/test
-      '@mydevstudio/devtools':
-        specifier: workspace:*
-        version: link:../../public-packages/devtools
-      '@playwright/test':
-        specifier: 'catalog:'
-        version: 1.66.0
-      '@storybook/react-vite':
-        specifier: 'catalog:'
-        version: 11.0.7(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-docgen@8.0.5(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.7(@types/react@19.3.3)(prettier@2.8.8)(react@19.3.1))(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-      '@tailwindcss/postcss':
-        specifier: 'catalog:'
-        version: 4.3.5
-      '@testing-library/react':
-        specifier: 'catalog:'
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.12
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.3.3
-      '@types/react-dom':
-        specifier: 'catalog:'
-        version: 19.3.0(@types/react@19.3.3)
-      postcss:
-        specifier: 'catalog:'
-        version: 8.5.33
-      storybook:
-        specifier: 'catalog:'
-        version: 11.0.7(@types/react@19.3.3)(prettier@2.8.8)(react@19.3.1)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.1.2
-      vitest:
-        specifier: 'catalog:'
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.2.0(@noble/hashes@2.5.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-
-  apps/mydevportfolio:
-    dependencies:
-      '@fontsource-variable/noto-sans-thai':
-        specifier: 'catalog:'
-        version: 5.3.1
-      '@fontsource/sarabun':
-        specifier: 'catalog:'
-        version: 5.3.1
-      '@internal/assistant':
-        specifier: workspace:*
-        version: link:../../packages/assistant
-      '@internal/config':
-        specifier: workspace:*
-        version: link:../../packages/config
-      '@internal/lib':
-        specifier: workspace:*
-        version: link:../../packages/lib
-      '@internal/pageforge':
-        specifier: workspace:*
-        version: link:../../packages/pageforge
-      '@internal/runtime':
-        specifier: workspace:*
-        version: link:../../packages/runtime
-      '@internal/types':
-        specifier: workspace:*
-        version: link:../../packages/types
-      '@mydevstudio/services':
-        specifier: workspace:*
-        version: link:../../public-packages/services
-      '@mydevstudio/ui':
-        specifier: workspace:*
-        version: link:../../public-packages/ui
-      '@supabase/ssr':
-        specifier: 'catalog:'
-        version: 0.12.7(@supabase/supabase-js@2.120.0(@opentelemetry/api@1.9.1))
-      '@supabase/supabase-js':
-        specifier: 'catalog:'
-        version: 2.120.0(@opentelemetry/api@1.9.1)
-      lucide-react:
-        specifier: 'catalog:'
-        version: 1.94.0(@types/react@19.3.3)(react@19.3.1)
-      next:
-        specifier: 'catalog:'
-        version: 16.5.1(@babel/core@7.29.21(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react:
-        specifier: 'catalog:'
-        version: 19.3.1
-      react-dom:
-        specifier: 'catalog:'
-        version: 19.3.1(react@19.3.1)
-      sharp:
-        specifier: 'catalog:'
-        version: 0.35.6(@types/node@26.6.12)
-      zod:
-        specifier: 'catalog:'
-        version: 4.6.7
-    devDependencies:
       '@mydevstudio/devtools':
         specifier: workspace:*
         version: link:../../public-packages/devtools

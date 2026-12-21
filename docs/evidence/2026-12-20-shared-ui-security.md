@@ -8,7 +8,7 @@ The review started at `9912e7a100ecdb723c4dcd63d0c311057f4a2235` on `main`. The 
 
 The [password form](../../public-packages/ui/src/forms/site-login/login-panel.tsx) now declares POST and targets the host's session endpoint in the initial HTML. Before the fix, the [server-rendered markup test](../../public-packages/ui/src/forms/site-login/login-panel.test.tsx) reported GET. The regression test now verifies both the method and destination. The JavaScript handler still submits JSON by POST.
 
-The [Studio login page](../../apps/my-dev-studio/src/app/(platform)/login/page.tsx) supplies the fixed [session path](../../packages/config/src/urls/index.ts) `/api/auth/session`. The [sign-in handler](../../public-packages/services/src/auth/create-auth-handler.ts) expects JSON, so completing sign-in in Studio still requires JavaScript. Other applications must supply a trusted endpoint through the [login configuration](../../public-packages/ui/README.md#sign-in-and-localization).
+The [Studio login page](../../apps/mydevstudio/src/app/(platform)/login/page.tsx) supplies the fixed [session path](../../packages/config/src/urls/index.ts) `/api/auth/session`. The [sign-in handler](../../public-packages/services/src/auth/create-auth-handler.ts) expects JSON, so completing sign-in in Studio still requires JavaScript. Other applications must supply a trusted endpoint through the [login configuration](../../public-packages/ui/README.md#sign-in-and-localization).
 
 ## Verification
 

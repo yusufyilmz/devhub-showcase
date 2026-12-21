@@ -1,10 +1,10 @@
 # MyDevPortfolio and Studio route ownership
 
-[MyDevPortfolio](../../apps/mydevportfolio/package.json) runs on port 3002 and edits portfolios. [MyDevStudio](../../apps/my-dev-studio/package.json) runs on port 3001 and keeps the existing public URLs, PageForge sites, moderation, managed portfolios and the original editor. Stopping either editor requires no data transfer.
+[MyDevPortfolio](../../apps/mydevportfolio/package.json) runs on port 3002 and edits portfolios. [MyDevStudio](../../apps/mydevstudio/package.json) runs on port 3001 and keeps the existing public URLs, PageForge sites, moderation, managed portfolios and the original editor. Stopping either editor requires no data transfer.
 
 ## Account and draft
 
-Use one Supabase project per environment. Studio owns [migrations](../../apps/my-dev-studio/supabase/migrations), the [handle registry](../../apps/my-dev-studio/supabase/migrations/20261204093000_handle_claims.sql) and the [scheduled publication worker](../../apps/my-dev-studio/src/app/api/cron/publications/route.ts). Keep production credentials and data out of local tests.
+Use one Supabase project per environment. Studio owns [migrations](../../apps/mydevstudio/supabase/migrations), the [handle registry](../../apps/mydevstudio/supabase/migrations/20261204093000_handle_claims.sql) and the [scheduled publication worker](../../apps/mydevstudio/src/app/api/cron/publications/route.ts). Keep production credentials and data out of local tests.
 
 | Request | Host | Authority and behavior |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Use `MYDEVPORTFOLIO_ORIGIN` for authoring and `MYDEVSTUDIO_ORIGIN` for [public a
 
 ## Studio route baseline
 
-The following are expected outcomes from [Studio routing](../../apps/my-dev-studio/next.config.mjs) and its [published readers](../../apps/my-dev-studio/src/features/pageforge/portfolios/public/get-profile.ts). The examples use fictional handles. Status codes describe direct requests before following redirects.
+The following are expected outcomes from [Studio routing](../../apps/mydevstudio/next.config.mjs) and its [published readers](../../apps/mydevstudio/src/features/pageforge/portfolios/public/get-profile.ts). The examples use fictional handles. Status codes describe direct requests before following redirects.
 
 | Studio path | Status and canonical destination | Source and restrictions |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ The following are expected outcomes from [Studio routing](../../apps/my-dev-stud
 
 Studio serves approved release media at `/api/pageforge/media/{handle}/{assetId}`. Private site files stay under authorized Studio routes. Withdrawing the release removes visitor access to its media.
 
-The [domain proxy](../../apps/my-dev-studio/src/proxy.ts) rewrites a verified active host to its own Studio release. It redirects a known inactive domain to the hosted path and rejects unknown hosts. Preserve the [PageForge release boundary](pageforge-release-boundaries.md) and never redirect an entire handle namespace into the editor.
+The [domain proxy](../../apps/mydevstudio/src/proxy.ts) rewrites a verified active host to its own Studio release. It redirects a known inactive domain to the hosted path and rejects unknown hosts. Preserve the [PageForge release boundary](pageforge-release-boundaries.md) and never redirect an entire handle namespace into the editor.
 
 ## Rehearsal and rollback
 
@@ -51,7 +51,7 @@ Build both fixture apps, then run the checks from the repository root.
 
 ```sh
 pnpm exec vitest run --project mydevportfolio apps/mydevportfolio/uitests/compatibility/owner-handoff.test.ts
-pnpm --filter my-dev-studio build:e2e
+pnpm --filter mydevstudio build:e2e
 pnpm --filter mydevportfolio build:e2e
 MYDEVPORTFOLIO_COMPAT=1 pnpm --filter mydevportfolio exec playwright test compatibility
 ```

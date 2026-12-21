@@ -23,7 +23,7 @@ The PDF template is in [templates/cv.json.hbs](templates/cv.json.hbs). Shared re
 
 ## Integration boundaries
 
-- MyDevStudio owns [access and billing adapters](../../apps/my-dev-studio/src/features/assistant), routes, Server Actions and the signed-in workspace. It passes profile snapshots, actions, account controls and published source links to the UI.
+- MyDevStudio owns [access and billing adapters](../../apps/mydevstudio/src/features/assistant), routes, Server Actions and the signed-in workspace. It passes profile snapshots, actions, account controls and published source links to the UI.
 - Import the three `/ui` entries from React code. Use `@internal/assistant/chat`, `@internal/assistant/studio` and `@internal/assistant/jobs` for server workflows. Provider clients and PDF code stay out of the browser.
 - Visitor history uses `@internal/runtime/storage` and is scoped to the portfolio and revision. The main portfolio streams answers. Premium portfolios use an injected Server Action.
 - The [companion service](../lib/src/services/companion/index.ts) verifies the user and request origin and stores progress. Guide actions come from local code. A remote feature record can supply copy and progress only.

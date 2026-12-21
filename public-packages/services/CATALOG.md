@@ -40,7 +40,7 @@ Use `@mydevstudio/services/auth` for `requireConfirmedUser`, `AuthAccessError`, 
 | `@mydevstudio/services/billing/stripe` | Sandbox Stripe gateway, pricing, checkout, portal, leases and synchronization |
 | `@mydevstudio/services/billing/simulated-order` | Simulated payment validation, order transitions and idempotent retries |
 
-The host supplies a `BillingStore`, verified identities, feature rules and limits. [Studio](../../apps/my-dev-studio/src/features/billing) connects these to the [billing controls](../ui/src/displays/billing).
+The host supplies a `BillingStore`, verified identities, feature rules and limits. [Studio](../../apps/mydevstudio/src/features/billing) connects these to the [billing controls](../ui/src/displays/billing).
 
 ## HTTP bodies
 

@@ -5,22 +5,21 @@ import { describe, expect, it } from "vitest";
 import { storyGlobs } from "./story-scope";
 
 const current = "../../../public-packages/ui/src/chat/chat-window/ChatWindow.stories.tsx";
-const shell = "../../../apps/my-dev-studio/src/components/page-shell/page-shell.stories.tsx";
+const shell = "../../../apps/mydevstudio/src/components/page-shell/page-shell.stories.tsx";
 const assistant = "../../../packages/assistant/src/chat/ui/PortfolioVisitorChat.stories.tsx";
 const welcome = "../src/stories/welcome.stories.tsx";
 const guide = "../src/stories/pageforge-guide.stories.tsx";
-const live =
-  "../../../apps/my-dev-studio/src/features/pageforge/site-builder/SitesView.stories.tsx";
+const live = "../../../apps/mydevstudio/src/features/pageforge/site-builder/SitesView.stories.tsx";
 const portfolio =
-  "../../../apps/my-dev-studio/src/features/pageforge/portfolios/public/engineer/EngineerPage.stories.tsx";
-const home = "../../../apps/my-dev-studio/src/features/platform/home/HomePage.stories.tsx";
+  "../../../apps/mydevstudio/src/features/pageforge/portfolios/public/engineer/EngineerPage.stories.tsx";
+const home = "../../../apps/mydevstudio/src/features/platform/home/HomePage.stories.tsx";
 const mixed = "../src/stories/migration-qa.stories.tsx";
 const sections = "../src/stories/section-library.stories.tsx";
 const effects = "../src/stories/effects.stories.tsx";
 const catalog = "../src/stories/pageforge-mockups/SectionCatalog.stories.tsx";
 const builder = "../src/stories/pageforge-mockups/PageForge.stories.tsx";
 const services = "../src/stories/pageforge-mockups/services-composition.stories.tsx";
-const studio = "../../../apps/my-dev-studio/src/features/studio-home/StudioHome.stories.tsx";
+const studio = "../../../apps/mydevstudio/src/features/studio-home/StudioHome.stories.tsx";
 const fixtures = [
   current,
   shell,

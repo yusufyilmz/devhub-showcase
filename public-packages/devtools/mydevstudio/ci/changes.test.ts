@@ -37,7 +37,7 @@ describe("Studio deployment selection", () => {
   });
 
   it("selects only Studio for app and shared changes and skips unrelated paths", () => {
-    expect(classifyChanges(["apps/my-dev-studio/package.json"])).toEqual({ studio: true });
+    expect(classifyChanges(["apps/mydevstudio/package.json"])).toEqual({ studio: true });
     expect(classifyChanges(["packages/test/support/vitest-setup.ts"])).toEqual({ studio: true });
     expect(classifyChanges(["public-packages/ui/src/index.ts"])).toEqual({ studio: true });
     expect(classifyChanges(["public-packages/devtools/mydevstudio/ci/changes.ts"])).toEqual({
@@ -57,7 +57,7 @@ describe("Studio deployment selection", () => {
     const portfolio = ["--paths", "--app", "mydevportfolio", "--app-path", "apps/mydevportfolio/"];
     for (const [file, studio, mydevportfolio] of [
       ["apps/mydevportfolio/src/app/layout.tsx", false, true],
-      ["apps/my-dev-studio/src/app/layout.tsx", true, false],
+      ["apps/mydevstudio/src/app/layout.tsx", true, false],
       ["packages/pageforge/src/portfolio/index.ts", true, true],
       ["public-packages/ui/src/styles/foundation.css", true, true],
     ] as const) {

@@ -11,7 +11,7 @@ export { changedPaths } from "../../ci/changes.ts";
 /** This repository's rules. Other repositories pass their own to `devtools ci changes`. */
 export const studioRules: ChangeRules = {
   app: "studio",
-  appPaths: ["apps/my-dev-studio/"],
+  appPaths: ["apps/mydevstudio/"],
   sharedFiles: [
     "package.json",
     "pnpm-lock.yaml",

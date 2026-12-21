@@ -5,7 +5,7 @@ import { defineConfig, devices } from "@playwright/test";
 import { fixtureEnv } from "./uitests/fixture-env.mjs";
 
 const together = process.env.MYDEVPORTFOLIO_COMPAT === "1";
-const studio = resolve(__dirname, "../my-dev-studio");
+const studio = resolve(__dirname, "../mydevstudio");
 
 function studioHost(port: number, builder: boolean) {
   const url = `http://localhost:${port}`;

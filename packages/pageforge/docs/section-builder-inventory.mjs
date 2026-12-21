@@ -447,8 +447,8 @@ const stories = storyFiles.flatMap((f) => f.stories);
 deepStrictEqual([storyFiles.length, stories.length], [131, 417]);
 ok(storyFiles.every((f) => f.stories.length));
 const support = {
-  "faq.tsx": "apps/my-dev-studio/src/features/platform/home/sections/HomeFAQSection.tsx",
-  "hero.tsx": "apps/my-dev-studio/src/features/platform/home/sections/HomeHeroSection.tsx",
+  "faq.tsx": "apps/mydevstudio/src/features/platform/home/sections/HomeFAQSection.tsx",
+  "hero.tsx": "apps/mydevstudio/src/features/platform/home/sections/HomeHeroSection.tsx",
   "renderers.tsx": `${sections}RenderSection.tsx`,
   "section-content-frame.tsx": `${sections}core/section-frame.tsx`,
 };
