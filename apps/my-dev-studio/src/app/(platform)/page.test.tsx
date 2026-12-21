@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -101,10 +101,22 @@ describe("HomePage", () => {
   });
 
   it("carries the chosen demo theme into the section explorer", async () => {
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(private readonly callback: IntersectionObserverCallback) {}
+        observe() {
+          this.callback([{ isIntersecting: true } as IntersectionObserverEntry], this as never);
+        }
+        disconnect() {}
+      },
+    );
     const { container } = render(await Page());
     fireEvent.click(screen.getByRole("radio", { name: "Paper" }));
-    const frames = [...container.querySelectorAll("#section-library [data-portfolio-theme]")];
-    expect(frames.length).toBeGreaterThan(0);
-    for (const frame of frames) expect(frame.getAttribute("data-portfolio-theme")).toBe("paper");
+    await waitFor(() => {
+      const frames = [...container.querySelectorAll("#section-library [data-portfolio-theme]")];
+      expect(frames.length).toBeGreaterThan(0);
+      for (const frame of frames) expect(frame.getAttribute("data-portfolio-theme")).toBe("paper");
+    }, { timeout: 4000 });
   });
 });
