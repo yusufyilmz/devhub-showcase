@@ -23,7 +23,7 @@ Use the default build index for the [UI catalog](../CATALOG.md). The [manual che
 The [family register](figma/ui-migration-register.csv) records the source files, Figma IDs, Storybook examples and review gaps for each component family. Store paths relative to the repository root. Set `stories` to the owning CSF paths and `story_ids` to the real IDs from the generated index. Use `storybook_variants` for JSON entries with `nodeId`, `storyId`, and an optional `cell` equal to the gallery label. Record missing implementations, unmapped variants and shared specimens in `storybook_gap`. Record render, accessibility, and Dev Mode evidence in their existing columns. A valid entry proves the story resolves in the index.
 
 ```sh
-pnpm --filter storybook exec storybook index -o /tmp/ui-catalogue-index.json
+pnpm --filter storybook-app exec storybook index -o /tmp/ui-catalogue-index.json
 node apps/storybook-app/scripts/check-catalogue.ts /tmp/ui-catalogue-index.json
 ```
 

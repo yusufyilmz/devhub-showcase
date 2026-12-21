@@ -1333,7 +1333,7 @@ pnpm exec biome check public-packages/ui/src/<folder>
 pnpm test:storybook public-packages/ui/src/<folder>
 pnpm check:ui-effects
 pnpm verify:affected
-pnpm --filter storybook build-storybook:ui
+pnpm --filter storybook-app build-storybook:ui
 ```
 
 `pnpm check:ui-effects` compares components against a [fixed baseline](public-packages/devtools/mystudio/configs/ui-effects/component-baseline.json). Investigate flags against the owning surface before changing styles.

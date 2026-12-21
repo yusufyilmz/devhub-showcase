@@ -9,7 +9,7 @@ Open [PageForge → Start here](http://127.0.0.1:6006/?path=/story/pageforge-sta
 [Foundations](http://localhost:6006/?path=/story/storybook-foundations--overview) displays the shared tokens. Use the toolbar to select brand, light/dark mode, density, radius, viewport and motion. Stories with fixed inline scopes can compare palettes on the same canvas. Storybook does not write portfolio preferences.
 
 ```sh
-STORYBOOK_SCOPE=combined pnpm --filter storybook build-storybook
+STORYBOOK_SCOPE=combined pnpm --filter storybook-app build-storybook
 STORYBOOK_SCOPE=combined pnpm test:storybook \
   apps/storybook-app/src/stories/welcome.stories.tsx \
   apps/storybook-app/src/stories/foundations.stories.tsx \

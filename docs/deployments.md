@@ -80,7 +80,7 @@ Primary references: [GitHub Actions billing](https://docs.github.com/en/billing/
 
 ## Storybook on GitHub Pages
 
-Use `pnpm --filter storybook build-storybook`; the static output is `apps/storybook-app/storybook-static`. The separate [Pages workflow](../.github/workflows/deploy-storybook.yml) builds and deploys on matching pushes to `main` or a manual run from `main`. Pages must use GitHub Actions as its publishing source. Keep deployed stories based on fictional fixtures; do not include production credentials or private data. When changing asset paths, verify both the Storybook manager and iframe under the repository subpath.
+Use `pnpm --filter storybook-app build-storybook`; the static output is `apps/storybook-app/storybook-static`. The separate [Pages workflow](../.github/workflows/deploy-storybook.yml) builds and deploys on matching pushes to `main` or a manual run from `main`. Pages must use GitHub Actions as its publishing source. Keep deployed stories based on fictional fixtures; do not include production credentials or private data. When changing asset paths, verify both the Storybook manager and iframe under the repository subpath.
 
 ## Verification
 

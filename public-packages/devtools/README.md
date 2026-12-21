@@ -281,7 +281,7 @@ These commands run through Turbo. Hosts with matching tasks can use `pnpm exec d
 | --- | --- | --- |
 | `pnpm check` | `//#check:tasks` | Run the pre-commit checks plus Biome and Markdownlint on the staged snapshot without writing fixes. |
 | `pnpm check:precommit` | `//#check:precommit:tasks` | Check affected skills, catalogs, agent instructions and staged secrets in parallel. The commit hook runs this group after `pnpm lint:staged` applies fixes. |
-| `pnpm verify` | `//#verify:tasks` | Run static checks, the vulnerability audit and the staged secret scan, then `typecheck:affected` and `test:affected`. |
+| `pnpm verify` | `//#verify:tasks` | Run static checks, the vulnerability audit and the staged secret scan, then `typecheck:affected` and cached per-package tests (`pnpm test`). |
 | `pnpm verify:full` | `//#verify:full:tasks` then `//#audit:quality:tasks` | Run the same initial checks, all typechecks and tests, production and Storybook builds, then maintenance audits. Each stage requires the previous one to pass. |
 | `pnpm check:health` | `//#health:tasks` | Run maintenance checks and write `reports/health/latest.md` and `latest.json`. Findings are advisory. Incomplete results fail the command. |
 | `pnpm quality:audit` | `//#audit:quality:tasks` | Run the full audit including package lint. The `pnpm audit:quality` alias still works. |

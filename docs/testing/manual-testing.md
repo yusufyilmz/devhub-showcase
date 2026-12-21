@@ -197,7 +197,7 @@ This is the central manual acceptance-test catalog for work implemented in this 
 - For every run record environment URL, commit/PR, tester, date, account role, prerequisites, actual outcome and screenshot/trace or safe error evidence. Start as **Not run**, then use **Pass**, **Fail** or **Blocked** with a reason. Do not record credentials, tokens or real private portfolio content.
 - All feature rows start **Not run**. Previously passing automated tests or GitHub CI do not turn these manual checklists into completed manual runs. Live deployment/provider verification stays separate.
 
-For local fixture setup and commands, see [testing and verification](../testing.md). Local Storybook starts with `pnpm --filter storybook storybook` at [localhost:6006](http://localhost:6006/), path `/`.
+For local fixture setup and commands, see [testing and verification](../testing.md). Local Storybook starts with `pnpm --filter storybook-app storybook` at [localhost:6006](http://localhost:6006/), path `/`.
 
 Deployment tooling covers app routing, non-blocking Code Quality, and free Actions. [App deployment guide](#deployments)
 
@@ -682,7 +682,7 @@ Run on 5 December 2026 in the selected `mystudio` checkout. Component and fixtur
 | `pnpm check:links --no-external` | Pass | No broken Markdown links. |
 | `pnpm check:docs` | Pass | - |
 | Targeted Markdown formatting and lint using the repository rules with automatic fixes disabled | Pass | Changed documentation passes; the global markdownlint configuration enables automatic fixes and includes all Markdown files, so it cannot safely be used for a scoped check in this checkout. |
-| `pnpm --filter storybook exec storybook tools test run` with the affected story files | Blocked | Sandbox rejects the browser test server: `listen EPERM` on `::1:23315`. Direct Vitest Storybook execution is blocked by the same restriction. |
+| `pnpm --filter storybook-app exec storybook tools test run` with the affected story files | Blocked | Sandbox rejects the browser test server: `listen EPERM` on `::1:23315`. Direct Vitest Storybook execution is blocked by the same restriction. |
 | `pnpm --filter mystudio exec playwright test uitests/e2e/studio/login/policies.spec.ts --project desktop-chromium --project mobile-chromium` | Blocked | Fixture server cannot bind `127.0.0.1:3101` (`listen EPERM`). Screenshots and manual theme comparison remain Not run. |
 | `pnpm --filter mystudio build:e2e` | Incomplete | Interrupted after remaining at the Turbopack compilation stage without further output; no successful build result. |
 | Hosted policy URLs, Google branding and provider consent | Not run | Deployment and Google Cloud branding configuration are still required. |
@@ -1226,7 +1226,7 @@ Scope: shared section typography, StudioButton Figma typography, and existing ra
 
 ### Prerequisites
 
-Use fictional Storybook fixtures. Run `pnpm --filter storybook storybook` on port 6006 with the repository Node/pnpm versions. Use the same viewport and toolbar appearance for comparisons. Figma requires access to the existing Mystudio file.
+Use fictional Storybook fixtures. Run `pnpm --filter storybook-app storybook` on port 6006 with the repository Node/pnpm versions. Use the same viewport and toolbar appearance for comparisons. Figma requires access to the existing Mystudio file.
 
 ### Manual checks
 
@@ -2920,7 +2920,7 @@ For the layout check alone, run `pnpm storybook` with the fictional fixtures. Op
 ### Contract and automated checks
 
 - Run `pnpm exec vitest run --project @internal/types --project @internal/lib --project @internal/pageforge packages/types/src/page/pageforge packages/lib/src/services/pageforge packages/pageforge/src` for the model, draft commands and composition. The strict v0 import shapes support settings without a theme, pages without SEO and text sections with a `text` field. Writes use v1. Other versions and unknown fields are rejected.
-- Run `pnpm --filter storybook build-storybook` to compile the populated, 320-pixel, empty and layout change fixtures.
+- Run `pnpm --filter storybook-app build-storybook` to compile the populated, 320-pixel, empty and layout change fixtures.
 
 ---
 
@@ -3603,7 +3603,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 **Shared buttons**
 
-Run `pnpm --filter storybook storybook` from the repository root. Use the Storybook fixtures with no account or external service required.
+Run `pnpm --filter storybook-app storybook` from the repository root. Use the Storybook fixtures with no account or external service required.
 
 `@mystudio/ui/button` provides the shared button and its named presets. Use `loading` for the pending label and spinner, `fullWidth` for the available width, and `colorScheme` with the default, outline, secondary or ghost variant. When a slotted action starts loading, the shared button renders a disabled pending control until the original child can be used again.
 
@@ -4323,7 +4323,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 **Scope/status:** Implemented. Shared controls use a flat surface: solid buttons with a top inset, transparent secondary actions, filled fields, and cards that wash on hover instead of lifting.
 
-**Prerequisites:** Run `pnpm --filter storybook storybook` and a local Mystudio build. Use fictional Storybook and browser fixtures.
+**Prerequisites:** Run `pnpm --filter storybook-app storybook` and a local Mystudio build. Use fictional Storybook and browser fixtures.
 
 Use the [shared setup and result rules](#before-you-start). Replace `test-owner`, `old-owner`, `other-owner` and `PROFILE_ID` with your disposable records. For app links replace `mystudio.vercel.app` with the matching preview; keep GitHub and local Storybook URLs as written. Editor tabs share the editor URL; they are not separate routes.
 
@@ -4478,7 +4478,7 @@ Studio and shared UI typechecks passed. The focused run passed 26 tests. The cur
 
 Run `pnpm storybook` on port 6006. Open [Card](http://localhost:6006/?path=/story/ui-cards-card--default) and [Button](http://localhost:6006/?path=/story/ui-actions-button--default). Choose Sand, Dark and Compact. Check that the selected settings persist between stories. Manual result **Not run**.
 
-For the mixed migration fixtures in steps 5–7, use the combined build or run `STORYBOOK_SCOPE=combined pnpm --filter storybook exec storybook dev -p 6008`. Use the built-in fictional data. No app account is needed. See the [category QA and Code Connect guide](../../public-packages/ui/docs/storybook.md).
+For the mixed migration fixtures in steps 5–7, use the combined build or run `STORYBOOK_SCOPE=combined pnpm --filter storybook-app exec storybook dev -p 6008`. Use the built-in fictional data. No app account is needed. See the [category QA and Code Connect guide](../../public-packages/ui/docs/storybook.md).
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4510,7 +4510,7 @@ Return to the [manual testing index](#index).
 
 **Scope/status:** Implemented. These checks use fictional Storybook fixtures.
 
-**Prerequisites:** Start `pnpm --filter storybook storybook` on port 6006. No account, migration, email app, or AI service is needed.
+**Prerequisites:** Start `pnpm --filter storybook-app storybook` on port 6006. No account, migration, email app, or AI service is needed.
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |

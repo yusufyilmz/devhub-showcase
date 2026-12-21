@@ -13,6 +13,6 @@ Run `pnpm storybook` from the repository root and open **PageForge → Trials**.
 | [Page actions](http://127.0.0.1:6006/?path=/story/pageforge--page-actions) and [Section actions](http://127.0.0.1:6006/?path=/story/pageforge--section-actions) | Add content from an edge, hide and restore, delete and undo. |
 | [Shared page reader](http://127.0.0.1:6006/?path=/story/pageforge--shared-page-reader) | Check the reading order of a saved example with hidden content. |
 
-The first [divider experiment](divider.html) predates the stories. It uses the workspace version of PageForge. Run `pnpm --filter storybook exec vite --host 127.0.0.1 --port 5186 --strictPort` and [open the paper](http://127.0.0.1:5186/src/stories/pageforge-mockups/divider.html). Drag a border, add a column and undo.
+The first [divider experiment](divider.html) predates the stories. It uses the workspace version of PageForge. Run `pnpm --filter storybook-app exec vite --host 127.0.0.1 --port 5186 --strictPort` and [open the paper](http://127.0.0.1:5186/src/stories/pageforge-mockups/divider.html). Drag a border, add a column and undo.
 
 The [manual guide](../../../../../docs/testing/manual-testing.md#pageforge-page-builder) also covers the Studio preview. Mockups use fictional content and do not publish to a site.

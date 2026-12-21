@@ -137,14 +137,14 @@ describe("workspace verification scripts", () => {
     expect(scripts["lint:staged"]).toContain("--concurrent false");
   });
 
-  it("runs affected types and tests by default, with all workspaces and builds in full mode", () => {
+  it("runs affected types and cached per-package tests by default, with all workspaces and builds in full mode", () => {
     const { tasks } = turboConfig;
     expect(scripts["check:verify"]).toContain("//#verify:types");
     expect(tasks["//#verify:tasks"].dependsOn).toEqual(["//#verify:tests"]);
     expect(tasks["//#verify:tests"].dependsOn).toEqual(["//#verify:types"]);
     expect(tasks["//#verify:types"].dependsOn).toEqual(["//#verify:checks"]);
     expect(scripts["verify:types"]).toBe("pnpm typecheck:affected");
-    expect(scripts["verify:tests"]).toBe("vitest run --changed=main");
+    expect(scripts["verify:tests"]).toBe("pnpm test");
     expect(scripts["typecheck:affected"]).toBe("tsc --noEmit && turbo run typecheck --affected");
     expect(scripts["test:affected"]).toBe("turbo run test --affected --concurrency=2");
     expect(tasks["//#verify:full:tasks"].dependsOn).toEqual(["//#verify:builds"]);
@@ -157,7 +157,7 @@ describe("workspace verification scripts", () => {
     expect(turboConfig.global.ui).toBe("tui");
     expect(turboConfig.tasks["//#check:security"].cache).toBe(false);
     expect(turboConfig.tasks["//#check:secrets"].cache).toBe(false);
-    expect(scripts["build:verify"]).toBe("turbo run build storybook#build-storybook");
+    expect(scripts["build:verify"]).toBe("turbo run build storybook-app#build-storybook");
     expect(scripts["verify:full"]).toBe("devtools verify --full");
     expect(scripts["verify:full:types"]).toBe("devtools check-types");
     expect(scripts["verify:full:tests"]).toBe("vitest run");

@@ -8,7 +8,7 @@ import { skipExtraSnapshots } from "./tooling/chromatic-default-stories.ts";
 import { getMonorepoAliases } from "./tooling/monorepo-aliases.ts";
 
 const storybookDir = fileURLToPath(new URL("./", import.meta.url));
-const studioDir = fileURLToPath(new URL("../../mystudio/", import.meta.url));
+const studioDir = fileURLToPath(new URL("../../devstudio/", import.meta.url));
 const artworkDir = fileURLToPath(
   new URL("../../../public-packages/ui/src/assets/artwork", import.meta.url),
 );

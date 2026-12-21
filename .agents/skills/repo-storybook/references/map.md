@@ -24,7 +24,7 @@ Use the default index for the [UI catalog and register](../../../../public-packa
 
 ```sh
 index="$(mktemp -d)/index.json"
-STORYBOOK_SCOPE=current pnpm --filter storybook exec storybook index -o "$index"
+STORYBOOK_SCOPE=current pnpm --filter storybook-app exec storybook index -o "$index"
 node apps/storybook-app/scripts/check-catalogue.ts "$index"
 ```
 
@@ -32,6 +32,6 @@ For a manual preview URL, repeat the index command with `STORYBOOK_SCOPE=combine
 
 ## Test and build
 
-- **Host changes.** Run `pnpm --filter storybook typecheck` and the relevant host tests, for example `pnpm exec vitest run --project storybook apps/storybook-app/.storybook/story-scope.test.ts`. Typecheck changed components in their own workspace too.
+- **Host changes.** Run `pnpm --filter storybook-app typecheck` and the relevant host tests, for example `pnpm exec vitest run --project storybook apps/storybook-app/.storybook/story-scope.test.ts`. Typecheck changed components in their own workspace too.
 - **Browser tests.** If Chromium is missing, run `pnpm exec playwright install chromium`. If no tests run, check the scope and file filter. Report interactions as unverified until they run.
-- **Static build.** Use `pnpm storybook:build` for the default build or `STORYBOOK_SCOPE=combined pnpm --filter storybook build-storybook` for the combined library. The [host scripts](../../../../apps/storybook-app/package.json) use `build` and `dev` for the separate Vite app.
+- **Static build.** Use `pnpm storybook:build` for the default build or `STORYBOOK_SCOPE=combined pnpm --filter storybook-app build-storybook` for the combined library. The [host scripts](../../../../apps/storybook-app/package.json) use `build` and `dev` for the separate Vite app.

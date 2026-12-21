@@ -57,7 +57,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build Storybook
-        run: pnpm --filter storybook build-storybook
+        run: pnpm --filter storybook-app --fail-if-no-match build-storybook
 
       - name: Verify output
         run: |
