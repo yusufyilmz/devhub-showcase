@@ -2,7 +2,7 @@
 
 ## When to read
 
-Use this guide to choose a check, run one suite or interpret CI. Run commands at the repository root with the toolchain in [package.json](../package.json). See the [Vitest projects](../vitest.config.mts) and [Playwright configuration](../apps/mydevstudio/playwright.config.ts) for exact settings.
+Use this guide to choose a check, run one suite or interpret CI. Run commands at the repository root with the toolchain in [package.json](../package.json). See the [Vitest projects](../vitest.config.mts), [Storybook browser tests](../vitest.storybook.config.mts) and [Playwright configuration](../apps/mydevstudio/playwright.config.ts) for exact settings.
 
 ## Manual feature catalog
 
@@ -24,7 +24,7 @@ Install with `pnpm install --frozen-lockfile`. Choose the command for the change
 | `pnpm verify:full`      | All typechecks and tests, builds and maintenance audits   |
 | `pnpm quality:audit`    | Package lint, duplication and dependency hygiene          |
 | `pnpm test`             | Cached workspace unit suites via Turbo                    |
-| `pnpm test:all`         | All Vitest projects in one process                        |
+| `pnpm test:all`         | Unit projects, then Storybook browser tests               |
 | `pnpm test:coverage`    | V8 coverage of the configured source subset               |
 | `pnpm build`            | Production workspace build                                |
 
@@ -58,7 +58,7 @@ The [Studio browser workflow](../.github/workflows/e2e.yml) is switched off in C
 
 ## Colocated unit tests
 
-Pair each source file with a sibling test of the same base name, such as `route.ts` and `route.test.ts`; component stories use `.stories.tsx`. Put hooks and cases inside the file’s `describe` suite. Keep component helpers at module scope. Shared setup and mocks live in [packages/test/support](../packages/test/support).
+Pair each source file with a sibling test of the same base name, such as `route.ts` and `route.test.ts`; component stories use `.stories.tsx`. Put hooks and cases inside the file’s `describe` suite. Keep component helpers at module scope. Shared setup and mocks live in [/public-packages/devtools/vitest](/public-packages/devtools/vitest).
 
 ## Choose meaningful tests
 
@@ -95,7 +95,7 @@ Use `pnpm --filter mydevstudio test:e2e` for all desktop and mobile journeys or 
 ## Test performance rules
 
 - Benchmark the same command, machine and pass/fail set before and after each change. Record wall time, CPU and the Vitest phase split. Repeat runs and compare against an isolated baseline so edits stay intact. Count actual setup calls before sharing expensive fixtures.
-- Run `pnpm test --force --summarize` to benchmark without Turbo cache hits. Turbo can run five workspaces at once. Each Vitest project allows four workers locally and two in CI. Keep [shared tests](../packages/test/vitest/node.ts), [UI](../public-packages/ui/vitest.config.mts) and [devtools](../public-packages/devtools/vitest.config.mts) aligned so `pnpm test:unit` can schedule them together.
+- Run `pnpm test --force --summarize` to benchmark without Turbo cache hits. Turbo can run five workspaces at once. Each Vitest project allows four workers locally and two in CI. Keep [shared tests](/public-packages/devtools/vitest/node.ts), [UI](../public-packages/ui/vitest.config.mts) and [devtools](../public-packages/devtools/vitest.config.mts) aligned so `pnpm test:unit` can schedule them together.
 - UI uses `vmForks` for component tests (`.test.tsx`). Each file gets a fresh VM context while workers reuse the DOM setup. Node tests (`.test.ts`) use `forks` because Tailwind needs native module hooks. Run `pnpm exec vitest run --project @mydevstudio/ui` to cover both groups.
 - Use `defineNodeConfig` or `defineReactConfig` from `packages/test/vitest/` for packages that share the test setup. Register packages in the root project list. Resolve migrations and fixtures from `import.meta.url` and load DOM matchers only when `window` exists.
 - Pass each Vitest file as a separate argument. If zsh’s lazy Node loader fails, use `pnpm exec node`. Report interrupted runs as inconclusive and record the actual failing tests for the comparison.

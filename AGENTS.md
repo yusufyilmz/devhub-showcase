@@ -77,7 +77,7 @@ For a first run, use `pnpm dev:setup` to create the app's local environment file
 - `pnpm verify:affected` — Run quick checks, affected types and tests
 - `pnpm verify:full` — Run static and security checks, all typechecks and tests, builds and maintenance audits
 
-For one test, run `pnpm exec vitest run --project <workspace-name> <file>` from the root. Repeat `--project` for multiple projects. Omitting it can cause a Storybook `groupOrder` conflict. For a single package typecheck, run `pnpm exec tsc --noEmit -p .` inside the package and preserve its exit code. After adding a workspace dependency, run `pnpm install --offline` before typechecking.
+For one test, run `pnpm exec vitest run --project <workspace-name> <file>` from the root. Repeat `--project` for multiple projects. For a story file, run `pnpm test:storybook <file>`; browser tests use their own `vitest.storybook.config.mts`. For a single package typecheck, run `pnpm exec tsc --noEmit -p .` inside the package and preserve its exit code. After adding a workspace dependency, run `pnpm install --offline` before typechecking.
 
 ## Hard Constraints
 

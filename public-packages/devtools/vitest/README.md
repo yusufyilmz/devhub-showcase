@@ -1,0 +1,11 @@
+# Shared test tooling
+
+Private workspace package `devtools` owns reusable fixtures, Storybook helpers, Vitest setup and framework mocks. Keep feature-specific tests beside their implementation.
+
+Exports include `devtools/vitest/setup`, `devtools/mocks/next-font-google`. Include the file extension for other fixture files.
+
+Run `pnpm test` from the repository root. Fixture data is fictional and carries no service credentials. Do not import this package into production application entry points.
+
+Playwright configs import `generateE2EConfig` from `devtools/playwright`. It defaults to desktop Chromium and Pixel 7, finds tests in the app's `e2e` folder, and captures screenshots and traces on failure. Pass app-specific server settings, a base URL, and any overrides as a Playwright config.
+
+Build Studio before running `pnpm test:e2e:studio` from the repository root.

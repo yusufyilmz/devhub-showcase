@@ -104,7 +104,7 @@ flowchart TD
 | [PageForge](packages/pageforge/README.md) and [Storybook](apps/storybook-app/README.md) | Editors, document previews and interactive examples. The owner preview and published site share a page renderer. |
 | [Domain services](packages/lib/CATALOG.md) and [Assistant](packages/assistant/README.md) | Ownership checks, revision handling and persistence. The assistant prepares proposals and renders PDFs. |
 | [Types](packages/types/README.md), [config](packages/config/README.md) and [runtime](packages/runtime/CATALOG.md) | Document schemas, environment validation, translations, browser hooks and stores. |
-| [Test tooling](packages/test/README.md) and [browser journeys](apps/mydevstudio/uitests/e2e) | Fictional accounts, provider mocks, shared fixtures and Playwright scenarios. |
+| [Test tooling](public-packages/devtools/vitest/README.md) and [browser journeys](apps/mydevstudio/uitests/e2e) | Fictional accounts, provider mocks, shared fixtures and Playwright scenarios. |
 
 The server verifies the session and checks access to each private resource. Supabase enforces row-level security in PostgreSQL. A missing or private username never falls back to another person’s portfolio. See [request and data flows](docs/architecture.md) and the [workspace map](packages/README.md).
 

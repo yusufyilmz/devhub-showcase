@@ -1,3 +1,3 @@
 import { defineNodeConfig } from "@mydevstudio/devtools/vitest/node";
 
-export default defineNodeConfig();
+export default defineNodeConfig({ pool: "vmForks" });

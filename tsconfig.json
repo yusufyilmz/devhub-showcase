@@ -27,6 +27,7 @@
     "public-packages/ui/src/**/*.test.ts",
     "public-packages/ui/src/**/*.test.tsx",
     "vitest.config.mts",
+    "vitest.storybook.config.mts",
     "apps/mydevstudio/uitests/e2e/**/*.ts",
     "apps/mydevstudio/playwright.config.ts",
     "apps/mydevstudio/next.config.test.mjs"

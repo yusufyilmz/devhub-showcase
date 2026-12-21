@@ -7,6 +7,11 @@ export interface PackageConfigOptions {
   exclude?: string[];
   /** Vitest project name. Defaults to the package name. */
   name?: string;
+  /**
+   * Worker pool. `vmForks` gives each file a fresh VM context in a reused process, which is much
+   * faster for module-heavy React suites. Keep `threads` for suites that need native Node hooks.
+   */
+  pool?: "threads" | "vmForks";
 }
 
 // Turbo runs several workspaces at once. Keep the cap aligned with UI and devtools
@@ -14,7 +19,11 @@ export interface PackageConfigOptions {
 export const maxWorkers = process.env.CI ? 2 : 4;
 
 /** Unit tests in the Node environment. Opt into jsdom per file with a pragma or use defineReactConfig. */
-export function defineNodeConfig({ exclude = [], name }: PackageConfigOptions = {}) {
+export function defineNodeConfig({
+  exclude = [],
+  name,
+  pool = "threads",
+}: PackageConfigOptions = {}) {
   return mergeConfig(
     baseConfig,
     defineConfig({
@@ -26,7 +35,7 @@ export function defineNodeConfig({ exclude = [], name }: PackageConfigOptions = 
         include: ["**/*.test.{ts,tsx}"],
         isolate: true,
         maxWorkers,
-        pool: "threads",
+        pool,
         setupFiles: [testSetupFile],
         ...(name ? { name } : {}),
       },

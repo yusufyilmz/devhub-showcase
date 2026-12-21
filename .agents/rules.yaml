@@ -18,7 +18,7 @@ setup: |-
   For a first run, use `pnpm dev:setup` to create the app's local environment file and `pnpm dev:studio` to start the app. Setup never overwrites an existing file. For local sign-in, first run `pnpm supabase:setup` to start the database and apply local migrations, then use `pnpm dev:setup --supabase` instead. See [local setup](README.md#start-locally) for details and [browser tests](docs/testing.md#focused-runs) for fixtures.
 
 examples: |-
-  For one test, run `pnpm exec vitest run --project <workspace-name> <file>` from the root. Repeat `--project` for multiple projects. Omitting it can cause a Storybook `groupOrder` conflict. For a single package typecheck, run `pnpm exec tsc --noEmit -p .` inside the package and preserve its exit code. After adding a workspace dependency, run `pnpm install --offline` before typechecking.
+  For one test, run `pnpm exec vitest run --project <workspace-name> <file>` from the root. Repeat `--project` for multiple projects. For a story file, run `pnpm test:storybook <file>`; browser tests use their own `vitest.storybook.config.mts`. For a single package typecheck, run `pnpm exec tsc --noEmit -p .` inside the package and preserve its exit code. After adding a workspace dependency, run `pnpm install --offline` before typechecking.
 
 constraints: |-
   - Only stage, commit or publish when requested. Production data changes, migrations, profile publication, role or ownership changes need explicit authorization.

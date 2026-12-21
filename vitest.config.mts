@@ -1,19 +1,12 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
 import { defineConfig, mergeConfig } from "vitest/config";
-
-import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
-import { playwright } from "@vitest/browser-playwright";
 
 import { baseConfig } from "./public-packages/devtools/vitest/base.ts";
 
-const dirname = path.dirname(fileURLToPath(import.meta.url));
-
 /**
- * Single-process entry point for `vitest run` at the root (watch, coverage, IDE, and
- * `pnpm test:all`). Every package, app and tool keeps its own config and is listed here as
- * a project, so Turbo's per-package `test` task and this root run use the same settings.
+ * Single-process entry point for unit tests at the root (`pnpm test:unit`, watch, coverage and
+ * IDE). Every package, app and tool keeps its own config and is listed here as a project, so
+ * Turbo's per-package `test` task and this root run use the same settings. Storybook browser
+ * tests live in `vitest.storybook.config.mts`; run them with `pnpm test:storybook`.
  */
 export default mergeConfig(
   baseConfig,
@@ -30,38 +23,11 @@ export default mergeConfig(
         // Published packages: devtools, services and ui.
         "public-packages/*/vitest.config.mts",
 
-        // Real Chromium browser tests for Storybook.
-        {
-          // Not `extends: true`: the unit-test base empties every CSS file, which would leave
-          // stories unstyled. Storybook's own config supplies aliases and plugins.
-          extends: false,
-          // Studio leaves JSX for Next.js to compile. Browser tests need the same transform as unit tests.
-          oxc: baseConfig.oxc,
-
-          plugins: [
-            storybookTest({
-              configDir: path.join(dirname, "apps/storybook-app/.storybook"),
-            }),
-          ],
-
-          test: {
-            browser: {
-              enabled: true,
-              headless: true,
-
-              instances: [
-                {
-                  browser: "chromium",
-                },
-              ],
-
-              provider: playwright({}),
-            },
-            name: "storybook",
-            // Browser tests use their own worker count, so they need their own group, run after unit tests.
-            sequence: { groupOrder: 1 },
-          },
-        },
+        // Storybook's test panel and `storybook tools test run` (@storybook/addon-vitest) only look
+        // for a `vitest.config.*` that names the addon, then start Vitest with STORYBOOK_CONFIG_DIR
+        // set. Only that runner gets the browser project here.
+        // biome-ignore lint/suspicious/noUndeclaredEnvVars: Turbo runs package configs, never this root file.
+        ...(process.env.STORYBOOK_CONFIG_DIR ? ["./vitest.storybook.config.mts"] : []),
       ],
     },
   }),
