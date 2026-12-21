@@ -1,10 +1,42 @@
-# <img src="public-packages/ui/src/assets/studio/studio-icon.svg" width="32" height="32" alt=""> MyDevStudio
+# <img src="public-packages/ui/src/assets/studio/studio-icon.svg" width="32" height="32" alt=""> MyStudio
 
-MyDevStudio is a Next.js application for building websites, portfolios and PDF CVs in one private workspace. Arrange pages and sections in **PageForge**, then review and publish from **Studio**. Saving your next edit leaves the live version untouched.
+MyDevStudio is a Next.js application for building websites, portfolios and PDF CVs in one private workspace. It is the flagship product within **MyStudio**, an expanding monorepo of connected applications for website creation, productivity and personal wellbeing.
 
-[**Live app**](https://mydevstudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mydevstudio/) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
+MyStudio brings independent products together with a shared design system, services and engineering tooling. Each application can evolve independently while benefiting from reusable foundations.
 
-[MyDevPortfolio](apps/mydevportfolio/README.md) is a separate portfolio and CV editor on port 3002. Run `pnpm dev:both` to use it alongside Studio on port 3001. Studio keeps the public URLs and original editor.
+[**MyDevStudio live app**](https://mydevstudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mystudio/) · [Products](#products-and-roadmap) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
+
+## Products and roadmap
+
+| Product | Status | Purpose |
+| --- | --- | --- |
+| [MyDevStudio](apps/my-dev-studio/README.md) | Existing app | Website builder and publishing workspace powered by PageForge. |
+| [MyDevPortfolio](apps/mydevportfolio/README.md) | Existing app | Dedicated portfolio and PDF CV editor. MyPortfolio is a potential future name. |
+| MyFitnessStudio | Planned standalone app | Workout planning, fitness tracking and personal progress. |
+| MyAssistant | Future idea | An AI assistant for personal productivity and everyday workflows. |
+| MyCalendar | Future idea | Calendar, scheduling and task planning. |
+| MyBoard | Future idea | Visual task and project management. |
+
+Fitness, assistant, calendar and board capabilities already have a place within MyDevStudio. The roadmap explores how some of these capabilities could evolve into dedicated products; it does not represent standalone apps that are available today.
+
+Run `pnpm dev:both` to use MyDevPortfolio on port 3002 alongside MyDevStudio on port 3001. Studio keeps the public URLs and original editor.
+
+The current workspace contains the product applications and shared tooling:
+
+```text
+mystudio/
+├── apps/
+│   ├── my-dev-studio/
+│   ├── mydevportfolio/
+│   └── storybook-app/
+├── packages/
+├── public-packages/
+└── tools/
+```
+
+## MyDevStudio
+
+Arrange pages and sections in **PageForge**, then review and publish from **Studio**. Saving your next edit leaves the live version untouched.
 
 ## What it does
 
@@ -33,7 +65,7 @@ The homepage and examples work without credentials. Supabase stores account data
 
 ## Building a site with PageForge
 
-Try [Olive Kitchen in Storybook](https://yusufyilmz.github.io/mydevstudio/?path=/story/pageforge-start-here--start-here) without an account. Follow a restaurant site from the page list down to a single menu item.
+Try [Olive Kitchen in Storybook](https://yusufyilmz.github.io/mystudio/?path=/story/pageforge-start-here--start-here) without an account. Follow a restaurant site from the page list down to a single menu item.
 
 1. **Site Builder** — Start with a blank site or a template. Add Home and Menu, choose the homepage, arrange the navigation and set a theme.
 2. **Page Builder** — Place a full-width hero above two columns. Move sections by dragging or using the keyboard, undo a change and check the phone layout.
@@ -78,7 +110,7 @@ The editor uses stable IDs at `/studio/sites/{siteId}/pages/{pageId}`. Visitors 
 
 ## Architecture
 
-The [pnpm workspace](pnpm-workspace.yaml) uses Turborepo, TypeScript, React and Tailwind CSS. One [Next.js App Router application](apps/my-dev-studio/src/app) serves three kinds of pages.
+The [pnpm workspace](pnpm-workspace.yaml) uses Turborepo, TypeScript, React and Tailwind CSS. The workspace includes MyDevPortfolio and Storybook alongside MyDevStudio. MyDevStudio's [Next.js App Router application](apps/my-dev-studio/src/app) serves three kinds of pages.
 
 - **Platform** — English and Turkish homepages at `/` and `/tr`, examples and sign-in.
 - **Studio** — The signed-in workspace at `/studio`, the portfolio editor at `/{username}/edit` and tools such as `/studio/jobs` and `/studio/fitness`.
@@ -125,8 +157,8 @@ The [design system](DESIGN.md) pairs [theme tokens](public-packages/ui/docs/styl
 Use the Node version in [`.nvmrc`](.nvmrc) and install the pnpm version from `packageManager` in [`package.json`](package.json). The example uses nvm to select Node.
 
 ```sh
-git clone https://github.com/yusufyilmz/mydevstudio.git
-cd mydevstudio
+git clone https://github.com/yusufyilmz/mystudio.git
+cd mystudio
 nvm install
 pnpm install --frozen-lockfile
 ```
