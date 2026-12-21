@@ -14,7 +14,7 @@ const showDescription = instance.getBoolean("Show description");
 
 export default {
   example: figma.code`<Alert${renderProp("variant", variant)}${renderProp("title", instance.getString("Title"))}${renderProp("description", instance.getString("Description"))}${renderProp("showDescription", showDescription)} />`,
-  id: "mydevstudio-v2-alert",
-  imports: ['import { Alert } from "@mydevstudio/ui/alert";'],
+  id: "mystudio-v2-alert",
+  imports: ['import { Alert } from "@mystudio/ui/alert";'],
   metadata: { nestable: true },
 };

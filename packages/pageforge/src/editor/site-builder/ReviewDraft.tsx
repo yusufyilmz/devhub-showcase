@@ -1,7 +1,7 @@
 import { getMessages, type Locale } from "@internal/config/i18n";
 import type { PageForgePageDraft, PageForgeTransferDraft } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Label } from "@mydevstudio/ui/label";
+import { Button } from "@mystudio/ui/button";
+import { Label } from "@mystudio/ui/label";
 
 import { SiteHandleField } from "../shared/SiteFields";
 import { sitePanel } from "./styles";

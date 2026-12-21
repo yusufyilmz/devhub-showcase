@@ -21,6 +21,6 @@ const single = instance.getEnum("State", {
 
 export default {
   example: figma.code`<SortableList${renderProp("label", instance.getString("Title"))} items={${empty ? "[]" : single ? "items.slice(0, 1)" : "items"}} onChange={reorderItems} />`,
-  id: "mydevstudio-v2-sortable-list",
-  imports: ['import { SortableList } from "@mydevstudio/ui/sortable-list";'],
+  id: "mystudio-v2-sortable-list",
+  imports: ['import { SortableList } from "@mystudio/ui/sortable-list";'],
 };

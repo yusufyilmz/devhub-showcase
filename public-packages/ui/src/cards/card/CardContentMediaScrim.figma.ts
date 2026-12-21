@@ -16,7 +16,7 @@ const overlay = instance.getEnum("overlay", {
 
 export default {
   example: figma.code`<CardContent layout="overlay"${renderProp("overlay", overlay)} />`,
-  id: "mydevstudio-v2-card-content-media-scrim",
-  imports: ['import { CardContent } from "@mydevstudio/ui/card-content";'],
+  id: "mystudio-v2-card-content-media-scrim",
+  imports: ['import { CardContent } from "@mystudio/ui/card-content";'],
   metadata: { nestable: true },
 };

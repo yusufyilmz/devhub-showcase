@@ -18,7 +18,7 @@ export const loginLabels = {
 
 export const siteLoginText = {
   backLabel: "← Back to portfolio",
-  brand: "↗ MyDevStudio",
+  brand: "↗ Mystudio",
   description:
     "Sign in to create your portfolio and downloadable CV. Your information stays private until you publish it.",
   errors: {

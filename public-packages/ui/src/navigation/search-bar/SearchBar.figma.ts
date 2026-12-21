@@ -8,7 +8,7 @@ const instance = figma.selectedInstance;
 
 export default {
   example: figma.code`<SearchBar aria-label="Search"${figma.helpers.react.renderProp("defaultValue", instance.getString("Value"))} />`,
-  id: "mydevstudio-v2-search-field",
-  imports: ['import { SearchBar } from "@mydevstudio/ui/search-bar";'],
+  id: "mystudio-v2-search-field",
+  imports: ['import { SearchBar } from "@mystudio/ui/search-bar";'],
   metadata: { nestable: true },
 };

@@ -3,8 +3,8 @@ import styles from "./builder-dock.module.css";
 
 import { type ReactNode, useEffect, useId, useRef } from "react";
 
-import { Button } from "@mydevstudio/ui/button";
-import { DockedDrawer } from "@mydevstudio/ui/drawer";
+import { Button } from "@mystudio/ui/button";
+import { DockedDrawer } from "@mystudio/ui/drawer";
 import {
   Box,
   FileText,
@@ -23,8 +23,8 @@ import {
   SwatchBook,
   Type,
   X,
-} from "@mydevstudio/ui/icons";
-import { Toolbar } from "@mydevstudio/ui/toolbar";
+} from "@mystudio/ui/icons";
+import { Toolbar } from "@mystudio/ui/toolbar";
 
 const tools = {
   add: [Plus, "Add"],

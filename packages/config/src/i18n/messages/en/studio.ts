@@ -791,7 +791,7 @@ export const studioEn = {
     open: "Open studio",
     sites: "Sites",
     skip: "Skip to content",
-    title: "MyDevStudio workspace",
+    title: "MyStudio workspace",
     workspace: "Workspace",
   },
   siteMedia: {

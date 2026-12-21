@@ -21,9 +21,9 @@ export const loginTr: LoginMessages = {
     visualTitle: "Kaldığın yerden devam et.",
   },
   siteLoginScreen: {
-    "my-dev-studio": {
+    mystudio: {
       backLabel: "← Portfolyoya dön",
-      brand: "↗ MyDevStudio",
+      brand: "↗ MyStudio",
       description:
         "Portfolyonu ve indirilebilir CV'ni oluşturmak için giriş yap. Bilgilerin, yayımlayana kadar özel kalır.",
       errors: {

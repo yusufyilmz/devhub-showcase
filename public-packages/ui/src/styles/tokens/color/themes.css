@@ -95,7 +95,7 @@
   --ring: var(--clr-platform-dark-ring);
 }
 
-/* MyDevStudio Platform palette channels. Keep last: the :is() raises specificity above :root[data-mode]. */
+/* MyStudio Platform palette channels. Keep last: the :is() raises specificity above :root[data-mode]. */
 :is(:root, [data-theme])[data-mode="dark"][data-theme="platform"] {
   --bg-rgb: var(--clr-platform-dark-background-rgb);
   --text-rgb: var(--clr-platform-dark-foreground-rgb);

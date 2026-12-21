@@ -3,12 +3,12 @@ import { timingSafeEqual } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 
-import { stableNotificationId } from "@mydevstudio/services/notifications";
+import { stableNotificationId } from "@mystudio/services/notifications";
 import {
   createPushSender,
   deliverQueuedNotifications,
   validatePushSubscription,
-} from "@mydevstudio/services/notifications/server";
+} from "@mystudio/services/notifications/server";
 
 import { database } from "../../db/client";
 import {

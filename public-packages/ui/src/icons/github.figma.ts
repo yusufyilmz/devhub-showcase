@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<GitHubIcon />`,
-  id: "mydevstudio-v2-icon-github",
-  imports: ['import { GitHubIcon } from "@mydevstudio/ui/icons";'],
+  id: "mystudio-v2-icon-github",
+  imports: ['import { GitHubIcon } from "@mystudio/ui/icons";'],
   metadata: { nestable: true },
 };

@@ -27,6 +27,6 @@ const preview =
 
 export default {
   example: figma.code`<EditorToolbar${renderProp("size", size)}${renderProp("status", status)}${renderProp("pageName", pageName)}${pageControls}${preview} onSave={savePage} />`,
-  id: "mydevstudio-v2-editor-toolbar",
-  imports: ['import { EditorToolbar } from "@mydevstudio/ui/editor-toolbar";'],
+  id: "mystudio-v2-editor-toolbar",
+  imports: ['import { EditorToolbar } from "@mystudio/ui/editor-toolbar";'],
 };

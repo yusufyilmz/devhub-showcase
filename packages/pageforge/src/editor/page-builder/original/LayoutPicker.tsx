@@ -3,9 +3,9 @@
 import { useRef, useState } from "react";
 
 import { type PageForgePage, pageForgeLayoutMoves, pageForgeLayouts } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { cn } from "@mydevstudio/ui/cn";
-import { LayoutPicker } from "@mydevstudio/ui/layout-picker";
+import { Button } from "@mystudio/ui/button";
+import { cn } from "@mystudio/ui/cn";
+import { LayoutPicker } from "@mystudio/ui/layout-picker";
 
 type Layout = PageForgePage["layout"];
 type LayoutChange = { type: "layout"; layout: Layout; relocateAside: boolean };

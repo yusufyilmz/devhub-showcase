@@ -8,7 +8,7 @@ const instance = figma.selectedInstance;
 
 export default {
   example: figma.code`<SkipLink>${instance.getString("Label")}</SkipLink>`,
-  id: "mydevstudio-v2-skip-link",
-  imports: ['import { SkipLink } from "@mydevstudio/ui/skip-link";'],
+  id: "mystudio-v2-skip-link",
+  imports: ['import { SkipLink } from "@mystudio/ui/skip-link";'],
   metadata: { nestable: true },
 };

@@ -6,9 +6,9 @@ import figma from "figma";
 
 export default {
   example: figma.code`<DropdownMenuContent label="Document"><DropdownMenuItem shortcut="⌘D">Duplicate</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem destructive disabled>Delete</DropdownMenuItem></DropdownMenuContent>`,
-  id: "mydevstudio-v2-dropdown-menu",
+  id: "mystudio-v2-dropdown-menu",
   imports: [
-    'import { DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@mydevstudio/ui/dropdown-menu";',
+    'import { DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@mystudio/ui/dropdown-menu";',
   ],
   metadata: { nestable: true },
 };

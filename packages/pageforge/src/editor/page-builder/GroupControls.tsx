@@ -9,9 +9,9 @@ import type {
   PageForgePageGroup as Row,
   PageForgePageSlot as Slot,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
-import { Move } from "@mydevstudio/ui/icons";
+import { Button } from "@mystudio/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
+import { Move } from "@mystudio/ui/icons";
 
 import { pageEditor, sectionName } from "../../pages/editor";
 import type { GroupEdit } from "../../pages/group-edits";

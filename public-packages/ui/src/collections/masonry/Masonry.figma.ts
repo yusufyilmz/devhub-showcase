@@ -14,6 +14,6 @@ export default {
   example: figma.code`<Masonry columns={${JSON.stringify(columns)}}>
   {/* cards */}
 </Masonry>`,
-  id: "mydevstudio-v2-masonry",
-  imports: ['import { Masonry } from "@mydevstudio/ui/masonry";'],
+  id: "mystudio-v2-masonry",
+  imports: ['import { Masonry } from "@mystudio/ui/masonry";'],
 };

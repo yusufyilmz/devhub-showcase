@@ -3,7 +3,7 @@ import figma from "figma";
 import { renderLayers, slotLayers } from "../../utils/slot.figma.helpers";
 
 export const cardTemplate = {
-  id: "mydevstudio-v2-card",
+  id: "mystudio-v2-card",
   render(instance: figma.InstanceHandle) {
     const { renderProp } = figma.helpers.react;
     const type = instance.getEnum("Type", {
@@ -69,7 +69,7 @@ export const cardTemplate = {
         layout === "custom"
           ? figma.code`<Card${renderProp("type", type)} layout="custom"${effects}>${renderLayers(slotLayers(instance, "Content"))}</Card>`
           : figma.code`<Card${renderProp("type", type)}${renderProp("layout", layout)}${renderProp("showDescription", showDescription)}${renderProp("showBody", showBody)}${effects} title={${JSON.stringify(instance.getString("Title"))}} description={${JSON.stringify(instance.getString("Description"))}}>{${JSON.stringify(instance.getString("Body"))}}</Card>`,
-      imports: ['import { Card } from "@mydevstudio/ui/card";'],
+      imports: ['import { Card } from "@mystudio/ui/card";'],
       metadata: { nestable: true },
     };
   },

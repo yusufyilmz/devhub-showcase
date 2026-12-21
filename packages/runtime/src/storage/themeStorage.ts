@@ -3,7 +3,7 @@ import {
   type AppearanceMode,
   appearanceOptions,
   interfaceThemePresets,
-} from "@mydevstudio/ui/theme/appearance";
+} from "@mystudio/ui/theme/appearance";
 
 import { accountPreferenceSession } from "./accountPreferenceSession";
 import { localStorageBase, versionedStorage } from "./browserStorage";

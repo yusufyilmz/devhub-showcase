@@ -44,7 +44,7 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
   labels?: FooterLabels;
   navigation?: ReactNode;
   navigationLabel?: string;
-  /** MyDevStudio invitation beside the navigation columns. */
+  /** MyStudio invitation beside the navigation columns. */
   platform?: ReactNode;
   /** Supply a published portfolio to derive the owner mark, copy, contact links and credit. */
   profile?: FooterProfile;

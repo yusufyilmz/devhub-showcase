@@ -3,7 +3,7 @@ Master	Name	Component	Variant
 2540:1413	Section	2540:1414	Layout=Compact
 2540:1413	Section	2540:1421	Layout=Reading
 2540:1413	Section	2540:1428	Layout=Bleed
-2537:1494	SectionBackground	2537:1494	MyDevStudio / SectionBackground
+2537:1494	SectionBackground	2537:1494	MyStudio / SectionBackground
 3199:5556	SectionBackground / Presets	3199:5438	Preset=Transparent
 3199:5556	SectionBackground / Presets	3199:5454	Preset=Editorial
 3199:5556	SectionBackground / Presets	3199:5470	Preset=Aurora
@@ -78,7 +78,7 @@ Master	Name	Component	Variant
 117:332	SectionHeading	3936:126100	level=2, type=library-stat-wide, textEffect=gradient
 2571:3347	SectionFooter	2571:3348	Layout=Inline
 2571:3347	SectionFooter	2571:3362	Layout=Stacked
-2571:3421	SectionContent	2571:3421	MyDevStudio / SectionContent
+2571:3421	SectionContent	2571:3421	MyStudio / SectionContent
 2571:3376	ContentGroup	2571:3377	Layout=Stack
 2571:3376	ContentGroup	2571:3388	Layout=Row
 2571:3376	ContentGroup	2571:3399	Layout=Grid
@@ -91,7 +91,7 @@ Master	Name	Component	Variant
 2542:1390	SplitLayout	2542:1391	Layout=Aside-left
 2542:1390	SplitLayout	2542:1421	Layout=Aside-right
 2542:1390	SplitLayout	2542:1451	Layout=Stacked
-117:336	_Section content	117:336	MyDevStudio / _Section content
+117:336	_Section content	117:336	MyStudio / _Section content
 117:410	SectionFrame	117:338	surface=plain, width=contained
 117:410	SectionFrame	117:346	surface=plain, width=reading
 117:410	SectionFrame	117:354	surface=plain, width=bleed
@@ -104,15 +104,15 @@ Master	Name	Component	Variant
 2540:1371	Compatibility / SectionHeader	2537:1512	Layout=Stacked
 2540:1371	Compatibility / SectionHeader	2540:1372	Layout=Inline
 2540:1371	Compatibility / SectionHeader	2540:1375	Layout=Compact
-3417:12617	Media / Team portrait cool	3417:12617	MyDevStudio / Media / Team portrait cool
-3417:12618	Media / Team portrait warm	3417:12618	MyDevStudio / Media / Team portrait warm
-3417:12619	Media / Speaker portrait cool	3417:12619	MyDevStudio / Media / Speaker portrait cool
-3417:12625	Media / Speaker portrait warm	3417:12625	MyDevStudio / Media / Speaker portrait warm
-3232:7782	Sections / Services / Numbered row / Wide	3232:7782	MyDevStudio / Sections / Services / Numbered row / Wide
-3232:7786	Sections / Services / Numbered row / Compact	3232:7786	MyDevStudio / Sections / Services / Numbered row / Compact
-3232:7790	Sections / Services / Index row / Wide	3232:7790	MyDevStudio / Sections / Services / Index row / Wide
-3232:7795	Sections / Services / Index row / Compact	3232:7795	MyDevStudio / Sections / Services / Index row / Compact
-3232:7800	Sections / Services / Package item	3232:7800	MyDevStudio / Sections / Services / Package item
-3250:8001	Media / Atlas product illustration	3250:8001	MyDevStudio / Media / Atlas product illustration
-2354:1596	Sections / Plans / Comparison row · Wide	2354:1596	MyDevStudio / Sections / Plans / Comparison row · Wide
-2354:1602	Sections / Plans / Comparison row · Compact	2354:1602	MyDevStudio / Sections / Plans / Comparison row · Compact
+3417:12617	Media / Team portrait cool	3417:12617	MyStudio / Media / Team portrait cool
+3417:12618	Media / Team portrait warm	3417:12618	MyStudio / Media / Team portrait warm
+3417:12619	Media / Speaker portrait cool	3417:12619	MyStudio / Media / Speaker portrait cool
+3417:12625	Media / Speaker portrait warm	3417:12625	MyStudio / Media / Speaker portrait warm
+3232:7782	Sections / Services / Numbered row / Wide	3232:7782	MyStudio / Sections / Services / Numbered row / Wide
+3232:7786	Sections / Services / Numbered row / Compact	3232:7786	MyStudio / Sections / Services / Numbered row / Compact
+3232:7790	Sections / Services / Index row / Wide	3232:7790	MyStudio / Sections / Services / Index row / Wide
+3232:7795	Sections / Services / Index row / Compact	3232:7795	MyStudio / Sections / Services / Index row / Compact
+3232:7800	Sections / Services / Package item	3232:7800	MyStudio / Sections / Services / Package item
+3250:8001	Media / Atlas product illustration	3250:8001	MyStudio / Media / Atlas product illustration
+2354:1596	Sections / Plans / Comparison row · Wide	2354:1596	MyStudio / Sections / Plans / Comparison row · Wide
+2354:1602	Sections / Plans / Comparison row · Compact	2354:1602	MyStudio / Sections / Plans / Comparison row · Compact

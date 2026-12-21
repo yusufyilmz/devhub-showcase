@@ -58,6 +58,6 @@ const actions =
 
 export default {
   example: figma.code`<PageHeading${renderProp("role", role)}${renderProp("breadcrumb", breadcrumb)}${renderProp("textEffect", textEffect)}${heading ? figma.code` heading={${JSON.stringify(heading)}}` : undefined}${actions} />`,
-  id: "mydevstudio-page-header",
-  imports: ['import { PageHeading } from "@mydevstudio/ui/page-heading";'],
+  id: "mystudio-page-header",
+  imports: ['import { PageHeading } from "@mystudio/ui/page-heading";'],
 };

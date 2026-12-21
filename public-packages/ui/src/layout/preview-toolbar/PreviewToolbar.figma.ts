@@ -11,7 +11,7 @@ const appearance = instance.getEnum("Appearance", { Dark: "dark", Light: "light"
 
 export default {
   example: figma.code`<PreviewToolbar${renderProp("device", device)}${renderProp("appearance", appearance)} onDeviceChange={setDevice} onAppearanceChange={setAppearance} />`,
-  id: "mydevstudio-v2-preview-toolbar",
-  imports: ['import { PreviewToolbar } from "@mydevstudio/ui/preview-toolbar";'],
+  id: "mystudio-v2-preview-toolbar",
+  imports: ['import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";'],
   metadata: { nestable: true },
 };

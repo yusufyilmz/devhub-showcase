@@ -4,12 +4,12 @@ import shared from "./playground.module.css";
 import { useId, useRef, useState } from "react";
 
 import { applySectionCommands } from "@internal/pageforge/sections";
-import { Button } from "@mydevstudio/ui/button";
-import { CatalogPicker } from "@mydevstudio/ui/catalog-picker";
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
-import { Search } from "@mydevstudio/ui/icons";
-import type { AppearanceValues } from "@mydevstudio/ui/theme/appearance";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+import { Button } from "@mystudio/ui/button";
+import { CatalogPicker } from "@mystudio/ui/catalog-picker";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
+import { Search } from "@mystudio/ui/icons";
+import type { AppearanceValues } from "@mystudio/ui/theme/appearance";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { previewTheme } from "./appearance";
 import { ComponentLayout } from "./ComponentCustomizer";

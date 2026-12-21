@@ -58,7 +58,7 @@ const { title, body, number } = disclosureContent();
 
 export default {
   example: figma.code`<DisclosureItem${renderProp("presentation", presentation)} title={${JSON.stringify(title)}}${number ? figma.code` number={${JSON.stringify(number)}}` : undefined}${expanded ? " defaultOpen" : ""}>{${JSON.stringify(body)}}</DisclosureItem>`,
-  id: "mydevstudio-v2-disclosure-item",
-  imports: ['import { DisclosureItem } from "@mydevstudio/ui/disclosure-item";'],
+  id: "mystudio-v2-disclosure-item",
+  imports: ['import { DisclosureItem } from "@mystudio/ui/disclosure-item";'],
   metadata: { nestable: true },
 };

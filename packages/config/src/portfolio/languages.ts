@@ -45,7 +45,7 @@ const en = {
   letsTalk: "Let’s talk",
   loadMap: "Load location map",
   loadVideo: "Load YouTube video",
-  madeWith: "Made with MyDevStudio",
+  madeWith: "Made with MyStudio",
   menu: "Menu",
   navEducation: "Education",
 
@@ -56,7 +56,7 @@ const en = {
   personBehind: "The person behind the work",
   phone: "Phone",
   plans: "Plans",
-  platformHome: "MyDevStudio home",
+  platformHome: "MyStudio home",
 
   playBackground: "Play background video",
   portfolio: "Portfolio",
@@ -137,7 +137,7 @@ const es: PortfolioMessages = {
   letsTalk: "Hablemos",
   loadMap: "Cargar mapa",
   loadVideo: "Cargar vídeo de YouTube",
-  madeWith: "Creado con MyDevStudio",
+  madeWith: "Creado con MyStudio",
   menu: "Menú",
   navEducation: "Formación",
 
@@ -148,7 +148,7 @@ const es: PortfolioMessages = {
   personBehind: "La persona detrás del trabajo",
   phone: "Teléfono",
   plans: "Planes",
-  platformHome: "Inicio de MyDevStudio",
+  platformHome: "Inicio de MyStudio",
 
   playBackground: "Reproducir vídeo de fondo",
   portfolio: "Portafolio",
@@ -227,7 +227,7 @@ const tr: PortfolioMessages = {
   letsTalk: "Konuşalım",
   loadMap: "Konum haritasını yükle",
   loadVideo: "YouTube videosunu yükle",
-  madeWith: "MyDevStudio ile hazırlandı",
+  madeWith: "MyStudio ile hazırlandı",
   menu: "Menü",
   navEducation: "Eğitim",
 
@@ -238,7 +238,7 @@ const tr: PortfolioMessages = {
   personBehind: "Çalışmaların arkasındaki kişi",
   phone: "Telefon",
   plans: "Planlar",
-  platformHome: "MyDevStudio ana sayfası",
+  platformHome: "MyStudio ana sayfası",
 
   playBackground: "Arka plan videosunu oynat",
   portfolio: "Portfolyo",

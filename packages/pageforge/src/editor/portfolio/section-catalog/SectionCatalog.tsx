@@ -8,8 +8,8 @@ import {
   getSectionLayouts,
   type SectionOptions,
 } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { SectionCatalog as Catalog } from "@mydevstudio/ui/portfolio/catalog";
+import { Button } from "@mystudio/ui/button";
+import { SectionCatalog as Catalog } from "@mystudio/ui/portfolio/catalog";
 
 import { LiveSectionPreview, type LiveSectionPreviewProps } from "./LiveSectionPreview";
 import { sectionExamples } from "./preview-examples";

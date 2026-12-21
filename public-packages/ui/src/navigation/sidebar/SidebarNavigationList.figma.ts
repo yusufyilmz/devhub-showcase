@@ -17,7 +17,7 @@ export default {
     preset === "secondary"
       ? figma.code`<SidebarNavigationList as="ul" items={items} />`
       : figma.code`<SidebarNavigationList${renderProp("label", preset)} items={items} />`,
-  id: "mydevstudio-v2-nav-projects",
-  imports: ['import { SidebarNavigationList } from "@mydevstudio/ui/sidebar";'],
+  id: "mystudio-v2-nav-projects",
+  imports: ['import { SidebarNavigationList } from "@mystudio/ui/sidebar";'],
   metadata: { nestable: true },
 };

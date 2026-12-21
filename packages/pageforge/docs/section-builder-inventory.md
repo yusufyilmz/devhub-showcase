@@ -13,7 +13,7 @@ node packages/pageforge/docs/section-builder-inventory.mjs
 node packages/pageforge/docs/section-builder-inventory.mjs --json > /tmp/section-builder-inventory.json
 ```
 
-The check compares sorted path lists with SHA-256 digests from GitHub and the [Notion source inventory](https://app.notion.com/p/43131f7bdb5681f280efcb44f02ab5db). It reads each [pinned category](https://github.com/yusufyilmz/mydevstudio/tree/d940422f0ab7485ef046df422ce9f1a57ee58cb9/.agents/plans/figma-section-catalog), joins the master ID to its local mapping and uses the mapping's explicit source. Look up a family's `sources` or a master's `file` in `paths`. Each mapping's historical blob contains the original variant and property definitions. A path retained by Git can still have changed behavior.
+The check compares sorted path lists with SHA-256 digests from GitHub and the [Notion source inventory](https://app.notion.com/p/43131f7bdb5681f280efcb44f02ab5db). It reads each [pinned category](https://github.com/yusufyilmz/mystudio/tree/d940422f0ab7485ef046df422ce9f1a57ee58cb9/.agents/plans/figma-section-catalog), joins the master ID to its local mapping and uses the mapping's explicit source. Look up a family's `sources` or a master's `file` in `paths`. Each mapping's historical blob contains the original variant and property definitions. A path retained by Git can still have changed behavior.
 
 The report follows committed renames and tracks local moves that Git recognizes relative to `HEAD`. Local entries in `lineage` have `workingTree: true` instead of a commit ID. An untracked file cannot be matched this way. Investigate any `missing in checkout` entries before treating a component as removed.
 
@@ -22,12 +22,12 @@ The report follows committed renames and tracks local moves that Git recognizes 
 The [19 December observation](section-native-variants.tsv) lists 534 distinct Figma child IDs and their exact variant labels. Join `Pinned master` to the 142 historical parents. The inventory validates unique child IDs, per-master counts and the two changes of parent. Each master has explicit comparison templates or its family's catalog candidates.
 
 - 140 original parents still resolve. Of the original 142, 122 sit on archive pages with 411 child rows. Archive location gives provenance only.
-- Accordion chapters and numbered FAQ items now use [DisclosureItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=220-2800). The Accordion and FAQ families both reference that shared set. All 12 chapter and eight numbered variants are retained in the observation. Compare [chapter](http://localhost:6006/?path=/story/ui-collections-disclosure-item--chapter) and [numbered](http://localhost:6006/?path=/story/ui-collections-disclosure-item--numbered) in the shared stories.
+- Accordion chapters and numbered FAQ items now use [DisclosureItem](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=220-2800). The Accordion and FAQ families both reference that shared set. All 12 chapter and eight numbered variants are retained in the observation. Compare [chapter](http://localhost:6006/?path=/story/ui-collections-disclosure-item--chapter) and [numbered](http://localhost:6006/?path=/story/ui-collections-disclosure-item--numbered) in the shared stories.
 - Local Code Connect parsing returned 226 mappings. The authenticated dry run passed for the configured library. GalleryItem and DisclosureItem match current IDs in this snapshot. No mappings were published. The snapshot records existence and labels, leaving visual approval and runtime parity separate.
 
 ### Current library additions
 
-The [active Sections page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/MyDevStudio?node-id=2135-843) contains 24 sets with 186 children and 16 standalone components. Sixteen pinned parents account for 85 of these 202 rows. The [additional 24 parents](section-library-additions.tsv) account for the other 117. The two lists have disjoint component IDs. This is a separate count from the [December 12 snapshot](../../../.agents/plans/2026-12-12-ui-sections.md).
+The [active Sections page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2135-843) contains 24 sets with 186 children and 16 standalone components. Sixteen pinned parents account for 85 of these 202 rows. The [additional 24 parents](section-library-additions.tsv) account for the other 117. The two lists have disjoint component IDs. This is a separate count from the [December 12 snapshot](../../../.agents/plans/2026-12-12-ui-sections.md).
 
 - Twelve structural or compatibility parents cover the shell, background and presets, heading, content, footer, group, grid, split, legacy header and two SectionFrame identities. Keep `_Section content` separate from `SectionFrame`.
 - Five artwork parents support team, speakers and Atlas. The remaining seven are numbered service rows, index rows, a package item and plan comparison rows. Check them against the named family preset at each width. They do not create new saved block kinds.
@@ -62,7 +62,7 @@ The 85 boolean reads, named stories and non-variant components are tracked separ
 
 ## Which revision counts
 
-[PR #233](https://github.com/yusufyilmz/mydevstudio/pull/233) used base `a33ccfe5`. The [migration register](https://app.notion.com/p/43131f7bdb568159a413fbaa0376dd99) captured the draft at `d940422f`. The [second commit](https://github.com/yusufyilmz/mydevstudio/commit/6131d196ee6b4f9bb6c83f30af8e6264f97c07bd) touched 31 paths, including three already in the draft. The final diff matches all 849 filenames returned by GitHub. Both diffs have 447 renames at 50% similarity.
+[PR #233](https://github.com/yusufyilmz/mystudio/pull/233) used base `a33ccfe5`. The [migration register](https://app.notion.com/p/43131f7bdb568159a413fbaa0376dd99) captured the draft at `d940422f`. The [second commit](https://github.com/yusufyilmz/mystudio/commit/6131d196ee6b4f9bb6c83f30af8e6264f97c07bd) touched 31 paths, including three already in the draft. The final diff matches all 849 filenames returned by GitHub. Both diffs have 447 renames at 50% similarity.
 
 | Compared with base     | All paths | Section tree | Other paths | Surviving section mappings |
 | ---------------------- | --------: | -----------: | ----------: | -------------------------: |
@@ -103,8 +103,8 @@ The current `map` renderer falls outside the changed family files. The Work, Con
 
 ### Related work still requiring evidence
 
-- [CustomPortfolioSection](../../../public-packages/ui/src/sections/CustomPortfolioSection.tsx) still dispatches portfolio renderer keys. [View-only previews](../src/editor/portfolio/section-catalog/LiveSectionPreview.tsx) and [profile reviews](../../../apps/my-dev-studio/src/features/pageforge/portfolios/review-section/index.ts) have separate consumers. Compare prior variants, including stacked and row layouts of Project Facts, before retiring them.
-- Project inquiry and Inline inquiry enable a local email draft only after an owner supplies a public recipient and releases the page. The older contact example remains editable text. The Download guide keeps author-entered file metadata and availability with each resource. By default no link is present. If an owner supplies an HTTPS link to a released portfolio CV, the [existing CV route](../../../apps/my-dev-studio/src/app/%5Busername%5D/cv.pdf/route.ts) still checks public or password-protected access on each request. External hosts enforce their own file permissions. No file is uploaded or verified by the catalog.
+- [CustomPortfolioSection](../../../public-packages/ui/src/sections/CustomPortfolioSection.tsx) still dispatches portfolio renderer keys. [View-only previews](../src/editor/portfolio/section-catalog/LiveSectionPreview.tsx) and [profile reviews](../../../apps/devstudio/src/features/pageforge/portfolios/review-section/index.ts) have separate consumers. Compare prior variants, including stacked and row layouts of Project Facts, before retiring them.
+- Project inquiry and Inline inquiry enable a local email draft only after an owner supplies a public recipient and releases the page. The older contact example remains editable text. The Download guide keeps author-entered file metadata and availability with each resource. By default no link is present. If an owner supplies an HTTPS link to a released portfolio CV, the [existing CV route](../../../apps/devstudio/src/app/%5Busername%5D/cv.pdf/route.ts) still checks public or password-protected access on each request. External hosts enforce their own file permissions. No file is uploaded or verified by the catalog.
 - Newsletter, Cart & Checkout and Order Summary supply editable explanations and examples. Subscriptions, payments and order retrieval need their own authorized adapters. A booking link does not reserve a place.
 - Calendar, boards, notifications, chat, fitness and jobs keep fictional examples on Sites. Their [connected implementations](section-support.md#connected-checks) read private data through the owning app. Test provider eligibility separately.
 
@@ -130,16 +130,16 @@ The PR supplied same-name candidates for all eight paths. [StepList](../../../pu
 
 | Original file | Current consumer or candidate | Remaining review |
 | --- | --- | --- |
-| `home-section/faq.tsx` | [HomeFAQSection](../../../apps/my-dev-studio/src/features/platform/home/sections/HomeFAQSection.tsx) using `@mydevstudio/ui/faq-list` | Compare prior semantics and localized answers. |
-| `home-section/hero.tsx` | [HomeHeroSection](../../../apps/my-dev-studio/src/features/platform/home/sections/HomeHeroSection.tsx) in [HomePage](../../../apps/my-dev-studio/src/features/platform/home/HomePage.tsx) | Compare responsive media and actions. |
-| `live-section-preview/live-section-preview.tsx` | [SectionGallery](../../../apps/my-dev-studio/src/features/platform/home/SectionGallery.tsx) via `@internal/pageforge/portfolio/section-catalog` | Check editor selection for every migrated variant. |
+| `home-section/faq.tsx` | [HomeFAQSection](../../../apps/devstudio/src/features/platform/home/sections/HomeFAQSection.tsx) using `@mystudio/ui/faq-list` | Compare prior semantics and localized answers. |
+| `home-section/hero.tsx` | [HomeHeroSection](../../../apps/devstudio/src/features/platform/home/sections/HomeHeroSection.tsx) in [HomePage](../../../apps/devstudio/src/features/platform/home/HomePage.tsx) | Compare responsive media and actions. |
+| `live-section-preview/live-section-preview.tsx` | [SectionGallery](../../../apps/devstudio/src/features/platform/home/SectionGallery.tsx) via `@internal/pageforge/portfolio/section-catalog` | Check editor selection for every migrated variant. |
 | `renderers/renderers.tsx` | [RenderSection](../../../public-packages/ui/src/sections/RenderSection.tsx) | Compare saved renderer aliases and visibility. |
 | `section/section-content-frame.tsx` | [Portfolio SectionFrame](../../../public-packages/ui/src/sections/core/section-frame.tsx) and [composed sections](../src/editor/preview/ComposedSection.tsx) | Compare heading variants, landmarks and optional backgrounds. |
 | `studio/configured-section.tsx` | [ConfiguredSection](../src/editor/portfolio/ConfiguredSection.tsx) via `@internal/pageforge/portfolio/ui` | Recheck selection identity, filters and anchors across old documents. |
 
 ## Private controls
 
-[Task and reminder controls](../../../public-packages/ui/src/sections/planning/index.ts) and [fitness views](../../../public-packages/ui/src/sections/fitness/index.ts) are available through `@mydevstudio/ui/sections/planning` and `@mydevstudio/ui/sections/fitness`. Their stories supply fictional data and callbacks. The [calendar](../../../apps/my-dev-studio/src/features/calendar/CalendarWorkspace.tsx) and [fitness agenda](../../../apps/my-dev-studio/src/features/fitness/FitnessWorkspace.tsx) connect these controls to signed-in accounts. The server verifies ownership and checks revisions on save. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
+[Task and reminder controls](../../../public-packages/ui/src/sections/planning/index.ts) and [fitness views](../../../public-packages/ui/src/sections/fitness/index.ts) are available through `@mystudio/ui/sections/planning` and `@mystudio/ui/sections/fitness`. Their stories supply fictional data and callbacks. The [calendar](../../../apps/devstudio/src/features/calendar/components/CalendarWorkspace.tsx) and [fitness agenda](../../../apps/devstudio/src/features/fitness/components/FitnessWorkspace.tsx) connect these controls to signed-in accounts. The server verifies ownership and checks revisions on save. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
 
 ## Verification boundary
 

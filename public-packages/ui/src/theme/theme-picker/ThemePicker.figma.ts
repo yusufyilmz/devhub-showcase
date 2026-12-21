@@ -9,6 +9,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<ThemePicker${renderProp("title", instance.getString("Title"))}${renderProp("description", instance.getString("Description"))} value={theme} onValueChange={setTheme} />`,
-  id: "mydevstudio-v2-theme-picker",
-  imports: ['import { ThemePicker } from "@mydevstudio/ui/theme-picker";'],
+  id: "mystudio-v2-theme-picker",
+  imports: ['import { ThemePicker } from "@mystudio/ui/theme-picker";'],
 };

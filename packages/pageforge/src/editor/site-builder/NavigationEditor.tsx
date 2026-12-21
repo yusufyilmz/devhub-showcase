@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 
-import { FileText } from "@mydevstudio/ui/icons";
-import { Input } from "@mydevstudio/ui/input";
-import { MoveButtons, moveItem } from "@mydevstudio/ui/sortable-list";
-import { Switch } from "@mydevstudio/ui/switch";
+import { FileText } from "@mystudio/ui/icons";
+import { Input } from "@mystudio/ui/input";
+import { MoveButtons, moveItem } from "@mystudio/ui/sortable-list";
+import { Switch } from "@mystudio/ui/switch";
 
 export function NavigationEditor({
   pages,

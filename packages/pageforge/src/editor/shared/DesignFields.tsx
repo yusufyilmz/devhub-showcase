@@ -5,11 +5,11 @@ import { createContext, type ReactNode, useContext, useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeAsset, PageForgeSectionTheme } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { ChevronDown, Palette, RotateCcw } from "@mydevstudio/ui/icons";
-import { LayoutPicker } from "@mydevstudio/ui/layout-picker";
-import { SelectField, type SelectFieldProps, SelectItem } from "@mydevstudio/ui/select";
-import { ThemeCustomizer } from "@mydevstudio/ui/theme-customizer";
+import { Button } from "@mystudio/ui/button";
+import { ChevronDown, Palette, RotateCcw } from "@mystudio/ui/icons";
+import { LayoutPicker } from "@mystudio/ui/layout-picker";
+import { SelectField, type SelectFieldProps, SelectItem } from "@mystudio/ui/select";
+import { ThemeCustomizer } from "@mystudio/ui/theme-customizer";
 
 import {
   type ContainerParents,

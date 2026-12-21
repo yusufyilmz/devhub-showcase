@@ -2,8 +2,8 @@
 
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgePageDraft } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Dialog, DialogContent } from "@mydevstudio/ui/dialog";
+import { Button } from "@mystudio/ui/button";
+import { Dialog, DialogContent } from "@mystudio/ui/dialog";
 
 import { sectionName } from "../../pages/editor";
 import type { usePageRecovery } from "./use-page-recovery";

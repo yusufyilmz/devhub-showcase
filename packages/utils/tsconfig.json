@@ -4,6 +4,6 @@
     "rootDir": "./"
   },
   "exclude": ["node_modules", "dist"],
-  "extends": "@mydevstudio/devtools/typescript/library.json",
+  "extends": "@mystudio/devtools/typescript/library.json",
   "include": ["src/**/*.ts"]
 }

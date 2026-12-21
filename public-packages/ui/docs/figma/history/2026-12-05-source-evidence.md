@@ -8,18 +8,18 @@ Inspected on 2026-12-05. This is a planning evidence ledger, not proof of implem
 
 | Source | Observed implication |
 | --- | --- |
-| [Root instructions](https://github.com/yusufyilmz/mydevstudio/blob/main/AGENTS.md) | Shared UI/package boundaries, preserve unrelated work, current verification and manual-documentation rules |
-| [Product model](https://github.com/yusufyilmz/mydevstudio/blob/main/.agents/skills/repo-product-direction/references/product-model.md) | Title-only private creation, optional starting methods, site-scoped apps, explicit release snapshots, language/privacy distinctions |
-| [V12 master plan](https://github.com/yusufyilmz/mydevstudio/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-05-figma-v12-pages-master-plan.md) | Original 64-screen scope; remote unchecked state cannot establish today's local completion |
+| [Root instructions](https://github.com/yusufyilmz/mystudio/blob/main/AGENTS.md) | Shared UI/package boundaries, preserve unrelated work, current verification and manual-documentation rules |
+| [Product model](https://github.com/yusufyilmz/mystudio/blob/main/.agents/skills/repo-product-direction/references/product-model.md) | Title-only private creation, optional starting methods, site-scoped apps, explicit release snapshots, language/privacy distinctions |
+| [V12 master plan](https://github.com/yusufyilmz/mystudio/blob/5cfa8f6532de65c9e20d56d117a791d250241da4/.agents/plans/2026-12-05-figma-v12-pages-master-plan.md) | Original 64-screen scope; remote unchecked state cannot establish today's local completion |
 | [Figma pages](../../../../../DESIGN.md#figma-library) | Verify current template and app screen identities on their owning pages. |
-| [Title form](../../../../../packages/pageforge/src/editor/site-builder/CreatePageForm.tsx) and [actions](../../../../../apps/my-dev-studio/src/app/studio/sites/actions.ts) | Title-only request identity and creation/error paths; new-site applyStarter currently requires handle |
-| [Current template route](../../../../../apps/my-dev-studio/src/app/studio/sites/templates/page.tsx) | Calls `requirePageForgeBuilder()`; public sample-catalog access is proposed work and must not weaken authorized saved-template/private-draft access |
+| [Title form](../../../../../packages/pageforge/src/editor/site-builder/CreatePageForm.tsx) and [actions](../../../../../apps/devstudio/src/app/studio/sites/actions.ts) | Title-only request identity and creation/error paths; new-site applyStarter currently requires handle |
+| [Current template route](../../../../../apps/devstudio/src/app/studio/sites/templates/page.tsx) | Calls `requirePageForgeBuilder()`; public sample-catalog access is proposed work and must not weaken authorized saved-template/private-draft access |
 | [Template service](../../../../../packages/pageforge/src/templates/templates.ts) and [block starters](../../../../../packages/pageforge/src/templates/block-templates.ts) (current paths) | 23 starter records, version/page/homepage selection, fresh IDs and omitted-page link handling; en/system instantiation defaults |
-| [Draft repository](https://github.com/yusufyilmz/mydevstudio/blob/main/packages/lib/src/repositories/pageforge/drafts.ts) | New-site template path validates handle; server/database reconciliation required before universal handle deferral |
-| [Assistant](../../../../../apps/my-dev-studio/src/features/pageforge/assistant/AssistantView.tsx) | Existing proposal/review/apply/dismiss behavior and new-site handle UI |
+| [Draft repository](https://github.com/yusufyilmz/mystudio/blob/main/packages/lib/src/repositories/pageforge/drafts.ts) | New-site template path validates handle; server/database reconciliation required before universal handle deferral |
+| [Assistant](../../../../../apps/devstudio/src/features/pageforge/assistant/AssistantView.tsx) | Existing proposal/review/apply/dismiss behavior and new-site handle UI |
 | [Layout picker](../../../../../packages/pageforge/src/editor/page-builder/original/LayoutPicker.tsx) | Four layouts; preserve confirmation for moving Aside content into Main |
-| [Site app route](../../../../../apps/my-dev-studio/src/app/studio/sites/%5BsiteId%5D/apps/page.tsx) | Inspected installed-app list is a coming-soon placeholder; designed screens do not establish integration |
-| [Template tests](https://github.com/yusufyilmz/mydevstudio/blob/main/packages/lib/src/services/pageforge/templates.test.ts) | Existing test file for later targeted implementation work; tests were read, not run |
+| [Site app route](../../../../../apps/devstudio/src/app/studio/sites/%5BsiteId%5D/apps/page.tsx) | Inspected installed-app list is a coming-soon placeholder; designed screens do not establish integration |
+| [Template tests](https://github.com/yusufyilmz/mystudio/blob/main/packages/lib/src/services/pageforge/templates.test.ts) | Existing test file for later targeted implementation work; tests were read, not run |
 
 No local checkout was available. No dependency installation, pnpm verification, application tests, browser fixture tests, code changes, commits, branches, or PR creation occurred.
 
@@ -37,19 +37,19 @@ These pages were last edited on December 4 in their retrieved metadata and were 
 
 ## Figma inspection
 
-File: [mydevstudio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio). The verified file key is `KAr3jKpPrQdfRX4tJ2lR1O`; the node links below identify the inspected originals.
+File: [mystudio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio). The verified file key is `KAr3jKpPrQdfRX4tJ2lR1O`; the node links below identify the inspected originals.
 
-- [Current pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=103-314): original P3 creation frames, P4 template library, and all 21 P5 desktop/mobile pairs were present. The supplemental inventory retains the observed IDs.
-- [Create original](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=433-4505): screenshot shows a title form and three optional starting-method cards. The top strip is a header annotation; future finished screens should use the existing real shell/instance.
-- [Template chooser original](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=433-4809) and [template library original](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=436-5310): screenshots show six text-based cards and Preview/Use actions, without representative visual thumbnails. The redesign brief addresses this gap.
-- [Fitness GPT Work reference](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=444-4798) and [Fitness state storyboard](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=469-11713) were present in inventory. Their approval state was not re-established here.
-- The returned top-level page list contained Cover, header and footer, pages, Components, Typography, Colors, Primitives, Icons, MyDevStudio UI, Sections, and Trash. It had no Templates page at inspection.
+- [Current pages](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=103-314): original P3 creation frames, P4 template library, and all 21 P5 desktop/mobile pairs were present. The supplemental inventory retains the observed IDs.
+- [Create original](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=433-4505): screenshot shows a title form and three optional starting-method cards. The top strip is a header annotation; future finished screens should use the existing real shell/instance.
+- [Template chooser original](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=433-4809) and [template library original](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=436-5310): screenshots show six text-based cards and Preview/Use actions, without representative visual thumbnails. The redesign brief addresses this gap.
+- [Fitness GPT Work reference](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=444-4798) and [Fitness state storyboard](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=469-11713) were present in inventory. Their approval state was not re-established here.
+- The returned top-level page list contained Cover, header and footer, pages, Components, Typography, Colors, Primitives, Icons, MyStudio UI, Sections, and Trash. It had no Templates page at inspection.
 
 No Figma nodes were created, renamed, moved, deleted, rebound, or otherwise edited. Three original screenshots were inspected; this was not a full visual or token audit of every board.
 
 ## Browser and external reference
 
-- The [live MyDevStudio homepage](https://mydevstudio.vercel.app/) was opened and visually inspected. It supplies the existing brand and composition reference, including its private-draft positioning and example directions. No signed-in creation journey was tested.
+- The [live MyStudio homepage](https://mystudio.vercel.app/) was opened and visually inspected. It supplies the existing brand and composition reference, including its private-draft positioning and example directions. No signed-in creation journey was tested.
 - The [Once UI reference](https://once-ui.com/dashboard/stack?surfaces=agency&name=my-studio) was inspected in a public browser session through Idea, Surfaces, Services, Brand and Launch. Useful observed patterns: visual intents, optional suggestion input, editable recommendations, optional services, and final composition summary. Brand generation itself required an account and was skipped; no account or payment action occurred.
 
-The shortened MyDevStudio flow, proposed template families, prioritization and acceptance cases are our recommendations. They are not claims about measured retention, conversion, implementation status, or user approval.
+The shortened MyStudio flow, proposed template families, prioritization and acceptance cases are our recommendations. They are not claims about measured retention, conversion, implementation status, or user approval.

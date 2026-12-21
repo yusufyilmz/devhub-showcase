@@ -1,6 +1,6 @@
 import { env } from "@internal/config/env";
-import { MemoryCacheClient, RedisCacheClient } from "@mydevstudio/services/cache";
-import { RateLimiter } from "@mydevstudio/services/rate-limiter";
+import { MemoryCacheClient, RedisCacheClient } from "@mystudio/services/cache";
+import { RateLimiter } from "@mystudio/services/rate-limiter";
 
 import { counterId } from "./counter-id";
 
@@ -8,7 +8,7 @@ const localStore = new MemoryCacheClient();
 
 function requestStore() {
   const { REDIS_TOKEN: token, REDIS_URL: url, VERCEL_ENV: deployment } = env;
-  if (token && url) return new RedisCacheClient({ keyPrefix: "mydevstudio:requests", token, url });
+  if (token && url) return new RedisCacheClient({ keyPrefix: "mystudio:requests", token, url });
   if (
     deployment === "production" ||
     deployment === "preview" ||

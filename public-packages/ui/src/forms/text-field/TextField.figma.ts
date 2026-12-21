@@ -13,6 +13,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<TextField${renderProp("label", label)}${renderProp("error", state === "error" && showMessage ? message : undefined)}${renderProp("helperText", state !== "error" && showMessage ? message : undefined)}${renderProp("disabled", state === "disabled" || undefined)} />`,
-  id: "mydevstudio-v2-text-field",
-  imports: ['import { TextField } from "@mydevstudio/ui/text-field";'],
+  id: "mystudio-v2-text-field",
+  imports: ['import { TextField } from "@mystudio/ui/text-field";'],
 };

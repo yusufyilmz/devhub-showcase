@@ -9,7 +9,7 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<ChatContextBadge${renderProp("label", instance.getString("Label"))} />`,
-  id: "mydevstudio-v2-chat-context-badge",
-  imports: ['import { ChatContextBadge } from "@mydevstudio/ui/chat-context-badge";'],
+  id: "mystudio-v2-chat-context-badge",
+  imports: ['import { ChatContextBadge } from "@mystudio/ui/chat-context-badge";'],
   metadata: { nestable: true },
 };

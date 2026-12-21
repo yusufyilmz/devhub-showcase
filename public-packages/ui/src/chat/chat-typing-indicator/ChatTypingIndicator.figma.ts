@@ -12,7 +12,7 @@ const label =
 
 export default {
   example: figma.code`<ChatTypingIndicator users={${users === "multiple" ? '["Alex", "Sam"]' : '["Alex"]'}}${renderProp("label", label)} />`,
-  id: "mydevstudio-v2-chat-typing-indicator",
-  imports: ['import { ChatTypingIndicator } from "@mydevstudio/ui/chat-typing-indicator";'],
+  id: "mystudio-v2-chat-typing-indicator",
+  imports: ['import { ChatTypingIndicator } from "@mystudio/ui/chat-typing-indicator";'],
   metadata: { nestable: true },
 };

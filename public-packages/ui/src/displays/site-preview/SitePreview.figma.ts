@@ -13,6 +13,6 @@ const cvName = instance.getString("CV name");
 
 export default {
   example: figma.code`<SitePreview address={siteAddress}${renderProp("defaultView", view)}${renderProp("viewport", viewport)} portfolio={<PortfolioSample${renderProp("name", portfolioName)} />} cv={<CvSample${renderProp("name", cvName)} />} />`,
-  id: "mydevstudio-v2-site-preview",
-  imports: ['import { SitePreview } from "@mydevstudio/ui/site-preview";'],
+  id: "mystudio-v2-site-preview",
+  imports: ['import { SitePreview } from "@mystudio/ui/site-preview";'],
 };

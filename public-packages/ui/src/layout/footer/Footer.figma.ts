@@ -15,7 +15,7 @@ const copyright =
 
 export default {
   example: figma.code`<Footer${renderProp("viewport", viewport)}${renderProp("copyright", copyright)} brand={<>{/* Brand */}</>} navigation={<>{/* Footer links */}</>} settings={<>{/* ThemeMode and language */}</>} />`,
-  id: "mydevstudio-v2-footer",
-  imports: ['import { Footer } from "@mydevstudio/ui/footer";'],
+  id: "mystudio-v2-footer",
+  imports: ['import { Footer } from "@mystudio/ui/footer";'],
   metadata: { nestable: true },
 };

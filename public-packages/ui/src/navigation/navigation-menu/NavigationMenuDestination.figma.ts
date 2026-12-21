@@ -15,7 +15,7 @@ const icon = instance.getInstanceSwap("Icon");
 
 export default {
   example: figma.code`<NavigationMenuDestination${renderProp("presentation", presentation)}${renderProp("title", title?.type === "TEXT" ? title.textContent : instance.name)}${renderProp("description", description?.type === "TEXT" ? description.textContent : undefined)}${icon?.type === "INSTANCE" && icon.hasCodeConnect() ? figma.code` icon={${icon.executeTemplate().example}}` : ""} href="#" />`,
-  id: "mydevstudio-v2-navigation-menu-destination",
-  imports: ['import { NavigationMenuDestination } from "@mydevstudio/ui/navigation-menu";'],
+  id: "mystudio-v2-navigation-menu-destination",
+  imports: ['import { NavigationMenuDestination } from "@mystudio/ui/navigation-menu";'],
   metadata: { nestable: true },
 };

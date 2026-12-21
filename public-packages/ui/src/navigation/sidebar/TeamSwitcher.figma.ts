@@ -12,7 +12,7 @@ const state = instance.getEnum("state", { closed: "closed", open: "open" });
 
 export default {
   example: figma.code`<TeamSwitcher logo="S"${renderProp("name", name)}${renderProp("plan", plan)}${renderProp("defaultOpen", state === "open")} />`,
-  id: "mydevstudio-v2-team-switcher",
-  imports: ['import { TeamSwitcher } from "@mydevstudio/ui/sidebar";'],
+  id: "mystudio-v2-team-switcher",
+  imports: ['import { TeamSwitcher } from "@mystudio/ui/sidebar";'],
   metadata: { nestable: true },
 };

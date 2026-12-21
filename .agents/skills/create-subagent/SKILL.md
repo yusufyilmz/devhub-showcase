@@ -1,8 +1,6 @@
 ---
 name: create-subagent
-description: "Create or revise Claude Code project agents in .agents/agents. Use when
-  asked for a new subagent, a read-only reviewer or a delegated implementer, or
-  to change an agent's tools, scope or trigger."
+description: "Create or revise Claude Code project agents in .agents/agents. Use when asked for a new subagent, a read-only reviewer or a delegated implementer, or to change an agent's tools, scope or trigger."
 ---
 
 # Create a scoped project agent

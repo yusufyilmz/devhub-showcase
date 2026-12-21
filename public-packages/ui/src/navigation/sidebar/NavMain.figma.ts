@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<NavMain items={[{ title: "Playground" }]} />`,
-  id: "mydevstudio-v2-nav-main",
-  imports: ['import { NavMain } from "@mydevstudio/ui/sidebar";'],
+  id: "mystudio-v2-nav-main",
+  imports: ['import { NavMain } from "@mystudio/ui/sidebar";'],
   metadata: { nestable: true },
 };

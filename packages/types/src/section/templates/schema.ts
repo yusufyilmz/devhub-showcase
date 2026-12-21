@@ -13,7 +13,7 @@ import type { SectionTemplateFile } from "../section-templates";
 
 export const sectionTemplateFileSchema = z
   .object({
-    format: z.literal("mydevstudio.sections"),
+    format: z.literal("mystudio.sections"),
     includesContent: z.boolean(),
     name: z.string().trim().min(1).max(100),
     sections: z.array(customSectionSchema).max(MAX_CUSTOM_SECTIONS),
@@ -79,7 +79,7 @@ export function createSectionTemplate(
     };
   });
   return sectionTemplateFileSchema.parse({
-    format: "mydevstudio.sections",
+    format: "mystudio.sections",
     includesContent: includeContent,
     name,
     sections,

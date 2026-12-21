@@ -1,4 +1,4 @@
-import { TextField, type TextFieldProps } from "@mydevstudio/ui/text-field";
+import { TextField, type TextFieldProps } from "@mystudio/ui/text-field";
 
 type SiteFieldProps = Pick<
   TextFieldProps,

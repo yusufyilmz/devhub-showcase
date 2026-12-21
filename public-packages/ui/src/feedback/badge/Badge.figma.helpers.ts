@@ -1,7 +1,7 @@
 import figma from "figma";
 
 export const badgeTemplate = {
-  id: "mydevstudio-v2-badge",
+  id: "mystudio-v2-badge",
   render(instance: figma.InstanceHandle) {
     const { renderProp } = figma.helpers.react;
     const variant = instance.getEnum("Type", {
@@ -15,7 +15,7 @@ export const badgeTemplate = {
 
     return {
       example: figma.code`<Badge${renderProp("variant", variant)}>${instance.getString("Label")}</Badge>`,
-      imports: ['import { Badge } from "@mydevstudio/ui/badge";'],
+      imports: ['import { Badge } from "@mystudio/ui/badge";'],
       metadata: { nestable: true },
     };
   },

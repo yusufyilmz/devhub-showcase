@@ -3,14 +3,14 @@
 import { type FC, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { logger } from "@internal/utils/client-logger";
-import { Button } from "@mydevstudio/ui/button";
-import { cn } from "@mydevstudio/ui/cn";
-import { Dialog, DialogDescription, DialogPanel, DialogTitle } from "@mydevstudio/ui/dialog";
-import { Flex } from "@mydevstudio/ui/flex";
-import { Separator } from "@mydevstudio/ui/separator";
-import { TextField } from "@mydevstudio/ui/text-field";
-import { Textarea } from "@mydevstudio/ui/textarea";
-import { Typography } from "@mydevstudio/ui/typography";
+import { Button } from "@mystudio/ui/button";
+import { cn } from "@mystudio/ui/cn";
+import { Dialog, DialogDescription, DialogPanel, DialogTitle } from "@mystudio/ui/dialog";
+import { Flex } from "@mystudio/ui/flex";
+import { Separator } from "@mystudio/ui/separator";
+import { TextField } from "@mystudio/ui/text-field";
+import { Textarea } from "@mystudio/ui/textarea";
+import { Typography } from "@mystudio/ui/typography";
 
 import { trelloActions } from "../../stores/trelloStore";
 import type { TrelloCard as TrelloCardType } from "../../types";

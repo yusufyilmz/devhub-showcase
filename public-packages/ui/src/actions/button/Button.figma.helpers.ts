@@ -1,7 +1,7 @@
 import figma from "figma";
 
 export const buttonTemplate = {
-  id: "mydevstudio-v2-button-expressive",
+  id: "mystudio-v2-button-expressive",
   render(instance: figma.InstanceHandle) {
     const { renderProp } = figma.helpers.react;
     const variant = instance.getEnum("Type", {
@@ -72,7 +72,7 @@ export const buttonTemplate = {
     return {
       example: figma.code`<Button${renderProp("presentation", iconControl ? "icon" : undefined)}${renderProp("variant", variant)}${renderProp("size", iconControl ? undefined : size)}${renderProp("aria-label", iconOnly ? "Add project" : undefined)}${renderProp("appearance", appearance)}${renderProp("effect", effect)}${renderProp("disabled", disabled)}${renderProp("loading", loading)}${renderProp("loadingLabel", loading ? instance.getString("Loading label") : undefined)}${startIcon && !iconOnly ? figma.code` startIcon={${startIcon}}` : ""}${endIcon ? figma.code` endIcon={${endIcon}}` : ""}>${iconOnly ? (startIcon ?? figma.code`<Plus aria-hidden="true" />`) : instance.getString("Label")}</Button>`,
       imports: [
-        'import { Button } from "@mydevstudio/ui/button";',
+        'import { Button } from "@mystudio/ui/button";',
         ...iconImports,
         ...(fallbackIcon ? ['import { Plus } from "lucide-react";'] : []),
       ],

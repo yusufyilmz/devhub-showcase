@@ -4,7 +4,7 @@ import {
   type CustomSection,
   getSectionRenderers,
 } from "@internal/types";
-import type { SectionProps } from "@mydevstudio/ui/sections";
+import type { SectionProps } from "@mystudio/ui/sections";
 
 import { type StoryContent, sectionContent } from "../../../sections/section-content";
 

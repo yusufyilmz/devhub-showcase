@@ -8,7 +8,7 @@ import type {
   PageForgeCollectionProjection,
   PageForgeSectionNode,
 } from "@internal/types/page";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
 
 type Props = {
   node: PageForgeSectionNode;

@@ -1,7 +1,7 @@
 import figma from "figma";
 
 export const quickLinkTemplate = {
-  id: "mydevstudio-v2-quick-link-item",
+  id: "mystudio-v2-quick-link-item",
   render(instance: figma.InstanceHandle) {
     const { renderProp } = figma.helpers.react;
     const disabled = instance.getEnum("state", {
@@ -14,7 +14,7 @@ export const quickLinkTemplate = {
 
     return {
       example: figma.code`<QuickLinkItem${renderProp("disabled", disabled)}${renderProp("description", showDescription ? instance.getString("Description") : undefined)}${renderProp("title", instance.getString("Title"))} href="#" />`,
-      imports: ['import { QuickLinkItem } from "@mydevstudio/ui/quick-links";'],
+      imports: ['import { QuickLinkItem } from "@mystudio/ui/quick-links";'],
       metadata: { nestable: true },
     };
   },

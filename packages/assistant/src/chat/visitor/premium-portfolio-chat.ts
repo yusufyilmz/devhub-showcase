@@ -3,7 +3,7 @@ import { z } from "zod";
 import { readPublicProfileByUsername } from "@internal/lib/services/published-profile";
 import { allowPortfolioChat } from "@internal/lib/services/rate-limits";
 import { buildPublicPortfolioKnowledge, usernameSchema } from "@internal/types";
-import type { PremiumOperation } from "@mydevstudio/services/billing";
+import type { PremiumOperation } from "@mystudio/services/billing";
 
 import { PortfolioChatModel } from "./portfolio-chat-model";
 

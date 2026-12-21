@@ -16,6 +16,6 @@ export default {
   { label: "Pea", value: "pea", swatch: "#6cad82" },
   { label: "Lemon", value: "lemon", swatch: "#e8c654" },
 ]} />`,
-  id: "mydevstudio-v2-product-option-selector",
-  imports: ['import { OptionSelector } from "@mydevstudio/ui/option-selector";'],
+  id: "mystudio-v2-product-option-selector",
+  imports: ['import { OptionSelector } from "@mystudio/ui/option-selector";'],
 };

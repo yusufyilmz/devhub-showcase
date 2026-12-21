@@ -16,7 +16,7 @@ import {
   type PageForgeSettings,
   pageForgePageDraftSchema,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
+import { Button } from "@mystudio/ui/button";
 import {
   ArrowLeft,
   Eye,
@@ -25,8 +25,8 @@ import {
   PanelsTopLeft,
   Redo2,
   Undo2,
-} from "@mydevstudio/ui/icons";
-import { PreviewToolbar } from "@mydevstudio/ui/preview-toolbar";
+} from "@mystudio/ui/icons";
+import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
 
 import type { PageLayoutAssistant } from "../../pages/assistant-contract";
 import { pageEditor as model } from "../../pages/editor";

@@ -1,10 +1,10 @@
 {
-  "name": "@mydevstudio/services",
+  "name": "@mystudio/services",
   "version": "0.2.0",
   "description": "Supabase authentication, subscription billing, Redis caching, fixed-window rate limiting, browser notifications and Web Push.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yusufyilmz/mydevstudio.git",
+    "url": "git+https://github.com/yusufyilmz/mystudio.git",
     "directory": "public-packages/services"
   },
   "license": "MIT",
@@ -45,12 +45,14 @@
     "lint": "biome lint .",
     "prepack": "node -e \"require('node:fs').rmSync('dist',{force:true,recursive:true})\" && pnpm run build",
     "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@mystudio/devtools": "workspace:*",
     "@supabase/ssr": "catalog:",
     "@supabase/supabase-js": "catalog:",
     "@types/node": "catalog:",

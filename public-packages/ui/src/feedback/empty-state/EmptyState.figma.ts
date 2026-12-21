@@ -15,7 +15,7 @@ const actions = buttonSlot(instance, "Actions");
 
 export default {
   example: figma.code`<EmptyState${renderProp("title", instance.getString("Title"))}${renderProp("description", instance.getString("Description"))}${icon ? figma.code` icon={<>${icon}</>}` : ""}${actions.length ? figma.code` actions={<>${actions}</>}` : ""} />`,
-  id: "mydevstudio-v2-empty-state",
-  imports: ['import { EmptyState } from "@mydevstudio/ui/empty-state";'],
+  id: "mystudio-v2-empty-state",
+  imports: ['import { EmptyState } from "@mystudio/ui/empty-state";'],
   metadata: { nestable: true },
 };

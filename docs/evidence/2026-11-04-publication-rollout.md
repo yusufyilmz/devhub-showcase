@@ -5,8 +5,8 @@ The user authorized applying the pending database migrations and configuring the
 ## Verified targets
 
 - Supabase: `devhub-showcase`, project `quepwjalwkfzxyqhtyby`.
-- Vercel: `mydevstudio`, project `prj_6vMihdg2V3t5405P0RdV4RNmEtpH`.
-- Production: [MyDevStudio](https://mydevstudio.vercel.app/), path `/`.
+- Vercel: `mystudio`, project `prj_6vMihdg2V3t5405P0RdV4RNmEtpH`.
+- Production: [Mystudio](https://mystudio.vercel.app/), path `/`.
 - Production commit at inspection: `57c5e1b5c83d936da8b68f8077ae19187043e444`, merged PR #84.
 - Working branch: `feat/protected-publications`, based on current `main`. PR #86 was merged into `feat/publication-foundation`, so its changes are carried forward in a follow-up PR targeting `main`.
 
@@ -26,24 +26,24 @@ Apply by migration name and dependency order. The connected migration tool recor
 
 ## Manual fallback for expired connector confirmations
 
-**Update, 2026-11-04:** The manual setup has now run. Read-only verification confirmed all five migration names/versions, three website and three CV snapshots, no anonymous canonical SELECT grant, and no authenticated worker-execution grant. `mydevstudio-publication-worker` is active on `* * * * *`; its latest three recorded runs succeeded. Do not rerun the setup bundle. The separate password migration remains unapplied.
+**Update, 2026-11-04:** The manual setup has now run. Read-only verification confirmed all five migration names/versions, three website and three CV snapshots, no anonymous canonical SELECT grant, and no authenticated worker-execution grant. `mystudio-publication-worker` is active on `* * * * *`; its latest three recorded runs succeeded. Do not rerun the setup bundle. The separate password migration remains unapplied.
 
-The publication confirmation expired repeatedly without executing. Open [the project SQL Editor](https://supabase.com/dashboard/project/quepwjalwkfzxyqhtyby/sql/new), path `/dashboard/project/quepwjalwkfzxyqhtyby/sql/new`, copy the complete [remaining-setup script](../../apps/my-dev-studio/supabase/rollout/publication-setup.sql), and run it once. It applies the five pending migrations in one transaction, records the repository versions, then reports public snapshot counts and the active cron job. It requires no credentials in the editor. It deliberately excludes unfinished password-protection work.
+The publication confirmation expired repeatedly without executing. Open [the project SQL Editor](https://supabase.com/dashboard/project/quepwjalwkfzxyqhtyby/sql/new), path `/dashboard/project/quepwjalwkfzxyqhtyby/sql/new`, copy the complete [remaining-setup script](../../apps/devstudio/supabase/rollout/publication-setup.sql), and run it once. It applies the five pending migrations in one transaction, records the repository versions, then reports public snapshot counts and the active cron job. It requires no credentials in the editor. It deliberately excludes unfinished password-protection work.
 
 If it reports that publication setup already exists or is partially applied, stop and inspect state before rerunning. Do not drop existing publication tables or rerun the two already-applied prerequisite migrations.
 
 ## Recurring worker
 
-Use the native database worker via `20261104093457_enable_publication_cron.sql`. It enables `pg_cron`, registers `mydevstudio-publication-worker` on `* * * * *`, and runs the existing atomic worker with a 45-second statement limit. It stores no HTTP secrets and restricts the cron schema from application roles. No Vercel cron entry is needed with this option.
+Use the native database worker via `20261104093457_enable_publication_cron.sql`. It enables `pg_cron`, registers `mystudio-publication-worker` on `* * * * *`, and runs the existing atomic worker with a 45-second statement limit. It stores no HTTP secrets and restricts the cron schema from application roles. No Vercel cron entry is needed with this option.
 
-After applying it, verify the active job and a successful run in [Supabase Cron](https://supabase.com/dashboard/project/quepwjalwkfzxyqhtyby/integrations/cron/overview), path `/dashboard/project/quepwjalwkfzxyqhtyby/integrations/cron/overview`. Do not enable a second HTTP scheduler at the same time. Disabling only this worker uses `cron.unschedule('mydevstudio-publication-worker')`; do not drop the extension, which could remove other jobs.
+After applying it, verify the active job and a successful run in [Supabase Cron](https://supabase.com/dashboard/project/quepwjalwkfzxyqhtyby/integrations/cron/overview), path `/dashboard/project/quepwjalwkfzxyqhtyby/integrations/cron/overview`. Do not enable a second HTTP scheduler at the same time. Disabling only this worker uses `cron.unschedule('mystudio-publication-worker')`; do not drop the extension, which could remove other jobs.
 
 Read-only Vercel metadata now confirms `SUPABASE_SERVICE_ROLE_KEY` exists for Production, Preview and Development. `CRON_SECRET` is absent; the user still needs to add a random server-only value of at least 32 characters for Production and Preview. These are required by the app's schedule-creation check and authenticated HTTP worker alternative. Native cron does not need the keys in its command. New environment variables require a fresh deployment to take effect.
 
 ## Remaining verification
 
 - Publication/alias/unlisted/scheduling/cron setup is verified as above.
-- The user approved the separate password migration after code checks passed, but its connector confirmation expired without execution. Run the one-time [password setup script](../../apps/my-dev-studio/supabase/rollout/password-setup.sql) in the same verified project SQL Editor; it records the source version and reports grants. Do not rerun the publication setup.
+- The user approved the separate password migration after code checks passed, but its connector confirmation expired without execution. Run the one-time [password setup script](../../apps/devstudio/supabase/rollout/password-setup.sql) in the same verified project SQL Editor; it records the source version and reports grants. Do not rerun the publication setup.
 - Do not create or publish a real user's scheduled revision solely as a test.
 - After credentials and a reviewed deployment, follow the [scheduled publication manual guide](../testing/manual-testing.md#scheduled-publication) using disposable content.
 

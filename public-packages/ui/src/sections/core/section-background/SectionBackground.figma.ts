@@ -7,7 +7,7 @@ import figma from "figma";
 /** Its nested Background layers are mapped by the Background template, so this one only names the section wrapper. */
 export default {
   example: figma.code`<SectionBackground />`,
-  id: "mydevstudio-v2-section-background",
-  imports: ['import { SectionBackground } from "@mydevstudio/ui/section-background";'],
+  id: "mystudio-v2-section-background",
+  imports: ['import { SectionBackground } from "@mystudio/ui/section-background";'],
   metadata: { nestable: true },
 };

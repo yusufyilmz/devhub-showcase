@@ -70,7 +70,7 @@ export const AllVariants: Story = {
 const filterDesign = {
   design: {
     type: "figma",
-    url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=868-18268",
+    url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=868-18268",
   },
   layout: "padded",
 };

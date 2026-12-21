@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { portfolioTypes } from "@internal/types";
-import { GuidedOnboarding, SetupNavigation } from "@mydevstudio/ui/portfolio/controls";
+import { GuidedOnboarding, SetupNavigation } from "@mystudio/ui/portfolio/controls";
 
 import { chooseOption } from "../../__mocks__/select";
 

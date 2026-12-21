@@ -14,7 +14,7 @@ import {
   CompositionLayout,
   CompositionSection,
   type GalleryPhoto,
-} from "@mydevstudio/ui/sections/composition";
+} from "@mystudio/ui/sections/composition";
 
 import { PageForgeTheme } from "./PageForgeTheme";
 

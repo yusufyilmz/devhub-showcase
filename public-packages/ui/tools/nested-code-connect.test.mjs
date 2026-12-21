@@ -14,7 +14,7 @@ const template = {
     example: {
       sections: [{ code: `<Button>${instance.getString("Label")}</Button>`, type: "CODE" }],
     },
-    imports: ['import { Button } from "@mydevstudio/ui/button";'],
+    imports: ['import { Button } from "@mystudio/ui/button";'],
   }),
 };
 function child(parts, id = "button") {
@@ -32,7 +32,7 @@ describe("nested Code Connect examples", () => {
     assert.deepEqual(example, [
       {
         code: "<Button>Edit</Button>",
-        nestedImports: ['import { Button } from "@mydevstudio/ui/button";'],
+        nestedImports: ['import { Button } from "@mystudio/ui/button";'],
         type: "CODE",
       },
     ]);

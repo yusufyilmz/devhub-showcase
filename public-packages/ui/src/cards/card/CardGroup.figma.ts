@@ -14,7 +14,7 @@ const group = instance.getEnum("group", {
 
 export default {
   example: figma.code`<CardGroup${renderProp("group", group)}>{/* Card items */}</CardGroup>`,
-  id: "mydevstudio-v2-card-group",
-  imports: ['import { CardGroup } from "@mydevstudio/ui/card-group";'],
+  id: "mystudio-v2-card-group",
+  imports: ['import { CardGroup } from "@mystudio/ui/card-group";'],
   metadata: { nestable: true },
 };

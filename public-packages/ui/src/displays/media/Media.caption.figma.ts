@@ -10,6 +10,6 @@ const showCaption = instance.getBoolean("Show caption");
 
 export default {
   example: figma.code`<Media${showCaption ? ` caption={${JSON.stringify(caption)}}` : ""}>{/* media */}</Media>`,
-  id: "mydevstudio-v2-media-caption",
-  imports: ['import { Media } from "@mydevstudio/ui/media";'],
+  id: "mystudio-v2-media-caption",
+  imports: ['import { Media } from "@mystudio/ui/media";'],
 };

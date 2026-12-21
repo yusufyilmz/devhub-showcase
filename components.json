@@ -3,9 +3,9 @@
   "aliases": {
     "components": "@/components",
     "hooks": "@/hooks",
-    "lib": "@mydevstudio/ui/lib",
-    "ui": "@mydevstudio/ui/core",
-    "utils": "@mydevstudio/ui/utils"
+    "lib": "@mystudio/ui/lib",
+    "ui": "@mystudio/ui/core",
+    "utils": "@mystudio/ui/utils"
   },
   "iconLibrary": "lucide",
   "rsc": true,

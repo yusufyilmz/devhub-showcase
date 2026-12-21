@@ -40,7 +40,7 @@ export default {
     enabled=${flag(enabled)}
     disabled=${flag(state === "disabled")}
   />`,
-  id: "mydevstudio-v2-notification-preferences",
-  imports: ['import { NotificationPreferences } from "@mydevstudio/ui/notification-preferences";'],
+  id: "mystudio-v2-notification-preferences",
+  imports: ['import { NotificationPreferences } from "@mystudio/ui/notification-preferences";'],
   metadata: { nestable: true },
 };

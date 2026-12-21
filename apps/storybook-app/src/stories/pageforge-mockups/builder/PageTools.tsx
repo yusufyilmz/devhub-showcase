@@ -2,7 +2,7 @@ import css from "./pageBuilder.module.css";
 
 import { useState } from "react";
 
-import { Button } from "@mydevstudio/ui/button";
+import { Button } from "@mystudio/ui/button";
 import {
   ArrowDown,
   ArrowLeft,
@@ -28,10 +28,10 @@ import {
   Trash2,
   Type,
   UserRound,
-} from "@mydevstudio/ui/icons";
-import { Link } from "@mydevstudio/ui/link";
-import { Switch } from "@mydevstudio/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mydevstudio/ui/tabs";
+} from "@mystudio/ui/icons";
+import { Link } from "@mystudio/ui/link";
+import { Switch } from "@mystudio/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mystudio/ui/tabs";
 
 import { readAppearance, setSectionAppearance, spaceFor, spacingOptions } from "./appearance";
 import { Choices } from "./Choices";
@@ -83,7 +83,7 @@ const reference = {
 } satisfies Record<Kind, [string, string]>;
 
 const designUrl = (node: string) =>
-  `https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=${node}`;
+  `https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=${node}`;
 
 const sectionIcons = {
   Contact: Mail,

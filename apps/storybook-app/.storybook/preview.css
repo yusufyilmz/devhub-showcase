@@ -1,5 +1,5 @@
-@import "@mydevstudio/ui/foundation.css";
-@import "@mydevstudio/ui/portfolio/styles.css";
+@import "@mystudio/ui/foundation.css";
+@import "@mystudio/ui/portfolio/styles.css";
 @import "./fonts.css";
 
 /* Vitest resolves imported CSS from the repo root. Scan the component sources explicitly. */
@@ -11,4 +11,4 @@
 @source "./decorators";
 @source "../src/guide";
 @source "../src/stories";
-@source "../../my-dev-studio/src";
+@source "../../devstudio/src";

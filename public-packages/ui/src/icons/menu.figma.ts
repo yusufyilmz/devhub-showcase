@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<Menu />`,
-  id: "mydevstudio-v2-icon-menu",
+  id: "mystudio-v2-icon-menu",
   imports: ['import { Menu } from "lucide-react";'],
   metadata: { nestable: true },
 };

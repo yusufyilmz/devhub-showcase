@@ -4,7 +4,7 @@ Use for new compositions, explicit redesigns or a substantial visual critique. I
 
 ## Identify what should lead
 
-Choose the [closest MyDevStudio reference](../references/design-direction.md#choose-a-visual-reference). Study Studio Chat for action hierarchy, Projects and Recent articles for editorial rhythm, and Services for native construction. Confirm current identity and approval before reuse. Preserve each site's own type, palette and imagery.
+Choose the [closest MyStudio reference](../references/design-direction.md#choose-a-visual-reference). Study Studio Chat for action hierarchy, Projects and Recent articles for editorial rhythm, and Services for native construction. Confirm current identity and approval before reuse. Preserve each site's own type, palette and imagery.
 
 Write one sentence naming the audience, decision and evidence they need. Choose an approved example that solves a similar problem. Describe one transferable decision in the example, such as a persistent preview beside controls. Keep the current product’s own content, visual language and interaction model.
 

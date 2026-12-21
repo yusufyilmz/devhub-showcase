@@ -11,6 +11,6 @@ const confirmation = instance.getEnum("State", { "Choose layout": false, "Confir
 
 export default {
   example: figma.code`<LayoutPicker${renderProp("title", instance.getString("Title"))}${renderProp("viewport", viewport)}${confirmation ? renderProp("relocationNotice", instance.getString("Relocation notice")) : ""}${confirmation ? " confirmationActions={confirmationActions}" : ""} options={layoutOptions} value={layout} onValueChange={selectLayout} />`,
-  id: "mydevstudio-v2-layout-picker",
-  imports: ['import { LayoutPicker } from "@mydevstudio/ui/layout-picker";'],
+  id: "mystudio-v2-layout-picker",
+  imports: ['import { LayoutPicker } from "@mystudio/ui/layout-picker";'],
 };

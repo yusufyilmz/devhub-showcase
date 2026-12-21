@@ -20,7 +20,7 @@ const description = card.type === "INSTANCE" ? card.getString("Description") : u
 
 export default {
   example: figma.code`<Card${renderProp("composition", composition)}${renderProp("title", title)}${renderProp("description", description)} />`,
-  id: "mydevstudio-v2-card-composition",
-  imports: ['import { Card } from "@mydevstudio/ui/card";'],
+  id: "mystudio-v2-card-composition",
+  imports: ['import { Card } from "@mystudio/ui/card";'],
   metadata: { nestable: true },
 };

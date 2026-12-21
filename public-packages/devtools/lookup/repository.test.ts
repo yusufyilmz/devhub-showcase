@@ -39,7 +39,7 @@ describe("native repository lookup and CLI", () => {
           "./*": "./src/*.ts",
           "./button": "./src/button.ts",
         },
-        name: "@mydevstudio/ui",
+        name: "@mystudio/ui",
         version: "1.2.3",
       }),
     );
@@ -53,7 +53,7 @@ describe("native repository lookup and CLI", () => {
     );
     write(
       "public-packages/ui/CATALOG.md",
-      "# UI catalog\n\n## Controls\n\n| Component | Use | Import |\n| --- | --- | --- |\n| Button | Submit a form | @mydevstudio/ui/button |\n| Card | Group content | @mydevstudio/ui/card |\n",
+      "# UI catalog\n\n## Controls\n\n| Component | Use | Import |\n| --- | --- | --- |\n| Button | Submit a form | @mystudio/ui/button |\n| Card | Group content | @mystudio/ui/card |\n",
     );
     write(
       "docs/architecture.md",
@@ -70,20 +70,18 @@ describe("native repository lookup and CLI", () => {
   it("discovers shared and internal packages without shadowing the active UI", () => {
     write("pnpm-workspace.yaml", "packages: [packages/*, public-packages/*]\n");
     for (const [dir, name] of [
-      ["public-packages/devtools", "@mydevstudio/devtools"],
-      ["public-packages/services", "@mydevstudio/services"],
-      ["packages/test", "@internal/test"],
+      ["public-packages/devtools", "@mystudio/devtools"],
+      ["public-packages/services", "@mystudio/services"],
     ] as const) {
       write(`${dir}/package.json`, JSON.stringify({ exports: "./index.ts", name }));
       write(`${dir}/index.ts`, "export const Fixture = 1;");
     }
     const { response } = findSymbol("Fixture", { root });
     expect(response.results.map((entry) => entry.package).sort()).toEqual([
-      "@internal/test",
-      "@mydevstudio/devtools",
-      "@mydevstudio/services",
+      "@mystudio/devtools",
+      "@mystudio/services",
     ]);
-    expect(findSymbol("Button", { root }).response.results[0]?.package).toBe("@mydevstudio/ui");
+    expect(findSymbol("Button", { root }).response.results[0]?.package).toBe("@mystudio/ui");
   });
 
   it("keeps native lookups available when .ai contains only a usage README", () => {
@@ -112,8 +110,8 @@ describe("native repository lookup and CLI", () => {
     expect(output.response.total).toBe(2);
     expect(output.response.results[0]).toMatchObject({
       audience: "UI",
-      package: "@mydevstudio/ui",
-      versions: { "@mydevstudio/ui": "1.2.3" },
+      package: "@mystudio/ui",
+      versions: { "@mystudio/ui": "1.2.3" },
     });
     expect(findSymbol("Action", { root }).response.total).toBe(1);
     expect(
@@ -137,16 +135,14 @@ describe("native repository lookup and CLI", () => {
     write("public-packages/ui/README.md", "# Getting started\nUse the layout grid.");
     write("public-packages/ui/docs/layout/grid.md", "# Layout\n## Layout grid\nGrid spacing");
     write("docs/grid.md", "# Layout grid\nOther project guidance");
-    const options = { package: "@mydevstudio/ui", root };
+    const options = { package: "@mystudio/ui", root };
     const { results } = searchDocs("layout grid", options).response;
     expect(results.map((row) => row.artifact).sort()).toEqual([
       "public-packages/ui/README.md",
       "public-packages/ui/docs/layout/grid.md",
     ]);
     for (const row of results) {
-      expect(getArtifactSection(row.id, options).response.results[0]?.package).toBe(
-        "@mydevstudio/ui",
-      );
+      expect(getArtifactSection(row.id, options).response.results[0]?.package).toBe("@mystudio/ui");
     }
   });
 

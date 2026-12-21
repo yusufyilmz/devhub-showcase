@@ -15,9 +15,9 @@ export default {
   example: figma.code`<List>
   ${items?.length ? items : figma.code`<ListItem>Item</ListItem>`}
 </List>`,
-  id: "mydevstudio-v2-list",
+  id: "mystudio-v2-list",
   imports: [
-    'import { List } from "@mydevstudio/ui/list";',
-    'import { ListItem } from "@mydevstudio/ui/list-item";',
+    'import { List } from "@mystudio/ui/list";',
+    'import { ListItem } from "@mystudio/ui/list-item";',
   ],
 };

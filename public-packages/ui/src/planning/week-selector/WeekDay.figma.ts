@@ -11,7 +11,7 @@ const selected = instance.getEnum("Selected", { No: false, Yes: true });
 
 export default {
   example: figma.code`<WeekDay${renderProp("size", size)}${renderProp("selected", selected)}${renderProp("weekday", instance.getString("Weekday"))}${renderProp("date", instance.getString("Date"))}${renderProp("plan", size === "wide" ? instance.getString("Plan") : undefined)} onClick={onClick} />`,
-  id: "mydevstudio-v2-training-week-day",
-  imports: ['import { WeekDay } from "@mydevstudio/ui/week-selector";'],
+  id: "mystudio-v2-training-week-day",
+  imports: ['import { WeekDay } from "@mystudio/ui/week-selector";'],
   metadata: { nestable: false },
 };

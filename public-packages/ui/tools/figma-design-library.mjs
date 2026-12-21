@@ -1,4 +1,4 @@
-// Emit a read-only Figma Plugin API script for the connected mydevstudio file.
+// Emit a read-only Figma Plugin API script for the connected mystudio file.
 // See design-library.md for page selection, bounded extraction and motion checks.
 import { parseArgs } from "node:util";
 
@@ -146,7 +146,7 @@ async function readFamily(figma, section, family, { variantId, details, start, c
     gradients: 0,
     id: family.id,
     layers: 0,
-    name: family.name.replace(/^MyDevStudio \/ /, ""),
+    name: family.name.replace(/^MyStudio \/ /, ""),
     shadows: 0,
     styled: 0,
     variants: variants.length,

@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
 import type { PageForgePageDraft } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
+import { Button } from "@mystudio/ui/button";
 
 import { readPage, serializePage } from "../../pages";
 import { createSectionPreset } from "../../sections";

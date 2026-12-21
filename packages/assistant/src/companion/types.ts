@@ -1,4 +1,4 @@
-import type { AgentAvatarAgent } from "@mydevstudio/ui/agent-avatar";
+import type { AgentAvatarAgent } from "@mystudio/ui/agent-avatar";
 
 export type AgentNotice = {
   id: string;

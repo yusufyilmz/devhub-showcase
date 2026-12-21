@@ -1,13 +1,9 @@
 ---
 name: repo-development
-description: Use when implementing or debugging MyDevStudio routes, actions,
-  authentication, Google People API imports, services, Redis quotas, browser
-  hooks, chat state, assistant prompts or model output, CV imports or PDFs,
-  translations and locale selection, config, portfolio templates, Trello,
-  logging or URL helpers, including changes that span packages.
+description: Use when implementing or debugging MyStudio routes, actions, authentication, Google People API imports, services, Redis quotas, browser hooks, chat state, assistant prompts or model output, CV imports or PDFs, translations and locale selection, config, portfolio templates, Trello, logging or URL helpers, including changes that span packages.
 ---
 
-# Develop MyDevStudio
+# Develop MyStudio
 
 Follow root and scoped `AGENTS.md` and the [engineering conventions](../../../docs/conventions.md). Trace the requested behavior from each caller to its owner. Confirm the public export, implementation and nearest test before editing.
 

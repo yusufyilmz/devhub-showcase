@@ -16,9 +16,9 @@ const state = instance.getEnum("state", {
 
 export default {
   example: figma.code`<SchedulingAvailabilityDay${renderProp("day", instance.getString("Day"))}${renderProp("layout", layout)}${renderProp("state", state)} onEnabledChange={onEnabledChange}${state === "unavailable" ? figma.code` />` : figma.code` onAddWindow={onAddWindow}>{windows}</SchedulingAvailabilityDay>`}`,
-  id: "mydevstudio-v2-scheduling-availability-day",
+  id: "mystudio-v2-scheduling-availability-day",
   imports: [
-    'import { SchedulingAvailabilityDay } from "@mydevstudio/ui/scheduling-availability-day";',
+    'import { SchedulingAvailabilityDay } from "@mystudio/ui/scheduling-availability-day";',
   ],
   metadata: { nestable: true },
 };

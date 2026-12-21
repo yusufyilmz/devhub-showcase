@@ -15,7 +15,7 @@ import {
 } from "./engine.ts";
 
 let root: string;
-const pkg = "@shared/storybook-app";
+const pkg = "@shared/storybook";
 const manifest = {
   [pkg]: {
     "./amount-field": {
@@ -37,7 +37,7 @@ function write(file: string, content: string) {
   fs.writeFileSync(path.join(root, ".ai", file), content);
 }
 function hashes() {
-  return ["manifest.json", "catalogs/storybook-app-catalog.md", "DESIGN.md"].map((file) =>
+  return ["manifest.json", "catalogs/storybook-catalog.md", "DESIGN.md"].map((file) =>
     fs.readFileSync(path.join(root, ".ai", file), "utf8"),
   );
 }
@@ -47,7 +47,7 @@ describe("read-only artifact lookup", () => {
     fs.writeFileSync(path.join(root, "package.json"), '{"name":"synthetic-app"}');
     write("manifest.json", JSON.stringify(manifest));
     write(
-      "catalogs/storybook-app-catalog.md",
+      "catalogs/storybook-catalog.md",
       `---\nname: "${pkg}"\nversion: 6.2.0\n---\n# ${pkg}\n\n| Capability | Use for | Preferred import |\n| --- | --- | --- |\n| \`AmountField\` | Currency-aware numeric input. | \`${pkg}/amount-field\` |\n| \`NotExported\` | Currency input fake row. | \`${pkg}/absent\` |\n`,
     );
     write(
@@ -125,7 +125,7 @@ describe("read-only artifact lookup", () => {
   it("ranks complete capability rows, verifies imports and retains purpose and provenance", () => {
     const result = searchCapabilities("currency input", { root });
     expect(result.response.results[0]).toMatchObject({
-      artifact: ".ai/catalogs/storybook-app-catalog.md",
+      artifact: ".ai/catalogs/storybook-catalog.md",
       audience: "UI",
       import: `${pkg}/amount-field`,
       name: "AmountField",

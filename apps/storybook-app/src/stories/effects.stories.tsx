@@ -12,13 +12,13 @@ import {
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
-import { Background, type BackgroundEffect } from "@mydevstudio/ui/background";
+import { Background, type BackgroundEffect } from "@mystudio/ui/background";
 import {
   effectGroups,
   type EffectIntensity as Intensity,
   effectIntensities as intensities,
-} from "@mydevstudio/ui/theme/appearance";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+} from "@mystudio/ui/theme/appearance";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 /** Global theme recipes from public-packages/ui/src/styles/tokens/effects/index.css. */
 const materials = [

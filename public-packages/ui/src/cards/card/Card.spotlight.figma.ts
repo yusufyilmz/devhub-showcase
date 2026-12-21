@@ -15,7 +15,7 @@ const spotlight = instance.getEnum("spotlight", {
 
 export default {
   example: figma.code`<Card${renderProp("spotlight", spotlight)} />`,
-  id: "mydevstudio-v2-card-spotlight",
-  imports: ['import { Card } from "@mydevstudio/ui/card";'],
+  id: "mystudio-v2-card-spotlight",
+  imports: ['import { Card } from "@mystudio/ui/card";'],
   metadata: { nestable: true },
 };

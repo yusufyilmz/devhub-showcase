@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<Send />`,
-  id: "mydevstudio-v2-icon-send",
+  id: "mystudio-v2-icon-send",
   imports: ['import { Send } from "lucide-react";'],
   metadata: { nestable: true },
 };

@@ -54,7 +54,7 @@ const actions = actionCode.length ? figma.code` actions={<>${actionCode}</>}` : 
 
 export default {
   example: figma.code`<SectionHeading${renderProp("id", id)}${renderProp("level", level)}${renderProp("variant", variant)}${renderProp("layout", layout)}${renderProp("textEffect", textEffect)}${renderProp("title", title)}${renderProp("eyebrow", eyebrow)}${renderProp("description", description)}${renderProp("accent", accent)}${stat ? figma.code` stat={${JSON.stringify(stat)}}` : undefined}${actions} />`,
-  id: "mydevstudio-section-heading",
-  imports: ['import { SectionHeading } from "@mydevstudio/ui/section-heading";'],
+  id: "mystudio-section-heading",
+  imports: ['import { SectionHeading } from "@mystudio/ui/section-heading";'],
   metadata: { nestable: true },
 };

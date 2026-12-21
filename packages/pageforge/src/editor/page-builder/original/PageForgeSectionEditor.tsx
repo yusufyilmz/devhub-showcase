@@ -5,10 +5,10 @@ import {
   type PageForgeSection,
   pageForgeSectionRegistry,
 } from "@internal/types";
-import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { TextField } from "@mydevstudio/ui/text-field";
-import { Textarea } from "@mydevstudio/ui/textarea";
+import { Label } from "@mystudio/ui/label";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { TextField } from "@mystudio/ui/text-field";
+import { Textarea } from "@mystudio/ui/textarea";
 
 import { PageForgeListEditor } from "./ListEditor";
 import { PageForgeMenuEditor } from "./MenuEditor";

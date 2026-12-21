@@ -9,11 +9,11 @@ import type {
   PageForgeSectionNode,
   PageForgeTemplateRecord,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { Switch } from "@mydevstudio/ui/switch";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { Switch } from "@mystudio/ui/switch";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { sectionFromBlock, sectionName } from "../../pages/editor";
 import { createSection } from "../../sections/documents";

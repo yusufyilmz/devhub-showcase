@@ -4,11 +4,11 @@ import { useContext, useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgePageDraft as Page, PageForgeAsset } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Checkbox } from "@mydevstudio/ui/checkbox";
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+import { Button } from "@mystudio/ui/button";
+import { Checkbox } from "@mystudio/ui/checkbox";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { resolveBuilderTheme } from "../../pages";
 import { sectionName } from "../../pages/editor";

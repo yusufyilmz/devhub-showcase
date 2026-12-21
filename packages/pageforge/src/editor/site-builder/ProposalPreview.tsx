@@ -1,5 +1,5 @@
 import type { PageForgeSection } from "@internal/types";
-import { AssistantProposal } from "@mydevstudio/ui/assistant-proposal";
+import { AssistantProposal } from "@mystudio/ui/assistant-proposal";
 
 import type { PageForgeAssistantProposal } from "../../pages/assistant-contract";
 

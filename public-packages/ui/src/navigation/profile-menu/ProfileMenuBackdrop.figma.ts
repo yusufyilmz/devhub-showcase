@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<ProfileMenuBackdrop />`,
-  id: "mydevstudio-v2-profile-menu-backdrop",
-  imports: ['import { ProfileMenuBackdrop } from "@mydevstudio/ui/profile-menu";'],
+  id: "mystudio-v2-profile-menu-backdrop",
+  imports: ['import { ProfileMenuBackdrop } from "@mystudio/ui/profile-menu";'],
   metadata: { nestable: true },
 };

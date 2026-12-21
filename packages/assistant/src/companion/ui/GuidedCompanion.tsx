@@ -5,11 +5,11 @@ import { useMemo, useRef, useState } from "react";
 import { BookOpen } from "lucide-react";
 
 import { useMessages } from "@internal/config/i18n/react";
-import { AgentCompanion } from "@mydevstudio/ui/agent-companion";
-import { AgentNotice } from "@mydevstudio/ui/agent-notice";
-import { Button } from "@mydevstudio/ui/button";
-import { Dialog, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
-import { FeatureGuide } from "@mydevstudio/ui/feature-guide";
+import { AgentCompanion } from "@mystudio/ui/agent-companion";
+import { AgentNotice } from "@mystudio/ui/agent-notice";
+import { Button } from "@mystudio/ui/button";
+import { Dialog, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
+import { FeatureGuide } from "@mystudio/ui/feature-guide";
 
 import type { AgentCompanionProps, AgentFeature, AgentGuide } from "../types";
 import { useActivity } from "../use-activity";

@@ -17,6 +17,6 @@ export default {
     { id: "receive", title: "What will I receive?", content: "Source files and a short report." },
   ]}
 />`,
-  id: "mydevstudio-v2-accordion-collection",
-  imports: ['import { AccordionCollection } from "@mydevstudio/ui/accordion";'],
+  id: "mystudio-v2-accordion-collection",
+  imports: ['import { AccordionCollection } from "@mystudio/ui/accordion";'],
 };

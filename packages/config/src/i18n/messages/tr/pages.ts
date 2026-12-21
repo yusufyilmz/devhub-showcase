@@ -46,7 +46,7 @@ export const pagesTr: PagesMessages = {
     eyebrow: "Sayfa kullanılamıyor",
     goHome: "Ana sayfaya git",
     message:
-      "Bu sayfa size aitse görünürlüğünü kontrol etmek için giriş yapın. MyDevStudio ana sayfasına da dönebilirsiniz.",
+      "Bu sayfa size aitse görünürlüğünü kontrol etmek için giriş yapın. MyStudio ana sayfasına da dönebilirsiniz.",
     signIn: "Sayfa sahibi girişi",
     title: "Bu sayfa şu anda kullanılamıyor.",
   },

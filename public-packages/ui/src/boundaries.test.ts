@@ -12,7 +12,7 @@ const root = resolve(import.meta.dirname, "..");
 const exportTargets = Object.values(manifest.exports).flatMap((entry) =>
   typeof entry === "string" ? [entry] : Object.values(entry),
 );
-const workspaceScope = /^@(?:internal|shared|mydevstudio)\//;
+const workspaceScope = /^@(?:internal|shared|mystudio)\//;
 const imports = /(?:from\s+|import\s*\(\s*|import\s+|@import\s+)["']([^"']+)["']/g;
 
 async function sources() {
@@ -37,7 +37,7 @@ describe("UI package boundaries", () => {
     expect(violations).toEqual([]);
   });
 
-  it("declares zero workspace dependencies", () => {
+  it("declares no workspace dependencies except the devtools test harness", () => {
     for (const group of [
       "dependencies",
       "devDependencies",
@@ -48,7 +48,9 @@ describe("UI package boundaries", () => {
         group in manifest ? manifest[group as "dependencies" | "devDependencies"] : {};
       expect(
         Object.entries(entries).filter(
-          ([name, version]) => workspaceScope.test(name) || /^(workspace|link|file):/.test(version),
+          ([name, version]) =>
+            !(group === "devDependencies" && name === "@mystudio/devtools") &&
+            (workspaceScope.test(name) || /^(workspace|link|file):/.test(version)),
         ),
       ).toEqual([]);
     }

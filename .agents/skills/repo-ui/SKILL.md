@@ -1,12 +1,11 @@
 ---
 name: repo-ui
-description: Use when building or reviewing MyDevStudio layouts or @mydevstudio/ui
-  controls, themes, CSS, providers, sections and editors in the browser or Storybook.
+description: Use when building or reviewing MyStudio layouts or @mystudio/ui controls, themes, CSS, providers, sections and editors in the browser or Storybook.
 ---
 
-# MyDevStudio UI
+# MyStudio UI
 
-Find the closest composition with `pnpm --silent lookup Button --package @mydevstudio/ui --limit 1 --max-tokens 1000`. Replace `Button` with the target export. Confirm props and imports in the [manifest](../../../public-packages/ui/package.json) and source. Check the [source map](references/map.md) if ownership is unclear.
+Find the closest composition with `pnpm --silent lookup Button --package @mystudio/ui --limit 1 --max-tokens 1000`. Replace `Button` with the target export. Confirm props and imports in the [manifest](../../../public-packages/ui/package.json) and source. Check the [source map](references/map.md) if ownership is unclear.
 
 ## Build or change UI
 

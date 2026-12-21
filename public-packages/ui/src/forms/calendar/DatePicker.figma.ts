@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<DatePicker mode="single" selected={date} onSelect={setDate} />`,
-  id: "mydevstudio-v2-calendar",
-  imports: ['import { DatePicker } from "@mydevstudio/ui/calendar";'],
+  id: "mystudio-v2-calendar",
+  imports: ['import { DatePicker } from "@mystudio/ui/calendar";'],
   metadata: { nestable: true },
 };

@@ -15,7 +15,7 @@ const media = showMedia && icon?.type === "INSTANCE" ? icon.executeTemplate().ex
 
 export default {
   example: figma.code`<AlertDialogContent${renderProp("size", size)}${renderProp("title", title)}${renderProp("description", description)}${renderProp("showMedia", showMedia)}${media ? figma.code` media={${media}}` : ""} />`,
-  id: "mydevstudio-v2-alert-dialog",
-  imports: ['import { AlertDialogContent } from "@mydevstudio/ui/alert-dialog";'],
+  id: "mystudio-v2-alert-dialog",
+  imports: ['import { AlertDialogContent } from "@mystudio/ui/alert-dialog";'],
   metadata: { nestable: true },
 };

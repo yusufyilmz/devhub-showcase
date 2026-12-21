@@ -29,7 +29,7 @@ const discard = instance.getBoolean("Show dismiss") ? " onDiscard={discard}" : u
 
 export default {
   example: figma.code`<AssistantProposal${renderProp("layout", layout)}${renderProp("title", instance.getString("Title"))}${renderProp("status", instance.getString("Status"))}${renderProp("summary", summary)}${renderProp("draftNote", note)}${facts}${copy}${apply}${edit}${discard} />`,
-  id: "mydevstudio-v2-assistant-proposal",
-  imports: ['import { AssistantProposal } from "@mydevstudio/ui/assistant-proposal";'],
+  id: "mystudio-v2-assistant-proposal",
+  imports: ['import { AssistantProposal } from "@mystudio/ui/assistant-proposal";'],
   metadata: { nestable: true },
 };

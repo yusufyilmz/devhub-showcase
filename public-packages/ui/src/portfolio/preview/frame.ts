@@ -18,7 +18,7 @@ export function preparePreviewFrame(
   doc.body.className = document.body.className;
   const root = doc.documentElement;
   root.lang = document.documentElement.lang;
-  root.dataset.platform = "mydevstudio";
+  root.dataset.platform = "mystudio";
   root.dataset.portfolioTheme = appearance?.theme ?? "studio";
   root.dataset.accent = appearance?.accent ?? "cyan";
   const preferred = appearance?.defaultTheme ?? "system";

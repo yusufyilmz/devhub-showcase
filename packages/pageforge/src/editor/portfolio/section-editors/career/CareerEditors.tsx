@@ -4,7 +4,7 @@ import {
   ExperienceFields,
   LanguageFields,
   ProjectFields,
-} from "@mydevstudio/ui/portfolio/controls";
+} from "@mystudio/ui/portfolio/controls";
 
 import type { PortfolioEditorProps } from "../../types";
 

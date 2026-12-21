@@ -20,7 +20,7 @@ const children = items.flatMap((item) =>
 );
 export default {
   example: figma.code`<NavigationMenu aria-label="Main"${renderProp("viewport", viewport === "true")}>${children}</NavigationMenu>`,
-  id: "mydevstudio-v2-navigation-menu",
-  imports: ['import { NavigationMenu } from "@mydevstudio/ui/navigation-menu";'],
+  id: "mystudio-v2-navigation-menu",
+  imports: ['import { NavigationMenu } from "@mystudio/ui/navigation-menu";'],
   metadata: { nestable: true },
 };

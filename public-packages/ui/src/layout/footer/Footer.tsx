@@ -46,11 +46,11 @@ function CreateAction({ children, href }: { children: ReactNode; href: string })
   );
 }
 
-/** MyDevStudio attribution and invitation for a portfolio footer. */
+/** MyStudio attribution and invitation for a portfolio footer. */
 export function FooterPlatform({
   actionHref,
   actionLabel = "Create your website",
-  description = "Build your own website with MyDevStudio.",
+  description = "Build your own website with MyStudio.",
   homeHref = "/",
 }: {
   actionHref: string;
@@ -60,7 +60,7 @@ export function FooterPlatform({
 }) {
   return (
     <div className="col-span-2 flex flex-col gap-md sm:col-span-1">
-      <Brand href={homeHref} kind="mark" label="MyDevStudio" />
+      <Brand href={homeHref} kind="mark" label="MyStudio" />
       <p className={descriptionClass}>{description}</p>
       <CreateAction href={actionHref}>{actionLabel}</CreateAction>
     </div>

@@ -1,4 +1,4 @@
-# @mydevstudio/devtools
+# @mystudio/devtools
 
 ## 0.2.0
 
@@ -25,4 +25,4 @@
 ### Minor Changes
 
 - 6687a2b: Add `devtools ci changes`. It tells CI whether an app is affected by a push, pull request or manual run, using `--app`, `--app-path`, `--shared-path` and `--shared-file` for your own layout. It uses only Node built-ins, so it also runs before dependencies are installed.
-- a5b80c3: The CLI and shared presets now use `@mydevstudio/devtools`. Replace `@mydevstudio/dev-tools` in your development dependencies and preset imports. The `devtools`, `cli-agents` and `cli-lookup` commands keep their names.
+- a5b80c3: The CLI and shared presets now use `@mystudio/devtools`. Replace `@mydevstudio/dev-tools` in your development dependencies and preset imports. The `devtools`, `cli-agents` and `cli-lookup` commands keep their names.

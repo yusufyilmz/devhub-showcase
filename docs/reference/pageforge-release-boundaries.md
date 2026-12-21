@@ -2,7 +2,7 @@
 
 **Task** [PFG-002](https://app.notion.com/p/42831f7bdb568134a15cf1b7af35486d)
 
-This decision record guides the generic workspace, database and publishing work. The [sizing prototype](../../packages/test/fixtures/pageforge-release-sizing.mjs) exercises the proposed data split with disposable data.
+This decision record guides the generic workspace, database and publishing work. The [sizing prototype](/public-packages/devtools/mystudio/pageforge/pageforge-release-sizing.mjs) exercises the proposed data split with disposable data.
 
 For the editable document and its rendering rules, see the [PageForge section contract](../../packages/pageforge/docs/section-contract.md). This record covers what the hosting app must enforce when reading and publishing those documents.
 
@@ -17,9 +17,9 @@ For the editable document and its rendering rules, see the [PageForge section co
 
 Use stable UUIDs for site, page, section and release relationships. Normalize handles and slugs to lowercase, and accept ASCII letters, digits and single hyphens between components. For the pilot, use 3 to 50 characters for site handles and 1 to 64 for authored page slugs. Reject empty or invalid identifiers. The release manifest uses a distinct root entry for the homepage. Own handle uniqueness globally in the site namespace and slug uniqueness within each site. Apply the same normalized key in the validator, route lookup and database constraint. Reserve exact system names in the namespace where those names are used, and check public route and alias claims together before publishing. Internal links use stable page IDs, which resolve against the selected release.
 
-A [private draft](../../apps/my-dev-studio/supabase/migrations/20261204100000_pageforge_draft_handles.sql) can start without a handle. Claim one before publishing. The [claim registry](../../apps/my-dev-studio/supabase/migrations/20261204093000_handle_claims.sql) prevents collisions with portfolio usernames, retained aliases and reserved routes. Previous site handles still resolve to the same site.
+A [private draft](../../apps/devstudio/supabase/migrations/20261204100000_pageforge_draft_handles.sql) can start without a handle. Claim one before publishing. The [claim registry](../../apps/devstudio/supabase/migrations/20261204093000_handle_claims.sql) prevents collisions with portfolio usernames, retained aliases and reserved routes. Previous site handles still resolve to the same site.
 
-The [public route](../../apps/my-dev-studio/src/app/%5Busername%5D/%5B%5B...path%5D%5D/page.tsx) checks the released site at the handle root before trying the portfolio home. Follow the [route helpers](../../apps/my-dev-studio/src/features/pageforge/routes.ts) for paths. On a collection index, an alias redirect preserves a valid tag and page number. Detail links and the canonical metadata URL omit both filters. Test a retained handle and a regular portfolio side by side before rollout.
+The [public route](../../apps/devstudio/src/app/%5Busername%5D/%5B%5B...path%5D%5D/page.tsx) checks the released site at the handle root before trying the portfolio home. Follow the [route helpers](../../apps/devstudio/src/features/pageforge/routes.ts) for paths. On a collection index, an alias redirect preserves a valid tag and page number. Detail links and the canonical metadata URL omit both filters. Test a retained handle and a regular portfolio side by side before rollout.
 
 A slug rename takes effect on the next release. Keep eligible old slugs as same-site aliases to page IDs, resolving directly to the latest canonical path. A withdrawn destination or site produces a public miss, including its aliases. Treat active routes and retained aliases as competing claims in a single site namespace. Retain alias claims during the pilot and defer cleanup policy until usage is measured. Hold one canonical URL when a former secondary page becomes Home.
 
@@ -44,7 +44,7 @@ A slug rename takes effect on the next release. Keep eligible old slugs as same-
 Run the prototype from the repository root.
 
 ```sh
-node packages/test/fixtures/pageforge-release-sizing.mjs
+node /public-packages/devtools/mystudio/pageforge/pageforge-release-sizing.mjs
 ```
 
 The fixture publishes Home and About, then repeats with 50 pages containing eight sections each. It records the compact JSON byte size of the manifest and projected pages and the total allocated bytes of the fixture's five PostgreSQL relations including indexes and TOAST. Lookup measures the elapsed time of one SQL query through a site's active release pointer, including PGlite result decoding. The sample uses 25 warmup queries and 200 measured lookups per case.

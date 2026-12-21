@@ -12,7 +12,7 @@ const instance = figma.selectedInstance;
 
 export default {
   example: figma.code`<Marquee label="Featured items">${renderLayers(slotLayers(instance, "Items"), withTemplate(cardTemplate))}</Marquee>`,
-  id: "mydevstudio-marquee",
-  imports: ['import { Marquee } from "@mydevstudio/ui/marquee";'],
+  id: "mystudio-marquee",
+  imports: ['import { Marquee } from "@mystudio/ui/marquee";'],
   metadata: { nestable: true },
 };

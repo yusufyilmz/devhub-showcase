@@ -6,7 +6,7 @@ import {
   type PortfolioProfile,
   projectPublicProfile,
 } from "@internal/types";
-import { CvContentPreview, DraftPreviewPane as PreviewPane } from "@mydevstudio/ui/portfolio";
+import { CvContentPreview, DraftPreviewPane as PreviewPane } from "@mystudio/ui/portfolio";
 
 import type { DraftPreviewPaneProps } from "./types";
 

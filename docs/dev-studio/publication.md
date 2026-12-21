@@ -12,7 +12,7 @@ The owner or current manager reviews both outputs before confirming. Publishing 
 
 Withdrawal removes both snapshots. Private saved work and private CV downloads stay available. Copies that visitors already downloaded cannot be recalled.
 
-The editor uses Server Actions in [actions.ts](../../apps/my-dev-studio/src/app/[username]/edit/actions.ts): `loadPublicationAction` and `changePublicationAction`. Storage failures never fall back to another person's profile.
+The editor uses Server Actions in [actions.ts](../../apps/devstudio/src/app/[username]/edit/actions.ts): `loadPublicationAction` and `changePublicationAction`. Storage failures never fall back to another person's profile.
 
 ## Revision history
 

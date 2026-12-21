@@ -4,7 +4,7 @@ import { constants, copyFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const packages = ["devtools", "services", "ui"];
-const repository = "yusufyilmz/mydevstudio";
+const repository = "yusufyilmz/mystudio";
 
 export function isReleaseMerge(pr, sha) {
   return (
@@ -23,11 +23,11 @@ export function isReleaseMerge(pr, sha) {
 function readVersion(name, source) {
   const manifest = JSON.parse(source);
   if (
-    manifest.name !== `@mydevstudio/${name}` ||
+    manifest.name !== `@mystudio/${name}` ||
     manifest.private ||
     manifest.publishConfig?.access !== "public"
   ) {
-    throw new Error(`Expected the public @mydevstudio/${name} workspace`);
+    throw new Error(`Expected the public @mystudio/${name} workspace`);
   }
   const { version } = manifest;
   if (typeof version !== "string" || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) {
@@ -61,7 +61,7 @@ async function selectedReleases(before) {
     }
   }
   return packages.filter((name) => {
-    if (!requested.has(`@mydevstudio/${name}`)) return false;
+    if (!requested.has(`@mystudio/${name}`)) return false;
     const path = `public-packages/${name}/package.json`;
     const previous = readVersion(name, git("show", `${before}:${path}`));
     const current = readVersion(name, readFileSync(path, "utf8"));
@@ -106,7 +106,7 @@ async function prepare(name, directory) {
   const pkg = JSON.parse(
     execFileSync("tar", ["-xOzf", file, "package/package.json"], { encoding: "utf8" }),
   );
-  const expected = `@mydevstudio/${name}`;
+  const expected = `@mystudio/${name}`;
   if (
     pkg.name !== expected ||
     pkg.version !== releaseVersion ||
@@ -118,7 +118,7 @@ async function prepare(name, directory) {
     throw new Error(`Unexpected release manifest for ${expected}`);
   }
   const digest = createHash("sha512").update(readFileSync(file)).digest("base64");
-  const response = await fetch(`${registry}/@mydevstudio%2f${name}`, {
+  const response = await fetch(`${registry}/@mystudio%2f${name}`, {
     redirect: "error",
     signal: AbortSignal.timeout(30_000),
   });

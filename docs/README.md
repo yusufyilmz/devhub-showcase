@@ -20,7 +20,7 @@ Open the matching source when editing it. For Figma inventory data, use the [rec
 
 ## App guides
 
-- [MyDevStudio](dev-studio/README.md) covers Studio, portfolios and PageForge.
+- [Mystudio](dev-studio/README.md) covers Studio, portfolios and PageForge.
 - [Local database commands](../README.md#local-database-commands) selects the Supabase project for each app.
 
 ## Features
@@ -45,7 +45,7 @@ For another feature, substitute its heading, such as `onboarding`, `job-hunter` 
 | Design a screen or check an effect | [Design rules](../DESIGN.md) · [Figma library](../DESIGN.md#figma-library) · [Storybook and Code Connect](../public-packages/ui/docs/storybook.md) |
 | Arrange a page | [Move sections and combine columns](../packages/pageforge/README.md#arrange-sections-in-page-builder) · [Full-width hero](../packages/pageforge/README.md#build-a-full-width-hero) · [Desktop and phone checks](testing/manual-testing.md#pageforge-grouped-layout) |
 | Change a section | [PageForge guide](../packages/pageforge/README.md#section-builder-reference) · [Section contract](../packages/pageforge/docs/section-contract.md) · [Family inventory](../packages/pageforge/docs/section-builder-inventory.md) |
-| Connect an app to shared services | [Shared packages in MyDevStudio](reference/shared-packages.md) |
+| Connect an app to shared services | [Shared packages in Mystudio](reference/shared-packages.md) |
 | Review server access and publishing | [PageForge release boundaries](reference/pageforge-release-boundaries.md) · [Historical portfolio RLS review](reference/portfolio-table-rls-review.md) |
 
 Keep package setup and implementation guides beside their code. Use `docs/reference` for decisions spanning apps and packages. [DESIGN.md](../DESIGN.md#ui-review) covers design reviews. The UI package owns the [Figma family register](../public-packages/ui/docs/figma/ui-migration-register.csv).

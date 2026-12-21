@@ -9,6 +9,6 @@ const title = instance.getString("Title");
 
 export default {
   example: figma.code`<LocationMap latitude={41.3874} longitude={2.1686} title={${JSON.stringify(title)}} />`,
-  id: "mydevstudio-v2-location-map",
-  imports: ['import { LocationMap } from "@mydevstudio/ui/location-map";'],
+  id: "mystudio-v2-location-map",
+  imports: ['import { LocationMap } from "@mystudio/ui/location-map";'],
 };

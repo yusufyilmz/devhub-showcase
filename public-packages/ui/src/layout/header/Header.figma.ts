@@ -19,7 +19,7 @@ const viewport = instance.getEnum("Viewport", {
 
 export default {
   example: figma.code`<Header${renderProp("context", context)}${renderProp("viewport", viewport)} leading={<>{/* Brand */}</>} navigation={<>{/* NavigationMenu */}</>} actions={<>{/* Sign in, or Studio search, messages, notifications and account */}</>} settings={<>{/* Language and appearance */}</>} />`,
-  id: "mydevstudio-v2-header",
-  imports: ['import { Header } from "@mydevstudio/ui/header";'],
+  id: "mystudio-v2-header",
+  imports: ['import { Header } from "@mystudio/ui/header";'],
   metadata: { nestable: true },
 };

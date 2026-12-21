@@ -31,9 +31,9 @@ export default {
     <MenubarTrigger>Help</MenubarTrigger>
   </MenubarMenu>
 </Menubar>`,
-  id: "mydevstudio-v2-menubar",
+  id: "mystudio-v2-menubar",
   imports: [
-    'import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@mydevstudio/ui/menubar";',
+    'import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from "@mystudio/ui/menubar";',
   ],
   metadata: { nestable: false },
 };

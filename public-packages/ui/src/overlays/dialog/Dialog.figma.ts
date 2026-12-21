@@ -21,7 +21,7 @@ const body = instance.getBoolean("Show body")
 
 export default {
   example: figma.code`<DialogContent${renderProp("size", size)}${renderProp("title", title)}${renderProp("description", description)}${renderProp("showDescription", showDescription)}${renderProp("showCloseButton", showCloseButton)}${actions?.length ? figma.code` actions={<>${actions}</>}` : ""}>${body}</DialogContent>`,
-  id: "mydevstudio-v2-dialog",
-  imports: ['import { DialogContent } from "@mydevstudio/ui/dialog";'],
+  id: "mystudio-v2-dialog",
+  imports: ['import { DialogContent } from "@mystudio/ui/dialog";'],
   metadata: { nestable: true },
 };

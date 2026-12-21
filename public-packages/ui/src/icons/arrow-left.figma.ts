@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<ArrowLeft />`,
-  id: "mydevstudio-v2-icon-arrow-left",
+  id: "mystudio-v2-icon-arrow-left",
   imports: ['import { ArrowLeft } from "lucide-react";'],
   metadata: { nestable: true },
 };

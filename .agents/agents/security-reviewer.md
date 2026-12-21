@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: "Review MyDevStudio changes for auth, owner isolation, billing, origin-check and revision-conflict regressions. Use when a diff touches auth, API routes, server actions, Stripe, Supabase access or profile publication."
+description: "Review MyStudio changes for auth, owner isolation, billing, origin-check and revision-conflict regressions. Use when a diff touches auth, API routes, server actions, Stripe, Supabase access or profile publication."
 tools: Read, Grep, Glob
 model: inherit
 ---

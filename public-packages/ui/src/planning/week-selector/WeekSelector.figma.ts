@@ -19,7 +19,7 @@ const selectedIndex = instance.getEnum("Selected", {
 
 export default {
   example: figma.code`<WeekSelector${renderProp("size", size)} eyebrow="This week" days={days}${renderProp("selectedIndex", selectedIndex)} title={selectedDayTitle} description={selectedDaySummary} onSelect={setSelectedIndex} />`,
-  id: "mydevstudio-v2-training-week-selector",
-  imports: ['import { WeekSelector } from "@mydevstudio/ui/week-selector";'],
+  id: "mystudio-v2-training-week-selector",
+  imports: ['import { WeekSelector } from "@mystudio/ui/week-selector";'],
   metadata: { nestable: false },
 };

@@ -17,7 +17,7 @@ const actions = instance.getBoolean("Show actions")
 
 export default {
   example: figma.code`<SectionFooter${renderProp("layout", layout)}${renderProp("showDivider", showDivider)}${renderProp("supportingText", supportingText)}${actions} />`,
-  id: "mydevstudio-v2-section-footer",
-  imports: ['import { SectionFooter } from "@mydevstudio/ui/section-footer";'],
+  id: "mystudio-v2-section-footer",
+  imports: ['import { SectionFooter } from "@mystudio/ui/section-footer";'],
   metadata: { nestable: true },
 };

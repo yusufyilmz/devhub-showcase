@@ -6,8 +6,8 @@ import { type FC, useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 import { logger } from "@internal/utils/client-logger";
-import { Button } from "@mydevstudio/ui/button";
-import { Typography } from "@mydevstudio/ui/typography";
+import { Button } from "@mystudio/ui/button";
+import { Typography } from "@mystudio/ui/typography";
 
 import { type CommentReply, commentsStore, useCommentStore } from "../../stores/commentStore";
 import type { TrelloCard } from "../../types";

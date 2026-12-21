@@ -25,7 +25,7 @@ export const homeEn = {
       {
         answer:
           "Yes. Job Hunter keeps saved roles, CV matches and application status in your private workspace. When the matching service is available, you can prepare drafts for review before applying on the original job site. LinkedIn alerts can be forwarded when email forwarding is configured.",
-        question: "Can I track job applications in MyDevStudio?",
+        question: "Can I track job applications in MyStudio?",
       },
       {
         answer:
@@ -167,7 +167,7 @@ export const homeEn = {
   homeFooter: {
     commonQuestions: "Common questions",
     createWebsite: "Create your website",
-    credit: "© {year} MyDevStudio",
+    credit: "© {year} MyStudio",
     description: "Build something that feels like you, and manage it all in one place.",
     explore: "Explore",
     exploreHowItWorks: "How it works",
@@ -175,7 +175,7 @@ export const homeEn = {
     exploreStudioFeatures: "Studio features",
     openStudio: "Open studio",
     plans: "Plans",
-    platformTagline: "Build your own website with MyDevStudio.",
+    platformTagline: "Build your own website with MyStudio.",
     resources: "Resources",
     signIn: "Sign in",
     sourceOnGitHub: "Source on GitHub",
@@ -186,7 +186,7 @@ export const homeEn = {
     menu: "Open navigation",
     myStudio: "My studio",
     navExamples: "Examples",
-    navFeatures: "Why MyDevStudio",
+    navFeatures: "Why MyStudio",
     navHowItWorks: "How it works",
     navigation: "Main navigation",
     navPlans: "Plans",

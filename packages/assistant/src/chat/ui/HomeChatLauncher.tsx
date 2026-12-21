@@ -6,8 +6,8 @@ import { Sparkles } from "lucide-react";
 
 import type { Locale } from "@internal/config/i18n";
 import { chatStorage } from "@internal/runtime/storage";
-import { ChatWindow } from "@mydevstudio/ui/chat-window";
-import { Section } from "@mydevstudio/ui/section";
+import { ChatWindow } from "@mystudio/ui/chat-window";
+import { Section } from "@mystudio/ui/section";
 
 import { chatWindowCopy } from "./copy";
 

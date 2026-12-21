@@ -6,16 +6,16 @@ import type {
   PageForgePageDraft,
   PageForgeSectionTheme,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Pencil } from "@mydevstudio/ui/icons";
+import { Button } from "@mystudio/ui/button";
+import { Pencil } from "@mystudio/ui/icons";
 import {
   MotionBackground,
   PageRow,
   rowVisibility,
   previewSpacing as spacing,
   visibilityClasses,
-} from "@mydevstudio/ui/sections/preview";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+} from "@mystudio/ui/sections/preview";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { type PageRenderers, renderPage, resolveBuilderTheme } from "../../pages";
 import { scopeProps } from "../shared/theme";

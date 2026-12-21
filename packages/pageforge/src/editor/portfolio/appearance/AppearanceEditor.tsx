@@ -1,6 +1,6 @@
 "use client";
 import { getPortfolioCopy } from "@internal/types";
-import { AppearanceEditor as AppearanceControls } from "@mydevstudio/ui/portfolio/appearance";
+import { AppearanceEditor as AppearanceControls } from "@mystudio/ui/portfolio/appearance";
 
 import type { PortfolioEditorProps } from "../types";
 import { HeroSettingsEditor } from "./HeroSettingsEditor";

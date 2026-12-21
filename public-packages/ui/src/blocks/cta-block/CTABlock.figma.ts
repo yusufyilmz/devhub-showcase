@@ -32,7 +32,7 @@ const actions = swap("actions", instance.getBoolean("Show actions"));
 
 export default {
   example: figma.code`<CTABlock${renderProp("headingId", "cta-heading")}${renderProp("variant", variant)}${renderProp("layout", layout)}${renderProp("title", instance.getString("title"))}${renderProp("eyebrow", shown("Show eyebrow", "eyebrow"))}${renderProp("description", shown("Show description", "description"))}${renderProp("note", shown("Show note", "note"))}${actions?.length ? figma.code` actions={<>${actions}</>}` : ""} />`,
-  id: "mydevstudio-v2-cta-block",
-  imports: ['import { CTABlock } from "@mydevstudio/ui/cta-block";'],
+  id: "mystudio-v2-cta-block",
+  imports: ['import { CTABlock } from "@mystudio/ui/cta-block";'],
   metadata: { nestable: true },
 };

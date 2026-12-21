@@ -22,7 +22,7 @@ import {
   type PageForgeSectionLayout,
   pageForgeLayoutLimits,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
+import { Button } from "@mystudio/ui/button";
 import {
   Columns2,
   Eye,
@@ -35,9 +35,9 @@ import {
   Rows2,
   Trash2,
   Undo2,
-} from "@mydevstudio/ui/icons";
-import { Input } from "@mydevstudio/ui/input";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+} from "@mystudio/ui/icons";
+import { Input } from "@mystudio/ui/input";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { previewTheme, readAppearance } from "./appearance";
 import { CanvasActions, edges } from "./CanvasActions";

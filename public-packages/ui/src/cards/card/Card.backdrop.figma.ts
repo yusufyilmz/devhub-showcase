@@ -14,7 +14,7 @@ const backdrop = instance.getEnum("backdrop", {
 
 export default {
   example: figma.code`<Card${renderProp("backdrop", backdrop)} />`,
-  id: "mydevstudio-v2-card-backdrop",
-  imports: ['import { Card } from "@mydevstudio/ui/card";'],
+  id: "mystudio-v2-card-backdrop",
+  imports: ['import { Card } from "@mystudio/ui/card";'],
   metadata: { nestable: true },
 };

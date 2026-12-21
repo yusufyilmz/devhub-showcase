@@ -16,7 +16,7 @@ const treatment = instance.getEnum("treatment", {
 
 export default {
   example: figma.code`<CardContent${renderProp("treatment", treatment)} />`,
-  id: "mydevstudio-v2-card-content",
-  imports: ['import { CardContent } from "@mydevstudio/ui/card-content";'],
+  id: "mystudio-v2-card-content",
+  imports: ['import { CardContent } from "@mystudio/ui/card-content";'],
   metadata: { nestable: true },
 };

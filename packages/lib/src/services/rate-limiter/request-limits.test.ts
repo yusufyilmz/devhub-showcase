@@ -4,8 +4,8 @@ import { allowBillingSession, allowPasswordSignIn, allowPricing } from "./reques
 
 const increment = vi.hoisted(() => vi.fn());
 vi.mock("@internal/config/env", () => ({ env: process.env }));
-vi.mock("@mydevstudio/services/cache", async (original) => ({
-  ...(await original<typeof import("@mydevstudio/services/cache")>()),
+vi.mock("@mystudio/services/cache", async (original) => ({
+  ...(await original<typeof import("@mystudio/services/cache")>()),
   RedisCacheClient: class {
     incrementWithExpiry = increment;
   },

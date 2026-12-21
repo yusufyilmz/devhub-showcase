@@ -1,7 +1,7 @@
 "use client";
 
 import type { SectionOptions } from "@internal/types";
-import { SectionFields, type SectionFieldsProps } from "@mydevstudio/ui/portfolio/controls";
+import { SectionFields, type SectionFieldsProps } from "@mystudio/ui/portfolio/controls";
 
 import type { SectionEditorProps } from "../types";
 import { coordinateFields } from "./OptionsEditor";

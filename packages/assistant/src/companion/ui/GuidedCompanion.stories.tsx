@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, waitFor } from "storybook/test";
 
 import { companionStorage } from "@internal/runtime/storage";
-import { Button } from "@mydevstudio/ui/button";
+import { Button } from "@mystudio/ui/button";
 
 import { studioPublicGuide } from "../guides";
 import { GuidedCompanion } from "./GuidedCompanion";
@@ -21,7 +21,7 @@ const meta = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=994-20637",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=994-20637",
     },
     layout: "fullscreen",
   },
@@ -131,7 +131,7 @@ export const JobMatches: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2342-3917",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2342-3917",
     },
   },
   play: async ({ canvas, userEvent }) => {

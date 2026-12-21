@@ -6,12 +6,12 @@ import type {
   PageForgeSectionDraft as Section,
 } from "@internal/types/page";
 import { pageForgeSectionFieldsSchema, pageForgeSectionLimits } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Copy, Trash2 } from "@mydevstudio/ui/icons";
-import { Label } from "@mydevstudio/ui/label";
-import { MoveButtons } from "@mydevstudio/ui/sortable-list";
-import { Switch } from "@mydevstudio/ui/switch";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { Copy, Trash2 } from "@mystudio/ui/icons";
+import { Label } from "@mystudio/ui/label";
+import { MoveButtons } from "@mystudio/ui/sortable-list";
+import { Switch } from "@mystudio/ui/switch";
+import { TextField } from "@mystudio/ui/text-field";
 
 import type { SectionCommand } from "../../sections/command-schema";
 import { sectionReferences } from "../../sections/identity";

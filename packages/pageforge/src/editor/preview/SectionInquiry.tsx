@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 import { pageForgeSectionBlocks } from "@internal/types/page";
-import { ContactForm } from "@mydevstudio/ui/sections/contact";
+import { ContactForm } from "@mystudio/ui/sections/contact";
 
 const subscribe = () => () => {};
 

@@ -1,3 +1,3 @@
-import { defineLibraryConfig } from "@mydevstudio/devtools/tsdown";
+import { defineLibraryConfig } from "@mystudio/devtools/tsdown";
 
 export default defineLibraryConfig({ platform: "browser" });

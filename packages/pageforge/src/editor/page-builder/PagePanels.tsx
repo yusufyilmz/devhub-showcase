@@ -9,7 +9,7 @@ import type {
   PageForgeSectionDraft,
   PageForgeSectionTheme,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
+import { Button } from "@mystudio/ui/button";
 import {
   ChevronDown,
   ChevronRight,
@@ -24,11 +24,11 @@ import {
   Plus,
   Trash2,
   Type,
-} from "@mydevstudio/ui/icons";
-import { Slider } from "@mydevstudio/ui/slider";
-import { MoveButtons } from "@mydevstudio/ui/sortable-list";
-import { Switch } from "@mydevstudio/ui/switch";
-import { TextField } from "@mydevstudio/ui/text-field";
+} from "@mystudio/ui/icons";
+import { Slider } from "@mystudio/ui/slider";
+import { MoveButtons } from "@mystudio/ui/sortable-list";
+import { Switch } from "@mystudio/ui/switch";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { pageEditor as model, sectionName } from "../../pages/editor";
 import {

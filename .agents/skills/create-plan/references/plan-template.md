@@ -33,7 +33,7 @@ Request flow, ownership, storage, validation and where the code goes. Note trade
 | --- | --- | --- |
 | Targeted tests | `pnpm exec vitest run --project <workspace-name> <test-file>` | Not run |
 | Static, security and affected checks | `pnpm verify` | Not run |
-| Browser flow, when affected | `pnpm test:e2e:studio` | Not run |
+| Browser flow, when affected | `pnpm test:e2e:devstudio` | Not run |
 | Manual guide, for features | The feature's section in `docs/testing/manual-testing.md` | Not run |
 
 ## Risk and rollback

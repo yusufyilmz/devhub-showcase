@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { JobTracker } from "@mydevstudio/ui/portfolio";
+import { JobTracker } from "@mystudio/ui/portfolio";
 
 import { inProgress, jobTrackerText } from "./jobs.fixtures";
 

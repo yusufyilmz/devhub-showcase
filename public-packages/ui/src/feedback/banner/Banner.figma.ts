@@ -15,7 +15,7 @@ const tone = instance.getEnum("tone", {
 
 export default {
   example: figma.code`<Banner${renderProp("tone", tone)}>${instance.getString("Message")}</Banner>`,
-  id: "mydevstudio-v2-banner",
-  imports: ['import { Banner } from "@mydevstudio/ui/banner";'],
+  id: "mystudio-v2-banner",
+  imports: ['import { Banner } from "@mystudio/ui/banner";'],
   metadata: { nestable: true },
 };

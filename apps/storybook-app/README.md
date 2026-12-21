@@ -1,4 +1,4 @@
-# MyDevStudio Storybook
+# MyStudio Storybook
 
 | From the repository root | Library |
 | --- | --- |
@@ -19,6 +19,6 @@ STORYBOOK_SCOPE=combined pnpm test:storybook \
 
 Run browser tests after installing Chromium with `pnpm exec playwright install chromium`. The [UI QA guide](../../public-packages/ui/docs/storybook.md) covers category checks, visual baselines, and Code Connect.
 
-All scopes use `@mydevstudio/ui/foundation.css`. The CLI defaults to `current` for focused previews. Use `combined` for deployment, Studio views and browser tests, and `ui` for Chromatic snapshots.
+All scopes use `@mystudio/ui/foundation.css`. The CLI defaults to `current` for focused previews. Use `combined` for deployment, Studio views and browser tests, and `ui` for Chromatic snapshots.
 
 Keep stories next to the components they document. The `dev` and `build` scripts still target the separate Vite shell.

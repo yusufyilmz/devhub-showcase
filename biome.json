@@ -20,11 +20,11 @@
                 ":PACKAGE:",
                 ":PACKAGE_WITH_PROTOCOL:",
                 "!@internal/**",
-                "!@mydevstudio/**",
+                "!@mystudio/**",
                 "!@shared/**"
               ],
               ":BLANK_LINE:",
-              ["@internal/**", "@mydevstudio/**", "@shared/**"],
+              ["@internal/**", "@mystudio/**", "@shared/**"],
               ":BLANK_LINE:",
               ":ALIAS:",
               ":BLANK_LINE:",
@@ -233,7 +233,17 @@
         "noNonNullAssertion": "warn",
         "noParameterAssign": "warn",
         "noParameterProperties": "off",
-        "noRestrictedImports": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["devstudio", "devstudio/**", "devportfolio", "devportfolio/**"],
+                "message": "Apps are entry points. Never import from them; move shared code into a package."
+              }
+            ]
+          }
+        },
         "noUnusedTemplateLiteral": "warn",
         "noUselessElse": "warn",
         "useArrayLiterals": "warn",
@@ -340,8 +350,12 @@
                     "group": [
                       "@internal/**",
                       "@/**",
-                      "my-dev-studio",
-                      "my-dev-studio/**",
+                      "mystudio",
+                      "mystudio/**",
+                      "devstudio",
+                      "devstudio/**",
+                      "devportfolio",
+                      "devportfolio/**",
                       "storybook-app",
                       "storybook-app/**",
                       "apps/**",
@@ -361,15 +375,33 @@
     },
     {
       "includes": ["apps/storybook-app/**/*.css"],
-      "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } }
+      "linter": {
+        "rules": {
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
+        }
+      }
     },
     {
       "includes": ["**/AGENTS.md"],
-      "linter": { "rules": { "nursery": { "useSingleTopLevelHeading": "off" } } }
+      "linter": {
+        "rules": {
+          "nursery": {
+            "useSingleTopLevelHeading": "off"
+          }
+        }
+      }
     },
     {
       "includes": [".changeset/*.md"],
-      "linter": { "rules": { "nursery": { "useTopLevelHeading": "off" } } }
+      "linter": {
+        "rules": {
+          "nursery": {
+            "useTopLevelHeading": "off"
+          }
+        }
+      }
     },
     {
       "includes": [

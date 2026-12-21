@@ -15,7 +15,7 @@ const showSubtitle = instance.getBoolean("Show subtitle");
 
 export default {
   example: figma.code`<UserMenuTrigger${renderProp("layout", layout)}${renderProp("showSubtitle", showSubtitle)} initials="AR"${renderProp("name", instance.getString("Name"))}${renderProp("subtitle", showSubtitle ? instance.getString("Subtitle") : undefined)} />`,
-  id: "mydevstudio-v2-user-menu-trigger",
-  imports: ['import { UserMenuTrigger } from "@mydevstudio/ui/profile-menu";'],
+  id: "mystudio-v2-user-menu-trigger",
+  imports: ['import { UserMenuTrigger } from "@mystudio/ui/profile-menu";'],
   metadata: { nestable: true },
 };

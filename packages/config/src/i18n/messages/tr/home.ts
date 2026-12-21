@@ -27,7 +27,7 @@ export const homeTr: HomeMessages = {
       {
         answer:
           "Evet. Job Hunter, kayıtlı pozisyonları, CV eşleşmelerini ve başvuru durumunu özel çalışma alanında tutar. Eşleştirme hizmeti kullanılabilir olduğunda, orijinal iş sitesinde başvurmadan önce incelemek üzere taslaklar hazırlayabilirsin. E-posta yönlendirmesi yapılandırıldığında LinkedIn uyarıları iletilebilir.",
-        question: "MyDevStudio'da iş başvurularımı takip edebilir miyim?",
+        question: "MyStudio'da iş başvurularımı takip edebilir miyim?",
       },
       {
         answer:
@@ -169,7 +169,7 @@ export const homeTr: HomeMessages = {
   homeFooter: {
     commonQuestions: "Sık sorulan sorular",
     createWebsite: "Siteni oluştur",
-    credit: "© {year} MyDevStudio",
+    credit: "© {year} MyStudio",
     description: "Sana benzeyen bir şey kur ve hepsini tek yerden yönet.",
     explore: "Keşfet",
     exploreHowItWorks: "Nasıl çalışır",
@@ -177,7 +177,7 @@ export const homeTr: HomeMessages = {
     exploreStudioFeatures: "Stüdyo özellikleri",
     openStudio: "Stüdyoyu aç",
     plans: "Planlar",
-    platformTagline: "MyDevStudio ile kendi siteni oluştur.",
+    platformTagline: "MyStudio ile kendi siteni oluştur.",
     resources: "Kaynaklar",
     signIn: "Giriş yap",
     sourceOnGitHub: "GitHub'da kaynak kodu",
@@ -188,7 +188,7 @@ export const homeTr: HomeMessages = {
     menu: "Menüyü aç",
     myStudio: "Stüdyom",
     navExamples: "Örnekler",
-    navFeatures: "Neden MyDevStudio",
+    navFeatures: "Neden MyStudio",
     navHowItWorks: "Nasıl çalışır",
     navigation: "Ana menü",
     navPlans: "Planlar",

@@ -50,7 +50,7 @@ Validated 4 plans, 56 unchecked task IDs, 23 source starters, 21 app pairs, and 
 
 ## Not run
 
-Repository pnpm gates, unit/integration tests, application builds, runtime browser journeys, Figma redesign acceptance, user testing, publishing, and deployment. The local MyDevStudio checkout was not available.
+Repository pnpm gates, unit/integration tests, application builds, runtime browser journeys, Figma redesign acceptance, user testing, publishing, and deployment. The local MyStudio checkout was not available.
 
 ## Packaging
 

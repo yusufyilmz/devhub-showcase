@@ -7,7 +7,7 @@ export const studioPublicGuide: AgentGuide = {
   context: "Home",
   features: studioCompanionFeatures,
   id: "studio",
-  title: "MyDevStudio feature guide",
+  title: "Mystudio feature guide",
 };
 
 export const studioHomeGuide: AgentGuide = {

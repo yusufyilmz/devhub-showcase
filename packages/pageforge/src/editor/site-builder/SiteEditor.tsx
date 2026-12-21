@@ -1,6 +1,6 @@
 import { getMessages, type Locale } from "@internal/config/i18n";
 import type { PageForgeReview, PageForgeSettings, PageForgeUsage } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
+import { Button } from "@mystudio/ui/button";
 import {
   Archive,
   ChevronRight,
@@ -15,11 +15,11 @@ import {
   Pencil,
   Plus,
   Sparkles,
-} from "@mydevstudio/ui/icons";
-import { Input } from "@mydevstudio/ui/input";
-import { Label } from "@mydevstudio/ui/label";
-import { SelectField, SelectGroup, SelectItem, SelectLabel } from "@mydevstudio/ui/select";
-import { TextField } from "@mydevstudio/ui/text-field";
+} from "@mystudio/ui/icons";
+import { Input } from "@mystudio/ui/input";
+import { Label } from "@mystudio/ui/label";
+import { SelectField, SelectGroup, SelectItem, SelectLabel } from "@mystudio/ui/select";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { pageForgeStarters, pageForgeTemplateKey } from "../../templates/templates";
 import { SiteHandleField, SiteNameField } from "../shared/SiteFields";

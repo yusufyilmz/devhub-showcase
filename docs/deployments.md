@@ -2,17 +2,17 @@
 
 ## When to read
 
-Use this guide to check how CI selects a production release and to find the workflow that owns it. The [workspace CI](../.github/workflows/ci.yml) verifies the monorepo and deploys MyDevStudio on eligible main runs.
+Use this guide to check how CI selects a production release and to find the workflow that owns it. The [workspace CI](../.github/workflows/ci.yml) verifies the monorepo and deploys Mystudio on eligible main runs.
 
 ## What deploys
 
-| Changed path | MyDevStudio deploy selection |
+| Changed path | Mystudio deploy selection |
 | --- | --- |
-| `apps/my-dev-studio/**` | Selected |
+| `apps/devstudio/**` | Selected |
 | `packages/**`, `public-packages/**`, workspace build configuration and GitHub workflows/actions | Selected |
 | Changes limited to Storybook or documentation | Skipped |
 
-The [change selector](../public-packages/devtools/mydevstudio/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
+The [change selector](../public-packages/devtools/mystudio/ci/changes.ts) compares the full push range, includes previous paths for moves and deletions, and uses the merge base for PRs. Missing history selects Studio conservatively. In manual runs, `all` and `studio` select Studio. Deployment requires `main`.
 
 **Verify** requires unit tests and a successful `pnpm build:verify` run covering production and Storybook. Code quality, secret scanning and the [advisory PR report](../.github/workflows/pr-health.yml) report separately. Draft PRs run lint, typechecks and unit tests until marked ready for review.
 
@@ -37,8 +37,8 @@ For a [local release](../public-packages/devtools/README.md#check-a-local-npm-re
 
 ### Before an automated release
 
-1. In GitHub **Settings → Actions → General**, enable **Allow GitHub Actions to create and approve pull requests**. Confirm publishing rights for the `@mydevstudio` scope and check each package's current version. Configure the GitHub `npm` environment for `main` and set any required reviewers.
-2. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for each package using owner `yusufyilmz`, repository `mydevstudio`, workflow `publish.yml` and environment `npm`. Allow direct publication. If a new package needs an initial authenticated publish, put a short-lived granular token with the required package or scope write permissions in the environment secret `NPM_TOKEN`. Remove the secret after switching to trusted publishing.
+1. In GitHub **Settings → Actions → General**, enable **Allow GitHub Actions to create and approve pull requests**. Confirm publishing rights for the `@mystudio` scope and check each package's current version. Configure the GitHub `npm` environment for `main` and set any required reviewers.
+2. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for each package using owner `yusufyilmz`, repository `mystudio`, workflow `publish.yml` and environment `npm`. Allow direct publication. If a new package needs an initial authenticated publish, put a short-lived granular token with the required package or scope write permissions in the environment secret `NPM_TOKEN`. Remove the secret after switching to trusted publishing.
 3. Run `pnpm test:publish` to rehearse locally. The npm dry run uses an offline, disabled registry. The consumer installs need registry access or a populated pnpm store. Set `NPM_RELEASE_DIR` to a new temporary directory to keep the tested tarballs. Local rehearsal does not publish.
 
 ### What gets published
@@ -55,11 +55,11 @@ npm publishes packages individually. If a run stops after a partial release, rer
 
 ## Existing deployment target and configuration
 
-| Application | Vercel project | Root directory | Public URL |
-| --- | --- | --- | --- |
-| MyDevStudio | `mydevstudio` | `apps/my-dev-studio` | [MyDevStudio](https://mydevstudio.vercel.app/) |
+| Application | Vercel project | Root directory   | Public URL                               |
+| ----------- | -------------- | ---------------- | ---------------------------------------- |
+| Mystudio    | `mystudio`     | `apps/devstudio` | [Mystudio](https://mystudio.vercel.app/) |
 
-The [Studio deployment job](../.github/workflows/ci.yml) passes `VERCEL_TOKEN`, `VERCEL_ORG_ID` and the Studio `VERCEL_PROJECT_ID` to the [reusable deployment workflow](../.github/workflows/deploy-app.yml). That workflow checks for newer relevant main changes before publishing. The app's [Vercel configuration](../apps/my-dev-studio/vercel.json) disables native main deployments. Native PR previews use the ignored-build check to skip unaffected changes.
+The [Studio deployment job](../.github/workflows/ci.yml) passes `VERCEL_TOKEN`, `VERCEL_ORG_ID` and the Studio `VERCEL_PROJECT_ID` to the [reusable deployment workflow](../.github/workflows/deploy-app.yml). That workflow checks for newer relevant main changes before publishing. The app's [Vercel configuration](../apps/devstudio/vercel.json) disables native main deployments. Native PR previews use the ignored-build check to skip unaffected changes.
 
 The Studio Vercel build copies linked public assets into real files and directories before Next.js packages them. Run `vercel build` in a disposable checkout when testing locally, since this step replaces the links in that checkout.
 
@@ -89,9 +89,9 @@ Run `pnpm check` and `pnpm test` for workspace verification. Use actionlint for 
 Local selection previews do not deploy anything:
 
 ```sh
-node public-packages/devtools/mydevstudio/ci/changes.ts --paths apps/my-dev-studio/src/app/layout.tsx
-node public-packages/devtools/mydevstudio/ci/changes.ts --paths public-packages/ui/src/example.tsx
-node public-packages/devtools/mydevstudio/ci/changes.ts --paths docs/example.md
+node public-packages/devtools/mystudio/ci/changes.ts --paths apps/devstudio/src/app/layout.tsx
+node public-packages/devtools/mystudio/ci/changes.ts --paths public-packages/ui/src/example.tsx
+node public-packages/devtools/mystudio/ci/changes.ts --paths docs/example.md
 ```
 
 See the [manual acceptance guide](testing/manual-testing.md#deployments) for links, expected results and the distinction between local tests, configuration changes and a real post-merge production deployment.

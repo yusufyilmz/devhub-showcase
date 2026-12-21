@@ -15,6 +15,6 @@ const showLink = instance.getBoolean("Show link");
 
 export default {
   example: figma.code`<ItemContent${showValue ? ` value={${JSON.stringify(value)}}` : ""}${showPeriod ? ` period={${JSON.stringify(period)}}` : ""} body={${JSON.stringify(body)}}${showDetails ? ` details={["Detail one", "Detail two"]}` : ""}${showLink ? ` href="https://example.com" linkLabel="Read more"` : ""} />`,
-  id: "mydevstudio-v2-item-content",
-  imports: ['import { ItemContent } from "@mydevstudio/ui/item-content";'],
+  id: "mystudio-v2-item-content",
+  imports: ['import { ItemContent } from "@mystudio/ui/item-content";'],
 };

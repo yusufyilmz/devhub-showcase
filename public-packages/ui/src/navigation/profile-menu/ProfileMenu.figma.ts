@@ -28,7 +28,7 @@ const nameProp = name ? renderProp("name", name) : figma.code` name={name}`;
 
 export default {
   example: figma.code`<ProfileMenu presentation="panel"${renderProp("viewport", viewport)}${initialsProp}${nameProp}${renderProp("handle", handle)}>{/* menu items */}</ProfileMenu>`,
-  id: "mydevstudio-v2-profile-menu",
-  imports: ['import { ProfileMenu } from "@mydevstudio/ui/profile-menu";'],
+  id: "mystudio-v2-profile-menu",
+  imports: ['import { ProfileMenu } from "@mystudio/ui/profile-menu";'],
   metadata: { nestable: true },
 };

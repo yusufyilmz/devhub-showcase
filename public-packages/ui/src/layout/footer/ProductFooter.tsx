@@ -46,7 +46,7 @@ export function ProductFooter({
       }
       brand={<Brand href={home} />}
       contentClassName="mx-auto w-full max-w-[1200px]"
-      credit={homeFooter.credit ?? `© ${new Date().getFullYear()} MyDevStudio`}
+      credit={homeFooter.credit ?? `© ${new Date().getFullYear()} MyStudio`}
       description={homeFooter.description}
       groups={footerGroups}
       navigationLabel={homeFooter.navigation}

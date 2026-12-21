@@ -27,7 +27,7 @@ export default {
     variant === "segments"
       ? figma.code`<Progress variant="segments"${renderProp("count", count)}${renderProp("active", active)} />`
       : figma.code`<Progress label="Progress"${renderProp("value", indeterminate ? undefined : value)}${renderProp("indeterminate", indeterminate)} />`,
-  id: "mydevstudio-v2-progress",
-  imports: ['import { Progress } from "@mydevstudio/ui/progress";'],
+  id: "mystudio-v2-progress",
+  imports: ['import { Progress } from "@mystudio/ui/progress";'],
   metadata: { nestable: true },
 };

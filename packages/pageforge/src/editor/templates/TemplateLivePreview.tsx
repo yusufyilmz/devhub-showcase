@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 import type { PageForgePageContent } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { PreviewToolbar } from "@mydevstudio/ui/preview-toolbar";
+import { Button } from "@mystudio/ui/button";
+import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
 
 import { PageForgePageComposition } from "../preview/PageComposition";
 import { usePreviewControls } from "../preview/use-preview-controls";

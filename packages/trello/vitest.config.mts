@@ -1,3 +1,3 @@
-import { defineReactConfig } from "../test/vitest/react";
+import { defineReactConfig } from "@mystudio/devtools/vitest/react.config";
 
 export default defineReactConfig();

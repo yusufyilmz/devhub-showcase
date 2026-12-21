@@ -1,10 +1,10 @@
 {
-  "name": "@mydevstudio/ui",
+  "name": "@mystudio/ui",
   "version": "0.3.0",
   "description": "React components, themes and Tailwind CSS styles for Next.js apps.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yusufyilmz/mydevstudio.git",
+    "url": "git+https://github.com/yusufyilmz/mystudio.git",
     "directory": "public-packages/ui"
   },
   "license": "MIT",
@@ -317,6 +317,7 @@
     "generate:portfolio-tokens": "node scripts/generate-portfolio-tokens.mjs",
     "prepack": "pnpm run build",
     "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -341,6 +342,7 @@
   },
   "devDependencies": {
     "@babel/parser": "catalog:",
+    "@mystudio/devtools": "workspace:*",
     "@playwright/test": "catalog:",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/node": "catalog:",

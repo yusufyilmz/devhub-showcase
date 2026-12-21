@@ -5,7 +5,7 @@ import { buttonTemplate } from "../button/Button.figma.helpers";
 import { legacyButtonTemplate } from "../button/ButtonLegacy.figma.helpers";
 
 export const actionGroupTemplate = {
-  id: "mydevstudio-v2-action-group",
+  id: "mystudio-v2-action-group",
   render(instance: figma.InstanceHandle) {
     const { renderProp } = figma.helpers.react;
     const layout = instance.getEnum("Layout", { Inline: "inline", Stacked: "stacked" });
@@ -33,7 +33,7 @@ export const actionGroupTemplate = {
 
     return {
       example: figma.code`<ActionGroup${renderProp("aria-label", "Project actions")}${renderProp("layout", layout)}>${items}</ActionGroup>`,
-      imports: ['import { ActionGroup } from "@mydevstudio/ui/action-group";'],
+      imports: ['import { ActionGroup } from "@mystudio/ui/action-group";'],
       metadata: { nestable: true },
     };
   },

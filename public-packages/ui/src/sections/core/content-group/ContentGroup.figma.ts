@@ -16,7 +16,7 @@ const layout = instance.getEnum("Layout", {
 
 export default {
   example: figma.code`<ContentGroup${renderProp("layout", layout)}>{/* Blocks */}</ContentGroup>`,
-  id: "mydevstudio-v2-content-group",
-  imports: ['import { ContentGroup } from "@mydevstudio/ui/content-group";'],
+  id: "mystudio-v2-content-group",
+  imports: ['import { ContentGroup } from "@mystudio/ui/content-group";'],
   metadata: { nestable: true },
 };

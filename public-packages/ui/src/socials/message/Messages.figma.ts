@@ -46,7 +46,7 @@ const items = instance.getEnum("State", {
 
 export default {
   example: figma.code`<Messages${renderProp("defaultOpen", isOpen)}${renderProp("state", state)}${renderProp("unreadCount", hasUnread ? 1 : 0)}${items} />`,
-  id: "mydevstudio-v2-messages",
-  imports: ['import { Messages } from "@mydevstudio/ui/messages";'],
+  id: "mystudio-v2-messages",
+  imports: ['import { Messages } from "@mystudio/ui/messages";'],
   metadata: { nestable: true },
 };

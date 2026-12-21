@@ -801,7 +801,7 @@ export const studioTr: StudioMessages = {
     open: "Stüdyoyu aç",
     sites: "Siteler",
     skip: "İçeriğe geç",
-    title: "MyDevStudio çalışma alanı",
+    title: "MyStudio çalışma alanı",
     workspace: "Çalışma alanı",
   },
   siteMedia: {

@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "incremental": true,
+    "paths": {
+      "@/env": ["./src/env/index.ts"],
+      "@/env/*": ["./src/env/index.ts"],
+      "@/features/*": ["./src/features/*"],
+      "@/i18n/*": ["./src/i18n/*"],
+      "@/lib/*": ["./src/lib/*"]
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "types": ["node", "vitest/globals"]
+  },
+  "exclude": ["node_modules"],
+  "extends": "@mystudio/devtools/typescript/nextjs.json",
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.test.tsx",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "next.config.test.mjs"
+  ]
+}

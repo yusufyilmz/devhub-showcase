@@ -56,13 +56,13 @@ const details = () => {
   const activity = instance.getBoolean("Show card metadata")
     ? figma.code` assignee={assignee}${count("attachmentCount", "Attachment count")}${count("commentCount", "Comment count")}`
     : "";
-  return figma.code` labels={[${label("MyDevStudio / Badge", "Booking")}${secondary}]}${due}${checklist}${activity} currentColumnId={columnId} moveTargets={columns} onMove={onMove}`;
+  return figma.code` labels={[${label("MyStudio / Badge", "Booking")}${secondary}]}${due}${checklist}${activity} currentColumnId={columnId} moveTargets={columns} onMove={onMove}`;
 };
 
 const shimmer = instance.getBoolean("Shimmer") ? "" : figma.code` shimmer={false}`;
 export default {
   example: figma.code`<BoardCard${renderProp("layout", layout)}${renderProp("state", state)}${renderProp("title", title)}${shimmer} onSelectedChange={onSelectedChange}${detailed ? details() : renderProp("meta", meta)} />`,
-  id: "mydevstudio-v2-board-card",
-  imports: ['import { BoardCard } from "@mydevstudio/ui/board-card";'],
+  id: "mystudio-v2-board-card",
+  imports: ['import { BoardCard } from "@mystudio/ui/board-card";'],
   metadata: { nestable: true },
 };

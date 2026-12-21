@@ -22,7 +22,7 @@ const activity = instance.getEnum("activity", {
 
 export default {
   example: figma.code`<AgentAvatar${renderProp("agent", agent)}${renderProp("activity", activity)} />`,
-  id: "mydevstudio-v2-agent-avatar",
-  imports: ['import { AgentAvatar } from "@mydevstudio/ui/agent-avatar";'],
+  id: "mystudio-v2-agent-avatar",
+  imports: ['import { AgentAvatar } from "@mystudio/ui/agent-avatar";'],
   metadata: { nestable: true },
 };

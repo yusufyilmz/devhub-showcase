@@ -10,11 +10,11 @@ import type {
   PageForgeSettings,
 } from "@internal/types";
 import { layoutSupportsRegion, pageRegionIds } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { PreviewToolbar } from "@mydevstudio/ui/preview-toolbar";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { MoveButtons } from "@mydevstudio/ui/sortable-list";
-import { Switch } from "@mydevstudio/ui/switch";
+import { Button } from "@mystudio/ui/button";
+import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { MoveButtons } from "@mystudio/ui/sortable-list";
+import { Switch } from "@mystudio/ui/switch";
 
 import { pageForgeSectionPresets as starters } from "../../../templates/templates";
 import { PageForgePageComposition } from "../../preview/PageComposition";

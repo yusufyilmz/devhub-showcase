@@ -17,7 +17,7 @@ const motion = instance.getEnum("Animation", {
 
 export default {
   example: figma.code`<Card${renderProp("motion", motion)} />`,
-  id: "mydevstudio-v2-card-motion",
-  imports: ['import { Card } from "@mydevstudio/ui/card";'],
+  id: "mystudio-v2-card-motion",
+  imports: ['import { Card } from "@mystudio/ui/card";'],
   metadata: { nestable: true },
 };

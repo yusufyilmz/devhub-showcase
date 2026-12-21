@@ -25,11 +25,11 @@ export default {
     <Button type="submit">Save changes</Button>
   </form>
 </Form>`,
-  id: "mydevstudio-v2-form",
+  id: "mystudio-v2-form",
   imports: [
-    'import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@mydevstudio/ui/form";',
-    'import { Input } from "@mydevstudio/ui/input";',
-    'import { Button } from "@mydevstudio/ui/button";',
+    'import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@mystudio/ui/form";',
+    'import { Input } from "@mystudio/ui/input";',
+    'import { Button } from "@mystudio/ui/button";',
     'import { useForm } from "react-hook-form";',
   ],
 };

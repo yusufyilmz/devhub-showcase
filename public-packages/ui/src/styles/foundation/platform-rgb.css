@@ -1,4 +1,4 @@
-/* Default platform palette (MyDevStudio + shared auth). Portfolio presets extend these on published pages. */
+/* Default platform palette (MyStudio + shared auth). Portfolio presets extend these on published pages. */
 :root {
   --bg-rgb: var(--clr-portfolio-dark-background-rgb);
   --surface-rgb: var(--clr-portfolio-dark-card-rgb);

@@ -23,9 +23,9 @@ describe("Free chat allowance", () => {
     expect(evaluate).toHaveBeenCalledWith(
       expect.any(String),
       [
-        "mydevstudio:free-chat:2026-12-17:alice",
-        "mydevstudio:free-chat:2026-12-17:global",
-        "mydevstudio:free-chat:2026-12-17:attempts:alice",
+        "mystudio:free-chat:2026-12-17:alice",
+        "mystudio:free-chat:2026-12-17:global",
+        "mystudio:free-chat:2026-12-17:attempts:alice",
       ],
       ["commit", "last", now],
     );
@@ -114,13 +114,13 @@ describe.runIf(process.env.TEST_COMPANION_REDIS === "1")("Free chat Redis reserv
       expect(await freeChatAllowance("alice", "release", String(i))).toBe(2);
     }
     expect(await freeChatAllowance("alice", "reserve", "over")).toBe(-2);
-    expect(await redis("GET", "mydevstudio:free-chat:2026-12-20:global")).toBe("10");
+    expect(await redis("GET", "mystudio:free-chat:2026-12-20:global")).toBe("10");
     expect(await freeChatAllowance("bob", "reserve", "next")).toBe(1);
   });
 
   it("counts failed attempts toward the shared cap without charging the member", async () => {
     vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-19T12:00:00Z"));
-    await redis("SET", "mydevstudio:free-chat:2026-12-19:global", "499");
+    await redis("SET", "mystudio:free-chat:2026-12-19:global", "499");
     expect(await freeChatAllowance("alice", "reserve", "a")).toBe(1);
     expect(await freeChatAllowance("alice", "release", "a")).toBe(2);
     expect(await freeChatAllowance("bob", "reserve", "b")).toBe(-2);

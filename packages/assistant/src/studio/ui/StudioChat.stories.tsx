@@ -57,7 +57,7 @@ export const OwnerThread: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1021-4913",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1021-4913",
     },
   },
   play: async ({ canvas, userEvent, args }) => {
@@ -109,7 +109,7 @@ export const Free: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2379-3911",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2379-3911",
     },
   },
   play: async ({ canvas, userEvent }) => {
@@ -133,7 +133,7 @@ export const ConfirmDeletion: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2379-4073",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2379-4073",
     },
   },
   play: async ({ canvas, userEvent }) => {
@@ -186,7 +186,7 @@ export const SavedDesignEdit: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=2379-4106",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2379-4106",
     },
   },
   play: async ({ canvas, userEvent, args }) => {

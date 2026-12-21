@@ -9,7 +9,7 @@ const closing = instance.getBoolean("Show closing") ? instance.getString("Closin
 const { renderProp } = figma.helpers.react;
 export default {
   example: figma.code`<ContentText${renderProp("title", title)}${renderProp("body", instance.getString("Body"))}${renderProp("closing", closing)} />`,
-  id: "mydevstudio-content-text",
-  imports: ['import { ContentText } from "@mydevstudio/ui/content-text";'],
+  id: "mystudio-content-text",
+  imports: ['import { ContentText } from "@mystudio/ui/content-text";'],
   metadata: { nestable: true },
 };

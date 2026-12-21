@@ -18,7 +18,7 @@ const image = instance.getEnum("appearance", { fallback: false, image: true });
 
 export default {
   example: figma.code`<Avatar${renderProp("size", size)}${renderProp("initials", instance.getString("Initials"))}${renderProp("showBadge", showBadge)}${image ? figma.code` src="/avatar.jpg" alt=""` : ""} />`,
-  id: "mydevstudio-v2-avatar",
-  imports: ['import { Avatar } from "@mydevstudio/ui/avatar";'],
+  id: "mystudio-v2-avatar",
+  imports: ['import { Avatar } from "@mystudio/ui/avatar";'],
   metadata: { nestable: true },
 };

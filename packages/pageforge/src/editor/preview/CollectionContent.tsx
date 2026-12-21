@@ -1,5 +1,5 @@
 import type { PageForgeCollectionProjection, PageForgePage } from "@internal/types";
-import { CollectionDetail, CollectionList } from "@mydevstudio/ui/sections/composition";
+import { CollectionDetail, CollectionList } from "@mystudio/ui/sections/composition";
 
 type Entry = PageForgeCollectionProjection["entries"][number];
 

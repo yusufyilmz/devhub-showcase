@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Conservative installer for the MyDevStudio v6 planning bundle (stdlib only).
+"""Conservative installer for the MyStudio v6 planning bundle (stdlib only).
 
 Dry run by default. Replace known snapshots or exact unchanged checkbox rows;
 never overwrite other local edits. No Git writes or network access.
@@ -104,7 +104,7 @@ def main():
     def save_backup(category, name, data):
         nonlocal backup
         if backup is None:
-            backup = Path(tempfile.mkdtemp(prefix='mydevstudio-figma-v6-backup-'))
+            backup = Path(tempfile.mkdtemp(prefix='mystudio-figma-v6-backup-'))
         dst = backup / category / name
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(data)

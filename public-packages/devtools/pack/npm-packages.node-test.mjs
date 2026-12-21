@@ -58,8 +58,8 @@ function localDependencies(pkg) {
     .flatMap((deps) => Object.entries(deps ?? {}))
     .filter(
       ([name, version]) =>
-        /^@(?:internal|shared|mydevstudio)\//.test(name) ||
-        /^(?:catalog|workspace|file|link):|^npm:@(?:internal|shared|mydevstudio)\//.test(version),
+        /^@(?:internal|shared|mystudio)\//.test(name) ||
+        /^(?:catalog|workspace|file|link):|^npm:@(?:internal|shared|mystudio)\//.test(version),
     );
 }
 
@@ -81,8 +81,7 @@ function checkArchive(t, dir, entries, pkg) {
   for (const file of files) {
     if (!/\.(?:c?js|tsx?|css)$/.test(file)) continue;
     const source = readFileSync(join(dir, file), "utf8");
-    const workspaceImport =
-      /\b(?:from|import|require)\s*\(?\s*["']@(?:internal|shared|mydevstudio)\//;
+    const workspaceImport = /\b(?:from|import|require)\s*\(?\s*["']@(?:internal|shared|mystudio)\//;
     t.assert.ok(!workspaceImport.test(source), `Workspace import in ${file}`);
   }
   for (const entry of [...Object.values(pkg.exports), ...Object.values(pkg.bin ?? {})]) {
@@ -184,13 +183,13 @@ function checkUiImports(dir, imports) {
 
 describe("npm package rehearsal", () => {
   for (const name of ["ui", "services", "devtools"]) {
-    it(`previews and installs the @mydevstudio/${name} archive`, async (t) => {
-      console.log(`Checking @mydevstudio/${name} in a temporary app…`);
+    it(`previews and installs the @mystudio/${name} archive`, async (t) => {
+      console.log(`Checking @mystudio/${name} in a temporary app…`);
       const dir = mkdtempSync(join(tmpdir(), "package-consumer-"));
       t.after(() => rmSync(dir, { force: true, recursive: true }));
       const folder = join(root, "public-packages", name);
       const source = manifest(folder);
-      assert.equal(source.name, `@mydevstudio/${name}`);
+      assert.equal(source.name, `@mystudio/${name}`);
       assert.equal(source.private, undefined);
       assert.equal(source.publishConfig.access, "public");
       const workspace = packCandidate(folder, dir);
@@ -264,10 +263,10 @@ function checkUi(t, dir, entries, pkg, workspace) {
   );
   const resolveEntry = createRequire(join(dir, "consumer.tsx")).resolve;
   const imports = Object.keys(pkg.exports).map((key) => pkg.name + key.slice(1));
-  t.assert.ok(imports.includes("@mydevstudio/ui/billing"));
-  t.assert.ok(imports.includes("@mydevstudio/ui/button"));
-  t.assert.ok(imports.includes("@mydevstudio/ui/breadcrumb"));
-  t.assert.ok(imports.includes("@mydevstudio/ui/foundation.css"));
+  t.assert.ok(imports.includes("@mystudio/ui/billing"));
+  t.assert.ok(imports.includes("@mystudio/ui/button"));
+  t.assert.ok(imports.includes("@mystudio/ui/breadcrumb"));
+  t.assert.ok(imports.includes("@mystudio/ui/foundation.css"));
   for (const name of imports) {
     t.assert.ok(readFileSync(resolveEntry(name), "utf8").trim(), name);
   }
@@ -276,7 +275,7 @@ function checkUi(t, dir, entries, pkg, workspace) {
     process.execPath,
     "--input-type=module",
     "--eval",
-    'import { Breadcrumb } from "@mydevstudio/ui/breadcrumb"; import { PageHeading } from "@mydevstudio/ui/page-heading"; if (!Breadcrumb || !PageHeading) process.exit(1);',
+    'import { Breadcrumb } from "@mystudio/ui/breadcrumb"; import { PageHeading } from "@mystudio/ui/page-heading"; if (!Breadcrumb || !PageHeading) process.exit(1);',
   );
   t.assert.match(
     readFileSync(join(dir, "package/dist/actions/button/Button.js"), "utf8"),
@@ -344,7 +343,7 @@ function checkServices(t, dir, entries, pkg, workspace) {
     `
       import assert from "node:assert/strict";
       import { createRequire } from "node:module";
-      const fromService = createRequire(import.meta.resolve("@mydevstudio/services/rate-limiter"));
+      const fromService = createRequire(import.meta.resolve("@mystudio/services/rate-limiter"));
       for (const name of ${JSON.stringify(providers)}) {
         assert.throws(() => fromService.resolve(name), { code: "MODULE_NOT_FOUND" },
           name + " unexpectedly resolved before installing optional peers");
@@ -369,7 +368,7 @@ function checkServices(t, dir, entries, pkg, workspace) {
 }
 
 async function checkTools(t, dir, entries, pkg, workspace, folder) {
-  t.assert.ok(!entries.some((path) => path.startsWith("package/dist/mydevstudio/")));
+  t.assert.ok(!entries.some((path) => path.startsWith("package/dist/mystudio/")));
   for (const file of entries) {
     t.assert.match(
       file,

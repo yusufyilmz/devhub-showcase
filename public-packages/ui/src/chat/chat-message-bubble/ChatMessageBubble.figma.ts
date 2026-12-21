@@ -11,7 +11,7 @@ const showSenderStatus = instance.getBoolean("Show sender status");
 
 export default {
   example: figma.code`<ChatMessageBubble${renderProp("variant", variant)}${renderProp("sender", instance.getString("Sender"))}${renderProp("status", showSenderStatus ? "online" : undefined)}${renderProp("showSenderStatus", showSenderStatus)}${renderProp("time", instance.getString("Time"))}${renderProp("delivery", instance.getString("Delivery"))}>Message</ChatMessageBubble>`,
-  id: "mydevstudio-v2-chat-message-bubble",
-  imports: ['import { ChatMessageBubble } from "@mydevstudio/ui/chat-message-bubble";'],
+  id: "mystudio-v2-chat-message-bubble",
+  imports: ['import { ChatMessageBubble } from "@mystudio/ui/chat-message-bubble";'],
   metadata: { nestable: true },
 };

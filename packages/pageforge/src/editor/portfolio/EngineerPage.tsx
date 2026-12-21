@@ -10,7 +10,7 @@ import {
   ReferralSection,
   SkillSection,
   SummarySection,
-} from "@mydevstudio/ui/portfolio";
+} from "@mystudio/ui/portfolio";
 
 import { getPortfolioChrome } from "./chrome/portfolio-chrome";
 import {

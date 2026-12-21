@@ -122,7 +122,7 @@ describe("AGENTS.md generation", () => {
     expect(guide.match(/modules\/README\.md/g)).toHaveLength(1);
     expect(guide.match(/modules\/a\/view\/README\.md/g)).toHaveLength(1);
     expect(guide).not.toContain("modules/a/view/docs");
-    expect(guide).not.toMatch(/unlisted|secret|postinstall|Private|devhub|MyDevStudio|@shared\//i);
+    expect(guide).not.toMatch(/unlisted|secret|postinstall|Private|devhub|MyStudio|@shared\//i);
   });
 
   it("lists workspace guides by task and links their primary docs without indexing history", () => {

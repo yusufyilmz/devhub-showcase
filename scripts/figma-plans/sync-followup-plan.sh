@@ -5,7 +5,7 @@ set -euo pipefail
 # or overwriting anything in an agent's current working tree.
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 if [[ -z "$REPO_ROOT" ]]; then
-  echo "Run this inside the mydevstudio Git repository." >&2
+  echo "Run this inside the mystudio Git repository." >&2
   exit 1
 fi
 cd "$REPO_ROOT"
@@ -22,7 +22,7 @@ if git show "HEAD:$plan" > "$tmp" 2>/dev/null && [[ -s "$tmp" ]]; then
 else
   echo 'Fetching latest main to retrieve the committed effects plan (no merge/pull)...'
   if ! git fetch origin main --quiet; then
-    echo "Cannot fetch origin/main. Download from: https://github.com/yusufyilmz/mydevstudio/blob/main/$plan" >&2
+    echo "Cannot fetch origin/main. Download from: https://github.com/yusufyilmz/mystudio/blob/main/$plan" >&2
     exit 1
   fi
   git show "origin/main:$plan" > "$tmp"

@@ -17,10 +17,10 @@ export default {
   example: figma.code`<Gallery${renderProp("layout", layout)}>
   <GalleryItem size="tile" title="Atlas interface">{/* media */}</GalleryItem>
 </Gallery>`,
-  id: "mydevstudio-v2-gallery",
+  id: "mystudio-v2-gallery",
   imports: [
-    'import { Gallery } from "@mydevstudio/ui/gallery";',
-    'import { GalleryItem } from "@mydevstudio/ui/gallery";',
+    'import { Gallery } from "@mystudio/ui/gallery";',
+    'import { GalleryItem } from "@mystudio/ui/gallery";',
   ],
   metadata: { nestable: true },
 };

@@ -4,8 +4,8 @@ import { X } from "lucide-react";
 
 import { getMessages } from "@internal/config/i18n";
 import { useLocale } from "@internal/config/i18n/react";
-import { Button } from "@mydevstudio/ui/button";
-import { ChatInput } from "@mydevstudio/ui/chat-input";
+import { Button } from "@mystudio/ui/button";
+import { ChatInput } from "@mystudio/ui/chat-input";
 
 import { Conversation, ConversationError, type ConversationMessage } from "./Conversation";
 

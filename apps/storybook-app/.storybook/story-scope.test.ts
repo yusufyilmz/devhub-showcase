@@ -5,22 +5,21 @@ import { describe, expect, it } from "vitest";
 import { storyGlobs } from "./story-scope";
 
 const current = "../../../public-packages/ui/src/chat/chat-window/ChatWindow.stories.tsx";
-const shell = "../../../apps/my-dev-studio/src/layout/site/page-shell/page-shell.stories.tsx";
+const shell = "../../../apps/devstudio/src/components/page-shell/page-shell.stories.tsx";
 const assistant = "../../../packages/assistant/src/chat/ui/PortfolioVisitorChat.stories.tsx";
 const welcome = "../src/stories/welcome.stories.tsx";
 const guide = "../src/stories/pageforge-guide.stories.tsx";
-const live =
-  "../../../apps/my-dev-studio/src/features/pageforge/site-builder/SitesView.stories.tsx";
+const live = "../../../apps/devstudio/src/features/pageforge/site-builder/SitesView.stories.tsx";
 const portfolio =
-  "../../../apps/my-dev-studio/src/features/pageforge/portfolios/public/engineer/EngineerPage.stories.tsx";
-const home = "../../../apps/my-dev-studio/src/features/platform/home/HomePage.stories.tsx";
+  "../../../apps/devstudio/src/features/pageforge/portfolios/public/engineer/EngineerPage.stories.tsx";
+const home = "../../../apps/devstudio/src/features/platform/home/HomePage.stories.tsx";
 const mixed = "../src/stories/migration-qa.stories.tsx";
 const sections = "../src/stories/section-library.stories.tsx";
 const effects = "../src/stories/effects.stories.tsx";
 const catalog = "../src/stories/pageforge-mockups/SectionCatalog.stories.tsx";
 const builder = "../src/stories/pageforge-mockups/PageForge.stories.tsx";
 const services = "../src/stories/pageforge-mockups/services-composition.stories.tsx";
-const studio = "../../../apps/my-dev-studio/src/features/studio-home/StudioHome.stories.tsx";
+const studio = "../../../apps/devstudio/src/features/studio-home/StudioHome.stories.tsx";
 const fixtures = [
   current,
   shell,
@@ -47,7 +46,9 @@ describe("Storybook discovery", () => {
   it("limits combined package discovery to workspace source directories", () => {
     const matches = (file: string) =>
       storyGlobs("combined").some((glob) => matchesGlob(file, glob));
-    expect(matches("../../../apps/mydevportfolio/src/features/home/Home.stories.tsx")).toBe(true);
+    expect(
+      matches("../../../apps/devportfolio/src/features/home/components/Home.stories.tsx"),
+    ).toBe(true);
     expect(matches("../../../packages/example/src/a/b/Widget.stories.tsx")).toBe(true);
     expect(matches("../../../public-packages/ui/node_modules/example/src/Widget.stories.tsx")).toBe(
       false,

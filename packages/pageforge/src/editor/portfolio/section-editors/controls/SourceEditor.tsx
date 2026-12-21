@@ -3,7 +3,7 @@
 import { Briefcase } from "lucide-react";
 
 import { authorableSections, type SectionSourceField } from "@internal/types";
-import { SourcePicker } from "@mydevstudio/ui/source-picker";
+import { SourcePicker } from "@mystudio/ui/source-picker";
 
 import type { SourceEditorOptions } from "./types";
 

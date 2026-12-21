@@ -12,7 +12,7 @@ const state = instance.getEnum("state", { closed: "closed", open: "open" });
 
 export default {
   example: figma.code`<NavUser initials="AL"${renderProp("name", name)}${renderProp("email", email)}${renderProp("defaultOpen", state === "open")} />`,
-  id: "mydevstudio-v2-nav-user",
-  imports: ['import { NavUser } from "@mydevstudio/ui/sidebar";'],
+  id: "mystudio-v2-nav-user",
+  imports: ['import { NavUser } from "@mystudio/ui/sidebar";'],
   metadata: { nestable: true },
 };

@@ -65,7 +65,7 @@
 }
 
 /* Studio surfaces stay in place until a brand palette is chosen. */
-:root[data-platform="mydevstudio"]:is([data-mode="light"], [data-mode="dark"]):not(
+:root[data-platform="mystudio"]:is([data-mode="light"], [data-mode="dark"]):not(
   [data-brand],
   [data-theme]
 ),

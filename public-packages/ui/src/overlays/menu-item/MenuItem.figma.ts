@@ -18,7 +18,7 @@ const density = instance.getEnum("density", { comfortable: "comfortable", compac
 
 export default {
   example: figma.code`<MenuItem${renderProp("state", state)}${renderProp("presentation", presentation)}${renderProp("density", density)}>{label}</MenuItem>`,
-  id: "mydevstudio-v2-profile-menu-item",
-  imports: ['import { MenuItem } from "@mydevstudio/ui/menu-item";'],
+  id: "mystudio-v2-profile-menu-item",
+  imports: ['import { MenuItem } from "@mystudio/ui/menu-item";'],
   metadata: { nestable: true },
 };

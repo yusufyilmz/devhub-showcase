@@ -1,6 +1,6 @@
 # Repository CLI
 
-`@mydevstudio/devtools` is a public npm package in `public-packages/devtools`. Use `pnpm changeset` at the root to record a [package release](../../docs/deployments.md#npm-package-checks). Run `pnpm test:publish` to build temporary public archives at each workspace's own version and check their contents and checksums. The dry run is offline. Fresh consumer installs need a populated pnpm store or registry access. No package is published locally.
+`@mystudio/devtools` is a public npm package in `public-packages/devtools`. Use `pnpm changeset` at the root to record a [package release](../../docs/deployments.md#npm-package-checks). Run `pnpm test:publish` to build temporary public archives at each workspace's own version and check their contents and checksums. The dry run is offline. Fresh consumer installs need a populated pnpm store or registry access. No package is published locally.
 
 Run `pnpm build:tools` to compile the CLI and copy its templates and presets. Packaging runs this build automatically. The dry run uses the [npm guide](docs/npm.md) as the archive README and leaves the workspace manifest unchanged. The package generator creates private libraries with a `private` Turbo tag.
 
@@ -26,7 +26,7 @@ To find code or documentation, start with `pnpm --silent lookup "Button"`. To re
 | [generators/](generators/) | Defines Turbo generators for new packages and React components. | [Generators](#generators) |
 | [links/](links/) | Discovers Markdown and MDX files, checks links and anchors, and repairs unambiguous local links. | [Markdown links](#markdown-links) |
 | [lookup/](lookup/) | Searches repository files and returns matching records in one JSON response. | [Repository lookup](#token-bounded-repository-lookup) |
-| [mydevstudio/](mydevstudio/) | Studio-only tools, configuration and tests. Excluded from the installed package. | [Studio tools](#studio-tools) |
+| [mystudio/](mystudio) | Studio-only tools, configuration and tests. Excluded from the installed package. | [Studio tools](#studio-tools) |
 | [pack/](pack/) | Copies bundled templates and config into `dist/` during `pnpm pack`. | [Maintenance scripts](#maintenance-scripts) |
 | [pr/](pr/) | Prepares, verifies, commits and pushes changes for a pull request. | [Pull requests](#pull-requests) |
 | [shared/](shared/) | Provides project discovery, settings, logging and common error handling. | [Shared helpers](#shared-helpers) |
@@ -42,29 +42,29 @@ The other directories are generated locally. `dist/` contains compiled JavaScrip
 
 ## Shared presets
 
-Install `@mydevstudio/devtools` as a development dependency. In this workspace use `workspace:*`. Choose the preset matching the consumer. The source folder `tsconfig/` is exposed as `@mydevstudio/devtools/typescript/*`.
+Install `@mystudio/devtools` as a development dependency. In this workspace use `workspace:*`. Choose the preset matching the consumer. The source folder `tsconfig/` is exposed as `@mystudio/devtools/typescript/*`.
 
 | Tool | How to use it |
 | --- | --- |
-| TypeScript | Set `"extends": "@mydevstudio/devtools/typescript/react-library.json"` in `tsconfig.json`. Other presets are `base.json`, `build.json`, `library.json`, `nextjs.json` and `node.json`. The React and Next.js presets include CSS declarations. |
-| Biome | Set `"extends": ["@mydevstudio/devtools/biome/nextjs.json"]` in `biome.json`. The [Biome presets](biome/README.md) also include Node, UI and a package self-import template. |
-| tsdown | Install `tsdown` in the library. Import `defineLibraryConfig` from `@mydevstudio/devtools/tsdown` and export `defineLibraryConfig()`. The CLI works without this optional peer. |
-| Dependency Cruiser | Extend `require("@mydevstudio/devtools/checks/dependency-cruiser.cjs")` with the host's additional import rules. |
+| TypeScript | Set `"extends": "@mystudio/devtools/typescript/react-library.json"` in `tsconfig.json`. Other presets are `base.json`, `build.json`, `library.json`, `nextjs.json` and `node.json`. The React and Next.js presets include CSS declarations. |
+| Biome | Set `"extends": ["@mystudio/devtools/biome/nextjs.json"]` in `biome.json`. The [Biome presets](biome/README.md) also include Node, UI and a package self-import template. |
+| tsdown | Install `tsdown` in the library. Import `defineLibraryConfig` from `@mystudio/devtools/tsdown` and export `defineLibraryConfig()`. The CLI works without this optional peer. |
+| Dependency Cruiser | Extend `require("@mystudio/devtools/checks/dependency-cruiser.cjs")` with the host's additional import rules. |
 
 The CLI uses [bundled check defaults](checks/configs/) in both the workspace and the installed archive. A file with the same name in the client's `tools/configs/` overrides that check. Set `checkConfigDirectory` in `repo-cli.json` to choose another project-relative directory. Missing files use the bundled defaults.
 
 ## Studio tools
 
-[MyDevStudio](mydevstudio/) contains the tools that depend on this checkout. The [workspace entry](mydevstudio/cli.ts) adds `devtools setup`, `devtools verify:changeset` and `devtools publish` only in this checkout. The package build excludes the whole directory and uses the [portable entry](cli.ts). [Project settings](../../repo-cli.json) select the Studio presets and catalog renderer.
+[MyStudio](mystudio) contains the tools that depend on this checkout. The [workspace entry](mystudio/cli.ts) adds `devtools setup`, `devtools verify:changeset` and `devtools publish` only in this checkout. The package build excludes the whole directory and uses the [portable entry](cli.ts). [Project settings](../../repo-cli.json) select the Studio presets and catalog renderer.
 
-- [Dependency rules](mydevstudio/configs/.dependency-cruiser.cjs), [Knip settings](mydevstudio/configs/knip.json) and [depcheck exceptions](mydevstudio/configs/.depcheckrc) apply to this workspace. The [UI effects baseline, Figma snapshot and allowlist](mydevstudio/configs/ui-effects/) belong to Studio.
-- [Workspace setup](mydevstudio/setup/cli.ts) runs through `pnpm run setup`. Use `--skip-install` to skip dependencies, `--skip-supabase` to skip local database startup and migrations, or `--with-e2e` to install Chromium. `pnpm dev:setup` only initializes the app's local defaults and preserves existing files. Add `--supabase` to use a running local stack.
-- `pnpm cv:generate` uses the [CV generator](mydevstudio/generators/cv.ts) and `generators.cvTemplate`. The generator and [UI registry renderer](mydevstudio/catalog/ui-registry.ts) resolve Studio modules through `hostManifest` and `hostModules`.
-- [Deployment selection](mydevstudio/ci/changes.ts) applies this repository's rules to the [portable command](ci/changes.ts), the [Vercel build filter](mydevstudio/ci/ignore-build.sh) and [Studio stylesheet test](mydevstudio/checks/studio-styles.test.ts) use this repository's scripts and paths.
+- [Dependency rules](mystudio/configs/.dependency-cruiser.cjs), [Knip settings](mystudio/configs/knip.json) and [depcheck exceptions](mystudio/configs/.depcheckrc) apply to this workspace. The [UI effects baseline, Figma snapshot and allowlist](mystudio/configs/ui-effects) belong to Studio.
+- [Workspace setup](mystudio/setup/cli.ts) runs through `pnpm run setup`. Use `--skip-install` to skip dependencies, `--skip-supabase` to skip local database startup and migrations, or `--with-e2e` to install Chromium. `pnpm dev:setup` only initializes the app's local defaults and preserves existing files. Add `--supabase` to use a running local stack.
+- `pnpm cv:generate` uses the [CV generator](mystudio/generators/cv.ts) and `generators.cvTemplate`. The generator and [UI registry renderer](mystudio/catalog/ui-registry.ts) resolve Studio modules through `hostManifest` and `hostModules`.
+- [Deployment selection](mystudio/ci/changes.ts) applies this repository's rules to the [portable command](ci/changes.ts), the [Vercel build filter](mystudio/ci/ignore-build.sh) and [Studio stylesheet test](mystudio/checks/studio-styles.test.ts) use this repository's scripts and paths.
 
 ### Check a local npm release
 
-Run `pnpm verify:changeset` to [check each changed public package](mydevstudio/ci/verify-changeset.ts) against the changesets in the branch and working tree. It reports missing packages and invalid notes. Use `--since <ref>` to change the comparison from `origin/main`. Run `pnpm changeset:status` for version previews and `pnpm test:publish` for the separate archive checks.
+Run `pnpm verify:changeset` to [check each changed public package](mystudio/ci/verify-changeset.ts) against the changesets in the branch and working tree. It reports missing packages and invalid notes. Use `--since <ref>` to change the comparison from `origin/main`. Run `pnpm changeset:status` for version previews and `pnpm test:publish` for the separate archive checks.
 
 Run `pnpm devtools publish --force --dry-run` to preview pending bumps or, if there are no notes, see unpublished versions on npm. Run `pnpm devtools publish --force` to reuse your npm login, build only missing versions and publish them through Changesets with Git tags. This skips the temporary app installs and tests. CI still runs `pnpm test:publish`. Append `--push` to run `git push --follow-tags` after publication.
 
@@ -72,7 +72,7 @@ For token authentication, set `NPM_TOKEN` or `NODE_AUTH_TOKEN` in your shell or 
 
 Pending notes are consumed in a local version commit. Commit unrelated edits first. Without pending notes, the command packs the current checkout using the existing versions, including any local source changes. Review your working tree first. Published versions cannot be overwritten.
 
-Use the [local command](mydevstudio/publish/cli.ts) with `--dir` for a first release. Point it at a trusted directory with `SHA512SUMS` and the matching archives. Each checksum line contains a SHA-512 hex digest, two spaces and a filename such as `ui.tgz`. Use `--checksums <path>` for a separate trusted copy.
+Use the [local command](mystudio/publish/cli.ts) with `--dir` for a first release. Point it at a trusted directory with `SHA512SUMS` and the matching archives. Each checksum line contains a SHA-512 hex digest, two spaces and a filename such as `ui.tgz`. Use `--checksums <path>` for a separate trusted copy.
 
 ```sh
 pnpm publish:packages --dir ./packages-to-release --version 0.1.0
@@ -168,7 +168,7 @@ The comparison ignores movement on the canvas, order within a component set and 
 
 ## Use in another repository
 
-Run `pnpm pack` in this directory. Install the resulting archive in a Node 26+ project with `npm install --save-dev ./mydevstudio-devtools-0.0.0.tgz` or `pnpm add -D ./mydevstudio-devtools-0.0.0.tgz`. Use the actual archive name if its version differs. From the client root, try `npx --no-install devtools agents --dry-run` and `npx --no-install devtools --help`. The client only needs the installed package and the inputs for the commands it uses.
+Run `pnpm pack` in this directory. Install the resulting archive in a Node 26+ project with `npm install --save-dev ./mystudio-devtools-0.0.0.tgz` or `pnpm add -D ./mystudio-devtools-0.0.0.tgz`. Use the actual archive name if its version differs. From the client root, try `npx --no-install devtools agents --dry-run` and `npx --no-install devtools --help`. The client only needs the installed package and the inputs for the commands it uses.
 
 Add shortcuts to the client's `package.json` as needed.
 
@@ -207,7 +207,7 @@ The shortcuts below belong to this repository. Use the executable column when se
 | Search the repository | `devtools lookup Button` | `pnpm lookup Button` |
 | Summarize Playwright results | `devtools ci playwright-summary` | `pnpm ci:playwright-summary` |
 | Build a screenshot report | `devtools ci visual-report` | `pnpm ci:visual-report` |
-| Select the apps a change affects | `devtools ci changes` | `node public-packages/devtools/mydevstudio/ci/changes.ts` |
+| Select the apps a change affects | `devtools ci changes` | `node public-packages/devtools/mystudio/ci/changes.ts` |
 | Compare Figma components | `devtools figma diff` (also `devtools figma-diff`) | `pnpm figma:diff` |
 | Preview the agent guide | `devtools agents --dry-run` | `pnpm generate:agents-md --dry-run` |
 | Generate catalogs | `devtools catalogs` or `devtools catalogs --ui` | `pnpm generate:catalogs` or `pnpm generate:ui-catalog` |
@@ -257,7 +257,7 @@ Use `checks` to map command names to nested scripts. For example, `{"checks":{"s
 
 ## Checks and verification
 
-The package `@mydevstudio/devtools` provides the `devtools` executable. Run `pnpm exec devtools --help` to list its commands. The host can register shortcuts such as `pnpm check:boundaries` in its own manifest. Run `pnpm checks --help` to see the host's shortcuts.
+The package `@mystudio/devtools` provides the `devtools` executable. Run `pnpm exec devtools --help` to list its commands. The host can register shortcuts such as `pnpm check:boundaries` in its own manifest. Run `pnpm checks --help` to see the host's shortcuts.
 
 ```sh
 pnpm exec devtools check-boundaries
@@ -281,7 +281,7 @@ These commands run through Turbo. Hosts with matching tasks can use `pnpm exec d
 | --- | --- | --- |
 | `pnpm check` | `//#check:tasks` | Run the pre-commit checks plus Biome and Markdownlint on the staged snapshot without writing fixes. |
 | `pnpm check:precommit` | `//#check:precommit:tasks` | Check affected skills, catalogs, agent instructions and staged secrets in parallel. The commit hook runs this group after `pnpm lint:staged` applies fixes. |
-| `pnpm verify` | `//#verify:tasks` | Run static checks, the vulnerability audit and the staged secret scan, then `typecheck:affected` and `test:affected`. |
+| `pnpm verify` | `//#verify:tasks` | Run static checks, the vulnerability audit and the staged secret scan, then `typecheck:affected` and cached per-package tests (`pnpm test`). |
 | `pnpm verify:full` | `//#verify:full:tasks` then `//#audit:quality:tasks` | Run the same initial checks, all typechecks and tests, production and Storybook builds, then maintenance audits. Each stage requires the previous one to pass. |
 | `pnpm check:health` | `//#health:tasks` | Run maintenance checks and write `reports/health/latest.md` and `latest.json`. Findings are advisory. Incomplete results fail the command. |
 | `pnpm quality:audit` | `//#audit:quality:tasks` | Run the full audit including package lint. The `pnpm audit:quality` alias still works. |
@@ -398,7 +398,7 @@ The [catalog script](catalog/cli.ts) loads `catalogRenderer` only for templates 
 ```sh
 pnpm generate:catalogs
 pnpm check:catalogs
-pnpm generate:catalogs --package @mydevstudio/ui
+pnpm generate:catalogs --package @mystudio/ui
 ```
 
 In another project without custom registry markers, run `pnpm exec devtools catalogs` from its root.
@@ -454,5 +454,5 @@ To use these commands in another project, set `pr` in `repo-cli.json` if its nam
 
 - [repository.ts](shared/repository.ts) finds the project root and workspace packages from the caller's directory. It supports pnpm workspace patterns and npm workspaces.
 - [settings.ts](shared/settings.ts) reads optional `repo-cli.json` settings. [helpers.ts](shared/helpers.ts) formats paths and errors and sets the process exit code on failure.
-- [shared/logger/](shared/logger/) provides structured logging, console formatting and progress messages. Import the public helpers from `@mydevstudio/devtools/logger`.
+- [shared/logger/](shared/logger/) provides structured logging, console formatting and progress messages. Import the public helpers from `@mystudio/devtools/logger`.
 - [yaml/load-yaml.ts](yaml/load-yaml.ts) provides `loadYaml` for configuration and frontmatter. It accepts a filename for diagnostics and returns `undefined` for empty input.

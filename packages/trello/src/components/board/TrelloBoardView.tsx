@@ -2,11 +2,11 @@
 
 import { type FC, useCallback, useEffect, useState } from "react";
 
-import { Button } from "@mydevstudio/ui/button";
-import { Card } from "@mydevstudio/ui/card";
-import { Flex } from "@mydevstudio/ui/flex";
-import { Input } from "@mydevstudio/ui/input";
-import { Typography } from "@mydevstudio/ui/typography";
+import { Button } from "@mystudio/ui/button";
+import { Card } from "@mystudio/ui/card";
+import { Flex } from "@mystudio/ui/flex";
+import { Input } from "@mystudio/ui/input";
+import { Typography } from "@mystudio/ui/typography";
 
 import type { BoardService } from "../../services/BoardService";
 import type { TrelloBoard, TrelloCard, TrelloList } from "../../types";

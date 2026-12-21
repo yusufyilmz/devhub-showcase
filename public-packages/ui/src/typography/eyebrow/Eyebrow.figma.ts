@@ -8,6 +8,6 @@ const text = figma.selectedInstance.getString("Text");
 
 export default {
   example: figma.code`<Eyebrow>{${JSON.stringify(text)}}</Eyebrow>`,
-  id: "mydevstudio-eyebrow",
-  imports: ['import { Eyebrow } from "@mydevstudio/ui/eyebrow";'],
+  id: "mystudio-eyebrow",
+  imports: ['import { Eyebrow } from "@mystudio/ui/eyebrow";'],
 };

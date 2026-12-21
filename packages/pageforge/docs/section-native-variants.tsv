@@ -47,7 +47,7 @@ Pinned master	Current master	Figma page	Component	Variant
 435:8760	435:8760	Components / Sections	1849:1035	Layout=Specimen board, Viewport=1440
 435:8760	435:8760	Components / Sections	1849:1051	Layout=Specimen board, Viewport=768
 435:8760	435:8760	Components / Sections	1849:1067	Layout=Specimen board, Viewport=375
-599:46375	599:46375	Components / Sections	599:46375	MyDevStudio / Sections / Custom / List row
+599:46375	599:46375	Components / Sections	599:46375	MyStudio / Sections / Custom / List row
 262:5874	262:5874	Components / Sections	262:5817	Style=Card
 262:5874	262:5874	Components / Sections	262:5831	Style=List
 262:5874	262:5874	Components / Sections	262:5845	Style=Disclosure closed
@@ -173,7 +173,7 @@ Pinned master	Current master	Figma page	Component	Variant
 435:6215	435:6215	Archive · 03.03 - Sections / Portfolio & Resume	435:6216	Viewport=768
 435:6215	435:6215	Archive · 03.03 - Sections / Portfolio & Resume	435:6287	Viewport=375
 435:6215	435:6215	Archive · 03.03 - Sections / Portfolio & Resume	1370:1532	Viewport=1280
-599:44771	599:44771	Archive · 03.03 - Sections / Portfolio & Resume	599:44771	MyDevStudio / Sections / Skills A / Category card
+599:44771	599:44771	Archive · 03.03 - Sections / Portfolio & Resume	599:44771	MyStudio / Sections / Skills A / Category card
 1376:2295	1376:2295	Archive · 03.03 - Sections / Portfolio & Resume	1376:2296	Renderer=Cards, Viewport=Wide
 1376:2295	1376:2295	Archive · 03.03 - Sections / Portfolio & Resume	1376:2338	Renderer=Cards, Viewport=Compact
 1376:2295	1376:2295	Archive · 03.03 - Sections / Portfolio & Resume	1376:2380	Renderer=List, Viewport=Wide
@@ -188,7 +188,7 @@ Pinned master	Current master	Figma page	Component	Variant
 435:6424	435:6424	Archive · 03.03 - Sections / Portfolio & Resume	435:6425	Viewport=768
 435:6424	435:6424	Archive · 03.03 - Sections / Portfolio & Resume	435:6452	Viewport=375
 435:6424	435:6424	Archive · 03.03 - Sections / Portfolio & Resume	1370:1602	Viewport=1280
-599:46184	599:46184	Archive · 03.03 - Sections / Portfolio & Resume	599:46184	MyDevStudio / Sections / Languages A / Item
+599:46184	599:46184	Archive · 03.03 - Sections / Portfolio & Resume	599:46184	MyStudio / Sections / Languages A / Item
 435:5696	435:5696	Archive · 03.03 - Sections / Portfolio & Resume	435:5697	Viewport=1440
 435:5696	435:5696	Archive · 03.03 - Sections / Portfolio & Resume	435:5722	Viewport=768
 435:5696	435:5696	Archive · 03.03 - Sections / Portfolio & Resume	435:5747	Viewport=375
@@ -319,7 +319,7 @@ Pinned master	Current master	Figma page	Component	Variant
 2013:1385	2013:1385	Archive · 03.06 - Sections / Education & Learning	2013:1101	Layout=Illustrated grid, Viewport=375
 2013:1385	2013:1385	Archive · 03.06 - Sections / Education & Learning	2013:1195	Layout=Featured program, Viewport=1440
 2013:1385	2013:1385	Archive · 03.06 - Sections / Education & Learning	2013:1290	Layout=Featured program, Viewport=375
-2012:989	2012:989	Archive · 03.06 - Sections / Education & Learning	2012:989	MyDevStudio / Sections / Research and teaching / Entry
+2012:989	2012:989	Archive · 03.06 - Sections / Education & Learning	2012:989	MyStudio / Sections / Research and teaching / Entry
 2012:1091	2012:1091	Archive · 03.06 - Sections / Education & Learning	2012:995	Layout=Projects and teaching, Viewport=1440
 2012:1091	2012:1091	Archive · 03.06 - Sections / Education & Learning	2012:1025	Layout=Projects and teaching, Viewport=375
 2012:1091	2012:1091	Archive · 03.06 - Sections / Education & Learning	2012:1055	Layout=Courses by term, Viewport=1440
@@ -371,7 +371,7 @@ Pinned master	Current master	Figma page	Component	Variant
 604:7079	604:7079	Archive · 03.08 - Sections / Tasks & Productivity	604:7048	state=edit
 604:7079	604:7079	Archive · 03.08 - Sections / Tasks & Productivity	604:7062	state=saving
 604:7079	604:7079	Archive · 03.08 - Sections / Tasks & Productivity	604:7065	state=error
-604:7080	604:7080	Archive · 03.08 - Sections / Tasks & Productivity	604:7080	MyDevStudio / Sections / Calendar / Week
+604:7080	604:7080	Archive · 03.08 - Sections / Tasks & Productivity	604:7080	MyStudio / Sections / Calendar / Week
 1020:3910	1020:3910	Archive · 03.08 - Sections / Tasks & Productivity	1020:3911	Layout=Daily list, Viewport=1440
 1020:3910	1020:3910	Archive · 03.08 - Sections / Tasks & Productivity	2104:924	Layout=Focus session, Viewport=1440
 1020:3910	1020:3910	Archive · 03.08 - Sections / Tasks & Productivity	2075:883	Layout=Task grid, Viewport=1440
@@ -411,7 +411,7 @@ Pinned master	Current master	Figma page	Component	Variant
 2209:4467	2209:4467	Archive · 03.09 - Sections / Commerce & Catalogs	2209:4494	Layout=Featured menu, Viewport=375
 2209:4467	2209:4467	Archive · 03.09 - Sections / Commerce & Catalogs	2209:4520	Layout=Grouped list, Viewport=1440
 2209:4467	2209:4467	Archive · 03.09 - Sections / Commerce & Catalogs	2209:4563	Layout=Grouped list, Viewport=375
-2209:4460	2209:4460	Archive · 03.09 - Sections / Commerce & Catalogs	2209:4460	MyDevStudio / Sections / Menu / Dish row
+2209:4460	2209:4460	Archive · 03.09 - Sections / Commerce & Catalogs	2209:4460	MyStudio / Sections / Menu / Dish row
 435:7883	435:7883	Archive · 03.09 - Sections / Commerce & Catalogs	435:7884	Viewport=1440
 435:7883	435:7883	Archive · 03.09 - Sections / Commerce & Catalogs	435:7895	Viewport=375
 435:7883	435:7883	Archive · 03.09 - Sections / Commerce & Catalogs	1025:44360	Viewport=768
@@ -490,7 +490,7 @@ Pinned master	Current master	Figma page	Component	Variant
 1020:4254	1020:4254	Archive · 03.12 - Sections / Fitness & Nutrition	1959:1513	Layout=Set logger, State=Rest, Viewport=375
 1020:4254	1020:4254	Archive · 03.12 - Sections / Fitness & Nutrition	1959:1553	Layout=Set logger, State=Last set, Viewport=375
 1020:4254	1020:4254	Archive · 03.12 - Sections / Fitness & Nutrition	1959:1593	Layout=Set logger, State=Logged, Viewport=375
-1959:1002	1959:1002	Archive · 03.12 - Sections / Fitness & Nutrition	1959:1002	MyDevStudio / Sections / Workout / Set log row
+1959:1002	1959:1002	Archive · 03.12 - Sections / Fitness & Nutrition	1959:1002	MyStudio / Sections / Workout / Set log row
 1959:1308	1959:1308	Archive · 03.12 - Sections / Fitness & Nutrition	1959:1207	Mode=Entry
 1959:1308	1959:1308	Archive · 03.12 - Sections / Fitness & Nutrition	1959:1300	Mode=Rest
 1959:1308	1959:1308	Archive · 03.12 - Sections / Fitness & Nutrition	1959:1304	Mode=Logged

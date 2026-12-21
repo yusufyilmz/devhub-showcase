@@ -30,7 +30,7 @@ Missing configuration leaves manual editing available. A blocked external Google
 
 ## Boundaries and verification
 
-Import consent and scope helpers from `@mydevstudio/services/auth/providers`. `packages/lib` owns mapping and apply validation. `apps/my-dev-studio` owns the authenticated request and review. The current Supabase account is independently verified on every import request. Choosing a Google account for source data does not sign into or transfer ownership to that account, and source email never becomes authorization. Imported details are untrusted editable content.
+Import consent and scope helpers from `@mystudio/services/auth/providers`. `packages/lib` owns mapping and apply validation. `apps/devstudio` owns the authenticated request and review. The current Supabase account is independently verified on every import request. Choosing a Google account for source data does not sign into or transfer ownership to that account, and source email never becomes authorization. Imported details are untrusted editable content.
 
 The POST endpoint checks origin, confirmed workspace ownership, strict input/category allowlists and bounded request size before fetching only people/me from the fixed People API origin with READ_SOURCE_TYPE_PROFILE. Only requested fields are mapped. Requests use a short timeout, no-store, no redirects and no automatic retries. Responses are bounded and private/no-store. Neither tokens nor raw Google responses are logged, persisted in profile data or sent to OpenAI. The short-lived access token exists only for consent/transport and there is no background sync or stored refresh token. API tokens are never put in URL parameters. Errors use fixed messages rather than Google payloads.
 

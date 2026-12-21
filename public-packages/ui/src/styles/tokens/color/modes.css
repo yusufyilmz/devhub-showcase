@@ -1,4 +1,4 @@
-/* Light/dark mode baselines (mydevstudio design-system). */
+/* Light/dark mode baselines (mystudio design-system). */
 
 [data-mode="light"]:not([data-brand], [data-theme]) {
   --background: var(--clr-gray-1000);

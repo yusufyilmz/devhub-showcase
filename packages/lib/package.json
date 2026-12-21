@@ -63,6 +63,7 @@
     "lint:check": "biome lint .",
     "lint:fix": "biome lint --write .",
     "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -70,7 +71,7 @@
     "@internal/pageforge": "workspace:*",
     "@internal/types": "workspace:*",
     "@internal/utils": "workspace:*",
-    "@mydevstudio/services": "workspace:*",
+    "@mystudio/services": "workspace:*",
     "@supabase/supabase-js": "catalog:",
     "@upstash/redis": "catalog:",
     "drizzle-orm": "catalog:",
@@ -79,7 +80,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@mydevstudio/devtools": "workspace:*",
+    "@mystudio/devtools": "workspace:*",
     "@types/node": "catalog:",
     "@types/web-push": "catalog:",
     "tsdown": "catalog:",

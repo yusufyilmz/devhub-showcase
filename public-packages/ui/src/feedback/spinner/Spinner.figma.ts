@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<Spinner />`,
-  id: "mydevstudio-v2-spinner",
-  imports: ['import { Spinner } from "@mydevstudio/ui/spinner";'],
+  id: "mystudio-v2-spinner",
+  imports: ['import { Spinner } from "@mystudio/ui/spinner";'],
   metadata: { nestable: true },
 };

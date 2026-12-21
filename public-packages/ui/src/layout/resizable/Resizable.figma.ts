@@ -14,7 +14,7 @@ const split = instance.getEnum("split", { default: "default", resized: "resized"
 
 export default {
   example: figma.code`<Resizable${renderProp("orientation", orientation)}${renderProp("split", split)} handleLabel="Resize navigation" first={<Navigation />} second={<Preview />} />`,
-  id: "mydevstudio-v2-resizable",
-  imports: ['import { Resizable } from "@mydevstudio/ui/resizable";'],
+  id: "mystudio-v2-resizable",
+  imports: ['import { Resizable } from "@mystudio/ui/resizable";'],
   metadata: { nestable: true },
 };

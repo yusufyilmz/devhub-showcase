@@ -2,8 +2,8 @@ import styles from "./site-builder.module.css";
 
 import type { ComponentProps, ReactNode } from "react";
 
-import { Button } from "@mydevstudio/ui/button";
-import { ArrowLeft, ArrowRight, Eye, FileText, Globe, House, Plus } from "@mydevstudio/ui/icons";
+import { Button } from "@mystudio/ui/button";
+import { ArrowLeft, ArrowRight, Eye, FileText, Globe, House, Plus } from "@mystudio/ui/icons";
 
 import { PageOptionsButton, SitePreview, SiteTools } from "./SiteTools";
 import { sitePanel } from "./styles";

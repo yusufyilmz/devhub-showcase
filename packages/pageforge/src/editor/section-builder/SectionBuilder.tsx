@@ -10,10 +10,10 @@ import type {
   PageForgeSectionNode,
   PageForgeSectionTheme,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { ChevronRight, FileText, Trash2 } from "@mydevstudio/ui/icons";
-import { MoveButtons } from "@mydevstudio/ui/sortable-list";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { ChevronRight, FileText, Trash2 } from "@mystudio/ui/icons";
+import { MoveButtons } from "@mystudio/ui/sortable-list";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { sectionName } from "../../pages/editor";
 import { type BlockTarget, insertBlock, locate } from "../../sections/block-layout";

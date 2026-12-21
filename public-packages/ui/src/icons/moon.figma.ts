@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<Moon />`,
-  id: "mydevstudio-v2-icon-moon",
+  id: "mystudio-v2-icon-moon",
   imports: ['import { Moon } from "lucide-react";'],
   metadata: { nestable: true },
 };

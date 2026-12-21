@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<ScrollArea className="h-28 w-60" viewportLabel="Page settings" />`,
-  id: "mydevstudio-v2-scroll-area",
-  imports: ['import { ScrollArea } from "@mydevstudio/ui/scroll-area";'],
+  id: "mystudio-v2-scroll-area",
+  imports: ['import { ScrollArea } from "@mystudio/ui/scroll-area";'],
   metadata: { nestable: true },
 };

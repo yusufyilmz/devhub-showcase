@@ -9,6 +9,6 @@ const message = instance.getString("Message");
 
 export default {
   example: figma.code`<IFramePreview url="https://example.com" invalidMessage={${JSON.stringify(message)}} />`,
-  id: "mydevstudio-v2-iframe-preview",
-  imports: ['import { IFramePreview } from "@mydevstudio/ui/iframe-preview";'],
+  id: "mystudio-v2-iframe-preview",
+  imports: ['import { IFramePreview } from "@mystudio/ui/iframe-preview";'],
 };

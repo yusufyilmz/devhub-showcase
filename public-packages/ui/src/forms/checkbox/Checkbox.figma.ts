@@ -11,6 +11,6 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<Checkbox aria-label="Accept terms and conditions"${renderProp("defaultChecked", state === "checked" ? true : undefined)}${renderProp("checked", state === "indeterminate" ? "indeterminate" : undefined)}${renderProp("disabled", disabled)} />`,
-  id: "mydevstudio-v2-checkbox",
-  imports: ['import { Checkbox } from "@mydevstudio/ui/checkbox";'],
+  id: "mystudio-v2-checkbox",
+  imports: ['import { Checkbox } from "@mystudio/ui/checkbox";'],
 };

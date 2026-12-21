@@ -1,4 +1,4 @@
-# MyDevStudio guides
+# MyStudio guides
 
 ## When to read
 

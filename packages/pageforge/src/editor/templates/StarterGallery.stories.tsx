@@ -6,11 +6,11 @@ import { StarterGallery } from "./StarterGallery";
 const meta = {
   args: { sitesPath: "/studio/sites" },
   component: StarterGallery,
-  id: "apps-my-dev-studio-views-pageforge-starter-gallery",
+  id: "apps-mystudio-views-pageforge-starter-gallery",
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=549-19743",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=549-19743",
     },
     layout: "fullscreen",
   },

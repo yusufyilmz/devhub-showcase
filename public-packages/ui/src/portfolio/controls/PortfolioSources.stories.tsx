@@ -5,7 +5,7 @@ import { PortfolioSources } from "./PortfolioSources";
 
 const meta = {
   component: PortfolioSources,
-  id: "apps-my-dev-studio-views-porfolio-portfolio-chat-portfolio-sources",
+  id: "apps-mystudio-views-porfolio-portfolio-chat-portfolio-sources",
   title: "PageForge/Portfolio/Portfolio Sources",
 } satisfies Meta<typeof PortfolioSources>;
 

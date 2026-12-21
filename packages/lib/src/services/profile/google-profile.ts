@@ -3,7 +3,7 @@ import { reviewGooglePerson } from "@internal/types";
 import {
   type GoogleProfileCategory,
   googleProfilePermissions,
-} from "@mydevstudio/services/auth/providers";
+} from "@mystudio/services/auth/providers";
 
 export async function boundedText(source: Pick<Request, "body">, limit: number) {
   const reader = source.body?.getReader();

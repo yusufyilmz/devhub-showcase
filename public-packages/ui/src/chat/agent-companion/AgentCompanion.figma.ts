@@ -20,7 +20,7 @@ const notice = instance.getEnum("notice", { none: "none", shown: "shown" });
 
 export default {
   example: figma.code`<AgentCompanion${renderProp("agent", agent)}${renderProp("placement", placement)} onOpen={openAssistant}${notice === "shown" ? figma.code` notice={<AgentNotice title="Your private workspace" />}` : ""} />`,
-  id: "mydevstudio-v2-agent-companion",
-  imports: ['import { AgentCompanion } from "@mydevstudio/ui/agent-companion";'],
+  id: "mystudio-v2-agent-companion",
+  imports: ['import { AgentCompanion } from "@mystudio/ui/agent-companion";'],
   metadata: { nestable: true },
 };

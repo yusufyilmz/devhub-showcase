@@ -19,7 +19,7 @@ const mode = instance.getEnum("Mode", {
 
 export default {
   example: figma.code`<StatusIndicator${renderProp("color", color)}${renderProp("mode", mode)}${renderProp("label", instance.getString("Label"))} />`,
-  id: "mydevstudio-v2-status-indicator",
-  imports: ['import { StatusIndicator } from "@mydevstudio/ui/status-indicator";'],
+  id: "mystudio-v2-status-indicator",
+  imports: ['import { StatusIndicator } from "@mystudio/ui/status-indicator";'],
   metadata: { nestable: true },
 };

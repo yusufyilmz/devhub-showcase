@@ -5,9 +5,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeAsset } from "@internal/types/page";
 import { type PageForgeSectionDraft, pageForgeSectionDraftSchema } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { CatalogPicker } from "@mydevstudio/ui/catalog-picker";
-import { ArrowLeft, ChevronRight, Images, Plus } from "@mydevstudio/ui/icons";
+import { Button } from "@mystudio/ui/button";
+import { CatalogPicker } from "@mystudio/ui/catalog-picker";
+import { ArrowLeft, ChevronRight, Images, Plus } from "@mystudio/ui/icons";
 
 import { createSectionCatalog } from "../../sections/catalog";
 import { applySectionCommands } from "../../sections/commands";

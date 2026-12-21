@@ -15,6 +15,10 @@
               {
                 "group": ["@internal/config", "@internal/config/**"],
                 "message": "@internal/types owns shared contracts and must stay independent of @internal/config."
+              },
+              {
+                "group": ["devstudio", "devstudio/**", "devportfolio", "devportfolio/**"],
+                "message": "Apps are entry points. Never import from them; move shared code into a package."
               }
             ]
           }
@@ -28,7 +32,13 @@
   "overrides": [
     {
       "includes": ["src/page/schema.ts", "src/profile/schema.ts"],
-      "linter": { "rules": { "performance": { "noReExportAll": "off" } } }
+      "linter": {
+        "rules": {
+          "performance": {
+            "noReExportAll": "off"
+          }
+        }
+      }
     }
   ]
 }

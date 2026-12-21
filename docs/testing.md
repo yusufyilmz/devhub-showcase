@@ -2,7 +2,7 @@
 
 ## When to read
 
-Use this guide to choose a check, run one suite or interpret CI. Run commands at the repository root with the toolchain in [package.json](../package.json). See the [Vitest projects](../vitest.config.mts) and [Playwright configuration](../apps/my-dev-studio/playwright.config.ts) for exact settings.
+Use this guide to choose a check, run one suite or interpret CI. Run commands at the repository root with the toolchain in [package.json](../package.json). See the [Vitest projects](../vitest.config.mts), [Storybook browser tests](../vitest.storybook.config.mts) and [Playwright configuration](../apps/devstudio/playwright.config.ts) for exact settings.
 
 ## Manual feature catalog
 
@@ -24,7 +24,7 @@ Install with `pnpm install --frozen-lockfile`. Choose the command for the change
 | `pnpm verify:full`      | All typechecks and tests, builds and maintenance audits   |
 | `pnpm quality:audit`    | Package lint, duplication and dependency hygiene          |
 | `pnpm test`             | Cached workspace unit suites via Turbo                    |
-| `pnpm test:all`         | All Vitest projects in one process                        |
+| `pnpm test:all`         | Unit projects, then Storybook browser tests               |
 | `pnpm test:coverage`    | V8 coverage of the configured source subset               |
 | `pnpm build`            | Production workspace build                                |
 
@@ -34,7 +34,7 @@ The Git hook runs `pnpm precommit`. After `pnpm lint:staged` applies fixes, `pnp
 
 `pnpm verify` and `pnpm verify:full` start with static checks, the dependency audit and the staged secret scan in parallel. Each runs the root TypeScript check before workspace typechecks.
 
-- `pnpm verify` runs `typecheck:affected` and `test:affected`. Turbo selects affected workspaces and their dependents. The command ends after tests.
+- `pnpm verify` runs `typecheck:affected`, then `pnpm test` (`turbo run test`) across every workspace. Turbo runs each package's own `vitest run` and caches the result per package, so a repeat run retests only packages whose files or dependencies changed. `test:affected` compares with `main` instead, which retests every package a long branch touches. Use `test:changed` to compare with `main`, `test:apps`, `test:packages` or `test:public` for one group, and `pnpm test:watch` for watch mode in every package (`--filter` narrows it). The command ends after tests.
 - `pnpm verify:full` typechecks and tests all workspaces once. After tests pass, Turbo schedules production and Storybook builds together. The five maintenance checks in `quality:audit` run after both builds pass.
 - `pnpm verify:affected` keeps the shorter commit helper path. It runs `check:quick`, `typecheck:affected` and `test:affected` in order.
 
@@ -58,7 +58,7 @@ The [Studio browser workflow](../.github/workflows/e2e.yml) is switched off in C
 
 ## Colocated unit tests
 
-Pair each source file with a sibling test of the same base name, such as `route.ts` and `route.test.ts`; component stories use `.stories.tsx`. Put hooks and cases inside the file’s `describe` suite. Keep component helpers at module scope. Shared setup and mocks live in [packages/test/support](../packages/test/support).
+Pair each source file with a sibling test of the same base name, such as `route.ts` and `route.test.ts`; component stories use `.stories.tsx`. Put hooks and cases inside the file’s `describe` suite. Keep component helpers at module scope. Shared setup and mocks live in [/public-packages/devtools/vitest](/public-packages/devtools/vitest).
 
 ## Choose meaningful tests
 
@@ -79,33 +79,33 @@ Use existing fixtures and test helpers. Add regression coverage for behavior cha
 Run one unit file or use `pnpm test:watch` during development:
 
 ```sh
-pnpm exec vitest run --project my-dev-studio "apps/my-dev-studio/src/app/(platform)/page.test.tsx"
+pnpm exec vitest run --project mystudio "apps/devstudio/src/app/(platform)/page.test.tsx"
 ```
 
 For Studio browser tests, build the fixture app after application changes and install Chromium once:
 
 ```sh
-pnpm --filter my-dev-studio build:e2e
+pnpm --filter mystudio build:e2e
 pnpm exec playwright install chromium
-pnpm --filter my-dev-studio exec playwright test uitests/e2e/home --project=desktop-chromium
+pnpm --filter mystudio exec playwright test uitests/e2e/home --project=desktop-chromium
 ```
 
-Use `pnpm --filter my-dev-studio test:e2e` for all desktop and mobile journeys or `pnpm --filter my-dev-studio test:ui` for visual snapshots.
+Use `pnpm --filter mystudio test:e2e` for all desktop and mobile journeys or `pnpm --filter mystudio test:ui` for visual snapshots.
 
 ## Test performance rules
 
 - Benchmark the same command, machine and pass/fail set before and after each change. Record wall time, CPU and the Vitest phase split. Repeat runs and compare against an isolated baseline so edits stay intact. Count actual setup calls before sharing expensive fixtures.
-- Run `pnpm test --force --summarize` to benchmark without Turbo cache hits. Turbo can run five workspaces at once. Each Vitest project allows four workers locally and two in CI. Keep [shared tests](../packages/test/vitest/node.ts), [UI](../public-packages/ui/vitest.config.mts) and [devtools](../public-packages/devtools/vitest.config.mts) aligned so `pnpm test:unit` can schedule them together.
-- UI uses `vmForks` for component tests (`.test.tsx`). Each file gets a fresh VM context while workers reuse the DOM setup. Node tests (`.test.ts`) use `forks` because Tailwind needs native module hooks. Run `pnpm exec vitest run --project @mydevstudio/ui` to cover both groups.
+- Run `pnpm test --force --summarize` to benchmark without Turbo cache hits. Turbo can run five workspaces at once. Each Vitest project allows four workers locally and two in CI. Keep [shared tests](/public-packages/devtools/vitest/shared.ts), [UI](../public-packages/ui/vitest.config.mts) and [devtools](../public-packages/devtools/vitest.config.mts) aligned so `pnpm test:unit` can schedule them together.
+- UI uses `vmForks` for component tests (`.test.tsx`). Each file gets a fresh VM context while workers reuse the DOM setup. Node tests (`.test.ts`) use `forks` because Tailwind needs native module hooks. Run `pnpm exec vitest run --project @mystudio/ui` to cover both groups.
 - Use `defineNodeConfig` or `defineReactConfig` from `packages/test/vitest/` for packages that share the test setup. Register packages in the root project list. Resolve migrations and fixtures from `import.meta.url` and load DOM matchers only when `window` exists.
 - Pass each Vitest file as a separate argument. If zsh’s lazy Node loader fails, use `pnpm exec node`. Report interrupted runs as inconclusive and record the actual failing tests for the comparison.
 - The PGlite migration suite was removed in December 2026. Browser fixtures and unit tests cannot establish deployed RLS behavior. Reintroducing database tests requires an owner.
 
 ## Browser environment
 
-Keep ports **3100** (fixture-built Studio) and **3101** (in-memory fixture transport) free. Use the configured localhost origins and synthetic accounts. [Playwright server setup](../apps/my-dev-studio/playwright.config.ts)
+Keep ports **3100** (fixture-built Studio) and **3101** (in-memory fixture transport) free. Use the configured localhost origins and synthetic accounts. [Playwright server setup](../apps/devstudio/playwright.config.ts)
 
-Group Studio browser tests by page under [uitests/e2e](../apps/my-dev-studio/uitests/e2e). A journey that starts in the editor stays in `edit/` even when it verifies the public page. For UI changes check mobile overflow, focus order, labels, empty/error states and reduced motion.
+Group Studio browser tests by page under [uitests/e2e](../apps/devstudio/uitests/e2e). A journey that starts in the editor stays in `edit/` even when it verifies the public page. For UI changes check mobile overflow, focus order, labels, empty/error states and reduced motion.
 
 ## Browser coverage and fixture contract
 
@@ -149,4 +149,4 @@ Distinguish local checks, GitHub `Verify`, deployed smoke checks and external-se
 
 The [UI visual tests workflow](../.github/workflows/chromatic-ui.yml) sends screenshots of the `public-packages/ui` stories to Chromatic when UI components, the theme or the Storybook setup change, and only for the affected stories (CSS changes capture all of them). Only one story per component is captured: `Default`, or the first one when there is none. Changes on `main` become the baseline; changes on other branches wait for review in Chromatic and do not fail the run. The run is skipped until the `CHROMATIC_PROJECT_TOKEN` repository secret exists.
 
-To build the same Storybook locally: `pnpm --filter storybook-app build-storybook:ui`. A manual `npx chromatic` run from `apps/storybook-app` uses that script through `chromatic.config.json`, so `@mydevstudio/ui` stories are not sent. For `pnpm --filter storybook-app chromatic`, set `CHROMATIC_PROJECT_TOKEN` in your shell or in the git-ignored `apps/storybook-app/.env`; never put the token in a script.
+To build the same Storybook locally: `pnpm --filter storybook-app build-storybook:ui`. A manual `npx chromatic` run from `apps/storybook-app` uses that script through `chromatic.config.json`, so `@mystudio/ui` stories are not sent. For `pnpm --filter storybook-app chromatic`, set `CHROMATIC_PROJECT_TOKEN` in your shell or in the git-ignored `apps/storybook-app/.env`; never put the token in a script.

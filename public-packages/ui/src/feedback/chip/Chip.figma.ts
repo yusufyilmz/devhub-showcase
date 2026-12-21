@@ -21,7 +21,7 @@ const shiny = instance.getBoolean("Shiny");
 
 export default {
   example: figma.code`<Chip${renderProp("variant", variant)}${renderProp("selected", selected)}${renderProp("size", size)}${renderProp("shiny", shiny)}${renderProp("focused", focused)}${renderProp("label", instance.getString("Label"))} />`,
-  id: "mydevstudio-v2-chip",
-  imports: ['import { Chip } from "@mydevstudio/ui/chip";'],
+  id: "mystudio-v2-chip",
+  imports: ['import { Chip } from "@mystudio/ui/chip";'],
   metadata: { nestable: true },
 };

@@ -6,7 +6,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<AssistantGlyph />`,
-  id: "mydevstudio-v2-assistant-glyph",
-  imports: ['import { AssistantGlyph } from "@mydevstudio/ui/assistant-glyph";'],
+  id: "mystudio-v2-assistant-glyph",
+  imports: ['import { AssistantGlyph } from "@mystudio/ui/assistant-glyph";'],
   metadata: { nestable: true },
 };

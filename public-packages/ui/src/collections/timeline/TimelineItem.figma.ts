@@ -13,8 +13,8 @@ export default {
   <TimelineHeader>{${JSON.stringify(title)}}</TimelineHeader>
   <TimelineBody>{${JSON.stringify(body)}}</TimelineBody>
 </TimelineItem>`,
-  id: "mydevstudio-v2-timeline-item",
+  id: "mystudio-v2-timeline-item",
   imports: [
-    'import { TimelineBody, TimelineHeader, TimelineItem } from "@mydevstudio/ui/timeline-item";',
+    'import { TimelineBody, TimelineHeader, TimelineItem } from "@mystudio/ui/timeline-item";',
   ],
 };

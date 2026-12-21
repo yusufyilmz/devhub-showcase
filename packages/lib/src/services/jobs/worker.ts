@@ -1,12 +1,12 @@
 import { env } from "@internal/config/env";
 import { validateProfile } from "@internal/types";
 import type { Database, Json, SupabaseDbClient } from "@internal/types/supabase";
-import { RedisCacheClient } from "@mydevstudio/services/cache";
+import { RedisCacheClient } from "@mystudio/services/cache";
 import {
   createPushSender,
   deliverQueuedNotifications,
   pushSubscriptionSchema,
-} from "@mydevstudio/services/notifications/server";
+} from "@mystudio/services/notifications/server";
 
 import { withAdzunaCache } from "./adzuna-cache";
 import type { JobMatchScorer } from "./contracts";
@@ -70,7 +70,7 @@ export function createJobDiscoveryWorker({
     return withAdzunaCache(
       cacheEnabled() && env.REDIS_URL && env.REDIS_TOKEN
         ? new RedisCacheClient({
-            keyPrefix: "mydevstudio:jobs:adzuna:v1",
+            keyPrefix: "mystudio:jobs:adzuna:v1",
             token: env.REDIS_TOKEN,
             url: env.REDIS_URL,
           })

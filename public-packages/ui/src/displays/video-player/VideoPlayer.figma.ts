@@ -12,6 +12,6 @@ const viewport = instance.getEnum("Viewport", { Narrow: "narrow", Wide: "wide" }
 
 export default {
   example: figma.code`<VideoPlayer title="Example project video" source=${JSON.stringify(source)} viewport=${JSON.stringify(viewport)} youtubeId="dQw4w9WgXcQ" src="https://example.com/walkthrough.mp4"${showCaption ? ` caption={${JSON.stringify(caption)}}` : ""} />`,
-  id: "mydevstudio-v2-video-player",
-  imports: ['import { VideoPlayer } from "@mydevstudio/ui/video-player";'],
+  id: "mystudio-v2-video-player",
+  imports: ['import { VideoPlayer } from "@mystudio/ui/video-player";'],
 };

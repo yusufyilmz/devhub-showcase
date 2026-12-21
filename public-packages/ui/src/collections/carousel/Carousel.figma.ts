@@ -55,8 +55,8 @@ export default {
   ${showControls ? "<CarouselPrevious /><CarouselNext />" : ""}
   ${showPosition ? "<CarouselStatus />" : ""}
 </Carousel>`,
-  id: "mydevstudio-v2-carousel",
+  id: "mystudio-v2-carousel",
   imports: [
-    'import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, CarouselStatus } from "@mydevstudio/ui/carousel";',
+    'import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, CarouselStatus } from "@mystudio/ui/carousel";',
   ],
 };

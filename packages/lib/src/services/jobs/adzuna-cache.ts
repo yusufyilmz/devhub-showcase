@@ -2,7 +2,7 @@ import { setTimeout } from "node:timers/promises";
 
 import { z } from "zod";
 
-import type { CacheClient } from "@mydevstudio/services/cache";
+import type { CacheClient } from "@mystudio/services/cache";
 
 import { type JobListing, listingSchema } from "./schema";
 

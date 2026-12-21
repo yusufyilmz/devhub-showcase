@@ -9,10 +9,10 @@ import {
   type OwnerPortfolioKnowledge,
   type PublicPortfolioKnowledge,
 } from "@internal/types";
-import { Button } from "@mydevstudio/ui/button";
-import { Card } from "@mydevstudio/ui/card";
-import { Checkbox } from "@mydevstudio/ui/checkbox";
-import { Label as LibraryLabel } from "@mydevstudio/ui/label";
+import { Button } from "@mystudio/ui/button";
+import { Card } from "@mystudio/ui/card";
+import { Checkbox } from "@mystudio/ui/checkbox";
+import { Label as LibraryLabel } from "@mystudio/ui/label";
 
 export function AiProfileEditor({ managedId }: { managedId?: string }) {
   const { knowledge } = usePortfolioActions().profile;

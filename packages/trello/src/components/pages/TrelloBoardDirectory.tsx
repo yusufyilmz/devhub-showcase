@@ -1,8 +1,8 @@
-import { Badge } from "@mydevstudio/ui/badge";
-import { Button } from "@mydevstudio/ui/button";
-import { Card, CardBody, CardFooter, CardHeader } from "@mydevstudio/ui/card";
-import { EmptyState } from "@mydevstudio/ui/empty-state";
-import { ExternalLink, Inbox, LayoutDashboard } from "@mydevstudio/ui/icons";
+import { Badge } from "@mystudio/ui/badge";
+import { Button } from "@mystudio/ui/button";
+import { Card, CardBody, CardFooter, CardHeader } from "@mystudio/ui/card";
+import { EmptyState } from "@mystudio/ui/empty-state";
+import { ExternalLink, Inbox, LayoutDashboard } from "@mystudio/ui/icons";
 
 import { trelloBoardHref } from "../../board-creation";
 import type { TrelloBoard } from "../../types";

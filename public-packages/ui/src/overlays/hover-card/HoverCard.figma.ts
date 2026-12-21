@@ -12,9 +12,9 @@ const width = instance.getEnum("width", { default: "default", wide: "wide" }) ??
 
 export default {
   example: figma.code`<HoverCardContent${renderProp("side", side)}${renderProp("width", width)}>${instance.getString("Preview content")}</HoverCardContent>`,
-  id: "mydevstudio-v2-hover-card",
+  id: "mystudio-v2-hover-card",
   imports: [
-    'import { HoverCard, HoverCardContent, HoverCardTrigger } from "@mydevstudio/ui/hover-card";',
+    'import { HoverCard, HoverCardContent, HoverCardTrigger } from "@mystudio/ui/hover-card";',
   ],
   metadata: { nestable: true },
 };

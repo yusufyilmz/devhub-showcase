@@ -21,7 +21,7 @@ describe("symbol usage", () => {
       "public-packages/ui/package.json",
       JSON.stringify({
         exports: { "./badge": "./src/badge/index.ts", "./lonely": "./src/lonely/index.ts" },
-        name: "@mydevstudio/ui",
+        name: "@mystudio/ui",
         version: "1.0.0",
       }),
     );
@@ -42,9 +42,9 @@ describe("symbol usage", () => {
     write("public-packages/ui/src/badge/Badge.test.tsx", "import { Badge } from './Badge';\n");
     write("public-packages/ui/src/lonely/index.ts", "export const Lonely = 1;\n");
     write("apps/web/package.json", JSON.stringify({ name: "web" }));
-    write("apps/web/src/page.tsx", "import { Badge } from '@mydevstudio/ui/badge';\nBadge();\n");
+    write("apps/web/src/page.tsx", "import { Badge } from '@mystudio/ui/badge';\nBadge();\n");
     write("apps/web/src/other.tsx", "import { Badge } from './local-badge';\nBadge();\n");
-    write("public-packages/ui/CATALOG.md", "# UI\n\n| Badge | Label | @mydevstudio/ui/badge |\n");
+    write("public-packages/ui/CATALOG.md", "# UI\n\n| Badge | Label | @mystudio/ui/badge |\n");
     write("docs/guide.md", "# Guide\n\nUse `Badge` for status.\n");
     write(".agents/skills/ui/SKILL.md", "---\nname: ui\ndescription: ui\n---\nPrefer `Badge`.\n");
   });

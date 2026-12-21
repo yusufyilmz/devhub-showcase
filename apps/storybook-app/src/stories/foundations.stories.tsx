@@ -3,8 +3,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import { Button } from "@mydevstudio/ui/button";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+import { Button } from "@mystudio/ui/button";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { foundations, GuidePage, guideParameters, StoryLink } from "../guide/guide";
 import { repository } from "../links";
@@ -23,7 +23,7 @@ const foundationSource = `${repository}/tree/main/public-packages/ui/src/styles/
 export const Overview: Story = {
   render: () => (
     <GuidePage
-      description="MyDevStudio’s shared design tokens, grouped as they are in Figma. The live specimens render from the shared theme CSS."
+      description="MyStudio’s shared design tokens, grouped as they are in Figma. The live specimens render from the shared theme CSS."
       figma="1173-1040"
       title="Tokens & themes"
     >

@@ -38,7 +38,7 @@ export async function freeChatAllowance(
 ) {
   const redis = new Redis({ token: env.REDIS_TOKEN, url: env.REDIS_URL });
   const day = new Date(started).toISOString().slice(0, 10);
-  const key = `mydevstudio:free-chat:${day}`;
+  const key = `mystudio:free-chat:${day}`;
   const value = await redis.eval(
     script,
     [`${key}:${account}`, `${key}:global`, `${key}:attempts:${account}`],

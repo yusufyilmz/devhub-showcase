@@ -28,6 +28,6 @@ const actionProp =
 
 export default {
   example: figma.code`<EditorTreeItem${renderProp("title", instance.getString("Title"))}${renderProp("detail", instance.getString("Detail"))}${state ? ` ${state}` : ""}${showHandle ? " handle={reorderHandle}" : ""}${iconProp}${actionProp} onSelect={selectItem} />`,
-  id: "mydevstudio-v2-editor-tree-item",
-  imports: ['import { EditorTreeItem } from "@mydevstudio/ui/catalog-picker";'],
+  id: "mystudio-v2-editor-tree-item",
+  imports: ['import { EditorTreeItem } from "@mystudio/ui/catalog-picker";'],
 };

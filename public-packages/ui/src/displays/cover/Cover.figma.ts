@@ -15,6 +15,6 @@ const viewer = instance.getEnum("Role", { Owner: "owner", Visitor: "visitor" });
 
 export default {
   example: figma.code`<Cover name={${JSON.stringify(name)}} viewport=${JSON.stringify(viewport)} viewer=${JSON.stringify(viewer)}${viewer === "owner" ? figma.code` onChangeCover={handleChangeCover}` : figma.code` actions={profileActions}`} />`,
-  id: "mydevstudio-v2-cover",
-  imports: ['import { Cover } from "@mydevstudio/ui/cover";'],
+  id: "mystudio-v2-cover",
+  imports: ['import { Cover } from "@mystudio/ui/cover";'],
 };

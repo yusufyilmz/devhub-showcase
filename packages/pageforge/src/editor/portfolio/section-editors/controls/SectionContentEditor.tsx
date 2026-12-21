@@ -12,8 +12,8 @@ import {
   EditorField,
   editorPanelStyles,
   LinesField,
-} from "@mydevstudio/ui/portfolio/controls";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
+} from "@mystudio/ui/portfolio/controls";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
 
 import { OptionsEditor } from "./OptionsEditor";
 import { SourceEditor } from "./SourceEditor";

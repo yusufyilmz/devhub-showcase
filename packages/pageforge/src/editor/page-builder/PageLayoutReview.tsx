@@ -4,12 +4,12 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import { type PageForgePageDraft as Page, pageForgePageDraftSchema } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { Dialog, DialogContent, DialogTrigger } from "@mydevstudio/ui/dialog";
-import { Sparkles } from "@mydevstudio/ui/icons";
-import { PreviewToolbar } from "@mydevstudio/ui/preview-toolbar";
-import { SelectField, SelectItem } from "@mydevstudio/ui/select";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { Dialog, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
+import { Sparkles } from "@mystudio/ui/icons";
+import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { TextField } from "@mystudio/ui/text-field";
 
 import type { PageLayoutAssistant, PageLayoutProposal } from "../../pages/assistant-contract";
 import { PageDocument } from "../preview/PageDocument";

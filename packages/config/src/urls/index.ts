@@ -2,7 +2,7 @@ import { env } from "../env";
 
 function studioSiteUrl(): URL {
   return new URL(
-    env.NEXT_PUBLIC_SITE_URL || env.NEXT_PUBLIC_PROJECT_URL || "https://mydevstudio.vercel.app",
+    env.NEXT_PUBLIC_SITE_URL || env.NEXT_PUBLIC_PROJECT_URL || "https://mystudio.vercel.app",
   );
 }
 

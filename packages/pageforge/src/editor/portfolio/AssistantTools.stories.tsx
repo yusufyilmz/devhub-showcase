@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import type { AssistantTaskOptions } from "@internal/types";
 import { profile } from "@internal/types";
-import { PortfolioSources } from "@mydevstudio/ui/portfolio/controls";
+import { PortfolioSources } from "@mystudio/ui/portfolio/controls";
 
 import { AssistantFeedback, AssistantTools } from "./AssistantTools";
 

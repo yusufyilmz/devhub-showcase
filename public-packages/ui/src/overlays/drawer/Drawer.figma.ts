@@ -44,11 +44,9 @@ export default {
   ${triggerExample ? figma.code`<DrawerTrigger asChild>${triggerExample}</DrawerTrigger>` : ""}
   <DrawerContent${renderProp("direction", direction)}${renderProp("title", title)}${renderProp("description", description)}${actionExample ? figma.code` actions={<DrawerClose asChild>${actionExample}</DrawerClose>}` : ""} />
 </Drawer>`,
-  id: "mydevstudio-v2-drawer",
+  id: "mystudio-v2-drawer",
   imports: isSheet
-    ? ['import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@mydevstudio/ui/drawer";']
-    : [
-        'import { Drawer, DrawerClose, DrawerContent, DrawerTrigger } from "@mydevstudio/ui/drawer";',
-      ],
+    ? ['import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@mystudio/ui/drawer";']
+    : ['import { Drawer, DrawerClose, DrawerContent, DrawerTrigger } from "@mystudio/ui/drawer";'],
   metadata: { nestable: true },
 };

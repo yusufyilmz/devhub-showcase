@@ -145,7 +145,7 @@ const customGradient = gradient
 
 export default {
   example: figma.code`<Background${renderProp("surface", surface)}${renderProp("gradient", gradient)}${renderProp("pattern", pattern)}${renderProp("effect", effect)}${renderProp("material", material)}${renderProp("lighting", lighting)}${renderProp("borderEffect", borderEffect)}${renderProp("image", image)}${renderProp("overlay", overlay)}${renderProp("blur", blur)}${renderProp("dots", dots)}${renderProp("grid", grid)}${renderProp("lines", lines)}${renderProp("mask", mask)}${renderProp("animation", animation)}${customGradient ?? ""} />`,
-  id: "mydevstudio-v2-background",
-  imports: ['import { Background } from "@mydevstudio/ui/background";'],
+  id: "mystudio-v2-background",
+  imports: ['import { Background } from "@mystudio/ui/background";'],
   metadata: { nestable: true },
 };

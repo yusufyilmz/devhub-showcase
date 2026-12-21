@@ -29,7 +29,7 @@ const thread = started ? figma.code`>{messages}</ChatWindow>` : " />";
 
 export default {
   example: figma.code`<ChatWindow${renderProp("context", context)}${renderProp("started", started || undefined)}${started ? figma.code` title={title}` : renderProp("title", text("Title"))}${renderProp("titleAccent", text("Accent title"))}${renderProp("eyebrow", text("Assistant eyebrow"))}${renderProp("description", text("Description"))}${renderProp("note", note)}${composer}${starters}${thread}`,
-  id: "mydevstudio-v2-chat-window",
-  imports: ['import { ChatWindow } from "@mydevstudio/ui/chat-window";'],
+  id: "mystudio-v2-chat-window",
+  imports: ['import { ChatWindow } from "@mystudio/ui/chat-window";'],
   metadata: { nestable: true },
 };

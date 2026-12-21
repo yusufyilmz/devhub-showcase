@@ -4,11 +4,7 @@ import { useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeSettings } from "@internal/types/page";
-import type {
-  PreviewAppearance,
-  PreviewDevice,
-  PreviewZoom,
-} from "@mydevstudio/ui/preview-toolbar";
+import type { PreviewAppearance, PreviewDevice, PreviewZoom } from "@mystudio/ui/preview-toolbar";
 
 import { useSystemPageForgeTheme } from "./PageForgeTheme";
 

@@ -9,19 +9,19 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@mydevstudio/ui/accordion";
-import { Button } from "@mydevstudio/ui/button";
-import { Card } from "@mydevstudio/ui/card";
-import { ContentGroup } from "@mydevstudio/ui/content-group";
-import { Gallery, GalleryItem } from "@mydevstudio/ui/gallery";
-import { Media } from "@mydevstudio/ui/media";
-import { Section } from "@mydevstudio/ui/section";
-import { SectionBackground } from "@mydevstudio/ui/section-background";
-import { SectionContent } from "@mydevstudio/ui/section-content";
-import { SectionFooter } from "@mydevstudio/ui/section-footer";
-import { SectionHeader } from "@mydevstudio/ui/section-header";
-import { ContentTabs } from "@mydevstudio/ui/tabs";
-import { ThemeScope } from "@mydevstudio/ui/theme-scope";
+} from "@mystudio/ui/accordion";
+import { Button } from "@mystudio/ui/button";
+import { Card } from "@mystudio/ui/card";
+import { ContentGroup } from "@mystudio/ui/content-group";
+import { Gallery, GalleryItem } from "@mystudio/ui/gallery";
+import { Media } from "@mystudio/ui/media";
+import { Section } from "@mystudio/ui/section";
+import { SectionBackground } from "@mystudio/ui/section-background";
+import { SectionContent } from "@mystudio/ui/section-content";
+import { SectionFooter } from "@mystudio/ui/section-footer";
+import { SectionHeader } from "@mystudio/ui/section-header";
+import { ContentTabs } from "@mystudio/ui/tabs";
+import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { blockFields, headingFields, regionFields } from "./copyFields";
 import { artwork } from "./fixtures";

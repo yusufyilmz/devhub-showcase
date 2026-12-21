@@ -50,7 +50,7 @@ export const Default: CodeStory = {
 
 export const Inline: CodeStory = {
   ...codeStory,
-  args: { ...codeStory.args, children: "@mydevstudio/ui", type: "inline" },
+  args: { ...codeStory.args, children: "@mystudio/ui", type: "inline" },
   render: (args) => (
     <p className="max-w-md text-sm text-foreground">
       Import the component from <Code {...args} /> and pass its props.
@@ -88,8 +88,7 @@ export const InSentence: CodeStory = {
   ...codeStory,
   render: () => (
     <p className="max-w-md text-sm text-foreground">
-      Import the component from <Code type="inline">@mydevstudio/ui/button</Code> and pass its
-      props.
+      Import the component from <Code type="inline">@mystudio/ui/button</Code> and pass its props.
     </p>
   ),
 };
@@ -134,7 +133,7 @@ export const AllVariants: CodeStory = {
         [
           "Inline",
           <p className="text-sm text-foreground" key="inline">
-            Import from <Code type="inline">@mydevstudio/ui</Code>.
+            Import from <Code type="inline">@mystudio/ui</Code>.
           </p>,
         ],
       ]}
@@ -160,7 +159,7 @@ export const CodeBlockDefault: CodeBlockStory = {
 };
 
 const longLines =
-  'import { CodeBlock } from "@mydevstudio/ui/code-block";\n\nexport function Example() {\n  return <CodeBlock>{"a line that is long enough to scroll sideways in a narrow column"}</CodeBlock>;\n}';
+  'import { CodeBlock } from "@mystudio/ui/code-block";\n\nexport function Example() {\n  return <CodeBlock>{"a line that is long enough to scroll sideways in a narrow column"}</CodeBlock>;\n}';
 
 export const CodeBlockLongLines: CodeBlockStory = {
   ...codeBlockStory,

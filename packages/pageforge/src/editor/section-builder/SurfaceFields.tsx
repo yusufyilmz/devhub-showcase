@@ -6,8 +6,8 @@ import {
   pageForgeSectionCardSchema as card,
   type PageForgeAsset,
 } from "@internal/types/page";
-import { Button } from "@mydevstudio/ui/button";
-import { TextField } from "@mydevstudio/ui/text-field";
+import { Button } from "@mystudio/ui/button";
+import { TextField } from "@mystudio/ui/text-field";
 
 import { AssetField, Choice } from "../shared/DesignFields";
 

@@ -4,8 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { profile } from "@internal/types";
-import { EditorWorkspace } from "@mydevstudio/ui/portfolio";
-import { ProfileFields } from "@mydevstudio/ui/portfolio/controls";
+import { EditorWorkspace } from "@mystudio/ui/portfolio";
+import { ProfileFields } from "@mystudio/ui/portfolio/controls";
 
 import { DraftPreviewPane } from "./DraftPreviewPane";
 

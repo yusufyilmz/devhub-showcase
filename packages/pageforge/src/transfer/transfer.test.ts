@@ -173,7 +173,7 @@ describe("PageForge draft transfer", () => {
     expect(() =>
       readPageForgeTransfer(
         JSON.stringify({
-          format: "mydevstudio.pageforge-site",
+          format: "mystudio.pageforge-site",
           includesContent: true,
           site: source,
           version: 1,
@@ -183,7 +183,7 @@ describe("PageForge draft transfer", () => {
     expect(() =>
       readPageForgeTransfer(
         JSON.stringify({
-          format: "mydevstudio.pageforge-site",
+          format: "mystudio.pageforge-site",
           includesContent: true,
           site: example(),
           version: 2,

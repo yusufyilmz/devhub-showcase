@@ -24,9 +24,9 @@ const renderer = instance.getEnum("renderer", {
 
 export default {
   example: figma.code`<ItemCollections label="Selected work"${figma.helpers.react.renderProp("presentation", presentation)} renderer=${JSON.stringify(renderer)} items={[{ id: "case-study", title: "Case study", content: <ItemContent body="A concise description of the work." /> }]} />`,
-  id: "mydevstudio-v2-item-collections",
+  id: "mystudio-v2-item-collections",
   imports: [
-    'import { ItemCollections } from "@mydevstudio/ui/item-collections";',
-    'import { ItemContent } from "@mydevstudio/ui/item-content";',
+    'import { ItemCollections } from "@mystudio/ui/item-collections";',
+    'import { ItemContent } from "@mystudio/ui/item-content";',
   ],
 };

@@ -12,7 +12,7 @@ export default {
     direction === "up"
       ? figma.code`<ScrollButton direction="up" onClick={handleScroll} />`
       : figma.code`<ScrollButton sectionIds={sectionIds} />`,
-  id: "mydevstudio-v2-scroll-button",
-  imports: ['import { ScrollButton } from "@mydevstudio/ui/scroll-button";'],
+  id: "mystudio-v2-scroll-button",
+  imports: ['import { ScrollButton } from "@mystudio/ui/scroll-button";'],
   metadata: { nestable: true },
 };

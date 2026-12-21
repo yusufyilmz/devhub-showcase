@@ -11,7 +11,7 @@ const viewport = instance.getEnum("viewport", { desktop: "desktop", mobile: "mob
 
 export default {
   example: figma.code`<ChatStarters${renderProp("context", context)}${renderProp("layout", viewport === "mobile" ? "row" : "stacked")} starters={starters} onPick={setDraft} />`,
-  id: "mydevstudio-v2-chat-starters",
-  imports: ['import { ChatStarters } from "@mydevstudio/ui/chat-starters";'],
+  id: "mystudio-v2-chat-starters",
+  imports: ['import { ChatStarters } from "@mystudio/ui/chat-starters";'],
   metadata: { nestable: true },
 };

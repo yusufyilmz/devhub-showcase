@@ -17,7 +17,7 @@ const copy = text?.type === "TEXT" ? text.textContent : undefined;
 
 export default {
   example: figma.code`<Brand${renderProp("kind", kind)}${renderProp(kind === "portfolio" ? "initials" : "label", copy)} href="/" />`,
-  id: "mydevstudio-v2-brand",
-  imports: ['import { Brand } from "@mydevstudio/ui/brand";'],
+  id: "mystudio-v2-brand",
+  imports: ['import { Brand } from "@mystudio/ui/brand";'],
   metadata: { nestable: true },
 };

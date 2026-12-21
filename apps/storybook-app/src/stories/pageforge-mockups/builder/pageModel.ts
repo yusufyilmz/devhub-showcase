@@ -11,7 +11,7 @@ import {
   type PageForgeSectionDraft,
   pageForgePageDraftSchema,
 } from "@internal/types/page";
-import type { AppearanceValues } from "@mydevstudio/ui/theme/appearance";
+import type { AppearanceValues } from "@mystudio/ui/theme/appearance";
 
 import type { Space } from "./appearance";
 import { allocate, editHeading, examples, type Sheet, slots } from "./fixtures";

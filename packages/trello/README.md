@@ -8,7 +8,7 @@ Connect Trello to Studio, change board actions or troubleshoot access to cards, 
 
 ## Studio setup
 
-1. Set `TRELLO_API_KEY` and `TRELLO_API_TOKEN` in the Studio server environment. Use a token with read and write access for the connected Trello account. See the [environment example](../../apps/my-dev-studio/.env.example).
+1. Set `TRELLO_API_KEY` and `TRELLO_API_TOKEN` in the Studio server environment. Use a token with read and write access for the connected Trello account. See the [environment example](../../apps/devstudio/.env.example).
 2. Set `TRELLO_WORKSPACE_ID` to choose where new boards are created. If omitted, Trello chooses the connected account's default destination.
 3. Sign in as a platform administrator and open [Trello boards](http://localhost:3001/studio/trello) from the Studio profile menu. Create a private board with starter lists or an empty layout, or select **Open board** for an existing board. Use **Open in Trello** for member management and other board settings.
 
@@ -25,9 +25,9 @@ Keep credentials on the server. For preview checks, use a disposable Trello boar
 
 ## Trace a Studio board action
 
-1. The [board route](../../apps/my-dev-studio/src/app/studio/trello/boards/%5BboardId%5D/page.tsx) uses [openBoard](../../apps/my-dev-studio/src/features/boards/get-board-access.ts) to check administrator access and confirm the board is open and available to the connected account.
+1. The [board route](../../apps/devstudio/src/app/studio/trello/boards/%5BboardId%5D/page.tsx) uses [openBoard](../../apps/devstudio/src/features/boards/services/get-board-access.ts) to check administrator access and confirm the board is open and available to the connected account.
 2. Studio passes the board, open lists, cards and bound actions to [TrelloBoardWorkspace](src/components/pages/TrelloBoardWorkspace.tsx). The workspace loads comments on demand.
-3. The [server actions](../../apps/my-dev-studio/src/app/studio/trello/boards/%5BboardId%5D/actions.ts) verify that the targeted cards and lists belong to this board. Keep the [cross-board rejection tests](../../apps/my-dev-studio/src/app/studio/trello/boards/%5BboardId%5D/actions.test.ts) alongside the actions.
+3. The [server actions](../../apps/devstudio/src/app/studio/trello/boards/%5BboardId%5D/actions.ts) verify that the targeted cards and lists belong to this board. Keep the [cross-board rejection tests](../../apps/devstudio/src/app/studio/trello/boards/%5BboardId%5D/actions.test.ts) alongside the actions.
 
 ## Existing client integrations
 

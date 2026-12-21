@@ -10,7 +10,7 @@ const state = instance.getEnum("state", { closed: "closed", open: "open" });
 
 export default {
   example: figma.code`<MobileMenu label="Open menu" onOpenChange={() => {}}${renderProp("open", state === "open")}>${state === "open" ? figma.properties.children(["Menu items"]) : ""}</MobileMenu>`,
-  id: "mydevstudio-v2-mobile-menu",
-  imports: ['import { MobileMenu } from "@mydevstudio/ui/mobile-menu";'],
+  id: "mystudio-v2-mobile-menu",
+  imports: ['import { MobileMenu } from "@mystudio/ui/mobile-menu";'],
   metadata: { nestable: true },
 };

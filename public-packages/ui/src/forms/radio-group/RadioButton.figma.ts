@@ -12,7 +12,7 @@ const { renderProp } = figma.helpers.react;
 
 export default {
   example: figma.code`<RadioButton${renderProp("name", "visibility")}${renderProp("value", value)}${renderProp("label", label)}${renderProp("defaultChecked", state === "checked" ? true : undefined)}${renderProp("disabled", state === "disabled" || undefined)} />`,
-  id: "mydevstudio-v2-radio-button",
-  imports: ['import { RadioButton } from "@mydevstudio/ui/radio-button";'],
+  id: "mystudio-v2-radio-button",
+  imports: ['import { RadioButton } from "@mystudio/ui/radio-button";'],
   metadata: { nestable: true },
 };

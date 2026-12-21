@@ -153,7 +153,7 @@ export const LayoutChange: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=552-17269",
+      url: "https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=552-17269",
     },
   },
   play: async ({ canvas, userEvent }) => {

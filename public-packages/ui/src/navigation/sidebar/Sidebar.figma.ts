@@ -10,7 +10,7 @@ const state = instance.getEnum("state", { expanded: "expanded", icon: "icon" });
 
 export default {
   example: figma.code`<Sidebar aria-label="Main navigation"${renderProp("state", state)}>${figma.properties.children(["Content"])}</Sidebar>`,
-  id: "mydevstudio-v2-app-sidebar",
-  imports: ['import { Sidebar } from "@mydevstudio/ui/sidebar";'],
+  id: "mystudio-v2-app-sidebar",
+  imports: ['import { Sidebar } from "@mystudio/ui/sidebar";'],
   metadata: { nestable: true },
 };

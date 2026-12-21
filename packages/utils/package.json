@@ -27,6 +27,7 @@
     "./converters": "./src/converters/camel-case.ts",
     "./axios": "./src/http/axios.ts",
     "./format": "./src/helpers/format.ts",
+    "./client-address": "./src/http/client-address.ts",
     "./generate-random-uuid": "./src/uuid/generate-random-uuid.ts"
   },
   "main": "src/index.ts",
@@ -39,6 +40,7 @@
     "lint:check": "biome lint .",
     "lint:fix": "biome lint --write .",
     "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -51,7 +53,7 @@
     "short-uuid": "catalog:"
   },
   "devDependencies": {
-    "@mydevstudio/devtools": "workspace:*",
+    "@mystudio/devtools": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "beautify-console-log": "catalog:",
