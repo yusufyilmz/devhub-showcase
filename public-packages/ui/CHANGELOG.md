@@ -6,7 +6,7 @@
 
 - e76407e: Add optional canvas zoom controls and responsive sticky columns to the shared page preview. Keep preview zoom separate from the authored layout. Add the Amarena, Riviera, Canopy and Kiln appearance presets and their semantic theme colors. Let site previews isolate their appearance from Studio, and honor the selected spacing inside filtered collections. Support approved motion backgrounds with an accessible playback control, reduced motion and a still poster fallback.
 - 132cd71: Expose shared section frames, categorized templates and the portfolio layouts and controls used by PageForge. Existing section component imports keep working. Share `MoveButtons` and the immutable `moveItem` helper through the sortable list entry.
-  
+
   Reuse shared form fields, tabs, carousels, cards and steps in section templates and portfolio editors. Support visible labels on select fields, rich content in read-only steps, links in wizard steps and accessible labels on carousel controls.
 
 ### Patch Changes

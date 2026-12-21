@@ -126,6 +126,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
+          # Pin the scanner for the repository allowlists.
+          GITLEAKS_VERSION: "8.30.1"
 
   unit:
     if: ${{ github.event.repository.private == false }}

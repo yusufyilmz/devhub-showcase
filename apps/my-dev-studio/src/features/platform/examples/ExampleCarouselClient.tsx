@@ -1,7 +1,7 @@
 "use client";
 import "./examples.css";
 
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
 
 import { type PortfolioType, portfolioTypes } from "@internal/types";
 import { Button } from "@mydevstudio/ui/button";
@@ -14,11 +14,9 @@ import { examplePath, type PortfolioExample } from "@/features/platform/examples
 import { ExampleThumbnail } from "./ExampleThumbnail";
 import { useExampleAutoplay } from "./use-example-autoplay";
 
-export function ExampleCarouselClient({
-  items,
-}: {
-  items: (PortfolioExample & { preview: ReactNode })[];
-}) {
+const ExampleLightboxPreview = lazy(() => import("./ExampleLightboxPreview"));
+
+export function ExampleCarouselClient({ items }: { items: PortfolioExample[] }) {
   const [filter, setFilter] = useState<PortfolioType | "all">("all");
   const [activeExample, setActiveExample] = useState<number | null>(null);
   const [position, setPosition] = useState(0);
@@ -192,7 +190,11 @@ export function ExampleCarouselClient({
         index={activeExample}
         items={examples.map((item) => ({
           content: (
-            <div className="h-full w-full [&>.example-preview-viewport]:h-full">{item.preview}</div>
+            <div className="h-full w-full [&>.example-preview-viewport]:h-full">
+              <Suspense fallback={<p role="status">Loading preview…</p>}>
+                <ExampleLightboxPreview item={item} />
+              </Suspense>
+            </div>
           ),
           description: `${item.profile.portfolioType} · Fictional portfolio example`,
           href: examplePath(item.slug),

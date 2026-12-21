@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ExampleCarousel } from "./ExampleCarousel";
@@ -10,7 +10,7 @@ describe("ExampleCarousel", () => {
     cleanup();
     vi.unstubAllGlobals();
   });
-  it("shows all examples before filtering each portfolio layout", () => {
+  it("shows all examples before filtering each portfolio layout", async () => {
     vi.stubGlobal(
       "ResizeObserver",
       class {
@@ -42,5 +42,10 @@ describe("ExampleCarousel", () => {
     }
     fireEvent.click(screen.getByRole("button", { name: "All layouts" }));
     expect(screen.getAllByRole("link")).toHaveLength(16);
+    expect(document.querySelector(".example-preview-viewport")).toBeNull();
+    fireEvent.click(screen.getAllByRole("link")[0]!);
+    await waitFor(() => expect(document.querySelector(".example-preview-viewport")).toBeTruthy(), {
+      timeout: 10000,
+    });
   });
 });

@@ -98,6 +98,7 @@ test("the section gallery follows the preview controls and returns keyboard focu
   await page.goto("/#themes");
   await page.locator("#themes").getByRole("radio", { name: "magenta" }).click();
   const library = page.locator("#section-library");
+  await library.scrollIntoViewIfNeeded();
   await expect(library.locator(".home-section-frame")).toHaveAttribute(
     "data-preview-accent",
     "magenta",

@@ -10,15 +10,13 @@ import { platformLayoutLabels } from "@/i18n/layout-labels";
 import { PageLanguage } from "@/i18n/PageLanguage";
 
 import { SectionLibrary } from "./SectionLibrary";
-import {
-  HomeCTASection,
-  HomeFAQSection,
-  HomeHeroSection,
-  HomePreviewThemeProvider,
-  HomeStudioSection,
-  HomeThemeSection,
-  HomeWebsitesSection,
-} from "./sections";
+import { HomeCTASection } from "./sections/HomeCTASection";
+import { HomeFAQSection } from "./sections/HomeFAQSection";
+import { HomeHeroSection } from "./sections/HomeHeroSection";
+import { HomeStudioSection } from "./sections/HomeStudioSection";
+import { HomeThemeSection } from "./sections/HomeThemeSection";
+import { HomeWebsitesSection } from "./sections/HomeWebsitesSection";
+import { HomePreviewThemeProvider } from "./sections/PreviewTheme";
 
 export const portfolioExampleHref = "/portfolios/examples/maya-chen";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useCallback, useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 
 import {
   NotificationContext,
@@ -19,21 +19,23 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     severity: "success",
   });
 
-  const show = useCallback((severity: NotificationType) => {
-    return (message: string) => setNotification({ message, open: true, severity });
-  }, []);
-  const close = useCallback(() => setNotification((prev) => ({ ...prev, open: false })), []);
-
-  const value = useMemo<NotificationContextProps>(
-    () => ({
-      close,
-      notification,
+  // The actions must keep their identity across notification changes: request hooks list
+  // them as effect dependencies, so a new callback per notification loops forever.
+  const actions = useMemo(() => {
+    const show = (severity: NotificationType) => (message: string) =>
+      setNotification({ message, open: true, severity });
+    return {
+      close: () => setNotification((prev) => ({ ...prev, open: false })),
       showError: show("error"),
       showInfo: show("info"),
       showSuccess: show("success"),
       showWarning: show("warning"),
-    }),
-    [close, notification, show],
+    };
+  }, []);
+
+  const value = useMemo<NotificationContextProps>(
+    () => ({ ...actions, notification }),
+    [actions, notification],
   );
 
   return <NotificationContext.Provider value={value}>{children}</NotificationContext.Provider>;

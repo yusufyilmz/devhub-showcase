@@ -17,9 +17,10 @@ test("homepage replaces the example without mounting the previous section", asyn
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-mode", mode);
   const library = page.locator("#section-library");
+  await library.scrollIntoViewIfNeeded();
   const search = library.getByRole("searchbox", { name: "Filter live section examples" });
   const tiles = library.getByRole("group", { name: "Section examples" });
-  expect(await library.locator("[data-preview-kind]").count()).toBe(
+  await expect(library.locator("[data-preview-kind]")).toHaveCount(
     authorableSectionTypes.length + 9,
   );
   await search.fill("Gallery Grid");

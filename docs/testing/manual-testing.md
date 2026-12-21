@@ -75,7 +75,7 @@
 - [My Fitness Studio workspaces and shared UI](#fitness-workspaces)
 - [Google profile import and field review](#google-import)
 - [Platform and Studio page layouts and header glow](#page-layouts)
-- [Homepage (V12) with PageForge entry, examples, theme preview, section library, gallery and FAQ](#home)
+- [Homepage (V12) with PageForge entry, examples, theme preview, deferred section library, gallery and FAQ](#home)
 - [English and Turkish interface (homepage, login and custom routes)](#i18n)
 - [Reviewed job-specific CV drafts — task 26](#job-cv)
 - [Job Hunter manual testing](#job-hunter)
@@ -1658,7 +1658,7 @@ Return to the [manual testing index](#index).
 
 ## home
 
-**Homepage (V12) with PageForge entry, examples, theme preview, section library, gallery and FAQ**
+**Homepage (V12) with PageForge entry, examples, theme preview, deferred section library, gallery and FAQ**
 
 **Scope/status:** Implemented locally (PFG-025, PFG-043, PFG-044). Preview verification pending.
 
@@ -1693,6 +1693,8 @@ On 15 December 2026, the local Chromium fixture showed all seven shared sections
 | 17 | [Theme tiles](http://localhost:6006/?path=/story/ui-theme-theme-choices--tiles) and [swatches](http://localhost:6006/?path=/story/ui-theme-theme-choices--swatches) | Storybook | Choose Gallery and then Ink in the respective stories. | The selected option is checked and the caller receives its value. | Passed in local Chromium. |
 | 18 | [Library picker](http://localhost:6006/?path=/story/ui-editors-library-picker--search) and [section settings](http://localhost:6006/?path=/story/pageforge-portfolio-section-editors-section-settings-editor--choose-section) | Storybook | Search for editions, select Books and clear the search. In section settings, select Experience. | The first preview shows the poetry collection. The second shows Experience settings without changing the saved profile. | Passed in local Chromium. |
 | 19 | [Turkish homepage](http://localhost:3001/tr#section-library) | `/tr#section-library` | Search for a missing section. | The filter label and empty message are in Turkish. The active preview stays visible. | Passed in the local component test and the Turkish story in Chromium at 768 px. |
+| 20 | [Local homepage](http://localhost:3001/) | `/` | Reload at the top with motion enabled, then scroll to the library. Repeat with reduced motion. | The heading appears immediately. The picker loads near the library, keeps the chosen accent and supports keyboard search. | Not run |
+| 21 | [Local section library](http://localhost:3001/#section-library) | `/#section-library` | Open the direct link at phone width, then open and close the gallery. | The picker loads without another scroll and focus returns to the gallery button. | Not run |
 
 ### Related evidence and detail
 
