@@ -2,40 +2,24 @@
 
 MyStudio is a turborepo application for building websites, portfolios and PDF CVs in one private workspace. Arrange pages and sections in **PageForge**, then review and publish from **Studio**. Saving your next edit leaves the live version untouched.
 
-[**Live app**](https://mystudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mystudio/) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
+[**Live app**](https://mystudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mystudio/) · [Products](#products-and-roadmap) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
 
 [MyDevPortfolio](apps/devportfolio/README.md) is a separate portfolio and CV editor on port 3002. Run `pnpm dev:both` to use it alongside Studio on port 3001. Studio keeps the public URLs and original editor.
-MyDevStudio is a Next.js application for building websites, portfolios and PDF CVs in one private workspace. It is the flagship product within **MyStudio**, an expanding monorepo of connected applications for website creation, productivity and personal wellbeing.
+
+## Products and roadmap
 
 MyStudio brings independent products together with a shared design system, services and engineering tooling. Each application can evolve independently while benefiting from reusable foundations.
 
-[**MyDevStudio live app**](https://mydevstudio.vercel.app/) · [Storybook](https://yusufyilmz.github.io/mystudio/) · [Products](#products-and-roadmap) · [PageForge](#building-a-site-with-pageforge) · [Architecture](#architecture) · [npm packages](#shared-packages) · [Local setup](#start-locally) · [Commands](#everyday-commands) · [Docs](#documentation)
+| Product | Status | Purpose |
+| --- | --- | --- |
+| [Studio](apps/devstudio/README.md) | Existing app | Website builder and publishing workspace powered by PageForge. |
+| [MyDevPortfolio](apps/devportfolio/README.md) | Existing app | Dedicated portfolio and PDF CV editor. |
+| MyFitnessStudio | Planned standalone app | Workout planning, fitness tracking and personal progress. |
+| MyAssistant | Future idea | An AI assistant for personal productivity and everyday workflows. |
+| MyCalendar | Future idea | Calendar, scheduling and task planning. |
+| MyBoard | Future idea | Visual task and project management. |
 
-
-Fitness, assistant, calendar and board capabilities already have a place within MyDevStudio. The roadmap explores how some of these capabilities could evolve into dedicated products; it does not represent standalone apps that are available today.
-
-Run `pnpm dev:both` to use MyDevPortfolio on port 3002 alongside MyDevStudio on port 3001. Studio keeps the public URLs and original editor.
-
-The current workspace contains the product applications and shared tooling:
-
-```text
-mystudio/
-├── apps/
-  | [MyDevStudio](apps/my-dev-studio/README.md) | Existing app | Website builder and publishing workspace powered by PageForge. |
-  | [MyDevPortfolio](apps/mydevportfolio/README.md) | Existing app | Dedicated portfolio and PDF CV editor. MyPortfolio is a potential future name. |
-  | MyFitnessStudio | Planned standalone app | Workout planning, fitness tracking and personal progress. |
-  | MyAssistant | Future idea | An AI assistant for personal productivity and everyday workflows. |
-  | MyCalendar | Future idea | Calendar, scheduling and task planning. |
-  | MyBoard | Future idea | Visual task and project management. | 
-├── packages/
-├── public-packages/
-├── docs/
-└── scripts/
-```
-
-## MyDevStudio
-
-Arrange pages and sections in **PageForge**, then review and publish from **Studio**. Saving your next edit leaves the live version untouched.
+Fitness, assistant, calendar and board capabilities already have a place within Studio. The roadmap explores how some of these capabilities could evolve into dedicated products; it does not represent standalone apps that are available today.
 
 ## What it does
 

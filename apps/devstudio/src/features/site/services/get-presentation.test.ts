@@ -98,11 +98,11 @@ describe("Examples", () => {
     const demo = getPagePresentation("/portfolios/examples/samir-kaya", true, null);
     expect(demo.documentLanguage).toBe("tr");
     expect(demo.portfolioTheme).toBe("graphite");
-    expect(demo.storageKey).toBe("mydevstudio:theme:example-theme:samir-kaya");
+    expect(demo.storageKey).toBe("mystudio:theme:example-theme:samir-kaya");
     const home = getPagePresentation("/", true, null);
     expect(home.profile).toBeUndefined();
     expect(home.portfolioTheme).toBeUndefined();
-    expect(home.storageKey).toBe("mydevstudio:theme");
+    expect(home.storageKey).toBe("mystudio:theme");
   });
   it("keeps a public username that starts with studio off the private studio theme", () => {
     const snapshot = {

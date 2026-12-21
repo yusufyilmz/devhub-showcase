@@ -31,7 +31,7 @@ describe("account interface language", () => {
       { key: "locale", user_id: "confirmed-owner", value: "tr" },
     ]);
     expect(mocks.setCookie).toHaveBeenCalledWith(
-      "mydevstudio-locale",
+      "mystudio-locale",
       "tr",
       expect.objectContaining({ maxAge: 31536000, path: "/", sameSite: "lax" }),
     );

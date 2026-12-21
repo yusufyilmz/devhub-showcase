@@ -13,6 +13,10 @@ import { retainCandidate } from "./release.mjs";
 
 const root = resolve(import.meta.dirname, "../../..");
 const manifest = (dir) => JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+// Test helpers that workspaces import from source. They need devDependencies and stay off npm.
+const workspaceOnlyExports = {
+  devtools: ["./mocks/*", "./pglite-setup", "./playwright", "./vitest/*"],
+};
 
 function run(cwd, executable, ...args) {
   // pnpm's devtools launcher adds the checkout's dependencies to NODE_PATH.
@@ -195,7 +199,8 @@ describe("npm package rehearsal", () => {
       const workspace = packCandidate(folder, dir);
       assert.equal(workspace.name, source.name);
       assert.equal(workspace.version, source.version);
-      assert.deepEqual(localDependencies(workspace), []);
+      // The candidate drops devDependencies, so workspace-only tooling may stay there.
+      assert.deepEqual(localDependencies({ ...workspace, devDependencies: undefined }), []);
       const entries = run(dir, "tar", "-tzf", "package.tgz").trim().split("\n");
       assert.ok(entries.includes("package/LICENSE"));
       assert.ok(!entries.includes("package/dist/biome/README.md"));
@@ -229,7 +234,14 @@ describe("npm package rehearsal", () => {
           .update(readFileSync(join(dir, "package.tgz")))
           .digest("base64");
       assert.equal(integrity(), preview.integrity);
-      assert.deepEqual(Object.keys(pkg.exports).sort(), Object.keys(source.exports).sort());
+      const workspaceOnly = workspaceOnlyExports[name] ?? [];
+      for (const key of workspaceOnly) assert.ok(key in source.exports, `Unknown export ${key}`);
+      assert.deepEqual(
+        Object.keys(pkg.exports).sort(),
+        Object.keys(source.exports)
+          .filter((key) => !workspaceOnly.includes(key))
+          .sort(),
+      );
 
       t.diagnostic(
         `${pkg.name} · ${Object.keys(pkg.exports).length} exports · ${preview.size} bytes packed · ${preview.unpackedSize} unpacked`,
