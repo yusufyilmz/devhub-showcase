@@ -2,11 +2,7 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import {
-  componentEntries,
-  componentStyleFiles,
-  findMissingStyles,
-} from "@internal/test/component-styles";
+import { componentEntries, componentStyleFiles, findMissingStyles } from "./component-styles";
 
 const source = resolve(import.meta.dirname, "../../../public-packages/ui/src");
 const options = { root: source, stylesheetFiles: componentStyleFiles(source, ["styles/**"]) };

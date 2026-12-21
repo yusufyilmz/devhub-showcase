@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { PortfolioLayout } from "@internal/pageforge/portfolio/ui";
-import { pageProfile } from "@internal/test/fixtures/page-profile";
+
+import { pageProfile } from "../__mocks__/page-profile";
 
 const meta = {
   args: { profile: pageProfile, username: "alex-morgan" },

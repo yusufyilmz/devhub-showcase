@@ -18,6 +18,11 @@ describe("workspace visibility", () => {
     expect(tags.private.dependencies.deny).toContain("app");
   });
 
+  // Repository test helpers resolve this monorepo's layout, so they stay out of the npm package.
+  const workspaceOnlyExports: Record<string, string[]> = {
+    "public-packages/devtools": ["./mocks/*", "./pglite-setup", "./playwright", "./vitest/*"],
+  };
+
   it("keeps only the npm workspaces publishable", () => {
     expect(config("package.json").private).toBe(true);
     const roots = config("pnpm-workspace.yaml").packages;
@@ -34,8 +39,15 @@ describe("workspace visibility", () => {
       expect(manifest.publishConfig.access).toBe("public");
       expect(manifest.files).toContain("dist");
       expect(manifest.repository.directory).toBe(dir);
+      const workspaceOnly = workspaceOnlyExports[dir] ?? [];
+      expect(
+        workspaceOnly.filter((key) => !(key in manifest.exports)),
+        dir,
+      ).toEqual([]);
       expect(Object.keys(manifest.publishConfig.exports).sort()).toEqual(
-        Object.keys(manifest.exports).sort(),
+        Object.keys(manifest.exports)
+          .filter((key) => !workspaceOnly.includes(key))
+          .sort(),
       );
     }
   });

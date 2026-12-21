@@ -1,8 +1,6 @@
 ---
 name: create-plan
-description: "Write, resume or check off implementation plans in .agents/plans. Use when
-  asked to plan a feature or refactor, continue an existing plan, record progress
-  or check whether a plan is done."
+description: "Write, resume or check off implementation plans in .agents/plans. Use when asked to plan a feature or refactor, continue an existing plan, record progress or check whether a plan is done."
 ---
 
 # Plan and track implementation

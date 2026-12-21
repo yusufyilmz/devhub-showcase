@@ -1,8 +1,6 @@
 ---
 name: repo-architecture
-description: Use when deciding where new MyDevStudio code belongs, moving code
-  between apps and packages, or tracing which package, route, service or export
-  owns a behavior.
+description: Use when deciding where new MyDevStudio code belongs, moving code between apps and packages, or tracing which package, route, service or export owns a behavior.
 disable-model-invocation: true
 ---
 

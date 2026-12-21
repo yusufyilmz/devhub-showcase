@@ -10,7 +10,7 @@ export const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const testRoot = fileURLToPath(new URL("../", import.meta.url));
 
 /** Shared DOM matchers and shims. Loads only when `window` exists, so node tests skip it. */
-export const testSetupFile = path.join(testRoot, "support/vitest-setup.ts");
+export const testSetupFile = path.join(testRoot, "vitest/setup.ts");
 
 const packageFolders = ["assistant", "config", "lib", "runtime", "types", "utils"] as const;
 

@@ -72,14 +72,12 @@ describe("native repository lookup and CLI", () => {
     for (const [dir, name] of [
       ["public-packages/devtools", "@mydevstudio/devtools"],
       ["public-packages/services", "@mydevstudio/services"],
-      ["packages/test", "@internal/test"],
     ] as const) {
       write(`${dir}/package.json`, JSON.stringify({ exports: "./index.ts", name }));
       write(`${dir}/index.ts`, "export const Fixture = 1;");
     }
     const { response } = findSymbol("Fixture", { root });
     expect(response.results.map((entry) => entry.package).sort()).toEqual([
-      "@internal/test",
       "@mydevstudio/devtools",
       "@mydevstudio/services",
     ]);

@@ -1,9 +1,6 @@
 ---
 name: compact-context
-description: "Compact context in two modes: write a handoff summary when the user
-  requests conversation compaction, a session summary or transfer to a fresh
-  session; or shrink a project skill's entry file while preserving triggers,
-  constraints, commands and behavior."
+description: "Compact context in two modes: write a handoff summary when the user requests conversation compaction, a session summary or transfer to a fresh session; or shrink a project skill's entry file while preserving triggers, constraints, commands and behavior."
 ---
 
 # Compact context

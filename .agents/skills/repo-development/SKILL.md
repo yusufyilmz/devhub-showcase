@@ -1,10 +1,6 @@
 ---
 name: repo-development
-description: Use when implementing or debugging MyDevStudio routes, actions,
-  authentication, Google People API imports, services, Redis quotas, browser
-  hooks, chat state, assistant prompts or model output, CV imports or PDFs,
-  translations and locale selection, config, portfolio templates, Trello,
-  logging or URL helpers, including changes that span packages.
+description: Use when implementing or debugging MyDevStudio routes, actions, authentication, Google People API imports, services, Redis quotas, browser hooks, chat state, assistant prompts or model output, CV imports or PDFs, translations and locale selection, config, portfolio templates, Trello, logging or URL helpers, including changes that span packages.
 ---
 
 # Develop MyDevStudio

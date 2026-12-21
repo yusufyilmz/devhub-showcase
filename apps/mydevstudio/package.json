@@ -23,6 +23,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test --project desktop-chromium --project mobile-chromium",
     "test:ui": "playwright test --project visual-desktop --project visual-mobile",
+    "test:watch": "vitest",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
@@ -48,7 +49,6 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "catalog:",
-    "@internal/test": "workspace:*",
     "@mydevstudio/devtools": "workspace:*",
     "@playwright/test": "catalog:",
     "@storybook/react-vite": "catalog:",
@@ -57,6 +57,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "esbuild": "catalog:",
     "postcss": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:",

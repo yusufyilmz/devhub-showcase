@@ -1,4 +1,4 @@
-import type { PortfolioProfile } from "@internal/types";
+import type { PortfolioProfile } from "@internal/types/profile";
 
 export const pageProfile: PortfolioProfile = {
   about: ["I design tools that make complex workflows easier to understand and use."],

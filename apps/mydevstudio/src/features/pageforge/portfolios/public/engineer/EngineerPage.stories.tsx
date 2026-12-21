@@ -2,8 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { getPortfolioResources } from "@internal/pageforge/portfolio";
 import { EngineerPage } from "@internal/pageforge/portfolio/ui";
-import { pageProfile } from "@internal/test/fixtures/page-profile";
 import type { PortfolioProfile } from "@internal/types";
+
+import { pageProfile } from "../__mocks__/page-profile";
 
 const meta = {
   args: {

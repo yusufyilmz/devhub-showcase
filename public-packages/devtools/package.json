@@ -28,7 +28,11 @@
     "./biome/nextjs.json": "./biome/nextjs.json",
     "./biome/no-self-import.template.json": "./biome/no-self-import.template.json",
     "./tsdown": "./tsdown/library.ts",
-    "./checks/dependency-cruiser.cjs": "./checks/configs/.dependency-cruiser.cjs"
+    "./checks/dependency-cruiser.cjs": "./checks/configs/.dependency-cruiser.cjs",
+    "./vitest/*": "./vitest/*.ts",
+    "./playwright": "./support/playwright-config.ts",
+    "./pglite-setup": "./support/pglite-setup.ts",
+    "./mocks/*": "./mocks/*.ts"
   },
   "bin": {
     "devtools": "./mydevstudio/cli.ts"
@@ -61,8 +65,12 @@
   },
   "devDependencies": {
     "@changesets/parse": "catalog:",
+    "@electric-sql/pglite": "catalog:",
+    "@playwright/test": "catalog:",
     "@tailwindcss/node": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
     "@types/node": "catalog:",
+    "esbuild": "catalog:",
     "tsdown": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

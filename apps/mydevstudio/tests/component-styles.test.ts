@@ -2,11 +2,7 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import {
-  componentEntries,
-  componentStyleFiles,
-  findMissingStyles,
-} from "@internal/test/component-styles";
+import { componentEntries, componentStyleFiles, findMissingStyles } from "./component-styles";
 
 const root = resolve(import.meta.dirname, "..");
 const viewDirectories = [resolve(root, "src/features"), resolve(root, "src/layout")];

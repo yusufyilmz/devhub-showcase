@@ -2,7 +2,7 @@
 
 **Task** [PFG-002](https://app.notion.com/p/42831f7bdb568134a15cf1b7af35486d)
 
-This decision record guides the generic workspace, database and publishing work. The [sizing prototype](../../packages/test/fixtures/pageforge-release-sizing.mjs) exercises the proposed data split with disposable data.
+This decision record guides the generic workspace, database and publishing work. The [sizing prototype](/public-packages/devtools/mydevstudio/pageforge/pageforge-release-sizing.mjs) exercises the proposed data split with disposable data.
 
 For the editable document and its rendering rules, see the [PageForge section contract](../../packages/pageforge/docs/section-contract.md). This record covers what the hosting app must enforce when reading and publishing those documents.
 
@@ -44,7 +44,7 @@ A slug rename takes effect on the next release. Keep eligible old slugs as same-
 Run the prototype from the repository root.
 
 ```sh
-node packages/test/fixtures/pageforge-release-sizing.mjs
+node /public-packages/devtools/mydevstudio/pageforge/pageforge-release-sizing.mjs
 ```
 
 The fixture publishes Home and About, then repeats with 50 pages containing eight sections each. It records the compact JSON byte size of the manifest and projected pages and the total allocated bytes of the fixture's five PostgreSQL relations including indexes and TOAST. Lookup measures the elapsed time of one SQL query through a site's active release pointer, including PGlite result decoding. The sample uses 25 warmup queries and 200 measured lookups per case.

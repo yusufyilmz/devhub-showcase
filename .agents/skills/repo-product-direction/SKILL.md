@@ -1,8 +1,6 @@
 ---
 name: repo-product-direction
-description: "Use when working from a Notion ticket or V12 mockup, or when adding or
-  changing a user-facing MyDevStudio page. Covers product scope, routes, theme
-  rules, the visual quality bar and required screenshots."
+description: "Use when working from a Notion ticket or V12 mockup, or when adding or changing a user-facing MyDevStudio page. Covers product scope, routes, theme rules, the visual quality bar and required screenshots."
 ---
 
 # MyDevStudio product direction

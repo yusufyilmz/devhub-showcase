@@ -1,8 +1,6 @@
 ---
 name: repo-business
-description: "Use when a change touches who can see, edit, publish, transfer or
-  download a portfolio or CV, or onboarding, usernames and portfolio settings.
-  Gives the business rules that must keep holding."
+description: "Use when a change touches who can see, edit, publish, transfer or download a portfolio or CV, or onboarding, usernames and portfolio settings. Gives the business rules that must keep holding."
 ---
 
 # MyDevStudio business

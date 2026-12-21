@@ -1,7 +1,6 @@
 ---
 name: manual-feature-guide
-description: "Write or update a feature’s manual testing checklist, its contents
-  and index entries, and the related Notion How to test steps."
+description: "Write or update a feature’s manual testing checklist, its contents and index entries, and the related Notion How to test steps."
 disable-model-invocation: true
 ---
 

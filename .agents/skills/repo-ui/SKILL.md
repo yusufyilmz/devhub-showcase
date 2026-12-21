@@ -1,7 +1,6 @@
 ---
 name: repo-ui
-description: Use when building or reviewing MyDevStudio layouts or @mydevstudio/ui
-  controls, themes, CSS, providers, sections and editors in the browser or Storybook.
+description: Use when building or reviewing MyDevStudio layouts or @mydevstudio/ui controls, themes, CSS, providers, sections and editors in the browser or Storybook.
 ---
 
 # MyDevStudio UI

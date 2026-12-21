@@ -1,8 +1,6 @@
 ---
 name: repository-lookup
-description: "Use when you need to find where something lives in this repository: a
-  component, export, package owner, document, design rule or skill. Runs a small
-  lookup query instead of broad searches or reading whole catalogs."
+description: "Use when you need to find where something lives in this repository: a component, export, package owner, document, design rule or skill. Runs a small lookup query instead of broad searches or reading whole catalogs."
 ---
 
 # Find one repository fact

@@ -34,7 +34,7 @@ The Git hook runs `pnpm precommit`. After `pnpm lint:staged` applies fixes, `pnp
 
 `pnpm verify` and `pnpm verify:full` start with static checks, the dependency audit and the staged secret scan in parallel. Each runs the root TypeScript check before workspace typechecks.
 
-- `pnpm verify` runs `typecheck:affected` and `test:affected`. Turbo selects affected workspaces and their dependents. The command ends after tests.
+- `pnpm verify` runs `typecheck:affected` and `test:affected`. Turbo selects affected workspaces and their dependents, runs each package's own `vitest run` and caches the result per package. Use `test:changed` to compare with `main`, `test:apps`, `test:packages` or `test:public` for one group, and `pnpm test:watch` for watch mode in every package (`--filter` narrows it). The command ends after tests.
 - `pnpm verify:full` typechecks and tests all workspaces once. After tests pass, Turbo schedules production and Storybook builds together. The five maintenance checks in `quality:audit` run after both builds pass.
 - `pnpm verify:affected` keeps the shorter commit helper path. It runs `check:quick`, `typecheck:affected` and `test:affected` in order.
 

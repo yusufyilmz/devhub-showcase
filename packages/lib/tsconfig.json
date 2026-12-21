@@ -1,8 +1,5 @@
 {
   "compilerOptions": {
-    "paths": {
-      "@internal/test/*": ["../test/*.ts"]
-    },
     "types": ["node"]
   },
   "exclude": ["node_modules", "dist"],

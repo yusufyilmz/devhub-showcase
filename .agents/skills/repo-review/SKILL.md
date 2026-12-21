@@ -1,8 +1,6 @@
 ---
 name: repo-review
-description: Use when asked to review code, a diff, a branch or a pull request
-  in this repository, or to check whether a change is safe to merge. Finds real
-  bugs and broken repository rules; changes nothing.
+description: Use when asked to review code, a diff, a branch or a pull request in this repository, or to check whether a change is safe to merge. Finds real bugs and broken repository rules; changes nothing.
 ---
 
 # Code review

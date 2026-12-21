@@ -1,8 +1,6 @@
 ---
 name: repo-sections
-description: "Use when adding or changing portfolio sections, PageForge site
-  page blocks, renderer variants, section ordering, editor previews or saved
-  document compatibility."
+description: "Use when adding or changing portfolio sections, PageForge site page blocks, renderer variants, section ordering, editor previews or saved document compatibility."
 ---
 
 # MyDevStudio sections

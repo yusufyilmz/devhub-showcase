@@ -1,8 +1,6 @@
 ---
 name: create-skill
-description: "Create, review or improve skills in .agents/skills. Use when adding a
-  skill, fixing one that is stale, too long or not triggering, merging
-  overlapping skills or deciding whether guidance deserves a skill."
+description: "Create, review or improve skills in .agents/skills. Use when adding a skill, fixing one that is stale, too long or not triggering, merging overlapping skills or deciding whether guidance deserves a skill."
 ---
 
 # Author a repository skill

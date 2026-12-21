@@ -20,7 +20,6 @@ Keep the existing package name after the slash. Biome and TypeScript presets now
 | Directory | Target names |
 | --- | --- |
 | `packages/` | `@internal/assistant`, `@internal/config`, `@internal/lib`, `@internal/pageforge`, `@internal/runtime`, `@internal/trello`, `@internal/types`, `@internal/utils` |
-| `tools/` | `@internal/test` |
 
 The former environment and translation workspaces are now `@internal/config/env`, `@internal/config/i18n` and `@internal/config/i18n/react`. Keep server validation and React bindings on separate entry points.
 

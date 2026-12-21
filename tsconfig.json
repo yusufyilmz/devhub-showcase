@@ -10,7 +10,6 @@
       "@/i18n/*": ["./apps/mydevstudio/src/i18n/*"],
       "@/lib/*": ["./apps/mydevstudio/src/lib/*"],
       "@internal/config": ["./packages/config/src/index.ts"],
-      "@internal/test/*": ["./packages/test/*.ts"],
       "@internal/types": ["./packages/types/src/index.ts"]
     },
     "types": ["node", "vitest/globals"]

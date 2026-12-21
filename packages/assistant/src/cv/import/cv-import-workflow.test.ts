@@ -4,10 +4,10 @@ import { z } from "zod";
 
 import { MAX_CV_BYTES, validateCvFile } from "@internal/lib/services/cv-file";
 import { applyCvDraft, createCvDraft, cvReviewNotes } from "@internal/lib/services/cv-import";
-import { extractedCv } from "@internal/test/fixtures/cv-import-fixture";
 import { profile, validateProfile } from "@internal/types";
 import { cvExtractionSchema } from "@internal/types/cv";
 
+import { extractedCv } from "../../__mocks__/cv-import-fixture";
 import { CvImportModel } from "./cv-import-model";
 
 describe("CV extraction and reviewed drafts", () => {

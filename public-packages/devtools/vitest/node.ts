@@ -1,6 +1,6 @@
 import { defineConfig, mergeConfig } from "vitest/config";
 
-import { baseConfig, testSetupFile } from "./base";
+import { baseConfig, testSetupFile } from "./base.ts";
 
 export interface PackageConfigOptions {
   /** Extra exclude globs, such as database tests that run in their own project. */

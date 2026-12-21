@@ -6,7 +6,7 @@ import { defineConfig, mergeConfig } from "vitest/config";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 
-import { baseConfig } from "./packages/test/vitest/base";
+import { baseConfig } from "./public-packages/devtools/vitest/base.ts";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,21 +19,15 @@ export default mergeConfig(
   baseConfig,
   defineConfig({
     test: {
-      coverage: {
-        include: [
-          "packages/pageforge/src/portfolio/resources.ts",
-          "packages/lib/src/services/pageforge/portfolio/formatter.ts",
-          "packages/lib/src/services/pageforge/portfolio/resource-manager.ts",
-          "packages/lib/src/repositories/pageforge/portfolio/**",
-          "packages/utils/src/date/**",
-          "packages/assistant/src/cv/model/formatter.ts",
-        ],
-        provider: "v8",
-      },
+      coverage: { provider: "v8", reporter: ["text", "json-summary"] },
+      maxWorkers: process.env.CI ? 2 : 4,
 
       projects: [
+        // Apps: mydevstudio, mydevportfolio and the Storybook host.
         "apps/*/vitest.config.mts",
+        // Private workspace libraries: assistant, config, lib, pageforge, runtime, trello, types, utils.
         "packages/*/vitest.config.mts",
+        // Published packages: devtools, services and ui.
         "public-packages/*/vitest.config.mts",
 
         // Real Chromium browser tests for Storybook.
@@ -64,6 +58,8 @@ export default mergeConfig(
               provider: playwright({}),
             },
             name: "storybook",
+            // Browser tests use their own worker count, so they need their own group, run after unit tests.
+            sequence: { groupOrder: 1 },
           },
         },
       ],

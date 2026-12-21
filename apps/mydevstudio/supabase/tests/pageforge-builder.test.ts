@@ -73,7 +73,7 @@ const draft = {
 
 const audienceMigration = "20261220210000_pageforge_page_audience.sql";
 
-async function seed(db: PGlite, beforeAudience = false) {
+async function migrate(db: PGlite, beforeAudience: boolean) {
   await db.exec(`
     create schema auth; create schema private; create role anon; create role authenticated; create role service_role;
     grant usage on schema auth to authenticated;
@@ -104,15 +104,35 @@ async function seed(db: PGlite, beforeAudience = false) {
    insert into private.pageforge_collections(site_id,owner_id,slug,kind,title,page_ids)
      values ('${site}','${owner}','journal','post','Journal','{${page}}');
    insert into private.pageforge_entries(site_id,collection,slug,document) values ('${site}','journal','summer','{}');
-   set role authenticated; set request.jwt.claim.sub='${owner}';
  `);
+}
+
+const templates = new Map<boolean, Promise<PGlite>>();
+
+/**
+ * Returns a private copy of the migrated database, signed in as the owner.
+ * Migrations run once per variant; each test gets its own clone, so tests stay isolated.
+ */
+async function seed(beforeAudience = false) {
+  let template = templates.get(beforeAudience);
+  if (!template) {
+    template = (async () => {
+      const db = new PGlite();
+      await migrate(db, beforeAudience);
+      return db;
+    })();
+    templates.set(beforeAudience, template);
+  }
+  // clone() is typed as the PGliteInterface base; at runtime it is a PGlite instance.
+  const db = (await (await template).clone()) as PGlite;
+  await db.exec(`set role authenticated; set request.jwt.claim.sub='${owner}';`);
+  return db;
 }
 
 describe("Private builder storage", () => {
   it("versions site-owned definitions independently and excludes archived or stale records", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       const initial = { kind: "section-template", name: "Case study", schemaVersion: 1, section };
       const manage = async (
         target: string,
@@ -190,9 +210,8 @@ describe("Private builder storage", () => {
   });
 
   it("lists only the owner’s private section and group preset metadata", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       const record = { kind: "group-template", name: "Services", schemaVersion: 1, section };
       await db.query("select public.pageforge_save_builder_record($1,$2,0,null,$3)", [
         site,
@@ -212,9 +231,8 @@ describe("Private builder storage", () => {
   });
 
   it("duplicates the latest grouped draft once with independent IDs, self-links and layout", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       const original = {
         ...draft,
         page: {
@@ -319,9 +337,8 @@ describe("Private builder storage", () => {
   });
 
   it("allocates a page and its layout atomically and replays only the same selection", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       const { selection, design } = createStartingLayout("Work", {
         layout: "split",
         sections: ["Hero", "Service list", "Contact"],
@@ -400,9 +417,8 @@ describe("Private builder storage", () => {
   });
 
   it("only lets the owner apply the reviewed page revision", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       const apply = (operation: string, revision: number) =>
         db.query("select public.reviewed_site_page_change($1,$2,$3,$4,'Work','about') as changed", [
           site,
@@ -423,9 +439,8 @@ describe("Private builder storage", () => {
   }, 30000);
 
   it("uses the requested slug as the destination of a reviewed design rename", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       await db.query("select public.pageforge_save_builder_record($1,$2,0,1,$3)", [
         site,
         page,
@@ -457,9 +472,8 @@ describe("Private builder storage", () => {
   }, 30000);
 
   it("keeps the active design and its base aligned for reviewed rename and archive", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       await db.query("select public.pageforge_save_builder_record($1,$2,0,1,$3)", [
         site,
         page,
@@ -508,9 +522,8 @@ describe("Private builder storage", () => {
   }, 30000);
 
   it("protects a plain destination linked by a hidden saved design on every archive path", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       const target = id(80);
       await db.exec(`reset role;
         insert into public.site_pages(id,site_id,owner_id,slug,document)
@@ -549,9 +562,8 @@ describe("Private builder storage", () => {
   }, 30000);
 
   it("restores shared private images and entry bindings as one owner-scoped allocation", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       await db.exec(`set request.jwt.claim.sub='${other}'`);
       const target = id(88);
       const photo = id(77);
@@ -674,9 +686,8 @@ describe("Private builder storage", () => {
     }
   }, 30000);
   it("imports site and page designs atomically with the new page revision and replays once", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       await db.exec(`set request.jwt.claim.sub='${other}'`);
       const newPage = id(88);
       const template = {
@@ -733,9 +744,8 @@ describe("Private builder storage", () => {
   }, 30000);
 
   it("rolls back companion writes when a builder record wins the race", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       await db.query("select public.pageforge_save_builder_record($1,$2,0,1,$3)", [
         site,
         page,
@@ -769,9 +779,8 @@ describe("Private builder storage", () => {
   }, 30000);
 
   it("isolates owners, protects the original page and rejects stale or invalid writes", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       const save = (revision: number, record: unknown = draft, base = 1) =>
         db.query("select public.pageforge_save_builder_record($1,$2,$3,$4,$5) as revision", [
           site,
@@ -946,7 +955,6 @@ describe("Private builder storage", () => {
 });
 
 async function releaseActions(db: PGlite, beforeAudience = false) {
-  await seed(db, beforeAudience);
   await db.exec(
     `reset role; update public.sites set handle='olive-example',settings=jsonb_set(settings,'{homePageId}',to_jsonb('${page}'::text)); set role authenticated`,
   );
@@ -1044,9 +1052,8 @@ function motionAsset(db: PGlite) {
 
 describe("Motion backgrounds", () => {
   it("allocates a single owner-scoped pair and rejects replay conflicts, oversized clips and converting a still", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       const { upload, readDraft } = motionAsset(db);
       const request = id(801);
       await expect(upload(request, motionPng)).rejects.toMatchObject({ code: "22023" });
@@ -1091,9 +1098,8 @@ describe("Motion backgrounds", () => {
   }, 30000);
 
   it("counts both renditions, rolls back the poster on quota failure and charges later still uploads", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
-      await seed(db);
       const { upload } = motionAsset(db);
       const quota = (bytes: number) =>
         db.exec(
@@ -1119,7 +1125,7 @@ describe("Motion backgrounds", () => {
   }, 30000);
 
   it("requires a matching released background, checks approval and revocation, and withdraws both renditions", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { change, review, save } = await releaseActions(db);
       const { upload, readPublic, readDraft } = motionAsset(db);
@@ -1209,7 +1215,7 @@ describe("Motion backgrounds", () => {
 
 describe("Page audience", () => {
   it("limits earlier handles to the authenticated owner and the requested site", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { reviewDraft } = await releaseActions(db);
       await db.exec("update public.sites set handle='olive-current'");
@@ -1223,7 +1229,7 @@ describe("Page audience", () => {
   });
 
   it("preserves the live release when upgrading, without granting access to unreleased drafts", async () => {
-    const db = new PGlite();
+    const db = await seed(true);
     try {
       const { save, change, guest, reviewDraft, review } = await releaseActions(db, true);
       const home = structuredClone(draft);
@@ -1266,7 +1272,7 @@ describe("Page audience", () => {
   }, 30000);
 
   it("releases only the reviewed public pages and never restores private paths or their media", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { change, review, reviewDraft, setAudience, guest, save } = await releaseActions(db);
       const about = id(300);
@@ -1593,7 +1599,7 @@ describe("Reviewed grouped releases", () => {
   it.each(["Media portfolio", "Showroom"])(
     "saves and releases the editable %s with the same rendering as its private preview",
     async (name) => {
-      const db = new PGlite();
+      const db = await seed();
       try {
         const { save, readDraft, reviewDraft, change, guest } = await releaseActions(db);
         const design = name === "Showroom" ? await savedShowroom(db) : mediaPortfolio();
@@ -1629,7 +1635,7 @@ describe("Reviewed grouped releases", () => {
   );
 
   it("preserves the cover, pinned profile, work and contact rows through review and a later private edit", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { save, readDraft, reviewDraft, change, guest } = await releaseActions(db);
       const { design } = createStartingLayout("Portfolio", {
@@ -1686,7 +1692,7 @@ describe("Reviewed grouped releases", () => {
   }, 30000);
 
   it("keeps hero sizing, spacing and the single heading identical from saved preview to release", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { save, readDraft, reviewDraft, change, guest } = await releaseActions(db);
       const hero = {
@@ -1750,7 +1756,7 @@ describe("Reviewed grouped releases", () => {
   }, 30000);
 
   it("keeps historical links to empty nested groups without granting new links to hidden content", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { save, review, change, guest } = await releaseActions(db);
       const visible = {
@@ -1801,7 +1807,7 @@ describe("Reviewed grouped releases", () => {
     }
   }, 30000);
   it("redacts hidden card slots and their images from new and historical anonymous reads", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { review, change, save, guest, readDraft } = await releaseActions(db);
       await db.exec(`reset role;
@@ -1934,7 +1940,7 @@ describe("Reviewed grouped releases", () => {
   }, 30000);
 
   it("uses only approved release entries for a card title and summary", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { review, change, save, guest, readDraft, reviewDraft } = await releaseActions(db);
       const slug = "withdrawn-secret-weekend";
@@ -2030,7 +2036,7 @@ describe("Reviewed grouped releases", () => {
   }, 30000);
 
   it("persists and publishes every edited catalog entry with the same preview and reading order", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { reviewDraft, change, save, guest, readDraft } = await releaseActions(db);
       const images = [51, 52].map((n) => ({
@@ -2103,7 +2109,7 @@ describe("Reviewed grouped releases", () => {
   }, 60000);
 
   it("publishes the same edited Event options, Gallery, FAQ and mixed presets the owner reviewed", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { reviewDraft, change, save, guest, readDraft } = await releaseActions(db);
       await db.exec(`reset role;
@@ -2169,7 +2175,7 @@ describe("Reviewed grouped releases", () => {
   }, 30000);
 
   it("keeps a mixed section private until publish and restores its visible blocks and assets", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { review, change, save, guest, readDraft } = await releaseActions(db);
       await db.exec(`reset role;
@@ -2217,7 +2223,7 @@ describe("Reviewed grouped releases", () => {
   }, 30000);
 
   it("publishes only the reviewed visible tree and restores an earlier snapshot", async () => {
-    const db = new PGlite();
+    const db = await seed();
     try {
       const { change, review } = await releaseActions(db);
       const read = async () =>

@@ -20,7 +20,6 @@ PageForge builds sites, including portfolios. Studio is the signed-in workspace 
   - [`lib/`](packages/lib/package.json) — `@internal/lib`
   - [`pageforge/`](packages/pageforge/package.json) — `@internal/pageforge` ([guide](packages/pageforge/README.md))
   - [`runtime/`](packages/runtime/package.json) — `@internal/runtime`
-  - [`test/`](packages/test/package.json) — `@internal/test` ([guide](packages/test/README.md))
   - [`trello/`](packages/trello/package.json) — `@internal/trello` ([guide](packages/trello/README.md))
   - [`types/`](packages/types/package.json) — `@internal/types` ([guide](packages/types/README.md))
   - [`utils/`](packages/utils/package.json) — `@internal/utils` ([guide](packages/utils/README.md))

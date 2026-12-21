@@ -282,14 +282,14 @@ For a jobs feature, the route is `src/app/studio/jobs/page.tsx`, the colocated a
 - Follow the Node engine and exact pnpm version in root `package.json`.
 - Install with `pnpm install --frozen-lockfile`; keep one pnpm lockfile.
 - Declare each dependency in the manifest of the package that imports it. Use `catalog:` for external versions managed in [pnpm-workspace.yaml](../pnpm-workspace.yaml), and use `workspace:*` for internal packages. Put test-only imports in `devDependencies`.
-- Import another workspace through its public export map. Keep TypeScript path aliases within their owning workspace. For example, import `@internal/types/workspace` for a workspace contract and `@internal/test/fixtures/page-profile` for shared test data.
+- Import another workspace through its public export map. Keep TypeScript path aliases within their owning workspace. For example, import `@internal/types/workspace` for a workspace contract.
 - Change the catalog, affected manifests and generated lockfile together.
 - Use Biome for formatting, lint and import assistance. Do not add competing formatter/linter configuration or weaken complexity limits max: 15 line.
 - Never hand-edit generated Next.js files or commit build output, reports, credentials or private exports.
 
 ### Shared test and tooling code
 
-Colocate package-specific test and Storybook helpers with the code they exercise. Put data used in multiple workspaces in `packages/test/fixtures` and import it from `@internal/test/fixtures/*`. Use `@internal/test` for harness setup and mocks too. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
+Colocate package-specific test and Storybook helpers with the code they exercise. Put data used in multiple workspaces in `packages/test/fixtures`. Use `@mydevstudio/devtools/vitest` for harness setup and mocks too. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
 
 Library packages import `defineLibraryConfig` from `@mydevstudio/devtools/tsdown`. Use the [shared TypeScript and Biome presets](../public-packages/devtools/README.md#shared-presets) where appropriate. Keep development commands in [`public-packages/devtools`](../public-packages/devtools/README.md) (`@mydevstudio/devtools`) with no workspace dependencies. Give each check a `checks/check-<name>.ts` entry. Keep reusable defaults in `public-packages/devtools/checks/configs/`, [Studio tools and overrides](../public-packages/devtools/README.md#studio-tools) in `public-packages/devtools/mydevstudio/` and design snapshots in `public-packages/devtools/mydevstudio/configs/ui-effects/`. Configure groups in `turbo.json` and host integrations in `repo-cli.json`. The [Code Connect configuration](../figma.config.json) discovers `.figma.ts` and `.figma.batch.json` files under `public-packages/ui/src`. Keep templates next to their UI source and run `pnpm figma:parse` to validate them locally.
 

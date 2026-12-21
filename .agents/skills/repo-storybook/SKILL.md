@@ -1,8 +1,6 @@
 ---
 name: repo-storybook
-description: "Use when writing, finding or testing Storybook stories for shared UI
-  or Studio views, or fixing discovery, decorators, aliases or Next.js stand-ins
-  in apps/storybook-app."
+description: "Use when writing, finding or testing Storybook stories for shared UI or Studio views, or fixing discovery, decorators, aliases or Next.js stand-ins in apps/storybook-app."
 ---
 
 # Storybook stories

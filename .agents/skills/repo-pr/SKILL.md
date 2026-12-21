@@ -1,7 +1,6 @@
 ---
 name: repo-pr
-description: Use when preparing, opening or updating a MyDevStudio pull request,
-  writing its description, or working out why its CI checks fail or did not run.
+description: Use when preparing, opening or updating a MyDevStudio pull request, writing its description, or working out why its CI checks fail or did not run.
 disable-model-invocation: true
 ---
 

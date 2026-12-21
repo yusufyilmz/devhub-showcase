@@ -26,7 +26,7 @@ import { createSectionExample } from "./section-catalog/section-example";
 
 const profile = createEmptyProfile({ email: "studio@example.test" });
 const legacyFile = readFileSync(
-  new URL("../../../../test/fixtures/pageforge-sections.json", import.meta.url),
+  new URL("../../__mocks__/pageforge-sections.json", import.meta.url),
   "utf8",
 );
 const sample: CustomSection = {

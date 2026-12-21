@@ -22,7 +22,6 @@ function versionFixture(fixture: ReturnType<typeof project>, env: NodeJS.Process
   for (const [dir, name] of [
     ["apps/studio", "mydevstudio"],
     ["apps/stories", "storybook-app"],
-    ["packages/test", "@internal/test"],
   ]) {
     fixture.write(`${dir}/package.json`, JSON.stringify({ name, private: true, version: "1.0.0" }));
   }

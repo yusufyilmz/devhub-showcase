@@ -11,6 +11,9 @@
     "**/*.test.ts",
     "**/vitest.config.ts",
     "mydevstudio",
+    "mocks",
+    "support",
+    "vitest",
     "skills/fixture.ts",
     "pack/pack-templates.ts"
   ],

@@ -20,7 +20,8 @@
     },
     "./studio/ui": "./src/studio/ui/index.ts",
     "./chat/ui": "./src/chat/ui/index.ts",
-    "./companion/ui": "./src/companion/ui/index.ts"
+    "./companion/ui": "./src/companion/ui/index.ts",
+    "./cv-import-fixture": "./src/__mocks__/cv-import-fixture.ts"
   },
   "main": "src/index.ts",
   "scripts": {
@@ -32,6 +33,7 @@
     "lint:check": "biome lint .",
     "lint:fix": "biome lint --write .",
     "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -53,7 +55,6 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@internal/test": "workspace:*",
     "@mydevstudio/devtools": "workspace:*",
     "@storybook/react-vite": "catalog:",
     "@testing-library/react": "catalog:",
