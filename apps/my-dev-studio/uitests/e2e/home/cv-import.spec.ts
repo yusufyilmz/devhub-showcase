@@ -4,6 +4,7 @@ import { authorableSectionTypes } from "@internal/types";
 
 test("homepage showcases working section previews, templates and CV import", async ({ page }) => {
   await page.goto("/");
+  await page.locator("#section-library").scrollIntoViewIfNeeded();
   const examples = page.getByRole("group", { name: "Section examples" });
   await examples.getByRole("button", { exact: true, name: "Timeline Show the journey" }).click();
   await expect(page.getByRole("heading", { exact: true, name: "Show the journey" })).toBeVisible();

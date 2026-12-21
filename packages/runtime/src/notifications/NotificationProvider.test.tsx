@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { NotificationProvider } from "./NotificationProvider";
@@ -36,5 +36,13 @@ describe("NotificationProvider", () => {
     expect(screen.getByRole("status").textContent).toBe("warning:Check the form");
     act(() => screen.getByText("close").click());
     expect(screen.getByRole("status").textContent).toBe("closed");
+  });
+
+  it("keeps the actions stable while the notification changes", () => {
+    const { result } = renderHook(useNotification, { wrapper: NotificationProvider });
+    const { close, showError, showInfo, showSuccess, showWarning } = result.current;
+    act(() => showError("Request failed"));
+    expect(result.current.notification.open).toBe(true);
+    expect(result.current).toMatchObject({ close, showError, showInfo, showSuccess, showWarning });
   });
 });

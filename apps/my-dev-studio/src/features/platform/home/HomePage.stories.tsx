@@ -19,6 +19,8 @@ type Story = StoryObj<typeof meta>;
 export const Visitor: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole("radio", { name: "magenta" }));
+    canvasElement.querySelector("#section-library")?.scrollIntoView();
+    await canvas.findByRole("searchbox", {}, { timeout: 10000 });
     if (
       !canvasElement.querySelector(
         '#section-library .home-section-frame[data-preview-accent="magenta"]',
