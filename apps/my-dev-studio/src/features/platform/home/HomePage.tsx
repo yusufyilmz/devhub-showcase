@@ -5,7 +5,7 @@ import type { Locale } from "@internal/config/i18n";
 import type { PageAction } from "@internal/types";
 import { PlatformLayout } from "@mydevstudio/ui/platform-layout";
 
-import type { LocaleSaveState } from "@/features/account/locale/save-account-locale";
+import type { LocaleSaveState } from "@/features/account/services/save-account-locale";
 import { platformLayoutLabels } from "@/i18n/layout-labels";
 import { PageLanguage } from "@/i18n/PageLanguage";
 

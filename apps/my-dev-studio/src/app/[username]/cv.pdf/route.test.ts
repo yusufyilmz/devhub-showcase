@@ -15,7 +15,7 @@ vi.mock("@internal/lib/services/published-profile", () => ({
 vi.mock("@/features/pageforge/portfolios/public/get-access-session", () => ({
   readProtectedProfile: mocks.protectedRead,
 }));
-vi.mock("@/features/cv/get-response", () => ({ cvResponse: mocks.render }));
+vi.mock("@/features/cv/services/get-response", () => ({ cvResponse: mocks.render }));
 
 import { GET } from "./route";
 

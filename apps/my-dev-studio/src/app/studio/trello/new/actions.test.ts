@@ -11,7 +11,7 @@ vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidate }));
 vi.mock("@internal/lib/services/managed-portfolios", () => ({
   requirePortfolioAdmin: mocks.guard,
 }));
-vi.mock("@/features/boards/get-config", () => ({ trelloConfig: mocks.config }));
+vi.mock("@/features/boards/services/get-config", () => ({ trelloConfig: mocks.config }));
 vi.mock("@internal/trello/service", () => ({
   TrelloService: class {
     boardService = { createBoard: mocks.create };

@@ -1,8 +1,8 @@
-import { OwnerEditor } from "../../../features/editor/OwnerEditor";
-import { ownerDraft } from "../../../features/editor/owner-draft";
-import { env } from "../../../lib/env";
-import { getLocale } from "../../../lib/locale";
-import { publicLinks } from "../../../lib/origins";
+import { env } from "../../../env";
+import { OwnerEditor } from "../../../features/editor/components/OwnerEditor";
+import { ownerDraft } from "../../../features/editor/services/owner-draft";
+import { getLocale } from "../../../utils/locale";
+import { publicLinks } from "../../../utils/origins";
 import { saveProfileAction } from "./actions";
 
 export const metadata = { robots: { follow: false, index: false }, title: "Edit portfolio" };

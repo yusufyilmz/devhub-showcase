@@ -11,7 +11,7 @@ vi.mock("@/features/platform/home/get-home-links", () => ({
 }));
 
 vi.mock("@/features/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
-vi.mock("@/features/jobs/get-config", () => ({ jobAlertConfig: () => null }));
+vi.mock("@/features/jobs/services/get-config", () => ({ jobAlertConfig: () => null }));
 
 import Page from "./page";
 

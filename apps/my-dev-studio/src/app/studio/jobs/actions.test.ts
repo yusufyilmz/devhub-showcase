@@ -7,14 +7,14 @@ const mocks = vi.hoisted(() => ({
   workspace: vi.fn(async () => ({ user: { id: "signed-in" } })),
 }));
 
-vi.mock("@/features/auth/get-auth", () => ({
+vi.mock("@/features/auth/services/get-auth", () => ({
   requireWorkspace: mocks.workspace,
 }));
 
-vi.mock("@/features/jobs/research/import-chatgpt", () => ({
+vi.mock("@/features/jobs/services/import-chatgpt", () => ({
   importChatgptResearch: mocks.importer,
 }));
-vi.mock("@/features/jobs/workspace/get-workspace", () => ({
+vi.mock("@/features/jobs/services/get-workspace", () => ({
   JobsError: class extends Error {},
   loadJobs: mocks.loadJobs,
 }));

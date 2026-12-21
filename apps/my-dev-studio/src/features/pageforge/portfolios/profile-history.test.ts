@@ -8,12 +8,12 @@ const mocks = vi.hoisted(() => ({
   managed: vi.fn(),
   workspace: vi.fn(),
 }));
-vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
+vi.mock("@/features/auth/services/get-auth", () => ({ requireWorkspace: mocks.workspace }));
 vi.mock("@internal/lib/services/managed-portfolios", () => ({
   managedPortfolioWorkspace: mocks.managed,
 }));
 
-import { mockProfileWorkspace } from "@/features/auth/workspace-fixture";
+import { mockProfileWorkspace } from "@/features/auth/services/workspace-fixture";
 
 import { listProfileHistory, readProfileRevision } from "./profile-history";
 

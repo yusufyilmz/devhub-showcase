@@ -5,7 +5,7 @@ import { listPublishedPortfolioLinks } from "@internal/lib/services/published-pr
 import { profile } from "@internal/types";
 import { getNameInitials } from "@internal/types/portfolio";
 
-import { platformSeo } from "@/lib/site/get-site";
+import { platformSeo } from "@/features/site/services/get-site";
 
 import { portfolioIcon } from "./portfolio-branding";
 import { createPortfolioMetadata } from "./portfolio-metadata";
@@ -15,7 +15,7 @@ const portfolioMetadata = (
   username: string,
 ) => createPortfolioMetadata(profile, username, platformSeo);
 
-import { getProfileStructuredData } from "@/lib/site/get-site";
+import { getProfileStructuredData } from "@/features/site/services/get-site";
 
 describe("PortfolioSeo", () => {
   afterEach(() => {

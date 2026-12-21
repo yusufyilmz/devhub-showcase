@@ -3,10 +3,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { readPublicProfileByUsername } from "@internal/lib/services/profile";
 import { createEmptyProfile, projectPublicProfile } from "@internal/types";
 
-import { ownerDraft } from "../features/editor/owner-draft";
+import { ownerDraft } from "../features/editor/services/owner-draft";
 import { changePublication, loadPublication, saveDraft } from "./profile-actions";
 
-vi.mock("./env", () => ({
+vi.mock("../env", () => ({
   env: {
     MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",

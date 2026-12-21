@@ -16,7 +16,10 @@ import {
   assertCurrentPublication,
   requireMainPortfolioChat,
 } from "@/features/assistant/visitor-chat/get-stream-access";
-import { decidePortfolioReview, savePortfolioReferral } from "@/features/reviews/get-service";
+import {
+  decidePortfolioReview,
+  savePortfolioReferral,
+} from "@/features/reviews/services/get-service";
 
 export async function handlePremiumChatAction(
   username: string,

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ pending: vi.fn(), username: vi.fn() }));
 
-vi.mock("@/features/reviews/get-service", () => ({
+vi.mock("@/features/reviews/services/get-service", () => ({
   getModeratedPortfolioUsername: mocks.username,
   loadPendingPortfolioReviews: mocks.pending,
 }));

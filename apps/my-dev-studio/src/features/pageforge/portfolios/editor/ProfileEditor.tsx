@@ -155,7 +155,7 @@ const AiProfileEditor = dynamic(
   { loading: () => null },
 );
 const CvImportEditor = dynamic(
-  () => import("../../../cv/import/CvImportEditor").then((module) => module.CvImportEditor),
+  () => import("../../../cv/components/CvImportEditor").then((module) => module.CvImportEditor),
   { loading: () => null },
 );
 const CvSettingsEditor = dynamic(
@@ -164,7 +164,7 @@ const CvSettingsEditor = dynamic(
   { loading: () => null },
 );
 const PrivateCvVersions = dynamic(
-  () => import("../../../cv/CvVersions").then((module) => module.PrivateCvVersions),
+  () => import("../../../cv/components/CvVersions").then((module) => module.PrivateCvVersions),
   { loading: () => null },
 );
 const OwnerRevisionHistory = dynamic(

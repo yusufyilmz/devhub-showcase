@@ -3,7 +3,10 @@ import { headers } from "next/headers";
 import { createPremiumPortfolioChat } from "@internal/assistant/chat";
 
 import { env } from "@/env";
-import { premiumChatAccount as chatAccount, runBilledOperation } from "@/features/billing/server";
+import {
+  premiumChatAccount as chatAccount,
+  runBilledOperation,
+} from "@/features/billing/services/server";
 import { clientAddress } from "@/lib/client-address";
 
 export const { premiumChatAccount, premiumChatAvailable, answerPremiumChat } =

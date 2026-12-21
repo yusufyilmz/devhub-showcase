@@ -5,10 +5,9 @@
     "allowJs": true,
     "paths": {
       "@/app/*": ["./apps/my-dev-studio/src/app/*"],
-      "@/env": ["./apps/my-dev-studio/src/lib/env.ts"],
+      "@/env": ["./apps/my-dev-studio/src/env/index.ts"],
       "@/features/*": ["./apps/my-dev-studio/src/features/*"],
       "@/i18n/*": ["./apps/my-dev-studio/src/i18n/*"],
-      "@/layout/*": ["./apps/my-dev-studio/src/layout/*"],
       "@/lib/*": ["./apps/my-dev-studio/src/lib/*"],
       "@internal/config": ["./packages/config/src/index.ts"],
       "@internal/test/*": ["./packages/test/*.ts"],

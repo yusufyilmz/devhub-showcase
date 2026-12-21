@@ -14,7 +14,7 @@ import {
 import { readPublicProfile } from "@internal/lib/services/published-profile";
 import type { ProfileSnapshot } from "@internal/types";
 
-import { requireWorkspace } from "@/features/auth/get-auth";
+import { requireWorkspace } from "@/features/auth/services/get-auth";
 
 const maxProfileBytes = 250_000;
 

@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 
 import { env } from "@/env";
-import { getJobDiscoveryWorker } from "@/features/jobs/discovery/get-discovery-worker";
+import { getJobDiscoveryWorker } from "@/features/jobs/services/get-discovery-worker";
 
 export const maxDuration = 60;
 const headers = { "Cache-Control": "private, no-store" };

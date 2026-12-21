@@ -5,16 +5,16 @@ import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 
-import { getLocale } from "../lib/locale";
+import { getLocale } from "../utils/locale";
 import { Providers } from "./Providers";
 
 const sans = localFont({
-  src: "../styles/fonts/GeistVF.woff",
+  src: "../fonts/GeistVF.woff",
   variable: "--font-geist-sans",
   weight: "100 900",
 });
 const mono = localFont({
-  src: "../styles/fonts/GeistMonoVF.woff",
+  src: "../fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
 });

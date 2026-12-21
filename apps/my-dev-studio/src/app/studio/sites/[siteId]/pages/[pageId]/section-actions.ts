@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
-import { StudioAttemptLimit } from "@/features/assistant/studio-operation";
+import { StudioAttemptLimit } from "@/features/assistant/services/studio-operation";
 import { acceptPageLayout, proposePageLayout } from "@/features/pageforge/assistant/page-assistant";
 import {
   acceptSectionCopy,

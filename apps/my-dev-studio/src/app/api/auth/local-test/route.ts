@@ -3,7 +3,7 @@ import { localTestLoginRequestAllowed } from "@mydevstudio/services/auth/login";
 import { createClient as createServerClient } from "@mydevstudio/services/auth/server";
 
 import { env } from "@/env";
-import { requireWorkspace } from "@/features/auth/get-auth";
+import { requireWorkspace } from "@/features/auth/services/get-auth";
 
 /** This shortcut uses a real Supabase Auth session, never forged cookies. */
 export async function POST(request: Request) {

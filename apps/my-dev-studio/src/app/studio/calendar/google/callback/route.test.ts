@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { exchangeGoogleCode } from "@internal/lib/services/calendar";
 
-import { openGoogleSession } from "@/features/calendar/google/get-google-session";
+import { openGoogleSession } from "@/features/calendar/services/get-google-session";
 
 import { POST as connect } from "../connect/route";
 import { GET as callback } from "./route";
@@ -25,8 +25,8 @@ vi.mock("@/env", () => ({
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => ({ value: fixture.attempt }) }),
 }));
-vi.mock("@/features/calendar/get-access", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/features/calendar/get-access")>()),
+vi.mock("@/features/calendar/services/get-access", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/features/calendar/services/get-access")>()),
   calendarSession: async () => ({ user: { id: fixture.owner } }),
 }));
 vi.mock("@internal/lib/services/calendar", async (importOriginal) => ({

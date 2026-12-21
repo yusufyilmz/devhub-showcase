@@ -3,18 +3,18 @@ import { NextResponse } from "next/server";
 
 import { exchangeGoogleCode } from "@internal/lib/services/calendar";
 
-import { calendarJson, calendarSession } from "@/features/calendar/get-access";
+import { calendarJson, calendarSession } from "@/features/calendar/services/get-access";
 import {
   calendarPath,
   googleConfig,
   googleCookie,
   googleCookieOptions,
   oauthCookie,
-} from "@/features/calendar/google/get-google";
+} from "@/features/calendar/services/get-google";
 import {
   openGoogleSession,
   sealGoogleSession,
-} from "@/features/calendar/google/get-google-session";
+} from "@/features/calendar/services/get-google-session";
 
 const connectionTtl = 90 * 24 * 60 * 60;
 

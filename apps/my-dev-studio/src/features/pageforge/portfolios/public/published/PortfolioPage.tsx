@@ -12,7 +12,7 @@ import { OwnerEditLink } from "@/features/pageforge/portfolios/OwnerEditLink";
 import { getUsernameProfile } from "@/features/pageforge/portfolios/public/get-profile";
 import { loadPageResources } from "@/features/pageforge/portfolios/public/get-resources";
 import { createPortfolioMetadata } from "@/features/pageforge/portfolios/public/portfolio-metadata";
-import { platformSeo } from "@/lib/site/get-site";
+import { platformSeo } from "@/features/site/services/get-site";
 
 import { EngineerPortfolio } from "../engineer/EngineerPortfolio";
 

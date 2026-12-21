@@ -2,9 +2,9 @@ import { redirect } from "next/navigation";
 
 import { dateKey } from "@internal/utils/date";
 
-import { CalendarWorkspace } from "@/features/calendar/CalendarWorkspace";
-import { calendarSession } from "@/features/calendar/get-access";
-import { googleConfig } from "@/features/calendar/google/get-google";
+import { CalendarWorkspace } from "@/features/calendar/components/CalendarWorkspace";
+import { calendarSession } from "@/features/calendar/services/get-access";
+import { googleConfig } from "@/features/calendar/services/get-google";
 
 export const metadata = { title: "My Calendar" };
 

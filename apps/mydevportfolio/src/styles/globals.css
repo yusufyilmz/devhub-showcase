@@ -1,5 +1,5 @@
 @import "@mydevstudio/ui/foundation.css";
-@import "./fonts/thai.css";
+@import "../fonts/thai.css";
 @import "@mydevstudio/ui/browser-base.css";
 @import "@mydevstudio/ui/document.css";
 @import "@mydevstudio/ui/portfolio/styles.css";

@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
   workspace: vi.fn(),
 }));
 vi.mock("@/env", () => ({ env: { SUPABASE_SERVICE_ROLE_KEY: "local-layout-test" } }));
-vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
+vi.mock("@/features/auth/services/get-auth", () => ({ requireWorkspace: mocks.workspace }));
 vi.mock("../access/builder-access", () => ({
   requirePageForgeBuilder: async () => ({
     listPages: async () => [],
@@ -26,7 +26,7 @@ vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => ({ listAssets: mocks.assets }),
 }));
 vi.mock("@internal/lib/services/rate-limits", () => ({ allowStudioAssistant: async () => true }));
-vi.mock("@/features/billing/server", () => ({
+vi.mock("@/features/billing/services/server", () => ({
   createPremiumUsage: () => ({
     cancel: vi.fn(),
     finish: vi.fn(async () => undefined),

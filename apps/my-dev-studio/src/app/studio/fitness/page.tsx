@@ -4,8 +4,8 @@ import { requireConfirmedUser } from "@mydevstudio/services/auth";
 import { createClient } from "@mydevstudio/services/auth/server";
 
 import { env } from "@/env";
-import { FitnessPush } from "@/features/fitness/FitnessPush";
-import { FitnessWorkspace } from "@/features/fitness/FitnessWorkspace";
+import { FitnessPush } from "@/features/fitness/components/FitnessPush";
+import { FitnessWorkspace } from "@/features/fitness/components/FitnessWorkspace";
 
 export const metadata = { title: "Fitness" };
 

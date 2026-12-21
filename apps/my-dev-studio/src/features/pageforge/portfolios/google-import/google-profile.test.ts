@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   workspace: vi.fn(async () => ({ user: { id: "confirmed-user" } })),
 }));
 
-vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
+vi.mock("@/features/auth/services/get-auth", () => ({ requireWorkspace: mocks.workspace }));
 vi.mock("@/features/pageforge/portfolios/google-import/get-google-profile", () => ({
   googleProfileClientId: mocks.clientId,
 }));

@@ -676,7 +676,7 @@ Run on 5 December 2026 in the selected `mydevstudio` checkout. Component and fix
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| `pnpm exec vitest run --project @mydevstudio/ui --project my-dev-studio --project @internal/config apps/my-dev-studio/src/lib/site/get-site.test.ts public-packages/ui/src/forms/site-login packages/config/src/i18n/messages.test.ts` | Not run | Before the move, four files and 14 tests passed, including platform routing, policy links with and without Google, login behavior and locale catalog parity. |
+| `pnpm exec vitest run --project @mydevstudio/ui --project my-dev-studio --project @internal/config apps/my-dev-studio/src/features/site/services/get-site.test.ts public-packages/ui/src/forms/site-login packages/config/src/i18n/messages.test.ts` | Not run | Before the move, four files and 14 tests passed, including platform routing, policy links with and without Google, login behavior and locale catalog parity. |
 | `pnpm typecheck` | Pass | Root TypeScript check and all 16 workspace typecheck tasks succeeded. |
 | Targeted Biome check of affected TypeScript and story files | Pass | No diagnostics. |
 | `pnpm check:links --no-external` | Pass | No broken Markdown links. |

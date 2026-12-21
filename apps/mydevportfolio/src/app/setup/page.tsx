@@ -1,7 +1,7 @@
-import { ownerDraft } from "../../features/editor/owner-draft";
-import { Setup } from "../../features/setup/Setup";
-import { getLocale } from "../../lib/locale";
-import { selectedLayout } from "../../lib/origins";
+import { ownerDraft } from "../../features/editor/services/owner-draft";
+import { Setup } from "../../features/setup/components/Setup";
+import { getLocale } from "../../utils/locale";
+import { selectedLayout } from "../../utils/origins";
 import { saveProfileAction } from "../[username]/edit/actions";
 
 export const metadata = { robots: { follow: false, index: false }, title: "Create a portfolio" };

@@ -5,7 +5,7 @@ vi.mock("next/cache", () => ({ revalidatePath: mocks.refresh }));
 vi.mock("@internal/lib/services/managed-portfolios", () => ({
   requirePortfolioAdmin: mocks.guard,
 }));
-vi.mock("@/features/boards/get-config", () => ({
+vi.mock("@/features/boards/services/get-config", () => ({
   trelloConfig: () => ({ apiKey: "fixture", token: "fixture" }),
 }));
 

@@ -16,6 +16,65 @@ For Studio, choose the first matching owner:
 
 See [workspace ownership](architecture.md#workspace-ownership) for the full map.
 
+### Folder structure
+
+Every workspace follows the same idea: group by domain first, then by role. Keep a domain's code together, share only what two or more domains use, and export each folder through an `index.ts`.
+
+**App.** Routes stay in `app`. Everything else is grouped by feature.
+
+```tree
+apps/<app>/src/
+├── app/            # Next.js App Router pages, layouts, actions and handlers
+├── components/     # Truly shared UI components
+├── features/       # Feature modules, one folder per domain
+│   ├── auth/
+│   ├── posts/
+│   └── shared/     # Code used by several features
+│── i18n/ - Internationalization
+├── lib/            # Shared utilities and infrastructure (if too generic and shared can go packages)
+└── types/          # Shared types (if too generic and shared can go packages)
+```
+
+**Feature slice.** Add only the folders the feature needs. Each role folder has an `index.ts`, and the slice root re-exports its public API.
+
+```tree
+features/auth/
+├── components/     # SignIn.tsx, SignUp.tsx
+├── constants/      # Feature-specific constants
+├── hooks/          # use-auth.ts
+├── services/       # auth.ts: API calls for sign-in, sign-out, sign-up
+├── store/          # State management, if required
+├── types/          # auth.types.ts
+├── utils/          # Token handling and other helpers
+└── index.ts
+```
+
+**Package.** A package holds one folder per domain or component family. Tests, stories and design mappings sit next to the source they cover. The manifest and guide stay at the root.
+
+```tree
+<package>/
+├── package.json         # Declared exports
+├── catalog.guide.md     # Hand-written guide, if the package has a catalog
+├── CATALOG.md           # Generated from the manifest and guide
+└── src/
+    ├── <category>/
+    │   └── <family>/
+    │       ├── index.ts
+    │       ├── <Name>.tsx
+    │       ├── <Name>.types.ts
+    │       ├── <Name>.test.tsx
+    │       ├── <Name>.stories.tsx
+    │       └── <Name>.figma.ts
+    └── styles/
+```
+
+**Naming and layout rules**
+
+- Use kebab-case for folders and plain TypeScript files, such as `use-auth.ts`. Use PascalCase for React component files, such as `SignIn.tsx`. Tests and stories keep their source file's basename.
+- A single-domain package puts role folders directly under `src/`. A multi-domain package groups by feature first and role second.
+- Parent components and their parts live in one folder, such as `Timeline.tsx` and `TimelineItem.tsx`.
+- A feature never imports another feature's internals. Move shared code to `features/shared` or the package that owns it.
+
 ### `src/app` — routes only
 
 Keep Next.js entry points here: pages, layouts, templates, loading/error/not-found/default variants, actions, HTTP handlers, sitemap, robots, icons and Open Graph images. Parse parameters, call a service and render a view. Keep status codes in handlers and colocate route, action and page tests. Keep each feature’s implementation in `src/features/<domain>`.
@@ -64,32 +123,6 @@ See the [PageForge folder map and save example](../packages/pageforge/README.md#
 Find the closest exported composition in the [UI catalog](../public-packages/ui/CATALOG.md). UI owns portable controls, sections, theme and chat primitives. Assistant screens, model workflows and PDF rendering live in `@internal/assistant`.
 
 Organize `@mydevstudio/ui` by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mydevstudio?node-id=1174-1041). Use one kebab-case folder per component family. Group section templates in flat category folders such as `sections/editorial` and `sections/contact`. Keep the reusable frames and slots in `sections/core` and profile-specific compositions under `portfolio`. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `public-packages/ui/src/styles`.
-
-```text
-public-packages/ui/
-  package.json
-  catalog.guide.md
-  CATALOG.md
-  src/
-    actions/
-      button/
-        index.ts
-        Button.tsx
-        Button.test.tsx
-        Button.stories.tsx
-        Button.figma.ts
-    collections/
-      timeline/
-        index.ts
-        Timeline.tsx
-        Timeline.stories.tsx
-        Timeline.test.tsx
-        Timeline.figma.ts
-        TimelineItem.tsx
-        TimelineItem.figma.ts
-    styles/
-      foundation.css
-```
 
 Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../public-packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog guide](../public-packages/ui/catalog.guide.md#component-index) and Code Connect metadata. Keep the source tree in the [Code Connect configuration](../figma.config.json).
 

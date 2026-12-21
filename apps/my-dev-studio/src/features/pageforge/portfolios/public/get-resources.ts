@@ -2,7 +2,7 @@ import { createPortfolioResourceLoader } from "@internal/lib/services/portfolio-
 import { logger } from "@internal/utils/logger";
 
 import { env } from "@/env";
-import { getPublishedProfile } from "@/features/cv/get-published-profile";
+import { getPublishedProfile } from "@/features/cv/services/get-published-profile";
 import { portfolioAccessConfiguration } from "@/features/pageforge/portfolios/public/get-access-session";
 
 export const loadPageResources = createPortfolioResourceLoader({

@@ -4,7 +4,7 @@ import { readGoogleProfile } from "@internal/lib/services/google-profile";
 import { ProfileAccessError } from "@internal/lib/services/profile";
 import { googleProfileCategories } from "@mydevstudio/services/auth/providers";
 
-import { requireWorkspace } from "@/features/auth/get-auth";
+import { requireWorkspace } from "@/features/auth/services/get-auth";
 import { googleProfileClientId } from "@/features/pageforge/portfolios/google-import/get-google-profile";
 
 const maxImportBytes = 12_000;

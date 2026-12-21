@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-import { authHandlers } from "@/features/auth/get-auth-handlers";
+import { authHandlers } from "@/features/auth/services/get-auth-handlers";
 import {
   pageForgeCreationReturn,
   pageForgeReturnCookie,

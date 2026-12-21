@@ -7,7 +7,7 @@ import { ReviewSection } from "@/features/pageforge/portfolios/review-section";
 import {
   getModeratedPortfolioUsername,
   loadPendingPortfolioReviews,
-} from "@/features/reviews/get-service";
+} from "@/features/reviews/services/get-service";
 
 import { handleSubmitReviewAction } from "../../actions";
 

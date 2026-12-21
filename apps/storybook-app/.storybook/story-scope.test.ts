@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { storyGlobs } from "./story-scope";
 
 const current = "../../../public-packages/ui/src/chat/chat-window/ChatWindow.stories.tsx";
-const shell = "../../../apps/my-dev-studio/src/layout/site/page-shell/page-shell.stories.tsx";
+const shell = "../../../apps/my-dev-studio/src/components/page-shell/page-shell.stories.tsx";
 const assistant = "../../../packages/assistant/src/chat/ui/PortfolioVisitorChat.stories.tsx";
 const welcome = "../src/stories/welcome.stories.tsx";
 const guide = "../src/stories/pageforge-guide.stories.tsx";
@@ -47,7 +47,9 @@ describe("Storybook discovery", () => {
   it("limits combined package discovery to workspace source directories", () => {
     const matches = (file: string) =>
       storyGlobs("combined").some((glob) => matchesGlob(file, glob));
-    expect(matches("../../../apps/mydevportfolio/src/features/home/Home.stories.tsx")).toBe(true);
+    expect(
+      matches("../../../apps/mydevportfolio/src/features/home/components/Home.stories.tsx"),
+    ).toBe(true);
     expect(matches("../../../packages/example/src/a/b/Widget.stories.tsx")).toBe(true);
     expect(matches("../../../public-packages/ui/node_modules/example/src/Widget.stories.tsx")).toBe(
       false,

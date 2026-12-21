@@ -16,7 +16,7 @@ import {
 } from "./actions";
 
 vi.mock("../../../lib/auth", () => ({ actionOriginAllowed: vi.fn(), requireWorkspace: vi.fn() }));
-vi.mock("../../../lib/env", () => ({
+vi.mock("../../../env", () => ({
   env: { STUDIO_PUBLICATION_SCHEDULER_ENABLED: false },
   portfolioAccessConfiguration: vi.fn(),
 }));

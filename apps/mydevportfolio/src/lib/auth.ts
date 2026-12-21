@@ -4,11 +4,11 @@ import { cache } from "react";
 import { ProfileAccessError, requireUserProfileWorkspace } from "@internal/lib/services/profile";
 import { supabaseConfigured } from "@mydevstudio/services/auth/config";
 
-import { env } from "./env";
-import { authorHost } from "./origins";
+import { env } from "../env";
+import { authorHost } from "../utils/origins";
 import { sessionClient } from "./session";
 
-export { sameOrigin } from "./origins";
+export { sameOrigin } from "../utils/origins";
 
 export async function actionOriginAllowed() {
   const request = await headers();

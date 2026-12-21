@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   })),
 }));
 
-vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
+vi.mock("@/features/auth/services/get-auth", () => ({ requireWorkspace: mocks.workspace }));
 vi.mock("@internal/lib/services/managed-portfolios", () => ({
   managedPortfolioWorkspace: mocks.managedPortfolioWorkspace,
   requirePortfolioAdmin: mocks.requirePortfolioAdmin,

@@ -1,6 +1,6 @@
 "use server";
 
-import { cvImportStatus, extractCvImport } from "@/features/cv/cv-import";
+import { cvImportStatus, extractCvImport } from "@/features/cv/services/cv-import";
 import {
   googleProfileSetup,
   importGoogleProfile,

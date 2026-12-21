@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { ProfileAccessError } from "@internal/lib/services/profile";
 
 import { readWorkspaceSnapshot } from "../../lib/auth";
-import { ownerPath, withLayout } from "../../lib/origins";
+import { ownerPath, withLayout } from "../../utils/origins";
 
 export default async function StartPage({
   searchParams,

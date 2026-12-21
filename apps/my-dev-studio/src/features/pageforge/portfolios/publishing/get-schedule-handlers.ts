@@ -2,7 +2,7 @@ import { managedPortfolioWorkspace } from "@internal/lib/services/managed-portfo
 import { createPublicationSchedule } from "@internal/lib/services/publication-schedule";
 
 import { env } from "@/env";
-import { requireWorkspace } from "@/features/auth/get-auth";
+import { requireWorkspace } from "@/features/auth/services/get-auth";
 
 export const { runSchedule } = createPublicationSchedule({
   schedulerConfigured: () =>

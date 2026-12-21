@@ -14,7 +14,7 @@ Use one Supabase project per environment. Studio owns [migrations](../../apps/my
 | Private PDF | MyDevPortfolio at `/api/cv` or the original Studio editor | Recheck the account and requested profile against the saved draft. Keep responses private and uncached. Handle saved variants within their owner's scope. |
 | Publish, schedule or withdraw | Editor on the signed-in host | [Shared publication](../dev-studio/publication.md) checks permission and revision. Explicit publication replaces the website and CV snapshots atomically with separate field selections. Scheduling needs the existing Studio worker. Withdrawal removes public access and keeps the draft. |
 
-Use `MYDEVPORTFOLIO_ORIGIN` for authoring and `MYDEVSTUDIO_ORIGIN` for [public and fallback links](../../apps/mydevportfolio/src/lib/origins.ts). Use HTTPS outside loopback and separate hostnames for isolated previews. Each app handles its own session. Cookie names differ because cookies ignore port numbers. The destination must authenticate the owner again. Never include a session, draft, user ID, management grant or arbitrary return URL in an app link.
+Use `MYDEVPORTFOLIO_ORIGIN` for authoring and `MYDEVSTUDIO_ORIGIN` for [public and fallback links](../../apps/mydevportfolio/src/utils/origins.ts). Use HTTPS outside loopback and separate hostnames for isolated previews. Each app handles its own session. Cookie names differ because cookies ignore port numbers. The destination must authenticate the owner again. Never include a session, draft, user ID, management grant or arbitrary return URL in an app link.
 
 ## Studio route baseline
 

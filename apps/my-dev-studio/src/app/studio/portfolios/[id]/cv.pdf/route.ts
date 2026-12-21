@@ -1,6 +1,6 @@
 import { managedPortfolioWorkspace } from "@internal/lib/services/managed-portfolios";
 
-import { cvResponse } from "@/features/cv/get-response";
+import { cvResponse } from "@/features/cv/services/get-response";
 import { managedFailure } from "@/features/pageforge/portfolios/managed-portfolios/get-api";
 
 export const runtime = "nodejs";

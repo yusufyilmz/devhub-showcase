@@ -1,7 +1,7 @@
 import { allowPricing } from "@internal/lib/services/rate-limits";
 import { publicPricing } from "@mydevstudio/services/billing/stripe";
 
-import { stripeLimits, stripeSettings } from "@/features/billing/settings";
+import { stripeLimits, stripeSettings } from "@/features/billing/services/settings";
 import { clientAddress } from "@/lib/client-address";
 
 // This host has one configured public plan. Share a refresh across concurrent cache misses.

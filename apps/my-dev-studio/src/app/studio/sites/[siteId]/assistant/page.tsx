@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 
 import { pageForgeIdSchema } from "@internal/types";
 
-import { premiumAiConfigured } from "@/features/billing/server";
+import { premiumAiConfigured } from "@/features/billing/services/server";
 import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { SiteAssistant } from "@/features/pageforge/assistant/SiteAssistant";
 import { siteAssistantPath } from "@/features/pageforge/routes";

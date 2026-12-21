@@ -3,7 +3,7 @@ import { z } from "zod";
 import { PortfolioChatModel } from "@internal/assistant";
 
 import { requireMainPortfolioChat } from "@/features/assistant/visitor-chat/get-stream-access";
-import { sameOrigin } from "@/features/auth/get-auth";
+import { sameOrigin } from "@/features/auth/services/get-auth";
 
 export const maxDuration = 60;
 const inputSchema = z.object({

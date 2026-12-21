@@ -12,7 +12,7 @@ import {
 } from "@internal/config/i18n";
 import { LanguageSelector } from "@mydevstudio/ui/language-selector";
 
-import type { LocaleSaveState } from "@/features/account/locale/save-account-locale";
+import type { LocaleSaveState } from "@/features/account/services/save-account-locale";
 
 type PageLanguageProps = {
   compact?: boolean;

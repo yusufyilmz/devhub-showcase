@@ -5,7 +5,7 @@ import { createClient as createServerClient } from "@mydevstudio/services/auth/s
 import { StudioPageHeading } from "@mydevstudio/ui/studio";
 
 import { env } from "@/env";
-import { BillingSettings } from "@/features/billing/billing-settings";
+import { BillingSettings } from "@/features/billing/components/billing-settings";
 
 import { assignBillingProfileAction, readBillingSummaryAction } from "./account-actions";
 import { readBillingProfileAction } from "./actions";

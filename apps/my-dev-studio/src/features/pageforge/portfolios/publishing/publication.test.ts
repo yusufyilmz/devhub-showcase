@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
   workspace: vi.fn(),
 }));
-vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.workspace }));
+vi.mock("@/features/auth/services/get-auth", () => ({ requireWorkspace: mocks.workspace }));
 vi.mock("@internal/lib/services/managed-portfolios", () => ({
   managedPortfolioWorkspace: mocks.managed,
 }));
@@ -26,7 +26,7 @@ vi.mock("@/features/pageforge/portfolios/public/get-access-session", () => ({
   portfolioAccessConfiguration: () => ({ secret: "test", url: "https://example.test" }),
 }));
 
-import { mockProfileWorkspace } from "@/features/auth/workspace-fixture";
+import { mockProfileWorkspace } from "@/features/auth/services/workspace-fixture";
 
 import { changePublication } from "./publication";
 

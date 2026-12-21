@@ -4,9 +4,9 @@ import { loadCvLibrary, saveCvLibrary } from "@internal/lib/services/cv-library"
 import { loadSectionLibrary, saveSectionLibrary } from "@internal/lib/services/section-library";
 import type { ReviewState } from "@internal/types";
 
-import { prepareInterview } from "@/features/assistant/interview-prep";
-import { assistantStatus, proposeStudioEdit } from "@/features/assistant/studio-assistant";
-import { cvImportStatus, extractCvImport } from "@/features/cv/cv-import";
+import { prepareInterview } from "@/features/assistant/services/interview-prep";
+import { assistantStatus, proposeStudioEdit } from "@/features/assistant/services/studio-assistant";
+import { cvImportStatus, extractCvImport } from "@/features/cv/services/cv-import";
 import {
   googleProfileSetup,
   importGoogleProfile,
@@ -24,7 +24,7 @@ import {
   changePublicationSchedule,
   loadPublicationSchedule,
 } from "@/features/pageforge/portfolios/publishing/publication-schedule";
-import { decidePortfolioReview } from "@/features/reviews/get-service";
+import { decidePortfolioReview } from "@/features/reviews/services/get-service";
 
 export async function submitPortfolioReviewAction(
   id: string,

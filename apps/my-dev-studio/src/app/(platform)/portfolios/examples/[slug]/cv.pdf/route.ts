@@ -1,4 +1,4 @@
-import { cvResponse } from "@/features/cv/get-response";
+import { cvResponse } from "@/features/cv/services/get-response";
 import { getPortfolioExample } from "@/features/platform/examples/data";
 
 export const runtime = "nodejs";

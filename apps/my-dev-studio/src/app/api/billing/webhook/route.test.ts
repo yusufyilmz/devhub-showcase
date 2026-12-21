@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createStripe } from "@mydevstudio/services/billing/stripe";
 
-import { stripeSettings } from "@/features/billing/settings";
+import { stripeSettings } from "@/features/billing/services/settings";
 
 const mocks = vi.hoisted(() => ({ gateway: vi.fn(), sync: vi.fn() }));
 vi.mock("@mydevstudio/services/billing/stripe", async (importOriginal) => {

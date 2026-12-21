@@ -5,7 +5,7 @@ import {
   requirePageForgeBuilder,
 } from "@/features/pageforge/access/builder-access";
 import { getHomeAction } from "@/features/platform/home/get-home-links";
-import { StudioHome } from "@/features/studio/StudioHome";
+import { StudioHome } from "@/features/studio/components/StudioHome";
 import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 export default async function AdminPage() {

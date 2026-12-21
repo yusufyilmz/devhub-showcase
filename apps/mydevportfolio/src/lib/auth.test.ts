@@ -11,7 +11,7 @@ import { readWorkspaceSnapshot } from "./auth";
 import { sessionClient } from "./session";
 
 vi.mock("./session", () => ({ sessionClient: vi.fn() }));
-vi.mock("./env", () => ({
+vi.mock("../env", () => ({
   env: {
     MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",

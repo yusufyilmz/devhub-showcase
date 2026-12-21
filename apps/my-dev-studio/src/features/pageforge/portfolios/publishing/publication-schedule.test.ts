@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
   workspace: vi.fn(),
 }));
-vi.mock("@/features/auth/get-auth", () => ({
+vi.mock("@/features/auth/services/get-auth", () => ({
   requireWorkspace: mocks.workspace,
   sameOrigin: () => true,
 }));
@@ -16,7 +16,7 @@ vi.mock("@internal/lib/services/managed-portfolios", () => ({
 }));
 vi.mock("@/env", () => ({ env: process.env }));
 
-import { mockProfileWorkspace } from "@/features/auth/workspace-fixture";
+import { mockProfileWorkspace } from "@/features/auth/services/workspace-fixture";
 
 import { changePublicationSchedule, loadPublicationSchedule } from "./publication-schedule";
 

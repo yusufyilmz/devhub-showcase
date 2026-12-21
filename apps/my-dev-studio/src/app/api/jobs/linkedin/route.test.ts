@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
   rpc: vi.fn(async () => ({ error: null })),
   secret: "fictional-relay-secret-at-least-32-characters",
 }));
-vi.mock("@/features/jobs/get-config", () => ({
+vi.mock("@/features/jobs/services/get-config", () => ({
   jobAlertConfig: () => ({ domain: "jobs.example.test", secret: mocks.secret }),
   jobStorageSettings: () => ({ serviceRoleKey: "test-placeholder", url: "https://example.test" }),
 }));

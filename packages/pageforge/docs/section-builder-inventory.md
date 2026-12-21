@@ -139,7 +139,7 @@ The PR supplied same-name candidates for all eight paths. [StepList](../../../pu
 
 ## Private controls
 
-[Task and reminder controls](../../../public-packages/ui/src/sections/planning/index.ts) and [fitness views](../../../public-packages/ui/src/sections/fitness/index.ts) are available through `@mydevstudio/ui/sections/planning` and `@mydevstudio/ui/sections/fitness`. Their stories supply fictional data and callbacks. The [calendar](../../../apps/my-dev-studio/src/features/calendar/CalendarWorkspace.tsx) and [fitness agenda](../../../apps/my-dev-studio/src/features/fitness/FitnessWorkspace.tsx) connect these controls to signed-in accounts. The server verifies ownership and checks revisions on save. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
+[Task and reminder controls](../../../public-packages/ui/src/sections/planning/index.ts) and [fitness views](../../../public-packages/ui/src/sections/fitness/index.ts) are available through `@mydevstudio/ui/sections/planning` and `@mydevstudio/ui/sections/fitness`. Their stories supply fictional data and callbacks. The [calendar](../../../apps/my-dev-studio/src/features/calendar/components/CalendarWorkspace.tsx) and [fitness agenda](../../../apps/my-dev-studio/src/features/fitness/components/FitnessWorkspace.tsx) connect these controls to signed-in accounts. The server verifies ownership and checks revisions on save. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
 
 ## Verification boundary
 

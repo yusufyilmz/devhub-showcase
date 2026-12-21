@@ -8,10 +8,7 @@ describe("pathToMetaTitle", () => {
       "packages/pageforge/src/editor/portfolio/layout-editor/LayoutEditor.stories.tsx",
       "Studio/layout-editor/LayoutEditor",
     ],
-    [
-      "apps/my-dev-studio/src/layout/site/page-shell/page-shell.stories.tsx",
-      "UI/Layout/Page Shell",
-    ],
+    ["apps/my-dev-studio/src/components/page-shell/page-shell.stories.tsx", "UI/Layout/Page Shell"],
     [
       "packages/pageforge/src/editor/portfolio/cv-settings-editor/CvSettingsEditor.stories.tsx",
       "Studio/cv-settings-editor/CvSettingsEditor",
@@ -30,7 +27,7 @@ describe("pathToMetaTitle", () => {
 
   it.each([
     ["features/platform/home/HomePage", "App/Platform/Home/Home Page"],
-    ["features/studio/StudioHome", "App/Studio/Studio Home"],
+    ["features/studio/components/StudioHome", "App/Studio/Studio Home"],
     ["components/error/ErrorPage", "App/Error/Error Page"],
   ])("groups MyDevStudio %s under App", (file, title) => {
     expect(pathToMetaTitle(`apps/my-dev-studio/src/${file}.stories.tsx`)).toBe(title);
@@ -110,9 +107,9 @@ describe("pathToMetaTitle", () => {
   });
 
   it("preserves Storybook titles when a story moves into the app", () => {
-    expect(pathToMetaTitle("apps/my-dev-studio/src/features/billing/BillingPage.stories.tsx")).toBe(
-      "Storybook/Billing Page",
-    );
+    expect(
+      pathToMetaTitle("apps/my-dev-studio/src/features/billing/components/BillingPage.stories.tsx"),
+    ).toBe("Storybook/Billing Page");
     expect(pathToMetaTitle("apps/storybook-app/src/stories/themes.stories.tsx")).toBe(
       "Storybook/Themes",
     );

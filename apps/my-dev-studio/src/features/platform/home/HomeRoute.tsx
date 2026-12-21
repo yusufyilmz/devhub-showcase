@@ -3,12 +3,13 @@ import { StudioCompanion } from "@internal/assistant/companion/ui";
 import { getMessages, type Locale } from "@internal/config/i18n";
 import type { PageAction } from "@internal/types";
 
-import { saveAccountLocaleAction } from "@/features/account/locale/save-account-locale";
+import { saveAccountLocaleAction } from "@/features/account/services/save-account-locale";
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import { newSitePath } from "@/features/pageforge/routes";
 import { getHomeAction } from "@/features/platform/home/get-home-links";
 import { HomePage } from "@/features/platform/home/HomePage";
-import { getAccountMenu } from "@/layout/account-menu/GetAccountMenu";
+
+import { getAccountMenu } from "../../../components/account-menu";
 
 /** The English homepage at `/` and the Turkish homepage at `/tr` share this route body. */
 export async function renderHome(locale: Locale, preview = false) {

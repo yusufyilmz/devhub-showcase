@@ -6,7 +6,7 @@ import { Button } from "@mydevstudio/ui/button";
 import { StudioPageHeading } from "@mydevstudio/ui/studio";
 import { Toast } from "@mydevstudio/ui/toast";
 
-import { trelloConfig } from "@/features/boards/get-config";
+import { trelloConfig } from "@/features/boards/services/get-config";
 
 import { createTrelloBoard } from "./actions";
 

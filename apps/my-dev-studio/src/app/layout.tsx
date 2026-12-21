@@ -9,11 +9,11 @@ import { StudioCompanion } from "@internal/assistant/companion/ui";
 import { urls } from "@internal/config";
 import { LocaleProvider } from "@internal/config/i18n/react";
 
-import { AccountPreferences } from "@/features/account/AccountPreferences";
-import { readAccountPreferences } from "@/features/account/preferences/account-preferences-data";
-import { readAccountTheme } from "@/features/account/preferences/account-theme";
-import { readWorkspaceSnapshot } from "@/features/auth/get-auth";
-import { getPublishedProfile } from "@/features/cv/get-published-profile";
+import { AccountPreferences } from "@/features/account/components/AccountPreferences";
+import { readAccountPreferences } from "@/features/account/services/account-preferences-data";
+import { readAccountTheme } from "@/features/account/utils/account-theme";
+import { readWorkspaceSnapshot } from "@/features/auth/services/get-auth";
+import { getPublishedProfile } from "@/features/cv/services/get-published-profile";
 import {
   getPublicProfile,
   getUsernameProfile,
@@ -23,25 +23,26 @@ import {
   customDomainsEnabled,
   isHostedPageForgeHost,
 } from "@/features/pageforge/publishing/domain-routing";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
-import { SitePageShell } from "@/layout/site/SitePageShell";
-import { getPagePresentation } from "@/lib/site/get-presentation";
+import { getPagePresentation } from "@/features/site/services/get-presentation";
 import {
   getProfileStructuredData,
   isPlatformPage,
   isPlatformPath,
   isStudioPath,
   platformMetadata,
-} from "@/lib/site/get-site";
+} from "@/features/site/services/get-site";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+
+import { SitePageShell } from "../components/site";
 
 const geistSans = localFont({
-  src: "../styles/fonts/GeistVF.woff",
+  src: "../fonts/GeistVF.woff",
   variable: "--font-geist-sans",
   weight: "100 900",
 });
 
 const geistMono = localFont({
-  src: "../styles/fonts/GeistMonoVF.woff",
+  src: "../fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
 });

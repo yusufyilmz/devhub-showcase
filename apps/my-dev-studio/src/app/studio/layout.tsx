@@ -6,19 +6,20 @@ import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
 import { pageForgeIdSchema } from "@internal/types";
 import { StudioLayout } from "@mydevstudio/ui/studio-layout";
 
-import { InterfaceLanguageForm } from "@/features/account/InterfaceLanguageForm";
+import { InterfaceLanguageForm } from "@/features/account/components/InterfaceLanguageForm";
 import {
   saveAccountLocaleAction,
   saveStudioLocaleAction,
-} from "@/features/account/locale/save-account-locale";
-import { StudioRouteCompanion } from "@/features/assistant/StudioRouteCompanion";
+} from "@/features/account/services/save-account-locale";
+import { StudioRouteCompanion } from "@/features/assistant/components/StudioRouteCompanion";
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import { sitePath, sitesPath } from "@/features/pageforge/routes";
 import { getHomeAction } from "@/features/platform/home/get-home-links";
 import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 import { studioLayoutLabels } from "@/i18n/layout-labels";
 import { PageLanguage } from "@/i18n/PageLanguage";
-import { getAccountMenu } from "@/layout/account-menu/GetAccountMenu";
+
+import { getAccountMenu } from "../../components/account-menu";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },

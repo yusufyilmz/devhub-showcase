@@ -9,7 +9,7 @@ import { Button } from "@mydevstudio/ui/button";
 import { Skeleton } from "@mydevstudio/ui/skeleton";
 import { Toast } from "@mydevstudio/ui/toast";
 
-import { trelloConfig } from "@/features/boards/get-config";
+import { trelloConfig } from "@/features/boards/services/get-config";
 import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 export const metadata = { title: "Trello boards" };

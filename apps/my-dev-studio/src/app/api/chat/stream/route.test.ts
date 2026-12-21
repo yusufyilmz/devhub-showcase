@@ -5,7 +5,7 @@ const { sameOrigin, access, answer } = vi.hoisted(() => ({
   answer: vi.fn(),
   sameOrigin: vi.fn(),
 }));
-vi.mock("@/features/auth/get-auth", () => ({ sameOrigin }));
+vi.mock("@/features/auth/services/get-auth", () => ({ sameOrigin }));
 vi.mock("@/features/assistant/visitor-chat/get-stream-access", () => ({
   requireMainPortfolioChat: access,
 }));

@@ -2,9 +2,9 @@ import { calendarRangeSchema } from "@internal/lib/services/calendar";
 import { openStudioCalendar, taskMutation } from "@internal/lib/services/studio-calendar";
 import { sameOrigin } from "@mydevstudio/services/auth";
 
-import type { CalendarData } from "@/features/calendar/contracts";
-import { calendarJson } from "@/features/calendar/get-access";
-import { googleFeed } from "@/features/calendar/google/get-google";
+import { calendarJson } from "@/features/calendar/services/get-access";
+import { googleFeed } from "@/features/calendar/services/get-google";
+import type { CalendarData } from "@/features/calendar/types/contracts";
 
 const taskSetupMessage =
   "Studio task storage isn’t set up yet. Ask your administrator to apply the calendar migration.";

@@ -8,11 +8,11 @@ const app = "apps/my-dev-studio/src";
 const planning = "public-packages/ui/src/planning";
 const services = "packages/lib/src/services";
 const assistant = "packages/assistant/src/studio/ui";
-const calendar = `${app}/features/calendar/CalendarWorkspace.tsx`;
+const calendar = `${app}/features/calendar/components/CalendarWorkspace.tsx`;
 const calendarRoute = `${app}/app/studio/calendar/page.tsx`;
 const calendarFlow = "apps/my-dev-studio/uitests/e2e/calendar/my-calendar.spec.ts";
 const calendarView = `${planning}/event-calendar/EventCalendar`;
-const taskForm = `${app}/features/calendar/TaskForm.tsx`;
+const taskForm = `${app}/features/calendar/components/TaskForm.tsx`;
 const checkboxTest = "public-packages/ui/src/forms/checkbox/Checkbox.test.tsx";
 const fitnessTest = `${services}/fitness/index.test.ts`;
 
@@ -79,7 +79,7 @@ const connection = {
   consumer: calendarRoute,
   coverage: "Studio UI",
   relatedTests: [
-    `${app}/features/calendar/google/get-google-session.test.ts`,
+    `${app}/features/calendar/services/get-google-session.test.ts`,
     `${app}/app/studio/calendar/google/callback/route.test.ts`,
   ],
   source: calendar,
@@ -213,7 +213,7 @@ register(
 
 const bell = "public-packages/ui/src/socials/notifications/Notifications";
 const notification = {
-  consumer: `${app}/features/fitness/FitnessWorkspace.tsx`,
+  consumer: `${app}/features/fitness/components/FitnessWorkspace.tsx`,
   coverage: "Studio UI",
   source: `${bell}.tsx`,
   stories: [`${bell}.stories.tsx`],

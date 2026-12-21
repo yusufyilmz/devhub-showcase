@@ -10,7 +10,7 @@ vi.mock("@mydevstudio/services/auth/server", () => ({
     auth: { signInWithPassword: mocks.signIn, signOut: mocks.signOut },
   }),
 }));
-vi.mock("@/features/auth/get-auth", () => ({ requireWorkspace: mocks.requireWorkspace }));
+vi.mock("@/features/auth/services/get-auth", () => ({ requireWorkspace: mocks.requireWorkspace }));
 
 import { POST } from "./route";
 

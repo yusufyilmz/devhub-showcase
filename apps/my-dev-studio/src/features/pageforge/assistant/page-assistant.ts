@@ -22,9 +22,9 @@ import {
 } from "@internal/types/page";
 
 import { env } from "@/env";
-import { runStudioOperation } from "@/features/assistant/studio-operation";
-import { requireWorkspace } from "@/features/auth/get-auth";
-import { premiumAiConfigured } from "@/features/billing/server";
+import { runStudioOperation } from "@/features/assistant/services/studio-operation";
+import { requireWorkspace } from "@/features/auth/services/get-auth";
+import { premiumAiConfigured } from "@/features/billing/services/server";
 
 import { requirePageForgeBuilder } from "../access/builder-access";
 import { openAssistantTicket, sealAssistantTicket } from "./assistant-ticket";

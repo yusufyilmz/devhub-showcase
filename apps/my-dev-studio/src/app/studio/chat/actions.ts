@@ -1,11 +1,11 @@
 "use server";
 
-import { answerFreeChat } from "@/features/assistant/companion-chat";
-import { companionEdit } from "@/features/assistant/companion-edit";
-import { prepareInterview } from "@/features/assistant/interview-prep";
-import { assistantStatus, proposeStudioEdit } from "@/features/assistant/studio-assistant";
-import { requireWorkspace } from "@/features/auth/get-auth";
-import { readAccountBillingSummary } from "@/features/billing/server";
+import { answerFreeChat } from "@/features/assistant/services/companion-chat";
+import { companionEdit } from "@/features/assistant/services/companion-edit";
+import { prepareInterview } from "@/features/assistant/services/interview-prep";
+import { assistantStatus, proposeStudioEdit } from "@/features/assistant/services/studio-assistant";
+import { requireWorkspace } from "@/features/auth/services/get-auth";
+import { readAccountBillingSummary } from "@/features/billing/services/server";
 import { saveProfile } from "@/features/pageforge/portfolios/profile-save";
 
 export async function chatAssistantStatusAction() {

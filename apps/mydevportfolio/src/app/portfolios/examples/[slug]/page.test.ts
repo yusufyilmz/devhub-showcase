@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import TemplateExample from "./page";
 
-vi.mock("../../../../lib/env", () => ({
+vi.mock("../../../../env", () => ({
   env: { MYDEVSTUDIO_ORIGIN: "https://studio.example.test" },
 }));
 

@@ -4,7 +4,7 @@ import { TrelloBoardWorkspace } from "@internal/trello/pages";
 import { Button } from "@mydevstudio/ui/button";
 import { Toast } from "@mydevstudio/ui/toast";
 
-import { openBoard } from "@/features/boards/get-board-access";
+import { openBoard } from "@/features/boards/services/get-board-access";
 
 import { readComments, updateBoard } from "./actions";
 

@@ -2,8 +2,8 @@ import { redirect } from "next/navigation";
 
 import { getMessages } from "@internal/config/i18n";
 
-import { InterfaceLanguageForm } from "@/features/account/InterfaceLanguageForm";
-import { saveStudioLocaleAction } from "@/features/account/locale/save-account-locale";
+import { InterfaceLanguageForm } from "@/features/account/components/InterfaceLanguageForm";
+import { saveStudioLocaleAction } from "@/features/account/services/save-account-locale";
 import { getHomeAction } from "@/features/platform/home/get-home-links";
 import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 

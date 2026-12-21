@@ -2,8 +2,8 @@ import { ZodError } from "zod";
 
 import { ProfileAccessError } from "@internal/lib/services/profile";
 
-import { requireWorkspace } from "@/features/auth/get-auth";
-import { JobsError, jobCv } from "@/features/jobs/workspace/get-workspace";
+import { requireWorkspace } from "@/features/auth/services/get-auth";
+import { JobsError, jobCv } from "@/features/jobs/services/get-workspace";
 
 export async function GET(request: Request) {
   try {

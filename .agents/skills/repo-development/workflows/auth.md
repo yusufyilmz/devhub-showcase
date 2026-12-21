@@ -1,6 +1,6 @@
 # Authentication and consent
 
-Start in `public-packages/services/src/auth`. For app wiring inspect `apps/my-dev-studio/src/features/auth/get-auth-handlers.ts`.
+Start in `public-packages/services/src/auth`. For app wiring inspect `apps/my-dev-studio/src/features/auth/services/get-auth-handlers.ts`.
 
 1. Keep browser, server and middleware clients separate. Pass host-validated public Supabase settings to `createClient` and `updateSession`. The host supplies the Google origin and local test settings. Middleware refreshes sessions. Use `requireConfirmedUser` to verify `auth.getUser()` and `email_confirmed_at`. Only then run the app’s `requireWorkspace` hook. Clear the local session on verification or provisioning failure. Preserve request-scoped caching.
 2. In `create-auth-handler.ts`, reject missing or mismatched origins on mutations. Use configured local return paths. Reject protocol-relative URLs and backslashes. Never trust a query value or forwarded host for redirects. Keep service-role credentials out of this flow.

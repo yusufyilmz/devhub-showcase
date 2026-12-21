@@ -45,7 +45,6 @@
     "@internal/runtime": "workspace:*",
     "@internal/types": "workspace:*",
     "@mydevstudio/ui": "workspace:*",
-    "cn": "catalog:",
     "lucide-react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",

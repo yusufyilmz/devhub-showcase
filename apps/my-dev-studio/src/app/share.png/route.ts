@@ -1,6 +1,6 @@
 import { createShareImage } from "@mydevstudio/ui/seo";
 
-import { platformSeo } from "@/lib/site/get-site";
+import { platformSeo } from "@/features/site/services/get-site";
 
 export function GET() {
   return createShareImage({

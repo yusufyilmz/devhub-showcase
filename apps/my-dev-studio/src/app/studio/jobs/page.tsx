@@ -5,10 +5,10 @@ import { applicationStatuses } from "@internal/lib/services/jobs";
 import { ProfileAccessError } from "@internal/lib/services/profile";
 import { Card, CardBody, CardHeader, CardTitle } from "@mydevstudio/ui/card";
 
-import { requireWorkspace } from "@/features/auth/get-auth";
-import { chatgptImportEnabled } from "@/features/jobs/get-config";
-import { JobsClient } from "@/features/jobs/JobsClient";
-import { loadJobs } from "@/features/jobs/workspace/get-workspace";
+import { requireWorkspace } from "@/features/auth/services/get-auth";
+import { JobsClient } from "@/features/jobs/components/JobsClient";
+import { chatgptImportEnabled } from "@/features/jobs/services/get-config";
+import { loadJobs } from "@/features/jobs/services/get-workspace";
 
 import { changeJobAction, importJobResearchAction, loadJobsAction } from "./actions";
 

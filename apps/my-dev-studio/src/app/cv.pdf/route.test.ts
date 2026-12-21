@@ -10,7 +10,7 @@ const template = readFileSync(
   "utf8",
 );
 const published = vi.hoisted(() => vi.fn());
-vi.mock("@/features/cv/get-published-profile", () => ({
+vi.mock("@/features/cv/services/get-published-profile", () => ({
   getPublishedProfile: published,
 }));
 
