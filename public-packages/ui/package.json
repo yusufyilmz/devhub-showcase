@@ -342,6 +342,7 @@
   },
   "devDependencies": {
     "@babel/parser": "catalog:",
+    "@mydevstudio/devtools": "workspace:*",
     "@playwright/test": "catalog:",
     "@storybook/react-vite": "catalog:",
     "@tailwindcss/node": "catalog:",

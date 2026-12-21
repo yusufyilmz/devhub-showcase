@@ -1,3 +1,3 @@
-import { defineNodeConfig } from "@mydevstudio/devtools/vitest/node";
+import { defineNextConfig } from "@mydevstudio/devtools/vitest/next.config";
 
-export default defineNodeConfig({ pool: "vmForks" });
+export default defineNextConfig();

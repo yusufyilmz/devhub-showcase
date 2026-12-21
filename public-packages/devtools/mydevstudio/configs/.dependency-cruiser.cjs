@@ -34,7 +34,8 @@ module.exports = {
     },
     {
       comment: "Shared UI accepts routes and translated labels from its host.",
-      from: { path: "^public-packages/ui/" },
+      // The test config may use the shared devtools Vitest configs.
+      from: { path: "^public-packages/ui/", pathNot: "^public-packages/ui/vitest\\.config\\.mts$" },
       name: "no-ui-workspace-imports",
       severity: "error",
       to: {

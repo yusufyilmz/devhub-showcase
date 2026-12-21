@@ -4,7 +4,7 @@
 
 Find a reusable React component, load its styles or check how it works across themes.
 
-`@mydevstudio/ui` has no workspace dependencies. Your app supplies routes, translations, session state and storage.
+`@mydevstudio/ui` has no runtime workspace dependencies; its tests use the shared devtools Vitest config. Your app supplies routes, translations, session state and storage.
 
 | Task | Start here |
 | --- | --- |

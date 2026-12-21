@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 
-import { baseConfig } from "./public-packages/devtools/vitest/base.ts";
+import { oxc } from "./public-packages/devtools/vitest/shared.ts";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -15,10 +15,10 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
  * directly; the root `vitest.config.mts` adds it as a project only for Storybook's own test runner.
  */
 export default defineConfig({
-  // Not merged with the unit-test base: it empties every CSS file, which would leave stories
+  // Not built on the unit-test configs: they empty every CSS file, which would leave stories
   // unstyled. Storybook's own config supplies aliases and plugins.
   // Studio leaves JSX for Next.js to compile. Browser tests need the same transform as unit tests.
-  oxc: baseConfig.oxc,
+  oxc,
 
   plugins: [
     storybookTest({
