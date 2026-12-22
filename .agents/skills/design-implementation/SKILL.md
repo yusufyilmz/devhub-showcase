@@ -31,6 +31,7 @@ Commits, pushes and tracker updates follow [repository rules](../../../AGENTS.md
 
 ## Always
 
+- Check the foundations first: the theme and mode on the Figma frame, and the font families in use. Compare them with what the running app sets and loads. A wrong theme or a missing font changes every screen.
 - Fill the [property sheet](../design-review/references/property-sheet.md). Missing shadows, borders and effects come from building from a picture.
 - Reuse before building. Look up components with `component-docs` and follow [repo-ui](../repo-ui/SKILL.md).
 - Never hard code a value to hide a missing token. Report it.
