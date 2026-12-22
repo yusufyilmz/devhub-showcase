@@ -1,10 +1,12 @@
 import "./home.css";
 
 import { getMessages, type Locale } from "@internal/config/i18n";
+import { Eyebrow } from "@mystudio/ui/eyebrow";
 import { Section } from "@mystudio/ui/section";
 
 import type { SiteKind } from "./ExampleSite";
 import { HomeWebsitesCarousel } from "./HomeWebsitesCarousel";
+import { homeEyebrowClass } from "./styles";
 
 export type HomeWebsitesSectionOptions = {
   /** Sample destination per site kind. A kind without one renders without a link. */
@@ -22,7 +24,7 @@ export function HomeWebsitesSection({ hrefs, locale = "en" }: HomeWebsitesSectio
     >
       <div className="home-section-intro mb-lg grid items-end gap-md md:grid-cols-[3fr_2fr]">
         <div>
-          <p className="home-eyebrow">{websites.eyebrow}</p>
+          <Eyebrow className={homeEyebrowClass}>{websites.eyebrow}</Eyebrow>
           <h2 id="examples-title">
             {websites.title}
             <br />

@@ -2,10 +2,12 @@ import "./home.css";
 
 import { getMessages, type Locale } from "@internal/config/i18n";
 import { Card } from "@mystudio/ui/card";
+import { Eyebrow } from "@mystudio/ui/eyebrow";
 import { Section } from "@mystudio/ui/section";
 
 import { HomeThemePicker } from "./HomeThemePicker";
 import { PortfolioPreview } from "./PortfolioPreview";
+import { homeEyebrowClass } from "./styles";
 
 /** Live theme demo: named theme styles and accents beside the detailed Portfolio/CV preview. */
 export function HomeThemeSection({ locale = "en" }: { locale?: Locale }) {
@@ -18,7 +20,7 @@ export function HomeThemeSection({ locale = "en" }: { locale?: Locale }) {
     >
       <div className="home-section-intro mb-lg grid items-end gap-md md:grid-cols-[3fr_2fr]">
         <div>
-          <p className="home-eyebrow">{themes.eyebrow}</p>
+          <Eyebrow className={homeEyebrowClass}>{themes.eyebrow}</Eyebrow>
           <h2 id="themes-title">
             {themes.title} <span>{themes.accent}</span>
           </h2>

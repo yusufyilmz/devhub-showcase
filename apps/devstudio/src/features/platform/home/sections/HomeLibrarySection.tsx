@@ -6,7 +6,10 @@ import { format, getMessages, type Locale } from "@internal/config/i18n";
 import type { PageAction } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 import { Card } from "@mystudio/ui/card";
+import { Eyebrow } from "@mystudio/ui/eyebrow";
 import { Section } from "@mystudio/ui/section";
+
+import { homeEyebrowClass, homePrimaryButtonClass } from "./styles";
 
 type HomeLibrarySectionProps = {
   action: PageAction;
@@ -34,7 +37,7 @@ export function HomeLibrarySection({
     >
       <div className="home-library-header">
         <div className="home-section-intro">
-          <p className="home-eyebrow">{homeLibrarySection.eyebrow}</p>
+          <Eyebrow className={homeEyebrowClass}>{homeLibrarySection.eyebrow}</Eyebrow>
           <h2 id="library-title">
             {homeLibrarySection.title1}
             <br />
@@ -58,7 +61,7 @@ export function HomeLibrarySection({
           <span className="home-feature-index">{cvImport.eyebrow}</span>
           <h3>{cvImport.title}</h3>
           <p>{cvImport.description}</p>
-          <Button className="home-button home-button-primary" href={action.href}>
+          <Button className={`${homePrimaryButtonClass} mt-[20px]`} href={action.href}>
             {buttons.startCv} <span aria-hidden="true">↗</span>
           </Button>
           <p className="home-sample-note">{cvImport.note}</p>

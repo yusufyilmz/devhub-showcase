@@ -321,14 +321,6 @@
 }
 
 /* The concentric rings scale together. Dots on the outer ring follow its rotation. */
-.home-hero.home-hero-backdrop {
-  grid-template-columns: minmax(0, 1fr);
-}
-@container (min-width: 67rem) {
-  .home-hero.home-hero-backdrop {
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
-  }
-}
 .home-hero-orbit-light {
   position: absolute;
   inset: -20%;

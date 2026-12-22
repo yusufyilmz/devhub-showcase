@@ -115,6 +115,10 @@ When the Superpowers skills are installed, use `brainstorming` for open design c
 | Create a skill or shorten its instructions | [create-skill](.agents/skills/create-skill/SKILL.md) → [compact-context](.agents/skills/compact-context/SKILL.md) |
 | Define a new subagent | [create-subagent](.agents/skills/create-subagent/SKILL.md) |
 | Prepare a session handoff | [compact-context](.agents/skills/compact-context/SKILL.md) |
+| Use to bring Figma designs into the MyStudio repository - build or update a component, section or page from a Figma link, compare code with its design, sync a published Figma… | [design-implementation](.agents/skills/design-implementation/SKILL.md) |
+| Use for work inside Figma on MyStudio or PageForge - reviewing and fixing components, sections, templates and pages, token and effect audits, polish, library organization,… | [design-review](.agents/skills/design-review/SKILL.md) |
+| Plan, review, create and update editable MyDevStudio, PageForge pages in their shared Figma library. | [mydevstudio-design-director](.agents/skills/mydevstudio-design-director/SKILL.md) |
+| Use when reviewing or refining MyDevStudio or PageForge Figma components, sections, templates or product pages. | [mydevstudio-figma-review](.agents/skills/mydevstudio-figma-review/SKILL.md) |
 
 ### Repository Agents
 
@@ -208,6 +212,8 @@ Use the [workflow index](docs/README.md#current-studio-workflows) to locate a ma
 - [Architecture](docs/architecture.md) — Use this guide for package ownership, request boundaries and data flow.
 - [Engineering conventions](docs/conventions.md) — Use this guide for placement, dependencies, imports, localization or validation.
 - [App deployments and free GitHub Actions](docs/deployments.md) — Use this guide to check how CI selects a production release and to find the workflow that owns it.
+- [UI foundation register](docs/designs/ui-foundation.md) — Migration plan · Figma foundations · Token reconciliation · Shared theme extraction
+- [UI token, effect and shadow audit](docs/designs/ui-token-effect-audit.md) — Use this plan for one component, family, composition or category at a time.
 - [MyStudio guides](docs/dev-studio/README.md) — Read this when the change is about the portfolio studio: accounts, publication, sections, CV import, premium access, billing, or the assistant.
 - [Evidence records](docs/evidence/README.md) — Open a record to see what was done on a past date.
 - [Features](docs/features.md) — Read this to see what MyStudio currently does, which capabilities need OpenAI, Redis, or Stripe, and which flows are still local or sandbox-only.

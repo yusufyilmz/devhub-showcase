@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Implementation"
+  short_description: "Build Figma designs into MyStudio with tokens and Code Connect"
+  default_prompt: "Use $design-implementation to build this Figma target in the repository, fill the property sheet and check every value in the browser."

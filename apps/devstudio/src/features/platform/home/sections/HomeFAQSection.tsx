@@ -1,8 +1,11 @@
 import "./home.css";
 
 import { getMessages, type Locale } from "@internal/config/i18n";
+import { Eyebrow } from "@mystudio/ui/eyebrow";
 import { FAQList } from "@mystudio/ui/faq-list";
 import { Section } from "@mystudio/ui/section";
+
+import { homeEyebrowClass } from "./styles";
 
 export function HomeFAQSection({ locale = "en" }: { locale?: Locale }) {
   const { homeFAQSection: copy } = getMessages(locale).home;
@@ -13,7 +16,7 @@ export function HomeFAQSection({ locale = "en" }: { locale?: Locale }) {
       id="questions"
     >
       <div className="home-section-intro">
-        <p className="home-eyebrow">{copy.eyebrow}</p>
+        <Eyebrow className={homeEyebrowClass}>{copy.eyebrow}</Eyebrow>
         <h2 id="questions-title">
           {copy.title1}
           <br />

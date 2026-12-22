@@ -34,6 +34,24 @@ export const Hero: Story = {
   ),
 };
 
+export const HeroSignedIn: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: /Create your website/ })).toHaveAttribute(
+      "href",
+      createHref,
+    );
+    await expect(canvas.getByRole("link", { name: "Open your studio" })).toBeVisible();
+  },
+  render: () => (
+    <div className="pt-[73px]">
+      <HomeHeroSection
+        action={{ href: "/studio", label: "Open your studio", signedIn: true }}
+        createHref={createHref}
+      />
+    </div>
+  ),
+};
+
 export const Websites: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: /Show example 2/ }));

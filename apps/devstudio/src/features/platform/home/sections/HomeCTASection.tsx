@@ -4,6 +4,7 @@ import { getMessages } from "@internal/config/i18n";
 import { Button } from "@mystudio/ui/button";
 import { CTABlock } from "@mystudio/ui/cta-block";
 
+import { homePrimaryButtonClass } from "./styles";
 import type { HomeActionProps } from "./types";
 
 export function HomeCTASection({ action, createHref, locale = "en" }: HomeActionProps) {
@@ -12,7 +13,7 @@ export function HomeCTASection({ action, createHref, locale = "en" }: HomeAction
     <CTABlock
       actions={
         <Button
-          className="home-button home-button-primary"
+          className={homePrimaryButtonClass}
           href={createHref ?? action.href}
           variant="primary"
         >
