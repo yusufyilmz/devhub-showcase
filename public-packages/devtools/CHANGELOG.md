@@ -1,5 +1,11 @@
 # @mystudio/devtools
 
+## 1.2.0
+
+### Minor Changes
+
+- 32a9a2f: Set `agents.workspaceGuides` to `false` in `repo-cli.json` to leave the workspace guides out of the generated `AGENTS.md`.
+
 ## 1.1.0
 
 ### Minor Changes
