@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 
 import { managedPortfolioWorkspace } from "@internal/lib/services/managed-portfolios";
 
-import { ManagedStudioWorkspace } from "@/features/pageforge/portfolios/managed-portfolios/ManagedStudioWorkspace";
+import { ManagedWorkspace } from "@/features/pageforge/portfolios/managed-portfolios/ManagedWorkspace";
 
 import {
   changeManagedPublicationAction,
@@ -37,7 +37,7 @@ export default async function ManagedEditor({ params }: { params: Promise<{ id: 
           before sharing it.
         </p>
       </div>
-      <ManagedStudioWorkspace
+      <ManagedWorkspace
         id={id}
         initial={snapshot}
         portfolioActions={{

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { PortfolioLayout } from "@internal/pageforge/portfolio/ui";
 
-import { ExamplePortfolioPreview } from "@/features/pageforge/portfolios/public/engineer/ExamplePortfolioPreview";
+import { EngineerPortfolio } from "@/features/pageforge/portfolios/public/engineer/EngineerPortfolio";
 import {
   examplePath,
   exampleViewProfile,
@@ -49,7 +49,7 @@ export default async function ExamplePage({ params }: Props) {
         <a href="/studio">Create your portfolio ↗</a>
       </aside>
       {profile.portfolioType === "engineer" ? (
-        <ExamplePortfolioPreview profile={profile} />
+        <EngineerPortfolio profile={profile} />
       ) : (
         <PortfolioLayout profile={profile} username={examplePath(item.slug).slice(1)} />
       )}

@@ -11,12 +11,12 @@ import { Banner } from "../banner";
 import { Chip } from "../chip";
 import { EmptyState } from "../empty-state";
 import { Progress } from "../progress";
-import { ProgressValueChange } from "../progress/Progress.examples";
+import { ProgressValueChange } from "../progress/Progress.fixtures";
 import { Skeleton } from "../skeleton";
 import { Spinner } from "../spinner";
 import { StatusIndicator } from "../status-indicator";
 import { Tag } from "../tag";
-import { RemovableTag } from "../tag/Tag.examples";
+import { RemovableTag } from "../tag/Tag.fixtures";
 import { Toast } from "./Toast";
 
 export function ToastLifecycleExample() {

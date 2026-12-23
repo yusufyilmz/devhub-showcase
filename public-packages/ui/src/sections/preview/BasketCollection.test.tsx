@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BasketCollection } from "./BasketCollection";
-import { basketLabels } from "./preview.examples";
+import { basketLabels } from "./preview.fixtures";
 
 const entries = [{ content: <p>Sample cup</p>, id: "cup", title: "Cup" }];
 

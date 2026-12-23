@@ -5,25 +5,25 @@ import { describe, expect, it, vi } from "vitest";
 
 import { storage } from "@internal/runtime/storage";
 
-import { PageShell } from "./PageShell";
+import { PageLayout } from "./PageLayout";
 
-describe("PageShell", () => {
+describe("PageLayout", () => {
   it("renders a dark Platform first paint only when the host sets those defaults", () => {
     const appearance = { accent: "cyan", defaultTheme: "dark" } as const;
     const platform = renderToStaticMarkup(
-      <PageShell
+      <PageLayout
         appearance={appearance}
         defaultMode="dark"
         defaultTheme="platform"
         documentLanguage="en"
       >
         <main />
-      </PageShell>,
+      </PageLayout>,
     );
     const website = renderToStaticMarkup(
-      <PageShell appearance={appearance} documentLanguage="en" portfolioTheme="studio">
+      <PageLayout appearance={appearance} documentLanguage="en" portfolioTheme="studio">
         <main />
-      </PageShell>,
+      </PageLayout>,
     );
     expect(platform).toContain('class="dark"');
     expect(platform).toContain('data-theme="platform"');
@@ -36,7 +36,7 @@ describe("PageShell", () => {
 
   it("applies the signed-in theme before hydration instead of an older browser theme", () => {
     const html = renderToStaticMarkup(
-      <PageShell
+      <PageLayout
         accountTheme={{
           activeMode: "dark",
           themePreferences: { brand: null, spacing: "spacious" },
@@ -47,7 +47,7 @@ describe("PageShell", () => {
         documentLanguage="en"
       >
         <main />
-      </PageShell>,
+      </PageLayout>,
     );
     const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
     const attributes = new Map([["data-theme", "platform"]]);
@@ -77,13 +77,13 @@ describe("PageShell", () => {
 
   it("runs the theme script first in body, followed by structured data", () => {
     const html = renderToStaticMarkup(
-      <PageShell
+      <PageLayout
         appearance={{ accent: "cyan", defaultTheme: "dark" }}
         documentLanguage="en"
         structuredData={{ name: "Ada" }}
       >
         <main />
-      </PageShell>,
+      </PageLayout>,
     );
     const body = html.slice(html.indexOf("<body"));
 

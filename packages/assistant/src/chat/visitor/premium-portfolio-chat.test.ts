@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@internal/types";
 import { runPremiumOperation } from "@mystudio/services/billing";
@@ -42,6 +42,9 @@ const input = {
 };
 
 describe("PremiumChat", () => {
+  // Workers are reused, so a stubbed value would fail env validation in a later file.
+  afterEach(() => vi.unstubAllEnvs());
+
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.enabled = true;

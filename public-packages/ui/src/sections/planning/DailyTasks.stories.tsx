@@ -5,7 +5,7 @@ import { expect, fn, mocked, waitFor } from "storybook/test";
 
 import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { type DailyTask, DailyTasks } from "./DailyTasks";
-import { planner } from "./planning.examples";
+import { planner } from "./planning.fixtures";
 
 const meta = {
   args: { ...planner, onSave: fn(), onToggle: fn() },

@@ -3,7 +3,7 @@ import { expect } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Progress } from "./Progress";
-import { ProgressValueChange } from "./Progress.examples";
+import { ProgressValueChange } from "./Progress.fixtures";
 
 const meta = {
   args: { label: "Upload progress", value: 50 },

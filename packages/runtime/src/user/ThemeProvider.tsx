@@ -9,11 +9,11 @@ import {
   isAppearanceValue,
   themeOptions,
 } from "@mystudio/ui/theme/appearance";
+import { type ResolvedTheme, ThemeContext } from "@mystudio/ui/theme/context";
 
 import { accountPreferenceSession } from "../storage/accountPreferenceSession";
-import { themePreferenceAliases } from "../storage/themePreferences";
+import { cleanThemePreferences, themePreferenceAliases } from "../storage/themePreferences";
 import { type ThemeMode, themeStorage } from "../storage/themeStorage";
-import { type ResolvedTheme, ThemeContext } from "./themeContext";
 import { useThemeStore } from "./themeStore";
 
 export type ThemeProviderOptions = {
@@ -146,6 +146,7 @@ export function ThemeProvider({
   portfolioTheme,
 }: ThemeProviderOptions) {
   const [mode, setMode] = useState<ResolvedTheme>(defaultMode === "light" ? "light" : "dark");
+  const { activeMode, themePreferences, setActiveMode } = useThemeStore();
   const defaultsRef = useRef<Record<string, string | null> | null>(null);
   useEffect(() => {
     if (!useThemeStore.persist.hasHydrated()) useThemeStore.persist.rehydrate();
@@ -190,6 +191,22 @@ export function ThemeProvider({
       window.removeEventListener("storage", syncStorage);
     };
   }, [accent, defaultIconColor, defaultTheme, defaultMode, portfolioTheme]);
-  const toggle = () => useThemeStore.getState().setActiveMode(mode === "dark" ? "light" : "dark");
-  return <ThemeContext.Provider value={{ mode, toggle }}>{children}</ThemeContext.Provider>;
+  const toggle = () => setActiveMode(mode === "dark" ? "light" : "dark");
+  return (
+    <ThemeContext.Provider
+      value={{
+        mode,
+        preferences: {
+          activeMode,
+          reset: () => useThemeStore.setState({ activeMode: "system", themePreferences: {} }),
+          setMode: setActiveMode,
+          setValues: (values) => useThemeStore.setState({ themePreferences: values }),
+          values: cleanThemePreferences(themePreferences),
+        },
+        toggle,
+      }}
+    >
+      {children}
+    </ThemeContext.Provider>
+  );
 }

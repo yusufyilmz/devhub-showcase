@@ -3,7 +3,7 @@ import { expect, waitFor } from "storybook/test";
 
 import { VideoPlayer } from "../../displays/video-player/VideoPlayer";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
-import { ReviewTimeline } from "../timeline/Timeline.examples";
+import { ReviewTimeline } from "../timeline/Timeline.fixtures";
 import type { CarouselProps } from "./Carousel";
 import {
   Carousel,

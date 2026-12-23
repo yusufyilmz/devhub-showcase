@@ -8,7 +8,6 @@ describe("pathToMetaTitle", () => {
       "packages/pageforge/src/editor/portfolio/layout-editor/LayoutEditor.stories.tsx",
       "Studio/layout-editor/LayoutEditor",
     ],
-    ["apps/devstudio/src/components/page-shell/page-shell.stories.tsx", "UI/Layout/Page Shell"],
     [
       "packages/pageforge/src/editor/portfolio/cv-settings-editor/CvSettingsEditor.stories.tsx",
       "Studio/cv-settings-editor/CvSettingsEditor",
@@ -29,6 +28,7 @@ describe("pathToMetaTitle", () => {
     ["features/platform/home/HomePage", "App/Platform/Home/Home Page"],
     ["features/studio/components/StudioHome", "App/Studio/Studio Home"],
     ["components/error/ErrorPage", "App/Error/Error Page"],
+    ["components/page-shell/page-shell", "App/Page Shell"],
   ])("groups MyStudio %s under App", (file, title) => {
     expect(pathToMetaTitle(`apps/devstudio/src/${file}.stories.tsx`)).toBe(title);
   });

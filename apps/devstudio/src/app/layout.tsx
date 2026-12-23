@@ -7,7 +7,6 @@ import { cache } from "react";
 
 import { StudioCompanion } from "@internal/assistant/companion/ui";
 import { urls } from "@internal/config";
-import { LocaleProvider } from "@internal/config/i18n/react";
 
 import { AccountPreferences } from "@/features/account/components/AccountPreferences";
 import { readAccountPreferences } from "@/features/account/services/account-preferences-data";
@@ -33,7 +32,7 @@ import {
 } from "@/features/site/services/get-site";
 import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
-import { SitePageShell } from "../components/site";
+import { PageLayout } from "../components/page-shell";
 
 const geistSans = localFont({
   src: "../fonts/GeistVF.woff",
@@ -122,7 +121,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   );
 
   return (
-    <SitePageShell
+    <PageLayout
       accountTheme={pageForge ? undefined : readAccountTheme(initialPreferences?.preferences)}
       appearance={appearance}
       bodyClassName={`${geistSans.variable} ${geistMono.variable} antialiased`}
@@ -130,14 +129,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       defaultMode={defaultMode}
       defaultTheme={defaultTheme}
       documentLanguage={pageForge?.documentLanguage ?? documentLanguage}
+      locale={interfaceLocale}
       portfolioTheme={portfolioTheme}
       structuredData={pageForge ? undefined : structuredData}
     >
-      <LocaleProvider locale={interfaceLocale}>
-        {!pageForge && <AccountPreferences initial={initialPreferences} />}
-        {children}
-        {showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
-      </LocaleProvider>
-    </SitePageShell>
+      {!pageForge && <AccountPreferences initial={initialPreferences} />}
+      {children}
+      {showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
+    </PageLayout>
   );
 }

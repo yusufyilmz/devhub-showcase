@@ -2,7 +2,7 @@
 import { cleanup, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { useEmbeddedDocumentTheme } from "./use-embedded-document-theme";
+import { useEmbeddedDocumentTheme } from "./use-embedded-theme";
 
 const appearance = { accent: "violet", defaultTheme: "light" } as const;
 

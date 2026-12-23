@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { SectionAccordion } from "./SectionAccordion";
-import { research } from "./SectionViews.examples";
+import { research } from "./SectionViews.fixtures";
 
 describe("SectionAccordion", () => {
   afterEach(cleanup);

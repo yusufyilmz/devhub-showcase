@@ -10,10 +10,10 @@ import type { LocaleSaveState } from "@/features/account/services/save-account-l
 import { platformLayoutLabels } from "@/i18n/layout-labels";
 import { PageLanguage } from "@/i18n/PageLanguage";
 
-import { SectionLibrary } from "./SectionLibrary";
 import { HomeCTASection } from "./sections/HomeCTASection";
 import { HomeFAQSection } from "./sections/HomeFAQSection";
 import { HomeHeroSection } from "./sections/HomeHeroSection";
+import { HomeLibrarySection } from "./sections/HomeLibrarySection";
 import { HomeStudioSection } from "./sections/HomeStudioSection";
 import { HomeThemeSection } from "./sections/HomeThemeSection";
 import { HomeWebsitesSection } from "./sections/HomeWebsitesSection";
@@ -89,7 +89,7 @@ export function HomePage({
       />
       <PreviewThemeProvider>
         <HomeThemeSection locale={locale} />
-        <SectionLibrary action={action} locale={locale} />
+        <HomeLibrarySection action={action} locale={locale} />
       </PreviewThemeProvider>
       <HomeFAQSection locale={locale} />
       <HomeCTASection action={action} createHref={createHref} locale={locale} />

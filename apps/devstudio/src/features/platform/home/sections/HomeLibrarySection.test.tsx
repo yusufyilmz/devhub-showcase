@@ -4,9 +4,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { PreviewThemeProvider } from "@mystudio/ui/preview-theme";
 
-import { SectionLibrary } from "./SectionLibrary";
+import { HomeLibrarySection } from "./HomeLibrarySection";
 
-describe("SectionLibrary", () => {
+describe("HomeLibrarySection", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
@@ -26,7 +26,10 @@ describe("SectionLibrary", () => {
       },
     );
     render(
-      <SectionLibrary action={{ href: "/login", label: "Start", signedIn: false }} locale="en" />,
+      <HomeLibrarySection
+        action={{ href: "/login", label: "Start", signedIn: false }}
+        locale="en"
+      />,
     );
     expect(screen.queryByRole("searchbox")).toBeNull();
     expect(enter).toBeDefined();
@@ -38,7 +41,10 @@ describe("SectionLibrary", () => {
   it("passes the Turkish search labels and keeps the selected section while filtering", async () => {
     render(
       <PreviewThemeProvider>
-        <SectionLibrary action={{ href: "/login", label: "Giriş", signedIn: false }} locale="tr" />
+        <HomeLibrarySection
+          action={{ href: "/login", label: "Giriş", signedIn: false }}
+          locale="tr"
+        />
       </PreviewThemeProvider>,
     );
     const search = await screen.findByRole(

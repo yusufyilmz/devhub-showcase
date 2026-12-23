@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { DailyTasks, TaskEntry } from "./DailyTasks";
-import { planner } from "./planning.examples";
+import { planner } from "./planning.fixtures";
 
 describe("Private daily tasks", () => {
   afterEach(cleanup);

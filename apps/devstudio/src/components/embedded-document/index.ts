@@ -1,0 +1,1 @@
+export { EmbeddedDocument } from "./EmbeddedDocument";

@@ -3,7 +3,7 @@ import { expect } from "storybook/test";
 
 import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { SectionTabs } from "./SectionTabs";
-import { research } from "./SectionViews.examples";
+import { research } from "./SectionViews.fixtures";
 
 const meta = {
   args: research,

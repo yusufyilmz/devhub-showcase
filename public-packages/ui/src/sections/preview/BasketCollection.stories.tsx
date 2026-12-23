@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 
 import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { BasketCollection } from "./BasketCollection";
-import { basketLabels as labels } from "./preview.examples";
+import { basketLabels as labels } from "./preview.fixtures";
 
 const checkout = {
   fields: <p>Collect and pay at the studio.</p>,

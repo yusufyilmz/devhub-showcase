@@ -1,2 +1,2 @@
-export { getAccountMenu } from "./GetAccountMenu";
 export { ProfileMenu } from "./ProfileMenu";
+export { ProfileMenuClient } from "./ProfileMenuClient";

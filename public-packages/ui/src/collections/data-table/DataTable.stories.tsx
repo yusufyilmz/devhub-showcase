@@ -28,8 +28,8 @@ import {
 } from "../../overlays/dropdown-menu";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { FolderStack } from "../folder-stack/FolderStack";
-import { reviewFolders } from "../folder-stack/FolderStack.examples";
-import { ReviewTimeline } from "../timeline/Timeline.examples";
+import { reviewFolders } from "../folder-stack/FolderStack.fixtures";
+import { ReviewTimeline } from "../timeline/Timeline.fixtures";
 import type { DataTableFeatures, DataTableProps } from "./DataTable";
 import { DataTable } from "./DataTable";
 import type { DataTableRowProps } from "./DataTableRow";

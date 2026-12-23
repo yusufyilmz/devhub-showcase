@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { countdownLabels } from "./preview.examples";
+import { countdownLabels } from "./preview.fixtures";
 import { SectionCountdown } from "./SectionCountdown";
 
 const config = {

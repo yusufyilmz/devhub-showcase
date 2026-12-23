@@ -21,7 +21,7 @@ import {
   NavigationDarkReview,
   NavigationInteractionReview,
   NavigationResponsiveSurfaces,
-} from "./NavigationReview.examples";
+} from "./NavigationReview.fixtures";
 import { NavMain } from "./NavMain";
 import { NavUser } from "./NavUser";
 import { Sidebar } from "./Sidebar";

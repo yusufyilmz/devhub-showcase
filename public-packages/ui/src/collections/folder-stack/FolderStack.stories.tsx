@@ -3,7 +3,7 @@ import { expect, waitFor } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { FolderStack, type FolderStackEntry } from "./FolderStack";
-import { reviewFolders } from "./FolderStack.examples";
+import { reviewFolders } from "./FolderStack.fixtures";
 
 const entries: FolderStackEntry[] = [
   {

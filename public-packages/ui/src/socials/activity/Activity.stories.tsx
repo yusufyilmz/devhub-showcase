@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { ActivityReadReview } from "../SocialsReview.examples";
+import { ActivityReadReview } from "../SocialsReview.fixtures";
 import { ActivityItem } from "./ActivityItem";
 import { ActivityItemLoading } from "./ActivityItemLoading";
 

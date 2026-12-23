@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { schedule } from "./planning.examples";
+import { schedule } from "./planning.fixtures";
 import { Reminders } from "./Reminders";
 
 describe("Private reminder schedule", () => {

@@ -17,7 +17,7 @@ import { SectionBackground } from "../section-background";
 import { SectionContent } from "../section-content";
 import { SectionFooter } from "../section-footer";
 import { SectionHeading } from "../section-heading";
-import { LayoutSurfacePatterns, ResponsiveLayoutReview } from "./LayoutReview.examples";
+import { LayoutSurfacePatterns, ResponsiveLayoutReview } from "./LayoutReview.fixtures";
 import { Section } from "./Section";
 
 const meta = {

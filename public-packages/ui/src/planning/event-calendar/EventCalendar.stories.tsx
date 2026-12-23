@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 
 import { calendarEvents } from "../story-events";
 import { EventCalendar } from "./EventCalendar";
-import { CalendarExample, ScheduleVariants, WeeklyCalendarExample } from "./EventCalendar.examples";
+import { CalendarExample, ScheduleVariants, WeeklyCalendarExample } from "./EventCalendar.fixtures";
 import { SchedulingDayCell } from "./SchedulingDayCell";
 import { SchedulingDayHeading } from "./SchedulingDayHeading";
 import { SchedulingEvent } from "./SchedulingEvent";

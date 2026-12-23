@@ -1,22 +1,24 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type ComponentProps, type ComponentType, useState } from "react";
+import { type ComponentProps, useState } from "react";
 
+import { type PortfolioActions, PortfolioActionsProvider } from "@internal/runtime/studio";
 import type { ProfileSnapshot } from "@internal/types";
 
-import { ProfileEditor, type StudioPreviewProps } from "../editor/index";
+import { ProfileEditor } from "../editor/index";
+import { PreviewContent } from "../editor/PreviewContent";
 import { TransferPortfolio } from "./transfer-portfolio";
 
 export function ManagedWorkspace({
   initial,
   id,
-  preview,
+  portfolioActions,
   transferAction,
 }: {
   initial: ProfileSnapshot;
   id: string;
-  preview: ComponentType<StudioPreviewProps>;
+  portfolioActions: PortfolioActions;
   transferAction: ComponentProps<typeof TransferPortfolio>["transferAction"];
 }) {
   const router = useRouter();
@@ -29,14 +31,14 @@ export function ManagedWorkspace({
   };
 
   return (
-    <>
+    <PortfolioActionsProvider actions={portfolioActions}>
       <ProfileEditor
         downloadHref={`/studio/portfolios/${id}/cv.pdf`}
         initial={initial}
         managed
         managedId={id}
         onSaved={(saved) => setRevision(saved.revision)}
-        preview={preview}
+        preview={PreviewContent}
       />
       <div className="studio [max-width:1160px] [padding:var(--studio-top,_36px)_40px_var(--studio-bottom,_80px)] [margin:auto] max-[767px]:[padding:var(--studio-top,_20px)_18px_var(--studio-bottom,_50px)] [&.studio-editor]:[max-width:none] [padding:0_32px_96px_0] max-[767px]:[&.studio-editor]:[padding:20px_16px_104px] [--studio-bottom:0px]">
         <TransferPortfolio
@@ -45,6 +47,6 @@ export function ManagedWorkspace({
           transferAction={transferAction}
         />
       </div>
-    </>
+    </PortfolioActionsProvider>
   );
 }

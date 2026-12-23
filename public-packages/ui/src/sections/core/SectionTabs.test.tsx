@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, describe, expect, it } from "vitest";
 
 import { SectionTabs } from "./SectionTabs";
-import { research } from "./SectionViews.examples";
+import { research } from "./SectionViews.fixtures";
 
 describe("SectionTabs", () => {
   afterEach(cleanup);

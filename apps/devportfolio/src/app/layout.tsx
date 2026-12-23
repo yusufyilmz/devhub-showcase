@@ -5,6 +5,8 @@ import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 
+import { PageShell } from "@mystudio/ui/page-shell";
+
 import { appConfig } from "../config";
 import { PageProviders } from "../providers/PageProviders";
 import { getLocale } from "../utils/locale";
@@ -37,19 +39,19 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       : appConfig.theme.defaultTheme;
 
   return (
-    <html
-      className={mode === "dark" ? "dark" : undefined}
-      data-accent="cyan"
-      data-mode={mode}
-      data-platform="mydevstudio"
-      data-theme={theme}
+    <PageShell
+      attributes={{
+        "data-accent": "cyan",
+        "data-platform": "mydevstudio",
+        "data-theme": theme,
+      }}
+      bodyClassName={`${sans.variable} ${mono.variable} antialiased`}
       lang={locale}
+      mode={mode === "dark" ? "dark" : "light"}
     >
-      <body className={`${sans.variable} ${mono.variable} antialiased`}>
-        <PageProviders locale={locale} mode={mode} theme={theme}>
-          {children}
-        </PageProviders>
-      </body>
-    </html>
+      <PageProviders locale={locale} mode={mode} theme={theme}>
+        {children}
+      </PageProviders>
+    </PageShell>
   );
 }

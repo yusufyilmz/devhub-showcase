@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { SectionGrid } from "./SectionGrid";
-import { research } from "./SectionViews.examples";
+import { research } from "./SectionViews.fixtures";
 
 const meta = {
   args: research,

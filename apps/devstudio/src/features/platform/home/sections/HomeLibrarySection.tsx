@@ -1,21 +1,23 @@
 import type { ReactNode } from "react";
 
 import { format, getMessages, type Locale } from "@internal/config/i18n";
-import type { PageAction } from "@internal/types";
+import { authorableSectionTypes, type PageAction } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 import { LibraryBlock } from "@mystudio/ui/library-block";
 
+import { LibraryPreviewSlot } from "../LibraryPreviewSlot";
+
 type HomeLibrarySectionProps = {
   action: PageAction;
-  children: ReactNode;
-  count: number;
+  children?: ReactNode;
+  count?: number;
   locale?: Locale;
 };
 
 export function HomeLibrarySection({
   action,
   children,
-  count,
+  count = authorableSectionTypes.length,
   locale = "en",
 }: HomeLibrarySectionProps) {
   const {
@@ -63,7 +65,7 @@ export function HomeLibrarySection({
         },
       ]}
     >
-      {children}
+      {children === undefined ? <LibraryPreviewSlot locale={locale} /> : children}
     </LibraryBlock>
   );
 }

@@ -23,7 +23,7 @@ Browser helpers for `@internal/runtime`. These hooks do not choose an API URL or
 
 `local-storage.ts` defines the shared namespace and version. `browserStorage.ts` provides safe access to local and session storage. Import the feature adapter from `@internal/runtime/storage`.
 
-- `themeStorage` stores mode and appearance in local storage. `themeBootstrapScript` applies them before paint, and `useThemeStore` exposes them in React.
+- `themeStorage` stores mode and appearance in local storage. `themeBootstrapScript` applies them before paint, `useThemeStore` exposes them in React, and `ThemeProvider` connects the store to `ThemeContext` from `@mystudio/ui/theme/context`.
 - `userStorage` persists the display cache for `useUserConfigStore` in local storage. Authorization remains on the server.
 - `companionStorage` stores dock position and feature-tip preferences in local storage.
 - `chatStorage` stores chat by portfolio and revision and carries pending assistant prompts in session storage.

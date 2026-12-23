@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { SectionCollection } from "./SectionCollection";
-import { research } from "./SectionViews.examples";
+import { research } from "./SectionViews.fixtures";
 
 const meta = {
   args: { ...research, view: "cards" },

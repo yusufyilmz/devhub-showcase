@@ -5,16 +5,16 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@mystudio/ui/button";
 import { Typography } from "@mystudio/ui/typography";
 
-import { PageShell } from "./PageShell";
+import { PageLayout } from "./PageLayout";
 
 const meta = {
-  component: PageShell,
+  component: PageLayout,
   parameters: {
     layout: "fullscreen",
   },
   tags: ["autodocs"],
-  title: "UI/Layout/Page Shell",
-} satisfies Meta<typeof PageShell>;
+  title: "App/Page Shell",
+} satisfies Meta<typeof PageLayout>;
 
 export default meta;
 
@@ -29,14 +29,14 @@ export const Studio: Story = {
     portfolioTheme: "studio",
   },
   render: (args) => (
-    <PageShell {...args}>
+    <PageLayout {...args}>
       <main className="min-h-screen p-8">
         <Typography variant="h3">Document shell</Typography>
         <Typography className="mt-2" color="muted" variant="body2">
           Theme, accent, and notification providers used by the app root layout.
         </Typography>
       </main>
-    </PageShell>
+    </PageLayout>
   ),
 };
 
@@ -72,14 +72,14 @@ function EmbeddedPreview() {
         Toggle embedded preview
       </Button>
       {visible && (
-        <PageShell
+        <PageLayout
           appearance={{ accent: "violet", defaultTheme: "light" }}
           documentLanguage="en"
           embed
           portfolioTheme="paper"
         >
           <p>Paper preview</p>
-        </PageShell>
+        </PageLayout>
       )}
     </div>
   );

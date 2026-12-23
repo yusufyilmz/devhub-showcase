@@ -2,15 +2,19 @@
 
 import type { ReactNode } from "react";
 
-import { NotificationProvider } from "@internal/runtime/notifications";
+import type { Locale } from "@internal/config/i18n";
+import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
+import { NotificationProvider, useNotification } from "@internal/runtime/notifications";
+import { accountPreferenceSession, companionStorage } from "@internal/runtime/storage";
 import { StudioRequestProvider } from "@internal/runtime/studio";
 import { ThemeProvider, type ThemeProviderOptions } from "@internal/runtime/user";
+import { CompanionLayoutContext, type CompanionLayoutStorage } from "@mystudio/ui/agent-companion";
+import { NotificationViewport } from "@mystudio/ui/toast";
 
-import { StudioNotifications } from "../notifications";
-import { UiPreferences } from "../ui-preferences";
 import type { PageShellOptions } from "./types";
 
 type PageProvidersOptions = ThemeProviderOptions & {
+  locale?: Locale;
   navigation?: ReactNode;
   request?: PageShellOptions["request"];
 };
@@ -20,26 +24,41 @@ export function PageProviders({
   children,
   defaultTheme,
   defaultMode,
+  locale,
   navigation,
   portfolioTheme,
   request,
 }: PageProvidersOptions) {
+  const inheritedLocale = useLocale();
   return (
-    <ThemeProvider
-      accent={accent}
-      defaultMode={defaultMode}
-      defaultTheme={defaultTheme}
-      portfolioTheme={portfolioTheme}
-    >
-      <UiPreferences>
-        <NotificationProvider>
-          <StudioRequestProvider request={request}>
-            {children}
-            {navigation}
-            <StudioNotifications />
-          </StudioRequestProvider>
-        </NotificationProvider>
-      </UiPreferences>
-    </ThemeProvider>
+    <LocaleProvider locale={locale ?? inheritedLocale}>
+      <ThemeProvider
+        accent={accent}
+        defaultMode={defaultMode}
+        defaultTheme={defaultTheme}
+        portfolioTheme={portfolioTheme}
+      >
+        <CompanionLayoutContext.Provider value={layouts}>
+          <NotificationProvider>
+            <StudioRequestProvider request={request}>
+              {children}
+              {navigation}
+              <StudioNotifications />
+            </StudioRequestProvider>
+          </NotificationProvider>
+        </CompanionLayoutContext.Provider>
+      </ThemeProvider>
+    </LocaleProvider>
   );
+}
+
+const layouts: CompanionLayoutStorage = {
+  readLayout: companionStorage.readLayout,
+  subscribe: accountPreferenceSession.subscribe,
+  writeLayout: companionStorage.writeLayout,
+};
+
+function StudioNotifications() {
+  const { notification, close } = useNotification();
+  return <NotificationViewport notification={notification} onDismiss={close} />;
 }

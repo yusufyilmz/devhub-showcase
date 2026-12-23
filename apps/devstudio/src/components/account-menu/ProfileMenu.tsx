@@ -1,121 +1,35 @@
-"use client";
+import type { PageAction } from "@internal/types";
 
-import { useState } from "react";
+import { trelloConfig } from "@/features/boards/services/get-config";
+import { jobAlertConfig } from "@/features/jobs/services/get-config";
+import { getHomeSession } from "@/features/platform/home/get-home-links";
 
-import { useMessages } from "@internal/config/i18n/react";
-import { urls } from "@internal/config/urls";
-import { draftStorage } from "@internal/runtime/storage";
-import { useStudioRequest } from "@internal/runtime/studio";
-import { useUserConfigStore } from "@internal/runtime/user";
-import { cvPath, isPlaceholderUsername } from "@internal/types";
-import {
-  BookmarkIcon,
-  BriefcaseIcon,
-  ClipboardListIcon,
-  CreditCardIcon,
-  FoldersIcon,
-  LayoutDashboardIcon,
-  LinkedInIcon,
-  MessageCircleIcon,
-  PencilIcon,
-  SettingsIcon,
-} from "@mystudio/ui/icons";
-import { ProfileMenu as ProfileMenuView } from "@mystudio/ui/profile-menu";
+import { ProfileMenuClient } from "./ProfileMenuClient";
 
-export function ProfileMenu({
-  canAccessTrello,
-  canImportLinkedInAlerts,
-  canManagePortfolios,
-  initials,
-  protectDraft,
-  studioHref,
-  username,
+export async function ProfileMenu({
+  action,
+  protectDraft = false,
 }: {
-  canAccessTrello: boolean;
-  canImportLinkedInAlerts: boolean;
-  canManagePortfolios: boolean;
-  initials: string;
-  protectDraft: boolean;
-  studioHref: string;
-  username?: string;
+  action?: PageAction & { username?: string };
+  protectDraft?: boolean;
 }) {
-  const labels = useMessages().studio.menu;
-  const jobLinks = [
-    { href: "/studio/jobs", icon: BriefcaseIcon, label: labels.jobHunter },
-    { href: "/studio/jobs?tab=saved", icon: BookmarkIcon, label: labels.savedJobs },
-    { href: "/studio/jobs?tab=applications", icon: ClipboardListIcon, label: labels.applications },
-    { href: "/studio/jobs?tab=settings", icon: SettingsIcon, label: labels.jobSettings },
-  ];
-  const request = useStudioRequest();
-  const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState("");
+  // A guest action is enough to render no menu; avoid another identity lookup.
+  if (action && !action.signedIn) return null;
 
-  async function signOut() {
-    if (busy || (protectDraft && !window.confirm(labels.signOutConfirm))) return;
-    setBusy(true);
-    setFailure("");
-    try {
-      const response = await request(urls.auth.session(), { method: "DELETE" });
-      if (!response.ok) throw new Error("Could not sign out.");
-      draftStorage.clear();
-      useUserConfigStore.getState().clearUser();
-      window.location.assign("/login");
-    } catch {
-      setFailure(labels.signOutError);
-      setBusy(false);
-    }
-  }
+  const home = await getHomeSession();
+  const session = action ?? home.action;
+  if (!session.signedIn || !home.action.signedIn) return null;
 
-  const portfolio = {
-    id: "portfolio",
-    items: [
-      ...(username && !isPlaceholderUsername(username)
-        ? [{ href: cvPath(username), icon: FoldersIcon, label: labels.myPortfolio }]
-        : []),
-      { href: studioHref, icon: PencilIcon, label: labels.editProfile },
-      { href: "/studio/chat", icon: MessageCircleIcon, label: labels.studioAssistant },
-      { href: "/studio/calendar", icon: ClipboardListIcon, label: labels.calendar },
-      ...(canManagePortfolios
-        ? [{ href: "/studio/portfolios", icon: FoldersIcon, label: labels.managePortfolios }]
-        : []),
-      ...(canAccessTrello
-        ? [{ href: "/studio/trello", icon: LayoutDashboardIcon, label: labels.trello }]
-        : []),
-    ],
-    label: labels.portfolio,
-  };
-  const jobs = {
-    id: "jobs",
-    items: [
-      ...jobLinks,
-      ...(canImportLinkedInAlerts
-        ? [{ href: "/studio/jobs?tab=linkedin", icon: LinkedInIcon, label: labels.linkedIn }]
-        : []),
-    ],
-    label: labels.jobs,
-  };
-  const billing = {
-    id: "billing",
-    items: [{ href: "/studio/billing", icon: CreditCardIcon, label: labels.plan }],
-  };
-
-  const handle = username && !isPlaceholderUsername(username) ? `@${username}` : undefined;
-
+  const isAdmin = (await home.isPortfolioAdmin?.().catch(() => false)) ?? false;
   return (
-    <>
-      <ProfileMenuView
-        aria-label={labels.profileMenu}
-        groups={[portfolio, jobs, billing]}
-        handle={handle}
-        initials={initials}
-        name={labels.profile}
-        signOut={{
-          disabled: busy,
-          label: busy ? labels.signingOut : labels.signOut,
-          onSelect: signOut,
-        }}
-      />
-      {failure ? <span role="alert">{failure}</span> : null}
-    </>
+    <ProfileMenuClient
+      canAccessTrello={Boolean(isAdmin && trelloConfig())}
+      canImportLinkedInAlerts={Boolean(jobAlertConfig())}
+      canManagePortfolios={isAdmin}
+      initials={session.username?.slice(0, 2).toUpperCase() ?? "U"}
+      protectDraft={protectDraft}
+      studioHref={session.href}
+      username={session.username}
+    />
   );
 }

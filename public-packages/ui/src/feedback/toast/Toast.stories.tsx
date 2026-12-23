@@ -9,7 +9,7 @@ import {
   SelectionAndDismissal,
   ToastLifecycleExample,
   ToastReviewExamples,
-} from "./ToastReview.examples";
+} from "./ToastReview.fixtures";
 
 const meta = {
   args: {

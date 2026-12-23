@@ -4,7 +4,7 @@ import { expect, within } from "storybook/test";
 import { GroupedVariantGallery } from "../../../story-helpers/VariantGallery";
 import { ThemeScope } from "../../../theme/theme-scope";
 import { SectionHeading } from "./SectionHeading";
-import { TypographyAppearances, TypographyEntrances } from "./TypographyReview.examples";
+import { TypographyAppearances, TypographyEntrances } from "./TypographyReview.fixtures";
 
 const meta = {
   args: {

@@ -171,6 +171,7 @@
     "./page-heading": "./src/typography/page-heading/index.ts",
     "./pagination": "./src/navigation/pagination/index.ts",
     "./palette-picker": "./src/theme/palette-picker/index.ts",
+    "./page-shell": "./src/layout/page-shell/index.ts",
     "./paper": "./src/layout/paper/index.ts",
     "./platform-layout": "./src/platform/layout/index.ts",
     "./platform-rgb.css": {
@@ -544,6 +545,7 @@
       "./page-heading": "./dist/typography/page-heading/index.js",
       "./pagination": "./dist/navigation/pagination/index.js",
       "./palette-picker": "./dist/theme/palette-picker/index.js",
+      "./page-shell": "./dist/layout/page-shell/index.js",
       "./paper": "./dist/layout/paper/index.js",
       "./platform-layout": "./dist/platform/layout/index.js",
       "./platform-rgb.css": {

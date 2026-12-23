@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Tag } from "./Tag";
-import { RemovableTag } from "./Tag.examples";
+import { RemovableTag } from "./Tag.fixtures";
 
 const tagVariants = ["neutral", "brand", "danger", "info", "success", "warning"] as const;
 

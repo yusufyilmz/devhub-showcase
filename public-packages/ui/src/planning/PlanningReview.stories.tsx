@@ -9,7 +9,7 @@ import {
   CalendarSpecimen,
   FitnessStatus,
   ThemeSpecimens,
-} from "./PlanningReview.examples";
+} from "./PlanningReview.fixtures";
 
 const meta = {
   decorators: [

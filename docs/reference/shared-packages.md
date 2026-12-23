@@ -64,7 +64,7 @@ Use the [UI package guide](../../public-packages/ui/README.md) for installation,
 | Responsibility | Where to change it |
 | --- | --- |
 | Credential endpoints, legal links and translations | [Login route](../../apps/devstudio/src/app/(platform)/login/page.tsx) and [layout labels](../../apps/devstudio/src/i18n/layout-labels.ts) |
-| Saved preferences and notifications | [UI preferences](../../apps/devstudio/src/components/ui-preferences/UiPreferences.tsx) and [page providers](../../apps/devstudio/src/components/page-shell/PageProviders.tsx) |
+| Saved preferences and notifications | [Runtime theme provider](../../packages/runtime/src/user/ThemeProvider.tsx) and [page providers](../../apps/devstudio/src/components/page-shell/PageProviders.tsx) |
 | App CSS and source scanning | [Studio global stylesheet](../../apps/devstudio/src/styles/globals.css) loads the foundation, browser and document defaults, and PageForge portfolio styles. |
 | Page and section editing | [PageForge](../../packages/pageforge/README.md#section-builder-reference) owns builders, portfolio layout and PDF settings. |
 

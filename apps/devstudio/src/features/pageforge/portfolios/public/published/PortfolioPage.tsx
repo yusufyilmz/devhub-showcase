@@ -18,7 +18,7 @@ import { EngineerPortfolio } from "../engineer/EngineerPortfolio";
 
 type Props = { params: Promise<{ username: string }> };
 type PortfolioPageProps = Props & {
-  sendMessage: ComponentProps<typeof EngineerPortfolio>["sendMessage"];
+  sendMessage: NonNullable<ComponentProps<typeof EngineerPortfolio>["sendMessage"]>;
 };
 
 export async function generatePortfolioMetadata({ params }: Props): Promise<Metadata> {

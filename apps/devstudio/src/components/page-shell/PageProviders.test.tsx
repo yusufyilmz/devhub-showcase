@@ -1,14 +1,23 @@
 // @vitest-environment jsdom
 
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
+import { useNotification } from "@internal/runtime/notifications";
+import { accountPreferenceSession, companionStorage } from "@internal/runtime/storage";
 import { useThemeStore } from "@internal/runtime/user";
+import { AgentCompanion } from "@mystudio/ui/agent-companion";
+import { CompanionSettings } from "@mystudio/ui/appearance";
 import { Dialog } from "@mystudio/ui/dialog";
 import { useThemeControls } from "@mystudio/ui/theme/context";
 import { PortfolioAppearanceDialogContent } from "@mystudio/ui/theme-toggle";
 
 import { PageProviders } from "./PageProviders";
+
+function LocaleLabel({ name }: { name: string }) {
+  return <span data-testid={name}>{useLocale()}</span>;
+}
 
 function ModeToggle() {
   const { mode, toggle } = useThemeControls();
@@ -19,7 +28,24 @@ function ModeToggle() {
   );
 }
 
+function Trigger() {
+  const { showError } = useNotification();
+  return (
+    <button onClick={() => showError("Could not save")} type="button">
+      save
+    </button>
+  );
+}
+
 describe("PageProviders", () => {
+  beforeEach(() => {
+    vi.stubGlobal("matchMedia", () => ({
+      addEventListener: vi.fn(),
+      matches: false,
+      removeEventListener: vi.fn(),
+    }));
+  });
+
   afterEach(() => {
     cleanup();
     useThemeStore.setState({ activeMode: null, themePreferences: {} });
@@ -27,15 +53,42 @@ describe("PageProviders", () => {
     for (const key of ["accent", "brand", "iconColor", "mode", "spacing", "theme"]) {
       delete document.documentElement.dataset[key];
     }
+    accountPreferenceSession.load(undefined);
+    localStorage.clear();
     vi.unstubAllGlobals();
   });
 
+  it("uses the interface locale for all page content and inherits the host locale when omitted", () => {
+    const { rerender } = render(
+      <LocaleProvider locale="tr">
+        <PageProviders
+          accent="cyan"
+          defaultMode="light"
+          navigation={<LocaleLabel name="navigation-locale" />}
+        >
+          <LocaleLabel name="content-locale" />
+        </PageProviders>
+      </LocaleProvider>,
+    );
+    expect(screen.getByTestId("content-locale").textContent).toBe("tr");
+    expect(screen.getByTestId("navigation-locale").textContent).toBe("tr");
+    rerender(
+      <LocaleProvider locale="tr">
+        <PageProviders
+          accent="cyan"
+          defaultMode="light"
+          locale="en"
+          navigation={<LocaleLabel name="navigation-locale" />}
+        >
+          <LocaleLabel name="content-locale" />
+        </PageProviders>
+      </LocaleProvider>,
+    );
+    expect(screen.getByTestId("content-locale").textContent).toBe("en");
+    expect(screen.getByTestId("navigation-locale").textContent).toBe("en");
+  });
+
   it("resets the dialog to system mode and page defaults in one action", () => {
-    vi.stubGlobal("matchMedia", () => ({
-      addEventListener: vi.fn(),
-      matches: false,
-      removeEventListener: vi.fn(),
-    }));
     useThemeStore.setState({
       activeMode: "dark",
       themePreferences: { brand: "aqua", spacing: "spacious" },
@@ -57,11 +110,6 @@ describe("PageProviders", () => {
   });
 
   it("applies runtime appearance on the root and exposes its live mode toggle", () => {
-    vi.stubGlobal("matchMedia", () => ({
-      addEventListener: vi.fn(),
-      matches: false,
-      removeEventListener: vi.fn(),
-    }));
     useThemeStore.setState({
       activeMode: "light",
       themePreferences: { brand: "aqua", spacing: "spacious" },
@@ -83,5 +131,52 @@ describe("PageProviders", () => {
     act(() => useThemeStore.setState({ themePreferences: {} }));
     expect(root.dataset.accent).toBe("cyan");
     expect(root.dataset.spacing).toBeUndefined();
+  });
+
+  it("shows the provider's notification as a toast and dismisses it", () => {
+    render(
+      <PageProviders accent="cyan" defaultMode="light">
+        <Trigger />
+      </PageProviders>,
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+    act(() => screen.getByText("save").click());
+    expect(screen.getByRole("alert").textContent).toContain("Could not save");
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it.each([true, false])(
+    "updates the dock and restores it in the same tab, signed in %s",
+    (signed) => {
+      if (signed) accountPreferenceSession.load({});
+      render(
+        <PageProviders accent="cyan" defaultMode="light">
+          <CompanionSettings />
+          <AgentCompanion agent="studio" zoomControls />
+        </PageProviders>,
+      );
+      expect(screen.getByRole("status").textContent).toBe("60 px");
+      fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+      expect(screen.getByRole("status").textContent).toBe("76 px");
+      fireEvent.click(screen.getByRole("button", { name: "Hide companion" }));
+      expect(screen.queryByRole("button", { name: "Open Studio assistant" })).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Show companion" }));
+      expect(screen.getByRole("button", { name: "Open Studio assistant" })).toBeTruthy();
+      expect(companionStorage.readLayout("studio")?.size).toBe(76);
+    },
+  );
+
+  it("uses a saved size even when it matches the previous default", () => {
+    companionStorage.writeLayout("studio", { size: 84, x: 0, y: 1 });
+    render(
+      <PageProviders accent="cyan" defaultMode="light">
+        <CompanionSettings />
+        <AgentCompanion agent="studio" zoomControls />
+      </PageProviders>,
+    );
+    expect(screen.getByRole("status").textContent).toBe("84 px");
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+    expect(screen.getByRole("status").textContent).toBe("100 px");
   });
 });

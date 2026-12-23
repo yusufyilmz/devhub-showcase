@@ -9,7 +9,7 @@ import {
   ReviewCommentRetry,
   SocialActivityReview,
   SocialThemeReview,
-} from "../SocialsReview.examples";
+} from "../SocialsReview.fixtures";
 import { CommentComposer } from "./CommentComposer";
 import { CommentItem } from "./CommentItem";
 import { type CommentReaction, CommentReactions } from "./CommentReactions";

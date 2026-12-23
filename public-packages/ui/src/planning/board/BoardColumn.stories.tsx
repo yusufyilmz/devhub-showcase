@@ -3,7 +3,7 @@ import { expect, fn, waitFor, within } from "storybook/test";
 
 import { GroupedVariantGallery } from "../../story-helpers/VariantGallery";
 import { Board } from "./Board";
-import { BoardExample, columns } from "./Board.examples";
+import { BoardExample, columns } from "./Board.fixtures";
 import { BoardCard } from "./BoardCard";
 import { BoardCardComments } from "./BoardCardComments";
 import { BoardColumn } from "./BoardColumn";

@@ -138,7 +138,6 @@
     },
     "titles": {
       "App/Billing/Billing Page": "Storybook/Billing Page",
-      "App/Page Shell": "UI/Layout/Page Shell",
       "PageForge/Page Builder": "PageForge/Original/Page Builder",
       "PageForge/Portfolio/CV Settings Editor": "Studio/cv-settings-editor/CvSettingsEditor",
       "PageForge/Portfolio/Layout Editor": "Studio/layout-editor/LayoutEditor",

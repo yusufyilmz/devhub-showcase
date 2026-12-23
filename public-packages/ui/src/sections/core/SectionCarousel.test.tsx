@@ -3,7 +3,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SectionCarousel } from "./SectionCarousel";
-import { research } from "./SectionViews.examples";
+import { research } from "./SectionViews.fixtures";
 
 describe("SectionCarousel", () => {
   afterEach(() => {

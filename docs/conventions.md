@@ -4,6 +4,58 @@
 
 Use this guide for placement, dependencies, imports, localization or validation. See [architecture](architecture.md#enforced-workspace-boundaries) for enforced boundaries and [testing](testing.md#focused-runs) for verification.
 
+## File and folder naming
+
+Use these rules across all apps and packages. Framework-required filenames and generated files are exceptions, not alternative conventions.
+
+| File or directory | Convention | Examples |
+| --- | --- | --- |
+| React components | PascalCase | `ComponentName.tsx`, `NavigationReview.tsx` |
+| Component companion files | Same PascalCase basename, role suffix | `ComponentName.test.tsx`, `ComponentName.stories.tsx`, `ComponentName.figma.ts`, `ComponentName.types.ts` |
+| Component fixtures | Same component basename | `ComponentName.fixtures.ts`, `ComponentName.fixtures.tsx` |
+| Component styles | Same component basename | `ComponentName.module.css` |
+| Server operations, utilities and services | kebab-case | `get-random.ts`, `fetch-items.ts`, `save-design.ts` |
+| Hooks | kebab-case with `use-` prefix | `use-auth.ts`, `use-query-params.ts` |
+| Non-component companion files | Same kebab-case basename, role suffix | `fetch-items.test.ts`, `fetch-items.fixtures.ts` |
+| Folders | kebab-case | `navigation-review/`, `site-builder/` |
+| Entry points and framework files | Required conventional names | `index.ts`, `page.tsx`, `layout.tsx`, `route.ts`, `actions.ts` |
+
+Use PascalCase for component identifiers and camelCase for functions, hooks and ordinary variables. A `.tsx` extension alone does not make a file a component: use `.ts` when JSX is not needed. A test for a plain TypeScript module may use `.test.tsx` if it renders JSX; retain the source basename.
+
+Keep component families together, including their parts. Do not add a role suffix to the primary component filename. Prefer descriptive operation names over generic files such as `helpers.ts` when the operation has a clear purpose.
+
+### Fixtures, mocks and test support
+
+- Use `.fixtures.ts` or `.fixtures.tsx` for synthetic data, sample props and reusable test or story scenarios. Do not use `.examples.*` for fixture modules. Actual usage examples, documentation, public asset paths and interface labels may still use the word examples.
+- Colocate fixtures used by one component or module with that source. Prefer `.ts` unless the fixtures contain JSX.
+- Use `__mocks__/` for reusable mock implementations, fake dependencies and test doubles. Use `__fixtures__/` for shared fixture data, `__test-utils__/` for test helpers and harnesses, and `__storybook__/` for shared story-only helpers or decorators.
+- Place shared support in the narrowest common owning folder: component family, feature, domain, then workspace `src/`. Promote to workspace scope only when multiple independent domains need it. Cross-workspace harnesses belong in the designated devtools entry points.
+- Keep support modules out of production imports, public barrels and package export maps, except explicitly designated development-tooling exports. Use synthetic data only. Follow the test runner's mock resolution rules; directory naming alone does not activate a mock.
+
+```tree
+src/
+├── __mocks__/                  # Workspace-wide mock implementations
+├── __fixtures__/               # Workspace-wide synthetic data
+├── __test-utils__/             # Workspace-wide test helpers
+├── __storybook__/              # Workspace-wide story helpers, if needed
+└── navigation/
+    ├── __mocks__/              # Navigation-specific shared mocks
+    ├── __fixtures__/           # Navigation-specific shared data
+    ├── navigation-review/
+    │   ├── NavigationReview.tsx
+    │   ├── NavigationReview.types.ts
+    │   ├── NavigationReview.test.tsx
+    │   ├── NavigationReview.stories.tsx
+    │   ├── NavigationReview.figma.ts
+    │   ├── NavigationReview.fixtures.ts
+    │   └── index.ts
+    └── services/
+        ├── fetch-items.ts
+        └── fetch-items.test.ts
+```
+
+Create support folders and companion files only when needed. Do not create empty scaffolding or duplicate fixtures merely to satisfy the layout. When renaming files, update their module references and relevant configuration; do not globally replace unrelated identifiers, labels or URLs.
+
 ## Where code goes
 
 For Studio, choose the first matching owner:
@@ -18,7 +70,7 @@ See [workspace ownership](architecture.md#workspace-ownership) for the full map.
 
 ### Folder structure
 
-Every workspace follows the same idea: group by domain first, then by role. Keep a domain's code together, share only what two or more domains use, and export each folder through an `index.ts`.
+Every workspace follows the same idea: group by domain first, then by role. Keep a domain's code together, share only what two or more domains use, and expose public folder APIs through an `index.ts` where needed. Private support folders do not require barrels.
 
 **App.** Routes stay in `app`. Everything else is grouped by feature.
 
@@ -30,12 +82,12 @@ apps/<app>/src/
 │   ├── auth/
 │   ├── posts/
 │   └── shared/     # Code used by several features
-│── i18n/ - Internationalization
+├── i18n/           # Internationalization
 ├── lib/            # Shared utilities and infrastructure (if too generic and shared can go packages)
 └── types/          # Shared types (if too generic and shared can go packages)
 ```
 
-**Feature slice.** Add only the folders the feature needs. Each role folder has an `index.ts`, and the slice root re-exports its public API.
+**Feature slice.** Add only the folders the feature needs. Use `index.ts` for role folders that expose a public API, and re-export the slice API from its root.
 
 ```tree
 features/auth/
@@ -64,13 +116,14 @@ features/auth/
     │       ├── <Name>.types.ts
     │       ├── <Name>.test.tsx
     │       ├── <Name>.stories.tsx
-    │       └── <Name>.figma.ts
+    │       ├── <Name>.figma.ts
+    │       └── <Name>.fixtures.ts
     └── styles/
 ```
 
 **Naming and layout rules**
 
-- Use kebab-case for folders and plain TypeScript files, such as `use-auth.ts`. Use PascalCase for React component files, such as `SignIn.tsx`. Tests and stories keep their source file's basename.
+- Follow [file and folder naming](#file-and-folder-naming) and [fixture and mock placement](#fixtures-mocks-and-test-support).
 - A single-domain package puts role folders directly under `src/`. A multi-domain package groups by feature first and role second.
 - Parent components and their parts live in one folder, such as `Timeline.tsx` and `TimelineItem.tsx`.
 - A feature never imports another feature's internals. Move shared code to `features/shared` or the package that owns it.
@@ -107,7 +160,7 @@ Colocate screens, app-specific server bindings, contracts, tests and stories for
 
 **Names and imports**
 
-- Use PascalCase for React files, such as `StarterApplyForm.tsx`, with matching `.stories.tsx` and `.test.tsx` names. Use kebab-case for plain TypeScript, such as `render-service.ts` or `save-design.ts`. Tests follow their source file's name, including when a test for a plain TypeScript hook uses JSX. Keep folder names in kebab-case and follow Next.js conventions for files like `page.tsx` and `layout.tsx`.
+- Follow the workspace-wide [file and folder naming rules](#file-and-folder-naming), including colocated companion files and Next.js entry-point exceptions.
 - In Studio, group screens under `site-builder`, `page-builder`, `portfolio`, `assistant`, `publishing` or `public-site`. Section Builder opens inside Page Builder and lives in the [editor package](../packages/pageforge/src/editor/section-builder). Name Studio helpers for their job, such as `read-builder-page.ts`. Keep tests and stories beside their source.
 - Group Studio services by the same screen areas. Keep image processing shared by editors and visitors in `media`. Share builder access and sign-in return paths in `src/features/pageforge/access` and URL helpers in `src/features/pageforge/routes.ts`.
 - Portfolio is a PageForge feature. Put starters and conversions in [`src/portfolio`](../packages/pageforge/src/portfolio), and profile selection, saves and editor bindings in [`src/editor/portfolio`](../packages/pageforge/src/editor/portfolio). Keep portable portfolio layouts in [UI layout](../public-packages/ui/src/layout/portfolio), controls in [UI editors](../public-packages/ui/src/editors) and presentation types in [UI portfolio](../public-packages/ui/src/portfolio). Both preview and public layouts use the same [UI section renderer](../public-packages/ui/src/sections/RenderSection.tsx). Studio keeps request-bound portfolio code in [`src/features/pageforge/portfolios/public`](../apps/devstudio/src/features/pageforge/portfolios/public) and [loads an authorized source](../apps/devstudio/src/features/pageforge/site-builder/transfer-source.ts) before conversion. Put portfolio server operations and private data access under `pageforge/portfolio` in the [lib service](../packages/lib/src/services/pageforge/portfolio) and [repository](../packages/lib/src/repositories/pageforge/portfolio) layers.
@@ -124,7 +177,7 @@ Find the closest exported composition in the [UI catalog](../public-packages/ui/
 
 Organize `@mystudio/ui` by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1174-1041). Use one kebab-case folder per component family. Group section templates in flat category folders such as `sections/editorial` and `sections/contact`. Keep the reusable frames and slots in `sections/core` and profile-specific compositions under `portfolio`. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `public-packages/ui/src/styles`.
 
-Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give the family one story file, with named stories for the parent, its parts and their states. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../public-packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog guide](../public-packages/ui/catalog.guide.md#component-index) and Code Connect metadata. Keep the source tree in the [Code Connect configuration](../figma.config.json).
+Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give each public component one colocated story file. Cover private parts through the parent stories; independently public parts have their own stories. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../public-packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog guide](../public-packages/ui/catalog.guide.md#component-index) and Code Connect metadata. Keep the source tree in the [Code Connect configuration](../figma.config.json).
 
 Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../public-packages/devtools/mystudio/configs/ui-effects/component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../public-packages/devtools/mystudio/configs/ui-effects/figma-snapshot.json). Record deliberate differences in the [allowlist](../public-packages/devtools/mystudio/configs/ui-effects/allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
 
@@ -197,7 +250,7 @@ Declare stories in the following order. Include the groups that apply to the com
 4. `Interaction` or a specific behavior name — use `play`, `userEvent`, and accessible queries to exercise key interactions, including keyboard use where relevant.
 5. `InContext` — an optional example in a realistic form, layout or composition when standalone examples leave usage unclear.
 
-Use the shared preview for theme and provider setup. Use fictional fixtures and mock callbacks. Review visual states in light and dark modes and check wider and narrow viewports for components that wrap, resize or overflow. Keep design-only comparisons in stories and cover behavior and edge cases in colocated tests.
+Use the shared preview for theme and provider setup. Use fictional fixtures and mock callbacks following [fixture and mock placement](#fixtures-mocks-and-test-support). Review visual states in light and dark modes and check wider and narrow viewports for components that wrap, resize or overflow. Keep design-only comparisons in stories and cover behavior and edge cases in colocated tests.
 
 ```tsx
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -289,7 +342,7 @@ For a jobs feature, the route is `src/app/studio/jobs/page.tsx`, the colocated a
 
 ### Shared test and tooling code
 
-Colocate package-specific test and Storybook helpers with the code they exercise. Use `@mystudio/devtools/vitest` for harness setup and mocks too. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
+Follow [fixture and mock placement](#fixtures-mocks-and-test-support) for package-specific test and Storybook helpers. Use `@mystudio/devtools/vitest` for shared harness setup and mocks. A UI story can use UI-owned helpers without introducing a dependency from UI into the test harness.
 
 Library packages import `defineLibraryConfig` from `@mystudio/devtools/tsdown`. Use the [shared TypeScript and Biome presets](../public-packages/devtools/README.md#shared-presets) where appropriate. Keep development commands in [`public-packages/devtools`](../public-packages/devtools/README.md) (`@mystudio/devtools`) with no workspace dependencies. Give each check a `checks/check-<name>.ts` entry. Keep reusable defaults in `public-packages/devtools/checks/configs/`, [Studio tools and overrides](../public-packages/devtools/README.md#studio-tools) in `public-packages/devtools/mystudio/` and design snapshots in `public-packages/devtools/mystudio/configs/ui-effects/`. Configure groups in `turbo.json` and host integrations in `repo-cli.json`. The [Code Connect configuration](../figma.config.json) discovers `.figma.ts` and `.figma.batch.json` files under `public-packages/ui/src`. Keep templates next to their UI source and run `pnpm figma:parse` to validate them locally.
 
@@ -299,7 +352,7 @@ Run `pnpm check:boundaries` and `pnpm check:imports` when you change an export, 
 
 Use the existing strict TypeScript configuration. Prefer explicit domain types and validated boundaries over assertions and `any`. Accept untrusted external data as unknown and validate it before use. Keep functions focused and reuse domain helpers instead of duplicating validation across routes.
 
-Follow adjacent file naming and module structure. Export through package entry points; avoid reaching into another package's private implementation. Preserve useful server/browser boundaries and avoid circular dependencies.
+Follow the canonical [file and folder naming rules](#file-and-folder-naming) rather than copying inconsistent legacy filenames. Export through package entry points; avoid reaching into another package's private implementation. Preserve useful server/browser boundaries and avoid circular dependencies.
 
 ## React and presentation
 

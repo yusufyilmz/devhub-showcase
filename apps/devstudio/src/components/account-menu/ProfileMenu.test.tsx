@@ -10,7 +10,7 @@ vi.mock("@/features/platform/home/get-home-links", () => ({ getHomeSession: mock
 vi.mock("@/features/jobs/services/get-config", () => ({ jobAlertConfig: mocks.relay }));
 vi.mock("@/features/boards/services/get-config", () => ({ trelloConfig: mocks.trello }));
 
-import { getAccountMenu } from "./GetAccountMenu";
+import { ProfileMenu } from "./ProfileMenu";
 
 describe("account menu links", () => {
   const ownerAction = { href: "/owner/edit", label: "Open studio", signedIn: true };
@@ -25,18 +25,18 @@ describe("account menu links", () => {
 
   it("offers Trello only to administrators with a configured connection", async () => {
     mocks.trello.mockReturnValue({});
-    expect((await getAccountMenu({ action: ownerAction }))?.props.canAccessTrello).toBe(false);
+    expect((await ProfileMenu({ action: ownerAction }))?.props.canAccessTrello).toBe(false);
 
     mocks.adminStatus.mockResolvedValue(true);
-    expect((await getAccountMenu({ action: ownerAction }))?.props.canAccessTrello).toBe(true);
+    expect((await ProfileMenu({ action: ownerAction }))?.props.canAccessTrello).toBe(true);
 
     mocks.trello.mockReturnValue(null);
-    expect((await getAccountMenu({ action: ownerAction }))?.props.canAccessTrello).toBe(false);
+    expect((await ProfileMenu({ action: ownerAction }))?.props.canAccessTrello).toBe(false);
   });
 
   it("keeps private navigation hidden from signed-out users without a session lookup", async () => {
     expect(
-      await getAccountMenu({ action: { href: "/login", label: "Sign in", signedIn: false } }),
+      await ProfileMenu({ action: { href: "/login", label: "Sign in", signedIn: false } }),
     ).toBeNull();
     expect(mocks.session).not.toHaveBeenCalled();
     expect(mocks.adminStatus).not.toHaveBeenCalled();
@@ -47,14 +47,14 @@ describe("account menu links", () => {
       action: { href: "/login", label: "Sign in", signedIn: false },
       isPortfolioAdmin: null,
     });
-    expect(await getAccountMenu({})).toBeNull();
+    expect(await ProfileMenu({})).toBeNull();
     expect(mocks.adminStatus).not.toHaveBeenCalled();
   });
 
   it("loads administrator access from the verified session", async () => {
     mocks.adminStatus.mockResolvedValue(true);
     mocks.relay.mockReturnValue({ domain: "jobs.example.test" });
-    const menu = await getAccountMenu({ action: ownerAction });
+    const menu = await ProfileMenu({ action: ownerAction });
     expect(mocks.session).toHaveBeenCalledTimes(1);
     expect(mocks.adminStatus).toHaveBeenCalledExactlyOnceWith();
     expect(menu?.props).toMatchObject({
@@ -67,7 +67,7 @@ describe("account menu links", () => {
 
   it("fails closed on administrator status lookup errors", async () => {
     mocks.adminStatus.mockRejectedValue(new Error("unavailable"));
-    const menu = await getAccountMenu({ action: ownerAction });
+    const menu = await ProfileMenu({ action: ownerAction });
     expect(menu?.props.canManagePortfolios).toBe(false);
   });
 });

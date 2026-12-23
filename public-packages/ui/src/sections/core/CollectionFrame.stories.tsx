@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { CollectionFrame } from "./CollectionFrame";
 import { SectionGrid } from "./SectionGrid";
-import { research } from "./SectionViews.examples";
+import { research } from "./SectionViews.fixtures";
 
 const meta = {
   args: {

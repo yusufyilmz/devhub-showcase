@@ -5,7 +5,7 @@ import { Background } from "@mystudio/ui/background";
 
 import { requireWorkspace } from "@/features/auth/services/get-auth";
 
-import { getAccountMenu } from "../../../components/account-menu";
+import { ProfileMenu } from "../../../components/account-menu/ProfileMenu";
 import {
   chatAssistantProposeAction,
   chatAssistantStatusAction,
@@ -41,7 +41,7 @@ export default async function ChatPage({
   return (
     <Background className="min-h-dvh" effect="aurora">
       <StudioChat
-        accountMenu={await getAccountMenu({ protectDraft: true })}
+        accountMenu={<ProfileMenu protectDraft />}
         assistantActions={{
           edit: chatEditAction,
           interviewPrep: chatInterviewPrepAction,

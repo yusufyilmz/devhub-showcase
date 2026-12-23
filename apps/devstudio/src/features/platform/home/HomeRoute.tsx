@@ -9,7 +9,7 @@ import { newSitePath } from "@/features/pageforge/routes";
 import { getHomeAction } from "@/features/platform/home/get-home-links";
 import { HomePage } from "@/features/platform/home/HomePage";
 
-import { getAccountMenu } from "../../../components/account-menu";
+import { ProfileMenu } from "../../../components/account-menu/ProfileMenu";
 
 /** The English homepage at `/` and the Turkish homepage at `/tr` share this route body. */
 export async function renderHome(locale: Locale, preview = false) {
@@ -20,7 +20,7 @@ export async function renderHome(locale: Locale, preview = false) {
   return (
     <>
       <HomePage
-        accountMenu={await getAccountMenu({ action })}
+        accountMenu={action.signedIn ? <ProfileMenu action={action} /> : null}
         action={action}
         chatLauncher={<HomeChatLauncher locale={locale} signedIn={action.signedIn} />}
         createHref={createHref}

@@ -19,7 +19,7 @@ import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 import { studioLayoutLabels } from "@/i18n/layout-labels";
 import { PageLanguage } from "@/i18n/PageLanguage";
 
-import { getAccountMenu } from "../../components/account-menu";
+import { ProfileMenu } from "../../components/account-menu/ProfileMenu";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },
@@ -58,7 +58,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           {action.signedIn && (
             <InterfaceLanguageForm action={saveStudioLocaleAction} compact locale={locale} />
           )}
-          {await getAccountMenu({ action, protectDraft: editor })}
+          <ProfileMenu action={action} protectDraft={editor} />
         </>
       }
     >

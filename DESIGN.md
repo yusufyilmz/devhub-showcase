@@ -997,7 +997,7 @@ In [Navigation](public-packages/ui/CATALOG.md#navigation), keep related parts be
 
 #### Platform and Studio layouts
 
-Use one [PageShell](apps/devstudio/src/components/page-shell/PageShell.tsx) for the document and its providers. [PlatformLayout](public-packages/ui/src/platform/layout/PlatformLayout.tsx) from `@mystudio/ui/platform-layout` supplies the main landmark for product content. [StudioLayout](public-packages/ui/src/studio/layout/StudioLayout.tsx) from `@mystudio/ui/studio-layout` links to the workspace screen’s own main landmark. Hide the footer in the portfolio editor. Both layouts compose the floating Header and responsive Footer. Supply account, language and permission-dependent controls from the app. Site pages keep their own branding and navigation.
+Use one [PageLayout](apps/devstudio/src/components/page-shell/PageLayout.tsx) for the document and its providers. [PlatformLayout](public-packages/ui/src/platform/layout/PlatformLayout.tsx) from `@mystudio/ui/platform-layout` supplies the main landmark for product content. [StudioLayout](public-packages/ui/src/studio/layout/StudioLayout.tsx) from `@mystudio/ui/studio-layout` links to the workspace screen’s own main landmark. Hide the footer in the portfolio editor. Both layouts compose the floating Header and responsive Footer. Supply account, language and permission-dependent controls from the app. Site pages keep their own branding and navigation.
 
 #### Header
 
@@ -1439,7 +1439,7 @@ Use these names for Figma pages and compositions. Existing URLs stay the same.
 - [ ] **StudioLayout.** Compose [StudioHeader](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--header) with workspace links, optional search and tools, examples, help and theme mode. Include [StudioFooter](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--footer) and an editor composition with the footer hidden.
 - [ ] **[Footer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=713-5815).** Preserve the newer styling. Compare [all variants](http://localhost:6006/?path=/story/ui-layout-footer--all-variants), [saved portfolio](http://localhost:6006/?path=/story/ui-layout-footer--saved-portfolio) and [mobile](http://localhost:6006/?path=/story/ui-layout-footer--mobile). Cover owner or product identity, description, grouped links or custom navigation, Explore and contact links, optional action and platform invitation, credit or copyright, language and theme settings. Check missing optional content and stacked mobile rows.
 
-The [root PageShell](apps/devstudio/src/components/page-shell/PageShell.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) scopes appearance. [Runtime storage](packages/runtime/src/storage/themeStorage.ts) owns saved preferences. Keep shared components independent of page ownership.
+The [root PageLayout](apps/devstudio/src/components/page-shell/PageLayout.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) scopes appearance. [Runtime storage](packages/runtime/src/storage/themeStorage.ts) owns saved preferences. Keep shared components independent of page ownership.
 
 ### Appearance and pickers
 
