@@ -21,7 +21,6 @@
   "global": {
     "cacheMaxAge": "14d",
     "cacheMaxSize": "5GB",
-    "concurrency": "3",
     "env": ["CRON_SECRET"],
     "envMode": "strict",
     "inputs": [

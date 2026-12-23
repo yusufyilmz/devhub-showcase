@@ -1,0 +1,13 @@
+/* The slide lifts when the button covering it is hovered or focused. */
+.showcase-link:hover + .themed-frame,
+.showcase-link:focus-visible + .themed-frame {
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--primary) 14%, transparent);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-link:hover + .themed-frame,
+  .showcase-link:focus-visible + .themed-frame {
+    transform: none;
+  }
+}

@@ -1,6 +1,6 @@
 import { Card } from "../../cards/card";
 import { PortfolioSection as Section } from "../../sections/core/PortfolioSection";
-import { SectionFrame } from "../../sections/core/section-frame";
+import { SectionFrame } from "../../sections/core/SectionFrame";
 import { SectionHeading } from "../../sections/core/section-heading";
 import { getPortfolioCopy } from "../languages";
 import { ExperienceList } from "./ExperienceList";

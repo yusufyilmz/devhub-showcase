@@ -3,7 +3,7 @@ import "./about-section.css";
 import { ItemMedia } from "../content/ItemMedia";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItemsFrame } from "../content/SectionItems";
-import { SectionFrame } from "../core/section-frame";
+import { SectionFrame } from "../core/SectionFrame";
 import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 

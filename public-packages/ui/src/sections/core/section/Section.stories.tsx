@@ -209,3 +209,5 @@ export const SurfacePatterns: Story = {
   },
   render: () => <LayoutSurfacePatterns />,
 };
+
+export const Landing: Story = { args: { layout: "landing" } };

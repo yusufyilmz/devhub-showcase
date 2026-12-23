@@ -2,7 +2,7 @@ import { cn } from "cn";
 
 import { SectionItems } from "../content/SectionItems";
 import { isSectionImage } from "../content/section-image";
-import { SectionFrame, sectionFrameProseClassName } from "../core/section-frame";
+import { SectionFrame, sectionFrameProseClassName } from "../core/SectionFrame";
 import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 import { GalleryCollection } from "./GalleryCollection";

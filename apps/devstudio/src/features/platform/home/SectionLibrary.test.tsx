@@ -2,8 +2,9 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { PreviewThemeProvider } from "@mystudio/ui/preview-theme";
+
 import { SectionLibrary } from "./SectionLibrary";
-import { HomePreviewThemeProvider } from "./sections/PreviewTheme";
 
 describe("SectionLibrary", () => {
   afterEach(() => {
@@ -36,9 +37,9 @@ describe("SectionLibrary", () => {
 
   it("passes the Turkish search labels and keeps the selected section while filtering", async () => {
     render(
-      <HomePreviewThemeProvider>
+      <PreviewThemeProvider>
         <SectionLibrary action={{ href: "/login", label: "Giriş", signedIn: false }} locale="tr" />
-      </HomePreviewThemeProvider>,
+      </PreviewThemeProvider>,
     );
     const search = await screen.findByRole(
       "searchbox",

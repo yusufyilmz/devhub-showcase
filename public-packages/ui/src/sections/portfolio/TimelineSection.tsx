@@ -6,7 +6,7 @@ import { Card } from "../../cards/card";
 import { Timeline } from "../../collections/timeline";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItems } from "../content/SectionItems";
-import { SectionFrame, sectionFrameProseClassName } from "../core/section-frame";
+import { SectionFrame, sectionFrameProseClassName } from "../core/SectionFrame";
 import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 

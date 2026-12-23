@@ -4,10 +4,15 @@ import type { ReactNode } from "react";
 
 import { cn } from "../../styles/cn";
 import { HeroSurface } from "../hero-surface";
+import { OrbitHero } from "./OrbitHero";
 import type { HeroBlockProps } from "./types";
 
 /** Introduce a page with a heading, supporting copy, actions and an optional visual. */
-export function HeroBlock({
+export function HeroBlock(props: HeroBlockProps) {
+  return props.layout === "hero-orbit" ? <OrbitHero {...props} /> : <FramedHero {...props} />;
+}
+
+function FramedHero({
   title,
   headingId,
   headingLevel = "h2",

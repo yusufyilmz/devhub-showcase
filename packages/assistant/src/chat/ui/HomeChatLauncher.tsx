@@ -33,8 +33,9 @@ export function HomeChatLauncher({
   return (
     <Section
       aria-labelledby="home-chat-title"
-      className="home-container home-chat-launcher px-4 py-16"
+      className="gap-xl px-4 py-16"
       id="start"
+      layout="landing"
     >
       <ChatWindow
         className="rounded-3xl"

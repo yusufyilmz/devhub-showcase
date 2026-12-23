@@ -4,6 +4,7 @@ import { urls } from "@internal/config";
 import type { Locale } from "@internal/config/i18n";
 import type { PageAction } from "@internal/types";
 import { PlatformLayout } from "@mystudio/ui/platform-layout";
+import { PreviewThemeProvider } from "@mystudio/ui/preview-theme";
 
 import type { LocaleSaveState } from "@/features/account/services/save-account-locale";
 import { platformLayoutLabels } from "@/i18n/layout-labels";
@@ -16,7 +17,6 @@ import { HomeHeroSection } from "./sections/HomeHeroSection";
 import { HomeStudioSection } from "./sections/HomeStudioSection";
 import { HomeThemeSection } from "./sections/HomeThemeSection";
 import { HomeWebsitesSection } from "./sections/HomeWebsitesSection";
-import { HomePreviewThemeProvider } from "./sections/PreviewTheme";
 
 export const portfolioExampleHref = "/portfolios/examples/maya-chen";
 
@@ -52,7 +52,8 @@ export function HomePage({
   return (
     <PlatformLayout
       accountMenu={accountMenu}
-      className="home-page [--footer-control-inset:clamp(0px,760px-50vw,9rem)] max-md:pb-20"
+      // Sections below the first are rendered only as they near the viewport.
+      className="[--footer-control-inset:clamp(0px,760px-50vw,9rem)] max-md:pb-20 [&>main]:overflow-clip [&>main>section:not(:first-child)]:[contain-intrinsic-size:auto_720px] [&>main>section:not(:first-child)]:[content-visibility:auto]"
       contentId="home-content"
       createHref={createHref}
       footerLanguage={<PageLanguage homePage locale={locale} saveLocaleAction={saveLocaleAction} />}
@@ -86,10 +87,10 @@ export function HomePage({
         }}
         locale={locale}
       />
-      <HomePreviewThemeProvider>
+      <PreviewThemeProvider>
         <HomeThemeSection locale={locale} />
         <SectionLibrary action={action} locale={locale} />
-      </HomePreviewThemeProvider>
+      </PreviewThemeProvider>
       <HomeFAQSection locale={locale} />
       <HomeCTASection action={action} createHref={createHref} locale={locale} />
     </PlatformLayout>

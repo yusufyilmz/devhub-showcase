@@ -4,7 +4,7 @@ test("five miniature sites link to their sample or matching starter", async ({ p
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#examples");
   const examples = page.locator("#examples");
-  await expect(examples.locator(".home-site")).toHaveCount(5);
+  await expect(examples.locator('[data-slot="site-mockup"]')).toHaveCount(5);
   await expect(examples.getByRole("link")).toHaveCount(5);
   expect(
     await examples
@@ -40,7 +40,7 @@ test("five miniature sites link to their sample or matching starter", async ({ p
 
 test("miniature sites follow the visitor's light and dark mode", async ({ page }) => {
   await page.goto("/#examples");
-  const site = page.locator('#examples .home-site[data-site="restaurant"]');
+  const site = page.locator('#examples [data-slot="site-mockup"][data-site="restaurant"]');
   const light = await site.evaluate((node) => getComputedStyle(node).backgroundColor);
   await page.getByRole("button", { name: "Appearance controls" }).hover();
   const mode = await page.locator("html").getAttribute("data-mode");

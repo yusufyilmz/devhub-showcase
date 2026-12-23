@@ -861,3 +861,19 @@ export const ExpressiveButtonAllVariants: ExpressiveButtonStory = {
     />
   ),
 };
+
+export const Landing: ButtonStory = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-md">
+      <Button href="#start" size="landing">
+        Primary
+      </Button>
+      <Button href="#start" size="landing" variant="outline">
+        Outline
+      </Button>
+      <Button href="#start" size="landing" variant="link">
+        Link
+      </Button>
+    </div>
+  ),
+};

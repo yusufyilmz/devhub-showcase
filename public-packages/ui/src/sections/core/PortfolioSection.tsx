@@ -1,5 +1,5 @@
 import { cn } from "../../styles/cn";
-import { SectionFrame } from "./section-frame";
+import { SectionFrame } from "./SectionFrame";
 import { SectionHeading } from "./section-heading";
 import type { SectionSurfaceProps } from "./types";
 

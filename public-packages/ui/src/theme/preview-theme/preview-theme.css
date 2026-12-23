@@ -1,0 +1,65 @@
+/*
+ * Unlayered on purpose: a themed frame keeps its own colors over the utilities of whatever it
+ * wraps.
+ */
+.themed-frame {
+  overflow: hidden;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--portfolio-radius, 12px);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+/* Set on an ancestor to lift every frame inside it. */
+.themed-frame-raised .themed-frame {
+  box-shadow: var(--shadow-lg);
+}
+
+.themed-surface,
+.themed-frame[data-portfolio-theme] {
+  --background: rgb(var(--portfolio-bg-dark));
+  --border: rgb(var(--portfolio-border-dark));
+  --card: rgb(var(--portfolio-surface-dark));
+  --foreground: rgb(var(--portfolio-text-dark));
+  --muted-foreground: rgb(var(--portfolio-muted-dark));
+  --secondary: rgb(var(--portfolio-soft-dark));
+
+  color: var(--foreground);
+}
+
+.themed-frame[data-portfolio-theme] {
+  background: var(--background);
+}
+
+.themed-surface .themed-frame {
+  background: var(--card);
+}
+
+:root[data-mode="light"] .themed-surface,
+:root[data-mode="light"] .themed-frame[data-portfolio-theme] {
+  --background: rgb(var(--portfolio-bg-light));
+  --border: rgb(var(--portfolio-border-light));
+  --card: rgb(var(--portfolio-surface-light));
+  --foreground: rgb(var(--portfolio-text-light));
+  --muted-foreground: rgb(var(--portfolio-muted-light));
+  --secondary: rgb(var(--portfolio-soft-light));
+}
+
+/* The preview accent paints the frame's primary color in both modes. */
+.themed-frame[data-preview-accent] {
+  --primary: rgb(var(--portfolio-accent-dark));
+}
+
+:root[data-mode="light"] .themed-frame[data-preview-accent] {
+  --primary: rgb(var(--portfolio-accent-light));
+}
+
+.themed-frame[data-portfolio-theme] .themed-frame-title {
+  font-family: var(--portfolio-display);
+  font-weight: var(--portfolio-heading-weight);
+}
+
+.themed-frame.themed-frame-flat {
+  box-shadow: none;
+}

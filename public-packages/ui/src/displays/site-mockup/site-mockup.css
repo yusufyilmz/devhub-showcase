@@ -1,0 +1,4 @@
+/* A large portfolio mock sits flush with its stage: no top, left or right frame border. */
+.themed-frame.site-mockup-flush {
+  border-width: 0 0 1px;
+}

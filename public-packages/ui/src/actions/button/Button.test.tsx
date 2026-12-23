@@ -135,4 +135,16 @@ describe("Button", () => {
     expect(link.getAttribute("data-variant")).toBe("outline");
     expect(screen.queryByRole("button")).toBeNull();
   });
+
+  it("applies the landing size to links as well as buttons", () => {
+    render(
+      <Button href="/start" size="landing">
+        Start
+      </Button>,
+    );
+    const link = screen.getByRole("link", { name: "Start" });
+    expect(link.dataset.size).toBe("landing");
+    expect(link.className).toContain("min-h-[48px]");
+    expect(link.className).toContain("text-background");
+  });
 });

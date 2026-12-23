@@ -1,18 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { PortfolioDemo } from "@mystudio/ui/portfolio-demo";
+import { PreviewThemeProvider, SharedPreviewThemeFrame } from "@mystudio/ui/preview-theme";
+
 import {
   HomeCTASection,
   HomeFAQSection,
   HomeHeroSection,
   HomeLibrarySection,
-  HomePreviewThemeProvider,
   HomeStudioSection,
   HomeThemeSection,
   HomeWebsitesSection,
-  PortfolioPreview,
-  SharedPreviewThemeFrame,
 } from "./index";
+import { homePortfolioDemo } from "./portfolio-demo";
 
 const action = { href: "/login", label: "Create your portfolio", signedIn: false };
 const createHref = "/studio/sites/new";
@@ -85,7 +86,7 @@ export const ThemeAndLibrary: Story = {
     await expect(canvasElement.querySelectorAll('[data-preview-accent="magenta"]')).toHaveLength(2);
   },
   render: () => (
-    <HomePreviewThemeProvider>
+    <PreviewThemeProvider>
       <HomeThemeSection />
       <HomeLibrarySection action={action} count={1}>
         <SharedPreviewThemeFrame className="p-xl">
@@ -93,14 +94,14 @@ export const ThemeAndLibrary: Story = {
           <p className="text-primary">Design and development</p>
         </SharedPreviewThemeFrame>
       </HomeLibrarySection>
-    </HomePreviewThemeProvider>
+    </PreviewThemeProvider>
   ),
 };
 
 export const Preview: Story = {
   render: () => (
     <div className="mx-auto max-w-xl">
-      <PortfolioPreview />
+      <PortfolioDemo {...homePortfolioDemo} />
     </div>
   ),
 };

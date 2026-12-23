@@ -414,3 +414,11 @@ export const AllVariants: Story = {
     />
   ),
 };
+
+export const Landing: Story = {
+  args: { accent: "without the guesswork.", variant: "landing" },
+};
+
+export const LandingSplit: Story = {
+  args: { accent: "without the guesswork.", layout: "responsive", variant: "landing" },
+};

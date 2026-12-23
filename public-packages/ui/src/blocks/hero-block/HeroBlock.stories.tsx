@@ -76,3 +76,21 @@ export const AllVariants: Story = {
     />
   ),
 };
+
+export const Orbit: Story = {
+  args: {
+    actions: (
+      <>
+        <Button href="#work" size="landing">
+          Start a project
+        </Button>
+        <Button href="#examples" size="landing" variant="link">
+          See examples
+        </Button>
+      </>
+    ),
+    headingLevel: "h1",
+    layout: "hero-orbit",
+  },
+  parameters: { layout: "fullscreen" },
+};

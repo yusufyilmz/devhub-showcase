@@ -1,2 +1,2 @@
-export { LoginPanel } from "./login-panel";
-export { type LoginRoutes, SiteLoginScreen } from "./site-login-screen";
+export { LoginPanel } from "./LoginPanel";
+export { type LoginRoutes, SiteLoginScreen } from "./SiteLoginScreen";

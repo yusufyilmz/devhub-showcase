@@ -41,4 +41,23 @@ describe("SectionHeading", () => {
     expect(heading.hasAttribute("data-text-effect")).toBe(false);
     expect(screen.getByText("this year").getAttribute("data-text-effect")).toBe("gradient");
   });
+
+  it("keeps the landing accent inside the heading, muted on its own line", () => {
+    render(
+      <SectionHeading
+        accent="in one place"
+        description="Build and publish."
+        eyebrow="Studio"
+        id="work"
+        level={2}
+        title="Your work"
+        variant="landing"
+      />,
+    );
+    const heading = screen.getByRole("heading", { level: 2 });
+    expect(heading.id).toBe("work");
+    expect(heading.querySelector("br")).not.toBeNull();
+    expect(heading.querySelector("span")?.textContent).toBe("in one place");
+    expect(screen.getByText("Build and publish.").tagName).toBe("P");
+  });
 });

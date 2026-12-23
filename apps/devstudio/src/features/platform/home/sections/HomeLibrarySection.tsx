@@ -1,15 +1,9 @@
-import "./home.css";
-
 import type { ReactNode } from "react";
 
 import { format, getMessages, type Locale } from "@internal/config/i18n";
 import type { PageAction } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
-import { Card } from "@mystudio/ui/card";
-import { Eyebrow } from "@mystudio/ui/eyebrow";
-import { Section } from "@mystudio/ui/section";
-
-import { homeEyebrowClass, homePrimaryButtonClass } from "./styles";
+import { LibraryBlock } from "@mystudio/ui/library-block";
 
 type HomeLibrarySectionProps = {
   action: PageAction;
@@ -25,56 +19,51 @@ export function HomeLibrarySection({
   locale = "en",
 }: HomeLibrarySectionProps) {
   const {
-    homeLibrarySection,
+    homeLibrarySection: copy,
     homePricingSection: { buttons },
   } = getMessages(locale).home;
-  const { cvImport, templates } = homeLibrarySection.cards;
+  const { cvImport, templates } = copy.cards;
   return (
-    <Section
-      aria-labelledby="library-title"
-      className="home-container home-library max-w-none gap-0 p-0"
+    <LibraryBlock
+      accent={copy.title2}
+      description={format(copy.description, { count })}
+      eyebrow={copy.eyebrow}
+      headingId="library-title"
       id="section-library"
+      stat={{
+        caption: copy.sectionTypesSteps,
+        label: copy.sectionTypes,
+        note: copy.sectionTypesNote,
+        value: count,
+      }}
+      title={copy.title1}
+      workflows={[
+        {
+          action: (
+            <Button className="mt-[20px]" href={action.href} size="landing">
+              {buttons.startCv} <span aria-hidden="true">↗</span>
+            </Button>
+          ),
+          description: cvImport.description,
+          eyebrow: cvImport.eyebrow,
+          id: "cv-import",
+          note: cvImport.note,
+          title: cvImport.title,
+        },
+        {
+          action: (
+            <Button href={action.href} variant="link">
+              {buttons.explore}
+            </Button>
+          ),
+          description: templates.description,
+          eyebrow: templates.eyebrow,
+          id: "templates",
+          title: templates.title,
+        },
+      ]}
     >
-      <div className="home-library-header">
-        <div className="home-section-intro">
-          <Eyebrow className={homeEyebrowClass}>{homeLibrarySection.eyebrow}</Eyebrow>
-          <h2 id="library-title">
-            {homeLibrarySection.title1}
-            <br />
-            <span>{homeLibrarySection.title2}</span>
-          </h2>
-          <p>{format(homeLibrarySection.description, { count })}</p>
-        </div>
-        <div className="home-library-count">
-          <strong>
-            {count}
-            <span>{homeLibrarySection.sectionTypes}</span>
-          </strong>
-          <p>{homeLibrarySection.sectionTypesNote}</p>
-          <span>{homeLibrarySection.sectionTypesSteps}</span>
-        </div>
-      </div>
-
       {children}
-      <div className="home-library-workflows">
-        <Card className="home-plan" layout="custom">
-          <span className="home-feature-index">{cvImport.eyebrow}</span>
-          <h3>{cvImport.title}</h3>
-          <p>{cvImport.description}</p>
-          <Button className={`${homePrimaryButtonClass} mt-[20px]`} href={action.href}>
-            {buttons.startCv} <span aria-hidden="true">↗</span>
-          </Button>
-          <p className="home-sample-note">{cvImport.note}</p>
-        </Card>
-        <Card className="home-plan" layout="custom">
-          <span className="home-feature-index">{templates.eyebrow}</span>
-          <h3>{templates.title}</h3>
-          <p>{templates.description}</p>
-          <Button className="home-text-link" href={action.href} variant="link">
-            {buttons.explore}
-          </Button>
-        </Card>
-      </div>
-    </Section>
+    </LibraryBlock>
   );
 }

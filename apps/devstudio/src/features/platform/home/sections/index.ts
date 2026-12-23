@@ -5,6 +5,4 @@ export { HomeLibrarySection } from "./HomeLibrarySection";
 export { HomeStudioSection } from "./HomeStudioSection";
 export { HomeThemeSection } from "./HomeThemeSection";
 export { HomeWebsitesSection } from "./HomeWebsitesSection";
-export { PortfolioPreview } from "./PortfolioPreview";
-export { HomePreviewThemeProvider, SharedPreviewThemeFrame } from "./PreviewTheme";
 export type { HomeActionProps } from "./types";

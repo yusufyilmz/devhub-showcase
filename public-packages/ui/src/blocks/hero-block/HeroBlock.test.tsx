@@ -49,4 +49,16 @@ describe("HeroBlock", () => {
     rerender(<HeroBlock background={background} headingId="intro" title="Title" />);
     expect(container.querySelector("img")).toBeNull();
   });
+
+  it("draws decorative orbit rings unless the orbit layout gets its own visual", () => {
+    const { container, rerender } = render(
+      <HeroBlock headingId="intro" headingLevel="h1" layout="hero-orbit" title="Title" />,
+    );
+    expect(screen.getByRole("region", { name: "Title" }).dataset.sectionLayout).toBe("hero-orbit");
+    expect(container.querySelector(".hero-orbit")?.getAttribute("aria-hidden")).toBe("true");
+
+    rerender(<HeroBlock headingId="intro" layout="hero-orbit" title="Title" visual={visual} />);
+    expect(container.querySelector(".hero-orbit")).toBeNull();
+    expect(screen.getByTestId("preview")).toBeTruthy();
+  });
 });

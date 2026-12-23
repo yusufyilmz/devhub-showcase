@@ -1,6 +1,6 @@
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItemsFrame } from "../content/SectionItems";
-import { SectionFrame } from "../core/section-frame";
+import { SectionFrame } from "../core/SectionFrame";
 import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 import { RoleRow } from "./RoleRow";

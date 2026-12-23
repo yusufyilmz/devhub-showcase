@@ -8,10 +8,10 @@ test("landing styles retain their pre-migration desktop and mobile metrics", asy
   await page.setViewportSize({ height: 900, width: 1280 });
   await page.goto("/");
 
-  const hero = page.locator(".home-hero");
+  const hero = page.locator('[data-section-layout="hero-orbit"]');
   const title = hero.getByRole("heading", { level: 1 });
-  const description = hero.locator(".home-hero-description");
-  const intro = page.locator("#features .home-section-intro h2").first();
+  const description = hero.locator(".hero-orbit-copy > p:not(.eyebrow)");
+  const intro = page.locator("#features h2").first();
 
   await expect(hero).toHaveCSS("display", "grid");
   await expect(hero).toHaveCSS("gap", "70px");
@@ -62,7 +62,10 @@ test("homepage introduces PageForge and starts page creation", async ({ page }) 
     "href",
     "#examples",
   );
-  await page.locator(".home-hero").getByRole("link", { name: "Create your website" }).click();
+  await page
+    .locator(".hero-orbit-backdrop")
+    .getByRole("link", { name: "Create your website" })
+    .click();
   await expect(page).toHaveURL("/login?next=%2Fstudio%2Fsites%2Fnew");
 });
 
@@ -99,7 +102,7 @@ test("the section gallery follows the preview controls and returns keyboard focu
   await page.locator("#themes").getByRole("radio", { name: "magenta" }).click();
   const library = page.locator("#section-library");
   await library.scrollIntoViewIfNeeded();
-  await expect(library.locator(".home-section-frame")).toHaveAttribute(
+  await expect(library.locator(".themed-frame-flat")).toHaveAttribute(
     "data-preview-accent",
     "magenta",
   );
@@ -121,7 +124,7 @@ test("Platform defaults to dark and an explicit light choice survives navigation
   await expect(root).toHaveAttribute("data-theme", "platform");
   await expect(root).toHaveAttribute("data-mode", "dark");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 17, 27)");
-  await expect(page.locator('.home-hero-background [data-layer="gradient"]')).toHaveCSS(
+  await expect(page.locator('.hero-orbit-backdrop [data-layer="gradient"]')).toHaveCSS(
     "background-image",
     /radial-gradient/,
   );
@@ -184,8 +187,8 @@ test("portfolio preview stays straight and matches the active theme and accent",
   await palettePicker.getByText("Emerald", { exact: true }).click();
   await expect(palettePicker.getByRole("radio", { name: "Emerald" })).toBeChecked();
   await page.keyboard.press("Escape");
-  const preview = page.locator("#preview .home-preview-browser");
-  await expect(page.locator(".home-preview-wrap")).toHaveCSS("transform", "none");
+  const preview = page.locator("#preview .themed-frame");
+  await expect(page.locator("#preview")).toHaveCSS("transform", "none");
   for (const mode of ["dark", "light", "dark"] as const) {
     if (mode !== (await page.locator("html").getAttribute("data-mode"))) {
       await page.getByRole("button", { name: "Appearance controls" }).hover();
@@ -200,7 +203,7 @@ test("portfolio preview stays straight and matches the active theme and accent",
     };
     await expect(preview).toHaveCSS("background-color", palette.surface);
     await expect(preview).toHaveCSS("color", palette.text);
-    await expect(preview.locator(".home-preview-chrome")).toHaveCSS(
+    await expect(preview.locator(":scope > div").first()).toHaveCSS(
       "background-color",
       palette.soft,
     );
@@ -216,7 +219,7 @@ test("portfolio preview stays straight and matches the active theme and accent",
         accent,
         `--portfolio-accent-${mode}`,
       );
-      await expect(page.locator(".home-sample-intro h2 span")).toHaveCSS("color", accentColor);
+      await expect(page.locator(".portfolio-demo-intro h2 span")).toHaveCSS("color", accentColor);
       await expect(previewCv).toHaveCSS("background-color", accentColor);
       await expect(previewCv).toHaveCSS("color", palette.surface);
     }
@@ -230,9 +233,9 @@ test("portfolio preview stays straight and matches the active theme and accent",
 test("homepage effects preserve the backdrop and controls in reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const backdrop = page.locator('.home-hero-background [data-background-effect="aurora"]');
+  const backdrop = page.locator('.hero-orbit-backdrop [data-background-effect="aurora"]');
   const heroTitle = page.getByRole("heading", { level: 1 });
-  await expect(heroTitle).toHaveCSS("animation-name", "home-enter");
+  await expect(heroTitle).toHaveCSS("animation-name", "hero-orbit-enter");
   expect(
     await backdrop.evaluate((element) => getComputedStyle(element, "::before").backgroundImage),
   ).toContain("radial-gradient");

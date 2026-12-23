@@ -11,9 +11,13 @@ export type HeroBlockProps = Omit<ComponentProps<"section">, "title"> & {
   actions?: ReactNode;
   notes?: ReactNode;
   visual?: ReactNode;
-  /** Centered and cinematic layouts always center their copy. */
+  /** Centered and cinematic layouts always center their copy. `hero-orbit` ignores it. */
   alignment?: "left" | "center" | "right";
-  layout?: "hero-centered" | "hero-cover" | "hero-cinematic";
+  /**
+   * `hero-orbit` is a full-height marketing opening on an aurora backdrop, with orbit rings
+   * unless `visual` is given. `className` then styles the full-width backdrop.
+   */
+  layout?: "hero-centered" | "hero-cover" | "hero-cinematic" | "hero-orbit";
   /** Media behind the cinematic layout. Other layouts ignore it. */
   background?: Pick<HeroSurfaceOptions, "media" | "labels" | "autoPlay">;
 };

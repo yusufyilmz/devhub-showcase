@@ -137,7 +137,7 @@ export default function LibraryPreviews({ locale }: { locale: Locale }) {
   return (
     <>
       <LibraryPicker
-        className="home-library-demo"
+        className="mt-[40px]"
         emptyMessage={picker.empty}
         filterLabel={picker.filter}
         footer={picker.note}

@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { cn } from "../../styles/cn";
-import { AccountIdentity } from "../account-identity";
+import { AccountIdentity } from "../AccountIdentity";
 
 export type UserMenuTriggerLayout = "full" | "compact" | "centered";
 

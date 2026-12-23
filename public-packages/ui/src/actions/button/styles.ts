@@ -43,6 +43,12 @@ const compactSize = {
   xl: "h-10 gap-1 px-4 text-sm",
 } as const;
 
+const landingSize =
+  "min-h-[48px] gap-[30px] rounded-[6px] px-[20px] py-[14px] text-[12px] leading-[calc(1.25/0.875)] font-[650] no-underline transition-[transform,box-shadow] duration-200 ease-[ease] motion-reduce:transition-none [&:hover]:[box-shadow:0_7px_24px_color-mix(in_srgb,var(--primary)_15%,transparent)] [&:hover]:[transform:translateY(-2px)] motion-reduce:[&:hover]:[transform:none]";
+
+const landingLinkSize =
+  "h-8 gap-[12px] border-b-border px-3 py-[9px] text-[12px] leading-[calc(1.25/0.875)] no-underline hover:no-underline [&:hover]:text-primary";
+
 /* Studio types keep their colour at 60% when disabled; compact types turn muted. */
 const studioDisabled = "font-semibold disabled:opacity-60";
 const compactDisabled =
@@ -80,6 +86,15 @@ export const buttonVariants = Object.assign(
             ["default", "outline", "secondary", "ghost", "text", "link", "destructive"] as const
           ).map((variant) => ({ className: compactSize[size], size, variant })),
         ]),
+        // Large marketing-page call to action. Listed last, so it wins over the type classes.
+        {
+          className: landingSize,
+          size: "landing",
+          variant: ["primary", "outline", "default", "secondary", "subtle"],
+        },
+        { className: "text-background hover:bg-primary", size: "landing", variant: "primary" },
+        // A quiet second action beside the filled one.
+        { className: landingLinkSize, size: "landing", variant: "link" },
       ],
       defaultVariants: { appearance: "classic", size: "md", variant: "primary" },
       variants: {
@@ -96,6 +111,7 @@ export const buttonVariants = Object.assign(
           "icon-lg": "size-9",
           "icon-sm": "size-7 rounded-md",
           "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
+          landing: "",
           lg: "",
           md: "",
           sm: "",

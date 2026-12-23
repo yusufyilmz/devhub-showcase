@@ -74,8 +74,12 @@ Keep component rows inside the `component-catalog` markers. `devtools catalogs -
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
 | CTABlock | Close a section with a call to action, optionally with a 400ms entrance. | `@mystudio/ui/cta-block` | [Entry](src/blocks/cta-block/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-cta-block--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=122-517) |
-| HeroBlock | Introduce a page with a heading, copy, actions and a visual in split, centered, cover or cinematic layouts. | `@mystudio/ui/hero-block` | [Entry](src/blocks/hero-block/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-hero-block--default) | Pending |
+| HeroBlock | Introduce a page with a heading, copy, actions and a visual in split, centered, cover, cinematic or orbit layouts. | `@mystudio/ui/hero-block` | [Entry](src/blocks/hero-block/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-hero-block--default) | Pending |
 | HeroSurface | Place hero content over an image, GIF or video with an overlay and a play or pause control. | `@mystudio/ui/hero-surface` | [Entry](src/blocks/hero-surface/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-hero-surface--default) | Pending |
+| FeatureBlock | Present features as numbered cards with a decorative cue and details on demand. | `@mystudio/ui/feature-block` | [Entry](src/blocks/feature-block/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-feature-block--default) | Pending |
+| LibraryBlock | Introduce a library with a headline count and ways to start. | `@mystudio/ui/library-block` | [Entry](src/blocks/library-block/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-library-block--default) | Pending |
+| ShowcaseBlock | Page through example websites and open each in a full preview. | `@mystudio/ui/showcase-block` | [Entry](src/blocks/showcase-block/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-showcase-block--default) | Pending |
+| ThemeDemoBlock | Let a visitor try theme styles and accents on a sample profile. | `@mystudio/ui/theme-demo-block` | [Entry](src/blocks/theme-demo-block/index.ts) | [Default](http://localhost:6006/?path=/story/ui-blocks-theme-demo-block--default) | Pending |
 
 ### Cards
 
@@ -157,6 +161,8 @@ Keep component rows inside the `component-catalog` markers. `devtools catalogs -
 | Cover | Head a profile with cover media, an overlapping avatar, the name and one action. | `@mystudio/ui/cover` | [Entry](src/displays/cover/index.ts) | [Default](http://localhost:6006/?path=/story/ui-displays-cover--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=714-6418) |
 | IFramePreview | Preview a website in a sandboxed, scalable frame with an open link. | `@mystudio/ui/iframe-preview` | [Entry](src/displays/iframe-preview/index.ts) | [Default](http://localhost:6006/?path=/story/ui-displays-iframe-preview--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=950-18507) |
 | SitePreview | Switch between portfolio and CV content in a browser frame. | `@mystudio/ui/site-preview` | [Entry](src/displays/site-preview/index.ts) | [Default](http://localhost:6006/?path=/story/ui-displays-site-preview--wide) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1411-2239) |
+| SiteMockup | Show a miniature sample website in a themed browser frame. | `@mystudio/ui/site-mockup` | [Entry](src/displays/site-mockup/index.ts) | [Default](http://localhost:6006/?path=/story/ui-displays-site-mockup--portfolio) | Pending |
+| PortfolioDemo | Show one sample profile as a portfolio and as a CV. | `@mystudio/ui/portfolio-demo` | [Entry](src/displays/portfolio-demo/index.ts) | [Default](http://localhost:6006/?path=/story/ui-displays-portfolio-demo--default) | Pending |
 | KeyValue | Pair a label with its metadata value. | `@mystudio/ui/key-value` | [Entry](src/displays/key-value/index.ts) | [Default](http://localhost:6006/?path=/story/ui-displays-key-value--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2232-5581) |
 | Lightbox | Preview one image or item from a set full screen, with previous and next controls. | `@mystudio/ui/lightbox` | [Entry](src/displays/lightbox/index.ts) | [Default](http://localhost:6006/?path=/story/ui-displays-lightbox--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=729-8044) |
 | LocationMap | Show a place on OpenStreetMap after the visitor asks to load it. | `@mystudio/ui/location-map` | [Entry](src/displays/location-map/index.ts) | [Default](http://localhost:6006/?path=/story/ui-displays-location-map--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=950-18569) |
@@ -246,6 +252,7 @@ Keep component rows inside the `component-catalog` markers. `devtools catalogs -
 | --- | --- | --- | --- | --- | --- |
 | MotionPresence | Animate content that must also animate as it is removed. | `@mystudio/ui/motion-presence` | [Entry](src/motion/MotionPresence.tsx) | [Default](http://localhost:6006/?path=/story/ui-motion--presence-exit) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2620-3634) |
 | ThemeScope | Theme one preview, page or section without changing the rest. | `@mystudio/ui/theme-scope` | [Entry](src/theme/theme-scope/index.ts) | [Default](http://localhost:6006/?path=/story/ui-theme-theme-scope--default) | Pending |
+| PreviewThemeFrame | Paint previews with a shared demo theme and accent that are never saved. | `@mystudio/ui/preview-theme` | [Entry](src/theme/preview-theme/index.ts) | [Default](http://localhost:6006/?path=/story/ui-theme-preview-theme-frame--default) | Pending |
 
 ### Layout
 

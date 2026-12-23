@@ -12,9 +12,8 @@ import {
   type CustomSection,
   getSectionRenderers,
 } from "@internal/types";
+import { SharedPreviewThemeFrame } from "@mystudio/ui/preview-theme";
 import { ToggleGroup, ToggleGroupItem } from "@mystudio/ui/toggle-group";
-
-import { SharedPreviewThemeFrame } from "./sections/PreviewTheme";
 
 function rendererLabel(id: string) {
   const words = id.replaceAll("-", " ");
@@ -54,7 +53,7 @@ export function SectionVariantPreview({
           ))}
         </ToggleGroup>
       )}
-      <SharedPreviewThemeFrame className="home-section-frame p-md">
+      <SharedPreviewThemeFrame className="p-md" flat>
         <LiveSectionPreview
           embedded
           exampleId={exampleId}

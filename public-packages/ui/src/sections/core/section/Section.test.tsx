@@ -78,4 +78,11 @@ describe("Section", () => {
       screen.getByRole("figure", { name: "Selected work" }).closest("[aria-hidden]"),
     ).toBeNull();
   });
+
+  it("sizes a landing section to the page width with its own gutters", () => {
+    render(<Section aria-label="Work" layout="landing" />);
+    const section = screen.getByRole("region", { name: "Work" });
+    expect(section.dataset.layout).toBe("landing");
+    expect(section.className).toContain("var(--landing-width,1200px)");
+  });
 });

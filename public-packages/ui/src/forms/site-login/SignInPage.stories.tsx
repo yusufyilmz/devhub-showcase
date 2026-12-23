@@ -3,7 +3,7 @@ import { expect, fn } from "storybook/test";
 
 import { ThemeToggle } from "../../navigation/theme-toggle";
 import { StoryGallery } from "../../story-helpers/StoryGallery";
-import { SiteLoginScreen } from "./site-login-screen";
+import { SiteLoginScreen } from "./SiteLoginScreen";
 
 const meta = {
   args: {

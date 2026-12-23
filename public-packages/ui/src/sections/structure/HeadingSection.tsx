@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-import { SectionFrame } from "../core/section-frame";
+import { SectionFrame } from "../core/SectionFrame";
 import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 

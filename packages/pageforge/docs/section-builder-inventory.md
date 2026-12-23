@@ -134,7 +134,7 @@ The PR supplied same-name candidates for all eight paths. [StepList](../../../pu
 | `home-section/hero.tsx` | [HomeHeroSection](../../../apps/devstudio/src/features/platform/home/sections/HomeHeroSection.tsx) in [HomePage](../../../apps/devstudio/src/features/platform/home/HomePage.tsx) | Compare responsive media and actions. |
 | `live-section-preview/live-section-preview.tsx` | [SectionGallery](../../../apps/devstudio/src/features/platform/home/SectionGallery.tsx) via `@internal/pageforge/portfolio/section-catalog` | Check editor selection for every migrated variant. |
 | `renderers/renderers.tsx` | [RenderSection](../../../public-packages/ui/src/sections/RenderSection.tsx) | Compare saved renderer aliases and visibility. |
-| `section/section-content-frame.tsx` | [Portfolio SectionFrame](../../../public-packages/ui/src/sections/core/section-frame.tsx) and [composed sections](../src/editor/preview/ComposedSection.tsx) | Compare heading variants, landmarks and optional backgrounds. |
+| `section/section-content-frame.tsx` | [Portfolio SectionFrame](../../../public-packages/ui/src/sections/core/SectionFrame.tsx) and [composed sections](../src/editor/preview/ComposedSection.tsx) | Compare heading variants, landmarks and optional backgrounds. |
 | `studio/configured-section.tsx` | [ConfiguredSection](../src/editor/portfolio/ConfiguredSection.tsx) via `@internal/pageforge/portfolio/ui` | Recheck selection identity, filters and anchors across old documents. |
 
 ## Private controls

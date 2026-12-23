@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "../../../overlays/dropdown-menu";
 import { Header } from "../../header";
-import { HeaderNav } from "./header-nav";
+import { HeaderNav } from "./HeaderNav";
 import { headerStyles } from "./styles";
 import type { PortfolioHeaderProps, PortfolioLink } from "./types";
 

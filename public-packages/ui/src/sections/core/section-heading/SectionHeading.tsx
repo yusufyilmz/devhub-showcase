@@ -3,6 +3,7 @@ import { Eyebrow } from "../../../typography/eyebrow";
 import { headingTextEffect, textEffectClass } from "../../../typography/heading-styles";
 import { Typography } from "../../../typography/typography";
 import {
+  landingEyebrowClass,
   responsiveSectionHeadingSizes,
   sectionHeadingAccentStyles,
   sectionHeadingSizes,
@@ -11,7 +12,59 @@ import type { SectionHeadingLevel, SectionHeadingProps } from "./types";
 
 const headingTags: Record<SectionHeadingLevel, "h1" | "h2" | "h3"> = { 1: "h1", 2: "h2", 3: "h3" };
 
-export function SectionHeading({
+export function SectionHeading(props: SectionHeadingProps) {
+  return props.variant === "landing" ? <LandingHeading {...props} /> : <FrameHeading {...props} />;
+}
+
+/** Marketing-page intro. `responsive` puts the description in a second column. */
+function LandingHeading({
+  id,
+  eyebrow,
+  title,
+  description,
+  level,
+  layout = "standalone",
+  accent,
+  actions,
+  className,
+}: SectionHeadingProps) {
+  const Heading = headingTags[level];
+  const split = layout === "responsive";
+  const intro = (
+    <>
+      {eyebrow && <Eyebrow className={landingEyebrowClass}>{eyebrow}</Eyebrow>}
+      <Heading
+        className={cn("mt-[17px] mb-[20px]", sectionHeadingSizes.landing)}
+        data-heading-variant="landing"
+        id={id}
+      >
+        {title}
+        {accent && (
+          <>
+            <br />
+            <span className={sectionHeadingAccentStyles.landing}>{accent}</span>
+          </>
+        )}
+      </Heading>
+    </>
+  );
+  return (
+    <div
+      className={cn(split && "grid items-end gap-md md:grid-cols-[3fr_2fr]", className)}
+      data-heading-layout={layout}
+    >
+      {split ? <div>{intro}</div> : intro}
+      {description && (
+        <p className="max-w-[510px] text-[14px] leading-[1.9] text-muted-foreground max-[761px]:text-[13px]">
+          {description}
+        </p>
+      )}
+      {actions && <div className="flex flex-wrap items-center gap-s">{actions}</div>}
+    </div>
+  );
+}
+
+function FrameHeading({
   id,
   eyebrow,
   title,

@@ -1,0 +1,84 @@
+/* The concentric rings scale together. Dots on the outer ring follow its rotation. */
+.hero-orbit-light {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    color-mix(in srgb, var(--primary) 14%, transparent),
+    transparent 45%
+  );
+}
+
+.hero-orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 82.35%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 70px color-mix(in srgb, var(--primary) 8%, transparent),
+    inset 0 0 50px color-mix(in srgb, var(--primary) 5%, transparent);
+  translate: -50% -50%;
+  animation: hero-orbit-spin 38s linear infinite;
+}
+
+.hero-orbit-ring-inner {
+  width: 64.7%;
+  border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+  animation: hero-orbit-spin 50s linear infinite reverse;
+}
+
+.hero-orbit-ring-outer {
+  width: 100%;
+  border-color: color-mix(in srgb, var(--primary) 13%, transparent);
+  transform: rotate(45deg);
+  animation-duration: 65s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-orbit-copy > :not(h1, h2) {
+    animation: hero-orbit-enter var(--transition-slow, 550ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-orbit-copy > :nth-child(3) {
+    animation-delay: 55ms;
+  }
+
+  .hero-orbit-copy > :nth-child(4) {
+    animation-delay: 110ms;
+  }
+
+  .hero-orbit-copy > :nth-child(5) {
+    animation-delay: 165ms;
+  }
+
+  .hero-orbit-copy > :focus-within {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-ring {
+    animation: none;
+  }
+}
+
+@keyframes hero-orbit-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes hero-orbit-enter {
+  from {
+    opacity: 0.42;
+    translate: 0 14px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

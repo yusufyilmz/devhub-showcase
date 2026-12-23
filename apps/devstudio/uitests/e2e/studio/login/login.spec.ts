@@ -2,7 +2,10 @@ import { expect, test } from "@playwright/test";
 
 test("visitors reach login and cannot open an editor", async ({ page }) => {
   await page.goto("/");
-  await page.locator(".home-hero").getByRole("link", { name: "Create your website" }).click();
+  await page
+    .locator(".hero-orbit-backdrop")
+    .getByRole("link", { name: "Create your website" })
+    .click();
   await expect(page).toHaveURL("/login?next=%2Fstudio%2Fsites%2Fnew");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Welcome to your");
   await expect(page.getByLabel("Email", { exact: true })).toBeVisible();

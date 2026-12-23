@@ -4,7 +4,7 @@ import { Button } from "../../actions/button";
 import { LocationMap } from "../../displays/location-map";
 import { safeLink as isWebLink } from "../../utils/safe-link";
 import { PreviewEmbed } from "../content/PreviewEmbed";
-import { SectionFrame } from "../core/section-frame";
+import { SectionFrame } from "../core/SectionFrame";
 import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 import { loadingLabels } from "./map-labels";

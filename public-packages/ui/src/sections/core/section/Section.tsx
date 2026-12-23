@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 
 import { cn } from "../../../styles/cn";
 
-export type SectionLayout = "contained" | "compact" | "reading" | "bleed" | "custom";
+export type SectionLayout = "contained" | "compact" | "reading" | "bleed" | "landing" | "custom";
 
 export interface SectionProps extends HTMLAttributes<HTMLElement> {
   /** Optional decorative layer behind the section content. */
@@ -23,6 +23,9 @@ const layoutClasses = {
   compact: "w-full gap-lg px-lg py-xl",
   contained: "mx-auto w-full max-w-[75rem] gap-xl p-2xl",
   custom: "",
+  // Set `--landing-width` on an ancestor to change the widest column.
+  landing:
+    "mx-auto w-[min(var(--landing-width,1200px),calc(100%-80px))] max-[1001px]:w-[calc(100%-52px)] max-[761px]:w-[calc(100%-40px)] max-[381px]:w-[calc(100%-32px)]",
   reading: "mx-auto w-full max-w-[47.5rem] gap-xl px-xl py-(--spacing-2xl)",
 } satisfies Record<SectionLayout, string>;
 

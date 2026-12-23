@@ -1,29 +1,21 @@
-import "./home.css";
-
 import { getMessages, type Locale } from "@internal/config/i18n";
-import { Eyebrow } from "@mystudio/ui/eyebrow";
-import { FAQList } from "@mystudio/ui/faq-list";
-import { Section } from "@mystudio/ui/section";
-
-import { homeEyebrowClass } from "./styles";
+import { FAQBlock } from "@mystudio/ui/sections/help";
 
 export function HomeFAQSection({ locale = "en" }: { locale?: Locale }) {
   const { homeFAQSection: copy } = getMessages(locale).home;
   return (
-    <Section
-      aria-labelledby="questions-title"
-      className="home-container home-faq max-w-none p-0"
+    <FAQBlock
+      accent={copy.title2}
+      eyebrow={copy.eyebrow}
+      headingId="questions-title"
       id="questions"
-    >
-      <div className="home-section-intro">
-        <Eyebrow className={homeEyebrowClass}>{copy.eyebrow}</Eyebrow>
-        <h2 id="questions-title">
-          {copy.title1}
-          <br />
-          <span>{copy.title2}</span>
-        </h2>
-      </div>
-      <FAQList items={copy.items} />
-    </Section>
+      items={copy.items.map(({ answer, question }) => ({
+        content: answer,
+        id: question,
+        title: question,
+      }))}
+      title={copy.title1}
+      variant="landing"
+    />
   );
 }

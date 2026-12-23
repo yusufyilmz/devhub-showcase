@@ -14,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "../../overlays/dropdown-menu";
 import { cn } from "../../styles/cn";
-import { AccountIdentity } from "../account-identity";
+import { AccountIdentity } from "../AccountIdentity";
 import { navigationMenuShadow } from "../menu-styles";
 import { ProfileMenuBackdrop } from "./ProfileMenuBackdrop";
 import type { ProfileMenuPanelProps, ProfileMenuProps } from "./types";

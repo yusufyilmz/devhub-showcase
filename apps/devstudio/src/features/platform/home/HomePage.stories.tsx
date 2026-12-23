@@ -23,7 +23,7 @@ export const Visitor: Story = {
     await canvas.findByRole("searchbox", {}, { timeout: 10000 });
     if (
       !canvasElement.querySelector(
-        '#section-library .home-section-frame[data-preview-accent="magenta"]',
+        '#section-library .themed-frame-flat[data-preview-accent="magenta"]',
       )
     ) {
       throw new Error("The section library should follow the selected preview accent.");

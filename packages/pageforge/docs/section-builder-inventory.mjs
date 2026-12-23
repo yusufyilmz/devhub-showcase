@@ -450,7 +450,7 @@ const support = {
   "faq.tsx": "apps/devstudio/src/features/platform/home/sections/HomeFAQSection.tsx",
   "hero.tsx": "apps/devstudio/src/features/platform/home/sections/HomeHeroSection.tsx",
   "renderers.tsx": `${sections}RenderSection.tsx`,
-  "section-content-frame.tsx": `${sections}core/section-frame.tsx`,
+  "section-content-frame.tsx": `${sections}core/SectionFrame.tsx`,
 };
 for (const row of sources) {
   row.variantReview = "Not verified";

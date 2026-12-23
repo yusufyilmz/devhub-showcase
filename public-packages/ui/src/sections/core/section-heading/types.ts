@@ -11,7 +11,8 @@ export type SectionHeadingVariant =
   | "display-lg"
   | "theme-accent"
   | "library"
-  | "library-stat";
+  | "library-stat"
+  | "landing";
 
 export type SectionHeadingProps = {
   id: string;

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Card } from "../../cards/card";
 import { cn } from "../../styles/cn";
 import { SectionCollection } from "../core/SectionCollection";
-import { SectionFrame, sectionFrameProseClassName } from "../core/section-frame";
+import { SectionFrame, sectionFrameProseClassName } from "../core/SectionFrame";
 import { SectionHeading } from "../core/section-heading";
 import type { SectionItem } from "../core/types";
 import { StepList } from "../help/StepList";

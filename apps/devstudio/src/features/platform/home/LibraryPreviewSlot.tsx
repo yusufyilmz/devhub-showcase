@@ -27,7 +27,7 @@ export function LibraryPreviewSlot({ locale }: { locale: Locale }) {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
-  const pending = <div aria-hidden="true" className="home-library-placeholder" ref={placeholder} />;
+  const pending = <div aria-hidden="true" className="min-h-[720px]" ref={placeholder} />;
   return ready ? (
     <Suspense fallback={pending}>
       <LibraryPreviews locale={locale} />
