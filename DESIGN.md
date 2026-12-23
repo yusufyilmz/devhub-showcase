@@ -434,7 +434,7 @@ Use `--blur-level` and `--opacity-level` for new components. The [appearance rul
 
 The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/appearance/font.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
 
-The [RGB defaults](public-packages/ui/src/styles/foundation/platform-rgb.css) supply channels for the [PageForge adapter](public-packages/ui/src/portfolio/layouts/portfolio.css). On Platform and portfolio roots with a resolved mode, the adapter maps them to semantic roles only when both `data-brand` and `data-theme` are absent. The [Tailwind mapping](public-packages/ui/src/styles/tokens/color/tailwind.css) exposes these roles as utilities.
+The [RGB defaults](public-packages/ui/src/styles/foundation/platform-rgb.css) supply channels for the [PageForge adapter](public-packages/ui/src/layout/portfolio/pages/portfolio.css). On Platform and portfolio roots with a resolved mode, the adapter maps them to semantic roles only when both `data-brand` and `data-theme` are absent. The [Tailwind mapping](public-packages/ui/src/styles/tokens/color/tailwind.css) exposes these roles as utilities.
 
 #### Shared interface themes in Figma
 
@@ -442,7 +442,7 @@ In [Foundations](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?no
 
 Use `winter` and `royal-indigo` with [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) or the [shared appearance options](public-packages/ui/src/theme/model/appearance.ts). Both use Platform’s non-color defaults. The legacy picker still offers Platform and Studio. Keep the Indigo brand, legacy accent and portfolio themes independent. In the personal appearance dialog, the single reset beside Search restores Page default and follows the device’s color mode.
 
-The [archived UI sync plan](.agents/archive/2026-12-20-mystudio-ui-publish-sync.md) records the 59 roles checked in Chromium against the live library on 20 December. Keep the five shared dark selection and background colors in the [extended palettes](public-packages/ui/src/styles/tokens/color/interface-roles.css) as supplied. Keep Footer on the page palette. Royal Indigo Light footer text on the dedicated dark footer surface measures only 1.08:1.
+[extended palettes](public-packages/ui/src/styles/tokens/color/interface-roles.css) as supplied. Keep Footer on the page palette. Royal Indigo Light footer text on the dedicated dark footer surface measures only 1.08:1.
 
 Use the [status colors](public-packages/ui/src/styles/tokens/color/tailwind.css) on StatusIndicator dots and on the info and success treatments in Tag, Chip, Banner and Toast. Other themes fall back to their existing semantic colors. On tinted light tiles, the icon stroke mixes in foreground for contrast. Keep the text label visible. Interactive Tag and Chip actions and Carousel indicators need at least a 24 × 24 px target and a separate visible focus outline for each action.
 
@@ -1242,7 +1242,7 @@ Use the [design review mode guide](.agents/skills/design-review/SKILL.md#choose-
 
 For published changes start with [release comparison](.agents/skills/design-implementation/workflows/compare-and-sync.md#published-releases) and [`pnpm figma:diff`](public-packages/devtools/README.md#figma-release-comparison). Confirm both version IDs and scope. Even an empty master diff requires separate variable evidence for that pair. Mark missing release evidence **Not verified**.
 
-Use [design and code review](.agents/skills/design-implementation/workflows/compare-and-sync.md#match-the-same-experience) to separate shared token changes from component differences. Report where code is better and where behavior or structure diverges substantially. Both may apply. The [archived MyStudio theme sync](.agents/archive/2026-12-20-mystudio-ui-publish-sync.md) covered shared theme definitions, tokens and focused tests. Its approved follow-up retained the searchable picker, one System and Page default reset, the readable Footer and the selected card's border and badge.
+Use [design and code review](.agents/skills/design-implementation/workflows/compare-and-sync.md#match-the-same-experience) to separate shared token changes from component differences. Report where code is better and where behavior or structure diverges substantially. Both may apply. Its approved follow-up retained the searchable picker, one System and Page default reset, the readable Footer and the selected card's border and badge.
 
 Before resizing a component, [match its variant and parent width](public-packages/ui/tools/design-library.md#match-the-story-to-the-reference). The 20 December local replay resolved all 11 differences against the 12 December sample by correcting Storybook fixtures. The compact Button and Studio primary keep their distinct sizes. The mobile Cover fits its parent. Check [sidebar focus and phone layouts](docs/testing/manual-testing.md#ui-design-library-pilot) separately from frame dimensions.
 
@@ -1268,7 +1268,7 @@ Choose the plan that owns the master. Use the [same checklist](#execution-checkl
 
 #### Completed local reviews
 
-- [Chat and AI](docs/testing/manual-testing.md#ui-chat) tracks Storybook and Dev Mode follow-up for [UIV2-033](https://app.notion.com/p/43131f7bdb5681d9a649eb10336205f2) and [UIV2-034](https://app.notion.com/p/43131f7bdb5681c5949bf01a202a173b). The [archived Companion plan](.agents/archive/2026-12-09-agent-companion-development-plan.md#4-verify-and-roll-out) lists separate rollout checks.
+- [Chat and AI](docs/testing/manual-testing.md#ui-chat) tracks Storybook and Dev Mode follow-up for [UIV2-033](https://app.notion.com/p/43131f7bdb5681d9a649eb10336205f2) and [UIV2-034](https://app.notion.com/p/43131f7bdb5681c5949bf01a202a173b).
 - [Planning](docs/testing/manual-testing.md#ui-planning) covers calendar and board checks for [UIV2-029](https://app.notion.com/p/43131f7bdb5681c899bdc722554e8e2a) and [UIV2-030](https://app.notion.com/p/43131f7bdb56813b83f9d9fc2837925a).
 - [Homepage](docs/testing/manual-testing.md#home) covers the app composition and its reusable UI controls.
 
