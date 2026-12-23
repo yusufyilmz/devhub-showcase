@@ -1,5 +1,15 @@
 # @mystudio/ui
 
+## 2.0.0
+
+### Major Changes
+
+- 549bad7: The `./portfolio`, `./portfolio/appearance`, `./portfolio/catalog` and `./portfolio/controls` import paths are removed. Import from the new paths instead: `portfolio-appearance`, `portfolio-chrome`, `portfolio-layouts`, `portfolio-sections`, `portfolio-languages`, `portfolio-preview`, `portfolio-controls`, `section-catalog`, `cv`, `cv-fields`, `jobs`, `editor-workspace`, `publication`, `revision-history` and `draft-recovery`. `./portfolio/styles.css` is unchanged.
+
+### Minor Changes
+
+- 549bad7: Portfolio theme colors, corner radius and title font now come from CSS. Set `data-portfolio-theme` on any element to show a theme, and `data-preview-accent` to show an accent. `ThemeChoices` and `PalettePicker` options accept `attributes` for this.
+
 ## 1.1.0
 
 ### Minor Changes

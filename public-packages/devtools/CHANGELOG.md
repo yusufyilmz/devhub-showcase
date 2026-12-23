@@ -1,5 +1,13 @@
 # @mystudio/devtools
 
+## 1.3.0
+
+### Minor Changes
+
+- 549bad7: Generate `AGENTS.md` as one marked block per topic. Text outside blocks is preserved, `skipTopics` drops a topic, and existing generated guides convert on the next run.
+- 549bad7: Add `devtools design` and `devtools check-design`, which fill the color, spacing and corner values in the `DESIGN.md` header from project CSS. Install `jsdom` and `@tailwindcss/node` to use them.
+- 549bad7: Add `devtools lookup --pretty` for indented results, colored in a terminal when `jq` is installed.
+
 ## 1.2.0
 
 ### Minor Changes
