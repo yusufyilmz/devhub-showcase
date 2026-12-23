@@ -10,13 +10,13 @@ describe("repository health", () => {
   it("splits the full checks between CI, PR health and the PR audit without overlap", () => {
     const health = healthTasks(repoRoot, "//#health:pr:tasks");
     const audit = healthTasks(repoRoot, "//#quality:pr:tasks");
-    const fullAudit = healthTasks(repoRoot, "//#audit:quality:tasks");
+    const fullAudit = healthTasks(repoRoot, "//#check:quality:tasks");
     expect([...audit, "check:packages"].sort()).toEqual(fullAudit.sort());
     const all = [...health, ...audit, "check:docs:format", "check:i18n"];
     expect(all.sort()).toEqual(healthTasks().sort());
     expect(new Set(all).size).toBe(all.length);
     expect(health).toContain("check:accessibility");
-    expect(audit).toContain("check:depcheck:workspaces");
+    expect(audit).toContain("check:workspaces:depcheck");
   });
 
   it("runs each live check once, sharing the source scan across three checks", () => {

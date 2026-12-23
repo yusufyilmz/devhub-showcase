@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { AssistantGlyph } from "./AssistantGlyph";
 
 const meta = {
@@ -32,4 +33,8 @@ export const InLabel: Story = {
       Studio
     </span>
   ),
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, InLabel, Sizes }} />,
 };

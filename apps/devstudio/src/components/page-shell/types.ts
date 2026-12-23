@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import type { ThemeMode, ThemeOverrides } from "@internal/runtime/storage";
 import type { StudioRequest } from "@internal/runtime/studio";
@@ -16,7 +16,6 @@ export type EmbeddedDocumentOptions = {
   documentLanguage: string;
   navigation?: ReactNode;
   portfolioTheme?: PortfolioTheme;
-  themeStyle?: CSSProperties;
   request?: StudioRequest;
 };
 

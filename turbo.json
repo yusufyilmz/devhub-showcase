@@ -1,5 +1,5 @@
 {
-  "$schema": "https://turbo.build",
+  "$schema": "https://turborepo.dev/schema.json",
   "agentGuidance": true,
   "boundaries": {
     "tags": {
@@ -21,7 +21,7 @@
   "global": {
     "cacheMaxAge": "14d",
     "cacheMaxSize": "5GB",
-    "concurrency": "5",
+    "concurrency": "3",
     "env": ["CRON_SECRET"],
     "envMode": "strict",
     "inputs": [
@@ -35,7 +35,6 @@
     "ui": "tui"
   },
   "tasks": {
-    "//#audit:quality:tasks": { "dependsOn": ["//#check:packages", "//#quality:pr:tasks"] },
     "//#check:accessibility": { "cache": false },
     "//#check:agents": { "cache": false },
     "//#check:architecture:tasks": {
@@ -52,7 +51,6 @@
     "//#check:coverage": { "cache": false },
     "//#check:css": { "cache": false, "dependsOn": ["//#check:source:scan"] },
     "//#check:depcheck": { "cache": false },
-    "//#check:depcheck:workspaces": { "cache": false },
     "//#check:docs:format": { "cache": false },
     "//#check:docs:tasks": {
       "dependsOn": ["//#check:agents", "//#check:docs:format", "//#lint:docs"]
@@ -77,6 +75,7 @@
         "//#check:secrets"
       ]
     },
+    "//#check:quality:tasks": { "dependsOn": ["//#check:packages", "//#quality:pr:tasks"] },
     "//#check:quick:tasks": {
       "dependsOn": ["//#check:complexity", "//#check:exports", "//#check:lint"]
     },
@@ -120,7 +119,7 @@
     "//#check:unused:deps": { "cache": false },
     "//#check:unused:docs": { "cache": false },
     "//#check:unused:files": { "cache": false },
-    "//#check:unused:namespaces": { "cache": false },
+    "//#check:workspaces:depcheck": { "cache": false },
     "//#health:pr:tasks": {
       "dependsOn": [
         "//#lint:docs",
@@ -148,7 +147,7 @@
       "dependsOn": [
         "//#check:duplicates",
         "//#check:depcheck",
-        "//#check:depcheck:workspaces",
+        "//#check:workspaces:depcheck",
         "//#check:unused:deps"
       ]
     },
@@ -223,6 +222,20 @@
       "interruptible": true,
       "persistent": true
     },
+    "devstudio#start": {
+      "cache": false,
+      "description": "Serve Studio with its runtime feature settings.",
+      "interruptible": true,
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "PAGEFORGE_BUILDER",
+        "SUPABASE_DB_URL",
+        "WEB_PUSH_PRIVATE_KEY",
+        "WEB_PUSH_PUBLIC_KEY",
+        "WEB_PUSH_SUBJECT"
+      ],
+      "persistent": true
+    },
     "format": { "cache": false, "description": "Format a package and write the result." },
     "format:check": {
       "description": "Check formatting without writing files.",
@@ -243,20 +256,6 @@
       "outputs": []
     },
     "lint:fix": { "cache": false, "description": "Lint a package and write safe fixes." },
-    "mystudio#start": {
-      "cache": false,
-      "description": "Serve Studio with its runtime feature settings.",
-      "interruptible": true,
-      "passThroughEnv": [
-        "DATABASE_URL",
-        "PAGEFORGE_BUILDER",
-        "SUPABASE_DB_URL",
-        "WEB_PUSH_PRIVATE_KEY",
-        "WEB_PUSH_PUBLIC_KEY",
-        "WEB_PUSH_SUBJECT"
-      ],
-      "persistent": true
-    },
     "start": {
       "cache": false,
       "description": "Serve a production build.",
@@ -273,13 +272,7 @@
       "dependsOn": ["transit"],
       "description": "Run a package test script.",
       "env": ["CI", "STORYBOOK_SCOPE"],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/packages/test/package.json",
-        "$TURBO_ROOT$/packages/test/{fixtures,mocks,support,vitest}/**",
-        ".env",
-        ".env.*"
-      ],
+      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*"],
       "outputLogs": "new-only",
       "outputs": []
     },

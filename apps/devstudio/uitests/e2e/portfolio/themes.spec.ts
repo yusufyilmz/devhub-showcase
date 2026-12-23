@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-import { getThemePalette, portfolioThemes } from "@internal/types";
+import { portfolioThemes } from "@internal/types";
 
-const rgb = (value: string) => `rgb(${value.replaceAll(" ", ", ")})`;
+import { portfolioColor } from "../support/portfolio-color";
+
 for (const [index, { id: theme }] of portfolioThemes.entries()) {
   // One layout per theme, rotating, so every theme and layout is still covered.
   for (const layout of [["engineer", "designer", "consultant", "minimal"][index % 4]]) {
@@ -11,13 +12,13 @@ for (const [index, { id: theme }] of portfolioThemes.entries()) {
       await expect(page.locator("html")).toHaveAttribute("data-portfolio-theme", theme);
       await expect(page.locator("body")).toHaveCSS(
         "background-color",
-        rgb(getThemePalette(theme, "dark").bg),
+        await portfolioColor(page, "data-portfolio-theme", theme, "--portfolio-bg-dark"),
       );
       await page.getByRole("button", { name: "Appearance controls" }).hover();
       await page.getByRole("button", { name: "Switch to light theme" }).click();
       await expect(page.locator("body")).toHaveCSS(
         "background-color",
-        rgb(getThemePalette(theme, "light").bg),
+        await portfolioColor(page, "data-portfolio-theme", theme, "--portfolio-bg-light"),
       );
       await expect(page.locator("html")).toHaveAttribute("data-portfolio-theme", theme);
       if (theme === "paper")

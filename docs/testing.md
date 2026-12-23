@@ -22,7 +22,7 @@ Install with `pnpm install --frozen-lockfile`. Choose the command for the change
 | `pnpm check:health`     | Maintenance report for configured checks                  |
 | `pnpm verify`           | Static and security checks, affected typechecks and tests |
 | `pnpm verify:full`      | All typechecks and tests, builds and maintenance audits   |
-| `pnpm quality:audit`    | Package lint, duplication and dependency hygiene          |
+| `pnpm check:quality`    | Package lint, duplication and dependency hygiene          |
 | `pnpm test`             | Cached workspace unit suites via Turbo                    |
 | `pnpm test:all`         | Unit projects, then Storybook browser tests               |
 | `pnpm test:coverage`    | V8 coverage of the configured source subset               |
@@ -35,7 +35,7 @@ The Git hook runs `pnpm precommit`. After `pnpm lint:staged` applies fixes, `pnp
 `pnpm verify` and `pnpm verify:full` start with static checks, the dependency audit and the staged secret scan in parallel. Each runs the root TypeScript check before workspace typechecks.
 
 - `pnpm verify` runs `typecheck:affected`, then `pnpm test` (`turbo run test`) across every workspace. Turbo runs each package's own `vitest run` and caches the result per package, so a repeat run retests only packages whose files or dependencies changed. `test:affected` compares with `main` instead, which retests every package a long branch touches. Use `test:changed` to compare with `main`, `test:apps`, `test:packages` or `test:public` for one group, and `pnpm test:watch` for watch mode in every package (`--filter` narrows it). The command ends after tests.
-- `pnpm verify:full` typechecks and tests all workspaces once. After tests pass, Turbo schedules production and Storybook builds together. The five maintenance checks in `quality:audit` run after both builds pass.
+- `pnpm verify:full` typechecks and tests all workspaces once. After tests pass, Turbo schedules production and Storybook builds together. The five maintenance checks in `check:quality` run after both builds pass.
 - `pnpm verify:affected` keeps the shorter commit helper path. It runs `check:quick`, `typecheck:affected` and `test:affected` in order.
 
 Use `pnpm check --list`, `pnpm check:precommit --list`, `pnpm verify --list`, `pnpm verify:full --list` and `pnpm check:health --list` to inspect the [Turbo groups](../turbo.json) without executing them. For periodic maintenance, `pnpm check:health` runs the configured checks with `--continue=always`. The [health report](../README.md#repository-health) distinguishes advisory findings from incomplete collection. A collection or report-writing failure returns a nonzero exit code.
@@ -50,7 +50,7 @@ See [focused runs](#focused-runs) for fixture-backed browser tests.
 
 On ready PRs, pushes to main and manual dispatch, [CI](../.github/workflows/ci.yml) runs unit tests alongside `pnpm build:verify`. Turbo builds production and Storybook together so shared packages build once. **Verify requires unit tests and both builds.** Code quality reports separately. CI also scans commit history for secrets on ready PRs and manual runs. Draft PRs run lint, typechecks and unit tests.
 
-The [PR health workflow](../.github/workflows/pr-health.yml) runs `pnpm check:health --pr` and `pnpm quality:audit --pr`. The audit owns duplication and dependency checks. CI already covers package lint, Markdown formatting and translation tests. Append `--list` to preview either selection. Omit `--pr` for the full local commands.
+The [PR health workflow](../.github/workflows/pr-health.yml) runs `pnpm check:health --pr` and `pnpm check:quality --pr`. The audit owns duplication and dependency checks. CI already covers package lint, Markdown formatting and translation tests. Append `--list` to preview either selection. Omit `--pr` for the full local commands.
 
 The workflow adds both sections to the run summary and updates one PR comment linked to the checked commit. Fork and Dependabot PRs get the summary only. Findings, missing results and comment failures do not block the PR. A clean runner has no Studio build, so the bundle check reports a skip.
 
@@ -96,8 +96,8 @@ Use `pnpm --filter mystudio test:e2e` for all desktop and mobile journeys or `pn
 
 - Benchmark the same command, machine and pass/fail set before and after each change. Record wall time, CPU and the Vitest phase split. Repeat runs and compare against an isolated baseline so edits stay intact. Count actual setup calls before sharing expensive fixtures.
 - Run `pnpm test --force --summarize` to benchmark without Turbo cache hits. Turbo can run five workspaces at once. Each Vitest project allows four workers locally and two in CI. Keep [shared tests](/public-packages/devtools/vitest/shared.ts), [UI](../public-packages/ui/vitest.config.mts) and [devtools](../public-packages/devtools/vitest.config.mts) aligned so `pnpm test:unit` can schedule them together.
-- UI uses `vmForks` for component tests (`.test.tsx`). Each file gets a fresh VM context while workers reuse the DOM setup. Node tests (`.test.ts`) use `forks` because Tailwind needs native module hooks. Run `pnpm exec vitest run --project @mystudio/ui` to cover both groups.
-- Use `defineNodeConfig` or `defineReactConfig` from `packages/test/vitest/` for packages that share the test setup. Register packages in the root project list. Resolve migrations and fixtures from `import.meta.url` and load DOM matchers only when `window` exists.
+- UI uses `vmThreads` for component tests (`.test.tsx`). Each file gets a fresh VM context while workers reuse the DOM setup. Node tests (`.test.ts`) use `forks` because Tailwind needs native module hooks. Run `pnpm exec vitest run --project @mystudio/ui` to cover both groups.
+- Use `defineNodeConfig` or `defineReactConfig` from `public-packages/devtools/vitest/vitest/` for packages that share the test setup. Register packages in the root project list. Resolve migrations and fixtures from `import.meta.url` and load DOM matchers only when `window` exists.
 - Pass each Vitest file as a separate argument. If zsh’s lazy Node loader fails, use `pnpm exec node`. Report interrupted runs as inconclusive and record the actual failing tests for the comparison.
 - The PGlite migration suite was removed in December 2026. Browser fixtures and unit tests cannot establish deployed RLS behavior. Reintroducing database tests requires an owner.
 

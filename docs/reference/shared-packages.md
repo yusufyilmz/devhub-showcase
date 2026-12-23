@@ -72,7 +72,7 @@ MyStudio uses the Tailwind PostCSS integration. Storybook uses [the Vite integra
 
 ### Synchronize persisted choices
 
-After changing a source in [the UI model list in `uiModels.files`](../../repo-cli.json), run `pnpm exec devtools sync-ui-models`. Add `--dry-run` to preview changes or `--check` to fail on stale copies without writing. After palette changes run `pnpm --filter @mystudio/ui generate:portfolio-tokens` too. A CLI test checks the packaged copies against their sources.
+After changing a source in [the UI model list in `uiModels.files`](../../repo-cli.json), run `pnpm exec devtools sync-ui-models`. Add `--dry-run` to preview changes or `--check` to fail on stale copies without writing. A CLI test checks the packaged copies against their sources.
 
 ### Validate the integration
 

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { PortfolioPasswordGate } from "./PortfolioPasswordGate";
 
 const meta = {
@@ -26,4 +27,9 @@ export const IncorrectPassword: Story = {
       "Could not unlock this portfolio.",
     );
   },
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => <StoryGallery stories={{ default: meta, IncorrectPassword, Locked }} wide />,
 };

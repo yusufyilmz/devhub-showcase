@@ -18,7 +18,7 @@ import { Card } from "@mystudio/ui/card";
 import { Checkbox } from "@mystudio/ui/checkbox";
 import { Label as LibraryLabel } from "@mystudio/ui/label";
 import { LibraryPicker } from "@mystudio/ui/library-picker";
-import { SectionPreviewSurface } from "@mystudio/ui/portfolio/catalog";
+import { SectionPreviewSurface } from "@mystudio/ui/section-catalog";
 import { SegmentedControl } from "@mystudio/ui/segmented-control";
 
 import { ConfiguredSection } from "../ConfiguredSection";

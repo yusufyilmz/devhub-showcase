@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { MoveButtons, SortableList } from "./SortableList";
 
 const items = [
@@ -89,4 +90,8 @@ export const ReorderControls: Story = {
     await expect(canvas.getByText("Position 1 of 3")).toBeVisible();
   },
   render: () => <TextControls />,
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ default: meta, Ready, ReorderControls, Single }} />,
 };

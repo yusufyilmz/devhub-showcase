@@ -19,7 +19,7 @@ import { Button } from "@mystudio/ui/button";
 import { Card } from "@mystudio/ui/card";
 import { Checkbox } from "@mystudio/ui/checkbox";
 import { Label as LibraryLabel } from "@mystudio/ui/label";
-import { ProposalComparison } from "@mystudio/ui/portfolio/controls";
+import { ProposalComparison } from "@mystudio/ui/portfolio-controls";
 import { Textarea as LibraryTextarea } from "@mystudio/ui/textarea";
 
 import { ChatScreen } from "../../chat/ui/ChatScreen";

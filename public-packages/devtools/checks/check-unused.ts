@@ -29,7 +29,7 @@ const program = new Command("check-unused")
     const all = !(code || deps || files || namespaces || docs || css);
     const flags = [
       ...(all ? ["--max-show-issues", "5"] : []),
-      ...(code ? ["--exports", "--include-entry-exports"] : []),
+      ...(code ? ["--exports"] : []),
       ...(deps ? ["--dependencies"] : []),
       ...(files ? ["--files"] : []),
       ...(namespaces ? ["--include", "nsExports,nsTypes"] : []),

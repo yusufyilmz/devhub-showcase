@@ -5,21 +5,23 @@
       "build:devstudio": "Build MyStudio for production",
       "check": "Check staged changes without writing",
       "check:agents": "Check AGENTS.md without writing",
+      "check:design": "Check the DESIGN.md values without writing",
       "check:health": "Run maintenance checks and save the report",
       "check:quick": "Check lint, complexity and package exports",
       "dev:both": "Start Studio and MyDevPortfolio together",
       "dev:devportfolio": "Start MyDevPortfolio on port 3002",
       "dev:devstudio": "Start MyStudio on port 3001",
-      "figma:diff": "For published Figma comparisons or syncs into code, use [Design Director](.agents/skills/design-director/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)",
+      "figma:diff": "For published Figma comparisons or syncs into code, use [design implementation](.agents/skills/design-implementation/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)",
       "generate:agents-md": "Regenerate this guide after changing its inputs",
       "generate:artifacts": "Regenerate package catalogs and this guide",
       "generate:catalogs": "Regenerate package catalogs",
+      "generate:design-md": "Refill the DESIGN.md values from the CSS",
       "lookup": "Add a query to search all repository references",
       "storybook": "Start Storybook on port 6006",
       "supabase:start": "Start the local Studio database",
       "supabase:start:full": "Include Supabase Studio",
       "test": "Run workspace tests with Turbo",
-      "test:affected": "Test affected workspaces",
+      "test:affected": "Test what changed since origin/main",
       "test:unit": "Run the unit projects in one Vitest invocation",
       "typecheck": "Check root and workspace types",
       "verify": "Run static and security checks, then affected typechecks and tests",
@@ -31,6 +33,37 @@
   "catalogRenderer": "public-packages/devtools/mystudio/catalog/ui-registry.ts",
   "checkConfigDirectory": "public-packages/devtools/mystudio/configs",
   "checks": { "secrets": "check:secrets:worktree" },
+  "design": {
+    "colors": [
+      "background",
+      "foreground",
+      "card",
+      "popover",
+      "primary",
+      "primary-foreground",
+      "secondary",
+      "secondary-foreground",
+      "muted-foreground",
+      "destructive",
+      "destructive-text",
+      "border",
+      "ring"
+    ],
+    "css": [
+      "public-packages/ui/src/styles/foundation.css",
+      "public-packages/ui/src/layout/portfolio/pages/portfolio.css"
+    ],
+    "rounded": ["xs", "sm", "md", "lg", "xl", "2xl", "full"],
+    "spacing": ["unit", "xs", "s", "sm", "md", "lg", "xl", "2xl", "3xl"],
+    "themes": {
+      "": { "mode": "light" },
+      "dark": { "mode": "dark" },
+      "platform": { "mode": "dark", "theme": "platform" },
+      "platform-light": { "mode": "light", "theme": "platform" },
+      "portfolio": { "mode": "dark", "portfolio-theme": "studio" },
+      "portfolio-light": { "mode": "light", "portfolio-theme": "studio" }
+    }
+  },
   "exports": {
     "@internal/lib": ["./src/index.ts", "./src/services/"]
   },

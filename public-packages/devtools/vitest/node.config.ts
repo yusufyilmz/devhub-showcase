@@ -14,6 +14,6 @@ export function defineNodeConfig(options: ConfigOptions = {}) {
     oxc,
     plugins: [sourceFilesPlugin],
     resolve: { alias: workspaceAliases, tsconfigPaths: true },
-    test: { ...sharedTestOptions(options, "threads"), environment: "node" },
+    test: { ...sharedTestOptions(options, "vmThreads"), environment: "node" },
   });
 }

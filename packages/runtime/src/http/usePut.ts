@@ -25,6 +25,4 @@ export const usePut = <ResponseType = unknown, RequestParams = object>({
   });
 };
 
-export default usePut;
-
 //

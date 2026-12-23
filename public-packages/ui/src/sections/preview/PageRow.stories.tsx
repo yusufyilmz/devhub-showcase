@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { PageRow } from "./PageRow";
 
 const intro = (
@@ -99,4 +100,20 @@ export const VideoWithSplitColumns: Story = {
     ),
     width: "contained",
   },
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        Contained,
+        default: meta,
+        OversizedRightColumn,
+        PinnedSplit,
+        Reading,
+        VideoWithReadingColumn,
+        VideoWithSplitColumns,
+      }}
+    />
+  ),
 };

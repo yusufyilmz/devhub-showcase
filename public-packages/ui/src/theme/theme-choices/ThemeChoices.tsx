@@ -27,6 +27,7 @@ export function ThemeChoices<Value extends string>(props: ThemeChoicesProps<Valu
       {options.map((option) =>
         "color" in option ? (
           <ToggleGroupItem
+            {...option.attributes}
             aria-label={option.label}
             className="theme-choices-swatch"
             key={option.value}
@@ -40,7 +41,12 @@ export function ThemeChoices<Value extends string>(props: ThemeChoicesProps<Valu
             key={option.value}
             value={option.value}
           >
-            <span aria-hidden="true" className="theme-choices-sample" style={option.sampleStyle}>
+            <span
+              {...option.attributes}
+              aria-hidden="true"
+              className="theme-choices-sample"
+              style={option.sampleStyle}
+            >
               Aa
             </span>
             <span className="grid gap-0.5 text-left">

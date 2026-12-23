@@ -24,12 +24,12 @@ describe("verify command", () => {
     expect(first.stdout.trim()).toBe("exec turbo run //#verify:tasks --env-mode=loose");
     expect(run(["--", "--fresh"])).toMatchObject({ status: 0, stdout: first.stdout });
     const full = "exec turbo run //#verify:full:tasks --env-mode=loose\n";
-    const audit = "exec turbo run //#audit:quality:tasks --env-mode=loose\n";
+    const audit = "exec turbo run //#check:quality:tasks --env-mode=loose\n";
     expect(run(["--full"], 2)).toMatchObject({ status: 2, stdout: full });
     expect(run(["--full"])).toMatchObject({ status: 0, stdout: full + audit });
     writeFileSync(
       command,
-      '#!/bin/sh\necho "$@"\nif [ "$4" = "//#audit:quality:tasks" ]; then exit 3; fi\n',
+      '#!/bin/sh\necho "$@"\nif [ "$4" = "//#check:quality:tasks" ]; then exit 3; fi\n',
     );
     expect(run(["--full"])).toMatchObject({ status: 3, stdout: full + audit });
     const turbo = join(directory, "turbo");
@@ -44,7 +44,7 @@ echo '{"tasks":[{"taskId":"'"$2"'","command":"example","dependencies":[]}]}'
     expect(run(["--list"]).stdout.trim()).toBe("verify:tasks  example");
     expect(run(["--full", "--list"])).toMatchObject({
       status: 0,
-      stdout: "verify:full:tasks  example\naudit:quality:tasks  example\n",
+      stdout: "verify:full:tasks  example\ncheck:quality:tasks  example\n",
     });
     expect(run(["--resume"])).toMatchObject({ status: 1, stdout: "" });
   });

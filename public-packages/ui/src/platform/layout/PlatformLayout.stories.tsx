@@ -3,6 +3,7 @@ import { expect, waitFor, within } from "storybook/test";
 
 import { LanguageSelector } from "../../navigation/language-selector";
 import { exampleFooter, turkishLayout } from "../../story-helpers/layout";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { PlatformFooter, PlatformHeader, PlatformLayout } from "./index";
 
 const languages = [
@@ -120,4 +121,14 @@ export const CustomRoutes: Story = {
       await waitFor(() => expect(menu).toHaveFocus());
     }
   },
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery
+      stories={{ CustomRoutes, default: meta, Footer, Header, SignedIn, Turkish, Visitor }}
+      wide
+    />
+  ),
 };

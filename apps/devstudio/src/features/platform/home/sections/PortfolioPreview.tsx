@@ -3,18 +3,8 @@
 import "./home.css";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
 
-import {
-  getPortfolioThemeVariables,
-  getPreviewAccent,
-  getThemePalette,
-  type PortfolioAccentId,
-  type PortfolioTheme,
-  portfolioAccentIds,
-  portfolioAccents,
-  portfolioThemes,
-} from "@internal/types";
+import { type PortfolioTheme, portfolioAccentIds, portfolioThemes } from "@internal/types";
 import { getNameInitials } from "@internal/types/portfolio";
 import { Button } from "@mystudio/ui/button";
 import { SitePreview } from "@mystudio/ui/site-preview";
@@ -23,16 +13,11 @@ import { usePreviewTheme } from "./PreviewTheme";
 
 const views = ["Portfolio", "CV"] as const;
 function themeSwatchColor(id: PortfolioTheme) {
-  const theme = portfolioThemes.find((item) => item.id === id);
-  const palette = getThemePalette(id, theme?.swatch ?? "dark");
+  const mode = portfolioThemes.find((item) => item.id === id)?.swatch ?? "dark";
   return {
-    backgroundColor: `rgb(${palette.surface.replaceAll(" ", ", ")})`,
-    color: `rgb(${palette.text.replaceAll(" ", ", ")})`,
+    backgroundColor: `rgb(var(--portfolio-surface-${mode}))`,
+    color: `rgb(var(--portfolio-text-${mode}))`,
   };
-}
-function accentSwatchColor(id: PortfolioAccentId) {
-  const { dark } = portfolioAccents[id];
-  return `rgb(${dark.replaceAll(" ", ", ")})`;
 }
 
 export function PortfolioPreview({
@@ -56,7 +41,7 @@ export function PortfolioPreview({
   const { accent, setAccent, setTheme, theme: localTheme } = usePreviewTheme();
   const theme = themeOverride ?? localTheme;
   return (
-    <div className="home-preview-theme" style={getPortfolioThemeVariables(theme) as CSSProperties}>
+    <div className="home-preview-theme" data-portfolio-theme={theme}>
       <SitePreview
         address="mydevstudio.vercel.app/yourname"
         caption={caption}
@@ -112,9 +97,10 @@ export function PortfolioPreview({
                     aria-label={`Preview in ${item}`}
                     aria-pressed={accent === item}
                     className="home-accent"
+                    data-preview-palette={item}
                     key={item}
                     onClick={() => setAccent(item)}
-                    style={{ backgroundColor: accentSwatchColor(item) }}
+                    style={{ backgroundColor: "rgb(var(--portfolio-accent-choice-dark))" }}
                     title={item}
                     type="button"
                     unstyled
@@ -130,6 +116,7 @@ export function PortfolioPreview({
                     aria-label={`Preview the ${item.name} theme`}
                     aria-pressed={theme === item.id}
                     className="home-accent"
+                    data-portfolio-theme={item.id}
                     key={item.id}
                     onClick={() => setTheme(item.id)}
                     style={themeSwatchColor(item.id)}
@@ -149,9 +136,6 @@ export function PortfolioPreview({
           className: "home-preview-browser",
           "data-portfolio-theme": theme,
           "data-preview-accent": accent,
-          style: {
-            ...getPreviewAccent(accent),
-          } as CSSProperties,
         }}
         id={anchorId || undefined}
         portfolio={(openCv) => (

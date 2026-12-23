@@ -9,6 +9,7 @@ import type {
   TrelloComment,
   UpdateCardOptions,
 } from "../types";
+import { trelloFailure } from "./failure";
 import type { TrelloClient } from "./TrelloClient";
 
 type CommentAction = Omit<TrelloComment, "text" | "memberCreator"> & {
@@ -53,7 +54,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_NOT_FOUND, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -85,7 +86,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_CREATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_CREATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -115,7 +116,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_UPDATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -130,7 +131,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_DELETION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_DELETION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -156,7 +157,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_UPDATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -173,7 +174,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_UPDATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -191,7 +192,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_UPDATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -208,7 +209,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_UPDATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -226,7 +227,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_UPDATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -239,7 +240,7 @@ export class TrelloCardService {
       );
       return { data: actions.map(toComment), success: true };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_NOT_FOUND, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -259,7 +260,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_CREATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_CREATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -283,7 +284,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_CREATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_CREATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -301,7 +302,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_NOT_FOUND, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -318,7 +319,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_CREATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_CREATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -336,7 +337,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_NOT_FOUND, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
   }
 
@@ -353,29 +354,7 @@ export class TrelloCardService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.CARD_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.CARD_UPDATION_FAILED, TRELLO_ERRORS.CARD_NOT_FOUND);
     }
-  }
-
-  private handleError(error: unknown, defaultMessage: string): TrelloApiResponse<any> {
-    let errorMessage = defaultMessage;
-
-    if (error instanceof Error) {
-      if (error.message.includes("401")) {
-        errorMessage = TRELLO_ERRORS.INVALID_CREDENTIALS;
-      } else if (error.message.includes("403")) {
-        errorMessage = TRELLO_ERRORS.INSUFFICIENT_PERMISSIONS;
-      } else if (error.message.includes("404")) {
-        errorMessage = TRELLO_ERRORS.CARD_NOT_FOUND;
-      } else if (error.message.includes("429")) {
-        errorMessage = TRELLO_ERRORS.RATE_LIMITED;
-      }
-    }
-
-    return {
-      error: errorMessage,
-      message: defaultMessage,
-      success: false,
-    };
   }
 }

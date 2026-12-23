@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { expect } from "storybook/test";
 
 import { Button } from "../../actions/button";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { SitePreview } from "./SitePreview";
 
 const name = "Alex Morgan";
@@ -131,3 +132,7 @@ export const Wide: Story = {
 export const CompactPortfolio: Story = { args: { viewport: "compact" } };
 export const CompactCv: Story = { args: { defaultView: "cv", viewport: "compact" } };
 export const WideCv: Story = { args: { defaultView: "cv" } };
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ default: meta, Wide, WideCv }} />,
+};

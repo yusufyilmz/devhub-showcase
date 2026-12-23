@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import {
   type PreviewAppearance,
   type PreviewDevice,
@@ -82,4 +83,10 @@ export const Interactive: Story = {
       />
     );
   },
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery stories={{ Dark, Default, default: meta, NarrowTranslatedLabels, Phone }} wide />
+  ),
 };

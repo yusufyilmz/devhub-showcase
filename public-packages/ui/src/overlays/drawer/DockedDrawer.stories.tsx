@@ -4,10 +4,11 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { Button } from "../../actions/button";
+import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { DockedDrawer } from "./DockedDrawer";
 
-function Example() {
-  const [open, setOpen] = useState(false);
+function Example({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const [selected, select] = useState("Select preview");
   const trigger = useRef<HTMLButtonElement>(null);
   return (
@@ -47,4 +48,15 @@ export const Default: StoryObj = {
     await expect(canvas.queryByRole("complementary")).toBeNull();
     await expect(canvas.getByRole("button", { name: "Preview selected" })).toHaveFocus();
   },
+};
+export const AllVariants: StoryObj = {
+  render: () => (
+    <VariantGallery
+      variants={[
+        ["Closed", <Example key="closed" />],
+        ["Open", <Example defaultOpen key="open" />],
+      ]}
+      wide
+    />
+  ),
 };

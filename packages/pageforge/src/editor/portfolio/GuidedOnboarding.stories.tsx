@@ -3,13 +3,13 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { portfolioTypes, profile } from "@internal/types";
+import { ProfileFields } from "@mystudio/ui/cv-fields";
 import {
   GuidedOnboarding,
-  ProfileFields,
   SetupNavigation,
   type SetupStage,
   setupStages,
-} from "@mystudio/ui/portfolio/controls";
+} from "@mystudio/ui/portfolio-controls";
 
 function Example() {
   const [draft, setDraft] = useState({ ...profile, name: "Alex Demo" });

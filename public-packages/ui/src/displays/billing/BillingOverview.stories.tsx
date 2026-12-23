@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { BillingOverview } from "./BillingOverview";
 
 const meta = {
@@ -48,4 +49,8 @@ export const LimitReached: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("progressbar")).toHaveAttribute("value", "20");
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, LimitReached }} wide />,
 };

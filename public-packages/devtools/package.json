@@ -70,15 +70,24 @@
     "@tailwindcss/node": "catalog:",
     "@testing-library/jest-dom": "catalog:",
     "@types/node": "catalog:",
+    "jsdom": "catalog:",
     "tsdown": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
   "peerDependencies": {
+    "@tailwindcss/node": "catalog:",
+    "jsdom": "catalog:",
     "tsdown": "catalog:"
   },
   "peerDependenciesMeta": {
+    "@tailwindcss/node": {
+      "optional": true
+    },
+    "jsdom": {
+      "optional": true
+    },
     "tsdown": {
       "optional": true
     }

@@ -7,7 +7,7 @@ import { getPortfolioResources } from "@internal/pageforge/portfolio";
 import { type ArrangePortfolioSections, EngineerPage } from "@internal/pageforge/portfolio/ui";
 import type { ChatMessage } from "@internal/types";
 import { type PortfolioProfile, publicChatSources, selectPortfolioContent } from "@internal/types";
-import { PortfolioSources } from "@mystudio/ui/portfolio/controls";
+import { PortfolioSources } from "@mystudio/ui/portfolio-controls";
 
 interface EngineerPortfolioProps {
   arrange?: ArrangePortfolioSections;

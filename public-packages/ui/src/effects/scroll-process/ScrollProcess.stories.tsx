@@ -3,6 +3,7 @@ import { type ReactNode, useRef } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ScrollProcess, type ScrollProcessStep } from "./index";
 
 const pilot: ScrollProcessStep[] = [
@@ -171,5 +172,12 @@ export const TwoNestedPreviews: Story = {
       <NestedPreview label="First process" steps={pilot} />
       <NestedPreview label="Second process" steps={pilot.slice(0, 2)} />
     </div>
+  ),
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery stories={{ default: meta, Empty, MissingMedia, SingleStep, TwoSteps }} wide />
   ),
 };

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Paper } from "../../../layout/paper";
+import { StoryGallery } from "../../../story-helpers/StoryGallery";
 import { SectionContent } from "./SectionContent";
 
 const meta = {
@@ -35,4 +36,8 @@ export const InContext: Story = {
       <SectionContent {...args} />
     </div>
   ),
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, InContext }} wide />,
 };

@@ -4,7 +4,7 @@ import { Bot } from "lucide-react";
 
 import type { PortfolioProfile } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
-import { EditorField } from "@mystudio/ui/portfolio/controls";
+import { EditorField } from "@mystudio/ui/portfolio-controls";
 
 export function SetupProfile({
   profile,

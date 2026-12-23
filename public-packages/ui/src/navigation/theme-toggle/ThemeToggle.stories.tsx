@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ThemeToggle } from "./ThemeToggle";
 import { type ResolvedTheme, ThemeContext } from "./theme-context";
 
@@ -45,4 +46,8 @@ export const Settings: Story = {
       expect(screen.getByRole("dialog", { name: "Make yourself at home" })).toBeVisible(),
     );
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, Settings }} />,
 };

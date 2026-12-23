@@ -5,7 +5,7 @@ import {
   normalizeCvProfile,
   type PortfolioLanguage,
 } from "@internal/types";
-import { CvVersionFields as Fields } from "@mystudio/ui/portfolio";
+import { CvVersionFields as Fields } from "@mystudio/ui/cv";
 
 import { FieldVisibilityEditor } from "../FieldVisibilityEditor";
 import type { CvVersionFieldsProps } from "./types";

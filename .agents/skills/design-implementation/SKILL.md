@@ -40,3 +40,5 @@ Commits, pushes and tracker updates follow [repository rules](../../../AGENTS.md
 ## Report
 
 Say what was built or changed, which rows differ or were not checked, missing tokens, test results and the Code Connect status. Keep design approval, browser behavior and mapping as separate claims.
+
+When testing or changing this skill, use the [evaluation cases](references/evaluation.md).

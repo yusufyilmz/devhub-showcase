@@ -3,16 +3,12 @@
 import { type CSSProperties, createContext, useContext } from "react";
 
 import { effectOptions, isAppearanceValue } from "../model/appearance";
-import { getPortfolioThemeVariables } from "../model/portfolio-themes";
 import type { ThemeScopeValue } from "./types";
 
 export const ThemeScopeContext = createContext<ThemeScopeValue | null>(null);
 
 function preferenceStyles(appearance: ThemeScopeValue["appearance"]) {
   const style: Record<string, string> = {};
-  const portfolio = appearance["portfolio-theme"];
-  if (isAppearanceValue("portfolio-theme", portfolio))
-    Object.assign(style, getPortfolioThemeVariables(portfolio));
   if (isAppearanceValue("companion", appearance.companion)) {
     style["--companion-accent"] =
       appearance.companion === "white"

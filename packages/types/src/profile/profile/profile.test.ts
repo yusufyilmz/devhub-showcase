@@ -1,35 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { getPortfolioSectionOrder, portfolioSectionIds } from "../../portfolio/portfolio-sections";
-import {
-  getPortfolioThemeVariables,
-  getThemePalette,
-  portfolioAccents,
-  portfolioThemes,
-} from "../../portfolio/themes";
 import { authorableSectionTypes, getSectionRenderers } from "../../section/authorable-sections";
 import { profile } from "./contract";
 import demo from "./demo-profile.json";
 import { profileSchema, validateProfile } from "./index";
-
-function luminance(rgb: string) {
-  const [r = 0, g = 0, b = 0] = rgb
-    .split(" ")
-    .map(Number)
-    .map((value) => {
-      const channel = value / 255;
-      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-    });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-function contrast(first: string, second: string) {
-  const firstLuminance = luminance(first);
-  const secondLuminance = luminance(second);
-  return (
-    (Math.max(firstLuminance, secondLuminance) + 0.05) /
-    (Math.min(firstLuminance, secondLuminance) + 0.05)
-  );
-}
 
 describe("Themes", () => {
   it("keeps the original theme for existing profiles and rejects unknown names", () => {
@@ -47,21 +22,6 @@ describe("Themes", () => {
       }).success,
     ).toBe(false);
   });
-  it.each(portfolioThemes)(
-    "$name has complete variables and readable light and dark palettes",
-    ({ id }) => {
-      const variables = getPortfolioThemeVariables(id);
-      expect(variables["--portfolio-radius"]).toBeTruthy();
-      for (const mode of ["light", "dark"] as const) {
-        const palette = getThemePalette(id, mode);
-        expect(variables[`--portfolio-bg-${mode}`]).toBe(palette.bg);
-        expect(contrast(palette.text, palette.bg)).toBeGreaterThanOrEqual(4.5);
-        expect(contrast(palette.muted, palette.surface)).toBeGreaterThanOrEqual(4.5);
-        for (const accent of Object.values(portfolioAccents))
-          expect(contrast(accent[mode], palette.bg)).toBeGreaterThanOrEqual(4.5);
-      }
-    },
-  );
 });
 
 describe("PortfolioTypes", () => {

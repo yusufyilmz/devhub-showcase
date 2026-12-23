@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
 
 import { Button } from "../../actions/button";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { type AppearanceValues, appearanceOptions } from "../model/appearance";
 import { ThemeScope } from "../theme-scope";
 import { AppearanceDialog, type AppearanceDialogProps } from "./AppearanceDialog";
@@ -115,4 +116,8 @@ export const CompactDark: Story = {
     await waitFor(() => expect(trigger).toHaveFocus());
   },
   render: () => <Example mode="dark" viewport="compact" />,
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ CompactDark, default: meta, WideDark, WideLight }} />,
 };

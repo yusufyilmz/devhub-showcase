@@ -1,4 +1,3 @@
-import { getPortfolioThemeVariables, portfolioThemes } from "@internal/types";
 import {
   type AppearanceMode,
   appearanceOptions,
@@ -51,11 +50,6 @@ export function themeBootstrapScript(fallback: ThemeMode, accountTheme?: ThemeOv
     root.classList.toggle("dark", resolved === "dark");
     const options = ${JSON.stringify(appearanceOptions)};
     const aliases = ${JSON.stringify(themePreferenceAliases)};
-    const portfolioThemes = ${JSON.stringify(
-      Object.fromEntries(
-        portfolioThemes.map((theme) => [theme.id, getPortfolioThemeVariables(theme.id)]),
-      ),
-    )};
     const preferences = { ...state?.themePreferences, ...account?.themePreferences };
     const presets = ${JSON.stringify(interfaceThemePresets)};
     const preset = root.dataset.theme && options.theme.includes(preferences.theme)
@@ -78,9 +72,6 @@ export function themeBootstrapScript(fallback: ThemeMode, accountTheme?: ThemeOv
       if (key === "portfolio-theme") {
         defaults[key] = root.getAttribute("data-portfolio-theme");
         root.dataset.portfolioTheme = value;
-        for (const [name, variable] of Object.entries(portfolioThemes[value])) {
-          root.style.setProperty(name, variable);
-        }
         continue;
       }
       if (key === "companion") {

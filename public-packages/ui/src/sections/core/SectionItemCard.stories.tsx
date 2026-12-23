@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { SectionItemCard } from "./SectionItemCard";
 
 const meta = {
@@ -23,4 +24,8 @@ export const Disclosure: Story = {
     await userEvent.click(canvas.getByText("Interviews"));
     await expect(canvas.getByText("We spoke to twelve local readers.")).toBeVisible();
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, Disclosure, default: meta }} wide />,
 };

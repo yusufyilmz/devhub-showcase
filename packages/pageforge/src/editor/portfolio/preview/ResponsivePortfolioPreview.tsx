@@ -1,26 +1,11 @@
 "use client";
-import { useMemo } from "react";
 
 import { useIsMobile } from "@internal/runtime/browser";
-import { getPortfolioThemeVariables, getPreviewAccent } from "@internal/types";
-import { ResponsivePortfolioPreview as Preview } from "@mystudio/ui/portfolio";
+import { ResponsivePortfolioPreview as Preview } from "@mystudio/ui/portfolio-preview";
 
 import type { ResponsivePortfolioPreviewProps } from "./types";
 
-export function ResponsivePortfolioPreview({
-  appearance,
-  ...props
-}: ResponsivePortfolioPreviewProps) {
+export function ResponsivePortfolioPreview(props: ResponsivePortfolioPreviewProps) {
   const isMobile = useIsMobile();
-  const theme = useMemo(
-    () => ({
-      ...appearance,
-      variables: {
-        ...getPortfolioThemeVariables(appearance?.theme ?? "studio"),
-        ...getPreviewAccent(appearance?.accent ?? "cyan"),
-      },
-    }),
-    [appearance],
-  );
-  return <Preview {...props} appearance={theme} isMobile={isMobile} />;
+  return <Preview {...props} isMobile={isMobile} />;
 }

@@ -66,6 +66,7 @@ export function ThemePicker({
           preview: (
             <span
               className="grid size-10 place-items-center rounded-lg border border-border bg-muted text-base font-semibold"
+              data-portfolio-theme={option.id}
               style={portfolioPreviewStyle(option.id)}
             >
               {option.id === inherited ? <RotateCcw className="size-4" /> : "Aa"}

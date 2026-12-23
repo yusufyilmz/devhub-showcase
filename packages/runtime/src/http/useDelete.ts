@@ -24,5 +24,3 @@ export const useDelete = <ResponseType = unknown, RequestParams = object>({
     url,
   });
 };
-
-export default useDelete;

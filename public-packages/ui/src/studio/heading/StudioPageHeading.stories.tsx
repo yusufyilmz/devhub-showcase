@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "../../actions/button";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { StudioPageHeading } from "./StudioPageHeading";
 
 const meta = {
@@ -17,4 +18,8 @@ export const Workspace: StoryObj<typeof meta> = {
     eyebrow: "Studio",
     title: "Your workspace",
   },
+};
+
+export const AllVariants: StoryObj = {
+  render: () => <StoryGallery stories={{ default: meta, Workspace }} />,
 };

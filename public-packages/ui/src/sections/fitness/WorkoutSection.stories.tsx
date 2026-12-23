@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { WorkoutSection, type WorkoutSectionProps } from "./WorkoutSection";
 
 const base = {
@@ -269,3 +270,13 @@ export const Pending: Story = {
   },
 };
 export const ReadOnly: Story = { args: { ...overview, access: "read" } };
+
+export const AllVariants: StoryObj = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery
+      stories={{ default: meta, Empty, Logged, Pending, ReadOnly, Rest, WorkingSet }}
+      wide
+    />
+  ),
+};

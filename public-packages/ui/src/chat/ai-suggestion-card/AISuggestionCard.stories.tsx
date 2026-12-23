@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { AISuggestionCard } from "./AISuggestionCard";
 
 const meta = {
@@ -54,3 +55,9 @@ export const Focus: Story = {
 };
 
 export const Disabled: Story = { args: { disabled: true } };
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery stories={{ Default, Disabled, default: meta, Focus, Hover, Selected }} />
+  ),
+};

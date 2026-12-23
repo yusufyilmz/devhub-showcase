@@ -63,9 +63,6 @@ export function extractCardMetadata(cardDescription: string): CardMetadata | nul
   return metadata as CardMetadata;
 }
 
-// For backwards compatibility
-export const extractArticleMetadata = extractCardMetadata;
-
 /**
  * ✅ Check if a Trello card was converted from an article
  */
@@ -113,18 +110,12 @@ export function createCardMetadataBlock(metadata: CardMetadata): string {
   ].join("\n");
 }
 
-// For backwards compatibility
-export const createArticleMetadataBlock = createCardMetadataBlock;
-
 /**
  * Remove card metadata from card description (for display purposes)
  */
 export function removeCardMetadata(cardDescription: string): string {
   return cardDescription.replace(/<!-- ARTICLE_METADATA\n[\s\S]*?\n-->\n\n?/, "");
 }
-
-// For backwards compatibility
-export const removeArticleMetadata = removeCardMetadata;
 
 /**
  * Update card metadata in existing card description
@@ -146,9 +137,6 @@ export function updateCardMetadata(
 
   return `${newMetadataBlock}\n\n${cleanDescription}`;
 }
-
-// For backwards compatibility
-export const updateArticleMetadata = updateCardMetadata;
 
 /**
  * ✅ Helper function to create card metadata when creating cards from articles

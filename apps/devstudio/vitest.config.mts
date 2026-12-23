@@ -1,3 +1,3 @@
 import { defineNextConfig } from "@mystudio/devtools/vitest/next.config";
 
-export default defineNextConfig();
+export default defineNextConfig({ name: "devstudio" });

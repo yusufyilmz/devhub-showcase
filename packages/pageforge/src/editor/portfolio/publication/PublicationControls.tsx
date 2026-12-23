@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 import { projectPublicProfile } from "@internal/types";
-import { PublicationControls as Controls } from "@mystudio/ui/portfolio";
+import { PublicationControls as Controls } from "@mystudio/ui/publication";
 
 import { PublicationSchedule } from "./PublicationSchedule";
 import type { PublicationProps, PublicationStatus } from "./types";

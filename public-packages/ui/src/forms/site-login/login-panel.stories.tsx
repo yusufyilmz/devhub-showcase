@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { LoginPanel } from "./login-panel";
 
 const meta = {
@@ -64,5 +65,23 @@ export const BackgroundMotion: Story = {
         <LoginPanel {...args} backgroundMotion="float" contentId="login-float" />
       </section>
     </div>
+  ),
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery
+      stories={{
+        Branded,
+        Default,
+        default: meta,
+        HeadingHidden,
+        LocalLogin,
+        WithError,
+        WithNotice,
+      }}
+      wide
+    />
   ),
 };

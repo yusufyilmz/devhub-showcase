@@ -20,6 +20,7 @@ program.commandsGroup("Project tools");
 addHelpCommand(program);
 register("agents", "Generate the repository agent guide");
 register("catalogs", "Generate package catalogs", "catalog/cli");
+register("design", "Fill DESIGN.md values from the project CSS");
 register("ci", "Create Playwright summaries and visual reports", "ci/cli", process.cwd());
 register("clean", "Remove build output, test artifacts or caches");
 register(

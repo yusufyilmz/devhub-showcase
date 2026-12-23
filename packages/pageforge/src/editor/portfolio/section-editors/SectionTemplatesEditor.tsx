@@ -18,8 +18,8 @@ import { Card } from "@mystudio/ui/card";
 import { Checkbox } from "@mystudio/ui/checkbox";
 import { Input as LibraryInput } from "@mystudio/ui/input";
 import { Label as LibraryLabel } from "@mystudio/ui/label";
-import { SectionPreviewSurface } from "@mystudio/ui/portfolio/catalog";
-import { EditorField } from "@mystudio/ui/portfolio/controls";
+import { EditorField } from "@mystudio/ui/portfolio-controls";
+import { SectionPreviewSurface } from "@mystudio/ui/section-catalog";
 import { CustomPortfolioSection } from "@mystudio/ui/sections";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
 

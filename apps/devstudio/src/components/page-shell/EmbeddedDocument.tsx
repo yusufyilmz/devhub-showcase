@@ -15,10 +15,9 @@ export function EmbeddedDocument({
   documentLanguage,
   navigation,
   portfolioTheme,
-  themeStyle,
   request,
 }: EmbeddedDocumentOptions) {
-  useEmbeddedDocumentTheme({ appearance, documentLanguage, portfolioTheme, themeStyle });
+  useEmbeddedDocumentTheme({ appearance, documentLanguage, portfolioTheme });
 
   return (
     <div className={bodyClassName}>

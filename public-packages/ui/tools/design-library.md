@@ -2,7 +2,7 @@
 
 The [Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1174-1041) is the scope for these checks. Use [the extractor](figma-design-library.mjs) to read the current masters before editing a category. It outputs JavaScript for the connected Figma Plugin API. Node alone has no access to the open file.
 
-For a read-only duplicate review, run `node public-packages/ui/tools/audit-duplicate-components.cjs` to print the [audit script](audit-duplicate-components.cjs) for the connected Figma file. Compare the returned candidates with their actual roles and consumers using the [Figma workflow](../../../.agents/skills/design-director/workflows/figma.md) before proposing a merge.
+For a read-only duplicate review, run `node public-packages/ui/tools/audit-duplicate-components.cjs` to print the [audit script](audit-duplicate-components.cjs) for the connected Figma file. Compare the returned candidates with their actual roles and consumers using the [library organization steps](../../../.agents/skills/design-review/references/library-organization.md#merge-or-move) before proposing a merge.
 
 ## Run a category check
 
@@ -42,7 +42,7 @@ For aliases, use `v.resolveForConsumer(node)` on the actual consuming layer in t
 
 ## Handoff and comparison
 
-Run the following checks before the code handoff in the [design-to-code parity workflow](../../../.agents/skills/design-director/references/parity.md). Use the [migration register](../docs/figma/ui-migration-register.csv) for identity and status.
+Run the following checks before the code handoff in the [design-to-code parity workflow](../../../.agents/skills/design-implementation/workflows/compare-and-sync.md). Use the [migration register](../docs/figma/ui-migration-register.csv) for identity and status.
 
 ```sh
 node --test public-packages/ui/tools/figma-design-library.test.mjs

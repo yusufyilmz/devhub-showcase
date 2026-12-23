@@ -30,6 +30,7 @@ ignores:
   - "@testing-library/dom"
   - "@testing-library/react"
   - "@tsdown/css"
+  - "cross-env"
   - "@types/node"
   - "@types/react"
   - "@types/react-dom"

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { logger } from "@internal/utils/client-logger";
 
-import fetchTimeout from "./fetchTimeout";
+import { fetchTimeout } from "./fetchTimeout";
 
 // HTTP Status codes for better error handling
 const HttpStatusCode = {

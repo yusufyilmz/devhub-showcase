@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { MotionBackground } from "./MotionBackground";
 
 const meta = {
@@ -49,4 +50,8 @@ export const ReducedMotion: Story = {
     await expect(canvasElement.querySelector('[data-slot="motion-poster"]')).toBeVisible();
     await expect(canvas.getByRole("link")).toBeVisible();
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ default: meta, KeyboardPlayback, ReducedMotion }} />,
 };

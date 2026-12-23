@@ -13,6 +13,8 @@ import { cn } from "../../styles/cn";
 import { type AppearanceValue, interfaceThemePresets } from "../model/appearance";
 
 type PaletteOption<Value extends string> = {
+  /** Set on the color dot, for example data-preview-accent so CSS can supply the color. */
+  attributes?: Readonly<Record<`data-${string}`, string>>;
   color: string;
   label: string;
   value: Value;
@@ -152,6 +154,7 @@ export function PalettePicker<Value extends string>({
                 )}
               >
                 <span
+                  {...option.attributes}
                   className="grid size-full place-items-center rounded-full"
                   data-brand={option.brand}
                   data-mode={option.brand ? option.mode : undefined}

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ChatNote } from "./ChatNote";
 
 const meta = {
@@ -35,4 +36,8 @@ export const Interaction: Story = {
       expect(canvas.getByText("Drafts stay private until you publish them.")).toBeVisible(),
     );
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, Interaction, WithDetails }} />,
 };

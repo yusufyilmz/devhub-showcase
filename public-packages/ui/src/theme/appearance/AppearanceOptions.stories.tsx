@@ -7,6 +7,7 @@ import { expect } from "storybook/test";
 import { Button } from "../../actions/button";
 import { CardGroup } from "../../cards/card/CardGroup";
 import { LayoutPicker } from "../../editors/layout-picker";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { type AppearanceValues, interfaceThemePresets } from "../model/appearance";
 import { getPortfolioThemeAppearance } from "../model/portfolio-themes";
 import { ThemeCustomizer } from "../theme-customizer";
@@ -366,6 +367,23 @@ export const InheritedEffects: Story = {
       onValueChange={() => {}}
       section="Effects"
       values={{}}
+    />
+  ),
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        BuilderCategories,
+        default: meta,
+        FontAndScale,
+        InheritedEffects,
+        Orbit,
+        Playground,
+        ScopedEditor,
+        Tabs,
+      }}
     />
   ),
 };

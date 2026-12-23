@@ -13,7 +13,7 @@ import {
   PortfolioProse,
   PortfolioSkillList,
   PortfolioWork,
-} from "@mystudio/ui/portfolio";
+} from "@mystudio/ui/portfolio-layouts";
 
 export function portfolioRenderers(profile: PortfolioProfile) {
   const text = getPortfolioCopy(profile.portfolioLanguage);

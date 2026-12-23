@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { AssistantProposal } from "./AssistantProposal";
 
 const meta = {
@@ -70,4 +71,10 @@ export const ReviewContent: Story = {
       </div>
     ),
   ],
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery stories={{ Default, default: meta, ReviewContent, StackedComparison }} />
+  ),
 };

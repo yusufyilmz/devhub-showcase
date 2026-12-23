@@ -9,7 +9,7 @@ import {
   type SectionOptions,
 } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
-import { SectionCatalog as Catalog } from "@mystudio/ui/portfolio/catalog";
+import { SectionCatalog as Catalog } from "@mystudio/ui/section-catalog";
 
 import { LiveSectionPreview, type LiveSectionPreviewProps } from "./LiveSectionPreview";
 import { sectionExamples } from "./preview-examples";

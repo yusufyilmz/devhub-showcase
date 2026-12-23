@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Coffee, Droplet, Dumbbell, Utensils } from "lucide-react";
 import { fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { DailySchedule } from "./DailySchedule";
 import { SchedulingActivityRow } from "./SchedulingActivityRow";
 
@@ -111,5 +112,14 @@ export const ActivityRowVariants: ActivityRowStory = {
       <SchedulingActivityRow {...args} layout="compact" state="pending" />
       <SchedulingActivityRow {...args} layout="compact" state="completed" />
     </div>
+  ),
+};
+
+export const AllVariants: StoryObj = {
+  render: () => (
+    <StoryGallery
+      stories={{ ActivityRow, ActivityRowVariants, Compact, Default, default: meta, Empty }}
+      wide
+    />
   ),
 };

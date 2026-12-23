@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { MouseCircle } from "./MouseCircle";
 
 function Example({ width = 560 }: { width?: number }) {
@@ -22,3 +23,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Narrow: Story = { args: { width: 320 } };
 export const Wide: Story = { args: { width: 960 } };
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, Narrow, Wide }} />,
+};

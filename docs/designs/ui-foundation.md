@@ -97,7 +97,7 @@ Run `pnpm --filter @shared/ui exec vitest run src/styles/tokens src/theme/theme-
 
 ### Recorded checks
 
-- Node 26.13.1 and pnpm 12.26.0. Frozen workspace installation, export and architecture checks, catalog generation and catalog verification passed.
+- Node 26.13.1 and pnpm 12.30.1. Frozen workspace installation, export and architecture checks, catalog generation and catalog verification passed.
 - The UI unit suite passed 21 targeted cases, including compilation through both public foundation exports. UI typecheck and build, the Studio fixture build and the static Storybook build ran successfully.
 - The desktop appearance journeys passed persistence/reset and palette swatches. All nine published-portfolio cases failed. Running those same nine cases in an independently installed and built checkout of the unmodified baseline reproduced the failures. The tests observed unexpected light mode or the Studio theme in place of the requested portfolio theme. Both executions used the same alternate Chromium binary because the pinned Playwright download was unavailable.
 - Token reconciliation: `pnpm exec vitest run --project @shared/ui packages/ui/src/styles/tokens` covers the approved roles and their contrast. `npx @google/design.md@0.4.0 lint DESIGN.md` (still the latest release) reported 0 errors and 19 warnings. The added warning is ghost-button text measured against a transparent background; on the white canvas it is 7:1. The md-design.io rendered review was not repeated.

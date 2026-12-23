@@ -7,9 +7,9 @@ import { applyCvDraft, type CvImportGroup, cvImportGroups } from "@internal/lib/
 import { type PortfolioProfile, portfolioTypes } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 import { Card } from "@mystudio/ui/card";
+import { DraftRecovery } from "@mystudio/ui/draft-recovery";
 import { Input } from "@mystudio/ui/input";
 import { Label } from "@mystudio/ui/label";
-import { DraftRecovery } from "@mystudio/ui/portfolio";
 
 import { type DraftProps, useDraft } from "../../editor/hooks/use-draft";
 import { readImport } from "../services/setup-draft";

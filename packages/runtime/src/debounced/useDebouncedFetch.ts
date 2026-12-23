@@ -192,5 +192,3 @@ export const useDebouncedFetch = <ResponseType = unknown, RequestParams = object
     success: fetchResult.success,
   };
 };
-
-export default useDebouncedFetch;

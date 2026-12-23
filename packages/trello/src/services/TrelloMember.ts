@@ -3,6 +3,7 @@ import { urls } from "@internal/config/urls";
 import { TRELLO_ERRORS } from "../constants";
 // Trello Member Operations
 import type { TrelloApiResponse } from "../types";
+import { trelloFailure } from "./failure";
 import type { TrelloClient } from "./TrelloClient";
 
 const MEMBER_ID = "yusufyilmaz92";
@@ -21,7 +22,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
   }
 
@@ -36,7 +37,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
   }
 
@@ -54,7 +55,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
   }
 
@@ -69,7 +70,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
   }
 
@@ -87,7 +88,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
   }
 
@@ -107,7 +108,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
   }
 
@@ -125,7 +126,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
   }
 
@@ -145,7 +146,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
   }
 
@@ -163,7 +164,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
   }
 
@@ -186,7 +187,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
   }
 
@@ -204,29 +205,7 @@ export class TrelloMemberService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.MEMBER_NOT_FOUND);
     }
-  }
-
-  private handleError(error: unknown, defaultMessage: string): TrelloApiResponse<any> {
-    let errorMessage = defaultMessage;
-
-    if (error instanceof Error) {
-      if (error.message.includes("401")) {
-        errorMessage = TRELLO_ERRORS.INVALID_CREDENTIALS;
-      } else if (error.message.includes("403")) {
-        errorMessage = TRELLO_ERRORS.INSUFFICIENT_PERMISSIONS;
-      } else if (error.message.includes("404")) {
-        errorMessage = TRELLO_ERRORS.NOT_FOUND;
-      } else if (error.message.includes("429")) {
-        errorMessage = TRELLO_ERRORS.RATE_LIMITED;
-      }
-    }
-
-    return {
-      error: errorMessage,
-      message: defaultMessage,
-      success: false,
-    };
   }
 }

@@ -3,17 +3,19 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { themePalette } from "../appearance/options";
 import { appearanceLabel } from "../appearance/styles";
 import { themeOptions } from "../model/appearance";
-import { portfolioAccents } from "../model/portfolio-themes";
+import { portfolioAccentIds } from "../model/portfolio-themes";
 import { paletteOptions } from "./options";
 import { PalettePicker } from "./PalettePicker";
 
 const brand = paletteOptions(themeOptions.brand);
 const companion = paletteOptions(themeOptions.companion);
-const accents = Object.entries(portfolioAccents).map(([value, color]) => ({
-  color: `rgb(${color.light})`,
+const accents = portfolioAccentIds.map((value) => ({
+  attributes: { "data-preview-accent": value },
+  color: "rgb(var(--portfolio-accent-light))",
   label: appearanceLabel(value),
   value,
 }));
@@ -86,4 +88,12 @@ export const Accent: Story = {
 };
 export const PortfolioDemo: Story = {
   args: { label: "Portfolio preview accent", options: accents, value: "cyan", variant: "chip" },
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{ Accent, Brand, Companion, default: meta, InterfaceTheme, PortfolioDemo, Swatches }}
+    />
+  ),
 };

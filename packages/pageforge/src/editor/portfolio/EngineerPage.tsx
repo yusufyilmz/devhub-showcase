@@ -1,16 +1,16 @@
 import type { ComponentProps, ReactNode } from "react";
 
 import type { PageResources, PortfolioProfile, SectionRendererId } from "@internal/types";
+import { EngineerLayout } from "@mystudio/ui/portfolio-layouts";
 import {
   AboutMeSection,
   EducationsSection,
-  EngineerLayout,
   ExperienceSection,
   ProjectsSection,
   ReferralSection,
   SkillSection,
   SummarySection,
-} from "@mystudio/ui/portfolio";
+} from "@mystudio/ui/portfolio-sections";
 
 import { getPortfolioChrome } from "./chrome/portfolio-chrome";
 import {

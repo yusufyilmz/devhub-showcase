@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-import { SkillsFields } from "@mystudio/ui/portfolio/controls";
+import { SkillsFields } from "@mystudio/ui/cv-fields";
 
 import type { PortfolioEditorProps } from "../../types";
 

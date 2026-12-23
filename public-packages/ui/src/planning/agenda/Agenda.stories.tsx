@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { Agenda } from "./Agenda";
 import { AgendaEntry as AgendaEntryComponent } from "./AgendaEntry";
 import { EventList } from "./EventList";
@@ -161,4 +162,21 @@ export const EventsOnThisPage: EventListStory = {
 export const EventListEmpty: EventListStory = {
   ...eventListStory,
   args: { ...eventListStory.args, events: [] },
+};
+
+export const AllVariants: StoryObj = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        AgendaEntry,
+        AgendaEntryVariants,
+        Compact,
+        Default,
+        default: meta,
+        Empty,
+        EventListEmpty,
+      }}
+      wide
+    />
+  ),
 };

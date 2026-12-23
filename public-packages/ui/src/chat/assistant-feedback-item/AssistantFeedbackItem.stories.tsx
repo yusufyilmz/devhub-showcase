@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { AssistantFeedbackItem } from "./AssistantFeedbackItem";
 
 const meta = {
@@ -67,4 +68,8 @@ export const EditorLink: Story = {
       "/alex/edit",
     );
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, EditorLink, Supported }} wide />,
 };

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { PublicPageUnavailable } from "./PublicPageUnavailable";
 
 const meta = {
@@ -68,4 +69,9 @@ export const CustomHost: Story = {
       throw new Error("Custom-site recovery links must use the platform origin.");
     }
   },
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => <StoryGallery stories={{ CustomHost, default: meta, Recovery, Turkish }} wide />,
 };

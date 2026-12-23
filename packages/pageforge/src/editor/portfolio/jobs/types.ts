@@ -1,4 +1,4 @@
-import type { JobsData as JobListings, JobsDashboardProps } from "@mystudio/ui/portfolio";
+import type { JobsData as JobListings, JobsDashboardProps } from "@mystudio/ui/jobs";
 
 export type ImportReport = {
   id: string;

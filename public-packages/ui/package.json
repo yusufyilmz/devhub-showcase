@@ -178,13 +178,9 @@
       "default": "./src/styles/tokens/color/platform.css"
     },
     "./popover": "./src/overlays/popover/index.ts",
-    "./portfolio": "./src/portfolio/index.ts",
-    "./portfolio/appearance": "./src/portfolio/appearance/index.ts",
-    "./portfolio/catalog": "./src/portfolio/catalog/index.ts",
-    "./portfolio/controls": "./src/portfolio/controls/index.ts",
     "./portfolio/styles.css": {
       "types": "./src/styles/foundation.css.d.ts",
-      "default": "./src/portfolio/layouts/portfolio.css"
+      "default": "./src/layout/portfolio/pages/portfolio.css"
     },
     "./portfolio.css": {
       "types": "./src/styles/foundation.css.d.ts",
@@ -305,7 +301,22 @@
     "./wordmark": "./src/navigation/brand/Wordmark.tsx",
     "./mouse-circle": "./src/effects/mouse-circle/index.ts",
     "./choice-tiles": "./src/editors/ChoiceTiles.tsx",
-    "./breadcrumb": "./src/navigation/breadcrumb/index.ts"
+    "./breadcrumb": "./src/navigation/breadcrumb/index.ts",
+    "./portfolio-appearance": "./src/theme/portfolio-appearance/index.ts",
+    "./section-catalog": "./src/editors/catalog/index.ts",
+    "./portfolio-controls": "./src/editors/portfolio-controls/index.ts",
+    "./cv-fields": "./src/cv/fields/index.ts",
+    "./cv": "./src/cv/index.ts",
+    "./jobs": "./src/jobs/index.ts",
+    "./editor-workspace": "./src/editors/workspace/index.ts",
+    "./revision-history": "./src/editors/history/index.ts",
+    "./portfolio-preview": "./src/editors/preview/index.ts",
+    "./publication": "./src/editors/publication/index.ts",
+    "./draft-recovery": "./src/editors/recovery/index.ts",
+    "./portfolio-chrome": "./src/layout/portfolio/chrome/index.ts",
+    "./portfolio-layouts": "./src/layout/portfolio/pages/index.ts",
+    "./portfolio-sections": "./src/portfolio/sections/index.ts",
+    "./portfolio-languages": "./src/portfolio/languages.ts"
   },
   "files": [
     "CATALOG.md",
@@ -315,7 +326,6 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
-    "generate:portfolio-tokens": "node scripts/generate-portfolio-tokens.mjs",
     "prepack": "pnpm run build",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -534,13 +544,9 @@
         "default": "./dist/styles/tokens/color/platform.css"
       },
       "./popover": "./dist/overlays/popover/index.js",
-      "./portfolio": "./dist/portfolio/index.js",
-      "./portfolio/appearance": "./dist/portfolio/appearance/index.js",
-      "./portfolio/catalog": "./dist/portfolio/catalog/index.js",
-      "./portfolio/controls": "./dist/portfolio/controls/index.js",
       "./portfolio/styles.css": {
         "types": "./dist/styles/foundation.css.d.ts",
-        "default": "./dist/portfolio/layouts/portfolio.css"
+        "default": "./dist/layout/portfolio/pages/portfolio.css"
       },
       "./portfolio.css": {
         "types": "./dist/styles/foundation.css.d.ts",
@@ -661,7 +667,22 @@
       "./wordmark": "./dist/navigation/brand/Wordmark.js",
       "./mouse-circle": "./dist/effects/mouse-circle/index.js",
       "./choice-tiles": "./dist/editors/ChoiceTiles.js",
-      "./breadcrumb": "./dist/navigation/breadcrumb/index.js"
+      "./breadcrumb": "./dist/navigation/breadcrumb/index.js",
+      "./portfolio-appearance": "./dist/theme/portfolio-appearance/index.js",
+      "./section-catalog": "./dist/editors/catalog/index.js",
+      "./portfolio-controls": "./dist/editors/portfolio-controls/index.js",
+      "./cv-fields": "./dist/cv/fields/index.js",
+      "./cv": "./dist/cv/index.js",
+      "./jobs": "./dist/jobs/index.js",
+      "./editor-workspace": "./dist/editors/workspace/index.js",
+      "./revision-history": "./dist/editors/history/index.js",
+      "./portfolio-preview": "./dist/editors/preview/index.js",
+      "./publication": "./dist/editors/publication/index.js",
+      "./draft-recovery": "./dist/editors/recovery/index.js",
+      "./portfolio-chrome": "./dist/layout/portfolio/chrome/index.js",
+      "./portfolio-layouts": "./dist/layout/portfolio/pages/index.js",
+      "./portfolio-sections": "./dist/portfolio/sections/index.js",
+      "./portfolio-languages": "./dist/portfolio/languages.js"
     }
   },
   "storybook": {

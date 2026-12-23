@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
 import { DemoSections, ScrollDemo } from "../../story-helpers/ScrollDemo";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ScrollToTop } from "./ScrollToTop";
 
 const meta = {
@@ -43,4 +44,8 @@ export const WithLabel: Story = {
     await waitFor(() => expect(button).toHaveTextContent(""));
     await expect(button.querySelector("svg")).not.toBeNull();
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, WithLabel }} wide />,
 };

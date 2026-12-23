@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { AssistantFeedbackItem } from "../assistant-feedback-item";
 import { AssistantFeedback } from "./AssistantFeedback";
 
@@ -41,4 +42,8 @@ export const Default: Story = {
       </div>
     ),
   ],
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta }} wide />,
 };

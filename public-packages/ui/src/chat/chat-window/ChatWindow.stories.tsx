@@ -5,6 +5,7 @@ import { expect, fn, waitFor } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import { figmaDesign } from "../../story-helpers/figmaDesign";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { cn } from "../../styles/cn";
 import { ChatBubble } from "../chat-bubble";
 import type { ChatStarterOption } from "../chat-starters";
@@ -288,4 +289,13 @@ export const Streaming: Story = {
     );
   },
   render: (args) => <StreamingThread {...args} />,
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{ Conversation, Default, default: meta, Streaming, StudioConversation }}
+      wide
+    />
+  ),
 };

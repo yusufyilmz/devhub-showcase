@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -64,4 +65,8 @@ export const CustomSeparator: Story = {
       </BreadcrumbList>
     </Breadcrumb>
   ),
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ CustomSeparator, Default, default: meta }} />,
 };

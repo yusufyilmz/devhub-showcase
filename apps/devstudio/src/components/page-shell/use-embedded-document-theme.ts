@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useEffect } from "react";
+import { useEffect } from "react";
 
 import type { PortfolioTheme } from "@internal/types";
 
@@ -11,12 +11,10 @@ export function useEmbeddedDocumentTheme({
   appearance,
   documentLanguage,
   portfolioTheme,
-  themeStyle,
 }: {
   appearance: PageAppearance;
   documentLanguage: string;
   portfolioTheme?: PortfolioTheme;
-  themeStyle?: CSSProperties;
 }) {
   useEffect(() => {
     const root = document.documentElement;
@@ -26,26 +24,19 @@ export function useEmbeddedDocumentTheme({
       lang: root.lang,
       mode: root.dataset.mode,
       portfolioTheme: root.dataset.portfolioTheme,
+      previewAccent: root.dataset.previewAccent,
       theme: root.dataset.theme,
     };
     root.lang = documentLanguage;
     root.dataset.accent = appearance.accent;
-    if (portfolioTheme) root.dataset.portfolioTheme = portfolioTheme;
-    else delete root.dataset.portfolioTheme;
-    const previousStyles = new Map<string, { value: string; priority: string }>();
-    for (const [key, value] of Object.entries(themeStyle ?? {})) {
-      if (value == null) continue;
-      previousStyles.set(key, {
-        priority: root.style.getPropertyPriority(key),
-        value: root.style.getPropertyValue(key),
-      });
-      root.style.setProperty(key, String(value));
+    if (portfolioTheme) {
+      root.dataset.portfolioTheme = portfolioTheme;
+      root.dataset.previewAccent = appearance.accent;
+    } else {
+      delete root.dataset.portfolioTheme;
+      delete root.dataset.previewAccent;
     }
     return () => {
-      for (const [key, { value, priority }] of previousStyles) {
-        if (value) root.style.setProperty(key, value, priority);
-        else root.style.removeProperty(key);
-      }
       root.lang = previous.lang;
       if (previous.brand) root.dataset.brand = previous.brand;
       else delete root.dataset.brand;
@@ -57,6 +48,8 @@ export function useEmbeddedDocumentTheme({
       else delete root.dataset.theme;
       if (previous.portfolioTheme) root.dataset.portfolioTheme = previous.portfolioTheme;
       else delete root.dataset.portfolioTheme;
+      if (previous.previewAccent) root.dataset.previewAccent = previous.previewAccent;
+      else delete root.dataset.previewAccent;
     };
-  }, [appearance, documentLanguage, portfolioTheme, themeStyle]);
+  }, [appearance, documentLanguage, portfolioTheme]);
 }

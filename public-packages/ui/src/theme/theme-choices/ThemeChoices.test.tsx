@@ -44,4 +44,29 @@ describe("ThemeChoices", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Mavi" }));
     expect(onValueChange).toHaveBeenCalledWith("blue");
   });
+
+  it("puts an option's data attributes on its sample or swatch", () => {
+    const attributes = { "data-portfolio-theme": "paper" } as const;
+    const { rerender } = render(
+      <ThemeChoices
+        label="Styles"
+        onValueChange={() => undefined}
+        options={[{ attributes, label: "Paper", value: "paper" }]}
+        value="paper"
+      />,
+    );
+    expect(screen.getByText("Aa").getAttribute("data-portfolio-theme")).toBe("paper");
+    rerender(
+      <ThemeChoices
+        label="Styles"
+        onValueChange={() => undefined}
+        options={[{ attributes, color: "green", label: "Paper", value: "paper" }]}
+        value="paper"
+        variant="swatch"
+      />,
+    );
+    expect(screen.getByRole("radio", { name: "Paper" }).getAttribute("data-portfolio-theme")).toBe(
+      "paper",
+    );
+  });
 });

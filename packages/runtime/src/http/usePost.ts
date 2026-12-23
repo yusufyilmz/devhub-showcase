@@ -24,5 +24,3 @@ export const usePost = <ResponseType = unknown, RequestParams = object>({
     url,
   });
 };
-
-export default usePost;

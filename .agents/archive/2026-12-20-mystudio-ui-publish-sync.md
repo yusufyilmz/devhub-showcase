@@ -6,7 +6,7 @@
 
 **Status** — Shared foundations implemented locally on 20 December 2026. Yusuf approved the latest live Figma values as the implementation baseline. Historical variable evidence is incomplete. Component approval and rollout remain open. No publication is authorized.
 
-**Starting point** — Work from the `devhub-showcase` root. Planning used local `main` at `560d2902`. Refresh the baseline with `pwd`, `git rev-parse --show-toplevel`, `git rev-parse HEAD` and `git status --short`. Preserve existing changes. Use Node 26.13.1 and pnpm 12.26.0 unless the checkout pins newer versions.
+**Starting point** — Work from the `devhub-showcase` root. Planning used local `main` at `560d2902`. Refresh the baseline with `pwd`, `git rev-parse --show-toplevel`, `git rev-parse HEAD` and `git status --short`. Preserve existing changes. Use Node 26.13.1 and pnpm 12.30.1 unless the checkout pins newer versions.
 
 ## Instructions for Codex
 

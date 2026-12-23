@@ -1,10 +1,6 @@
 import type { CSSProperties } from "react";
 
-import {
-  getPortfolioThemeVariables,
-  getThemePalette,
-  portfolioThemes,
-} from "../model/portfolio-themes";
+import { portfolioThemes } from "../model/portfolio-themes";
 
 const preferenceNames: Record<string, string> = {
   brand: "Brand palette",
@@ -35,16 +31,15 @@ export function appearanceSample(key: string, value: string) {
     return "Aa";
   return "▰ ▰";
 }
+/** Pair with data-portfolio-theme on the same element, which supplies the variables. */
 export function portfolioPreviewStyle(value: string): CSSProperties {
   const theme = portfolioThemes.find((item) => item.id === value);
   if (!theme) return {};
-  const palette = getThemePalette(theme.id, theme.swatch);
-  const variables = getPortfolioThemeVariables(theme.id);
   return {
-    background: `rgb(${palette.surface})`,
-    borderRadius: variables["--portfolio-radius"],
-    color: `rgb(${palette.text})`,
-    fontFamily: variables["--portfolio-display"],
+    background: `rgb(var(--portfolio-surface-${theme.swatch}))`,
+    borderRadius: "var(--portfolio-radius)",
+    color: `rgb(var(--portfolio-text-${theme.swatch}))`,
+    fontFamily: "var(--portfolio-display)",
   };
 }
 

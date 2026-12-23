@@ -4,46 +4,86 @@ name: MyStudio
 description: MyStudio uses a shared React library and semantic themes for Platform pages, the Studio workspace and sites created in PageForge. Each site keeps its own visual identity.
 
 colors:
-  ink: "#0a0a0a"
-  canvas: "#ffffff"
-  canvas-studio: "#090f1a"
-  surface: "#f9f9f9"
-  surface-studio: "#101929"
-  surface-studio-soft: "#162234"
-  surface-studio-light: "#f6f8fb"
-  ink-studio: "#eaf1f9"
-  ink-studio-light: "#192a3d"
-  muted: "#595959"
-  muted-studio: "#a0b1c6"
-  muted-studio-light: "#536981"
-  hairline: "color-mix(in srgb, #0a0a0a 14%, transparent)"
-  hairline-studio: "#2b3c51"
-  hairline-studio-light: "#cfdce7"
-  primary: "#0a0a0a"
-  on-primary: "#ffffff"
-  secondary: "#151515"
-  on-secondary: "#ededed"
-  accent: "#67d8e7"
-  accent-light: "#0d6e84"
-  accent-brand: "#049ee2"
-  destructive: "#ff5f53"
-  destructive-text: "#a94139"
-  danger-studio: "#ff9499"
-  danger-studio-light: "#a82438"
-  ring: "#595959"
+  # mystudio:design.md:begin id=colors
+  background: "#ededed"
+  foreground: "#0a0a0a"
   card: "#f9f9f9"
   popover: "#ffffff"
-  platform-canvas: "#0b111b"
-  platform-ink: "#edf3fa"
-  platform-card: "#0d1420"
-  platform-primary: "#76e0eb"
-  platform-on-primary: "#0a212c"
-  platform-canvas-light: "#f6f8fb"
-  platform-ink-light: "#192a3d"
-  platform-card-light: "#ffffff"
-  platform-primary-light: "#0d6e84"
-  platform-on-primary-light: "#f6f8fb"
-
+  primary: "#0a0a0a"
+  primary-foreground: "#ffffff"
+  secondary: "#151515"
+  secondary-foreground: "#ededed"
+  muted-foreground: "#757575"
+  destructive: "#ff5f53"
+  destructive-text: "color-mix(in srgb, #ff5f53 65%, #0a0a0a)"
+  border: "color-mix(in srgb, #0a0a0a 14%, transparent)"
+  ring: "#959595"
+  background-dark: "#0a0a0a"
+  foreground-dark: "#f3f3f3"
+  card-dark: "#151515"
+  popover-dark: "#151515"
+  primary-dark: "#033cf8"
+  primary-foreground-dark: "#151515"
+  secondary-dark: "#595959"
+  secondary-foreground-dark: "#ffffff"
+  muted-foreground-dark: "#d2d2d2"
+  destructive-dark: "#e90507"
+  destructive-text-dark: "color-mix(in srgb, #e90507 65%, #f3f3f3)"
+  border-dark: "color-mix(in srgb, #f3f3f3 18%, transparent)"
+  ring-dark: "#b2b2b2"
+  background-platform: "#0b111b"
+  foreground-platform: "#edf3fa"
+  card-platform: "#0d1420"
+  popover-platform: "#121b29"
+  primary-platform: "#76e0eb"
+  primary-foreground-platform: "#0a212c"
+  secondary-platform: "#121b29"
+  secondary-foreground-platform: "#d5e2eb"
+  muted-foreground-platform: "#9aaabd"
+  destructive-platform: "#ff9499"
+  destructive-text-platform: "color-mix(in srgb, rgb(255 148 153) 65%, rgb(237 243 250))"
+  border-platform: "#202d3b"
+  ring-platform: "#7be5ef"
+  background-platform-light: "#f6f8fb"
+  foreground-platform-light: "#192a3d"
+  card-platform-light: "#ffffff"
+  popover-platform-light: "#ffffff"
+  primary-platform-light: "#0d6e84"
+  primary-foreground-platform-light: "#f6f8fb"
+  secondary-platform-light: "#ecf2f8"
+  secondary-foreground-platform-light: "#192a3d"
+  muted-foreground-platform-light: "#536981"
+  destructive-platform-light: "#a82438"
+  destructive-text-platform-light: "color-mix(in srgb, rgb(168 36 56) 65%, rgb(25 42 61))"
+  border-platform-light: "#cfdce7"
+  ring-platform-light: "#0d6e84"
+  background-portfolio: "#090f1a"
+  foreground-portfolio: "#eaf1f9"
+  card-portfolio: "#101929"
+  popover-portfolio: "#101929"
+  primary-portfolio: "#67d8e7"
+  primary-foreground-portfolio: "#090f1a"
+  secondary-portfolio: "#162234"
+  secondary-foreground-portfolio: "#eaf1f9"
+  muted-foreground-portfolio: "#a0b1c6"
+  destructive-portfolio: "#ff9499"
+  destructive-text-portfolio: "color-mix(in srgb, rgb(255 148 153) 65%, rgb(234 241 249))"
+  border-portfolio: "#2b3c51"
+  ring-portfolio: "#67d8e7"
+  background-portfolio-light: "#f6f8fb"
+  foreground-portfolio-light: "#192a3d"
+  card-portfolio-light: "#ffffff"
+  popover-portfolio-light: "#ffffff"
+  primary-portfolio-light: "#0d6e84"
+  primary-foreground-portfolio-light: "#f6f8fb"
+  secondary-portfolio-light: "#ecf2f8"
+  secondary-foreground-portfolio-light: "#192a3d"
+  muted-foreground-portfolio-light: "#536981"
+  destructive-portfolio-light: "#a82438"
+  destructive-text-portfolio-light: "color-mix(in srgb, rgb(168 36 56) 65%, rgb(25 42 61))"
+  border-portfolio-light: "#cfdce7"
+  ring-portfolio-light: "#0d6e84"
+  # mystudio:design.md:end id=colors
 typography:
   display:
     fontFamily: "var(--font-geist-sans), Geist, system-ui, sans-serif"
@@ -113,15 +153,17 @@ typography:
     letterSpacing: 0
 
 rounded:
+  # mystudio:design.md:begin id=rounded
   xs: 2px
   sm: 4px
   md: 6px
   lg: 8px
   xl: 12px
   2xl: 16px
-  pill: 9999px
-
+  full: 9999px
+  # mystudio:design.md:end id=rounded
 spacing:
+  # mystudio:design.md:begin id=spacing
   unit: 4px
   xs: 4px
   s: 8px
@@ -131,76 +173,76 @@ spacing:
   xl: 32px
   2xl: 48px
   3xl: 64px
-
+  # mystudio:design.md:end id=spacing
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+    textColor: "{colors.primary-foreground}"
     typography: "{typography.button}"
     rounded: "{rounded.lg}"
     height: 32px
     padding: 0 10px
   button-secondary:
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     typography: "{typography.button}"
     rounded: "{rounded.lg}"
     height: 32px
     padding: 0 10px
   button-outline:
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     rounded: "{rounded.lg}"
     height: 32px
     padding: 0 10px
   button-ghost:
-    textColor: "{colors.muted}"
+    textColor: "{colors.muted-foreground}"
     rounded: "{rounded.lg}"
     height: 32px
     padding: 0 10px
   button-destructive:
-    backgroundColor: "{colors.danger-studio-light}"
-    textColor: "{colors.on-primary}"
+    backgroundColor: "{colors.destructive-platform-light}"
+    textColor: "{colors.primary-foreground}"
     rounded: "{rounded.lg}"
     height: 32px
     padding: 0 10px
   icon-button:
     # Default variant of presentation="icon". Compact icon sizes are documented below.
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+    textColor: "{colors.primary-foreground}"
     rounded: "{rounded.md}"
     size: 36px
   badge:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    rounded: "{rounded.pill}"
+    textColor: "{colors.primary-foreground}"
+    rounded: "{rounded.full}"
     height: 22px
     padding: 0 8px
   card:
     backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     rounded: "{rounded.xl}"
     padding: 16px
   input:
     # Input and its multiline variant use shadow-md and a 2px focus ring.
     backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     rounded: "{rounded.2xl}"
     height: 36px
     padding: 0 12px
   textarea:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.foreground}"
     rounded: "{rounded.md}"
     height: 64px
     padding: 8px 12px
   card-ghost:
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     rounded: "{rounded.xl}"
   card-outline:
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     rounded: "{rounded.xl}"
   header-floating:
     backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     typography: "{typography.button}"
     rounded: "{rounded.2xl}"
     height: 56px
@@ -209,39 +251,39 @@ components:
     # shadow-lg, max-w-lg by default (sm: max-w-sm, lg: max-w-2xl).
     # The close control is inset by spacing.md from the top and right.
     backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.foreground}"
     rounded: "{rounded.2xl}"
     padding: 24px
   section-card:
-    backgroundColor: "{colors.surface-studio}"
-    textColor: "{colors.ink-studio}"
+    backgroundColor: "{colors.card-portfolio}"
+    textColor: "{colors.foreground-portfolio}"
     rounded: 14px
     padding: 24px
   studio-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.canvas-studio}"
+    backgroundColor: "{colors.primary-portfolio}"
+    textColor: "{colors.background-portfolio}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.lg}"
     height: 46px
     padding: 12px 24px
   platform-page:
-    backgroundColor: "{colors.platform-canvas}"
-    textColor: "{colors.platform-ink}"
+    backgroundColor: "{colors.background-platform}"
+    textColor: "{colors.foreground-platform}"
   platform-card:
-    backgroundColor: "{colors.platform-card}"
-    textColor: "{colors.platform-ink}"
+    backgroundColor: "{colors.card-platform}"
+    textColor: "{colors.foreground-platform}"
   platform-button:
-    backgroundColor: "{colors.platform-primary}"
-    textColor: "{colors.platform-on-primary}"
+    backgroundColor: "{colors.primary-platform}"
+    textColor: "{colors.primary-foreground-platform}"
   platform-page-light:
-    backgroundColor: "{colors.platform-canvas-light}"
-    textColor: "{colors.platform-ink-light}"
+    backgroundColor: "{colors.background-platform-light}"
+    textColor: "{colors.foreground-platform-light}"
   platform-card-light:
-    backgroundColor: "{colors.platform-card-light}"
-    textColor: "{colors.platform-ink-light}"
+    backgroundColor: "{colors.card-platform-light}"
+    textColor: "{colors.foreground-platform-light}"
   platform-button-light:
-    backgroundColor: "{colors.platform-primary-light}"
-    textColor: "{colors.platform-on-primary-light}"
+    backgroundColor: "{colors.primary-platform-light}"
+    textColor: "{colors.primary-foreground-platform-light}"
 ---
 
 # MyStudio
@@ -253,8 +295,8 @@ Use this guide to design MyStudio screens. For another app, start with the [UI q
 | Task | Start here |
 | --- | --- |
 | Build a screen | [Product surfaces](#product-surfaces) · [Component contracts](#05-shared-ui-component-contracts) · [PageForge builders](#pageforge-builders) |
-| Plan or refine a page | [Journey inventory](.agents/skills/design-director/references/design-direction.md#plan-by-user-task) · [Visual references](.agents/skills/design-director/references/design-direction.md#choose-a-visual-reference) · [Section pilot](.agents/skills/design-director/references/design-direction.md#verify-a-section-pilot) |
-| Audit or organize Figma | [Family review](.agents/skills/design-director/references/figma-review.md#inspect-one-family) · [Shared dependencies](.agents/skills/design-director/references/figma-review.md#protect-shared-work) · [Consolidation](.agents/skills/design-director/references/figma-review.md#organize-or-consolidate) |
+| Plan or refine a page | [Journey inventory](.agents/skills/design-review/workflows/plan-work.md) · [Visual references](.agents/skills/design-review/workflows/page-art-direction.md#choose-a-reference) · [Section pilot](.agents/skills/design-review/workflows/sections.md#pilot-one-section) |
+| Audit or organize Figma | [Family review](.agents/skills/design-review/workflows/component-review.md) · [Shared dependencies](.agents/skills/design-review/SKILL.md#protect-shared-work) · [Consolidation](.agents/skills/design-review/references/library-organization.md#merge-or-move) |
 | Style a component | [Theme settings](#theming-pipeline) · [Spacing](#spacing) · [Component shadows](#which-components-need-a-shadow) · [Effect variables](#effects-and-motion-variables) |
 | Review a design | [Figma library](#figma-library) · [Figma lookup](#look-up-a-record) · [UI review](#ui-review) · [Active plans](#active-ui-plans) · [Visual checks](#visual-verification-and-checks) |
 | Check previous work | [Handoff steps](#figma-ui-handoff) · [December handoff](#figma-handoff-for-13-december-2026) · [Foundation evidence](#foundation-verification-for-december-2026) · [Open gaps](#open-gaps) |
@@ -427,30 +469,32 @@ Retired Figma IDs do not authorize removing CSS properties. Keep archive-only sw
 
 Use the [Theme variables](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3861-21968) guide to locate roles. Verify the actual collection, ID, alias, WEB name and resolved value on a consumer. Keep surface, foreground, focus, density and radius roles independent even when values coincide. Preserve public CSS names and fallbacks.
 
-Follow the [migration workflow](.agents/skills/design-director/workflows/variable-migration.md). Prove the mapping on a representative owner and customized consumer across affected themes and modes before expanding. Retirement requires explicit scope, verified migration and zero remaining dependencies, including archived, prototype and external use. Keep compatibility when coverage is incomplete.
+Follow the [migration workflow](.agents/skills/design-review/workflows/variable-migration.md). Prove the mapping on a representative owner and customized consumer across affected themes and modes before expanding. Retirement requires explicit scope, verified migration and zero remaining dependencies, including archived, prototype and external use. Keep compatibility when coverage is incomplete.
 
 #### Reference palette
 
 Use the active brand for emphasis. For validation messages, `text-destructive-text` mixes 65% danger and 35% foreground. Reserve the raw danger role for accents such as invalid borders and tints.
 
-| Token                       | Value     | Use                                          |
-| --------------------------- | --------- | -------------------------------------------- |
-| `{colors.canvas}`           | `#ffffff` | Page background                              |
-| `{colors.ink}`              | `#0a0a0a` | Primary text and primary buttons             |
-| `{colors.surface}`          | `#f9f9f9` | Cards                                        |
-| `{colors.muted}`            | `#595959` | Secondary text                               |
-| `{colors.primary}`          | `#0a0a0a` | Default button, badge, selection             |
-| `{colors.on-primary}`       | `#ffffff` | Text on primary                              |
-| `{colors.secondary}`        | `#151515` | Secondary button                             |
-| `{colors.destructive}`      | `#ff5f53` | Invalid borders and tints                    |
-| `{colors.destructive-text}` | `#a94139` | Validation text                              |
-| `{colors.hairline}`         | 14% ink   | Soft borders on cards, fields, and menus     |
-| `{colors.ring}`             | `#595959` | Focus ring                                   |
-| `{colors.accent}`           | `#67d8e7` | Published-page accent on the dark canvas     |
-| `{colors.accent-light}`     | `#0d6e84` | Same accent when the published page is light |
-| `{colors.canvas-studio}`    | `#090f1a` | Published page background                    |
-| `{colors.surface-studio}`   | `#101929` | Published cards and header surface           |
-| `{colors.ink-studio}`       | `#eaf1f9` | Published body text                          |
+Values are in the header at the top of this file, filled from the CSS by `pnpm generate:design-md`. A `portfolio` suffix means the default portfolio look, `data-portfolio-theme="studio"`.
+
+| Token                              | Use                                          |
+| ---------------------------------- | -------------------------------------------- |
+| `{colors.background}`              | Page background                              |
+| `{colors.foreground}`              | Primary text and primary buttons             |
+| `{colors.card}`                    | Cards                                        |
+| `{colors.muted-foreground}`        | Secondary text                               |
+| `{colors.primary}`                 | Default button, badge, selection             |
+| `{colors.primary-foreground}`      | Text on primary                              |
+| `{colors.secondary}`               | Secondary button                             |
+| `{colors.destructive}`             | Invalid borders and tints                    |
+| `{colors.destructive-text}`        | Validation text                              |
+| `{colors.border}`                  | Soft borders on cards, fields, and menus     |
+| `{colors.ring}`                    | Focus ring                                   |
+| `{colors.primary-portfolio}`       | Published-page accent on the dark canvas     |
+| `{colors.primary-portfolio-light}` | Same accent when the published page is light |
+| `{colors.background-portfolio}`    | Published page background                    |
+| `{colors.card-portfolio}`          | Published cards and header surface           |
+| `{colors.foreground-portfolio}`    | Published body text                          |
 
 Sixteen brand ramps exist (sand, gray, slate, red, orange, yellow, moss, green, emerald, aqua, cyan, blue, indigo, violet, magenta, pink). Each ramp runs from step 100 (darkest) to 1200 (lightest), with 15%, 30%, and 50% mixes of step 600. Without an interface theme, switching `data-brand` retints the entire palette. It does not change radii, type, or spacing.
 
@@ -530,7 +574,7 @@ Component and body type is Geist, loaded by the app root layout as `--font-geist
 | `{typography.button}` | 14px | 500 | 1.25 | 0 | Buttons |
 | `{typography.caption}` | 12px | 400 | 1.5 | 0 | Captions, badges |
 | `{typography.eyebrow}` | 11px | 500 | 1.6 | 0.15em | Section labels, uppercase |
-| `{typography.code}` | 14px | 400 | 1.5 | 0 | Inline code on `{colors.muted}` surface |
+| `{typography.code}` | 14px | 400 | 1.5 | 0 | Inline code on `{colors.muted-foreground}` surface |
 
 The type scale is multiplied by `--text-scale` (default 1): 12, 14, 15, 16, 18, 19, 20, 24, and 30px. The 11px eyebrow and 36px display sizes are fixed and are not multiplied. Section body copy uses `text-body` (`--text-body`, 15px); item titles use `text-item` (`--text-item`, 19px). Both follow the existing Small/Base/Large scale.
 
@@ -614,7 +658,7 @@ Put one shadow on the outer surface and keep nested frames flat.
 | Dialog | Card fill, 145° primary-to-card gradient, hairline, `{rounded.2xl}`, `p-lg`, `shadow-lg` |
 | Field | Input uses card fill, `shadow-md` and `{rounded.2xl}`. [Standalone Textarea](#input-and-textarea) uses background fill. |
 | Focus | Buttons use a 2px outline. Fields use `ring-2 ring-ring` and `border-ring`. Both use the `ring` color. |
-| Published focus | 2px `{colors.accent}` outline, 4px offset |
+| Published focus | 2px `{colors.primary-portfolio}` outline, 4px offset |
 | Disabled | Muted fill and text. Published pages fade to 48% |
 
 ### Which components need a shadow
@@ -817,7 +861,7 @@ Figma `radius/lg` and `radius/xl` map to `var(--radius-lg)` and `var(--radius-xl
 | `{rounded.lg}` | 8px | Compact `default`, `lg`, `icon` and `icon-lg` buttons. Studio buttons use this token too. |
 | `{rounded.xl}` | 12px | Cards |
 | `{rounded.2xl}` | 16px | Dialogs, portfolio fields, large shells |
-| `{rounded.pill}` | 9999px | Badges, dialog close, theme toggle, status dot |
+| `{rounded.full}` | 9999px | Badges, dialog close, theme toggle, status dot |
 
 Published chrome includes fixed 10px navigation and language triggers. Studio buttons use `rounded-lg`, which follows the active radius token, including portfolio theme overrides.
 
@@ -937,7 +981,7 @@ The centered panel sits over a 50% black overlay with a small backdrop blur. It 
 
 `public-packages/ui/src/typography`
 
-Use the named variants instead of setting size by hand. `h1`–`h6` map to the table above. `body1` is `{typography.body}`. `body2` and `small` are 14px. `caption` and `overline` are 12px. Overline is uppercase with wide tracking. `code` sits on `{colors.muted}` with `{rounded.sm}` and 6px horizontal padding. Color options are `default`, `muted`, `primary`, `destructive`, `success`, `warning`, and `info`.
+Use the named variants instead of setting size by hand. `h1`–`h6` map to the table above. `body1` is `{typography.body}`. `body2` and `small` are 14px. `caption` and `overline` are 12px. Overline is uppercase with wide tracking. `code` sits on `{colors.muted-foreground}` with `{rounded.sm}` and 6px horizontal padding. Color options are `default`, `muted`, `primary`, `destructive`, `success`, `warning`, and `info`.
 
 #### Flex layout
 
@@ -1143,7 +1187,7 @@ For authentication, billing, AI and saved tasks, **visual polish must not change
 5. Never duplicate shared UI components inside section or template libraries. Import the shared master.
 6. Track visual approval, React parity and Code Connect publication as three independent states.
 
-Record differences in the [owning review](#active-ui-plans) when authorized. Preserve approved compositions and existing dependencies. Keep review-only work read-only, including mode changes and test frames. [Protect shared work](.agents/skills/design-director/references/figma-review.md#protect-shared-work) before edits.
+Record differences in the [owning review](#active-ui-plans) when authorized. Preserve approved compositions and existing dependencies. Keep review-only work read-only, including mode changes and test frames. [Protect shared work](.agents/skills/design-review/SKILL.md#protect-shared-work) before edits.
 
 #### Library organization
 
@@ -1158,7 +1202,7 @@ For changes to prominent screens, capture and review **375×812 mobile, 768×102
 - No horizontal page overflow, clipped headings or scroll-locked dialogs.
 - Header, primary CTA, information hierarchy and forms readable without hover.
 - Screenshot/preview media displays at stable aspect ratios without layout shift.
-- [Measure contrast](.agents/skills/design-director/references/visual-quality.md#measure-legibility) after compositing at the weakest point behind text or icons across crops and states. Compare unrounded ratios with the [contrast targets](#motion-and-interaction-language).
+- [Measure contrast](.agents/skills/design-review/references/visual-quality.md#measure-legibility) after compositing at the weakest point behind text or icons across crops and states. Compare unrounded ratios with the [contrast targets](#motion-and-interaction-language).
 - Verify keyboard order, visible focus and return, accessible names, touch targets, reduced motion and long localized text. Activate nested controls with decorative effects enabled to catch blocked hits.
 - Compare hierarchy, type, spacing, imagery and depth with an approved example at actual size. A correct binding count cannot clear a visual regression.
 - Calendar chronological ordering and task controls remain usable on touch.
@@ -1172,7 +1216,7 @@ Check [open foundation gaps](#open-gaps) and [Storybook QA](public-packages/ui/d
 
 ## UI review
 
-For a full Figma review, follow the [family workflow](.agents/skills/design-director/references/figma-review.md) and report [one decision per family](.agents/skills/design-director/references/figma-review.md#report-one-result-per-family). For a page or section, check the [composition and responsive examples](.agents/skills/design-director/references/design-direction.md#compose-one-example). Before changing a shared master, verify [who inherits the change and how to recover](.agents/skills/design-director/references/figma-review.md#protect-shared-work).
+For a full Figma review, follow the [family workflow](.agents/skills/design-review/workflows/component-review.md) and report [one decision per family](.agents/skills/design-review/SKILL.md#finish). For a page or section, check the [composition and responsive examples](.agents/skills/design-review/workflows/page-art-direction.md#compose-one-frame). Before changing a shared master, verify [who inherits the change and how to recover](.agents/skills/design-review/SKILL.md#protect-shared-work).
 
 Review a single family or composition at a time. Start with the [existing master](#look-up-a-record) and compare the same states in its story and a real consumer. Follow the [visual acceptance checklist](#visual-acceptance-checklist) for page changes.
 
@@ -1192,13 +1236,13 @@ Review a single family or composition at a time. Start with the [existing master
 
 Confirm live page names, master IDs and approved variants before editing.
 
-Use the [Design Director mode guide](.agents/skills/design-director/SKILL.md#choose-a-mode) for the authorized scope. [Notion](https://app.notion.com/p/43131f7bdb5681de8a07e2d7fa3dfa8f) tracks dependencies and status. Follow the [page review queue](.agents/plans/mystudio-page-creation-and-editing-plan.md#page-review-order) after Sections.
+Use the [design review mode guide](.agents/skills/design-review/SKILL.md#choose-a-mode) for the authorized scope. [Notion](https://app.notion.com/p/43131f7bdb5681de8a07e2d7fa3dfa8f) tracks dependencies and status. Follow the [page review queue](.agents/plans/mystudio-page-creation-and-editing-plan.md#page-review-order) after Sections.
 
 ### Figma UI handoff
 
-For published changes start with [release comparison](.agents/skills/design-director/workflows/figma.md#published-releases) and [`pnpm figma:diff`](public-packages/devtools/README.md#figma-release-comparison). Confirm both version IDs and scope. Even an empty master diff requires separate variable evidence for that pair. Mark missing release evidence **Not verified**.
+For published changes start with [release comparison](.agents/skills/design-implementation/workflows/compare-and-sync.md#published-releases) and [`pnpm figma:diff`](public-packages/devtools/README.md#figma-release-comparison). Confirm both version IDs and scope. Even an empty master diff requires separate variable evidence for that pair. Mark missing release evidence **Not verified**.
 
-Use [design and code review](.agents/skills/design-director/workflows/design-code-review.md) to separate shared token changes from component differences. Report where code is better and where behavior or structure diverges substantially. Both may apply. The [archived MyStudio theme sync](.agents/archive/2026-12-20-mystudio-ui-publish-sync.md) covered shared theme definitions, tokens and focused tests. Its approved follow-up retained the searchable picker, one System and Page default reset, the readable Footer and the selected card's border and badge.
+Use [design and code review](.agents/skills/design-implementation/workflows/compare-and-sync.md#match-the-same-experience) to separate shared token changes from component differences. Report where code is better and where behavior or structure diverges substantially. Both may apply. The [archived MyStudio theme sync](.agents/archive/2026-12-20-mystudio-ui-publish-sync.md) covered shared theme definitions, tokens and focused tests. Its approved follow-up retained the searchable picker, one System and Page default reset, the readable Footer and the selected card's border and badge.
 
 Before resizing a component, [match its variant and parent width](public-packages/ui/tools/design-library.md#match-the-story-to-the-reference). The 20 December local replay resolved all 11 differences against the 12 December sample by correcting Storybook fixtures. The compact Button and Studio primary keep their distinct sizes. The mobile Cover fits its parent. Check [sidebar focus and phone layouts](docs/testing/manual-testing.md#ui-design-library-pilot) separately from frame dimensions.
 
@@ -1510,7 +1554,7 @@ The following differences were open at the December review. Check the [live bind
 
 Run `pnpm --filter @mystudio/ui exec vitest run src/styles src/theme` for styles, palette and scope checks. When persisted options change, [synchronize the packaged model](docs/reference/shared-packages.md#synchronize-persisted-choices). Build with `pnpm --filter mystudio build:e2e` and repeat the [appearance and portfolio checks](docs/testing/manual-testing.md#contents) for a named theme and a published page without a brand override.
 
-The recorded workspace checks used Node 26.13.1 and pnpm 12.26.0. Frozen installation, exports, architecture, catalogs, 21 focused UI cases, typecheck, fixture and Storybook builds passed. The themes playground ran at 1440px and 390px. The design schema linter 0.4.0 reported zero errors and 18 warnings on the original review, then 19 warnings after the transparent ghost-button check. The earlier formatting run flagged two unrelated files on the baseline. These measurements apply only to that snapshot.
+The recorded workspace checks used Node 26.13.1 and pnpm 12.30.1. Frozen installation, exports, architecture, catalogs, 21 focused UI cases, typecheck, fixture and Storybook builds passed. The themes playground ran at 1440px and 390px. The design schema linter 0.4.0 reported zero errors and 18 warnings on the original review, then 19 warnings after the transparent ghost-button check. The earlier formatting run flagged two unrelated files on the baseline. These measurements apply only to that snapshot.
 
 ### Earlier design evidence
 

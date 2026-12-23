@@ -73,10 +73,9 @@
       "!**/next-env.d.ts",
       "!**/*.generated.*",
       "!**/*.gen.*",
-      "!!.agents/plans",
-      "!!.claude/skills",
-      "!!.codex/skills",
-      "!!**/skills/tsdown",
+      "!!.agents",
+      "!!.claude",
+      "!!.codex",
       "!CLAUDE.md"
     ],
     "maxSize": 1048576
@@ -485,7 +484,7 @@
       }
     },
     {
-      "includes": ["packages/test/**", "public-packages/devtools/**"],
+      "includes": ["public-packages/devtools/vitest/**", "public-packages/devtools/**"],
       "linter": {
         "rules": {
           "complexity": {

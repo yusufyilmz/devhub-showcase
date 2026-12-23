@@ -12,5 +12,3 @@ export async function fetchTimeout(
 
   return response;
 }
-
-export default fetchTimeout;

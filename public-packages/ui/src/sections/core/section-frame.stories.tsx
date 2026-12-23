@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { SectionFrame } from "./section-frame";
 
 const meta = {
@@ -21,3 +22,9 @@ export const Default: Story = {};
 export const Reading: Story = { args: { surface: "muted", width: "reading" } };
 export const Glow: Story = { args: { backgroundEffect: "glow", surface: "card" } };
 export const FullWidth: Story = { args: { width: "bleed" } };
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery stories={{ Default, default: meta, FullWidth, Glow, Reading }} wide />
+  ),
+};

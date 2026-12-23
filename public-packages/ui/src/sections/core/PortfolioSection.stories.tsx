@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { PortfolioSection } from "./PortfolioSection";
 
 const meta = {
@@ -20,3 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const CustomEyebrow: Story = { args: { eyebrow: "Case studies", subtitle: undefined } };
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ CustomEyebrow, Default, default: meta }} wide />,
+};

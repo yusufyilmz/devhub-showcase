@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { SectionAccordion } from "./SectionAccordion";
 import { research } from "./SectionViews.examples";
 
@@ -24,4 +25,8 @@ export const InitiallyOpen: Story = {
     await userEvent.click(canvas.getByText("Interviews"));
     await expect(canvas.getByText("We spoke to twelve local readers.")).not.toBeVisible();
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, Empty, InitiallyOpen }} wide />,
 };

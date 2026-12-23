@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
 import { DemoSections, ScrollDemo } from "../../story-helpers/ScrollDemo";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ScrollProgress } from "./ScrollProgress";
 
 const meta = {
@@ -27,4 +28,8 @@ export const InAScrollingBox: Story = {
       <DemoSections />
     </ScrollDemo>
   ),
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ default: meta, InAScrollingBox }} wide />,
 };

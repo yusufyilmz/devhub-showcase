@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { Button } from "../../actions/button";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { type EditorSaveStatus, EditorToolbar, editorSaveStatuses } from "./EditorToolbar";
 
@@ -177,4 +178,22 @@ export const SaveLifecycle: Story = {
     await expect(save()).toBeEnabled();
   },
   render: (args) => <SaveLifecycleExample {...args} />,
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        Compact,
+        Default,
+        default: meta,
+        NarrowTranslatedTitle,
+        PageNavigation,
+        SaveLifecycle,
+        Statuses,
+        Wide,
+      }}
+      wide
+    />
+  ),
 };

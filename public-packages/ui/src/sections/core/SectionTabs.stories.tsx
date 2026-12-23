@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { SectionTabs } from "./SectionTabs";
 import { research } from "./SectionViews.examples";
 
@@ -24,4 +25,8 @@ export const Keyboard: Story = {
     await expect(canvas.getByRole("tab", { name: "Prototypes" })).toHaveFocus();
     await expect(canvas.getByRole("tabpanel", { name: "Prototypes" })).toBeVisible();
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, Empty, Keyboard }} wide />,
 };

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
 
+import { StoryGallery } from "../story-helpers/StoryGallery";
 import {
   AvailabilitySpecimen,
   BoardPickupSpecimen,
@@ -132,4 +133,21 @@ export const ReducedMotion: Story = {
       "true",
     );
   },
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery
+      stories={{
+        AvailabilityWindows,
+        BoardPickup,
+        BoardReorder,
+        CalendarViews,
+        default: meta,
+        Fitness,
+      }}
+      wide
+    />
+  ),
 };

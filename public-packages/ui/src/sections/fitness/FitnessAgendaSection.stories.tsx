@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Coffee, Dumbbell, Salad } from "lucide-react";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { FitnessAgendaSection } from "./FitnessAgendaSection";
 
 const meta = {
@@ -103,3 +104,13 @@ export const Compact: Story = {
 export const Empty: Story = { args: { activities: [] } };
 export const Pending: Story = { args: { pending: true } };
 export const ReadOnly: Story = { args: { access: "read" } };
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery
+      stories={{ DailySchedule, default: meta, Empty, Pending, ReadOnly, WorkoutFocus }}
+      wide
+    />
+  ),
+};

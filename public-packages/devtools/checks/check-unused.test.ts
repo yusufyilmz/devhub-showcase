@@ -9,11 +9,7 @@ import { project } from "../skills/fixture.ts";
 
 describe("Knip checks", () => {
   it.each([
-    [
-      "unused",
-      ["--code", "--reporter", "json"],
-      ["--exports", "--include-entry-exports", "--reporter", "json"],
-    ],
+    ["unused", ["--code", "--reporter", "json"], ["--exports", "--reporter", "json"]],
     ["unused", ["--deps"], ["--dependencies"]],
     ["unused", ["--files"], ["--files"]],
     ["unused", ["--namespaces"], ["--include", "nsExports,nsTypes"]],

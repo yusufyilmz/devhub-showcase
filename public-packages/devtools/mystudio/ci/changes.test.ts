@@ -38,7 +38,9 @@ describe("Studio deployment selection", () => {
 
   it("selects only Studio for app and shared changes and skips unrelated paths", () => {
     expect(classifyChanges(["apps/devstudio/package.json"])).toEqual({ studio: true });
-    expect(classifyChanges(["packages/test/support/vitest-setup.ts"])).toEqual({ studio: true });
+    expect(classifyChanges(["public-packages/devtools/vitest/support/vitest-setup.ts"])).toEqual({
+      studio: true,
+    });
     expect(classifyChanges(["public-packages/ui/src/index.ts"])).toEqual({ studio: true });
     expect(classifyChanges(["public-packages/devtools/mystudio/ci/changes.ts"])).toEqual({
       studio: true,

@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../story-helpers/StoryGallery";
 import { ThemeScope } from "../theme/theme-scope";
 import { MotionPresence, type MotionPresenceProps } from "./MotionPresence";
 import { useMotionPreference } from "./useMotionPreference";
@@ -141,5 +142,21 @@ export const PreferenceNone: Story = {
       <Decorative />
       <Presence />
     </ThemeScope>
+  ),
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        DecorativeEffects,
+        Default,
+        default: meta,
+        PreferenceNone,
+        PresenceExit,
+        PressAndLift,
+      }}
+      wide
+    />
   ),
 };

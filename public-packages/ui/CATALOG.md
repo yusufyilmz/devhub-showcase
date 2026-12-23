@@ -364,7 +364,7 @@ Use [core](src/sections/core/index.ts) for the frame, slots and collection layou
 
 [Composition](src/sections/composition/index.ts) and [preview](src/sections/preview/index.ts) provide views for original and grouped documents. [Planning](src/sections/planning/index.ts) and [fitness](src/sections/fitness/index.ts) accept host data and actions.
 
-Import [profile layouts and sections](src/portfolio/index.ts) from `@mystudio/ui/portfolio`. [Controls](src/portfolio/controls/index.ts), [appearance](src/portfolio/appearance/index.ts) and the [catalog](src/portfolio/catalog/index.ts) also have dedicated subpaths. Load `@mystudio/ui/portfolio/styles.css` for the portfolio palette.
+Import portfolio parts from their own paths: [layouts](src/layout/portfolio/pages/index.ts) `@mystudio/ui/portfolio-layouts`, [sections](src/portfolio/sections/index.ts) `@mystudio/ui/portfolio-sections`, [controls](src/editors/portfolio-controls/index.ts) `@mystudio/ui/portfolio-controls`, [appearance](src/theme/portfolio-appearance/index.ts) `@mystudio/ui/portfolio-appearance` and the [section catalog](src/editors/catalog/index.ts) `@mystudio/ui/section-catalog`. Load `@mystudio/ui/portfolio/styles.css` for the portfolio palette.
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |

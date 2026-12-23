@@ -320,7 +320,7 @@
   "terminal.integrated.scrollback": 50000,
   "terminal.integrated.smoothScrolling": true,
   "window.autoDetectHighContrast": false,
-  "workbench.activityBar.location": "bottom",
+  "workbench.activityBar.location": "default",
   "workbench.colorCustomizations": {
     "editorError.foreground": "#ff5555cc",
     "editorHint.foreground": "#6272a488",

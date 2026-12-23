@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { HeroSurface } from "./HeroSurface";
 
 const meta = {
@@ -56,4 +57,14 @@ export const Cinematic: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Pause background video" }));
     await waitFor(() => expect(video.paused).toBe(true));
   },
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery
+      stories={{ Cinematic, Default, default: meta, StrongOverlay, WithoutMedia }}
+      wide
+    />
+  ),
 };

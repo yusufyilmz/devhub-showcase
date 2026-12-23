@@ -1,9 +1,0 @@
-# Resume a product design batch
-
-Confirm the requested checkout, the current Figma target and its owner. Read the applicable repository rules and [execution modes](execution-modes.md). Open the queue for the requested work from the [skill entry point](../SKILL.md#ownership-and-queues). Use the [library map](../references/figma-library-map.md) to resolve the target and open the relevant evidence. Follow [component and variant review](component-review.md) for a shared component or variant set and [section reconciliation](section-reconciliation.md) for section work.
-
-Resolve the product before opening a queue. Use [app design planning](app-design-planning.md) for inventory and task creation; do not begin Figma edits or repository migration from a planning-only request. Reuse shared UI/section dependencies while keeping the app's pages in their own product group. Link existing shared work instead of creating a duplicate workstream.
-
-To continue a UI or Section Library folder review, choose the owning plan in the [master UI audit](../../../../docs/designs/ui-token-effect-audit.md#active-ui-plans) and resume at its first open family. Find the master ID with the [bounded lookup](../../../../DESIGN.md#look-up-a-record). For Pages, use the [page review order](../../../plans/mystudio-page-creation-and-editing-plan.md#page-review-order). For “create this page” or “update this page,” follow [page art direction](page-art-direction.md) and deliver the editable Figma frames. Use the same guide to assess visual character in a read-only review.
-
-Preserve approved section, editorial and platform designs. Check the current master and dependencies before selecting a genuinely incomplete family. Use the exact evidence and handoff fields from the active plan. Record actual readback, renders or playback and mark inaccessible checks separately. Keep checklist progress in the active plan and record review evidence in the file it links.

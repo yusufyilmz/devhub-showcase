@@ -4,7 +4,7 @@ Use this guide when a published portfolio and its preview differ. Start with the
 
 ## Page palette
 
-The host loads `@mystudio/ui/foundation.css` once and adds `@mystudio/ui/portfolio/styles.css` for the portfolio. The [portfolio stylesheet](../../../public-packages/ui/src/portfolio/layouts/portfolio.css) maps the page’s RGB channels to semantic roles on a light or dark root with `data-portfolio-theme` or `data-platform="mystudio"`. Setting an explicit `data-brand` or `data-theme` bypasses that fallback.
+The host loads `@mystudio/ui/foundation.css` once and adds `@mystudio/ui/portfolio/styles.css` for the portfolio. The [portfolio stylesheet](../../../public-packages/ui/src/layout/portfolio/pages/portfolio.css) maps the page’s RGB channels to semantic roles on a light or dark root with `data-portfolio-theme` or `data-platform="mystudio"`. Setting an explicit `data-brand` or `data-theme` bypasses that fallback.
 
 If an editor preview changes color when you switch Studio themes, inspect the preview’s root and inherited attributes. Check the same page in the public renderer. Preserve the author’s palette, navigation and reading order across both.
 

@@ -9,7 +9,7 @@ new Command("verify")
   .option("--fresh", "Accepted for compatibility. Turbo manages task caching.")
   .option("--list", "Show the verification graph without running it")
   .action(({ full, list }) => {
-    const groups = full ? ["//#verify:full:tasks", "//#audit:quality:tasks"] : ["//#verify:tasks"];
+    const groups = full ? ["//#verify:full:tasks", "//#check:quality:tasks"] : ["//#verify:tasks"];
     for (const group of groups) {
       if (list) {
         preview(group);

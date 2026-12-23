@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
 import { ThemeToggle } from "../../navigation/theme-toggle";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { SiteLoginScreen } from "./site-login-screen";
 
 const meta = {
@@ -69,4 +70,14 @@ export const CustomCopy: Story = {
       "/auctions",
     );
   },
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery
+      stories={{ CustomCopy, Default, default: meta, PasswordOnly, SignInError }}
+      wide
+    />
+  ),
 };

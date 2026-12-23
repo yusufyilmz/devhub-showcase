@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, waitFor } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { type NotificationItem, Notifications } from "./Notifications";
 
 const items: NotificationItem[] = [
@@ -117,4 +118,13 @@ export const Interaction: Story = {
 
 export const ClosedRead: Story = {
   args: { defaultOpen: false, unreadCount: 0 },
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{ ClosedRead, Default, default: meta, Empty, Interaction, LoadFailed, Loading }}
+      wide
+    />
+  ),
 };

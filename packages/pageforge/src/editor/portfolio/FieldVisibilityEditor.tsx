@@ -1,6 +1,6 @@
 "use client";
 import { type ContactField, contactFields, type PortfolioProfile } from "@internal/types";
-import { FieldVisibilityEditor as VisibilityControls } from "@mystudio/ui/portfolio/controls";
+import { FieldVisibilityEditor as VisibilityControls } from "@mystudio/ui/portfolio-controls";
 
 import type { FieldVisibilityOptions } from "./types";
 

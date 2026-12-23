@@ -9,10 +9,21 @@ export interface SkillSettings {
   retiredPackages?: Record<string, string>;
 }
 
+export interface DesignSettings {
+  colors?: string[];
+  /** Stylesheets that define the tokens, relative to the project root, in import order. */
+  css: string | string[];
+  rounded?: string[];
+  spacing?: string[];
+  /** Theme suffix to the data attributes that select it. "" is the default theme. */
+  themes: Record<string, Record<string, string>>;
+}
+
 interface RepositorySettings {
   catalogRenderer?: string;
   checkConfigDirectory?: string;
   checks?: Record<string, string>;
+  design?: DesignSettings;
   exports?: Record<string, string[]>;
   figma?: { fileUrl: string; pages: string[]; register: string };
   generators?: {

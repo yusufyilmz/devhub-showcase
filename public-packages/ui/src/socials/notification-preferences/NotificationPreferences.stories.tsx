@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { figmaDesign } from "../../story-helpers/figmaDesign";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { NotificationPreferences } from "./NotificationPreferences";
 
 const done = async () => {};
@@ -95,4 +96,23 @@ export const EnableSuccess: Story = {
       />
     );
   },
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        Default,
+        DisabledByHost,
+        default: meta,
+        EnableFailure,
+        Enabling,
+        IOSInstallation,
+        PermissionDenied,
+        SetupRequired,
+        Subscribed,
+        Unsupported,
+      }}
+    />
+  ),
 };

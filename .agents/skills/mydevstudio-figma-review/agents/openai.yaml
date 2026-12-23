@@ -1,4 +1,0 @@
-interface:
-  display_name: "MyDevStudio Figma Review"
-  short_description: "Review Figma using DESIGN.md, shared UI, tokens, motion and Notion evidence."
-  default_prompt: "Review this MyDevStudio Figma page or component family against the current DESIGN.md, design audit, owning Notion task and live masters. Apply only authorized changes, preserve consumers, verify renders and record remaining gaps."

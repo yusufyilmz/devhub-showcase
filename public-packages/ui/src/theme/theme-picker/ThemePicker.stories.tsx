@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import type { PortfolioTheme } from "../model/portfolio-themes";
 import { ThemePicker } from "./ThemePicker";
 
@@ -38,4 +39,8 @@ export const ThemeOptions: Story = {
     await expect(canvas.getByRole("radio", { name: "Studio" })).toBeChecked();
   },
   render: () => <Demo />,
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ default: meta, ThemeOptions }} />,
 };

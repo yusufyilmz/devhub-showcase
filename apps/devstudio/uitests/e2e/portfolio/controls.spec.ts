@@ -1,8 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { getThemePalette, portfolioThemes } from "@internal/types";
-
-const rgb = (value: string) => `rgb(${value.replaceAll(" ", ", ")})`;
+import { portfolioColor } from "../support/portfolio-color";
 
 test("reveal controls stay readable on hover and activation pins the open card", async ({
   page,
@@ -19,7 +17,10 @@ test("reveal controls stay readable on hover and activation pins the open card",
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await toggle.hover();
-    await expect(toggle).toHaveCSS("color", rgb(getThemePalette("studio", mode).text));
+    await expect(toggle).toHaveCSS(
+      "color",
+      await portfolioColor(page, "data-portfolio-theme", "studio", `--portfolio-text-${mode}`),
+    );
     const contrast = await toggle.evaluate((element) => {
       const style = getComputedStyle(element);
       const canvas = document.createElement("canvas");
@@ -57,10 +58,13 @@ test("portfolio icon controls use matching foreground and surface colors in both
       await page.getByRole("button", { name: `Switch to ${mode} theme` }).click();
     }
     const theme = await page.locator("html").getAttribute("data-portfolio-theme");
-    const palette = getThemePalette(
-      portfolioThemes.find(({ id }) => id === theme)?.id ?? "studio",
-      mode,
-    );
+    const color = (role: string) =>
+      portfolioColor(
+        page,
+        "data-portfolio-theme",
+        theme ?? "studio",
+        `--portfolio-${role}-${mode}`,
+      );
     const assistant = page.getByRole("link", { exact: true, name: "Portfolio assistant" });
     await expect(assistant).toBeVisible();
     await expect(assistant).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -72,9 +76,9 @@ test("portfolio icon controls use matching foreground and surface colors in both
         name,
       });
       await expect(control).toBeVisible();
-      await expect(control).toHaveCSS("background-color", rgb(palette.surface));
-      await expect(control).toHaveCSS("color", rgb(palette.text));
-      await expect(control.locator("svg")).toHaveCSS("color", rgb(palette.text));
+      await expect(control).toHaveCSS("background-color", await color("surface"));
+      await expect(control).toHaveCSS("color", await color("text"));
+      await expect(control.locator("svg")).toHaveCSS("color", await color("text"));
     }
   }
   await page.getByRole("button", { exact: true, name: "Referral Chat" }).click();

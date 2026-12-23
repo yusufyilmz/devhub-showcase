@@ -13,7 +13,7 @@ import { profileSchema } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 import { Checkbox } from "@mystudio/ui/checkbox";
 import { Label as LibraryLabel } from "@mystudio/ui/label";
-import { EditorField, LinesField } from "@mystudio/ui/portfolio/controls";
+import { EditorField, LinesField } from "@mystudio/ui/portfolio-controls";
 
 const labels: Record<CvImportGroup, string> = {
   about: "About",

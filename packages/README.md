@@ -15,6 +15,5 @@ Use this index to choose a package before adding code or importing a shared API.
 | Cache server data or limit requests | [Cache](../public-packages/services/README.md#redis-cache) and [rate limits](../public-packages/services/README.md#rate-limiter) |
 | Deliver notifications or connect a board | [Notifications](../public-packages/services/README.md#notifications-and-web-push) and [Trello](trello/README.md) |
 | Share a general-purpose helper | [Utilities](utils/CATALOG.md) |
-| Reuse test fixtures, mocks or Vitest setup | [Test tooling](test/README.md) |
 
 Check the package's `package.json` for supported imports. Use the lookup command in `CATALOG.md` to find exported symbols. Read [engineering conventions](../docs/conventions.md#package-source-layout) before changing the layout or public exports. The [workspace map](../.agents/skills/repo-architecture/references/workspace.md) also covers apps and tools.

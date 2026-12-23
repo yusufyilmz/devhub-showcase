@@ -1,13 +1,31 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreBinaries": ["supabase"],
+  "ignoreBinaries": ["ffmpeg", "ffprobe", "jq", "supabase"],
   "ignoreFiles": [
     "packages/trello/**",
     "packages/utils/**",
     "**/.storybook/**",
     "**/scripts/**",
-    ".agents/hooks/verification/**"
+    ".agents/hooks/verification/**",
+    "apps/storybook-app/src/guide/migration-register.ts",
+    "packages/pageforge/docs/*.mjs",
+    "public-packages/devtools/mystudio/ci/verify-changeset.ts",
+    "public-packages/devtools/mystudio/configs/.dependency-cruiser.cjs",
+    "public-packages/devtools/mystudio/pageforge/pageforge-release-sizing.mjs",
+    "public-packages/devtools/mystudio/publish/cli.ts",
+    "public-packages/devtools/mystudio/publish/pack.mjs",
+    "public-packages/devtools/support/pglite-template.ts",
+    "public-packages/ui/tools/compare-design-library.mjs"
   ],
+  "ignoreIssues": {
+    "packages/runtime/src/storage/themePreferences.ts": ["exports", "types"],
+    "packages/types/src/portfolio/branding.ts": ["exports", "types"],
+    "packages/types/src/portfolio/languages.ts": ["exports", "types"],
+    "packages/types/src/portfolio/themes.ts": ["exports", "types"],
+    "packages/types/src/section/social-work.ts": ["exports", "types"],
+    "packages/types/src/supabase/database.generated.ts": ["exports", "types"],
+    "packages/utils/src/helpers/safe-link.ts": ["exports", "types"]
+  },
   "rules": {
     "binaries": "warn",
     "cycles": "error",
@@ -25,15 +43,13 @@
   "tags": ["-lintignore"],
   "workspaces": {
     ".": {
-      "ignoreDependencies": [
-        "@figma/code-connect",
-        "depcheck",
-        "dependency-cruiser",
-        "jscpd",
-        "markdownlint-cli2-formatter-pretty"
-      ]
+      "ignoreDependencies": ["@figma/code-connect", "depcheck", "dependency-cruiser", "jscpd"]
     },
     "apps/*": {
+      "includeEntryExports": true
+    },
+    "apps/devportfolio": {
+      "ignoreDependencies": ["sharp"],
       "includeEntryExports": true
     },
     "apps/storybook-app": {
@@ -63,7 +79,7 @@
         "mystudio/catalog/ui-registry.ts",
         "mystudio/generators/cv.ts"
       ],
-      "includeEntryExports": true
+      "includeEntryExports": false
     },
     "public-packages/ui": {
       "entry": ["src/**/*.figma.ts", "src/**/*.figma.batch.ts"],

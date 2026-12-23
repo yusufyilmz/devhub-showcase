@@ -1,6 +1,6 @@
 "use client";
 import { cvLayouts } from "@internal/types";
-import { CvSettingsEditor as Settings } from "@mystudio/ui/portfolio";
+import { CvSettingsEditor as Settings } from "@mystudio/ui/cv";
 
 import type { PortfolioEditorProps } from "../types";
 

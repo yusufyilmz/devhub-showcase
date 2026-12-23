@@ -1,4 +1,4 @@
-/* Generated from the UI theme model. Run pnpm --filter @mystudio/ui generate:portfolio-tokens. */
+/* Portfolio theme and accent values. Select them with data-portfolio-theme and data-preview-accent. */
 :root {
   --clr-platform-light-background-rgb: 246 248 251;
   --clr-platform-light-border-rgb: 207 220 231;
@@ -17,97 +17,263 @@
 }
 
 :root[data-accent="aqua"],
-[data-preview-palette="aqua"] {
+[data-preview-palette="aqua"],
+[data-preview-accent="aqua"] {
   --portfolio-accent-choice-light: 12 99 103;
   --portfolio-accent-choice-dark: 83 212 211;
 }
 
 :root[data-accent="blue"],
-[data-preview-palette="blue"] {
+[data-preview-palette="blue"],
+[data-preview-accent="blue"] {
   --portfolio-accent-choice-light: 3 60 248;
   --portfolio-accent-choice-dark: 151 186 255;
 }
 
 :root[data-accent="cyan"],
-[data-preview-palette="cyan"] {
+[data-preview-palette="cyan"],
+[data-preview-accent="cyan"] {
   --portfolio-accent-choice-light: var(--clr-platform-light-primary-rgb);
   --portfolio-accent-choice-dark: var(--clr-portfolio-dark-primary-rgb);
 }
 
 :root[data-accent="emerald"],
-[data-preview-palette="emerald"] {
+[data-preview-palette="emerald"],
+[data-preview-accent="emerald"] {
   --portfolio-accent-choice-light: 14 113 86;
   --portfolio-accent-choice-dark: 98 220 183;
 }
 
 :root[data-accent="gray"],
-[data-preview-palette="gray"] {
+[data-preview-palette="gray"],
+[data-preview-accent="gray"] {
   --portfolio-accent-choice-light: 89 89 89;
   --portfolio-accent-choice-dark: 178 178 178;
 }
 
 :root[data-accent="green"],
-[data-preview-palette="green"] {
+[data-preview-palette="green"],
+[data-preview-accent="green"] {
   --portfolio-accent-choice-light: 12 103 49;
   --portfolio-accent-choice-dark: 83 212 124;
 }
 
 :root[data-accent="indigo"],
-[data-preview-palette="indigo"] {
+[data-preview-palette="indigo"],
+[data-preview-accent="indigo"] {
   --portfolio-accent-choice-light: 112 88 216;
   --portfolio-accent-choice-dark: 185 173 252;
 }
 
 :root[data-accent="magenta"],
-[data-preview-palette="magenta"] {
+[data-preview-palette="magenta"],
+[data-preview-accent="magenta"] {
   --portfolio-accent-choice-light: 153 2 179;
   --portfolio-accent-choice-dark: 220 152 253;
 }
 
 :root[data-accent="moss"],
-[data-preview-palette="moss"] {
+[data-preview-palette="moss"],
+[data-preview-accent="moss"] {
   --portfolio-accent-choice-light: 107 45 9;
   --portfolio-accent-choice-dark: 134 184 73;
 }
 
 :root[data-accent="orange"],
-[data-preview-palette="orange"] {
+[data-preview-palette="orange"],
+[data-preview-accent="orange"] {
   --portfolio-accent-choice-light: 172 36 1;
   --portfolio-accent-choice-dark: 255 153 100;
 }
 
 :root[data-accent="pink"],
-[data-preview-palette="pink"] {
+[data-preview-palette="pink"],
+[data-preview-accent="pink"] {
   --portfolio-accent-choice-light: 174 1 105;
   --portfolio-accent-choice-dark: 253 139 228;
 }
 
 :root[data-accent="red"],
-[data-preview-palette="red"] {
+[data-preview-palette="red"],
+[data-preview-accent="red"] {
   --portfolio-accent-choice-light: 182 2 12;
   --portfolio-accent-choice-dark: 255 150 137;
 }
 
 :root[data-accent="sand"],
-[data-preview-palette="sand"] {
+[data-preview-palette="sand"],
+[data-preview-accent="sand"] {
   --portfolio-accent-choice-light: 94 89 76;
   --portfolio-accent-choice-dark: 183 178 164;
 }
 
 :root[data-accent="slate"],
-[data-preview-palette="slate"] {
+[data-preview-palette="slate"],
+[data-preview-accent="slate"] {
   --portfolio-accent-choice-light: 82 88 111;
   --portfolio-accent-choice-dark: 172 178 200;
 }
 
 :root[data-accent="violet"],
-[data-preview-palette="violet"] {
+[data-preview-palette="violet"],
+[data-preview-accent="violet"] {
   --portfolio-accent-choice-light: 111 69 177;
   --portfolio-accent-choice-dark: 184 165 255;
 }
 
 :root[data-accent="yellow"],
-[data-preview-palette="yellow"] {
+[data-preview-palette="yellow"],
+[data-preview-accent="yellow"] {
   --portfolio-accent-choice-light: 146 66 5;
   --portfolio-accent-choice-dark: 254 156 11;
+}
+
+:root[data-accent],
+[data-preview-accent] {
+  --portfolio-accent-light: var(--portfolio-accent-choice-light);
+  --portfolio-accent-dark: var(--portfolio-accent-choice-dark);
+}
+
+[data-portfolio-theme="studio"] {
+  --portfolio-bg-light: var(--clr-platform-light-background-rgb);
+  --portfolio-border-light: var(--clr-platform-light-border-rgb);
+  --portfolio-muted-light: var(--clr-platform-light-muted-foreground-rgb);
+  --portfolio-soft-light: var(--clr-platform-light-secondary-rgb);
+  --portfolio-surface-light: var(--clr-platform-light-card-rgb);
+  --portfolio-text-light: var(--clr-platform-light-foreground-rgb);
+  --portfolio-bg-dark: var(--clr-portfolio-dark-background-rgb);
+  --portfolio-border-dark: var(--clr-portfolio-dark-border-rgb);
+  --portfolio-muted-dark: var(--clr-portfolio-dark-muted-foreground-rgb);
+  --portfolio-soft-dark: var(--clr-portfolio-dark-secondary-rgb);
+  --portfolio-surface-dark: var(--clr-portfolio-dark-card-rgb);
+  --portfolio-text-dark: var(--clr-portfolio-dark-foreground-rgb);
+  --portfolio-radius: 16px;
+  --portfolio-display: system-ui, sans-serif;
+  --portfolio-heading-weight: 600;
+}
+
+[data-portfolio-theme="paper"] {
+  --portfolio-bg-light: 249 245 235;
+  --portfolio-border-light: 212 199 177;
+  --portfolio-muted-light: 106 94 76;
+  --portfolio-soft-light: 237 231 217;
+  --portfolio-surface-light: 255 252 245;
+  --portfolio-text-light: 45 39 31;
+  --portfolio-bg-dark: 28 25 23;
+  --portfolio-border-dark: 85 75 62;
+  --portfolio-muted-dark: 190 178 160;
+  --portfolio-soft-dark: 48 43 39;
+  --portfolio-surface-dark: 39 35 32;
+  --portfolio-text-dark: 247 241 229;
+  --portfolio-radius: 4px;
+  --portfolio-display: Georgia, "Times New Roman", serif;
+  --portfolio-heading-weight: 400;
+}
+
+[data-portfolio-theme="graphite"] {
+  --portfolio-bg-light: 245 245 245;
+  --portfolio-border-light: 197 197 204;
+  --portfolio-muted-light: 93 93 103;
+  --portfolio-soft-light: 232 232 234;
+  --portfolio-surface-light: 255 255 255;
+  --portfolio-text-light: 28 28 31;
+  --portfolio-bg-dark: 19 19 21;
+  --portfolio-border-dark: 68 68 76;
+  --portfolio-muted-dark: 174 174 183;
+  --portfolio-soft-dark: 36 36 40;
+  --portfolio-surface-dark: 28 28 31;
+  --portfolio-text-dark: 240 240 242;
+  --portfolio-radius: 2px;
+  --portfolio-display: ui-monospace, "SFMono-Regular", monospace;
+  --portfolio-heading-weight: 500;
+}
+
+[data-portfolio-theme="bloom"] {
+  --portfolio-bg-light: 248 245 255;
+  --portfolio-border-light: 211 194 231;
+  --portfolio-muted-light: 104 85 126;
+  --portfolio-soft-light: 237 229 250;
+  --portfolio-surface-light: 255 253 255;
+  --portfolio-text-light: 44 33 62;
+  --portfolio-bg-dark: 23 20 35;
+  --portfolio-border-dark: 76 62 100;
+  --portfolio-muted-dark: 183 172 207;
+  --portfolio-soft-dark: 44 36 62;
+  --portfolio-surface-dark: 34 29 49;
+  --portfolio-text-dark: 244 239 255;
+  --portfolio-radius: 28px;
+  --portfolio-display: system-ui, sans-serif;
+  --portfolio-heading-weight: 500;
+}
+
+[data-portfolio-theme="gloom"] {
+  --portfolio-bg-light: 244 242 246;
+  --portfolio-border-light: 206 198 216;
+  --portfolio-muted-light: 96 86 110;
+  --portfolio-soft-light: 232 228 238;
+  --portfolio-surface-light: 255 254 255;
+  --portfolio-text-light: 28 22 36;
+  --portfolio-bg-dark: 14 12 18;
+  --portfolio-border-dark: 62 52 74;
+  --portfolio-muted-dark: 168 158 180;
+  --portfolio-soft-dark: 36 30 46;
+  --portfolio-surface-dark: 24 20 30;
+  --portfolio-text-dark: 236 230 242;
+  --portfolio-radius: 6px;
+  --portfolio-display: system-ui, sans-serif;
+  --portfolio-heading-weight: 600;
+}
+
+[data-portfolio-theme="ink"] {
+  --portfolio-bg-light: 250 249 246;
+  --portfolio-border-light: 186 184 176;
+  --portfolio-muted-light: 90 90 86;
+  --portfolio-soft-light: 238 236 230;
+  --portfolio-surface-light: 255 255 255;
+  --portfolio-text-light: 16 16 16;
+  --portfolio-bg-dark: 12 12 12;
+  --portfolio-border-dark: 70 70 68;
+  --portfolio-muted-dark: 176 176 170;
+  --portfolio-soft-dark: 32 32 32;
+  --portfolio-surface-dark: 22 22 22;
+  --portfolio-text-dark: 245 245 242;
+  --portfolio-radius: 0px;
+  --portfolio-display: Georgia, "Times New Roman", serif;
+  --portfolio-heading-weight: 700;
+}
+
+[data-portfolio-theme="dune"] {
+  --portfolio-bg-light: 247 240 226;
+  --portfolio-border-light: 214 186 146;
+  --portfolio-muted-light: 122 88 58;
+  --portfolio-soft-light: 236 222 198;
+  --portfolio-surface-light: 255 250 241;
+  --portfolio-text-light: 58 36 18;
+  --portfolio-bg-dark: 30 22 14;
+  --portfolio-border-dark: 98 72 46;
+  --portfolio-muted-dark: 196 170 140;
+  --portfolio-soft-dark: 56 42 28;
+  --portfolio-surface-dark: 44 32 20;
+  --portfolio-text-dark: 250 236 216;
+  --portfolio-radius: 14px;
+  --portfolio-display: Palatino, "Palatino Linotype", Georgia, serif;
+  --portfolio-heading-weight: 500;
+}
+
+[data-portfolio-theme="harbor"] {
+  --portfolio-bg-light: 240 247 250;
+  --portfolio-border-light: 186 210 222;
+  --portfolio-muted-light: 64 98 114;
+  --portfolio-soft-light: 224 238 244;
+  --portfolio-surface-light: 255 255 255;
+  --portfolio-text-light: 14 40 54;
+  --portfolio-bg-dark: 6 18 28;
+  --portfolio-border-dark: 34 68 90;
+  --portfolio-muted-dark: 148 178 196;
+  --portfolio-soft-dark: 18 40 56;
+  --portfolio-surface-dark: 12 28 42;
+  --portfolio-text-dark: 226 242 248;
+  --portfolio-radius: 8px;
+  --portfolio-display: system-ui, sans-serif;
+  --portfolio-heading-weight: 600;
 }

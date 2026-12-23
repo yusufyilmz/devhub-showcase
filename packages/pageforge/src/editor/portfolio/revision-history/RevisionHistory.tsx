@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-import { RevisionHistory as HistoryView } from "@mystudio/ui/portfolio";
+import { RevisionHistory as HistoryView } from "@mystudio/ui/revision-history";
 
 import type { HistoryList, HistoryRead, RevisionHistoryProps } from "./types";
 export function RevisionHistory({ profile, revision, load, read, onChange }: RevisionHistoryProps) {

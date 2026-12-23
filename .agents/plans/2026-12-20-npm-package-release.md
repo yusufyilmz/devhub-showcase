@@ -47,7 +47,7 @@ Keep the names and directories of `mystudio`, `storybook` and the workspace root
 
 These results cover the original paths and names. Repeat the checks after migration.
 
-Tested on `main` at `560d2902` with local changes, Node 26.13.1 and pnpm 12.26.0. The CLI build ran in a temporary copy to preserve the existing `dist` directory. Fresh consumers installed the archives offline with scripts disabled.
+Tested on `main` at `560d2902` with local changes, Node 26.13.1 and pnpm 12.30.1. The CLI build ran in a temporary copy to preserve the existing `dist` directory. Fresh consumers installed the archives offline with scripts disabled.
 
 | Check | Result |
 | --- | --- |

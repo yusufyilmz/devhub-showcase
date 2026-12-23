@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { FAQList } from "./FAQList";
 
 const meta = {
@@ -34,4 +35,8 @@ export const Disclosure: Story = {
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     await expect(trigger).toHaveFocus();
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Disclosure, default: meta, Questions }} />,
 };

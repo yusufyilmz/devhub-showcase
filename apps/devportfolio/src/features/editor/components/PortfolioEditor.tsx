@@ -42,10 +42,11 @@ import { PortfolioLayoutEditor } from "@internal/pageforge/portfolio/templates";
 import { useIsMobile } from "@internal/runtime/browser";
 import { editCvPath } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
+import { ProfileFields } from "@mystudio/ui/cv-fields";
+import { DraftRecovery } from "@mystudio/ui/draft-recovery";
+import { EditorWorkspace } from "@mystudio/ui/editor-workspace";
 import { Input } from "@mystudio/ui/input";
 import { Label } from "@mystudio/ui/label";
-import { DraftRecovery, EditorWorkspace } from "@mystudio/ui/portfolio";
-import { ProfileFields } from "@mystudio/ui/portfolio/controls";
 
 import { type DraftProps, useDraft } from "../hooks/use-draft";
 import { previewWebsite } from "./preview";

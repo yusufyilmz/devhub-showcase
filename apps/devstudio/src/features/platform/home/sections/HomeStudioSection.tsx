@@ -3,7 +3,7 @@ import "./home.css";
 import type { CSSProperties } from "react";
 
 import { getMessages, type Locale, type Messages } from "@internal/config/i18n";
-import { getThemePalette, type PortfolioTheme, portfolioThemes } from "@internal/types";
+import { type PortfolioTheme, portfolioThemes } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 import { Eyebrow } from "@mystudio/ui/eyebrow";
 import { Masonry } from "@mystudio/ui/masonry";
@@ -18,13 +18,11 @@ type StudioCardId = StudioCopy["cards"][number]["id"];
 const demoThemes: readonly PortfolioTheme[] = ["studio", "paper", "graphite", "bloom"];
 
 function swatch(id: PortfolioTheme): CSSProperties {
-  const theme = portfolioThemes.find((item) => item.id === id);
-  const palette = getThemePalette(id, theme?.swatch ?? "dark");
-  const rgb = (value: string) => `rgb(${value.replaceAll(" ", ", ")})`;
+  const mode = portfolioThemes.find((item) => item.id === id)?.swatch ?? "dark";
   return {
-    background: rgb(palette.surface),
-    borderColor: rgb(palette.border),
-    color: rgb(palette.text),
+    background: `rgb(var(--portfolio-surface-${mode}))`,
+    borderColor: `rgb(var(--portfolio-border-${mode}))`,
+    color: `rgb(var(--portfolio-text-${mode}))`,
   };
 }
 
@@ -69,7 +67,7 @@ function CardVisual({ copy, id }: { copy: StudioCopy; id: StudioCardId }) {
     return (
       <div aria-hidden="true" className="home-feature-visual home-mini-themes">
         {demoThemes.map((theme) => (
-          <span key={theme} style={swatch(theme)}>
+          <span data-portfolio-theme={theme} key={theme} style={swatch(theme)}>
             Aa
           </span>
         ))}

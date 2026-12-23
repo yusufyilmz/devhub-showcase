@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { PlanPrice } from "./PlanPrice";
 
 const meta = {
@@ -16,4 +17,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const OneTime: Story = {
   args: { description: "One-time payment", interval: undefined, price: "€50" },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, OneTime }} wide />,
 };

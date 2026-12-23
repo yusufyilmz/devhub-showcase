@@ -1,226 +1,178 @@
 ---
-lockfileVersion: "9.0"
+lockfileVersion: '9.0'
 
 importers:
+
   .:
     configDependencies: {}
     packageManagerDependencies:
       pnpm:
-        specifier: 12.26.0
-        version: 12.26.0
+        specifier: 12.30.1
+        version: 12.30.1
 
 packages:
-  "@pnpm/exe.android-arm64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-OY1jWzRb3IfN1Z5+IyILgc9LW7M0z5PGGnqrSS3g5f28Eu1g1eKEVlS8wtBfpn4isxtmmYD8xCIfwXZNpdvsbw==,
-      }
+
+  '@pnpm/exe.android-arm64@12.30.1':
+    resolution: {integrity: sha512-vP//qLNR13NEMyt2k7IugSKuo0J8txrborD8n81V5TToAIprkJl59xlsgTVwWHAop5sF9PjnqPa2+Gzkrzl8/A==}
     cpu: [arm64]
     os: [android]
 
-  "@pnpm/exe.android-x64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-RisG0x6N4iJ0GQ+48BjY83F9vrySNTOzVxvh0r5WMpDZZwvCVLVXYNvuiy/kbLT6Qdeyc6P2JWgWr6wFshY94Q==,
-      }
+  '@pnpm/exe.android-x64@12.30.1':
+    resolution: {integrity: sha512-h25bPUH/RcVOcL4btwGCSmoVqlh39zMemquDYoV6qvlg7G8JPywgr4BDwZO4mbOrrbUtjQ3huRaxXFgbJhYeFg==}
     cpu: [x64]
     os: [android]
 
-  "@pnpm/exe.darwin-arm64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-pk0zRMEYZUf63PSn9sc9IQ8tLixHRpAGem34qyKAYtTKELcbufQ2X271MlS6EJbGiciFC21Wea3h3wWBra1vHQ==,
-      }
+  '@pnpm/exe.darwin-arm64@12.30.1':
+    resolution: {integrity: sha512-rnNTOxN6qZ+RfaJ6Dzz9DYBJ+RAL5vsnpOQMhUMZEreDoi1HRQrGKTQkPSFh9heSIOpsDEULIe0pejVuWx1kBA==}
     cpu: [arm64]
     os: [darwin]
 
-  "@pnpm/exe.darwin-x64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-anyxq5Ew6iNpXYu2h+jW5WeZMPX/kv7TbHLm9k4rnRIb50MNJJfmaoTEKAdDUrO+ny9I2aF5pN/05RuzWPhdbQ==,
-      }
+  '@pnpm/exe.darwin-x64@12.30.1':
+    resolution: {integrity: sha512-Fo0assAvE6GwhIs1T5G85y66SEpJnZlSxKMvE1FhF7HZK8SI+jP17iZZ1iBSJerhrG3sRbmXAdxPADRWVfXDzg==}
     cpu: [x64]
     os: [darwin]
 
-  "@pnpm/exe.freebsd-x64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-IY70n6CTJv3Dv/pez7irOjAFaWWe+vzKqVbiPRnpEGCheIMwc/58as+jnYeRKlCqmyTncTaVRMhXj/JSUvhJFA==,
-      }
+  '@pnpm/exe.freebsd-x64@12.30.1':
+    resolution: {integrity: sha512-xX1uIi8cOgrqXD+FG7se+7L/cXh2rQxRxnfOEZWe1T6FF0bS46q5lfzK846UoQVsKIHtBn02hpWX8X263hulLQ==}
     cpu: [x64]
     os: [freebsd]
 
-  "@pnpm/exe.linux-arm64-musl@12.26.0":
-    resolution:
-      {
-        integrity: sha512-46GKcquLpXDdeE3SwEf9yg76fETb6EdA0k62+nGvJZTS4gzpSGn9Bkf956KusALiJvD+NFhyRn9dE5U+xH0XyA==,
-      }
+  '@pnpm/exe.linux-arm64-musl@12.30.1':
+    resolution: {integrity: sha512-ekXoLYK9QA8SNjtjGbO88qP5o8foZOVIM/EvgaZZ2UwEKA83Ww9HWlJ4CP7fQgJnh77KoXD6T+z7xESlzmvbaQ==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  "@pnpm/exe.linux-arm64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-UrKGXpcTmvm7S8nEMCcJk0nRq/GtuJU+bhYaXtjQ/9nKT9HEINmMLEZJeli9wfgfgr+cWP1hv4SPhgZAOERX/w==,
-      }
+  '@pnpm/exe.linux-arm64@12.30.1':
+    resolution: {integrity: sha512-3SiAKy6D4+Fs7jy3xNIdL1bt1Ag9DD8K5FGBhEV5ouMZXJ8XBcBEdqZrdypwoU3r58m/nd9qy9pRkaMwnapeRg==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  "@pnpm/exe.linux-loong64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-88idddQ+WUIjGX6ypUqci9ZQuDtDGkEyn76FiCYv1p1gtDj5IpuVDYahmOd2cUwyyXZFXs/UklpTjE4fOPLTTA==,
-      }
+  '@pnpm/exe.linux-loong64@12.30.1':
+    resolution: {integrity: sha512-l3gd+nA85+MrVu/2xKQ86vUhDNQiBUhWv8oSpUAoBopdub1+W3DxQnCkmqmHLcoH8RH9qWdCxKeNFI5VOGlELw==}
     cpu: [loong64]
     os: [linux]
     libc: [glibc]
 
-  "@pnpm/exe.linux-ppc64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-viCV1LiKWKRKG0OXJV0Sgw6kQ5mm2LpAb2oymCSOP6ASM/AY8yBNYCQP9m9kToI7ajhxRNxqG3YZpuSuxs9/3A==,
-      }
+  '@pnpm/exe.linux-ppc64@12.30.1':
+    resolution: {integrity: sha512-xU0tWYGWKV6StXo4dnbXpfkz16Pa0XFnt2FoN25TNUSEXJE81GtOIfypy0B9rM0uYHCG+h0M0pHZhSm/5AFeTw==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  "@pnpm/exe.linux-riscv64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-8t9RG7Hratl//OFCTYSsRWhykfnlMt+yYmpyr9waaZE9rl9YEJjjn4/OH+H3QxkhrAMfJI0DFdw1yWTXQ3CUfw==,
-      }
+  '@pnpm/exe.linux-riscv64@12.30.1':
+    resolution: {integrity: sha512-V7OxFl3FBtXDrpNtPTltfBDRDqmhZyWOavQ5N8egcJPKeFSp4KFan1cXHDIG9yTJVviL1YttlX2joJPL1ZEfIw==}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  "@pnpm/exe.linux-s390x@12.26.0":
-    resolution:
-      {
-        integrity: sha512-dnYk5INg16EfkVIP8+SxznEFmtvAHeZZ/bZauUMKUTicSqzq+9gaNZerNaqMImgcn7RwLRQBgq+YO9mWEDTeSw==,
-      }
+  '@pnpm/exe.linux-s390x@12.30.1':
+    resolution: {integrity: sha512-CXyJcKULCOWckdJGFV2zukres45JigcZo6eCY2pNNRfDqO9nvUGKCFxdigLinkINAXtfZJyvO+Zb9AEZaE4Vmw==}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  "@pnpm/exe.linux-x64-musl@12.26.0":
-    resolution:
-      {
-        integrity: sha512-erYpcj7GU3NU7++XkszdcCmYSXfED7GqyNJB5Rsfy1vdkO3r82GnAbATibVNITHeLIeJWqcw2Ayf3G2QEiTJKg==,
-      }
+  '@pnpm/exe.linux-x64-musl@12.30.1':
+    resolution: {integrity: sha512-LscuMHK2bXLBdDZFRmuNz6oNxFXtbdCxRZ4A5r0gEkhAhRa289H0addQWcWS55QrRA/scZ4sa/iFFfxqLmjwjw==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  "@pnpm/exe.linux-x64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-MZiMSTkC8buH3EGfkDootc2WvE/5tUzXhrM6hVcCgDWS7WbU7AefjLAp7hEjBw74E88JXglp7d+A0BSbRt91yA==,
-      }
+  '@pnpm/exe.linux-x64@12.30.1':
+    resolution: {integrity: sha512-WMPwIwsKex7d1yHcJt+cbaDV3cgqG26kVf3+0D4lk0UbjdPwi2OpTh2lj7XaeC9yLvcY4ymwwDaK6P+TLrP5aQ==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  "@pnpm/exe.netbsd-x64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-ujMZzueds7rfEMDbvexTaLpFTLBdU01H79yMN28RXfnyLb9rDe8uMGLq2QsvuCfFBL21riaEdK7Yolv93/y5aQ==,
-      }
+  '@pnpm/exe.netbsd-x64@12.30.1':
+    resolution: {integrity: sha512-YAT0Yzlg6zDy11sbHtIcsgWU7NX8kkLfldk2P8s7wKoD9StrTh6QKJ4Rhzobcb83T2takEBNaw5GdnmzlqsA+g==}
     cpu: [x64]
     os: [netbsd]
 
-  "@pnpm/exe.win32-arm64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-CeNctRVkKRRVGGwJ3Nb9hoyh0P/+ULMBmLsfXUw6AE17hEH0kVSiwdbnZqgy7G0EhYmEuIRAEIUnwRUSX377Vw==,
-      }
+  '@pnpm/exe.win32-arm64@12.30.1':
+    resolution: {integrity: sha512-1/3NrPc+MHdlyX3G4O5bwLEduGW70XL60bEO3MROFg6mfbPoL68MewkRKFpgTQHvAjWdDhQB0Q+meGgTlee3Qg==}
     cpu: [arm64]
     os: [win32]
 
-  "@pnpm/exe.win32-x64@12.26.0":
-    resolution:
-      {
-        integrity: sha512-p0x3aUOh+4BHLQvvE8DTpCzOYWe9tWdbiqtUwljCSfkXk/OeWTKDlCqzTd3rxAsZhDQkTIULWeMitJZqkWGt6g==,
-      }
+  '@pnpm/exe.win32-x64@12.30.1':
+    resolution: {integrity: sha512-Hbt0eh8yhs+cVO++47lpDbIa37CzlNEWWl+eS9UZh1BNpwdxtF33S0A905EoIbDGq+h773UYqAHBjdiHm2RE1Q==}
     cpu: [x64]
     os: [win32]
 
-  pnpm@12.26.0:
-    resolution:
-      {
-        integrity: sha512-W05eCOcD3LyL/gkedH0c9ws0Sdlto5E3sFDLSQTz6qTOPPnkX7CaMpCmTwPY6LNw+VuQ75qTf9APs5+DNINFqQ==,
-      }
-    engines: { node: ">=18" }
+  pnpm@12.30.1:
+    resolution: {integrity: sha512-0JdxXTt7A5M0KP4GdNvOvY/rpz0IoF2eAoATiEa0rv7PVti/gJ/KDNfnNi8o4Wy1/dX82e/9W0QmnamJXUrHqQ==}
+    engines: {node: '>=18'}
     hasBin: true
 
 snapshots:
-  "@pnpm/exe.android-arm64@12.26.0":
+
+  '@pnpm/exe.android-arm64@12.30.1':
     optional: true
 
-  "@pnpm/exe.android-x64@12.26.0":
+  '@pnpm/exe.android-x64@12.30.1':
     optional: true
 
-  "@pnpm/exe.darwin-arm64@12.26.0":
+  '@pnpm/exe.darwin-arm64@12.30.1':
     optional: true
 
-  "@pnpm/exe.darwin-x64@12.26.0":
+  '@pnpm/exe.darwin-x64@12.30.1':
     optional: true
 
-  "@pnpm/exe.freebsd-x64@12.26.0":
+  '@pnpm/exe.freebsd-x64@12.30.1':
     optional: true
 
-  "@pnpm/exe.linux-arm64-musl@12.26.0":
+  '@pnpm/exe.linux-arm64-musl@12.30.1':
     optional: true
 
-  "@pnpm/exe.linux-arm64@12.26.0":
+  '@pnpm/exe.linux-arm64@12.30.1':
     optional: true
 
-  "@pnpm/exe.linux-loong64@12.26.0":
+  '@pnpm/exe.linux-loong64@12.30.1':
     optional: true
 
-  "@pnpm/exe.linux-ppc64@12.26.0":
+  '@pnpm/exe.linux-ppc64@12.30.1':
     optional: true
 
-  "@pnpm/exe.linux-riscv64@12.26.0":
+  '@pnpm/exe.linux-riscv64@12.30.1':
     optional: true
 
-  "@pnpm/exe.linux-s390x@12.26.0":
+  '@pnpm/exe.linux-s390x@12.30.1':
     optional: true
 
-  "@pnpm/exe.linux-x64-musl@12.26.0":
+  '@pnpm/exe.linux-x64-musl@12.30.1':
     optional: true
 
-  "@pnpm/exe.linux-x64@12.26.0":
+  '@pnpm/exe.linux-x64@12.30.1':
     optional: true
 
-  "@pnpm/exe.netbsd-x64@12.26.0":
+  '@pnpm/exe.netbsd-x64@12.30.1':
     optional: true
 
-  "@pnpm/exe.win32-arm64@12.26.0":
+  '@pnpm/exe.win32-arm64@12.30.1':
     optional: true
 
-  "@pnpm/exe.win32-x64@12.26.0":
+  '@pnpm/exe.win32-x64@12.30.1':
     optional: true
 
-  pnpm@12.26.0:
+  pnpm@12.30.1:
     optionalDependencies:
-      "@pnpm/exe.android-arm64": 12.26.0
-      "@pnpm/exe.android-x64": 12.26.0
-      "@pnpm/exe.darwin-arm64": 12.26.0
-      "@pnpm/exe.darwin-x64": 12.26.0
-      "@pnpm/exe.freebsd-x64": 12.26.0
-      "@pnpm/exe.linux-arm64": 12.26.0
-      "@pnpm/exe.linux-arm64-musl": 12.26.0
-      "@pnpm/exe.linux-loong64": 12.26.0
-      "@pnpm/exe.linux-ppc64": 12.26.0
-      "@pnpm/exe.linux-riscv64": 12.26.0
-      "@pnpm/exe.linux-s390x": 12.26.0
-      "@pnpm/exe.linux-x64": 12.26.0
-      "@pnpm/exe.linux-x64-musl": 12.26.0
-      "@pnpm/exe.netbsd-x64": 12.26.0
-      "@pnpm/exe.win32-arm64": 12.26.0
-      "@pnpm/exe.win32-x64": 12.26.0
+      '@pnpm/exe.android-arm64': 12.30.1
+      '@pnpm/exe.android-x64': 12.30.1
+      '@pnpm/exe.darwin-arm64': 12.30.1
+      '@pnpm/exe.darwin-x64': 12.30.1
+      '@pnpm/exe.freebsd-x64': 12.30.1
+      '@pnpm/exe.linux-arm64': 12.30.1
+      '@pnpm/exe.linux-arm64-musl': 12.30.1
+      '@pnpm/exe.linux-loong64': 12.30.1
+      '@pnpm/exe.linux-ppc64': 12.30.1
+      '@pnpm/exe.linux-riscv64': 12.30.1
+      '@pnpm/exe.linux-s390x': 12.30.1
+      '@pnpm/exe.linux-x64': 12.30.1
+      '@pnpm/exe.linux-x64-musl': 12.30.1
+      '@pnpm/exe.netbsd-x64': 12.30.1
+      '@pnpm/exe.win32-arm64': 12.30.1
+      '@pnpm/exe.win32-x64': 12.30.1
 
 ---
 lockfileVersion: '9.0'
@@ -248,7 +200,7 @@ catalogs:
       version: 5.6.1
     '@electric-sql/pglite':
       specifier: latest
-      version: 0.6.3
+      version: 0.6.4
     '@figma/code-connect':
       specifier: latest
       version: 2.2.0
@@ -307,8 +259,8 @@ catalogs:
       specifier: 16.3.3
       version: 16.3.3
     '@tsdown/css':
-      specifier: ^0.23.10
-      version: 0.23.10
+      specifier: latest
+      version: 0.23.11
     '@turbo/gen':
       specifier: 2.11.14
       version: 2.11.14
@@ -577,7 +529,7 @@ importers:
         version: 4.3.5
       '@tsdown/css':
         specifier: 'catalog:'
-        version: 0.23.10(jiti@2.7.0)(postcss@8.5.35)(tsdown@0.23.11)(tsx@4.23.16)(yaml@2.9.1)
+        version: 0.23.11(jiti@2.7.0)(postcss@8.5.35)(tsdown@0.23.11)(tsx@4.23.16)(yaml@2.9.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -590,6 +542,9 @@ importers:
       chromatic:
         specifier: ^18.19.1
         version: 18.19.1
+      cross-env:
+        specifier: ^10.1.0
+        version: 10.1.0
       depcheck:
         specifier: 'catalog:'
         version: 1.4.7(patch_hash=22f19b8cab6c4b47af87b305c8c24702c61b37217456df545f3601d5a3c0551a)(supports-color@10.2.2)
@@ -619,7 +574,7 @@ importers:
         version: 0.0.11(markdownlint-cli2@0.25.0(supports-color@10.2.2))
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+        version: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
       tsx:
         specifier: 'catalog:'
         version: 4.23.16
@@ -789,7 +744,7 @@ importers:
     devDependencies:
       '@electric-sql/pglite':
         specifier: 'catalog:'
-        version: 0.6.3
+        version: 0.6.4
       '@mystudio/devtools':
         specifier: workspace:*
         version: link:../../public-packages/devtools
@@ -983,7 +938,7 @@ importers:
         version: 11.0.7(@types/react@19.3.3)(prettier@2.8.8)(react@19.3.1)
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+        version: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1017,7 +972,7 @@ importers:
         version: 19.3.3
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+        version: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1050,7 +1005,7 @@ importers:
         version: 1.41.1
       drizzle-orm:
         specifier: 'catalog:'
-        version: 0.45.4(@electric-sql/pglite@0.6.3)(@opentelemetry/api@1.9.1)(@upstash/redis@1.41.1)(postgres@4.3.0)
+        version: 0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.9.1)(@upstash/redis@1.41.1)(postgres@4.3.0)
       postgres:
         specifier: 'catalog:'
         version: 4.3.0
@@ -1072,7 +1027,7 @@ importers:
         version: 3.6.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+        version: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1139,7 +1094,7 @@ importers:
         version: 11.0.7(@types/react@19.3.3)(prettier@2.8.8)(react@19.3.1)
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+        version: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1185,7 +1140,7 @@ importers:
         version: 19.3.3
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+        version: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1237,7 +1192,7 @@ importers:
         version: 11.0.7(@types/react@19.3.3)(prettier@2.8.8)(react@19.3.1)
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+        version: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1265,7 +1220,7 @@ importers:
         version: 26.6.12
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+        version: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1326,7 +1281,7 @@ importers:
         version: 11.0.0(supports-color@10.2.2)
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+        version: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1372,7 +1327,7 @@ importers:
         version: 1.1.0
       '@electric-sql/pglite':
         specifier: 'catalog:'
-        version: 0.6.3
+        version: 0.6.4
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.66.0
@@ -1385,9 +1340,12 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
+      jsdom:
+        specifier: 'catalog:'
+        version: 31.2.0(@noble/hashes@2.5.1)
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+        version: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
       tsx:
         specifier: 'catalog:'
         version: 4.23.16
@@ -1916,8 +1874,8 @@ packages:
   '@dotenvx/primitives@0.8.0':
     resolution: {integrity: sha512-VYJy0uhFm9zTJ1TxBaW/pA8bjbOM/OttaNMwZ1RHG4JKyRG7DhSdiqD1ipQoAyoD22olUtxbP78W9xY3Wd11bg==}
 
-  '@electric-sql/pglite@0.6.3':
-    resolution: {integrity: sha512-iTCYXXUbH81ZxLZ2A79/pOSpVfPlP2lzxmWSCKTfvI6C6MoXuouHPl/PJwSPbvdq9YzJX+Vqp0SmsmykrUAYOQ==}
+  '@electric-sql/pglite@0.6.4':
+    resolution: {integrity: sha512-iRuBmkwJ0/vjJ9YQDJC1kk5s1eZI+hiNE9bvLXF7FaO0nvLyYc31l4sek+oDmBkBYz8rJp/XK6gg3SnTdNs0vQ==}
 
   '@emnapi/core@1.11.0':
     resolution: {integrity: sha512-l9Oo58x0HOP5znGzVhYW9U3e5wVuA4LAZU2AGezTmkhO1CgQRFDhDg4nneHsu/t3WniXg9QrG2nIXL/ZS8ln8Q==}
@@ -1939,6 +1897,9 @@ packages:
 
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
+
+  '@epic-web/invariant@1.0.0':
+    resolution: {integrity: sha512-lrTPqgvfFQtR/eY/qkIzp98OGdNJu0m5ji3q/nJI8v3SXkRKEnWiOxMmbvcSoAIzv/cGiuvRy57k4suKQSAdwA==}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -4215,8 +4176,8 @@ packages:
   '@ts-morph/common@0.29.1':
     resolution: {integrity: sha512-P6hGYQ+taPsxmoY4svs0uFNiaLdOPDE+F5FqTBwoA76x8HmEggQXbEhSo78ZsyrGzUxbQfdr/5P7lHYUHF0r2Q==}
 
-  '@tsdown/css@0.23.10':
-    resolution: {integrity: sha512-yHwjJWIGBtq+uF4+AgmXQoWeUyO5Ob0eo6/1q9F3rIalYhZZ5/e8yGqH9B4qOI2C97Z70ticuR0Wg45EjdmHlw==}
+  '@tsdown/css@0.23.11':
+    resolution: {integrity: sha512-jKlWK5vbWNbp9Z2l8elIpbOnET5Fa2Z0tuKEAhQ5G079CtXOvmD9/dZNgOAkXt5pKfPZ1MWBW0owt16FmoZXFA==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       postcss: ^8.4.0
@@ -4224,7 +4185,7 @@ packages:
       postcss-modules: ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0
       sass: '*'
       sass-embedded: '*'
-      tsdown: 0.23.10
+      tsdown: 0.23.11
     peerDependenciesMeta:
       postcss:
         optional: true
@@ -4959,6 +4920,11 @@ packages:
   cosmiconfig@7.1.0:
     resolution: {integrity: sha512-AdmX6xUzdNASswsFtmwSt7Vj8po9IuqXm0UXz7QKPuEUmPB4XyjGfaAr2PSuELMwkRMVH1EpIkX5bTZGRB3eCA==}
     engines: {node: '>=10'}
+
+  cross-env@10.1.0:
+    resolution: {integrity: sha512-GsYosgnACZTADcmEyJctkJIoqAhHjttw7RsFrVoJNXbsWWqaq6Ym+7kZjq6mS45O0jij6vtiReppKQEtqWy6Dw==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
@@ -8207,7 +8173,7 @@ snapshots:
 
   '@dotenvx/primitives@0.8.0': {}
 
-  '@electric-sql/pglite@0.6.3': {}
+  '@electric-sql/pglite@0.6.4': {}
 
   '@emnapi/core@1.11.0':
     dependencies:
@@ -8245,6 +8211,8 @@ snapshots:
     dependencies:
       tslib: 2.9.1
     optional: true
+
+  '@epic-web/invariant@1.0.0': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -10096,12 +10064,12 @@ snapshots:
       path-browserify: 1.0.1
       tinyglobby: 0.2.17
 
-  '@tsdown/css@0.23.10(jiti@2.7.0)(postcss@8.5.35)(tsdown@0.23.11)(tsx@4.23.16)(yaml@2.9.1)':
+  '@tsdown/css@0.23.11(jiti@2.7.0)(postcss@8.5.35)(tsdown@0.23.11)(tsx@4.23.16)(yaml@2.9.1)':
     dependencies:
       lightningcss: 1.33.0
       postcss-load-config: 6.0.1(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(yaml@2.9.1)
       rolldown: 1.5.1
-      tsdown: 0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2)
+      tsdown: 0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2)
     optionalDependencies:
       postcss: 8.5.35
     transitivePeerDependencies:
@@ -10737,6 +10705,11 @@ snapshots:
       path-type: 4.0.0
       yaml: 1.10.3
 
+  cross-env@10.1.0:
+    dependencies:
+      '@epic-web/invariant': 1.0.0
+      cross-spawn: 7.1.2
+
   cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
@@ -10886,9 +10859,9 @@ snapshots:
 
   dotenv@17.4.2: {}
 
-  drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3)(@opentelemetry/api@1.9.1)(@upstash/redis@1.41.1)(postgres@4.3.0):
+  drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.9.1)(@upstash/redis@1.41.1)(postgres@4.3.0):
     optionalDependencies:
-      '@electric-sql/pglite': 0.6.3
+      '@electric-sql/pglite': 0.6.4
       '@opentelemetry/api': 1.9.1
       '@upstash/redis': 1.41.1
       postgres: 4.3.0
@@ -13306,7 +13279,7 @@ snapshots:
       minimist: 1.2.8
       strip-bom: 3.0.0
 
-  tsdown@0.23.11(@tsdown/css@0.23.10)(tsx@4.23.16)(typescript@7.1.2):
+  tsdown@0.23.11(@tsdown/css@0.23.11)(tsx@4.23.16)(typescript@7.1.2):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -13323,7 +13296,7 @@ snapshots:
       unconfig-core: 7.5.0
       verkit: 0.5.0
     optionalDependencies:
-      '@tsdown/css': 0.23.10(jiti@2.7.0)(postcss@8.5.35)(tsdown@0.23.11)(tsx@4.23.16)(yaml@2.9.1)
+      '@tsdown/css': 0.23.11(jiti@2.7.0)(postcss@8.5.35)(tsdown@0.23.11)(tsx@4.23.16)(yaml@2.9.1)
       tsx: 4.23.16
       typescript: 7.1.2
     transitivePeerDependencies:

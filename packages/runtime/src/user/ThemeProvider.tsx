@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { getPortfolioThemeVariables, type PortfolioTheme, portfolioThemes } from "@internal/types";
+import { portfolioThemes } from "@internal/types";
 import {
   type AppearanceValue,
   interfaceThemePresets,
@@ -58,41 +58,20 @@ function readAppearanceDefaults(root: HTMLElement): Record<string, string | null
 
 const accentThemes = new Set<string>(themeOptions.brand);
 const portfolioThemeIds = new Set<string>(portfolioThemes.map((theme) => theme.id));
-const portfolioVariableNames = Object.keys(getPortfolioThemeVariables());
-
-function rememberPortfolioTheme(root: HTMLElement, defaults: Record<string, string | null>) {
-  if ("portfolio-theme" in defaults) return;
-  defaults["portfolio-theme"] = root.getAttribute("data-portfolio-theme");
-  defaults["portfolio-theme-style"] = JSON.stringify(
-    Object.fromEntries(
-      portfolioVariableNames.map((name) => [name, root.style.getPropertyValue(name)]),
-    ),
-  );
-}
-
-function writePortfolioTheme(root: HTMLElement, value: string) {
+function writePortfolioTheme(
+  root: HTMLElement,
+  defaults: Record<string, string | null>,
+  value: string,
+) {
+  if (!("portfolio-theme" in defaults))
+    defaults["portfolio-theme"] = root.getAttribute("data-portfolio-theme");
   root.dataset.portfolioTheme = value;
-  for (const [name, variable] of Object.entries(
-    getPortfolioThemeVariables(value as PortfolioTheme),
-  ))
-    root.style.setProperty(name, variable);
 }
 
 function restorePortfolioTheme(root: HTMLElement, defaults: Record<string, string | null>) {
   const attribute = defaults["portfolio-theme"];
   if (attribute) root.dataset.portfolioTheme = attribute;
   else root.removeAttribute("data-portfolio-theme");
-  let saved: Record<string, string> = {};
-  try {
-    saved = JSON.parse(defaults["portfolio-theme-style"] ?? "{}") as Record<string, string>;
-  } catch {
-    saved = {};
-  }
-  for (const name of portfolioVariableNames) {
-    const previous = saved[name];
-    if (previous) root.style.setProperty(name, previous);
-    else root.style.removeProperty(name);
-  }
 }
 
 function applyPreference(
@@ -103,8 +82,7 @@ function applyPreference(
 ) {
   if (key === "mode" || key === "theme" || key === "brand") return;
   if (key === "portfolio-theme" && portfolioThemeIds.has(value)) {
-    rememberPortfolioTheme(root, defaults);
-    writePortfolioTheme(root, value);
+    writePortfolioTheme(root, defaults, value);
     return;
   }
   if (key === "companion") {
@@ -126,7 +104,6 @@ function restoreDefault(
   value: string | null,
   defaults: Record<string, string | null>,
 ) {
-  if (key === "portfolio-theme-style") return;
   if (key === "portfolio-theme") {
     restorePortfolioTheme(root, defaults);
     return;

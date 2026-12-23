@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import type { PortfolioProfile, PortfolioSection } from "@internal/types";
 import { sectionRendererViews, selectPortfolioContent } from "@internal/types";
-import { ConfiguredSectionView } from "@mystudio/ui/portfolio";
+import { ConfiguredSectionView } from "@mystudio/ui/portfolio-sections";
 
 type ConfiguredSectionOptions = {
   emptyState?: ReactNode;

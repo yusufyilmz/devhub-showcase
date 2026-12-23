@@ -20,7 +20,7 @@ type Options = {
 };
 
 function taskGroup({ audit, pr }: Options) {
-  if (audit) return pr ? "//#quality:pr:tasks" : "//#audit:quality:tasks";
+  if (audit) return pr ? "//#quality:pr:tasks" : "//#check:quality:tasks";
   return pr ? "//#health:pr:tasks" : "//#health:tasks";
 }
 

@@ -4,7 +4,6 @@ import "./home.css";
 
 import {
   type ComponentPropsWithoutRef,
-  type CSSProperties,
   createContext,
   type ReactNode,
   useContext,
@@ -12,12 +11,7 @@ import {
   useState,
 } from "react";
 
-import {
-  getPortfolioThemeVariables,
-  getPreviewAccent,
-  type PortfolioAccentId,
-  type PortfolioTheme,
-} from "@internal/types";
+import type { PortfolioAccentId, PortfolioTheme } from "@internal/types";
 import { cn } from "@mystudio/ui/cn";
 
 type PreviewTheme = {
@@ -45,10 +39,6 @@ export function usePreviewTheme(): PreviewTheme {
   return shared ?? { accent, setAccent, setTheme, theme };
 }
 
-export function previewThemeStyle(theme: PortfolioTheme, accent: PortfolioAccentId) {
-  return { ...getPortfolioThemeVariables(theme), ...getPreviewAccent(accent) } as CSSProperties;
-}
-
 /**
  * A surface painted with a portfolio theme and accent. Light and dark follow the page
  * appearance, so the preview always matches the visitor's chosen mode.
@@ -67,7 +57,7 @@ export function PreviewThemeFrame({
       className={cn("home-preview-browser", className)}
       data-portfolio-theme={theme}
       data-preview-accent={accent}
-      style={{ ...previewThemeStyle(theme, accent), ...style }}
+      style={style}
     >
       {children}
     </div>

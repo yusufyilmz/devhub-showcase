@@ -8,7 +8,7 @@ import { Typography } from "@mystudio/ui/typography";
 
 import { trelloActions } from "../../stores/trelloStore";
 import type { TrelloCard } from "../../types";
-import { extractArticleMetadata, isConvertedFromArticle } from "../../utils";
+import { extractCardMetadata, isConvertedFromArticle } from "../../utils";
 import { Flex, Stack } from "../ui";
 
 async function readCardArticleMetadata(cardId: string, boardId: string, description: string) {
@@ -27,7 +27,7 @@ async function readCardArticleMetadata(cardId: string, boardId: string, descript
   }
 
   return {
-    articleMetadata: extractArticleMetadata(description),
+    articleMetadata: extractCardMetadata(description),
     wasConvertedFromArticle: isConvertedFromArticle(description),
   };
 }
@@ -181,5 +181,3 @@ export const TrelloArticleComments: FC<TrelloArticleCommentsProps> = ({
     </div>
   );
 };
-
-export default TrelloArticleComments;

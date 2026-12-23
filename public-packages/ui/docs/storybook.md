@@ -1,6 +1,6 @@
 # UI Storybook and Code Connect QA
 
-Use this guide when reviewing a component or updating a mapping in the MyStudio workspace. Start with the [design review](../../../DESIGN.md#ui-review) and [design and code comparison](../../../.agents/skills/design-director/workflows/design-code-review.md). Run commands from the repository root unless a step specifies another directory.
+Use this guide when reviewing a component or updating a mapping in the MyStudio workspace. Start with the [design review](../../../DESIGN.md#ui-review) and [design and code comparison](../../../.agents/skills/design-implementation/workflows/compare-and-sync.md). Run commands from the repository root unless a step specifies another directory.
 
 [UIV2-007](https://app.notion.com/p/43131f7bdb568113a970cdae558743f1) · [Design Library plan](../../../.agents/plans/2026-12-12-ui-design-library.md) · [Manual checklist](../../../docs/testing/manual-testing.md#ui-storybook-qa)
 

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 import { createCvVariant } from "@internal/types";
-import { CvVersionsEditor as Versions } from "@mystudio/ui/portfolio";
+import { CvVersionsEditor as Versions } from "@mystudio/ui/cv";
 
 import { CvJobReview } from "./CvJobReview";
 import { CvVersionFields } from "./CvVersionFields";

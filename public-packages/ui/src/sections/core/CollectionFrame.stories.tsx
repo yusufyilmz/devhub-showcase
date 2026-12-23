@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { CollectionFrame } from "./CollectionFrame";
 import { SectionGrid } from "./SectionGrid";
 import { research } from "./SectionViews.examples";
@@ -27,4 +28,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const WithoutDescription: Story = {
   args: { section: { ...meta.args.section, options: undefined } },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, WithoutDescription }} wide />,
 };

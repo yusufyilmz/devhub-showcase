@@ -74,7 +74,7 @@ export interface ConfigOptions {
    */
   nativeFiles?: string[];
   /**
-   * Worker pool. `vmForks` gives each file a fresh VM context in a reused process, which is much
+   * Worker pool. `vmThreads` gives each file a fresh VM context in a reused process, which is much
    * faster for module-heavy suites.
    */
   pool?: Pool;

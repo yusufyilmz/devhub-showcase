@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { LibraryPicker } from "./LibraryPicker";
 
 const items = [
@@ -59,4 +60,8 @@ export const Editor: Story = {
       "Poetry collection",
     );
   },
+};
+
+export const AllVariants: StoryObj = {
+  render: () => <StoryGallery stories={{ default: meta, Editor, Empty, Search }} />,
 };

@@ -16,5 +16,3 @@ export const useDebouncedPatch = <ResponseType = unknown, RequestParams = object
     ...props,
   });
 };
-
-export default useDebouncedPatch;

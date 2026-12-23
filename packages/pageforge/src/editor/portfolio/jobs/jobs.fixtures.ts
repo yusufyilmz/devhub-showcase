@@ -1,5 +1,5 @@
 import { getMessages } from "@internal/config/i18n";
-import type { JobMatch as Match } from "@mystudio/ui/portfolio";
+import type { JobMatch as Match } from "@mystudio/ui/jobs";
 
 import type { JobsData } from "./types";
 export function match(

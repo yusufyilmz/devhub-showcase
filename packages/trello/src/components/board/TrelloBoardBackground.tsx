@@ -55,5 +55,3 @@ export const TrelloBoardBackground: FC<TrelloBoardBackgroundProps> = ({
     </BoardContainer>
   );
 };
-
-export default TrelloBoardBackground;

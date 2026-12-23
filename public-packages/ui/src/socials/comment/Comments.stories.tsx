@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor } from "storybook/test";
 
 import { figmaDesign } from "../../story-helpers/figmaDesign";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import {
   ReviewCommentRetry,
   SocialActivityReview,
@@ -497,4 +498,40 @@ export const ReactionsInteraction: ReactionsStory = {
     await userEvent.keyboard("{Escape}");
     await expect(args.onClose).toHaveBeenCalled();
   },
+};
+
+export const AllVariants: StoryObj<typeof meta> = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        ActivityReview,
+        Compact,
+        CompactEmpty,
+        CompactLoading,
+        CompactPreview,
+        Composer,
+        ComposerInteraction,
+        ComposerSubmitting,
+        ComposerVariants,
+        Default,
+        Disclosure,
+        default: meta,
+        Empty,
+        Expanded,
+        Item,
+        ItemVariants,
+        LoadFailed,
+        Loading,
+        PostFailureRecovery,
+        Reactions,
+        ReactionsEmpty,
+        ReactionsInteraction,
+        ReactionsLoadFailed,
+        ReactionsLoading,
+        RetryWithDraft,
+        ThemeReview,
+      }}
+      wide
+    />
+  ),
 };

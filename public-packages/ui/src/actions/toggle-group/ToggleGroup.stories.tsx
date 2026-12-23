@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Bold, Italic, Underline } from "lucide-react";
 import { expect, waitFor } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ToggleGroup, ToggleGroupItem } from "./index";
 
 const meta = {
@@ -60,4 +61,8 @@ export const Multiple: Story = {
 
 export const Disabled: Story = {
   args: { ...Single.args, disabled: true },
+};
+
+export const AllVariants: StoryObj = {
+  render: () => <StoryGallery stories={{ Disabled, default: meta, Multiple, Single }} />,
 };

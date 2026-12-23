@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ErrorPage } from "./ErrorPage";
 
 const meta = {
@@ -31,4 +32,9 @@ export const InPageShell: Story = {
       </main>
     ),
   ],
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => <StoryGallery stories={{ Default, default: meta, InPageShell, Narrow }} wide />,
 };

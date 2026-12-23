@@ -4,7 +4,7 @@ import {
   JobsDashboard as Dashboard,
   type JobActions,
   type JobSearchFilters as SearchFilters,
-} from "@mystudio/ui/portfolio";
+} from "@mystudio/ui/jobs";
 
 import type { JobsDashboardOptions, JobsData } from "./types";
 

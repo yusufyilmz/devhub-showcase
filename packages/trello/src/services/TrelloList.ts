@@ -3,6 +3,7 @@ import { urls } from "@internal/config/urls";
 import { TRELLO_ERRORS, TRELLO_SUCCESS_MESSAGES } from "../constants";
 // Trello List Operations
 import type { TrelloApiResponse, TrelloCard, TrelloList } from "../types";
+import { trelloFailure } from "./failure";
 import type { TrelloClient } from "./TrelloClient";
 
 export class TrelloListService {
@@ -19,7 +20,7 @@ export class TrelloListService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.LIST_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.LIST_NOT_FOUND, TRELLO_ERRORS.LIST_NOT_FOUND);
     }
   }
 
@@ -47,7 +48,7 @@ export class TrelloListService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.LIST_CREATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.LIST_CREATION_FAILED, TRELLO_ERRORS.LIST_NOT_FOUND);
     }
   }
 
@@ -67,7 +68,7 @@ export class TrelloListService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.LIST_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.LIST_UPDATION_FAILED, TRELLO_ERRORS.LIST_NOT_FOUND);
     }
   }
 
@@ -84,7 +85,7 @@ export class TrelloListService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.LIST_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.LIST_UPDATION_FAILED, TRELLO_ERRORS.LIST_NOT_FOUND);
     }
   }
 
@@ -105,7 +106,7 @@ export class TrelloListService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.LIST_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.LIST_UPDATION_FAILED, TRELLO_ERRORS.LIST_NOT_FOUND);
     }
   }
 
@@ -126,7 +127,7 @@ export class TrelloListService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.LIST_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.LIST_UPDATION_FAILED, TRELLO_ERRORS.LIST_NOT_FOUND);
     }
   }
 
@@ -144,7 +145,7 @@ export class TrelloListService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.LIST_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.LIST_NOT_FOUND, TRELLO_ERRORS.LIST_NOT_FOUND);
     }
   }
 
@@ -165,7 +166,7 @@ export class TrelloListService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.LIST_NOT_FOUND);
+      return trelloFailure(error, TRELLO_ERRORS.LIST_NOT_FOUND, TRELLO_ERRORS.LIST_NOT_FOUND);
     }
   }
 
@@ -193,7 +194,7 @@ export class TrelloListService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.LIST_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.LIST_UPDATION_FAILED, TRELLO_ERRORS.LIST_NOT_FOUND);
     }
   }
 
@@ -208,29 +209,7 @@ export class TrelloListService {
         success: true,
       };
     } catch (error) {
-      return this.handleError(error, TRELLO_ERRORS.LIST_UPDATION_FAILED);
+      return trelloFailure(error, TRELLO_ERRORS.LIST_UPDATION_FAILED, TRELLO_ERRORS.LIST_NOT_FOUND);
     }
-  }
-
-  private handleError(error: unknown, defaultMessage: string): TrelloApiResponse<any> {
-    let errorMessage = defaultMessage;
-
-    if (error instanceof Error) {
-      if (error.message.includes("401")) {
-        errorMessage = TRELLO_ERRORS.INVALID_CREDENTIALS;
-      } else if (error.message.includes("403")) {
-        errorMessage = TRELLO_ERRORS.INSUFFICIENT_PERMISSIONS;
-      } else if (error.message.includes("404")) {
-        errorMessage = TRELLO_ERRORS.LIST_NOT_FOUND;
-      } else if (error.message.includes("429")) {
-        errorMessage = TRELLO_ERRORS.RATE_LIMITED;
-      }
-    }
-
-    return {
-      error: errorMessage,
-      message: defaultMessage,
-      success: false,
-    };
   }
 }

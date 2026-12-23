@@ -4,6 +4,7 @@ import { expect } from "storybook/test";
 import { UserMenuTrigger } from "../../navigation/profile-menu";
 import { SearchBar } from "../../navigation/search-bar";
 import { exampleFooter, turkishLayout } from "../../story-helpers/layout";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { StudioHeading } from "../heading/StudioHeading";
 import { StudioFooter, StudioHeader, StudioLayout } from "./index";
 
@@ -85,4 +86,11 @@ export const Header: Story = {
 };
 export const Footer: Story = {
   render: (args) => <StudioFooter footerGroups={args.footerGroups} />,
+};
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery stories={{ default: meta, Editor, Footer, Header, Turkish, Workspace }} wide />
+  ),
 };

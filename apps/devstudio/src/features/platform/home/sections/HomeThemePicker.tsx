@@ -3,13 +3,7 @@
 import type { CSSProperties } from "react";
 
 import { getMessages, type Locale } from "@internal/config/i18n";
-import {
-  getPortfolioThemeVariables,
-  getThemePalette,
-  type PortfolioAccentId,
-  portfolioAccents,
-  portfolioThemes,
-} from "@internal/types";
+import { type PortfolioAccentId, portfolioThemes } from "@internal/types";
 import { ThemeChoices } from "@mystudio/ui/theme-choices";
 
 import { usePreviewTheme } from "./PreviewTheme";
@@ -24,19 +18,14 @@ const demoAccents: readonly PortfolioAccentId[] = [
   "indigo",
 ];
 
-const rgb = (value: string) => `rgb(${value.replaceAll(" ", ", ")})`;
-
 /** The "Aa" tile painted with the theme's own surface, text, radius and display font. */
-function sampleStyle(theme: (typeof portfolioThemes)[number]): CSSProperties {
-  const { id } = theme;
-  const palette = getThemePalette(id, theme.swatch);
-  const variables = getPortfolioThemeVariables(id);
+function sampleStyle({ swatch }: (typeof portfolioThemes)[number]): CSSProperties {
   return {
-    background: rgb(palette.surface),
-    borderColor: rgb(palette.border),
-    borderRadius: variables["--portfolio-radius"],
-    color: rgb(palette.text),
-    fontFamily: variables["--portfolio-display"],
+    background: `rgb(var(--portfolio-surface-${swatch}))`,
+    borderColor: `rgb(var(--portfolio-border-${swatch}))`,
+    borderRadius: "var(--portfolio-radius)",
+    color: `rgb(var(--portfolio-text-${swatch}))`,
+    fontFamily: "var(--portfolio-display)",
   };
 }
 
@@ -57,6 +46,7 @@ export function HomeThemePicker({ locale = "en" }: { locale?: Locale }) {
           return option
             ? [
                 {
+                  attributes: { "data-portfolio-theme": option.id },
                   description,
                   label: option.name,
                   sampleStyle: sampleStyle(option),
@@ -73,7 +63,8 @@ export function HomeThemePicker({ locale = "en" }: { locale?: Locale }) {
           label={themes.accentLabel}
           onValueChange={setAccent}
           options={demoAccents.map((id) => ({
-            color: rgb(portfolioAccents[id].dark),
+            attributes: { "data-preview-palette": id },
+            color: "rgb(var(--portfolio-accent-choice-dark))",
             label: id,
             value: id,
           }))}

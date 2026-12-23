@@ -19,7 +19,7 @@ import {
 import { Button } from "@mystudio/ui/button";
 import { Checkbox } from "@mystudio/ui/checkbox";
 import { Label } from "@mystudio/ui/label";
-import { EditorField } from "@mystudio/ui/portfolio/controls";
+import { EditorField } from "@mystudio/ui/portfolio-controls";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
 
 import { LiveSectionPreview } from "../section-catalog/LiveSectionPreview";

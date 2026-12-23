@@ -59,7 +59,8 @@
 - [Private CV versions — task 25](#cv-versions)
 - [App deployment routing and free Actions — manual testing](#deployments)
 - [Design system consistency](#design-system-consistency)
-- [Design director product planning](#design-director-product-planning)
+- [Design values in DESIGN.md](#design-values)
+- [Design skills](#design-skills)
 - [Figma release comparison](#figma-release-comparison)
 - [Browser recovery, failed save and conflicts — task 08](#draft-recovery)
 - [Studio editor header, appearance, sections and footer](#editor-presentation)
@@ -562,6 +563,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 8 | [Orbit](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-options--orbit) | Storybook with local storage enabled | Choose Paper, Dark and Comfortable spacing. Reload, select Graphite, then Bloom. Reset appearance and reload. | Paper and the spacing edit persist. Graphite uses compact spacing and monospace with Dark retained. Bloom uses rounded corners and a pink companion accent. Reset restores page defaults and system mode. | Verified locally on port 6015. Paper and Graphite used 24px and 16px of preview padding respectively. Also checked Bloom in Light and reset after reload. |
 | 9 | [Home](http://localhost:3100/) | `/` | Open Theme settings. Choose Studio, Pink under Brand palette, Gloom under Portfolio preset, Spacious spacing and Pill corners. Reload, switch modes and reset appearance. | The spacing and corners survive a reload. Spacing stays selected after the mode switch. Reset restores the default cyan accent and clears Gloom. | Passed locally in desktop and mobile Chromium. |
 | 10 | [Maya Chen’s portfolio](http://localhost:3100/portfolios/examples/maya-chen) | `/portfolios/examples/maya-chen` | Open Appearance controls and Theme settings. In Light and then Dark, select each color under Brand palette. | Each swatch matches the accent it applies. The selected color is checked and the Paper template stays active. | Passed locally in desktop and mobile Chromium. |
+| 11 | [Home](http://localhost:3100/) | `/` | In Light and then Dark, choose each portfolio theme in the homepage theme section, choose several accents, then reload. Check the sample previews and their swatches. | Each preview and swatch shows its own theme colors, corner size and title font. The page keeps the chosen theme after reload without a color flash. | Not run |
 
 ### Document shell
 
@@ -949,16 +951,30 @@ Run the [read-only comparison](../../public-packages/devtools/README.md#figma-re
 2. In [Mystudio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio) at `/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio`, open **Show version history**. Run `pnpm figma:diff` and compare the reported version IDs with the newest two **Components published** links. Expect a scoped list of changed masters with no writes. **Result** — The CLI reported a network error and exited 1 without a partial report. Live history selection **Not run**.
 3. For [Button](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=118-1103) at `/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=118-1103`, run `pnpm figma:diff --from 2434742555191128593 --to 2434856679970465643 --node 118:1103`. Expect only the selected family, with zero changes if identical. **Result** — Blocked locally by network access to the Figma API. Live comparison **Not run**.
 
-## design-director-product-planning
+## design-values
+
+Run from the [repository](https://github.com/yusufyilmz/mystudio) root with the Node and pnpm versions from [.nvmrc](../../.nvmrc) and `package.json`. No server is required.
+
+| Step | Action | Expected result | Actual result |
+| --- | --- | --- | --- |
+| 1 | Run `pnpm generate:design-md`, then `pnpm check:design`. | The second command reports that [DESIGN.md](../../DESIGN.md) is up to date. | Passed locally. |
+| 2 | Change one value inside a marked block, then run `pnpm check:design`. Regenerate afterwards. | The check fails and regeneration restores the value. | Passed in CLI fixtures. |
+
+See [usage](../../public-packages/devtools/README.md#designmd-values) and the [manual testing index](#index).
+
+---
+
+## design-skills
 
 **Scope:** Repository skill routing, product evidence and category task planning for Mystudio and PageForge. This checklist does not certify Figma visuals, code migration or runtime behavior.
 
-**Prerequisites:** Read [Design Director](../../.agents/skills/design-director/SKILL.md) and its [evaluation scenarios](../../.agents/skills/design-director/references/evaluation.md). Use a read-only source snapshot and the requested [Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio) when access is available.
+**Prerequisites:** Read [design review](../../.agents/skills/design-review/SKILL.md), [design implementation](../../.agents/skills/design-implementation/SKILL.md) and their evaluation cases ([review](../../.agents/skills/design-review/references/evaluation.md), [implementation](../../.agents/skills/design-implementation/references/evaluation.md)). Use a read-only source snapshot and the requested [Figma file](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio) when access is available.
 
-1. Ask for a Mystudio component review. Expect Studio references, read-only review and Keep unchanged when justified.
-2. Run `pnpm check:skills`, `pnpm check:docs` and `pnpm check:links`. Record actual outcomes separately from scenario execution. Live Figma edits require their own authorized category task and rendered/structural evidence.
+1. Ask to review a Mystudio component without editing. Expect `design-review`, findings and verdicts, and no writes. **Not run**
+2. Ask to build a component from a Figma link. Expect `design-implementation` and a filled property sheet. **Not run**
+3. Run `pnpm check:skills`, `pnpm check:docs` and `pnpm check:links`. Record actual outcomes separately from scenario execution. Live Figma edits require their own authorized category task and rendered/structural evidence.
 
-**Actual results (2026-12-09):** Skill frontmatter validation, `pnpm check:skills`, `pnpm check:docs`, `pnpm check:links`, `pnpm check` and `pnpm test` passed in the isolated checkout based on `9f812fff458e3c83326944ce87f57fe473a50705`. The runtime supplied Node 24.22.3 and pnpm 11.25.0 with engine warnings; the pinned Node 26/pnpm 12.26 environment remains a CI check. One independent planning dry run selected plan mode, separated source/native/runtime evidence, kept domain bindings app-owned and preserved read-only Mystudio review. Live Figma editing/render acceptance and application migration were not run.
+**Earlier results for the replaced Design Director skill (2026-12-09):** Skill frontmatter validation, `pnpm check:skills`, `pnpm check:docs`, `pnpm check:links`, `pnpm check` and `pnpm test` passed in the isolated checkout based on `9f812fff458e3c83326944ce87f57fe473a50705`. The runtime supplied Node 24.22.3 and pnpm 11.25.0 with engine warnings; the pinned Node 26/pnpm 12.26 environment remains a CI check. One independent planning dry run selected plan mode, separated source/native/runtime evidence, kept domain bindings app-owned and preserved read-only Mystudio review. Live Figma editing/render acceptance and application migration were not run.
 
 ## ci-build
 
@@ -1148,7 +1164,7 @@ Return to the [manual testing index](#index).
 
 ### Source reorganization checks
 
-CV imports and PDF rendering live in `packages/assistant/src/cv`. The portfolio settings adapter in `packages/pageforge/src/editor/portfolio/cv-settings-editor` supplies the controls in `public-packages/ui/src/portfolio/cv`. DevHub owns the CV generator and its integration tests.
+CV imports and PDF rendering live in `packages/assistant/src/cv`. The portfolio settings adapter in `packages/pageforge/src/editor/portfolio/cv-settings-editor` supplies the controls in `public-packages/ui/src/cv`. DevHub owns the CV generator and its integration tests.
 
 Run `pnpm --filter @internal/assistant typecheck`, `pnpm check:exports` and `pnpm exec vitest run --project @internal/assistant --project mystudio --project @mystudio/devtools packages/assistant/src/cv apps/devstudio/src/app/cv.pdf/route.test.ts public-packages/devtools/mystudio/generators/cv.test.ts`. Check the rendered PDF and editor interactions separately in the matching preview.
 
@@ -3297,6 +3313,8 @@ Run from the [repository](https://github.com/yusufyilmz/mystudio) root with Node
 | 1 | Run `pnpm --silent generate:agents-md --dry-run` and compare the preview with the [template](../../public-packages/devtools/agents/templates/template.hbs) and [rules](../../.agents/rules.yaml). | The ten sections show a nested workspace tree, task-based skill choices, conventions, PR guidance and package README links. No file changes. | Passed locally. |
 | 2 | Run `pnpm generate:agents-md` twice, then `pnpm check:agents`. | The second run leaves the guide unchanged. The check passes and the Turbo and Storybook rules remain intact. | Passed locally. |
 | 3 | Run `pnpm exec vitest run --project @mystudio/devtools public-packages/devtools/agents/cli.test.ts`. | Fixtures detect stale output, protect existing instructions and cover npm and pnpm projects. | Passed in [CLI tests](../../public-packages/devtools/agents/cli.test.ts). |
+| 4 | Add a line outside the blocks in `AGENTS.md`, change a line inside one, then run `pnpm generate:agents-md`. | Your outside line stays and the block is restored. Remove your line afterwards. | Passed in CLI fixtures. |
+| 5 | Change one end marker to end in `-->>`, then run `pnpm generate:agents-md`. Restore it afterwards. | The run stops with a marker error and the file is unchanged. | Passed in CLI fixtures. |
 
 See [generator usage](../../public-packages/devtools/README.md#agent-instructions) and the [manual testing index](#index).
 
@@ -3311,6 +3329,7 @@ Run these local checks from the [repository](https://github.com/yusufyilmz/mystu
 | 1 | Run `pnpm --silent lookup Button`. | One JSON document has counts for all seven sources, source locations and matching exports. | Passed locally. |
 | 2 | Pass a result ID as the next query. Repeat the original query with `--limit 1` and then its `--cursor`. | A full record and distinct pages are available through the same command. | Passed in CLI fixtures. |
 | 3 | Run `pnpm --filter @mystudio/devtools test:lookup`. | Fixture repositories cover missing sources, nested workspaces, symlinks, invalid queries and output budgets. | Passed locally in [CLI tests](../../public-packages/devtools/lookup/repository.test.ts). |
+| 4 | Run `pnpm --silent lookup Button --pretty` in a terminal, then add `\| head -3`. | The terminal shows indented, colored JSON. Piped output is indented with no color codes. | Passed locally through a pseudo-terminal and a pipe. |
 
 See [lookup usage](../../public-packages/devtools/README.md#token-bounded-repository-lookup) and the [manual testing index](#index).
 
@@ -3322,7 +3341,7 @@ See [lookup usage](../../public-packages/devtools/README.md#token-bounded-reposi
 
 **Scope/status:** Verification commands, catalog generation, affected workspaces, maintenance audits, combined builds and the advisory PR report. Hosted acceptance is pending. The deployment requirements are unchanged.
 
-**Prerequisites:** Use a disposable checkout/worktree of the commit under review with no unrelated edits. Run commands from the repository root using Node from `.nvmrc` (currently v26.13.1), pnpm from `package.json` (currently 12.26.0), and `pnpm install --frozen-lockfile`. Have the comparison base available locally for affected selection, Gitleaks on PATH, registry/network access for vulnerability checks and the documented non-production build environment. Install actionlint for workflow validation. Use GitHub Actions access to a disposable PR or the matching recorded run; never merge, dispatch a main-branch deployment or use production secrets for this checklist. Local CLI steps need no app HTTP route or test account; GitHub URLs and paths identify the source or workflow under review. Substitute the current PR number when checking a different branch.
+**Prerequisites:** Use a disposable checkout/worktree of the commit under review with no unrelated edits. Run commands from the repository root using Node from `.nvmrc` (currently v26.13.1), pnpm from `package.json` (currently 12.30.1), and `pnpm install --frozen-lockfile`. Have the comparison base available locally for affected selection, Gitleaks on PATH, registry/network access for vulnerability checks and the documented non-production build environment. Install actionlint for workflow validation. Use GitHub Actions access to a disposable PR or the matching recorded run; never merge, dispatch a main-branch deployment or use production secrets for this checklist. Local CLI steps need no app HTTP route or test account; GitHub URLs and paths identify the source or workflow under review. Substitute the current PR number when checking a different branch.
 
 **Command groups.** From the root, run `pnpm check --list`, `pnpm verify --list`, `pnpm verify:full --list` and `pnpm check:health --list`. Match their tasks to [turbo.json](../../turbo.json). Only `verify:full` should show all workspace tests, both builds and the five maintenance checks. Run `pnpm exec devtools --help` and `pnpm exec devtools check-unused --help` to inspect categories and filters. Check that `--docs` searches for unlinked guides and `--files` reports unused source files. These previews must leave source files and the Git index unchanged.
 
@@ -3346,13 +3365,13 @@ See [lookup usage](../../public-packages/devtools/README.md#token-bounded-reposi
 | 4 | [PR changes](https://github.com/yusufyilmz/mystudio/pull/235/files) | `/yusufyilmz/mystudio/pull/235/files` | With a passing static baseline in the disposable checkout, temporarily add a failing assertion (`expect(1).toBe(2)`) inside an existing unit test. Run `pnpm verify:full`. Remove only the fixture assertion and rerun `pnpm verify:full`. | The first run stops at the failed test step with a nonzero exit and does not run later builds. The retry starts at step 1. Turbo may reuse valid cached tasks. | **Not run** |
 | 5 | [PR changes](https://github.com/yusufyilmz/mystudio/pull/235/files) | `/yusufyilmz/mystudio/pull/235/files` | Run `pnpm check:skills` in a terminal and `pnpm verify --fresh` with output redirected. Record the task view, phase names and exit status. Use `pnpm build:verify --dry=json` to inspect build dependencies. | The terminal shows Turbo's interactive task view. Redirected output streams logs. The legacy flag is accepted. Static checks, the dependency audit and the staged scan run in parallel. Verification ends after affected tests. The separate build preview shows both builds with shared prerequisites scheduled once. | **Local:** The interactive view listed both skill checks. The latest `pnpm verify` stopped at formatting issues in five UI and CLI files. The separate Mystudio run passed all 353 tests. |
 | 6 | [PR changes](https://github.com/yusufyilmz/mystudio/pull/235/files) | `/yusufyilmz/mystudio/pull/235/files` | Run `pnpm check:ci`, `pnpm check:secrets` and `pnpm check:strict`. Inspect the security and lint output. Do not stage real secrets. | `check:ci` runs full static checks and the high-severity dependency audit. `check:secrets` scans staged changes using Gitleaks. `check:strict` retains the separate warning-as-error Biome and Markdown lint contract. Nonzero exits remain visible. | **Not run** |
-| 7 | [PR changes](https://github.com/yusufyilmz/mystudio/pull/235/files) | `/yusufyilmz/mystudio/pull/235/files` | Run `pnpm audit:quality` and then `pnpm verify:full` after resolving any baseline failures. | The audit runs package lint, duplication, root and workspace depcheck and unused-dependency checks in parallel. Full verification checks types and runs tests across all workspaces once, builds production and Storybook, then starts the maintenance audit. | **Local:** All five checks started. Root depcheck reported unused dependencies and returned exit 255. `verify:full` is **Not run**. |
+| 7 | [PR changes](https://github.com/yusufyilmz/mystudio/pull/235/files) | `/yusufyilmz/mystudio/pull/235/files` | Run `pnpm check:quality` and then `pnpm verify:full` after resolving any baseline failures. | The audit runs package lint, duplication, root and workspace depcheck and unused-dependency checks in parallel. Full verification checks types and runs tests across all workspaces once, builds production and Storybook, then starts the maintenance audit. | **Local:** All five checks started. Root depcheck reported unused dependencies and returned exit 255. `verify:full` is **Not run**. |
 | 8 | [PR changes](https://github.com/yusufyilmz/mystudio/pull/235/files) | `/yusufyilmz/mystudio/pull/235/files` | On a disposable checkout with current catalogs, temporarily edit a generated workspace `CATALOG.md` by appending a harmless test marker. Run `pnpm check:catalogs`, `pnpm build`, and `pnpm check:catalogs` again. Then run `pnpm generate:catalogs` followed by `pnpm check:catalogs`. | Both pre-generation catalog checks fail without rewriting the stale file, and the production build does not regenerate it. Explicit generation restores the expected catalog, after which check mode passes. Restore the fixture checkout afterward. | **Not run** |
 | 9 | [PR changes](https://github.com/yusufyilmz/mystudio/pull/235/files) | `/yusufyilmz/mystudio/pull/235/files` | Run `pnpm build:affected` after a known workspace edit, `pnpm build:devstudio`, and `pnpm build:storybook`; compare `pnpm storybook:build`. | Affected builds select relevant tasks and dependencies; the Studio build targets Mystudio; both Storybook commands use the same static build path. Record selected tasks, output and any environment blockers. | **Not run** |
 | 10 | [PR changes](https://github.com/yusufyilmz/mystudio/pull/235/files) | `/yusufyilmz/mystudio/pull/235/files` | Run `pnpm checks exports`, `pnpm checks catalogs` and their root equivalents. Run `pnpm check:docs` and `pnpm check:links`. | CLI checks delegate to the canonical root scripts and propagate failures. Documentation formatting, Markdown lint and internal links pass without modifying files. | **Not run** |
 | 11 | [CI workflow](https://github.com/yusufyilmz/mystudio/actions/workflows/ci.yml) | `/yusufyilmz/mystudio/actions/workflows/ci.yml` | Open the Actions run for a disposable draft PR containing these workflow changes. Inspect the jobs and PR comments. | Draft PRs run lint, typechecking and unit tests. The combined build, PR report, secret scan, browser and Verify jobs stay skipped. No deployment occurs. | **Not run** |
 | 12 | [CI workflow](https://github.com/yusufyilmz/mystudio/actions/workflows/ci.yml) | `/yusufyilmz/mystudio/actions/workflows/ci.yml` | Mark the disposable PR ready for review (do not merge). Inspect the new run and its step logs. | Code quality runs `pnpm check:ci` and Unit tests runs `pnpm test`. The combined build runs `pnpm build:verify` and builds shared dependencies once. Secret Scan checks commit history separately. | **Not run** |
-| 13 | [PR health workflow](https://github.com/yusufyilmz/mystudio/actions/workflows/pr-health.yml) | `/yusufyilmz/mystudio/actions/workflows/pr-health.yml` | On a same-repository PR, compare the run summary and comment. Rerun the workflow and check the comment again. | `pnpm check:health --pr` and `pnpm quality:audit --pr` cover distinct checks. One comment shows both sections and links to the checked commit. The rerun updates that comment. Findings and incomplete checks remain visible without failing the workflow. | **Not run** |
+| 13 | [PR health workflow](https://github.com/yusufyilmz/mystudio/actions/workflows/pr-health.yml) | `/yusufyilmz/mystudio/actions/workflows/pr-health.yml` | On a same-repository PR, compare the run summary and comment. Rerun the workflow and check the comment again. | `pnpm check:health --pr` and `pnpm check:quality --pr` cover distinct checks. One comment shows both sections and links to the checked commit. The rerun updates that comment. Findings and incomplete checks remain visible without failing the workflow. | **Not run** |
 | 14 | [PR checks](https://github.com/yusufyilmz/mystudio/pull/235/checks) | `/yusufyilmz/mystudio/pull/235/checks` | Inspect Verify, Code quality and Studio Playwright for the matching ready PR SHA. Compare a failed required job result with a successful one using an existing failed test run or a disposable PR fixture; do not trigger deployment. | Verify succeeds only when unit tests, production and Storybook all succeed. Code quality and Studio Playwright report separately under the unchanged deployment policy. No PR run deploys Studio. | **Not run** |
 | 15 | [CI workflow](https://github.com/yusufyilmz/mystudio/actions/workflows/ci.yml) | `/yusufyilmz/mystudio/actions/workflows/ci.yml` | Run `actionlint` from the repository root with the reviewed workflow files and inspect deployment conditions in `.github/workflows/ci.yml` without dispatching a main-branch run. | Workflow syntax and expressions validate; deployment remains restricted to eligible main-branch runs after Verify and affected-app selection. No deployment or production smoke test is implied. | **Not run** |
 | 16 | [PR health workflow](https://github.com/yusufyilmz/mystudio/actions/workflows/pr-health.yml) | `/yusufyilmz/mystudio/actions/workflows/pr-health.yml` | Inspect an existing ready fork or Dependabot PR run. | The report appears in the run summary. The comment step is skipped and the checks run with read-only permissions. | **Not run** |
@@ -3658,11 +3677,11 @@ Return to the [manual testing index](#index).
 
 **CLI safety, Changesets verification, npm releases and workspace cleanup**
 
-This section covers the [development commands](../../public-packages/devtools/README.md) and [shared test tools](../../packages/test/README.md), including cleanup of generated files.
+This section covers the [development commands](../../public-packages/devtools/README.md) and [shared test tools](../../public-packages/devtools/vitest/README.md), including cleanup of generated files.
 
 ### Prerequisites
 
-Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run commands at the repository root. Feature-specific tests remain colocated; shared fixtures and mocks live in `packages/test`. Local checks need no account credentials. For release checks, use a disposable checkout with current Git history. Hosted runs require the [GitHub and npm setup](../deployments.md#before-an-automated-release).
+Use repository Node/pnpm versions and run `pnpm install --frozen-lockfile`. Run commands at the repository root. Feature-specific tests remain colocated; shared fixtures and mocks live in `public-packages/devtools/vitest`. Local checks need no account credentials. For release checks, use a disposable checkout with current Git history. Hosted runs require the [GitHub and npm setup](../deployments.md#before-an-automated-release).
 
 ### Steps
 

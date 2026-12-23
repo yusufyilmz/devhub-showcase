@@ -6,7 +6,7 @@ import {
 } from "@internal/pageforge/portfolio/section-editors";
 import { type PortfolioProfile, type PortfolioType, portfolioTypes } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
-import { PortfolioTypePicker } from "@mystudio/ui/portfolio/controls";
+import { PortfolioTypePicker } from "@mystudio/ui/portfolio-controls";
 
 import { CvImportEditor } from "../../../../cv/components/CvImportEditor";
 import { SetupProfile } from "./Profile";

@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, mocked, waitFor, within } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { schedule } from "./planning.examples";
 import { Reminders } from "./Reminders";
 
@@ -75,3 +76,10 @@ export const SaveFailed: Story = {
   },
 };
 export const ReadOnly: Story = { args: { onChange: undefined, onSave: undefined } };
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery stories={{ default: meta, ReadOnly, SaveFailed, ScheduleSettings }} wide />
+  ),
+};

@@ -2,7 +2,7 @@
 
 **Goal:** Two skills, `design-review` for work in Figma and `design-implementation` for work from Figma into the repository, so that generated components keep their tokens, effects, shadows and borders.
 
-**Status:** Both skills are written. The trial and the removal of the old skills are open.
+**Status:** Both skills are written and the three old skills are removed. The trigger check and the real component trial are open.
 
 **Scope:** The design skills in `.agents/skills` of this repository and the routes that point to them. Out of scope: the rules in `DESIGN.md`, component code, Figma content, Code Connect publication and the Mezatonline repository.
 
@@ -25,7 +25,7 @@ This is inferred from reading the skills. None of them requires a list of every 
 
 ### The split
 
-| | `design-review` | `design-implementation` |
+| Aspect | `design-review` | `design-implementation` |
 | --- | --- | --- |
 | Where the work happens | Figma | The repository, reading from Figma |
 | Triggers | Review, audit, organize, polish or create in Figma | Build from Figma, compare code with design, sync a release, Code Connect |
@@ -170,13 +170,13 @@ Left out on purpose: the library map, dated progress, old Notion ticket links an
 
 ## Verification
 
-| Check | Command or procedure | Result |
-| --- | --- | --- |
-| Skills | `pnpm check:skills` | 0 errors on 21 skills |
-| Docs and links | `pnpm check:docs` and `pnpm check:links` | Links pass. `check:docs` waits for step 5 |
-| Agent guide | `pnpm check:agents` | Fails until step 5 lists or removes the skills |
-| Triggers | Try one request per mode and note which skill loads | Not run |
-| Real component | Step 4 | Not run |
+| Check          | Command or procedure                                | Result                |
+| -------------- | --------------------------------------------------- | --------------------- |
+| Skills         | `pnpm check:skills`                                 | 0 errors on 18 skills |
+| Docs and links | `pnpm check:docs` and `pnpm check:links`            | Both pass             |
+| Agent guide    | `pnpm check:agents`                                 | Passes                |
+| Triggers       | Try one request per mode and note which skill loads | Not run               |
+| Real component | Step 4                                              | Not run               |
 
 ## Risk and rollback
 
@@ -189,7 +189,7 @@ Two skills can compete for the same request, so the trigger check covers both. T
 - [x] **P2.1** Create `design-review` from the three skills.
 - [x] **P3.1** Create `design-implementation`, including Code Connect.
 - [ ] **P4.1** Trial both on one real component and fix what it misses.
-- [ ] **P5.1** Update routes and remove the old skills after approval.
+- [x] **P5.1** Update routes and remove the old skills after approval.
 - [ ] **P5.2** Run the verification table.
 
 ## Completion evidence
@@ -200,3 +200,4 @@ Two skills can compete for the same request, so the trigger check covers both. T
 | P1.2 | token-effect-audit.md links the DESIGN.md audit sections and has the scope table; anchors pass check:skills |
 | P2.1 | design-review written from the three skills, without the library map; check:skills 0 errors |
 | P3.1 | design-implementation written with build, compare and Code Connect workflows; check:skills 0 errors |
+| P5.1 | Removed before the P4.1 trial at the owner's request. Routes repointed, evaluation cases moved, check:skills (18 skills), check:agents, check:docs and check:links passed |

@@ -1,13 +1,12 @@
 "use client";
 
 import { cn } from "../../styles/cn";
-import { portfolioAccents } from "../../theme/model/portfolio-themes";
 import { PalettePicker, type PalettePickerProps } from "../../theme/palette-picker";
 
 const looks = [
   { color: "var(--clr-copper-14)", label: "Warm", value: "warm" },
   { color: "var(--clr-emerald-600)", label: "Fresh", value: "fresh" },
-  { color: `rgb(${portfolioAccents.cyan.light})`, label: "Calm", value: "calm" },
+  { color: "rgb(var(--clr-platform-light-primary-rgb))", label: "Calm", value: "calm" },
   { color: "var(--clr-violet-600)", label: "Violet", value: "violet" },
   { color: "var(--clr-gray-1200)", label: "Mono", value: "mono" },
 ] as const;

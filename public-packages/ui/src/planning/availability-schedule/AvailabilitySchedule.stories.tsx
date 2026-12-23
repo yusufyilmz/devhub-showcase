@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { AvailabilitySchedule } from "./AvailabilitySchedule";
 import { SchedulingAvailabilityDay } from "./SchedulingAvailabilityDay";
 import { SchedulingTimeWindow } from "./SchedulingTimeWindow";
@@ -199,5 +200,24 @@ export const TimeWindowVariants: TimeWindowStory = {
       <SchedulingTimeWindow {...args} state="default" />
       <SchedulingTimeWindow {...args} endTime="08:00" state="invalid" />
     </div>
+  ),
+};
+
+export const AllVariants: StoryObj = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        AvailabilityDay,
+        AvailabilityDayVariants,
+        Compact,
+        Default,
+        default: meta,
+        InvalidWindow,
+        TimeWindow,
+        TimeWindowVariants,
+        WideInNarrowContainer,
+      }}
+      wide
+    />
   ),
 };

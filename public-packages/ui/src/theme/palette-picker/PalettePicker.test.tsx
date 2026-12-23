@@ -54,4 +54,24 @@ describe("PalettePicker", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Sun" }));
     expect(change).toHaveBeenCalledWith("sun");
   });
+
+  it("puts an option's data attributes on its color dot", () => {
+    render(
+      <PalettePicker
+        label="Accent color"
+        onChange={() => undefined}
+        options={[
+          {
+            attributes: { "data-preview-accent": "violet" },
+            color: "rgb(var(--portfolio-accent-dark))",
+            label: "Violet",
+            value: "violet",
+          },
+        ]}
+        value="violet"
+        variant="chip"
+      />,
+    );
+    expect(document.querySelectorAll('[data-preview-accent="violet"]')).toHaveLength(1);
+  });
 });

@@ -12,8 +12,8 @@ import {
   ReferralSection,
   SkillSection,
   SummarySection,
-} from "@mystudio/ui/portfolio";
-import { SectionPreviewSurface } from "@mystudio/ui/portfolio/catalog";
+} from "@mystudio/ui/portfolio-sections";
+import { SectionPreviewSurface } from "@mystudio/ui/section-catalog";
 import { CustomPortfolioSection } from "@mystudio/ui/sections";
 
 import { ConfiguredSection } from "../ConfiguredSection";

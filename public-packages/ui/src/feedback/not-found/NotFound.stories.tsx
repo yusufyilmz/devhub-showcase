@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { NotFound } from "./NotFound";
 
 function Example({ onReturnHome, width = 560 }: { onReturnHome?: () => void; width?: number }) {
@@ -30,4 +31,8 @@ export const Callback: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Return to website" }));
     await expect(args.onReturnHome).toHaveBeenCalledOnce();
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Callback, Default, default: meta, Narrow, Wide }} />,
 };

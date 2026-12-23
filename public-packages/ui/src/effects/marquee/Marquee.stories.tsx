@@ -8,6 +8,7 @@ import { Card } from "../../cards/card/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../forms/select";
 import { backgroundGradients, backgroundSurfaces } from "../../layout/background/styles";
 import { Section } from "../../sections/core/section";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { surfaceMaterials } from "../surface/surface";
 import { Marquee } from "./Marquee";
 import type { MarqueeProps } from "./types";
@@ -298,4 +299,8 @@ export const SlowCards: Story = {
     )),
     duration: 40,
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ default: meta, Plain, Ribbon, SlowCards, Tinted }} wide />,
 };

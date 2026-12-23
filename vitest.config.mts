@@ -1,7 +1,5 @@
 import { defineConfig } from "vitest/config";
 
-import { maxWorkers } from "./public-packages/devtools/vitest/shared.ts";
-
 /**
  * Single-process entry point for unit tests at the root (`pnpm test:unit`, watch, coverage and
  * IDE). Every package, app and tool keeps its own config and is listed here as a project, so
@@ -9,10 +7,12 @@ import { maxWorkers } from "./public-packages/devtools/vitest/shared.ts";
  * tests live in `vitest.storybook.config.mts`; run them with `pnpm test:storybook`.
  */
 export default defineConfig({
+  envDir: false,
   test: {
     coverage: { provider: "v8", reporter: ["text", "json-summary"] },
-    maxWorkers,
-
+    name: "root",
+    // maxWorkers,
+    pool: "vmThreads",
     projects: [
       // Apps: mystudio, mydevportfolio and the Storybook host.
       "apps/*/vitest.config.mts",

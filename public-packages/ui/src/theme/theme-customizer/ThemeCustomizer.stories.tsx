@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
 import { Mail } from "../../icons";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import type { ControlledAppearanceOptionsProps } from "../appearance/AppearanceOptions";
 import { updateAppearance } from "../appearance/options";
 import { type AppearanceValues, appearanceOptions } from "../model/appearance";
@@ -133,4 +134,8 @@ export const Compact: Story = {
       <ScopedAppearance scope="Section appearance" startingMode="dark" viewport="compact" />
     </div>
   ),
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Compact, default: meta, IndependentScopes }} />,
 };

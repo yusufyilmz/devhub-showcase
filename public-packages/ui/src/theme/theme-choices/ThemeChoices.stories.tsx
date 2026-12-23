@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ThemeChoices } from "./ThemeChoices";
 import type { ThemeChoicesProps } from "./types";
 
@@ -58,6 +59,29 @@ export const Tiles: Story = {
   },
 };
 
+export const PortfolioThemes: Story = {
+  args: {
+    label: "Portfolio style",
+    onValueChange: fn(),
+    options: (["studio", "paper"] as const).map((id) => ({
+      attributes: { "data-portfolio-theme": id },
+      label: id === "paper" ? "Paper" : "Studio",
+      sampleStyle: {
+        background: "rgb(var(--portfolio-surface-light))",
+        color: "rgb(var(--portfolio-text-light))",
+        fontFamily: "var(--portfolio-display)",
+      },
+      value: id,
+    })),
+    value: "studio",
+  },
+  play: async ({ canvasElement }) => {
+    const sample = canvasElement.querySelector('[data-portfolio-theme="paper"]');
+    if (!sample) throw new Error("The Paper sample is missing its theme attribute");
+    await expect(getComputedStyle(sample).backgroundColor).toBe("rgb(255, 252, 245)");
+  },
+};
+
 export const Swatches: Story = {
   args: {
     label: "Accent",
@@ -75,4 +99,8 @@ export const Swatches: Story = {
     await expect(item).toBeChecked();
     await expect(args.onValueChange).toHaveBeenCalledWith("ink");
   },
+};
+
+export const AllVariants: StoryObj = {
+  render: () => <StoryGallery stories={{ default: meta, PortfolioThemes, Swatches, Tiles }} />,
 };

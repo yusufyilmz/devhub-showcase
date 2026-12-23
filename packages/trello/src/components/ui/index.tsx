@@ -95,19 +95,12 @@ export const Stack = ({ gap = "md", style, ...props }: StackProps) => {
   );
 };
 
-export const Column = Stack;
 export const Row = (props: FlexProps) => <Flex direction="row" {...props} />;
 export const Grid = (props: FlexProps) => <Flex gap="md" wrap {...props} />;
 
 // Sidebar from shared UI
 
-export type {
-  FlexProps,
-  FlexProps as ColumnProps,
-  FlexProps as GridProps,
-  FlexProps as RowProps,
-  StackProps,
-};
+export type { FlexProps, FlexProps as GridProps, FlexProps as RowProps, StackProps };
 export { Flex };
 
 // Inputs

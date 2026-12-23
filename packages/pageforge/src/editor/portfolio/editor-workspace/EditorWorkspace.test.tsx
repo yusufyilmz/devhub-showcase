@@ -5,7 +5,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@internal/types";
-import { EditorWorkspace } from "@mystudio/ui/portfolio";
+import { EditorWorkspace } from "@mystudio/ui/editor-workspace";
 
 import { chooseOption } from "../../../__mocks__/select";
 import { DraftPreviewPane } from "./DraftPreviewPane";

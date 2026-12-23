@@ -245,5 +245,3 @@ export const TrelloCard: FC<TrelloCardProps> = ({
     </>
   );
 };
-
-export default TrelloCard;

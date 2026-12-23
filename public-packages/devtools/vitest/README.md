@@ -7,8 +7,8 @@ Exports include `devtools/vitest/setup`, `devtools/mocks/next-font-google`. Incl
 Each workspace `vitest.config.mts` calls one standalone config:
 
 - `devtools/vitest/node.config` — `defineNodeConfig()` for Node packages. Uses `threads` unless you pass `pool`.
-- `devtools/vitest/react.config` — `defineReactConfig()` for React packages in jsdom. Uses `vmForks`.
-- `devtools/vitest/next.config` — `defineNextConfig()` for Next.js apps. Adds the `next/font` mocks and uses `vmForks`.
+- `devtools/vitest/react.config` — `defineReactConfig()` for React packages in jsdom. Uses `vmThreads`.
+- `devtools/vitest/next.config` — `defineNextConfig()` for Next.js apps. Adds the `next/font` mocks and uses `vmThreads`.
 
 The pieces they share, such as workspace aliases, timeouts, worker count and the setup file, live in `shared.ts`. `ui` and `services` use them through a dev dependency on devtools; devtools keeps its own config. Pass `nativeFiles` for files that need Node's `registerHooks`, which VM pools lack: they run in a separate `forks` project.
 

@@ -2,7 +2,7 @@
 
 import { AssistantFeedback as Feedback } from "@mystudio/ui/assistant-feedback";
 import { AssistantFeedbackItem } from "@mystudio/ui/assistant-feedback-item";
-import { AssistantTools as TaskFields } from "@mystudio/ui/portfolio/controls";
+import { AssistantTools as TaskFields } from "@mystudio/ui/portfolio-controls";
 
 import type { AssistantFeedbackProps, AssistantToolsProps } from "./types";
 export function AssistantTools({ profile, value, onChange, disabled }: AssistantToolsProps) {

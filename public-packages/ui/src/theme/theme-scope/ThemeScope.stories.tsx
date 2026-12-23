@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { SegmentedControl } from "../../actions/segmented-control";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { Eyebrow } from "../../typography/eyebrow";
 import { Body2, Heading3 } from "../../typography/typography";
 import {
@@ -289,5 +290,22 @@ export const IsolatedPreview: Story = {
         <Sample label="Independent preview" theme="platform" />
       </ThemeScope>
     </ThemeScope>
+  ),
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        Default,
+        default: meta,
+        IndependentPreviews,
+        InterfaceThemes,
+        IsolatedPreview,
+        PortalAttributes,
+        ShadowContrast,
+      }}
+      wide
+    />
   ),
 };

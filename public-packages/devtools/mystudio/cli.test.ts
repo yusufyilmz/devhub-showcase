@@ -67,6 +67,6 @@ describe("workspace CLI", () => {
     expect(configFile(".dependency-cruiser.cjs")).toBe(
       join(import.meta.dirname, "configs/.dependency-cruiser.cjs"),
     );
-    expect(configFile(".jscpd.json")).toBe(join(folder, "checks/configs/.jscpd.json"));
+    expect(configFile(".jscpd.json")).toBe(join(folder, "mystudio/configs/.jscpd.json"));
   });
 });

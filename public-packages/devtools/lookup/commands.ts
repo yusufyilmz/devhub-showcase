@@ -1,7 +1,17 @@
+import { spawnSync } from "node:child_process";
+
 import { Command, Option } from "commander";
 
 import { lookupRepository } from "./engine.ts";
 import type { LookupOptions } from "./types.ts";
+
+/** Indented output for people. jq adds colors when stdout is a terminal. */
+function printPretty(json: string) {
+  const jq = spawnSync("jq", ["."], { input: json, stdio: ["pipe", "inherit", "inherit"] });
+  if (!jq.error) return;
+  process.stdout.write(`${JSON.stringify(JSON.parse(json), null, 2)}\n`);
+  process.stderr.write("jq not found; printed without colors\n");
+}
 
 export function makeLookupCommand() {
   return new Command("lookup")
@@ -21,6 +31,7 @@ export function makeLookupCommand() {
     .option("--limit <number>", "Maximum matches per page", Number, 14)
     .option("--max-tokens <number>", "Total JSON token budget", Number, 4000)
     .option("--cursor <cursor>", "Continue with the same query and filters")
+    .option("--pretty", "Indent the result and color it with jq. --max-tokens counts compact JSON")
     .addHelpText(
       "after",
       `
@@ -35,11 +46,13 @@ Symbol usage
 
 Examples
   devtools lookup Button --package @example/widgets --limit 1 --max-tokens 1000
+  devtools lookup Button --pretty
   devtools lookup '<id>'`,
     )
-    .action((query: string, options: LookupOptions) => {
+    .action((query: string, { pretty, ...options }: LookupOptions & { pretty?: boolean }) => {
       const output = lookupRepository(query, options);
-      if (output.stdout) process.stdout.write(output.stdout);
+      if (output.stdout && pretty) printPretty(output.stdout);
+      else if (output.stdout) process.stdout.write(output.stdout);
       if (output.diagnostic) process.stderr.write(`${output.diagnostic}\n`);
       process.exitCode = output.exitCode;
     });

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { PreviewFrame } from "./PreviewFrame";
 
@@ -39,4 +40,10 @@ export const PhoneLive: Story = {
       </ThemeScope>
     ),
   ],
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery stories={{ DesktopDraft, DesktopLive, default: meta, PhoneDraft, PhoneLive }} />
+  ),
 };

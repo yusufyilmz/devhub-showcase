@@ -17,6 +17,7 @@ export const checkDescriptions: Record<string, string> = {
   "check-complexity": "Find functions that are too complex",
   "check-coverage": "Run unit tests with coverage",
   "check-depcheck": "Find missing and unused dependencies",
+  "check-design": "Check that DESIGN.md values match the CSS",
   "check-docs": "Check agent guides and Markdown style",
   "check-duplicates": "Find duplicated code",
   "check-env": "Compare environment settings with their examples",

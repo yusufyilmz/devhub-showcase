@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../../story-helpers/StoryGallery";
 import { SectionBackground } from "./SectionBackground";
 
 const meta = {
@@ -55,5 +56,11 @@ export const Presets: Story = {
         ),
       )}
     </section>
+  ),
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery stories={{ Default, default: meta, Presets, WithEffect, WithGradient }} />
   ),
 };

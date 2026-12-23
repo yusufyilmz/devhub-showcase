@@ -21,11 +21,7 @@ export * from "./schema";
 export type { ColorMode, PortfolioAccentId, PortfolioTheme } from "./themes";
 export {
   getPortfolioThemeAppearance,
-  getPortfolioThemeVariables,
-  getPreviewAccent,
-  getThemePalette,
   portfolioAccentIds,
-  portfolioAccents,
   portfolioThemes,
 } from "./themes";
 export * from "./types";

@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { MealSection } from "./MealSection";
 
 const meta = {
@@ -83,3 +84,10 @@ export const Logged: Story = {
 export const Empty: Story = { args: { items: [] } };
 export const Pending: Story = { args: { pending: true } };
 export const ReadOnly: Story = { args: { access: "read" } };
+
+export const AllVariants: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <StoryGallery stories={{ Checklist, default: meta, Empty, Pending, ReadOnly }} wide />
+  ),
+};

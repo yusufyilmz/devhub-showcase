@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { LookPicker } from "./LookPicker";
 
 const meta = {
@@ -44,3 +45,7 @@ export const Fresh: Story = { args: { value: "fresh" } };
 export const Calm: Story = { args: { value: "calm" } };
 export const Violet: Story = { args: { value: "violet" } };
 export const Mono: Story = { args: { value: "mono" } };
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Calm, default: meta, Fresh, Mono, Violet, Warm }} />,
+};

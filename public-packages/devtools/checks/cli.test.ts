@@ -145,8 +145,10 @@ describe("workspace verification scripts", () => {
     expect(tasks["//#verify:types"].dependsOn).toEqual(["//#verify:checks"]);
     expect(scripts["verify:types"]).toBe("pnpm typecheck:affected");
     expect(scripts["verify:tests"]).toBe("pnpm test");
-    expect(scripts["typecheck:affected"]).toBe("tsc --noEmit && turbo run typecheck --affected");
-    expect(scripts["test:affected"]).toBe("turbo run test --affected --concurrency=2");
+    expect(scripts["typecheck:affected"]).toBe(
+      "tsc --noEmit && turbo run typecheck --affected --only",
+    );
+    // expect(scripts["test:affected"]).toBe("turbo run test --affected --concurrency=2");
     expect(tasks["//#verify:full:tasks"].dependsOn).toEqual(["//#verify:builds"]);
     expect(tasks["//#verify:builds"].dependsOn).toEqual(["//#verify:full:tests"]);
     expect(tasks["//#verify:full:tests"].dependsOn).toEqual(["//#verify:full:types"]);

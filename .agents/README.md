@@ -6,7 +6,7 @@ Use lookup to select relevant context from catalogs, skills, documentation and d
 
 ## Quick start
 
-Use Node from `.nvmrc` (currently 26.13.1), pnpm from `package.json` (currently 12.26.0), and installed workspace dependencies. Run from the repository root:
+Use Node from `.nvmrc` (currently 26.13.1), pnpm from `package.json` (currently 12.30.1), and installed workspace dependencies. Run from the repository root:
 
 ```sh
 pnpm --silent lookup "button" --package @mystudio/ui --limit 2
@@ -21,7 +21,7 @@ One JSON response includes counts for symbols, catalogs, capabilities, docs, ski
 
 ## Product scope
 
-Use the [workspace map](skills/repo-architecture/references/workspace.md) to choose an owner. For implementation, use the [development decision map](skills/repo-development/SKILL.md#decision-map) and the [Studio app workflow](skills/repo-development/workflows/studio.md). For design and Figma work, use [Design Director](skills/design-director/SKILL.md) with the [local design guide](../DESIGN.md).
+Use the [workspace map](skills/repo-architecture/references/workspace.md) to choose an owner. For implementation, use the [development decision map](skills/repo-development/SKILL.md#decision-map) and the [Studio app workflow](skills/repo-development/workflows/studio.md). For design and Figma work, use [design review](skills/design-review/SKILL.md) for Figma or [design implementation](skills/design-implementation/SKILL.md) for code, with the [local design guide](../DESIGN.md).
 
 ## Keep context small and complete
 

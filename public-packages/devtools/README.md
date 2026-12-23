@@ -108,9 +108,46 @@ skillRoutes:
   Review a pull request: [ code-review ]
 ```
 
-Customize daily commands in [project settings](#project-settings). Each selected script must exist. For an existing hand-written guide, move its rules into `.agents/rules.yaml`, review the preview, then run `pnpm generate:agents-md --adopt` once. The generator preserves trailing tool instructions from the first `<!-- BEGIN:… -->` marker. On later runs it keeps everything after `<!-- END:generated-agents -->`.
+Customize daily commands in [project settings](#project-settings). Each selected script must exist. For an existing hand-written guide, move its rules into `.agents/rules.yaml`, review the preview, then run `pnpm generate:agents-md --adopt` once. The generator preserves trailing tool instructions from the first `<!-- BEGIN:… -->` marker.
+
+### Topic blocks
+
+Each topic is written between its own pair of markers:
+
+```md
+<!-- mystudio:agents.md:begin id=hard-constraints -->
+...
+<!-- mystudio:agents.md:end id=hard-constraints -->
+```
+
+The IDs are `overview`, `toolchains`, `session-start`, `quick-start`, `commands`, `hard-constraints`, `skill-map`, `conventions`, `verification` and `topic-docs`.
+
+- The generator owns the text inside a block. `--check` reports hand edits and the next run replaces them.
+- Text outside blocks is yours and is left as it is.
+- A deleted block comes back. To drop a topic, list it in `.agents/rules.yaml`, for example `skipTopics: [ quick-start ]`.
+- A malformed, duplicate, unclosed or unknown marker stops the run without writing.
+
+A guide from an earlier version, which ends with `<!-- END:generated-agents -->`, converts on the next run. Text after that marker is kept. Earlier versions of the tool refuse to overwrite a converted guide.
 
 `pnpm pr:prepare` refreshes the guide. The commit hook checks the staged version without regenerating it. `pnpm check:docs` also checks the guide.
+
+## DESIGN.md values
+
+`devtools design` fills the `colors`, `spacing` and `rounded` values in the YAML header of `DESIGN.md` from your CSS. `devtools check-design` reports stale values. Typography and the text below the header stay yours.
+
+Configure it in `repo-cli.json`:
+
+```json
+"design": {
+  "css": ["node_modules/@mystudio/ui/dist/styles/foundation.css"],
+  "themes": { "": { "mode": "light" }, "dark": { "mode": "dark" } },
+  "colors": ["background", "foreground", "primary"],
+  "spacing": ["unit", "sm", "md"],
+  "rounded": ["sm", "md", "full"]
+}
+```
+
+`css` is one stylesheet or a list, in the order the app imports them. Each theme lists the data attributes that select it. A named theme adds a suffix, such as `background-dark`. Install `jsdom` and `@tailwindcss/node` in the project. Generated values sit between `# mystudio:design.md` comments, and your own entries beside them are kept.
 
 ## Token-bounded repository lookup
 
@@ -120,7 +157,10 @@ pnpm --silent lookup "submit form" --limit 3 --max-tokens 1500
 pnpm --silent lookup Button --package @example/widgets
 pnpm --silent lookup Button --cursor '<cursor>'
 pnpm --silent lookup '<id>'
+pnpm --silent lookup Button --pretty
 ```
+
+Use `--pretty` to read results yourself. It indents the JSON and, in a terminal, colors it with [jq](https://jqlang.org). Without jq you get indented JSON with no colors. Token budgets and `accounting` describe the compact output, so agents should leave the flag off.
 
 Lookup reads public package entries, catalogs, root and package READMEs, nested Markdown guides under each `docs/` directory, skill folders, design guides and inventories. Use `--package` to select one package’s guides, exports and design records. Lookup reads CSV and JSON inventories under `docs/figma/` and `docs/designs/` at the project root and in each workspace. It can also read a supplied `.ai/manifest.json` bundle. It does not import the target project's modules or contact a model.
 
@@ -283,11 +323,11 @@ These commands run through Turbo. Hosts with matching tasks can use `pnpm exec d
 | `pnpm check` | `//#check:tasks` | Run the pre-commit checks plus Biome and Markdownlint on the staged snapshot without writing fixes. |
 | `pnpm check:precommit` | `//#check:precommit:tasks` | Check affected skills, catalogs, agent instructions and staged secrets in parallel. The commit hook runs this group after `pnpm lint:staged` applies fixes. |
 | `pnpm verify` | `//#verify:tasks` | Run static checks, the vulnerability audit and the staged secret scan, then `typecheck:affected` and cached per-package tests (`pnpm test`). |
-| `pnpm verify:full` | `//#verify:full:tasks` then `//#audit:quality:tasks` | Run the same initial checks, all typechecks and tests, production and Storybook builds, then maintenance audits. Each stage requires the previous one to pass. |
+| `pnpm verify:full` | `//#verify:full:tasks` then `//#check:quality:tasks` | Run the same initial checks, all typechecks and tests, production and Storybook builds, then maintenance audits. Each stage requires the previous one to pass. |
 | `pnpm check:health` | `//#health:tasks` | Run maintenance checks and write `reports/health/latest.md` and `latest.json`. Findings are advisory. Incomplete results fail the command. |
-| `pnpm quality:audit` | `//#audit:quality:tasks` | Run the full audit including package lint. The `pnpm audit:quality` alias still works. |
+| `pnpm check:quality` | `//#check:quality:tasks` | Run the full audit including package lint. The `pnpm check:quality` alias still works. |
 | `pnpm check:health --pr` | `//#health:pr:tasks` | Report the health checks outside the quality audit and CI. |
-| `pnpm quality:audit --pr` | `//#quality:pr:tasks` | Report duplication and dependency checks once. CI handles package lint. |
+| `pnpm check:quality --pr` | `//#quality:pr:tasks` | Report duplication and dependency checks once. CI handles package lint. |
 
 Append `--list` to any of these commands to preview its tasks. `pnpm check:health` remains an alias. For a full local static and type check, run `pnpm check:project`.
 

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { getThemePalette, portfolioAccents } from "@internal/types";
+import { portfolioColor } from "../support/portfolio-color";
 
 const demoAccents = ["cyan", "yellow", "emerald", "magenta", "red", "indigo"] as const;
 
@@ -185,36 +185,44 @@ test("portfolio preview stays straight and matches the active theme and accent",
   await expect(palettePicker.getByRole("radio", { name: "Emerald" })).toBeChecked();
   await page.keyboard.press("Escape");
   const preview = page.locator("#preview .home-preview-browser");
-  const rgb = (value: string) => `rgb(${value.replaceAll(" ", ", ")})`;
   await expect(page.locator(".home-preview-wrap")).toHaveCSS("transform", "none");
   for (const mode of ["dark", "light", "dark"] as const) {
     if (mode !== (await page.locator("html").getAttribute("data-mode"))) {
       await page.getByRole("button", { name: "Appearance controls" }).hover();
       await page.getByRole("button", { name: `Switch to ${mode} theme` }).click();
     }
-    const palette = getThemePalette("studio", mode);
-    await expect(preview).toHaveCSS("background-color", rgb(palette.surface));
-    await expect(preview).toHaveCSS("color", rgb(palette.text));
+    const color = (role: string) =>
+      portfolioColor(page, "data-portfolio-theme", "studio", `--portfolio-${role}-${mode}`);
+    const palette = {
+      soft: await color("soft"),
+      surface: await color("surface"),
+      text: await color("text"),
+    };
+    await expect(preview).toHaveCSS("background-color", palette.surface);
+    await expect(preview).toHaveCSS("color", palette.text);
     await expect(preview.locator(".home-preview-chrome")).toHaveCSS(
       "background-color",
-      rgb(palette.soft),
+      palette.soft,
     );
     const cvTab = page.getByRole("tab", { exact: true, name: "CV" });
-    await expect(cvTab).toHaveCSS("color", rgb(palette.text));
+    await expect(cvTab).toHaveCSS("color", palette.text);
     await expect(cvTab).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     const previewCv = page.getByRole("button", { name: "Preview your CV" });
     for (const accent of demoAccents) {
       await page.locator("#themes").getByRole("radio", { name: accent }).click();
-      await expect(page.locator(".home-sample-intro h2 span")).toHaveCSS(
-        "color",
-        rgb(portfolioAccents[accent][mode]),
+      const accentColor = await portfolioColor(
+        page,
+        "data-preview-accent",
+        accent,
+        `--portfolio-accent-${mode}`,
       );
-      await expect(previewCv).toHaveCSS("background-color", rgb(portfolioAccents[accent][mode]));
-      await expect(previewCv).toHaveCSS("color", rgb(palette.surface));
+      await expect(page.locator(".home-sample-intro h2 span")).toHaveCSS("color", accentColor);
+      await expect(previewCv).toHaveCSS("background-color", accentColor);
+      await expect(previewCv).toHaveCSS("color", palette.surface);
     }
     await cvTab.click();
-    await expect(cvTab).toHaveCSS("background-color", rgb(palette.soft));
-    await expect(cvTab).toHaveCSS("color", rgb(palette.text));
+    await expect(cvTab).toHaveCSS("background-color", palette.soft);
+    await expect(cvTab).toHaveCSS("color", palette.text);
     await cvTab.press("Home");
   }
 });

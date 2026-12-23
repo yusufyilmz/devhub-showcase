@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { PreviewFrame } from "../preview-frame";
 import { CatalogPicker, type CatalogPickerProps } from "./CatalogPicker";
@@ -127,6 +128,25 @@ export const TreeStates: Story = {
         ["Dragging", <EditorTreeItem dragging key="dragging" title="Services" />],
         ["Focused", <EditorTreeItem key="focused" onSelect={() => {}} title="Gallery" />],
       ]}
+    />
+  ),
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        Compact,
+        CompactEmpty,
+        Desktop,
+        DesktopEmpty,
+        default: meta,
+        Mobile,
+        MobileEmpty,
+        TreeStates,
+        Wide,
+        WideEmpty,
+      }}
     />
   ),
 };

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import type { AgentAvatarActivity } from "../agent-avatar";
 import { AgentNotice } from "../agent-notice";
@@ -296,4 +297,26 @@ export const CompactDock: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Zoom out" }));
     await expect(launcher).toHaveStyle({ width: "60px" });
   },
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        AccessAndEditing,
+        CompactDock,
+        Composer,
+        Default,
+        default: meta,
+        FeatureTip,
+        Floating,
+        Neutral,
+        PortfolioLink,
+        Scenarios,
+        SixReactions,
+        Themes,
+      }}
+      wide
+    />
+  ),
 };

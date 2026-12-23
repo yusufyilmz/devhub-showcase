@@ -240,5 +240,3 @@ export const TrelloList: FC<TrelloListProps> = ({
     </ListContainer>
   );
 };
-
-export default TrelloList;

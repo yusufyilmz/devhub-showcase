@@ -12,7 +12,7 @@ import {
   EditorField,
   editorPanelStyles,
   LinesField,
-} from "@mystudio/ui/portfolio/controls";
+} from "@mystudio/ui/portfolio-controls";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
 
 import { OptionsEditor } from "./OptionsEditor";

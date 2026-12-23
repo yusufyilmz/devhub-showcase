@@ -1,12 +1,8 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useState } from "react";
+import { type ReactNode, useState } from "react";
 
-import {
-  getPortfolioThemeVariables,
-  getPreviewAccent,
-  type PortfolioProfile,
-} from "@internal/types";
+import type { PortfolioProfile } from "@internal/types";
 import type { AppearanceMode, AppearanceValues } from "@mystudio/ui/theme/appearance";
 import { ThemeContext } from "@mystudio/ui/theme/context";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
@@ -39,14 +35,9 @@ export function ExampleAppearance({
       <ThemeScope
         appearance={{ ...values, "portfolio-theme": theme }}
         brand={values.brand ?? appearance?.accent}
+        data-preview-accent={appearance?.accent ?? "cyan"}
         lang="en"
         mode={mode}
-        style={
-          {
-            ...getPortfolioThemeVariables(theme),
-            ...getPreviewAccent(appearance?.accent ?? "cyan"),
-          } as CSSProperties
-        }
         theme={values.theme ?? theme}
       >
         {children}

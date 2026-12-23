@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { RoleOverview } from "@mystudio/ui/portfolio";
+import { RoleOverview } from "@mystudio/ui/jobs";
 
 import { jobTrackerText, match } from "./jobs.fixtures";
 

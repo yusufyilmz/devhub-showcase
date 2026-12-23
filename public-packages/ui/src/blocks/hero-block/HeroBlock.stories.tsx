@@ -3,6 +3,7 @@ import { expect } from "storybook/test";
 
 import { Button } from "../../actions/button";
 import { Media } from "../../displays/media";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { HeroBlock } from "./HeroBlock";
 
 const visual = <Media imageUrl="/examples/atlas-interface.svg" title="Atlas interface" />;
@@ -56,4 +57,22 @@ export const Cinematic: Story = {
     await expect(canvas.getByRole("region", { name: "Design for public life" })).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Play background video" })).toBeVisible();
   },
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery
+      stories={{
+        AlignedRight,
+        Centered,
+        Cinematic,
+        CopyOnly,
+        Cover,
+        CoverWithoutImage,
+        Default,
+        default: meta,
+      }}
+      wide
+    />
+  ),
 };

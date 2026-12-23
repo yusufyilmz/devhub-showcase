@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import type { PortfolioProfile, suggestCvEvidence } from "@internal/types";
-import { JobInterviewPrep as InterviewPrepView } from "@mystudio/ui/portfolio";
+import { JobInterviewPrep as InterviewPrepView } from "@mystudio/ui/jobs";
 
 import type { InterviewPrep, RequestInterviewPrep } from "./types";
 

@@ -9,7 +9,7 @@ import { logger } from "@internal/utils/client-logger";
 import { Button } from "@mystudio/ui/button";
 import { Typography } from "@mystudio/ui/typography";
 
-import { type CommentReply, commentsStore, useCommentStore } from "../../stores/commentStore";
+import { type CommentReply, commentsStore } from "../../stores/commentStore";
 import type { TrelloCard } from "../../types";
 import { Flex, Stack, TextArea } from "../ui";
 
@@ -45,7 +45,7 @@ const AddTrelloCommentReply: FC<AddTrelloCommentReplyProps> = ({
 }) => {
   const [commentReplyText, setCommentReplyText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const comments = useCommentStore((state) => state.comments);
+  const comments = commentsStore((state) => state.comments);
   const handleSubmit = async () => {
     if (!commentReplyText.trim()) return;
 

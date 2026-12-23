@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { BasketCollection } from "./BasketCollection";
 import { basketLabels as labels } from "./preview.examples";
 
@@ -45,4 +46,10 @@ export const Empty: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
   },
+};
+
+export const AllVariants: Story = {
+  render: () => (
+    <StoryGallery stories={{ default: meta, Empty, HostCheckout, Pending, PublishedSample }} />
+  ),
 };

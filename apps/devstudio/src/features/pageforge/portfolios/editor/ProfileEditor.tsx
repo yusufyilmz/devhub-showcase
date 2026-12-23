@@ -62,10 +62,12 @@ import {
 } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 import { Card } from "@mystudio/ui/card";
+import { ProfileFields } from "@mystudio/ui/cv-fields";
+import { DraftRecovery } from "@mystudio/ui/draft-recovery";
+import { EditorWorkspace } from "@mystudio/ui/editor-workspace";
 import { Input } from "@mystudio/ui/input";
 import { Label as LibraryLabel } from "@mystudio/ui/label";
-import { DraftRecovery, EditorWorkspace } from "@mystudio/ui/portfolio";
-import { EditorGuidance, ProfileFields } from "@mystudio/ui/portfolio/controls";
+import { EditorGuidance } from "@mystudio/ui/portfolio-controls";
 import { StudioPageHeading } from "@mystudio/ui/studio";
 
 import type { SetupPosition } from "./PortfolioSetup";

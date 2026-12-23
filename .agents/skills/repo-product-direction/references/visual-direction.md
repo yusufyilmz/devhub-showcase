@@ -24,9 +24,9 @@ Published sample sites (restaurant, blog, shop, services) have their own persona
 See [theming](theming.md) for scopes, tokens and appearance controls.
 
 - Platform surfaces use semantic tokens (`--background`, `--card`, `--foreground`, `--muted-foreground`, `--border`, `--primary`) and follow light/dark/system, palette, density and radius settings.
-- Sample site and theme previews use `getPortfolioThemeVariables(theme)` and `getPreviewAccent(accent)` inside `.home-preview-browser[data-portfolio-theme]`, so they follow the page's light/dark mode too.
+- Sample site and theme previews set `data-portfolio-theme` and `data-preview-accent` on the previewed element, so they follow the page's light/dark mode too.
 - Published sites follow the site's own published theme, independent of the Studio theme.
-- Raw palette values live only in the token layer (`public-packages/ui/src/styles/tokens`, `packages/types/src/portfolio/themes.ts`). Fictional media files (SVG/photos) may contain their own colors.
+- Raw palette values live only in the token layer (`public-packages/ui/src/styles/tokens`). Fictional media files (SVG/photos) may contain their own colors.
 
 ## Anti-patterns (seen in review, do not repeat)
 

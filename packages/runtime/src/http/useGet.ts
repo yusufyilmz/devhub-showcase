@@ -21,5 +21,3 @@ export const useGet = <ResponseType = unknown, RequestParams = object>({
     url,
   });
 };
-
-export default useGet;

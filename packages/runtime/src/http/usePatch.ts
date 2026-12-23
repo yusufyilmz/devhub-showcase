@@ -24,5 +24,3 @@ export const usePatch = <ResponseType = unknown, RequestParams = object>({
     url,
   });
 };
-
-export default usePatch;

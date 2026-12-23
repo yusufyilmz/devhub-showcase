@@ -41,7 +41,7 @@ pnpm verify
 
 pnpm verify:full
   [9 static checks ∥ check:security ∥ check:secrets]
-  → typecheck → test → build:verify → audit:quality
+  → typecheck → test → build:verify → check:quality
 ```
 
 Keep these eleven scripts in **one** parallel group. The table rows describe purpose, with no waits between rows.
@@ -71,7 +71,7 @@ Turbo continues through findings and schedules a shared source scan for unused C
 | Git push | Changed Biome checks → relevant Markdown lint → affected links → root TypeScript → `turbo run typecheck test --affected` together. Keep the full fallback for an unknown base. |
 | PR creation | `pr:prepare --require-clean` → `verify:full` → push → draft PR. Keep Git hooks active. |
 | CI | Retain separate quality, test, build and Storybook jobs. Keep `check:ci`, draft handling, PR quality, history scanning and deployment rules intact. |
-| Strict maintenance | `pnpm verify:full` runs `audit:quality` after both builds pass. Its five parallel checks are package lint, duplicates, both depchecks and unused dependencies. Keep this blocking option separate from advisory health. |
+| Strict maintenance | `pnpm verify:full` runs `check:quality` after both builds pass. Its five parallel checks are package lint, duplicates, both depchecks and unused dependencies. Keep this blocking option separate from advisory health. |
 
 The commit-and-push helpers also run `verify:affected` before committing. Measure that path separately from a normal commit. Do not bypass hooks or remove safety checks to improve timing.
 

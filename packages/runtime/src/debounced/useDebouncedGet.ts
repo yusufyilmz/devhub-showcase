@@ -16,5 +16,3 @@ export const useDebouncedGet = <ResponseType = unknown, RequestParams = object>(
     ...props,
   });
 };
-
-export default useDebouncedGet;

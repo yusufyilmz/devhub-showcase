@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { Button } from "../../actions/button";
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { LayoutPicker, type LayoutPickerProps } from "./LayoutPicker";
 
 /** A tiny browser window with the layout drawn inside, like the Figma thumbnails. */
@@ -179,4 +180,8 @@ export const ConfirmMove: Story = {
       />
     );
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Choose, Compact, default: meta }} />,
 };

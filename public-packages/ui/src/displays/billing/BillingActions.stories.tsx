@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { BillingActions } from "./BillingActions";
 
 const meta = {
@@ -40,4 +41,8 @@ export const Unavailable: Story = {
     await expect(canvas.getByRole("alert")).toBeVisible();
     await expect(canvas.getByRole("button")).toBeDisabled();
   },
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Busy, Default, default: meta, Unavailable }} wide />,
 };

@@ -14,6 +14,6 @@ export function defineReactConfig(options: ConfigOptions = {}) {
     oxc,
     plugins: [sourceFilesPlugin],
     resolve: { alias: workspaceAliases, tsconfigPaths: true },
-    test: { ...sharedTestOptions(options, "vmForks"), environment: "jsdom" },
+    test: { ...sharedTestOptions(options, "vmThreads"), environment: "jsdom" },
   });
 }

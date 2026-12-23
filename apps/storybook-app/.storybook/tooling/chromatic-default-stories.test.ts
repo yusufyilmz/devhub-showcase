@@ -25,4 +25,13 @@ describe("skipExtraSnapshots", () => {
 
     expect(stories.Wide.parameters).toEqual({ chromatic: { disableSnapshot: true }, layout: "x" });
   });
+
+  it("keeps every variants story instead of Default", () => {
+    const code = skipExtraSnapshots(
+      "export const Default = {};\nexport const AllVariants = {};\nexport const WordmarkAllVariants = {};\n",
+    );
+
+    expect(code).toContain("Default.parameters");
+    expect(code).not.toContain("AllVariants.parameters");
+  });
 });

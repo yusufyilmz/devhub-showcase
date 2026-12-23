@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
+import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { SectionCarousel } from "./SectionCarousel";
 import { research } from "./SectionViews.examples";
 
@@ -33,4 +34,8 @@ export const NextItem: Story = {
       <SectionCarousel {...args} />
     </div>
   ),
+};
+
+export const AllVariants: Story = {
+  render: () => <StoryGallery stories={{ Default, default: meta, Empty, NextItem }} wide />,
 };

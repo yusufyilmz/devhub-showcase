@@ -212,7 +212,7 @@ describe("GitHub workflows", () => {
     expect(jobs.checks["continue-on-error"]).toBe(true);
     for (const [id, run] of [
       ["health", 'pnpm check:health --pr --github-output "$GITHUB_OUTPUT"'],
-      ["audit", 'pnpm quality:audit --pr --github-output "$GITHUB_OUTPUT"'],
+      ["audit", 'pnpm check:quality --pr --github-output "$GITHUB_OUTPUT"'],
     ] as const) {
       expect(jobs.checks.steps).toContainEqual(
         expect.objectContaining({ "continue-on-error": true, id, run }),

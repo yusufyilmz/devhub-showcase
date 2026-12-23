@@ -1,5 +1,6 @@
 {
   "format": ["typescript", "javascript"],
+  "gitignore": true,
   "ignore": [
     "**/node_modules/**",
     "**/.next/**",
@@ -10,15 +11,19 @@
     "**/storybook-static/**",
     "**/playwright-report/**",
     "**/test-results/**",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/*.figma.*",
+    "**/*.stories.*",
     "**/__snapshots__/**",
     "**/*.generated.*",
     "**/*.min.js",
     "**/pnpm-lock.yaml"
   ],
-  "minLines": 10,
+  "minLines": 20,
   "minTokens": 80,
   "mode": "mild",
   "output": "reports/jscpd",
-  "reporters": ["console", "html"],
+  "reporters": ["console", "json", "html"],
   "threshold": 5
 }

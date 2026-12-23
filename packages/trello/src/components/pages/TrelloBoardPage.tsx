@@ -159,5 +159,3 @@ export const TrelloBoardPage: FC<TrelloBoardPageSSRProps> = ({ initialData }) =>
     </TrelloErrorBoundary>
   );
 };
-
-export default TrelloBoardPage;

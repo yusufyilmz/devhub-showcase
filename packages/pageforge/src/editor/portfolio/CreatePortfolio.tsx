@@ -8,7 +8,7 @@ import {
   type PortfolioType,
   portfolioTypes,
 } from "@internal/types";
-import { CreatePortfolioForm } from "@mystudio/ui/portfolio/controls";
+import { CreatePortfolioForm } from "@mystudio/ui/portfolio-controls";
 
 function errorMessage(reason: unknown) {
   return reason instanceof Error ? reason.message : "Could not process the portfolio.";

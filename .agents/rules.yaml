@@ -43,7 +43,8 @@ skillRoutes:
   Implement or debug Studio features and shared packages: [ repo-development ]
   Build UI and document its states: [ repo-ui, repo-storybook ]
   Change site sections or PageForge blocks: [ repo-sections ]
-  Plan, design, review or organize Figma work and compare releases with code: [ design-director ]
+  Plan, design, review or organize work in Figma: [ design-review ]
+  Build from Figma, compare code with a design or use Code Connect: [ design-implementation ]
   Review an interface in the browser: [ repo-ui ]
   Write a manual testing checklist: [ manual-feature-guide ]
   Select checks and prepare a pull request: [ repo-workflow, repo-pr ]
@@ -123,4 +124,4 @@ pullRequests: |-
   Before a PR run `pnpm verify:full`. Report actual results, skipped checks and blockers. See [Verify](.github/workflows/ci.yml), [PR health and quality](.github/workflows/pr-health.yml) and [browser CI](.github/workflows/e2e.yml).
 
 reading: |-
-  Use the [workflow index](docs/README.md#current-studio-workflows) to locate a manual checklist and the [design system](DESIGN.md) for visual decisions. For package moves, read [placement rules](docs/conventions.md#where-code-goes) and [boundaries](docs/architecture.md#enforced-workspace-boundaries). When testing Design Director, use its [evaluation scenarios](.agents/skills/design-director/references/evaluation.md).
+  Use the [workflow index](docs/README.md#current-studio-workflows) to locate a manual checklist and the [design system](DESIGN.md) for visual decisions. For package moves, read [placement rules](docs/conventions.md#where-code-goes) and [boundaries](docs/architecture.md#enforced-workspace-boundaries). When testing the design skills, use the evaluation cases for [design review](.agents/skills/design-review/references/evaluation.md) and [design implementation](.agents/skills/design-implementation/references/evaluation.md).

@@ -29,7 +29,7 @@ jobs:
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 12.26.0
+          version: 12.30.1
           cache: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -49,11 +49,6 @@ jobs:
         continue-on-error: true
         run: pnpm check:unused:code
 
-      - name: Unused namespaces
-        id: unused_namespaces
-        continue-on-error: true
-        run: pnpm check:unused:namespaces
-
       - name: Duplicate code
         id: duplicates
         continue-on-error: true
@@ -67,7 +62,7 @@ jobs:
       - name: Depcheck workspaces
         id: depcheck_workspaces
         continue-on-error: true
-        run: pnpm check:depcheck:workspaces
+        run: pnpm check:workspaces:depcheck
 
       - name: UI catalog
         id: ui_catalog
@@ -94,7 +89,6 @@ jobs:
         env:
           UNUSED_DEPS: ${{ steps.unused_deps.outcome }}
           UNUSED_CODE: ${{ steps.unused_code.outcome }}
-          UNUSED_NAMESPACES: ${{ steps.unused_namespaces.outcome }}
           DUPLICATES: ${{ steps.duplicates.outcome }}
           DEPCHECK: ${{ steps.depcheck.outcome }}
           DEPCHECK_WORKSPACES: ${{ steps.depcheck_workspaces.outcome }}
@@ -107,7 +101,7 @@ jobs:
             echo 'summary<<END_SUMMARY'
             echo '| Check | Result |'
             echo '| --- | --- |'
-            for name in UNUSED_DEPS UNUSED_CODE UNUSED_NAMESPACES DUPLICATES DEPCHECK DEPCHECK_WORKSPACES UI_CATALOG SECURITY_PROD COVERAGE; do
+            for name in UNUSED_DEPS UNUSED_CODE DUPLICATES DEPCHECK DEPCHECK_WORKSPACES UI_CATALOG SECURITY_PROD COVERAGE; do
               if [ "${!name}" = success ]; then
                 echo "| $name | ✅ passed |"
               else
@@ -134,7 +128,7 @@ jobs:
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 12.26.0
+          version: 12.30.1
           cache: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
