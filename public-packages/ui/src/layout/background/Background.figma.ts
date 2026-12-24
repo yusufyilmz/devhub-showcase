@@ -50,11 +50,13 @@ const effect = layer("Effect")?.getEnum("effect", {
   "folded-light": "folded-light",
   grain: "grain",
   grid: "grid",
+  "home-orbit": "home-orbit",
   "login-orbit": "login-orbit",
   mesh: "mesh",
   "milky-way": "milky-way",
   orbs: "orbs",
   platform: "platform",
+  "portfolio-halo": "portfolio-halo",
   spotlight: "spotlight",
   waves: "waves",
 });

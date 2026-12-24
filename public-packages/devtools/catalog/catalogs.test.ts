@@ -228,6 +228,48 @@ describe("workspace catalog generation", () => {
     expect(() => generateCatalogs({ root })).toThrow("Unknown catalog marker");
     expect(fs.existsSync(path.join(root, "packages/example/CATALOG.md"))).toBe(false);
   });
+  it("rejects a guide that names a missing export or source file", () => {
+    write(
+      "packages/example/catalog.guide.md",
+      [
+        "| `@shared/example` | `src/index.ts` |",
+        "| `@shared/example/gone` | `src/gone.ts` |",
+        "| `@shared/examples/other` | `src/` |",
+      ].join("\n"),
+    );
+    for (const check of [false, true])
+      expect(() => generateCatalogs({ check, root })).toThrow(
+        "packages/example/catalog.guide.md names missing exports or files: @shared/example/gone, src/gone.ts",
+      );
+    expect(fs.existsSync(path.join(root, "packages/example/CATALOG.md"))).toBe(false);
+  });
+  it("accepts wildcard exports, patterns and fenced templates in a guide", () => {
+    write(
+      "packages/example/package.json",
+      manifest("@shared/example", {
+        exports: { ".": "./src/index.ts", "./assets/*": "./assets/*.json" },
+      }),
+    );
+    write(
+      "packages/example/catalog.guide.md",
+      [
+        "`@shared/example/assets/logo` `@shared/example/assets/*` `src/*.ts` `src/<name>.ts`",
+        "",
+        "```markdown",
+        "| `@shared/example/name` | `src/name.ts` |",
+        "```",
+      ].join("\n"),
+    );
+    expect(generateCatalogs({ root }).changed).toEqual(["packages/example"]);
+  });
+  it("rejects a private export named as a public import", () => {
+    write(
+      "packages/example/package.json",
+      manifest("@shared/example", { exports: { ".": "./src/index.ts", "./internal": null } }),
+    );
+    write("packages/example/catalog.guide.md", "`@shared/example/internal`");
+    expect(() => generateCatalogs({ root })).toThrow("@shared/example/internal");
+  });
   it("delegates custom markers to the project renderer", () => {
     write("packages/example/catalog.guide.md", "<!-- registry:section-count -->");
     expect(() => generateCatalogs({ root })).toThrow("No registry renderer");

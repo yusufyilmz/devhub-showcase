@@ -102,3 +102,7 @@ wip
 
 .claude/workflows
 project-tree.txt
+
+# Built from UI-CATALOG.md while packing @mystudio/ui
+public-packages/ui/CATALOG.md
+pr_affected.test.ts.log

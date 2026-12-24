@@ -4,10 +4,12 @@ import { fileURLToPath } from "node:url";
 
 import { parse } from "yaml";
 
+import { renderCommandCatalog } from "../cli/catalog.ts";
 import { renderHbs } from "../shared/render-hbs.ts";
 import { workspacePatterns as projectPatterns, repoRoot } from "../shared/repository.ts";
 import { catalogQuery, catalogTitle, migrateCatalog, packageGuidance } from "./guidance.ts";
 import { catalogOutputs, rebaseLinks } from "./outputs.ts";
+import { missingReferences } from "./references.ts";
 import { code } from "./table.ts";
 
 export type RegistryRenderer = (template: string, registry: unknown, owner: string) => string;
@@ -227,6 +229,8 @@ function renderTemplate(
   output?: string,
 ): string {
   let rendered = source.replace(/<!-- catalog:([\w-]+) -->/g, (_marker, name: string) => {
+    if (name === "commands" && pkg.manifest.name === "@mystudio/devtools")
+      return renderCommandCatalog();
     if (name !== "package") throw new Error(`Unknown catalog marker ${name} in ${pkg.relative}`);
     return code(pkg.manifest.name);
   });
@@ -290,6 +294,11 @@ export function generateCatalogs(options: CatalogOptions = {}): CatalogResult {
     validateManifest(pkg.manifest, catalogs);
     const output = outputs.get(pkg.manifest.name);
     const template = catalogSource(root, pkg, cliReadme, output);
+    const missing = missingReferences(template.source, pkg);
+    if (missing.length)
+      throw new Error(
+        `${pkg.relative}/catalog.guide.md names missing exports or files: ${missing.join(", ")}`,
+      );
     return {
       ...template,
       pkg,

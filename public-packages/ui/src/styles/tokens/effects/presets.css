@@ -37,6 +37,7 @@
 }
 
 [data-background-effect="aurora"],
+[data-background-effect="home-orbit"],
 [data-background-effect="portfolio-halo"] {
   --background-effect-tint: 20%;
   --background-effect-tint-soft: 10%;

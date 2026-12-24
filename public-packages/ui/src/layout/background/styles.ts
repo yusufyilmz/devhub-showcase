@@ -18,7 +18,7 @@ import type {
   LayerTuning,
 } from "./types";
 
-/** Every value below comes from the approved Figma Background variants. Home Orbit stays with HeroBlock, whose rings sit beside the copy. */
+/** Every value below comes from the approved Figma Background variants. */
 export const backgroundSurfaces = [
   "default",
   "primary",
@@ -73,6 +73,7 @@ export const backgroundEffects = [
   "eclipse",
   "folded-light",
   "portfolio-halo",
+  "home-orbit",
 ] as const;
 
 export const backgroundImages = [

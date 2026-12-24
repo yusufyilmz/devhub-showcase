@@ -89,6 +89,16 @@ describe("Background", () => {
     }
   });
 
+  it("draws the orbit rings and their four dots inside the home-orbit effect", () => {
+    const { container } = render(<Background effect="home-orbit">Content</Background>);
+    const orbit = layer(container, "effect")?.querySelector(".hero-orbit");
+
+    expect(orbit?.querySelectorAll(".hero-orbit-ring")).toHaveLength(3);
+    expect(orbit?.querySelectorAll(".hero-orbit-ring-outer > span")).toHaveLength(4);
+    expect(orbit?.getAttribute("aria-hidden")).toBe("true");
+    expect(backgroundEffects).toContain("home-orbit");
+  });
+
   it("adds the animation class only to its own artwork layer", () => {
     const { container } = render(<Background animation="pulse">Content</Background>);
     expect(container.firstElementChild?.hasAttribute("data-animation")).toBe(false);

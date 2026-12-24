@@ -24,7 +24,7 @@ file=$(printf '%s' "$input" | jq -r '.tool_input.file_path // empty')
 partial=$(printf '%s' "$input" | jq -r '.tool_input | has("offset") or has("limit")')
 
 case "$(basename "$file")" in
-  CATALOG.md|DESIGN.md) ;;
+  CATALOG.md|UI-CATALOG.md|DESIGN.md) ;;
   *) exit 0 ;;
 esac
 

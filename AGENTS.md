@@ -126,6 +126,7 @@ When the Superpowers skills are installed, use `brainstorming` for open design c
 | When you need to… | Skill |
 | --- | --- |
 | Find a symbol, guide or design rule | [repository-lookup](.agents/skills/repository-lookup/SKILL.md) |
+| Keep a long task or session cheap | [save-tokens](.agents/skills/save-tokens/SKILL.md) |
 | Decide where a change belongs | [repo-architecture](.agents/skills/repo-architecture/SKILL.md) |
 | Set up the workspace or fix CI | [repo-workflow](.agents/skills/repo-workflow/SKILL.md) |
 | Scope a product change and check business rules | [repo-product-direction](.agents/skills/repo-product-direction/SKILL.md) → [repo-business](.agents/skills/repo-business/SKILL.md) |

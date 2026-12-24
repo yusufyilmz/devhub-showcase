@@ -27,6 +27,7 @@ function fixture() {
   git("config", "core.hooksPath", "/dev/null");
   f.write("package.json", "{}");
   f.write(".gitignore", "bin/\ncalls\n");
+  f.write("repo-cli.json", JSON.stringify({ catalogOutputs: { "@mystudio/ui": "UI-CATALOG.md" } }));
   f.write("src/old.ts", "");
   f.write("docs/guide.md", "[Target](target.md)");
   f.write("docs/target.md", "# Target");

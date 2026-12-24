@@ -44,6 +44,7 @@ describe("symbol usage", () => {
     write("apps/web/package.json", JSON.stringify({ name: "web" }));
     write("apps/web/src/page.tsx", "import { Badge } from '@mystudio/ui/badge';\nBadge();\n");
     write("apps/web/src/other.tsx", "import { Badge } from './local-badge';\nBadge();\n");
+    write("repo-cli.json", JSON.stringify({ catalogOutputs: { "@mystudio/ui": "UI-CATALOG.md" } }));
     write("UI-CATALOG.md", "# UI\n\n| Badge | Label | @mystudio/ui/badge |\n");
     write("docs/guide.md", "# Guide\n\nUse `Badge` for status.\n");
     write(".agents/skills/ui/SKILL.md", "---\nname: ui\ndescription: ui\n---\nPrefer `Badge`.\n");

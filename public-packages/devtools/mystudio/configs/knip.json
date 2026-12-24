@@ -74,9 +74,7 @@
         "checks/check-*.ts",
         "*/cli.ts",
         "mystudio/setup/cli.ts",
-        "mystudio/ci/changes.ts",
-        "mystudio/catalog/ui-registry.ts",
-        "mystudio/generators/cv.ts"
+        "mystudio/catalog/ui-registry.ts"
       ],
       "includeEntryExports": false
     },

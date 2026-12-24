@@ -33,6 +33,15 @@ describe("devtools executable", () => {
     }
   });
 
+  it("includes every registered command in the generated catalog", async () => {
+    const { renderCommandCatalog } = await import("./cli/catalog.ts");
+    const { program } = await import("./cli.ts");
+    const catalog = renderCommandCatalog();
+    for (const command of program.commands) {
+      expect(catalog).toContain(`| \`devtools ${command.name()}\` |`);
+    }
+  });
+
   it.each([
     "agents",
     "catalogs",

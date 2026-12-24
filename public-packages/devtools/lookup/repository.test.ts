@@ -52,7 +52,7 @@ describe("native repository lookup and CLI", () => {
       "export * from './button.js';\nexport { Button as Action } from './button.js';\nexport { default as locale } from './en.json';\n",
     );
     write(
-      "UI-CATALOG.md",
+      "public-packages/ui/CATALOG.md",
       "# UI catalog\n\n## Controls\n\n| Component | Use | Import |\n| --- | --- | --- |\n| Button | Submit a form | @mystudio/ui/button |\n| Card | Group content | @mystudio/ui/card |\n",
     );
     write(

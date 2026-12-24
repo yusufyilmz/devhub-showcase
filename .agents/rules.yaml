@@ -36,6 +36,7 @@ process: |-
 
 skillRoutes:
   Find a symbol, guide or design rule: [ repository-lookup ]
+  Keep a long task or session cheap: [ save-tokens ]
   Decide where a change belongs: [ repo-architecture ]
   Set up the workspace or fix CI: [ repo-workflow ]
   Scope a product change and check business rules: [ repo-product-direction, repo-business ]

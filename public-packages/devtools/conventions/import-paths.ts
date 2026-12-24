@@ -1,10 +1,10 @@
-import { relative, resolve } from "node:path";
+import { isAbsolute, relative, resolve } from "node:path";
 
 import { ResolverFactory } from "oxc-resolver";
 
 import type { Violation } from "./check.ts";
 
-export function createImportChecker(root: string) {
+export function createImportChecker(root: string, packageAlias?: string) {
   const resolver = new ResolverFactory({
     conditionNames: ["types", "import", "default"],
     extensionAlias: {
@@ -34,13 +34,22 @@ export function createImportChecker(root: string) {
       ];
     if (!specifier.startsWith("../../../")) return [];
 
-    // Only suggest aliases within the same application's source tree.
-    const app = file.replaceAll("\\", "/").match(/^apps\/[^/]+\/src\//)?.[0];
-    if (!app) return [];
-    const suffix = relative(resolve(root, app), target).replaceAll("\\", "/");
-    if (suffix === ".." || suffix.startsWith("../")) return [];
-    const replacement = `@/${suffix.replace(/\.[cm]?[jt]sx?$/, "")}`;
-    if (replacement.length >= specifier.length || lookup(replacement) !== target) return [];
+    // Keep aliases inside the importing workspace. Package aliases are opt-in
+    // because published JavaScript and declarations must resolve them too.
+    const sourceRoot = file
+      .replaceAll("\\", "/")
+      .match(/^(apps|packages|public-packages)\/[^/]+\/src\//);
+    if (!sourceRoot) return [];
+    const prefix = sourceRoot[1] === "apps" ? "@/" : packageAlias;
+    if (!prefix) return [];
+    const suffix = relative(resolve(root, sourceRoot[0]), target).replaceAll("\\", "/");
+    if (isAbsolute(suffix) || suffix === ".." || suffix.startsWith("../")) return [];
+    const stem = suffix.replace(/\.[cm]?[jt]sx?$/, "");
+    const candidates = [stem.replace(/\/index$/, ""), stem]
+      .map((name) => `${prefix}${name}`)
+      .filter((name) => name.length < specifier.length && lookup(name) === target);
+    const replacement = candidates[0];
+    if (!replacement) return [];
     return [
       {
         file,

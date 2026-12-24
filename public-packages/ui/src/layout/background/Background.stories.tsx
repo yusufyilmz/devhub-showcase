@@ -323,6 +323,22 @@ export const MilkyWayLight: Story = {
   globals: light,
 };
 
+export const HomeOrbit: Story = {
+  args: {
+    className: "aspect-2/1 w-full max-w-[45rem] max-md:aspect-[375/680]",
+    effect: "home-orbit",
+  },
+  globals: dark,
+  play: async ({ canvasElement }) => {
+    const effect = canvasElement.querySelector('[data-background-effect="home-orbit"]');
+    if (!effect) throw new Error("Missing home orbit");
+    await expect(getComputedStyle(effect, "::before").backgroundImage).toContain("radial-gradient");
+    await expect(effect.querySelectorAll(".hero-orbit-ring")).toHaveLength(3);
+  },
+};
+
+export const HomeOrbitLight: Story = { ...HomeOrbit, globals: light };
+
 export const Gradients: Story = { render: () => galleries.gradients };
 
 export const CustomGradient: Story = { render: () => galleries.customGradients };

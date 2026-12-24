@@ -2,4 +2,4 @@
 "@mystudio/ui": minor
 ---
 
-Add the `eclipse`, `folded-light` and `portfolio-halo` effects to `Background`, `Card` and page backgrounds.
+Add the `eclipse`, `folded-light`, `portfolio-halo` and `home-orbit` effects to `Background`, `Card` and page backgrounds.

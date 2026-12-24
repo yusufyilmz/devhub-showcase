@@ -88,6 +88,10 @@ new Command("check-conventions")
   .option("--root <directory>", "Project root", repoRoot)
   .option("--path <path>", "Repository-relative scope", ".")
   .option("--rule <rule>", "Filter by rule name (import-paths includes both relative import rules)")
+  .option(
+    "--package-alias <prefix>",
+    "Opt in to package-local aliases, e.g. @ui/ (requires build support)",
+  )
   .option("--changed", "Only staged, unstaged and untracked changes")
   .option("--json", "Emit JSON diagnostics")
   .option("--error, --errors", "Show and fix errors only")
@@ -102,6 +106,7 @@ new Command("check-conventions")
       path: string;
       rule?: string;
       changed?: boolean;
+      packageAlias?: string;
       json?: boolean;
       strict?: boolean;
       errors?: boolean;
@@ -112,6 +117,8 @@ new Command("check-conventions")
     }) => {
       if ([options.errors, options.warnings, options.info].filter(Boolean).length > 1)
         throw new Error("Choose one severity filter, or omit filters to include all diagnostics.");
+      if (options.packageAlias && !/^[@#][a-zA-Z0-9_-]+\/$/.test(options.packageAlias))
+        throw new Error("Package alias must be a prefix such as @ui/ or #ui/.");
       const root = resolve(options.root);
       const sourceFolders = readSettings(root).sourceFolders ?? {};
       const log = createCliLogger({ category: "conventions", stream: process.stderr });
@@ -132,7 +139,7 @@ new Command("check-conventions")
         selected = selected.filter((file) => changed.has(file));
       }
       const issues: Violation[] = [];
-      const checkPath = createImportChecker(root);
+      const checkPath = createImportChecker(root, options.packageAlias);
       const edits = new Map<Violation, { start: number; end: number; replacement: string }>();
       for (const file of selected.sort()) {
         issues.push(...checkFolder(file, sourceFolders));

@@ -289,7 +289,7 @@ For a single app, the default host is the root `package.json` and `uiSource` def
 
 - `typegen` needs local Supabase, Biome and `supabase.typesFile`. It validates and formats the result before writing the file.
 - `sync-ui-models` copies the listed TypeScript sources and rewrites configured imports. Preview with `--dry-run`. `catalogs --ui` selects `uiPackage`.
-- `catalogs --ui` updates `CATALOG.md` when `uiPackage` is in the workspace. When it comes from npm, the command writes its component list to `UI-CATALOG.md` at the project root. In an existing file, put `<!-- BEGIN:component-catalog -->` and `<!-- END:component-catalog -->` around the list first. Text outside the markers is kept. Check it with `check-catalogs --ui`.
+- `catalogs --ui` updates the package's catalog when `uiPackage` is in the workspace. When it comes from npm, the command writes its component list to `UI-CATALOG.md` at the project root. In an existing file, put `<!-- BEGIN:component-catalog -->` and `<!-- END:component-catalog -->` around the list first. Text outside the markers is kept. Check it with `check-catalogs --ui`.
 - `check-ui-effects` reads `component-baseline.json`, `figma-snapshot.json` and `allowlist.json` from the `ui-effects/` folder under `checkConfigDirectory` (default `tools/configs`). For `--figma-script --design-library`, set the first ID in `figma.pages` to the client's design library page.
 
 Set `health.externalClasses` to class prefixes that other libraries add at runtime, such as `["rdp-"]`. The unused CSS check skips them. List unused names you want to keep in `health.keptCss`, such as `[".site-header", "--clr-*"]`. A trailing `*` keeps every name with that start.
@@ -457,7 +457,9 @@ In another project without custom registry markers, run `pnpm exec devtools cata
 
 The [catalog template](catalog/templates/template.hbs) adds a package-specific lookup example and a link to `package.json`. Keep prose and component rows in `catalog.guide.md` beside the manifest. Use an H1 for the title and optional YAML frontmatter such as `query: Button` for the example. Choose an exact public export or a search term from the guide. See the [UI guide](../../public-packages/ui/catalog.guide.md).
 
-Lookup reads declared symbols from source when you search. Changing only a symbol, script or dependency version leaves the Markdown unchanged. The generator still validates workspace dependency references and export target shapes. Host code can pass a registry renderer to `runCatalogCli` for custom markers.
+To write a package's catalog outside its folder, map the package name to a Markdown file in `catalogOutputs` in `repo-cli.json`. Relative links are rewritten for the new location. MyStudio writes `@mystudio/ui` to `UI-CATALOG.md`.
+
+Lookup reads declared symbols from source when you search. Changing only a symbol, script or dependency version leaves the Markdown unchanged. The generator still validates workspace dependency references and export target shapes. It also stops when a guide names an import of its own package that `exports` does not make public, or a `src/` path that does not exist. Text in fenced code blocks and placeholders such as `src/<name>.ts` are skipped. Host code can pass a registry renderer to `runCatalogCli` for custom markers.
 
 Use `--root <path>` to select another project. Check mode exits 1 for stale catalogs and 2 for invalid configuration or arguments.
 
@@ -508,3 +510,15 @@ To use these commands in another project, set `pr` in `repo-cli.json` if its nam
 - [settings.ts](shared/settings.ts) reads optional `repo-cli.json` settings. [helpers.ts](shared/helpers.ts) formats paths and errors and sets the process exit code on failure.
 - [shared/logger/](shared/logger/) provides structured logging, console formatting and progress messages. Import the public helpers from `@mystudio/devtools/logger`.
 - [yaml/load-yaml.ts](yaml/load-yaml.ts) provides `loadYaml` for configuration and frontmatter. It accepts a filename for diagnostics and returns `undefined` for empty input.
+
+### Discover commands and package-local imports
+
+See [CATALOG.md](CATALOG.md) for the generated command inventory. Use `devtools --help` for live discovery and `devtools help <command>` for options and subcommands. Regenerate with `pnpm exec devtools catalogs --package @mystudio/devtools`.
+
+Application aliases use the application's own TypeScript configuration. For package-local aliases, configure the package's tsconfig (for example, `"paths": { "@ui/*": ["./src/*"] }`) and ensure its build rewrites aliases in both JavaScript and declarations, or otherwise supports them at runtime. Only then opt in to suggestions and fixes:
+
+```sh
+devtools check-conventions --path public-packages/ui --rule import-paths --package-alias @ui/ --fix --dry-run
+```
+
+Remove `--dry-run` to apply. The checker requires the original and proposed specifier to resolve to the same file, within the same workspace source root. Nearby relative imports remain unchanged. No barrel is required.

@@ -45,6 +45,7 @@ const surface = {
     "eclipse",
     "folded-light",
     "portfolio-halo",
+    "home-orbit",
   ]),
   lighting: z.enum(["none", "ambient", "directional", "accent", "edge"]),
   material: z.enum([

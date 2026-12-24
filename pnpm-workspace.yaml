@@ -80,6 +80,7 @@ catalog:
   "tsdown": "latest"
   "turbo": "latest"
   "typescript": "latest"
+  "oxc-resolver": "^11.25.0"
   "uuid": "14.0.3"
   "vitest": "latest"
   "zod": "4.6.7"

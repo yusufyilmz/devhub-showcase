@@ -2,7 +2,7 @@
  * Backgrounds draw on ::before and ::after behind the content, so the element needs
  * position: relative and isolation: isolate (Background does this for you):
  *   data-background-effect="aurora | mesh | orbs | grid | spotlight | waves | grain | milky-way |
- *                           platform | login-orbit | eclipse | folded-light | portfolio-halo"
+ *                           platform | login-orbit | eclipse | folded-light | portfolio-halo | home-orbit"
  *   data-background-image="topo | constellation | triangles | circuit | rings | blobs"
  */
 
@@ -25,8 +25,8 @@
   }
 }
 
-[data-background-effect="aurora"]::before,
-[data-background-effect="aurora"]::after {
+:is([data-background-effect="aurora"], [data-background-effect="home-orbit"])::before,
+:is([data-background-effect="aurora"], [data-background-effect="home-orbit"])::after {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -34,7 +34,7 @@
   content: "";
 }
 
-[data-background-effect="aurora"]::before {
+:is([data-background-effect="aurora"], [data-background-effect="home-orbit"])::before {
   --wash-accent: var(--aurora-accent, var(--primary));
   background:
     radial-gradient(
@@ -49,7 +49,7 @@
     );
 }
 
-[data-background-effect="aurora"]::after {
+:is([data-background-effect="aurora"], [data-background-effect="home-orbit"])::after {
   background-image: radial-gradient(
     circle,
     color-mix(
@@ -185,6 +185,7 @@
 @media (prefers-reduced-motion: no-preference) {
   :is(
     [data-background-effect="aurora"],
+    [data-background-effect="home-orbit"],
     [data-background-effect="mesh"],
     [data-background-effect="orbs"],
     [data-background-effect="spotlight"]
@@ -241,6 +242,11 @@
   width: 100%;
   height: 100%;
   color: var(--platform-orbit, var(--primary));
+}
+
+/* Home orbit: the aurora wash above, with the rings kept inside the surface. */
+[data-background-effect="home-orbit"] {
+  overflow: hidden;
 }
 
 /* Eclipse, folded light and portfolio halo follow the Figma artwork, drawn on a 720px canvas

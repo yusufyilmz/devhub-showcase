@@ -1,34 +1,12 @@
 import "./orbit-hero.css";
 
 import { Background } from "../../layout/background";
+import { OrbitRings } from "../../layout/background/OrbitRings";
 import { Section } from "../../sections/core/section";
 import { landingEyebrowClass } from "../../sections/core/section-heading/styles";
 import { cn } from "../../styles/cn";
 import { Eyebrow } from "../../typography/eyebrow";
 import type { HeroBlockProps } from "./types";
-
-const dotPositions = ["top-0 left-1/2", "top-1/2 left-full", "top-full left-1/2", "top-1/2 left-0"];
-
-function OrbitRings() {
-  return (
-    <div
-      aria-hidden="true"
-      className="hero-orbit pointer-events-none relative isolate mx-auto aspect-square w-[calc(100%-0.5rem)] max-w-[400px] @min-[67rem]:max-w-[510px]"
-    >
-      <div className="hero-orbit-light" />
-      <div className="hero-orbit-ring" />
-      <div className="hero-orbit-ring hero-orbit-ring-inner" />
-      <div className="hero-orbit-ring hero-orbit-ring-outer">
-        {dotPositions.map((position) => (
-          <span
-            className={`absolute size-3 -translate-1/2 rounded-full border-2 border-background bg-primary opacity-80 shadow-[0_0_14px_var(--primary)] ${position}`}
-            key={position}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /** The `hero-orbit` layout: large copy beside rings, filling the first screen. */
 export function OrbitHero({
@@ -93,7 +71,9 @@ export function OrbitHero({
             </div>
           )}
         </div>
-        {visual ?? <OrbitRings />}
+        {visual ?? (
+          <OrbitRings className="relative mx-auto w-[calc(100%-0.5rem)] max-w-[400px] @min-[67rem]:max-w-[510px]" />
+        )}
         {children}
       </Section>
     </Background>

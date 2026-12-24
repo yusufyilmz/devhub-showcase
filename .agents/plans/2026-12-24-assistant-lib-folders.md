@@ -234,9 +234,9 @@ Write each rule once in `docs/conventions.md`. Other files link to it.
 
 ## Execution checklist
 
-- [ ] **P1.1** Rename the lib test project to `@internal/lib`.
-- [ ] **P1.2** Correct the lib and utils catalogs.
-- [ ] **P1.3** Make `check:catalogs` reject imports and paths that do not exist.
+- [x] **P1.1** Rename the lib test project to `@internal/lib`.
+- [x] **P1.2** Correct the lib and utils catalogs.
+- [x] **P1.3** Make `check:catalogs` reject imports and paths that do not exist.
 - [ ] **P2.1** Move the PageForge error into the repository layer.
 - [ ] **P2.2** Move `referralFormatter` and delete `formatter.ts`.
 - [ ] **P2.3** Delete `resource-manager.ts` and remove the 12 unused exports.
@@ -252,3 +252,6 @@ Write each rule once in `docs/conventions.md`. Other files link to it.
 
 | Task | Verified evidence |
 | ---- | ----------------- |
+| P1.1 | vitest run --project @internal/lib: 35 files, 171 passed, 4 skipped. No @mystudio/lib name remains in the config. |
+| P1.2 | All 49 lib exports are listed with real source paths; utils drops i18n and types and adds 3 exports. check:catalogs, check:docs and check:links exit 0. |
+| P1.3 | New tests failed first, then catalogs.test.ts passed 30 of 30. The check rejected the old lib guide and passes on the corrected ones. devtools tsc exits 0. Changeset added. |
