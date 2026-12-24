@@ -10,6 +10,7 @@ import {
 import { sectionCapabilities } from "./capabilities";
 import { type SectionCommand, sectionCommandBatchSchema } from "./command-schema";
 import { applySectionCommands } from "./commands";
+import { blockTextNames } from "./copy-fields";
 import { serializeSection } from "./documents";
 import { checkSectionReferences, type SectionResources } from "./identity";
 import { pageTargetSchema } from "./insertion";
@@ -21,6 +22,8 @@ const target = pageTargetSchema.extend({
   sectionId: id,
   selection: z.union([
     z.enum(["section", "header.title", "header.description"]),
+    // One text of one block. Block IDs have no dots.
+    z.templateLiteral([z.uuid(), ".", z.enum(blockTextNames)]),
     pageForgeSectionFieldsSchema.keyof(),
     id,
   ]),
@@ -53,6 +56,16 @@ function matchesSelection(selection: string, command: SectionCommand) {
       Object.keys(command.fields).length === 1 &&
       command.fields.header?.[field] !== undefined &&
       Object.keys(command.fields.header).length === 1
+    );
+  }
+  const [blockId, text] = selection.split(".");
+  if (text) {
+    return (
+      command.type === "update" &&
+      command.id === blockId &&
+      // The kind and the chosen text, nothing else.
+      Object.keys(command.changes).length === 2 &&
+      text in command.changes
     );
   }
   switch (command.type) {

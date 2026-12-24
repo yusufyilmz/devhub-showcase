@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createSection } from "../../document/sections";
 import type { SectionAssistant } from "../section-builder/SectionProposalReview";
-import { SimpleAskAi } from "./SimpleAskAi";
+import { SimpleAskAi, SimpleAskAiText } from "./SimpleAskAi";
 
 const id = "10000000-0000-4000-8000-000000000021";
 function sectionWith(title: string) {
@@ -213,5 +213,101 @@ describe("SimpleAskAi", () => {
     expect(screen.getByText("Suggestions dismissed. Your draft is unchanged.")).toBeTruthy();
     expect(onApply).not.toHaveBeenCalled();
     expect(within(document.body).queryByText("Our table")).toBeNull();
+  });
+
+  it("asks about the intro: sends it, shows it under Now, applies and undoes only the intro", async () => {
+    const intro = (description: string, title = "Dining") => {
+      const section = sectionWith(title);
+      section.document.header = { description, title };
+      return section;
+    };
+    const assistant = assistantWith(
+      async () => ({ ...option("Dining"), body: "Open late" }),
+      async () => ({ section: intro("Open late") }),
+    );
+    const onApply = vi.fn();
+    const view = (section: ReturnType<typeof intro>) => (
+      <SimpleAskAi
+        assistant={assistant}
+        field="description"
+        onApply={onApply}
+        revision={4}
+        section={section}
+      />
+    );
+    const { rerender } = render(view(intro("Open daily")));
+
+    fireEvent.click(screen.getByRole("button", { name: "Ask AI about this intro" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "What should this intro say?" }), {
+      target: { value: "Shorter" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Three versions" }));
+    await waitFor(() => expect(screen.getAllByText("Open late")).toHaveLength(3));
+    expect(screen.getAllByText("Open daily")).toHaveLength(3);
+    expect(assistant.propose.mock.calls[0]?.[0]).toMatchObject({
+      selected: { description: "Open daily", id, title: "Dining" },
+    });
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Use this" })[0] as HTMLElement);
+    await waitFor(() => expect(onApply).toHaveBeenCalledTimes(1));
+    expect(onApply.mock.calls[0]?.[0].document.header).toEqual({
+      description: "Open late",
+      title: "Dining",
+    });
+
+    // A later heading change survives undoing the intro.
+    rerender(view(intro("Open late", "Our table")));
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(onApply.mock.calls[1]?.[0].document.header).toEqual({
+      description: "Open daily",
+      title: "Our table",
+    });
+  });
+
+  it("asks about the chosen block text and applies only that text", async () => {
+    const blockId = "10000000-0000-4000-8000-000000000022";
+    const section = sectionWith("Dining");
+    section.document.content = [
+      { body: "Fresh daily", description: "Weekly", id: blockId, kind: "card", title: "Lunch" },
+    ];
+    const accepted = structuredClone(section);
+    accepted.document.content = [
+      {
+        body: "Made each morning",
+        description: "Weekly",
+        id: blockId,
+        kind: "card",
+        title: "Lunch",
+      },
+    ];
+    const assistant = assistantWith(
+      async () => ({ ...option("Dining"), body: "Made each morning" }),
+      vi.fn(async () => ({ section: accepted })),
+    );
+    const onApply = vi.fn();
+    render(
+      <SimpleAskAiText assistant={assistant} onApply={onApply} revision={4} section={section} />,
+    );
+
+    fireEvent.click(screen.getByRole("combobox", { name: "Text to improve" }));
+    fireEvent.click(screen.getByRole("option", { name: "Description: Fresh daily" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ask AI about this text" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "What should this text say?" }), {
+      target: { value: "Warmer" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Three versions" }));
+    await waitFor(() =>
+      expect(screen.getAllByRole("button", { name: "Use this" })).toHaveLength(3),
+    );
+    expect(assistant.propose.mock.calls[0]?.[0].selected).toEqual({
+      id,
+      text: { blockId, name: "body", value: "Fresh daily" },
+      title: "Dining",
+    });
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Use this" })[0] as HTMLElement);
+
+    await waitFor(() => expect(onApply).toHaveBeenCalledTimes(1));
+    expect(onApply.mock.calls[0]?.[0].document).toEqual(accepted.document);
   });
 });

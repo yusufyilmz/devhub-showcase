@@ -1,11 +1,11 @@
 import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn } from "storybook/test";
+import { expect, fn, within } from "storybook/test";
 
 import { createSection } from "../../document/sections";
 import type { SectionAssistant } from "../section-builder/SectionProposalReview";
-import { SimpleAskAi } from "./SimpleAskAi";
+import { SimpleAskAi, SimpleAskAiText } from "./SimpleAskAi";
 
 const section = createSection("10000000-0000-4000-8000-000000000031");
 section.document.header = { title: "Dining" };
@@ -133,4 +133,89 @@ export const UndoAfterUse: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Undo" }));
     await expect(args.onApply).toHaveBeenLastCalledWith(section);
   },
+};
+
+export const Intro: Story = {
+  args: {
+    assistant: {
+      accept: fn<SectionAssistant["accept"]>(async () => {
+        const accepted = createSection(section.id);
+        accepted.document.header = { description: "Open late", title: "Dining" };
+        return { section: accepted };
+      }),
+      propose: fn<SectionAssistant["propose"]>(async () => ({
+        ...suggestion("Dining"),
+        body: "Open late",
+      })),
+    },
+    field: "description",
+    section: {
+      ...section,
+      document: { ...section.document, header: { description: "Open daily", title: "Dining" } },
+    },
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Ask AI about this intro" }));
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "What should this intro say?" }),
+      "Shorter",
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Three versions" }));
+    await expect(await canvas.findAllByText("Open late")).toHaveLength(3);
+    await expect(canvas.getAllByText("Open daily")).toHaveLength(3);
+    await userEvent.click(
+      (await canvas.findAllByRole("button", { name: "Use this" }))[0] as HTMLElement,
+    );
+    await userEvent.click(await canvas.findByRole("button", { name: "Undo" }));
+    await expect(args.onApply).toHaveBeenLastCalledWith(args.section);
+  },
+};
+
+const blockId = "10000000-0000-4000-8000-000000000032";
+const withCard = createSection(section.id);
+withCard.document.header = { title: "Dining" };
+withCard.document.content = [
+  {
+    body: "Fresh plates, made every morning from what the market has.",
+    description: "Weekdays from noon",
+    id: blockId,
+    kind: "card",
+    title: "Lunch",
+  },
+];
+
+export const BlockText: Story = {
+  args: {
+    assistant: {
+      accept: fn<SectionAssistant["accept"]>(async () => ({ error: "changed" as const })),
+      propose: fn<SectionAssistant["propose"]>(async () => ({
+        ...suggestion("Dining"),
+        body: "Lunch, cooked from the morning market.",
+      })),
+    },
+    section: withCard,
+  },
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByRole("combobox", { name: "Text to improve" }));
+    await userEvent.click(
+      await within(canvasElement.ownerDocument.body).findByRole("option", {
+        name: /^Description: Fresh plates/,
+      }),
+    );
+    await userEvent.click(await canvas.findByRole("button", { name: "Ask AI about this text" }));
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "What should this text say?" }),
+      "Warmer",
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Three versions" }));
+    await expect(await canvas.findAllByText("Suggested")).toHaveLength(3);
+    await expect(args.assistant.propose).toHaveBeenCalledWith(
+      expect.objectContaining({
+        selected: expect.objectContaining({
+          text: expect.objectContaining({ blockId, name: "body" }),
+        }),
+      }),
+    );
+  },
+  render: (args) => <SimpleAskAiText {...args} />,
 };

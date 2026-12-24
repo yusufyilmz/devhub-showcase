@@ -182,6 +182,28 @@ describe("Scoped section proposals", () => {
     expect(() => review({ header: { title: "Dinner" } })).toThrow();
     expect(() => review({ header: { actions: [], description: "Open late" } })).toThrow();
   });
+  it("restricts a selected block text to that one text", () => {
+    const source = applySectionCommands(services(), [
+      {
+        index: 0,
+        node: { body: "Old", heading: "News", id: id(40), kind: "text" },
+        parentId: null,
+        type: "insert",
+      },
+    ]);
+    const selected = { ...target, selection: `${id(40)}.body` };
+    const review = (blockId: string, changes: unknown) =>
+      reviewSectionProposal({ ...host, target: selected }, source, {
+        ...request,
+        commands: [{ changes, id: blockId, type: "update" }],
+        target: selected,
+      });
+    const { after } = review(id(40), { body: "New", kind: "text" });
+    expect(after.document.content[0]).toMatchObject({ body: "New", heading: "News" });
+    expect(() => review(id(40), { heading: "Other", kind: "text" })).toThrow();
+    expect(() => review(id(40), { body: "New", heading: "Other", kind: "text" })).toThrow();
+    expect(() => review(id(41), { body: "New", kind: "text" })).toThrow();
+  });
   it("previews a header-only change and applies the same edit as one manual intent", () => {
     const source = services();
     const proposal = reviewSectionProposal(host, source, request);

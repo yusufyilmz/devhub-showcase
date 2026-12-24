@@ -231,6 +231,22 @@ export class PageForgeProposalModel {
     return { ...introWire.parse(raw), heading: current.heading, services: [] };
   }
 
+  async text(
+    prompt: string,
+    current: { heading: string; label: string; text: string },
+    max: number,
+    signal?: AbortSignal,
+  ) {
+    const wire = z.strictObject({ ...metadata, body: z.string().trim().min(1).max(max) });
+    const raw = await this.generate(
+      JSON.stringify({ ...current, request: prompt }),
+      "Revise only the supplied text, named by its label, leaving its language unchanged unless requested. The heading is context only. Return the revised text as body.",
+      z.toJSONSchema(wire),
+      signal,
+    );
+    return { ...wire.parse(raw), heading: current.heading, services: [] };
+  }
+
   private async generate(
     input: string,
     instructions: string,

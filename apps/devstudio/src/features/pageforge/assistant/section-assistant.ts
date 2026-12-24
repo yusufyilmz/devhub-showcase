@@ -8,6 +8,9 @@ import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases"
 import { pageEditor } from "@internal/pageforge/pages";
 import {
   acceptSectionProposal,
+  blockTextNames,
+  blockTexts,
+  type CopyField,
   createSection,
   reviewSectionProposal,
   type SectionCommand,
@@ -16,7 +19,11 @@ import {
   sectionCapabilities,
   sectionRequestSchema,
 } from "@internal/pageforge/sections";
-import { pageForgeIdSchema as id, pageForgeSectionDraftSchema } from "@internal/types/page";
+import {
+  pageForgeIdSchema as id,
+  type PageForgeSectionDraft,
+  pageForgeSectionDraftSchema,
+} from "@internal/types/page";
 
 import { env } from "@/env/index";
 import { runStudioOperation } from "@/features/assistant/services/studio-operation";
@@ -34,7 +41,16 @@ const inputSchema = z.strictObject({
   requestId: id,
   revision,
   selected: z
-    .strictObject({ description: z.string().max(3000).optional(), id, title: z.string().max(120) })
+    .strictObject({
+      description: z.string().max(3000).optional(),
+      id,
+      // One text of a text or card block, as the owner sees it saved.
+      text: z
+        .strictObject({ blockId: id, name: z.enum(blockTextNames), value: z.string().max(12000) })
+        .optional(),
+      title: z.string().max(120),
+    })
+    .refine(({ description, text }) => description === undefined || text === undefined)
     .optional(),
 });
 const receipt = z.strictObject({
@@ -46,7 +62,11 @@ const receipt = z.strictObject({
 });
 type Scope = z.output<typeof scopeSchema>;
 type Copy = Awaited<ReturnType<PageForgeProposalModel["composition"]>>;
-type Selection = "section" | "header.title" | "header.description";
+// A selection with a dot names one text: of the header, or of the block with that ID.
+type Selection = "section" | `${string}.${string}`;
+function isCopySelection(selection: string): selection is Selection {
+  return selection === "section" || selection.includes(".");
+}
 
 function changed(): never {
   throw new PageForgePersistenceError("40001");
@@ -58,7 +78,8 @@ function digest({ before, after }: SectionProposal) {
     .digest("base64url");
 }
 
-function commands(copy: Copy, selection: Selection) {
+function commands(copy: Copy, selection: Selection, block?: CopyField) {
+  if (block) return [block.command(copy.body)];
   if (selection === "header.description")
     return [{ fields: { header: { description: copy.body } }, type: "set" } as const];
   const result: SectionCommand[] = [{ fields: { header: { title: copy.heading } }, type: "set" }];
@@ -95,6 +116,7 @@ async function context(
   selection: Selection,
   newPlacementId?: string,
 ) {
+  const blockText = selection !== "section" && !selection.startsWith("header.");
   const { base, siteId, pageId } = scope;
   const drafts = await requirePageForgeBuilder();
   const [page, saved] = await Promise.all([
@@ -119,7 +141,7 @@ async function context(
   const host: SectionHost = {
     assets: [],
     collections: [],
-    commands: newPlacementId ? ["set", "insert"] : ["set"],
+    commands: newPlacementId ? ["set", "insert"] : [blockText ? "update" : "set"],
     pages: [],
     target: {
       ownerId,
@@ -142,6 +164,25 @@ async function context(
   return { host, section };
 }
 
+// The owner must be asking about the text as it is saved. Returns the chosen block text, if any.
+function verifySaved(
+  section: PageForgeSectionDraft,
+  { description, text, title }: NonNullable<z.output<typeof inputSchema>["selected"]>,
+) {
+  const header = section.document.header;
+  if ((header?.title ?? "") !== title) changed();
+  if (text) {
+    const block = blockTexts(section).find(
+      (item) => item.blockId === text.blockId && item.name === text.name,
+    )?.field;
+    if (block?.value !== text.value) changed();
+    return block;
+  }
+  if (description !== undefined && (header?.description ?? "") !== description) changed();
+  if (header?.enabled === false) changed();
+  return undefined;
+}
+
 export async function proposeSectionCopy(scope: Scope, raw: unknown) {
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key || !premiumAiConfigured()) throw new Error("Assistant unavailable");
@@ -150,20 +191,15 @@ export async function proposeSectionCopy(scope: Scope, raw: unknown) {
   const sectionId = selected?.id ?? crypto.randomUUID();
   const newPlacement = selected ? undefined : crypto.randomUUID();
   const description = selected?.description;
+  const text = selected?.text;
   let selection: Selection = "section";
-  if (selected) selection = description === undefined ? "header.title" : "header.description";
+  if (text) selection = `${text.blockId}.${text.name}`;
+  else if (selected) selection = description === undefined ? "header.title" : "header.description";
   const load = () =>
     context(scopeSchema.parse(scope), user.id, revision, sectionId, selection, newPlacement);
   const current = await load();
   const heading = selected ? (current.section.document.header?.title ?? "") : undefined;
-  if (
-    selected &&
-    (heading !== selected.title ||
-      (description !== undefined &&
-        (current.section.document.header?.description ?? "") !== description) ||
-      current.section.document.header?.enabled === false)
-  )
-    changed();
+  const block = selected && verifySaved(current.section, selected);
   const profile = await readProfile();
   if (!profile?.id) throw new Error("Assistant unavailable");
   const signal = AbortSignal.timeout(45_000);
@@ -171,13 +207,20 @@ export async function proposeSectionCopy(scope: Scope, raw: unknown) {
     { accountId: user.id, requestId, resourceId: profile.id, signal },
     async () => {
       const model = new PageForgeProposalModel();
-      const copy =
-        description === undefined
-          ? await model.composition(prompt, heading, signal)
-          : await model.intro(prompt, { description, heading: heading ?? "" }, signal);
+      const saved = heading ?? "";
+      let copy: Copy;
+      if (block)
+        copy = await model.text(
+          prompt,
+          { heading: saved, label: block.label, text: block.value },
+          block.max,
+          signal,
+        );
+      else if (description === undefined) copy = await model.composition(prompt, heading, signal);
+      else copy = await model.intro(prompt, { description, heading: saved }, signal);
       const latest = await load();
       const proposal = reviewSectionProposal(latest.host, latest.section, {
-        commands: commands(copy, selection),
+        commands: commands(copy, selection, block),
         registryVersion: sectionCapabilities.version,
         requestId,
         schemaVersion: sectionCapabilities.schemaVersion,
@@ -215,8 +258,7 @@ export async function acceptSectionCopy(scope: Scope, ticket: string) {
     scope.siteId !== request.target.siteId
   )
     changed();
-  if (selection !== "section" && selection !== "header.title" && selection !== "header.description")
-    changed();
+  if (!isCopySelection(selection)) changed();
   const { host, section } = await context(
     scopeSchema.parse(scope),
     user.id,

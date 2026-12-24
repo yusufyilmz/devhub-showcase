@@ -97,4 +97,39 @@ describe("MakeItYours", () => {
     expect(preview.querySelector("[data-brand='aqua']")).not.toBeNull();
     expect(preview.querySelector("[data-brand='copper']")).toBeNull();
   });
+
+  it("adds and removes a page from the preview menu as it is switched", () => {
+    renderScreen(issueAction("save"));
+    const menu = () =>
+      screen.getByRole("region", { name: "Draft preview" }).querySelector('nav[aria-label="Site"]')
+        ?.textContent;
+    const before = menu();
+    fireEvent.click(screen.getByRole("switch", { name: "Writing" }));
+    expect(menu()).not.toBe(before);
+    expect(menu()?.includes("Writing")).toBe(!before?.includes("Writing"));
+    fireEvent.click(screen.getByRole("switch", { name: "Writing" }));
+    expect(menu()).toBe(before);
+  });
+
+  it("shows the entered site name in the preview header", () => {
+    renderScreen(issueAction("save"));
+    fireEvent.change(screen.getByRole("textbox", { name: "Site name" }), {
+      target: { value: "Fictional Field Notes" },
+    });
+    const preview = screen.getByRole("region", { name: "Draft preview" });
+    expect(preview.querySelector("[data-starter-preview] header")?.textContent).toContain(
+      "Fictional Field Notes",
+    );
+  });
+
+  it("narrows the preview frame to a phone width for the phone view", () => {
+    renderScreen(issueAction("save"));
+    const frame = () =>
+      screen
+        .getByRole("region", { name: "Draft preview" })
+        .querySelector<HTMLElement>("[data-starter-preview]");
+    expect(frame()?.style.maxWidth).toBe("");
+    fireEvent.click(screen.getByRole("button", { name: "Phone" }));
+    expect(frame()?.style.maxWidth).toBe("390px");
+  });
 });

@@ -12,7 +12,7 @@ import { TextField } from "@mystudio/ui/text-field";
 import { sectionName } from "../../document/pages/editor";
 import type { SectionAssistant } from "../section-builder/SectionProposalReview";
 import { ServiceLayoutFields } from "../section-builder/ServiceLayoutFields";
-import { SimpleAskAi } from "./SimpleAskAi";
+import { SimpleAskAi, SimpleAskAiText } from "./SimpleAskAi";
 
 type Section = PageForgePageDraft["sections"][number];
 type Group = Extract<PageForgeSectionNode, { kind: "group" }>;
@@ -101,6 +101,15 @@ export function SimpleSectionPanel(props: SimpleSectionPanelProps) {
             }}
             value={composed.header?.title ?? ""}
           />
+          {assistant && (
+            <SimpleAskAi
+              assistant={assistant}
+              key={`${section.id}-title`}
+              onApply={preview}
+              revision={revision}
+              section={{ document: composed, id: section.id }}
+            />
+          )}
           <TextField
             label={t.intro}
             onChange={(event) => {
@@ -111,6 +120,16 @@ export function SimpleSectionPanel(props: SimpleSectionPanelProps) {
             textarea
             value={composed.header?.description ?? ""}
           />
+          {assistant && (
+            <SimpleAskAi
+              assistant={assistant}
+              field="description"
+              key={`${section.id}-description`}
+              onApply={preview}
+              revision={revision}
+              section={{ document: composed, id: section.id }}
+            />
+          )}
           {button && (
             <TextField
               label={t.button}
@@ -129,7 +148,7 @@ export function SimpleSectionPanel(props: SimpleSectionPanelProps) {
         <Switch aria-label={t.show} checked={visible} onCheckedChange={setVisible} />
       </div>
       {assistant && composed && (
-        <SimpleAskAi
+        <SimpleAskAiText
           assistant={assistant}
           onApply={preview}
           revision={revision}

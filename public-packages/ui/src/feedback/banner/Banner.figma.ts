@@ -8,6 +8,7 @@ const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;
 const tone = instance.getEnum("tone", {
   default: "default",
+  destructive: "error",
   error: "error",
   info: "info",
   success: "success",

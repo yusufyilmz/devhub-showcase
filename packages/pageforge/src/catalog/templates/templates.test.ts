@@ -84,6 +84,39 @@ describe("PageForge starter templates", () => {
     expect(pages[0]?.sections.map(({ document }) => document.kind)).toEqual(["hero", "list"]);
   });
 
+  it("gives the restaurant home a menu link, tonight's dishes and how to visit", () => {
+    const { pages } = instantiatePageForgeTemplate({
+      choices: ["intro", "menu"],
+      home: "intro",
+      key: "restaurant-menu@3",
+      title: "Cafe",
+    });
+    const [home, menu] = pages;
+    const sections = home?.sections.map(({ document }) => document) ?? [];
+    expect(sections).toMatchObject([
+      { heading: "Olive & Ember", kind: "hero" },
+      { destination: { pageId: menu?.id, type: "page" }, kind: "cta", label: "See the menu" },
+      { heading: "Tonight", kind: "text", menu: { currency: "EUR" } },
+      { heading: "Everything starts at the hearth.", kind: "text" },
+      {
+        heading: "Come in",
+        items: [{ meta: "Hours" }, { meta: "Find us" }, { meta: "Book" }],
+        kind: "list",
+      },
+      { kind: "cta", label: "Open sample booking" },
+    ]);
+    expect(menu?.sections[0]?.document).toMatchObject({
+      menu: {
+        categories: [
+          { name: "Small plates" },
+          { name: "From the fire" },
+          { name: "Pasta" },
+          { name: "Sweet" },
+        ],
+      },
+    });
+  });
+
   it("preserves zero and omitted menu prices and removes links to omitted pages", () => {
     const key = "restaurant-menu@1";
     const menu = instantiatePageForgeTemplate({

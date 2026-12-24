@@ -8,13 +8,13 @@ import {
   pageForgeTemplateKey,
 } from "./templates";
 
-const changed = ["restaurant-menu", "portfolio", "service-event"] as const;
+const changed = { portfolio: 2, "restaurant-menu": 3, "service-event": 2 };
 
 describe("PageForge starter versions", () => {
   it("shows the current version of each changed starter in the gallery", () => {
-    for (const id of changed) {
+    for (const [id, version] of Object.entries(changed)) {
       const shown = pageForgeStarters.filter((starter) => starter.id === id);
-      expect(shown.map(pageForgeTemplateKey)).toEqual([`${id}@2`]);
+      expect(shown.map(pageForgeTemplateKey)).toEqual([`${id}@${version}`]);
     }
   });
 

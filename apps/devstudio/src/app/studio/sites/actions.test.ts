@@ -445,3 +445,82 @@ describe("createPageFromTitle with the simple editor", () => {
     });
   });
 });
+
+describe("new drafts for the simple editor", () => {
+  const siteId = "10000000-0000-4000-8000-000000000001";
+  const pageId = "10000000-0000-4000-8000-000000000002";
+  const otherId = "10000000-0000-4000-8000-000000000004";
+  const draft = {
+    document: { layout: "flow", placements: [], schemaVersion: 1, title: "Home" },
+    revision: 3,
+    sections: [],
+  };
+  const designFor = (recordId: string) => ({
+    basePageRevision: 3,
+    expectedRevision: 0,
+    record: {
+      kind: "page",
+      page: expect.objectContaining({
+        document: expect.objectContaining({ schemaVersion: 2, title: "Home" }),
+      }),
+      schemaVersion: 1,
+    },
+    recordId,
+    siteId,
+  });
+  const drafts = {
+    applyTemplate: vi.fn(),
+    createFirstPage: vi.fn(),
+    listPages: vi.fn(),
+    readPage: vi.fn(),
+    readSite: vi.fn(),
+    saveBuilderRecord: vi.fn(),
+  };
+
+  beforeEach(() => {
+    vi.resetAllMocks();
+    mocks.requireBuilder.mockResolvedValue(drafts);
+    drafts.applyTemplate.mockResolvedValue(siteId);
+    drafts.createFirstPage.mockResolvedValue({ pageId, siteId });
+    drafts.listPages.mockResolvedValue([{ id: pageId }, { id: otherId }]);
+    drafts.readPage.mockResolvedValue(draft);
+    drafts.readSite.mockResolvedValue({ settings: { homePageId: pageId } });
+    drafts.saveBuilderRecord.mockResolvedValue(1);
+  });
+
+  function simpleStarterForm() {
+    const form = starterForm();
+    form.set("editor", "simple");
+    return form;
+  }
+  const opensHome = {
+    digest: expect.stringContaining(`/studio/sites/${siteId}/pages/${pageId}?editor=simple;`),
+  };
+
+  it("saves a first design for every page of a starter, so it opens as saved", async () => {
+    await expect(applyStarter(key, null, simpleStarterForm())).rejects.toMatchObject(opensHome);
+    expect(drafts.saveBuilderRecord.mock.calls.map(([input]) => input)).toEqual([
+      designFor(pageId),
+      designFor(otherId),
+    ]);
+  });
+
+  it("saves a first design for a blank page", async () => {
+    const form = new FormData();
+    form.set("title", "Seasonal menu");
+    form.set("requestId", requestId);
+    form.set("editor", "simple");
+    await expect(createPageFromTitle(null, { title: "" }, form)).rejects.toMatchObject(opensHome);
+    expect(drafts.saveBuilderRecord).toHaveBeenCalledExactlyOnceWith(designFor(pageId));
+  });
+
+  it("still opens the new site when the first design cannot be saved", async () => {
+    drafts.saveBuilderRecord.mockRejectedValue(new PageForgePersistenceError("40001"));
+    await expect(applyStarter(key, null, simpleStarterForm())).rejects.toMatchObject(opensHome);
+  });
+
+  it("leaves drafts for the other editor unchanged", async () => {
+    await expect(applyStarter(key, null, starterForm())).rejects.toThrow("NEXT_REDIRECT");
+    expect(drafts.saveBuilderRecord).not.toHaveBeenCalled();
+  });
+});

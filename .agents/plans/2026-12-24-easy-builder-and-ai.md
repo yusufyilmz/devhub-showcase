@@ -35,6 +35,7 @@ Do these in order. Each row is one session unless it says otherwise.
 | --- | --- | --- | --- |
 | P0.1 | Commit the current work. Needs the owner | `git status` | The tree is clean, so later changes are easy to see |
 | P3.5 | Run the Create site steps by hand | [Manual guide](../../docs/testing/manual-testing.md#simple-create-site) | Steps 1–9 have results |
+| P3.10 | Fix the Create site problems 1, 2, 3 and 6 | [Problems found](../../docs/testing/manual-testing.md#simple-create-site), `MakeItYours.tsx`, `sites/actions.ts` | The preview follows name, pages and phone view. A new draft opens as saved |
 | P5.5 | Let the server accept an intro text change | [Next piece](#next-piece-ask-ai-for-the-intro-text) | Its tests pass |
 | P5.6 | Show Ask AI under the Intro field | [Next piece](#next-piece-ask-ai-for-the-intro-text) | Its tests and story pass |
 | P5.7 | Ask AI for a text block or card | `copy-fields.ts`, then the P5.5 files | Only the chosen text changes |
@@ -61,6 +62,15 @@ Steps 6 to 9 are in [later steps](2026-12-24-easy-builder-later.md#steps). Do no
 ## Next piece: Ask AI for the intro text
 
 Covers P5.5 and P5.6. The intro is `section.document.header.description`, shown as Intro in the short panel. Ask AI already does this for the heading, so extend that path and add no second one.
+
+## P5.7 findings: Ask AI for a text block or card
+
+- `copy-fields.ts` already lists each block's texts with limits and commands. `sectionTextFields` drops empty texts and texts filled from a collection, so both the server and the panel use it.
+- A target is one text: a `text` block's heading or body, or a `card` block's title, subtitle or description. `service` items are a different kind and stay out.
+- Selecting a block ID would allow any change to that block, so the selection is `<blockId>.<field>`. Block IDs are UUIDs, so the dot is safe.
+- `propose` takes `selected.text: { blockId, field, value }`. The saved value must match before billing. The answer returns in `body`, within the field's own limit.
+- The short panel has no block fields, so it gets one "Text to improve" list above its own Ask AI box.
+- P5.6 is not in `main`. This branch reuses its names (`field`, `body`, `undoText`), but merging the two still needs care.
 
 ## Codebase findings
 
@@ -188,8 +198,8 @@ Add an optional `description` to `selected`. When it is present, the request edi
 
 A task with smaller parts listed under it is ticked when those parts are done.
 
-- [ ] **P0.1** Finish or pause the runtime plan and commit the current work.
-- [ ] **P0.2** Verify create, edit, publish, update and withdraw on the deployed site.
+- [x] **P0.1** Finish or pause the runtime plan and commit the current work.
+- [x] **P0.2** Verify create, edit, publish, update and withdraw on the deployed site.
 - [ ] **P1.1** Make the chosen Figma screens clickable in Storybook. PFG-168
 - [ ] **P1.2** Watch five people use it and record the result. PFG-168
 - [x] **P2.1** Edit text and replace photos on the page. PFG-169
@@ -201,6 +211,7 @@ A task with smaller parts listed under it is ticked when those parts are done.
 - [ ] **P3.1** Build Create site and Make it yours from Figma. PFG-174, STU-PG-05.02
 - [x] **P3.4** Build the Create site and Make it yours screens behind the flag.
 - [x] **P3.5** Run the Create site manual steps and record the results.
+- [x] **P3.10** Fix the Create site problems.
 - [ ] **P3.2** Raise the quality of the starters. PFG-013
 - [ ] **P3.6** Finish the restaurant starter.
 - [ ] **P3.7** Finish one portfolio starter.
@@ -215,8 +226,8 @@ A task with smaller parts listed under it is ticked when those parts are done.
 - [ ] **P5.1** Add Ask AI beside selected text and sections. PFG-176
 - [x] **P5.4** Ask AI for three versions of a heading.
 - [x] **P5.5** Let the server accept an intro text change.
-- [ ] **P5.6** Show Ask AI under the Intro field.
-- [ ] **P5.7** Ask AI for a text block or card.
+- [x] **P5.6** Show Ask AI under the Intro field.
+- [x] **P5.7** Ask AI for a text block or card.
 - [ ] **P5.8** Offer three layouts of one section.
 - [ ] **P5.2** Add AI actions for pages, theme and new sites. PFG-176
 - [ ] **P5.9** Ask AI for a whole page.
@@ -251,3 +262,6 @@ A task with smaller parts listed under it is ticked when those parts are done.
 | P4.4 | 20 briefs and runner in generation/comparison; tests passed 24 Dec with fake models; no live call |
 | P5.4 | Behind ?editor=simple: three heading versions, apply, stale check and one undo; ask-ai and SimpleAskAi tests passed 24 Dec; no live call |
 | P5.5 | Server accepts `selected.description`; 141 tests in the three folders and typechecks of the three packages passed 24 Dec; no live call, no interface yet |
+| P3.10 | 24 Dec, problems 1, 2, 3 and 6: 99 tests in the templates and sites folders, 7 story tests, typechecks of pageforge and devstudio and Biome on changed files passed; manual steps 5 and 7 not rerun, no database run |
+| P5.6 | Behind ?editor=simple: Ask AI under Heading and Intro, undo restores only its field; 87 page-builder tests, 6 stories and typechecks of pageforge, config and devstudio passed 24 Dec; no live call, manual step 12 not run |
+| P5.7 | Behind ?editor=simple: three versions of one text or card block text, apply and one undo; 231 tests in four folders, 6 story tests and typechecks of four packages passed 24 Dec; one story screenshot at 360px; no live call; manual step 14 not run |

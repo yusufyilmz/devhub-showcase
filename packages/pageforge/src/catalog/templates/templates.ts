@@ -7,6 +7,7 @@ import { type PageForgeLookId, pageForgeLookAppearance } from "./looks";
 import { editorialPortfolioStarter, portfolioStarter } from "./portfolio-starters";
 import { pageForgeRetiredStarters } from "./retired-starters";
 import {
+  centered,
   copy,
   fixtureId,
   starterIds as ids,
@@ -126,62 +127,90 @@ export const pageForgePilotStarters: readonly Starter[] = [
     label: "Restaurant and QR Menu",
     pages: [
       starterPage(40, "intro", "Home", "flow", [
-        intro(
-          "Olive & Ember",
-          "A seasonal, wood-fired neighbourhood kitchen. Sample copy: replace the name, dishes and details with your own.",
-        ),
-        list("features", "Why guests come back", [
+        centered("Olive & Ember", "Fire, olive oil and whatever came in this morning."),
+        link("See the menu", { pageId: fixtureId(41), type: "page" }),
+        {
+          body: "Changes with the market. Dietary notes sit beside each plate. Sample dishes and prices: replace them with your own.",
+          heading: "Tonight",
+          kind: "text",
+          menu: {
+            categories: [
+              {
+                items: [
+                  { dietary: "Vegetarian · Gluten free", name: "Burnt leek, hazelnut", price: 11 },
+                  { dietary: "Gluten free", name: "Wood-roast bream", price: 24 },
+                  { name: "Hand-cut pappardelle", price: 18 },
+                  { dietary: "Vegetarian", name: "Charred plums, bay cream", price: 9 },
+                ],
+                name: "From the kitchen",
+              },
+            ],
+            currency: "EUR",
+          },
+          schemaVersion: 1,
+        },
+        {
+          presentation: { surface: "card" },
+          section: copy(
+            "Everything starts at the hearth.",
+            "One oven, oak and olive wood, lit at noon. Bread first, then everything else.",
+          ),
+        },
+        list("features", "Come in", [
           {
-            body: "Vegetables and fish from a short list of growers, changed with the seasons.",
-            icon: "sparkles",
-            title: "Seasonal menu",
+            body: "Closed Monday. Sample hours.",
+            meta: "Hours",
+            title: "Tuesday to Sunday, 12:00 to 22:00",
           },
           {
-            body: "Small plates for sharing, then a short list of wood-fired mains.",
-            icon: "check",
-            title: "Shared plates",
+            body: "Two minutes from the market. Sample address.",
+            meta: "Find us",
+            title: "12 Example Street, Old Town",
           },
           {
-            body: "Ask the team about allergies and dietary needs before you order.",
-            icon: "star",
-            title: "Dietary care",
+            body: "Sample destination. Nothing is booked here.",
+            meta: "Book",
+            title: "Your own reservation service",
           },
         ]),
-        copy("Opening hours", "Tuesday to Sunday, 12:00 to 22:00. Closed Monday. Sample hours."),
-        copy(
-          "Find us",
-          "Sample address: 12 Example Street. Ask about private dining for groups of up to twelve.",
-        ),
-        link("View the menu", { pageId: fixtureId(41), type: "page" }),
         link("Open sample booking", { type: "external", url: "https://example.com/booking" }),
       ]),
       starterPage(41, "menu", "Menu", "flow", [
         {
-          body: "Prices in euros. Ask the team about allergies before ordering.",
+          body: "Served Tuesday to Sunday. Ask the team about allergies before ordering. Sample menu: replace the dishes and prices with your own.",
           heading: "Seasonal menu",
           kind: "text",
           menu: {
             categories: [
               {
                 items: [
-                  { dietary: "Vegan", name: "Marinated olives", price: 4.5 },
-                  { dietary: "Vegetarian", name: "Market salad", price: 6.5 },
+                  { dietary: "Vegan · Gluten free", name: "Olives, orange, fennel seed", price: 5 },
+                  { dietary: "Vegetarian · Gluten free", name: "Burnt leek, hazelnut", price: 11 },
+                  { name: "Anchovy toast", price: 8 },
                 ],
                 name: "Small plates",
               },
               {
                 items: [
-                  { dietary: "Vegan", name: "Wood-fired vegetables", price: 12.5 },
-                  { name: "Catch of the day" },
+                  { dietary: "Gluten free", name: "Wood-roast bream", price: 24 },
+                  { dietary: "Gluten free", name: "Lamb shoulder for two" },
+                  { dietary: "Gluten free", name: "Half chicken, lemon, thyme", price: 21 },
                 ],
-                name: "Mains",
+                name: "From the fire",
               },
               {
                 items: [
-                  { dietary: "Vegetarian", name: "Olive oil cake", price: 6 },
-                  { dietary: "Vegan", name: "Dark chocolate sorbet", price: 5.5 },
+                  { name: "Hand-cut pappardelle", price: 18 },
+                  { dietary: "Vegetarian", name: "Ricotta gnocchi, sage", price: 16 },
                 ],
-                name: "Desserts",
+                name: "Pasta",
+              },
+              {
+                items: [
+                  { dietary: "Vegetarian", name: "Charred plums, bay cream", price: 9 },
+                  { dietary: "Vegetarian", name: "Olive oil cake" },
+                ],
+                name: "Sweet",
               },
             ],
             currency: "EUR",
@@ -190,7 +219,7 @@ export const pageForgePilotStarters: readonly Starter[] = [
         },
       ]),
     ],
-    version: 2,
+    version: 3,
   },
 ];
 

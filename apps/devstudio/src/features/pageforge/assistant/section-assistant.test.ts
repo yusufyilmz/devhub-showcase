@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   intro: vi.fn(),
   page: vi.fn(),
   read: vi.fn(),
+  text: vi.fn(),
   workspace: vi.fn(),
 }));
 vi.mock("@/env", () => ({ env: { SUPABASE_SERVICE_ROLE_KEY: "local-section-test" } }));
@@ -39,6 +40,7 @@ vi.mock("@internal/assistant/pageforge-proposal", () => ({
   PageForgeProposalModel: class {
     composition = mocks.composition;
     intro = mocks.intro;
+    text = mocks.text;
   },
 }));
 
@@ -143,6 +145,45 @@ describe("Section Builder copy review", () => {
     await expect(proposeSectionCopy(scope, { ...payload, selected })).rejects.toThrow();
     expect(mocks.bill).not.toHaveBeenCalled();
     expect(mocks.intro).not.toHaveBeenCalled();
+  });
+
+  it("changes only the chosen block text and refuses a changed one before billing", async () => {
+    const card = { body: "Old", description: "Weekly", id: id(), kind: "card", title: "Lunch" };
+    const source = structuredClone(section);
+    source.document.content = [card as (typeof source.document.content)[number]];
+    mocks.read.mockResolvedValue({
+      ...snapshot,
+      record: { ...snapshot.record, page: { ...snapshot.record.page, sections: [source] } },
+    });
+    mocks.text.mockResolvedValue({
+      body: "Every Friday",
+      heading: original,
+      missingFacts: [],
+      services: [],
+      summary: "Clearer",
+    });
+    const text = { blockId: card.id, name: "description", value: "Weekly" };
+    const request = (value: unknown) => ({
+      ...payload,
+      selected: { ...payload.selected, text: value },
+    });
+
+    await expect(
+      proposeSectionCopy(scope, request({ ...text, value: "Not saved" })),
+    ).rejects.toThrow();
+    await expect(proposeSectionCopy(scope, request({ ...text, blockId: id() }))).rejects.toThrow();
+    expect(mocks.bill).not.toHaveBeenCalled();
+
+    const result = await proposeSectionCopy(scope, request(text));
+    expect(mocks.text).toHaveBeenCalledWith(
+      payload.prompt,
+      { heading: original, label: "Subtitle", text: "Weekly" },
+      3000,
+      expect.any(AbortSignal),
+    );
+    const approved = await acceptSectionCopy(scope, result.ticket);
+    expect(approved.document.content).toEqual([{ ...card, description: "Every Friday" }]);
+    expect(approved.document.header).toEqual(source.document.header);
   });
 
   it("creates fresh editable text and services without a saved design or database mutation", async () => {

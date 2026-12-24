@@ -7,7 +7,10 @@ import { Banner } from "./Banner";
 const meta = {
   args: { children: "Your workspace is private until you publish.", tone: "default" },
   argTypes: {
-    tone: { control: "select", options: ["default", "info", "success", "warning", "error"] },
+    tone: {
+      control: "select",
+      options: ["default", "info", "success", "warning", "error", "destructive"],
+    },
   },
   component: Banner,
   parameters: { layout: "padded" },
@@ -80,12 +83,21 @@ export const AllVariants: Story = {
           </Banner>,
         ],
         [
-          "Error",
+          "Warning",
           <Banner key="Warning" tone="warning">
             Your preview expires in five minutes.
           </Banner>,
+        ],
+        [
+          "Error",
           <Banner key="Error" tone="error">
             Publishing failed. Try again.
+          </Banner>,
+        ],
+        [
+          "Destructive",
+          <Banner key="Destructive" tone="destructive">
+            Your workspace is being deleted.
           </Banner>,
         ],
       ]}

@@ -14,7 +14,11 @@ export {
 } from "./command-schema";
 export { applySectionCommands } from "./commands";
 export {
+  type BlockText,
+  type BlockTextName,
   blockFields,
+  blockTextNames,
+  blockTexts,
   type CopyField,
   headingFields,
   regionFields,

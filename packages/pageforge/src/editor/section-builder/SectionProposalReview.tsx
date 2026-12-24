@@ -9,6 +9,7 @@ import { Button } from "@mystudio/ui/button";
 import { TextField } from "@mystudio/ui/text-field";
 
 import { applySectionCommands } from "../../document/sections/commands";
+import type { BlockTextName } from "../../document/sections/copy-fields";
 
 type Suggestion = {
   body: string;
@@ -24,7 +25,12 @@ export type SectionAssistant = {
     prompt: string;
     revision: number;
     requestId: string;
-    selected?: { id: string; title: string; description?: string };
+    selected?: {
+      id: string;
+      title: string;
+      description?: string;
+      text?: { blockId: string; name: BlockTextName; value: string };
+    };
   }) => Promise<Suggestion | Failure>;
   accept: (ticket: string) => Promise<{ section: PageForgeSectionDraft } | Failure>;
 };

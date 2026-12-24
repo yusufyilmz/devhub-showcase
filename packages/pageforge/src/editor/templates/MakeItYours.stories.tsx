@@ -32,6 +32,13 @@ export const Default: Story = {
     await expect((canvas.getByRole("switch", { name: "Home" }) as HTMLButtonElement).disabled).toBe(
       true,
     );
+    const preview = canvas.getByRole("region", { name: "Draft preview" });
+    const name = canvas.getByRole("textbox", { name: "Site name" });
+    await userEvent.clear(name);
+    await userEvent.type(name, "Fictional Table");
+    await expect(preview.querySelector("[data-starter-preview] header")).toHaveTextContent(
+      "Fictional Table",
+    );
   },
 };
 
@@ -41,6 +48,10 @@ export const PhonePreview: Story = {
     await expect(canvas.getByRole("button", { name: "Phone" }).getAttribute("aria-pressed")).toBe(
       "true",
     );
+    const frame = canvas
+      .getByRole("region", { name: "Draft preview" })
+      .querySelector("[data-starter-preview]");
+    await expect(frame?.getBoundingClientRect().width).toBeLessThanOrEqual(390);
   },
 };
 

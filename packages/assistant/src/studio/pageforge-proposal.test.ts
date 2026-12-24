@@ -121,6 +121,28 @@ describe("PageForge assistant proposals", () => {
     });
   });
 
+  it("revises one block text within the limit of its field", async () => {
+    const copy = { body: "Open late", missingFacts: [], summary: "Shorter" };
+    const generate = vi.fn();
+    const model = new PageForgeProposalModel({ generate } as never);
+    const current = { heading: "Our kitchen", label: "Subtitle", text: "We are open late" };
+    const request = (value: unknown) => {
+      generate.mockResolvedValueOnce({ output_text: JSON.stringify(value), status: "completed" });
+      return model.text("Shorten", current, 10);
+    };
+    await expect(request(copy)).resolves.toEqual({
+      ...copy,
+      heading: "Our kitchen",
+      services: [],
+    });
+    await expect(request({ ...copy, body: "Longer than ten" })).rejects.toThrow();
+    await expect(request({ ...copy, body: " " })).rejects.toThrow();
+    expect(generate.mock.calls[0]?.[1]).toMatchObject({
+      input: JSON.stringify({ ...current, request: "Shorten" }),
+      store: false,
+    });
+  });
+
   it("assembles a validated two-page proposal with an internal action", () => {
     const proposal = buildPageForgeSiteProposal(
       {

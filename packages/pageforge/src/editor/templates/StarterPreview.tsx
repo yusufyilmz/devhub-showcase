@@ -40,13 +40,19 @@ function useFitScale(ref: RefObject<HTMLDivElement | null>, width: number) {
 export function StarterPreview({
   device = "desktop",
   look,
+  pages,
   size = "card",
   starter,
+  title,
 }: {
   starter: PageForgeStarter;
   device?: keyof typeof designWidth;
   look?: PageForgeLookId;
   size?: "card" | "large";
+  /** Keys of the pages in the preview's menu. Without them the menu is left out. */
+  pages?: readonly string[];
+  /** The site name in the preview's header. Defaults to the starter's name. */
+  title?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const width = designWidth[device];
@@ -58,6 +64,8 @@ export function StarterPreview({
     sections: home.sections,
   });
   const appearance = look ? pageForgeLookAppearance(look) : undefined;
+  const menu = pages ? starter.pages.filter(({ key }) => pages.includes(key)) : [home];
+  const navigation = menu.map(({ id }) => id);
   return (
     <div
       aria-hidden="true"
@@ -65,23 +73,29 @@ export function StarterPreview({
       data-device={device}
       data-starter-preview={size}
       ref={ref}
-      style={{ height: size === "large" ? (device === "phone" ? 640 : 480) : 200 }}
+      style={{
+        height: size === "large" ? (device === "phone" ? 640 : 480) : 200,
+        // A phone view is as narrow as a phone, instead of a phone layout scaled up.
+        marginInline: "auto",
+        maxWidth: device === "phone" ? designWidth.phone : undefined,
+      }}
     >
       <div inert style={{ transform: `scale(${scale})`, transformOrigin: "top left", width }}>
         <PageForgePageComposition
           content={content}
           embedded
-          hrefForPage={() => undefined}
+          // The preview is inert, so a page link only has to exist for the menu to list it.
+          hrefForPage={(id) => (pages && navigation.includes(id) ? `#preview-${id}` : undefined)}
           mediaPlaceholders
-          navigationLabels={{ [home.id]: home.document.title }}
+          navigationLabels={Object.fromEntries(menu.map((item) => [item.id, item.document.title]))}
           pageId={home.id}
           settings={{
             appearance,
             homePageId: home.id,
-            navigation: [home.id],
+            navigation,
             schemaVersion: 1,
             theme: "light",
-            title: starter.label,
+            title: title ?? starter.label,
           }}
         />
       </div>

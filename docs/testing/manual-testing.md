@@ -380,14 +380,25 @@ Production and preview require Redis for request limits. Development and tests c
 
 ### Problems found on 24 December 2026
 
-None are fixed.
+Problems 1, 2, 3 and 6 are fixed in code under plan task P3.10; the rest are open. The fixes passed automated tests on 24 December 2026. The steps above were not rerun, so their results still describe the earlier build.
 
-1. **Menu switch changes nothing in the preview.** The preview has no page navigation (step 5).
-2. **Phone preview is not phone shaped at 1440 px.** The frame keeps its width and the content is scaled up (step 5).
-3. **The preview does not use the site name.** Only the caption changes. The preview header says “Restaurant and QR Menu”, while the created draft's header shows the entered name (step 5).
+To check the fixes, rerun steps 5 and 7, then the blank page in step 4:
+
+| Check | Expected result | Result |
+| --- | --- | --- |
+| Step 5: switch Menu off and on | The page leaves and returns to the preview's menu. | **Not run** |
+| Step 5: choose Phone at 1440 px | The preview frame is at most 390 px wide and centred. | **Not run** |
+| Step 5: change the site name | The preview header shows the new name. | **Not run** |
+| Steps 4 and 7: open each new page | It shows “Saved draft” with no row layout notice. | **Not run** |
+
+The simple editor now saves the first design when it creates the site, so these drafts open in Page design and not in the original editor.
+
+1. _Fixed in code._ **Menu switch changes nothing in the preview.** The preview has no page navigation (step 5).
+2. _Fixed in code._ **Phone preview is not phone shaped at 1440 px.** The frame keeps its width and the content is scaled up (step 5).
+3. _Fixed in code._ **The preview does not use the site name.** Only the caption changes. The preview header says “Restaurant and QR Menu”, while the created draft's header shows the entered name (step 5).
 4. **The reserved handle message does not fit.** `studio` gets “Enter a valid site handle using letters, numbers, and hyphens.” (step 6).
 5. **“Your name is already on it”** appears above the sample name Olive & Ember. The test account had no name of its own.
-6. **A new draft opens with “Unsaved changes”** and a notice about the new row layout with “Return to original editor”.
+6. _Fixed in code._ **A new draft opens with “Unsaved changes”** and a notice about the new row layout with “Return to original editor”.
 7. **Sample previews look unfinished.** They show a “Home” heading, and Photo Gallery shows “Add an approved photo”.
 8. **The step indicator is uneven on the gallery apply form.** “Private draft” sits outside it (step 8).
 9. **The companion covers form controls** on Make it yours at 390 px.
@@ -2047,8 +2058,10 @@ For new drafts, use **Page access** → **Public · Visible to visitors** → **
 | 9 | Same page in two tabs | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | Change the page in tab A, then in tab B. | Tab B shows the newer version dialog and overwrites nothing by itself. | Not run |
 | 10 | Same page on a phone | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | Tap a text and a photo. Use Preview, Sections and Edit. | Boxes fit the screen, the page starts in Phone view and nothing scrolls sideways. | Not run |
 | 11 | Same page | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | Paste formatted text into a text box. Press Escape. | Only plain text is pasted. Nothing changes and focus returns to the text. | Not run |
+| 12 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | With Pro AI set up, on a saved section choose Ask AI about this intro, ask for a shorter one, use a version, then Undo. Ask again and edit the page before choosing. | Only the intro changes and Undo restores it in one step. A changed page clears the suggestions. | Not run |
 | 12 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]` | Without `?editor=simple`, edit a section. | The detailed editor works as before. | Not run |
 | 13 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | With AI access, open a section, ask for three versions, use one and then Undo. | Now and Suggested show side by side, only the heading changes and Undo restores it. Each click uses three AI requests. | Not run |
+| 14 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | With AI access, open a section that has a text block or card. Choose a text under Text to improve, ask for three versions, use one and then Undo. | Only the chosen text changes and Undo restores only that text. Each click uses three AI requests. | Not run |
 
 Not editable by clicking yet: tab titles, FAQ questions, header and body button labels, formatted text with several paragraphs, text filled from a collection, background images and video posters. Use the panel or More options. The photo list only offers images already uploaded to the site.
 

@@ -6,16 +6,21 @@ import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgeSectionDraft } from "@internal/types/page";
 import { AssistantProposal } from "@mystudio/ui/assistant-proposal";
 import { Button } from "@mystudio/ui/button";
+import { SelectField, SelectItem } from "@mystudio/ui/select";
 import { TextField } from "@mystudio/ui/text-field";
 
+import { blockTexts } from "../../document/sections/copy-fields";
 import type { SectionAssistant } from "../section-builder/SectionProposalReview";
 import {
   type AskAiFailure,
+  type AskAiField,
   type AskAiOption,
   type AskAiUndo,
   applyHeading,
   canUndo,
   collectOptions,
+  textValue,
+  undoText,
 } from "./ask-ai";
 
 // Three requests, one for each version. Each one is checked by the server like any section request.
@@ -28,6 +33,8 @@ type Props = {
   /** The saved revision. A newer one clears any versions that are still waiting for a choice. */
   revision: number;
   section: PageForgeSectionDraft;
+  /** The text to ask about. The heading when left out. */
+  field?: AskAiField;
   onApply: (next: PageForgeSectionDraft) => void;
 };
 
@@ -41,6 +48,8 @@ async function requestVersions(
     prompt: string;
     revision: number;
     title: string;
+    description?: string;
+    text?: NonNullable<Parameters<SectionAssistant["propose"]>[0]["selected"]>["text"];
   },
 ): Promise<(AskAiOption | AskAiFailure)[] | undefined> {
   const results: (AskAiOption | AskAiFailure)[] = [];
@@ -50,7 +59,12 @@ async function requestVersions(
         prompt: input.prompt,
         requestId: crypto.randomUUID(),
         revision: input.revision,
-        selected: { id: input.id, title: input.title },
+        selected: {
+          description: input.description,
+          id: input.id,
+          text: input.text,
+          title: input.title,
+        },
       });
       if (!input.isCurrent()) return undefined;
       results.push(result);
@@ -62,18 +76,20 @@ async function requestVersions(
   return results;
 }
 
-// One version beside the current heading, with its own Use this action.
+// One version beside the current text, with its own Use this action.
 function AskAiVersion({
   current,
   index,
   option,
   pending,
+  suggested,
   use,
 }: {
   current: string;
   index: number;
   option: AskAiOption;
   pending: boolean;
+  suggested: string;
   use: () => void;
 }) {
   const t = useMessages().studio.sectionTools.askAi;
@@ -85,7 +101,7 @@ function AskAiVersion({
         draftNote={t.draftNote}
         layout="comparison"
         status={t.notApplied}
-        suggestedCopy={option.heading}
+        suggestedCopy={suggested}
         suggestedLabel={t.suggested}
         summary={option.summary}
         title={`${t.suggested} ${index + 1}`}
@@ -102,9 +118,16 @@ function AskAiVersion({
   );
 }
 
-/** Asks AI for alternative headings beside the selected section. Nothing is saved from here. */
-export function SimpleAskAi({ assistant, revision, section, onApply }: Props) {
-  const t = useMessages().studio.sectionTools.askAi;
+/** Asks AI for alternative versions of one text of the selected section. Nothing is saved from here. */
+export function SimpleAskAi({ assistant, revision, section, field = "title", onApply }: Props) {
+  const messages = useMessages().studio.sectionTools.askAi;
+  const intro = field === "description";
+  const block = typeof field === "string" ? undefined : field;
+  const t = {
+    ...messages,
+    ...(intro ? messages.intro : undefined),
+    ...(block ? messages.text : undefined),
+  };
   const [open, setOpen] = useState(false);
   const [prompt, setPrompt] = useState("");
   const [options, setOptions] = useState<AskAiOption[]>([]);
@@ -115,6 +138,9 @@ export function SimpleAskAi({ assistant, revision, section, onApply }: Props) {
   const session = useRef(0);
   const savedRevision = useRef(revision);
   const title = section.document.header?.title ?? "";
+  const current = textValue(section, field) ?? "";
+  // The server returns the intro or a block text of a version as its body.
+  const textOf = (option: AskAiOption) => (field === "title" ? option.heading : option.body);
 
   useEffect(() => {
     if (savedRevision.current === revision) return;
@@ -133,10 +159,12 @@ export function SimpleAskAi({ assistant, revision, section, onApply }: Props) {
     setNotice(undefined);
     setOptions([]);
     const results = await requestVersions(assistant, {
+      description: intro ? current : undefined,
       id: section.id,
       isCurrent: () => token === session.current,
       prompt: text,
       revision,
+      text: block ? { ...block, value: current } : undefined,
       title,
     });
     if (!results) return;
@@ -157,14 +185,14 @@ export function SimpleAskAi({ assistant, revision, section, onApply }: Props) {
         setNotice(result.error === "changed" ? "stale" : "failed");
         return;
       }
-      if (result.section.document.header?.title !== option.heading) {
+      if (textValue(result.section, field) !== textOf(option)) {
         setOptions([]);
         setNotice("failed");
         return;
       }
       const before = structuredClone(section);
-      onApply(applyHeading(section, option.heading));
-      setUndo({ before, heading: option.heading, sectionId: section.id });
+      onApply(applyHeading(section, textOf(option), field));
+      setUndo({ before, sectionId: section.id, value: textOf(option) });
       setOptions([]);
       setNotice("applied");
     } catch {
@@ -182,8 +210,8 @@ export function SimpleAskAi({ assistant, revision, section, onApply }: Props) {
   }
 
   function revert() {
-    if (!undo || !canUndo(undo, section)) return;
-    onApply(undo.before);
+    if (!undo || !canUndo(undo, section, field)) return;
+    onApply(undoText(undo, section, field));
     setUndo(undefined);
     setNotice(undefined);
   }
@@ -195,7 +223,7 @@ export function SimpleAskAi({ assistant, revision, section, onApply }: Props) {
       </Button>
     );
 
-  const undoable = canUndo(undo, section);
+  const undoable = canUndo(undo, section, field);
   const message: Partial<Record<Notice, string>> = {
     applied: t.applied,
     dismissed: t.dismissed,
@@ -225,12 +253,13 @@ export function SimpleAskAi({ assistant, revision, section, onApply }: Props) {
       )}
       {options.map((option, index) => (
         <AskAiVersion
-          current={title}
+          current={current}
           index={index}
           // biome-ignore lint/suspicious/noArrayIndexKey: the versions are a fixed list that is never reordered
           key={`${index}-${option.ticket}`}
           option={option}
           pending={pending}
+          suggested={textOf(option)}
           use={() => use(option)}
         />
       ))}
@@ -246,5 +275,34 @@ export function SimpleAskAi({ assistant, revision, section, onApply }: Props) {
       )}
       {undo && !undoable && <p role="status">{t.undoUnavailable}</p>}
     </section>
+  );
+}
+
+/** Lets the owner choose one text of a text or card block, then asks AI about it. */
+export function SimpleAskAiText(props: Omit<Props, "field">) {
+  const t = useMessages().studio.sectionTools.askAi.text;
+  const [chosen, setChosen] = useState("");
+  const texts = blockTexts(props.section).map((item) => ({
+    ...item,
+    key: `${item.blockId}.${item.name}`,
+  }));
+  const text = texts.find((item) => item.key === chosen) ?? texts[0];
+  if (!text) return null;
+  return (
+    <div className="grid min-w-0 gap-sm">
+      <SelectField label={t.choose} onValueChange={setChosen} value={text.key}>
+        {texts.map((item) => (
+          <SelectItem key={item.key} value={item.key}>
+            {`${t.fields[item.field.label as keyof typeof t.fields]}: ${item.field.value.slice(0, 40)}`}
+          </SelectItem>
+        ))}
+      </SelectField>
+      {/* A new choice starts a new conversation, so versions never cross between texts. */}
+      <SimpleAskAi
+        {...props}
+        field={{ blockId: text.blockId, name: text.name }}
+        key={`${props.section.id}.${text.key}`}
+      />
+    </div>
   );
 }

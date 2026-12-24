@@ -1,5 +1,5 @@
 import type { Starter } from "./starter-kit";
-import { copy, fixtureId, intro, link, starterPage } from "./starter-kit";
+import { copy, fixtureId, intro, link, list, starterPage } from "./starter-kit";
 
 /**
  * Earlier versions of starters whose content has since changed. Published sites copy their
@@ -46,6 +46,79 @@ const restaurantMenuV1 = {
     ]),
   ],
   version: 1,
+} satisfies Starter;
+
+const restaurantMenuV2 = {
+  category: "Business",
+  id: "restaurant-menu",
+  label: "Restaurant and QR Menu",
+  pages: [
+    starterPage(40, "intro", "Home", "flow", [
+      intro(
+        "Olive & Ember",
+        "A seasonal, wood-fired neighbourhood kitchen. Sample copy: replace the name, dishes and details with your own.",
+      ),
+      list("features", "Why guests come back", [
+        {
+          body: "Vegetables and fish from a short list of growers, changed with the seasons.",
+          icon: "sparkles",
+          title: "Seasonal menu",
+        },
+        {
+          body: "Small plates for sharing, then a short list of wood-fired mains.",
+          icon: "check",
+          title: "Shared plates",
+        },
+        {
+          body: "Ask the team about allergies and dietary needs before you order.",
+          icon: "star",
+          title: "Dietary care",
+        },
+      ]),
+      copy("Opening hours", "Tuesday to Sunday, 12:00 to 22:00. Closed Monday. Sample hours."),
+      copy(
+        "Find us",
+        "Sample address: 12 Example Street. Ask about private dining for groups of up to twelve.",
+      ),
+      link("View the menu", { pageId: fixtureId(41), type: "page" }),
+      link("Open sample booking", { type: "external", url: "https://example.com/booking" }),
+    ]),
+    starterPage(41, "menu", "Menu", "flow", [
+      {
+        body: "Prices in euros. Ask the team about allergies before ordering.",
+        heading: "Seasonal menu",
+        kind: "text",
+        menu: {
+          categories: [
+            {
+              items: [
+                { dietary: "Vegan", name: "Marinated olives", price: 4.5 },
+                { dietary: "Vegetarian", name: "Market salad", price: 6.5 },
+              ],
+              name: "Small plates",
+            },
+            {
+              items: [
+                { dietary: "Vegan", name: "Wood-fired vegetables", price: 12.5 },
+                { name: "Catch of the day" },
+              ],
+              name: "Mains",
+            },
+            {
+              items: [
+                { dietary: "Vegetarian", name: "Olive oil cake", price: 6 },
+                { dietary: "Vegan", name: "Dark chocolate sorbet", price: 5.5 },
+              ],
+              name: "Desserts",
+            },
+          ],
+          currency: "EUR",
+        },
+        schemaVersion: 1,
+      },
+    ]),
+  ],
+  version: 2,
 } satisfies Starter;
 
 const portfolioV1 = {
@@ -98,6 +171,7 @@ const serviceEventV1 = {
 
 export const pageForgeRetiredStarters: readonly Starter[] = [
   restaurantMenuV1,
+  restaurantMenuV2,
   portfolioV1,
   serviceEventV1,
 ];

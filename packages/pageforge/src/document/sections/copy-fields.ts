@@ -246,3 +246,19 @@ export function sectionTextFields(section: PageSection): SectionTextField[] {
   if (footer && footer.enabled !== false) add("footer", regionFields(document, "footer"));
   return result;
 }
+
+export const blockTextNames = ["heading", "body", "title", "description"] as const;
+export type BlockTextName = (typeof blockTextNames)[number];
+export type BlockText = { blockId: string; name: BlockTextName; field: CopyField };
+
+/** The texts of text and card blocks. Each command changes that one text. */
+export function blockTexts(section: PageSection): BlockText[] {
+  return sectionTextFields(section).flatMap(({ field, scope }) => {
+    const command = field.command(field.value);
+    if (command.type !== "update") return [];
+    const { changes } = command;
+    if (changes.kind !== "text" && changes.kind !== "card") return [];
+    const name = blockTextNames.find((key) => key in changes);
+    return name ? [{ blockId: scope, field, name }] : [];
+  });
+}

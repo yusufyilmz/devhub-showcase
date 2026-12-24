@@ -717,6 +717,12 @@ export const studioTr: StudioMessages = {
       dismissed: "Öneriler kapatıldı. Taslağın değişmedi.",
       draftNote: "Hiçbir şey otomatik olarak yayımlanmaz veya kaydedilmez.",
       failed: "Öneriler hazırlanamadı. Pro hakkını kontrol edip yeniden deneyin.",
+      intro: {
+        prompt: "Bu giriş metni ne söylemeli?",
+        title: "Bu giriş metni hakkında yapay zekâya sor",
+        undoUnavailable:
+          "Uyguladıktan sonra giriş metnini değiştirdiğin için geri alma artık kullanılamaz.",
+      },
       missing: "Doğrulanması gereken bilgiler",
       notApplied: "Uygulanmadı",
       now: "Şimdi",
@@ -724,6 +730,20 @@ export const studioTr: StudioMessages = {
       prompt: "Bu başlık ne söylemeli?",
       stale: "Sayfa inceleme sırasında değişti. Öneriler temizlendi.",
       suggested: "Önerilen",
+      text: {
+        choose: "Geliştirilecek metin",
+        fields: {
+          Description: "Açıklama",
+          Heading: "Başlık",
+          Subtitle: "Alt başlık",
+          Text: "Metin",
+          Title: "Başlık",
+        },
+        prompt: "Bu metin ne söylemeli?",
+        title: "Bu metin hakkında yapay zekâya sor",
+        undoUnavailable:
+          "Uyguladıktan sonra metni değiştirdiğin için geri alma artık kullanılamaz.",
+      },
       title: "Bu başlık hakkında yapay zekâya sor",
       undo: "Geri al",
       undoUnavailable:

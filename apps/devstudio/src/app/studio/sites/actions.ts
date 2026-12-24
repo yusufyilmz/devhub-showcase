@@ -32,6 +32,7 @@ import {
   sitesPath,
 } from "@/features/pageforge/routes";
 import { optionalSiteHandle } from "@/features/pageforge/site-builder/optional-site-handle";
+import { saveFirstDesign } from "@/features/pageforge/site-builder/save-first-design";
 import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 function reason(error: unknown) {
@@ -95,6 +96,16 @@ function startingDesign(name: string, form: FormData) {
   }
 }
 
+/** A starting layout is saved as a design when it is allocated; an empty page is not. */
+async function saveBlankDesign(
+  drafts: Parameters<typeof saveFirstDesign>[0],
+  { siteId, pageId }: { siteId: string; pageId: string },
+  start: ReturnType<typeof startingDesign>,
+  form: FormData,
+) {
+  if (!start && form.get("editor") === "simple") await saveFirstDesign(drafts, siteId, pageId);
+}
+
 export async function createPageFromTitle(
   siteId: string | null,
   _previous: { error?: string; title: string },
@@ -129,6 +140,7 @@ export async function createPageFromTitle(
     } else {
       const locale = await getInterfaceLocale(path);
       const result = await drafts.createFirstPage(name, draftSlug, locale, requestId, start);
+      await saveBlankDesign(drafts, result, start, form);
       destination = pagePath(result.siteId, result.pageId);
     }
   } catch (error) {
@@ -385,6 +397,8 @@ async function redirectToNewSite(
 ): Promise<never> {
   const suffix = simple ? "?editor=simple" : "";
   if (simple) {
+    const created = await drafts.listPages(siteId).catch(() => []);
+    for (const { id } of created) await saveFirstDesign(drafts, siteId, id);
     const site = await drafts.readSite(siteId).catch(() => null);
     const home = site?.settings.homePageId;
     if (home) redirect(`${pagePath(siteId, home)}${suffix}`);

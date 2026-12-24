@@ -64,13 +64,13 @@ export const RestaurantMenu: Story = {
       throw new Error("The dark choice must update the rendered starter appearance.");
     }
 
-    followPreviewFragment(canvas.getByRole("link", { name: "View the menu" }));
-    await canvas.findByRole("heading", { level: 2, name: "Menu" });
+    followPreviewFragment(canvas.getByRole("link", { name: "See the menu" }));
+    await canvas.findByRole("heading", { level: 2, name: "Seasonal menu" });
     if (!preview.querySelector('[data-mode="dark"]')) {
       throw new Error("Navigating between preview pages must preserve the selected appearance.");
     }
     followPreviewFragment(canvas.getByRole("link", { name: "Skip to content" }));
-    await canvas.findByRole("heading", { level: 2, name: "Menu" });
+    await canvas.findByRole("heading", { level: 2, name: "Seasonal menu" });
 
     await userEvent.click(canvas.getByRole("button", { name: "Desktop" }));
     await userEvent.click(canvas.getByRole("button", { name: "Light" }));

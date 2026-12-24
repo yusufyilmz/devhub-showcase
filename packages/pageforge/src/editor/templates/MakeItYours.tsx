@@ -193,7 +193,14 @@ export function MakeItYours({
                 ))}
               </fieldset>
             </div>
-            <StarterPreview device={device} look={look} size="large" starter={starter} />
+            <StarterPreview
+              device={device}
+              look={look}
+              pages={included}
+              size="large"
+              starter={starter}
+              title={title.trim() || starter.label}
+            />
           </section>
         </div>
       </div>
