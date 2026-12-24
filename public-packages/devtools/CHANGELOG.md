@@ -1,5 +1,21 @@
 # @mystudio/devtools
 
+## 2.2.0
+
+### Minor Changes
+
+- 1a94455: `devtools check conventions` now checks naming and imports in every source root listed in `sourceFolders`, including roots without `src/`. It also fails on an unknown `--rule` name instead of reporting zero findings. Fix or remove any script that passes one, such as `--rule barrel-imports`.
+  
+  It also accepts `--changed --all`, which checks every file that a branch changes, including committed ones.
+- 1a94455: Add `devtools generate exports`. It fills `exports` and `publishConfig.exports` from a package's source folders and its `exports.config.json`. `devtools check exports` now fails when those lists are out of date. Packages without the config file are unaffected.
+
+### Patch Changes
+
+- 1a94455: `devtools skills install` and `devtools generate catalog --ui` add a "Component index" heading to a new UI catalog, so markdownlint accepts its heading levels.
+- 1a94455: The `developing-page` skill now starts by naming the page's job and ends with checks of the running page: main action, long text, states, next steps and narrow layout. The `using-mystudio-ui` skill also asks for every real state of a control and one shadow level per surface.
+  
+  `using-mystudio-ui` now keeps its rules and export table in `SKILL.md` and moves its steps into four workflows: choose a control, fix missing styles, change a theme preference and scope a preview. `devtools skills install using-mystudio-ui` copies them too. An app with an earlier copy needs `--force` once.
+
 ## 2.1.0
 
 ### Minor Changes
