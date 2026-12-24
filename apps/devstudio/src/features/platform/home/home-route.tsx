@@ -3,7 +3,7 @@ import { StudioCompanion } from "@internal/assistant/companion/ui";
 import { getMessages, type Locale } from "@internal/config/i18n";
 import type { PageAction } from "@internal/types";
 
-import { ProfileMenu } from "@/components/account-menu/ProfileMenu";
+import { ProfileMenu } from "@/components/account-menu";
 import { saveAccountLocaleAction } from "@/features/account/services/save-account-locale";
 import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import { newSitePath } from "@/features/pageforge/routes";

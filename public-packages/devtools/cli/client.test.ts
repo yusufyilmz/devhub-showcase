@@ -150,9 +150,9 @@ describe("standalone client", () => {
     onTestFinished(f.cleanup);
     f.write("repo-cli.json", JSON.stringify({ figma: { pages: ["9:1"] }, uiSource: "components" }));
     f.write("components/Sample.figma.ts", "// node-id=3-5");
-    f.write("tools/configs/ui-effects/component-baseline.json", "{}");
-    f.write("tools/configs/ui-effects/allowlist.json", "[]");
-    f.write("tools/configs/ui-effects/figma-snapshot.json", '{"nodes":{}}');
+    f.write(".config/ui-effects/component-baseline.json", "{}");
+    f.write(".config/ui-effects/allowlist.json", "[]");
+    f.write(".config/ui-effects/figma-snapshot.json", '{"nodes":{}}');
     const result = f.run(
       "check",
       "ui-effects",
@@ -163,7 +163,7 @@ describe("standalone client", () => {
     );
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain('exportEffects(["3:5"], "9:1")');
-    f.write("tools/configs/ui-effects/figma-export.js", "// Client exporter");
+    f.write(".config/ui-effects/figma-export.js", "// Client exporter");
     expect(f.run("check", "ui-effects", "--figma-script").stdout).toContain("// Client exporter");
   });
 

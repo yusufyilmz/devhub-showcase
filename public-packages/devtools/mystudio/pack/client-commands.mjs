@@ -113,10 +113,10 @@ export async function checkClientCommands(t, dir) {
     const diff = cli("figma", "diff", "--from", "1.json", "--to", "2.json", "--json");
     client.assert.equal(JSON.parse(diff).changes[0].code.export, "SampleWidget");
 
-    mkdirSync(join(root, "tools/configs/ui-effects"), { recursive: true });
-    write("tools/configs/ui-effects/component-baseline.json", "{}");
-    write("tools/configs/ui-effects/allowlist.json", "[]");
-    write("tools/configs/ui-effects/figma-snapshot.json", '{"nodes":{}}');
+    mkdirSync(join(root, ".config/ui-effects"), { recursive: true });
+    write(".config/ui-effects/component-baseline.json", "{}");
+    write(".config/ui-effects/allowlist.json", "[]");
+    write(".config/ui-effects/figma-snapshot.json", '{"nodes":{}}');
     write("client-ui/Sample.figma.ts", "// node-id=3-5");
     const script = cli("check", "ui-effects", "--figma-script");
     client.assert.match(script, /async function exportEffects/);

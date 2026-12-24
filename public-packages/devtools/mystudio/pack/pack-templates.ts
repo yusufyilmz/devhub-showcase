@@ -7,10 +7,10 @@ const output = resolve(root, "dist");
 // Start each archive from a clean build so renamed commands are not shipped twice.
 rmSync(output, { force: true, recursive: true });
 
-// The check defaults sit directly in config/.
-const checkDefaults = readdirSync(resolve(root, "config"), { withFileTypes: true })
+// The check defaults sit directly in .config/.
+const checkDefaults = readdirSync(resolve(root, ".config"), { withFileTypes: true })
   .filter((entry) => entry.isFile() && entry.name !== ".DS_Store")
-  .map((entry) => `config/${entry.name}`);
+  .map((entry) => `.config/${entry.name}`);
 
 for (const asset of [
   "agents/instructions/templates",

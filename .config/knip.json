@@ -14,7 +14,6 @@
     "public-packages/devtools/mystudio/pageforge/pageforge-release-sizing.mjs",
     "public-packages/devtools/mystudio/publish/cli.ts",
     "public-packages/devtools/mystudio/publish/pack.mjs",
-    "public-packages/devtools/testing/support/pglite-template.ts",
     "public-packages/devtools/mystudio/design-library/compare-design-library.mjs"
   ],
   "ignoreIssues": {
@@ -73,8 +72,8 @@
       "entry": [
         "checks/check-*.ts",
         "*/cli.ts",
-        "integrations/mystudio/setup/cli.ts",
-        "integrations/mystudio/catalog/ui-registry.ts"
+        "mystudio/setup/cli.ts",
+        "mystudio/catalog/ui-registry.ts"
       ],
       "includeEntryExports": false
     },

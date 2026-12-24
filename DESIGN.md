@@ -961,7 +961,7 @@ Use [Card](public-packages/ui/src/cards/card/Card.tsx) from `@mystudio/ui/card`.
 
 Use `<Input textarea rows={3} />` to show three lines and scroll when the text exceeds them. Omit `rows` to let the styled field grow with its content.
 
-[Input](public-packages/ui/src/forms/input/input.tsx) is 36px tall by default, 44px with `density="comfortable"` and 59px with `size="lg"`. Its multiline variant uses the same minimum heights. Both use `border-input`, `bg-card`, `rounded-2xl` and `shadow-md`. Keyboard focus adds a ring. Errors use a destructive border and a tinted focus ring. Disabled fields use 60% opacity.
+[Input](public-packages/ui/src/forms/input/Input.tsx) is 36px tall by default, 44px with `density="comfortable"` and 59px with `size="lg"`. Its multiline variant uses the same minimum heights. Both use `border-input`, `bg-card`, `rounded-2xl` and `shadow-md`. Keyboard focus adds a ring. Errors use a destructive border and a tinted focus ring. Disabled fields use 60% opacity.
 
 [Textarea](public-packages/ui/src/forms/textarea/Textarea.tsx) starts at 64px with `rounded-md` and a muted foreground border. Its large size starts at 107px with card fill and larger corners. Check the [resting shadow](#which-components-need-a-shadow) with the foundation loaded.
 

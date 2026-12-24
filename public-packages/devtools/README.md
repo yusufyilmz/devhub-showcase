@@ -33,7 +33,7 @@ The layout by folder:
 | [checks/](checks/) | Standalone checks, the check dispatcher and the grouped checks: [conventions/](checks/conventions/), [health/](checks/health/), [kebab-folders/](checks/kebab-folders/) and [links/](checks/links/). |
 | [ci/](ci/) | Playwright summaries, screenshot reports and the portable deployment selection. |
 | [cli/](cli/) | The command router, the MyStudio registration in [mystudio-commands.ts](cli/mystudio-commands.ts) and the command catalog. |
-| [config/](config/) | Default check files. |
+| [.config/](.config/) | Default check files. |
 | [lint/](lint/) | Biome presets. |
 | [compile/](compile/) | [TypeScript](compile/typescript/) and [tsdown](compile/tsdown/) presets. |
 | [design/](design/) | Figma commands ([figma/](design/figma/)), UI model sync ([sync-ui-models/](design/sync-ui-models/)) and UI effects ([ui-effects/](design/ui-effects/)). |
@@ -60,7 +60,7 @@ Install `@mystudio/devtools` as a development dependency. In this workspace use 
 | tsdown | Install `tsdown` in the library. Import `defineLibraryConfig` from `@mystudio/devtools/tsdown` and export `defineLibraryConfig()`. The CLI works without this optional peer. |
 | Dependency Cruiser | Extend `require("@mystudio/devtools/checks/dependency-cruiser.cjs")` with the host's additional import rules. |
 
-The CLI uses [bundled check defaults](config/) in both the workspace and the installed archive. A file with the same name in the client's `tools/configs/` overrides that check. Set `checkConfigDirectory` in `repo-cli.json` to choose another project-relative directory. Missing files use the bundled defaults. The duplicate check reads `jscpd.json`, or `.jscpd.json` if a project still uses it.
+The CLI uses [bundled check defaults](.config/) in both the workspace and the installed archive. A file with the same name in the client's `.config/` overrides that check. Set `checkConfigDirectory` in `repo-cli.json` to choose another project-relative directory. Missing files use the bundled defaults. The duplicate check reads `jscpd.json`, or `.jscpd.json` if a project still uses it.
 
 ## Studio tools
 
@@ -302,7 +302,7 @@ For a single app, the default host is the root `package.json` and `uiSource` def
 - `generate types` needs local Supabase, Biome and `supabase.typesFile`. It validates and formats the result before writing the file.
 - `figma sync-ui-models` copies the listed TypeScript sources and rewrites configured imports. Preview with `--dry-run`. `generate catalog --ui` selects `uiPackage`.
 - `generate catalog --ui` updates the package's catalog when `uiPackage` is in the workspace. When it comes from npm, the command writes its component list to `UI-CATALOG.md` at the project root. In an existing file, put `<!-- BEGIN:component-catalog -->` and `<!-- END:component-catalog -->` around the list first. Text outside the markers is kept. Check it with `check catalogs --ui`.
-- `check ui-effects` reads `component-baseline.json`, `figma-snapshot.json` and `allowlist.json` from the `ui-effects/` folder under `checkConfigDirectory` (default `tools/configs`), or from that directory itself with a `ui-effects-` prefix. For `--figma-script --design-library`, set the first ID in `figma.pages` to the client's design library page.
+- `check ui-effects` reads `component-baseline.json`, `figma-snapshot.json` and `allowlist.json` from the `ui-effects/` folder under `checkConfigDirectory` (default `.config`), or from that directory itself with a `ui-effects-` prefix. For `--figma-script --design-library`, set the first ID in `figma.pages` to the client's design library page.
 
 Set `health.externalClasses` to class prefixes that other libraries add at runtime, such as `["rdp-"]`. The unused CSS check skips them. List unused names you want to keep in `health.keptCss`, such as `[".site-header", "--clr-*"]`. A trailing `*` keeps every name with that start.
 
@@ -353,7 +353,7 @@ Append `--list` to `devtools check health`, `verify` or `verify --full` to previ
 
 ### Add or remove a check
 
-1. Add a flag to an existing category or create `checks/check-<name>.ts` with Commander. The [dispatcher](cli/register.ts) discovers `check-<name>.ts` files automatically. Add its one-line summary to [help.ts](shared/cli/help.ts). Keep tests beside the command. Put reusable defaults in [config/](config/) and resolve them with `configFile()` from [shared/configs.ts](shared/configs.ts), as the [imports command](checks/check-imports.ts) does. Read project data from the host root.
+1. Add a flag to an existing category or create `checks/check-<name>.ts` with Commander. The [dispatcher](cli/register.ts) discovers `check-<name>.ts` files automatically. Add its one-line summary to [help.ts](shared/cli/help.ts). Keep tests beside the command. Put reusable defaults in [.config/](.config/) and resolve them with `configFile()` from [shared/configs.ts](shared/configs.ts), as the [imports command](checks/check-imports.ts) does. Read project data from the host root.
 2. Add a script such as `"check:unused:docs": "devtools check unused --docs"` in the host [package.json](../../package.json). Keep root scripts for options or variants that should appear as distinct tasks.
 3. Register `//#check:<name>` under `tasks` in [turbo.json](../../turbo.json). Set `cache` to `false` for live checks. Add the task ID to the appropriate `dependsOn` list. Remove it from that list to stop running it in the group. For verification, add parallel checks to `//#verify:checks` so they finish before TypeScript.
 4. Preview the group and run the standalone command. A health check can use [runHealthCheck](checks/health/result.ts) to return details. One parent writes the report. Never include raw logs or secrets.

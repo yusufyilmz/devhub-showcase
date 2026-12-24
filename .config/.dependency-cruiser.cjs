@@ -1,4 +1,4 @@
-const defaults = require("../public-packages/devtools/config/.dependency-cruiser.cjs");
+const defaults = require("../public-packages/devtools/.config/.dependency-cruiser.cjs");
 
 module.exports = {
   ...defaults,

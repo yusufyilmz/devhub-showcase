@@ -15,7 +15,7 @@ describe("check presets", () => {
     const knip = host.write("quality/knip.json", "{}");
     expect(configFile("knip.json", host.root)).toBe(knip);
     expect(configFile(".depcheckrc", host.root)).toBe(
-      join(import.meta.dirname, "../config/.depcheckrc"),
+      join(import.meta.dirname, "../.config/.depcheckrc"),
     );
     host.write("repo-cli.json", JSON.stringify({ checkConfigDirectory: "../outside" }));
     expect(() => configFile("knip.json", host.root)).toThrow("Unsafe project path");
@@ -24,17 +24,17 @@ describe("check presets", () => {
   it("uses only the overrides supplied by the selected project", ({ onTestFinished }) => {
     const host = project();
     onTestFinished(host.cleanup);
-    const knip = host.write("tools/configs/knip.json", "{}");
+    const knip = host.write(".config/knip.json", "{}");
     expect(configFile("knip.json", host.root)).toBe(knip);
     expect(configFile(".depcheckrc", host.root)).toBe(
-      join(import.meta.dirname, "../config/.depcheckrc"),
+      join(import.meta.dirname, "../.config/.depcheckrc"),
     );
   });
 
   it("reads the indexed Markdown rules during a staged check", ({ onTestFinished }) => {
     const index = project();
     onTestFinished(index.cleanup);
-    const preset = index.write("public-packages/devtools/config/.markdownlint-cli2.jsonc", "{}");
+    const preset = index.write("public-packages/devtools/.config/.markdownlint-cli2.jsonc", "{}");
     expect(configFile(".markdownlint-cli2.jsonc", index.root)).toBe(preset);
   });
 });

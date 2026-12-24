@@ -72,7 +72,6 @@ function findCandidates(rows) {
   });
 }
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: script
 async function audit(figma) {
   const rows = [];
   const pages = [];

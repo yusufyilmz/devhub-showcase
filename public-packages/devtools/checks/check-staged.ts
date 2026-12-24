@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { lstatSync } from "node:fs";
 import { basename, join, matchesGlob } from "node:path";
 
-import { Command, Option } from "commander";
+import { Argument, Command, Option } from "commander";
 
 import { checkStagedSkills } from "../agents/skills/changes.ts";
 import { guards, hasScript, manifest, stagedPaths, withIndex } from "../repository/pr/staged.ts";
@@ -73,7 +73,6 @@ function check(directory: string, paths: string[], task: string) {
   if (task === "biome") return lint(directory, lintFiles(directory, paths, "biome"), false);
   if (task === "markdown")
     return lint(directory, lintFiles(directory, paths, "markdownlint-cli2"), true);
-  throw new Error("Unknown staged check");
 }
 
 type Options = { list?: boolean; precommit?: boolean; stagedRoot?: string };
@@ -99,7 +98,17 @@ function main(task: string | undefined, options: Options) {
 try {
   new Command("devtools check")
     .description("Check the staged Git snapshot using the check group in turbo.json")
-    .argument("[task]", "Only check biome, markdown, skills, catalogs, conventions or agents")
+    .addArgument(
+      // Commander rejects other names, even when nothing is staged.
+      new Argument("[task]", "Only check one staged task").choices([
+        "biome",
+        "markdown",
+        "skills",
+        "catalogs",
+        "conventions",
+        "agents",
+      ]),
+    )
     .addOption(
       new Option("--staged-root <directory>", "Use an existing Git snapshot for one task").env(
         "STAGED_CHECK_ROOT",

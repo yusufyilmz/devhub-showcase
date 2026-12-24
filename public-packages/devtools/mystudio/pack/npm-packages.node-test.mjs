@@ -389,12 +389,12 @@ async function checkTools(t, dir, entries, pkg, workspace, folder) {
   for (const file of entries) {
     t.assert.match(
       file,
-      /^package\/(?:LICENSE|README\.md|package\.json|dist\/(?:.*\.(?:js|d\.ts)|(?:lint|compile\/typescript)\/[^/]+\.json|config\/[^/]+|(?:[\w-]+\/)+templates\/.*\.hbs))$/,
+      /^package\/(?:LICENSE|README\.md|package\.json|dist\/(?:.*\.(?:js|d\.ts)|(?:lint|compile\/typescript)\/[^/]+\.json|\.config\/[^/]+|(?:[\w-]+\/)+templates\/.*\.hbs))$/,
     );
   }
   t.assert.ok(!Object.hasOwn(pkg.dependencies, "tsx"));
-  const defaults = join(folder, "config");
-  const prefix = "package/dist/config/";
+  const defaults = join(folder, ".config");
+  const prefix = "package/dist/.config/";
   const presets = readdirSync(defaults, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name !== ".DS_Store")
     .map((entry) => entry.name);
@@ -421,7 +421,7 @@ async function checkTools(t, dir, entries, pkg, workspace, folder) {
        import { readFileSync } from "node:fs";
        process.stdout.write(readFileSync(configFile("jscpd.json")));`,
   );
-  t.assert.equal(duplicateConfig, readFileSync(join(folder, "config/jscpd.json"), "utf8"));
+  t.assert.equal(duplicateConfig, readFileSync(join(folder, ".config/jscpd.json"), "utf8"));
   checkImports(
     dir,
     Object.keys(pkg.exports)

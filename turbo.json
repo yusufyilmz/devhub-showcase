@@ -128,12 +128,14 @@
     "//#check:unused:code": { "cache": false },
     "//#check:unused:deps": { "cache": false },
     "//#check:unused:docs": { "cache": false },
+    "//#check:unused:files": { "cache": false },
     "//#check:workspaces:depcheck": { "cache": false },
     "//#health:pr:tasks": {
       "dependsOn": [
         "//#lint:docs",
         "//#check:unused:docs",
         "//#check:unused:code",
+        "//#check:unused:files",
         "//#check:css",
         "//#check:file-size",
         "//#check:todos",

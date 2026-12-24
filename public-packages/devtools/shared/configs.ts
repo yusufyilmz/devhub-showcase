@@ -5,11 +5,11 @@ import { projectPath } from "./repository/project.ts";
 import { repoRoot } from "./repository/repository.ts";
 import { readSettings } from "./settings.ts";
 
-const defaults = join(import.meta.dirname, "../config");
+const defaults = join(import.meta.dirname, "../.config");
 
 /** Project-owned inputs such as design snapshots have no bundled fallback. */
 export function projectConfigPath(name: string, root = repoRoot) {
-  const directory = readSettings(root).checkConfigDirectory ?? "tools/configs";
+  const directory = readSettings(root).checkConfigDirectory ?? ".config";
   return projectPath(root, join(directory, name));
 }
 

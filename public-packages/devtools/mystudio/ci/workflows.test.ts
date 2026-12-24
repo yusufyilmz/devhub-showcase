@@ -274,6 +274,8 @@ describe("GitHub workflows", () => {
     const active = new Set(steps.map((step: { id?: string }) => step.id));
     const env: Record<string, string> = {};
     for (const [name, expression] of Object.entries<string>(gate.env)) {
+      // Linux bash rejects other names; the older bash on macOS lets them through.
+      expect(name).toMatch(/^[A-Z_]+$/);
       const id = /steps\.(\w+)\.outcome/.exec(expression)?.[1];
       env[name] = id && active.has(id) ? "success" : "";
     }

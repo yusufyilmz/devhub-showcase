@@ -33,6 +33,11 @@ describe("moduleKind", () => {
       "module",
     );
   });
+  it("treats an icon built by createLucideIcon as a component", () => {
+    expect(kind('export const GitHubIcon = createLucideIcon("github", []);', "Brand.tsx")).toBe(
+      "component",
+    );
+  });
   it("detects components, including providers declared beside a context", () => {
     expect(kind("export const Button = memo(() => null);", "Button.tsx")).toBe("component");
     expect(

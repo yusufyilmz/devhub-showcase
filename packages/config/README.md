@@ -10,7 +10,7 @@ Find validated environment settings, English and Turkish messages, app URLs, sit
 | --- | --- |
 | [`@internal/config/env`](src/env/index.ts) | Validated settings and `createAppEnv` for app-specific validation. |
 | [`@internal/config/i18n`](src/i18n/index.ts) | Locale selection, formatting and typed messages via `getMessages(locale)`. |
-| [`@internal/config/i18n/react`](src/i18n/react.tsx) | Client-side `LocaleProvider` and translation hooks. |
+| [`@internal/config/i18n/react`](src/i18n/React.tsx) | Client-side `LocaleProvider` and translation hooks. |
 | [`@internal/config/urls`](src/urls/index.ts) | `BASE_URLS` for public base URLs and `urls` for app links and endpoint paths. Check the owning route before adding a caller. |
 | [`@internal/config/variables`](src/variables/index.ts) | `environment` and `site` from the server environment. Both are undefined in the browser. |
 | [`@internal/config/copy`](src/copy/index.ts) | Feature descriptions for the Studio, portfolio and fitness companions. |

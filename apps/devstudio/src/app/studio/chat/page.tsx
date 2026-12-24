@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { StudioChat } from "@internal/assistant/studio/ui";
 import { Background } from "@mystudio/ui/background";
 
-import { ProfileMenu } from "@/components/account-menu/ProfileMenu";
+import { ProfileMenu } from "@/components/account-menu";
 import { requireWorkspace } from "@/features/auth/services/get-auth";
 
 import {

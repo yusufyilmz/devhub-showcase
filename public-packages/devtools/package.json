@@ -28,7 +28,7 @@
     "./biome/nextjs.json": "./lint/nextjs.json",
     "./biome/no-self-import.template.json": "./lint/no-self-import.template.json",
     "./tsdown": "./compile/tsdown/library.ts",
-    "./checks/dependency-cruiser.cjs": "./config/.dependency-cruiser.cjs",
+    "./checks/dependency-cruiser.cjs": "./.config/.dependency-cruiser.cjs",
     "./vitest/*": "./testing/*.ts",
     "./playwright": "./testing/support/playwright-config.ts",
     "./pglite-setup": "./testing/support/pglite-setup.ts",
@@ -120,7 +120,7 @@
       "./biome/nextjs.json": "./dist/lint/nextjs.json",
       "./biome/no-self-import.template.json": "./dist/lint/no-self-import.template.json",
       "./tsdown": "./dist/compile/tsdown/library.js",
-      "./checks/dependency-cruiser.cjs": "./dist/config/.dependency-cruiser.cjs"
+      "./checks/dependency-cruiser.cjs": "./dist/.config/.dependency-cruiser.cjs"
     }
   }
 }

@@ -92,7 +92,7 @@ jobs:
           DUPLICATES: ${{ steps.duplicates.outcome }}
           DEPCHECK: ${{ steps.depcheck.outcome }}
           DEPCHECK_WORKSPACES: ${{ steps.depcheck_workspaces.outcome }}
-          UI-CATALOG: ${{ steps.ui_catalog.outcome }}
+          UI_CATALOG: ${{ steps.ui_catalog.outcome }}
           SECURITY_PROD: ${{ steps.security_prod.outcome }}
           COVERAGE: ${{ steps.coverage.outcome }}
         run: |
@@ -101,7 +101,7 @@ jobs:
             echo 'summary<<END_SUMMARY'
             echo '| Check | Result |'
             echo '| --- | --- |'
-            for name in UNUSED_DEPS UNUSED_CODE DUPLICATES DEPCHECK DEPCHECK_WORKSPACES UI-CATALOG SECURITY_PROD COVERAGE; do
+            for name in UNUSED_DEPS UNUSED_CODE DUPLICATES DEPCHECK DEPCHECK_WORKSPACES UI_CATALOG SECURITY_PROD COVERAGE; do
               if [ "${!name}" = success ]; then
                 echo "| $name | ✅ passed |"
               else

@@ -115,6 +115,12 @@ describe("staged checks", () => {
     expect(f.run()).toMatchObject({ output: expect.stringContaining("Nothing staged"), status: 0 });
   });
 
+  it("rejects an unknown task even when nothing is staged", ({ onTestFinished }) => {
+    const f = fixture();
+    onTestFinished(f.cleanup);
+    expect(f.run(["../package"]).status).toBe(1);
+  });
+
   it("accepts an explicit snapshot for a child task", ({ onTestFinished }) => {
     const f = fixture();
     onTestFinished(f.cleanup);

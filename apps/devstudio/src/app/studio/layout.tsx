@@ -19,7 +19,7 @@ import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 import { studioLayoutLabels } from "@/i18n/layout-labels";
 import { PageLanguage } from "@/i18n/PageLanguage";
 
-import { ProfileMenu } from "../../components/account-menu/ProfileMenu";
+import { ProfileMenu } from "../../components/account-menu";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },

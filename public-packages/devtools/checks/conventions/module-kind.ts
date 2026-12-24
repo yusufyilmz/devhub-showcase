@@ -24,7 +24,7 @@ function declaresComponent(value: unknown): boolean {
       (node.type === "VariableDeclarator" &&
         (init?.type === "ArrowFunctionExpression" ||
           init?.type === "FunctionExpression" ||
-          ["memo", "forwardRef"].includes(callee ?? "")))
+          ["memo", "forwardRef", "createLucideIcon"].includes(callee ?? "")))
     )
       return true;
   }
