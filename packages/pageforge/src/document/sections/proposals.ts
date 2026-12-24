@@ -20,7 +20,7 @@ const target = pageTargetSchema.extend({
   placementId: id,
   sectionId: id,
   selection: z.union([
-    z.enum(["section", "header.title"]),
+    z.enum(["section", "header.title", "header.description"]),
     pageForgeSectionFieldsSchema.keyof(),
     id,
   ]),
@@ -46,11 +46,12 @@ export type SectionProposal = {
 
 function matchesSelection(selection: string, command: SectionCommand) {
   if (selection === "section") return true;
-  if (selection === "header.title") {
+  if (selection === "header.title" || selection === "header.description") {
+    const field = selection === "header.title" ? "title" : "description";
     return (
       command.type === "set" &&
       Object.keys(command.fields).length === 1 &&
-      command.fields.header?.title !== undefined &&
+      command.fields.header?.[field] !== undefined &&
       Object.keys(command.fields.header).length === 1
     );
   }

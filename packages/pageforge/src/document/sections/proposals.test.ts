@@ -168,6 +168,20 @@ describe("Scoped section proposals", () => {
     expect(() => review({ header: { actions: [], title: "Dinner" } })).toThrow();
     expect(() => review({ footer: { enabled: false }, header: { title: "Dinner" } })).toThrow();
   });
+  it("restricts a selected intro to copy edits", () => {
+    const selected = { ...target, selection: "header.description" as const };
+    const review = (fields: unknown) =>
+      reviewSectionProposal({ ...host, target: selected }, services(), {
+        ...request,
+        commands: [{ fields, type: "set" }],
+        target: selected,
+      });
+    expect(
+      review({ header: { description: "Open late" } }).after.document.header?.description,
+    ).toBe("Open late");
+    expect(() => review({ header: { title: "Dinner" } })).toThrow();
+    expect(() => review({ header: { actions: [], description: "Open late" } })).toThrow();
+  });
   it("previews a header-only change and applies the same edit as one manual intent", () => {
     const source = services();
     const proposal = reviewSectionProposal(host, source, request);

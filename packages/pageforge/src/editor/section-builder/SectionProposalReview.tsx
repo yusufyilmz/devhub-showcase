@@ -24,7 +24,7 @@ export type SectionAssistant = {
     prompt: string;
     revision: number;
     requestId: string;
-    selected?: { id: string; title: string };
+    selected?: { id: string; title: string; description?: string };
   }) => Promise<Suggestion | Failure>;
   accept: (ticket: string) => Promise<{ section: PageForgeSectionDraft } | Failure>;
 };

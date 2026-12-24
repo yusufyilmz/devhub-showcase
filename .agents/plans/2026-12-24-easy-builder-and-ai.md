@@ -214,7 +214,7 @@ A task with smaller parts listed under it is ticked when those parts are done.
 - [ ] **P4.5** Compare models with real calls and run the blind review.
 - [ ] **P5.1** Add Ask AI beside selected text and sections. PFG-176
 - [x] **P5.4** Ask AI for three versions of a heading.
-- [ ] **P5.5** Let the server accept an intro text change.
+- [x] **P5.5** Let the server accept an intro text change.
 - [ ] **P5.6** Show Ask AI under the Intro field.
 - [ ] **P5.7** Ask AI for a text block or card.
 - [ ] **P5.8** Offer three layouts of one section.
@@ -250,3 +250,4 @@ A task with smaller parts listed under it is ticked when those parts are done.
 | P3.5 | 24 Dec, fixtures and local Supabase: steps 1–4 and 7–9 passed, 6 partly, 5 failed; [eleven problems listed](../../docs/testing/manual-testing.md#simple-create-site), none fixed |
 | P4.4 | 20 briefs and runner in generation/comparison; tests passed 24 Dec with fake models; no live call |
 | P5.4 | Behind ?editor=simple: three heading versions, apply, stale check and one undo; ask-ai and SimpleAskAi tests passed 24 Dec; no live call |
+| P5.5 | Server accepts `selected.description`; 141 tests in the three folders and typechecks of the three packages passed 24 Dec; no live call, no interface yet |

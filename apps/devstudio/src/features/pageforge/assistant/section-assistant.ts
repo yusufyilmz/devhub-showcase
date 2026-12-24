@@ -33,7 +33,9 @@ const inputSchema = z.strictObject({
   prompt: z.string().trim().min(1).max(4000),
   requestId: id,
   revision,
-  selected: z.strictObject({ id, title: z.string().max(120) }).optional(),
+  selected: z
+    .strictObject({ description: z.string().max(3000).optional(), id, title: z.string().max(120) })
+    .optional(),
 });
 const receipt = z.strictObject({
   base: scopeSchema.shape.base,
@@ -44,6 +46,7 @@ const receipt = z.strictObject({
 });
 type Scope = z.output<typeof scopeSchema>;
 type Copy = Awaited<ReturnType<PageForgeProposalModel["composition"]>>;
+type Selection = "section" | "header.title" | "header.description";
 
 function changed(): never {
   throw new PageForgePersistenceError("40001");
@@ -55,9 +58,11 @@ function digest({ before, after }: SectionProposal) {
     .digest("base64url");
 }
 
-function commands(copy: Copy, edit: boolean) {
+function commands(copy: Copy, selection: Selection) {
+  if (selection === "header.description")
+    return [{ fields: { header: { description: copy.body } }, type: "set" } as const];
   const result: SectionCommand[] = [{ fields: { header: { title: copy.heading } }, type: "set" }];
-  if (edit) return result;
+  if (selection === "header.title") return result;
   if (copy.body)
     result.push({
       index: 0,
@@ -87,6 +92,7 @@ async function context(
   ownerId: string,
   expected: number,
   sectionId: string,
+  selection: Selection,
   newPlacementId?: string,
 ) {
   const { base, siteId, pageId } = scope;
@@ -121,7 +127,7 @@ async function context(
       placementId,
       revision: expected || base,
       sectionId,
-      selection: newPlacementId ? "section" : "header.title",
+      selection,
       siteId,
     },
   };
@@ -143,12 +149,19 @@ export async function proposeSectionCopy(scope: Scope, raw: unknown) {
   const { user, readProfile } = await requireWorkspace();
   const sectionId = selected?.id ?? crypto.randomUUID();
   const newPlacement = selected ? undefined : crypto.randomUUID();
-  const load = () => context(scopeSchema.parse(scope), user.id, revision, sectionId, newPlacement);
+  const description = selected?.description;
+  let selection: Selection = "section";
+  if (selected) selection = description === undefined ? "header.title" : "header.description";
+  const load = () =>
+    context(scopeSchema.parse(scope), user.id, revision, sectionId, selection, newPlacement);
   const current = await load();
   const heading = selected ? (current.section.document.header?.title ?? "") : undefined;
   if (
     selected &&
-    (heading !== selected.title || current.section.document.header?.enabled === false)
+    (heading !== selected.title ||
+      (description !== undefined &&
+        (current.section.document.header?.description ?? "") !== description) ||
+      current.section.document.header?.enabled === false)
   )
     changed();
   const profile = await readProfile();
@@ -157,10 +170,14 @@ export async function proposeSectionCopy(scope: Scope, raw: unknown) {
   return runStudioOperation(
     { accountId: user.id, requestId, resourceId: profile.id, signal },
     async () => {
-      const copy = await new PageForgeProposalModel().composition(prompt, heading, signal);
+      const model = new PageForgeProposalModel();
+      const copy =
+        description === undefined
+          ? await model.composition(prompt, heading, signal)
+          : await model.intro(prompt, { description, heading: heading ?? "" }, signal);
       const latest = await load();
       const proposal = reviewSectionProposal(latest.host, latest.section, {
-        commands: commands(copy, !!selected),
+        commands: commands(copy, selection),
         registryVersion: sectionCapabilities.version,
         requestId,
         schemaVersion: sectionCapabilities.schemaVersion,
@@ -198,11 +215,14 @@ export async function acceptSectionCopy(scope: Scope, ticket: string) {
     scope.siteId !== request.target.siteId
   )
     changed();
+  if (selection !== "section" && selection !== "header.title" && selection !== "header.description")
+    changed();
   const { host, section } = await context(
     scopeSchema.parse(scope),
     user.id,
     revision,
     sectionId,
+    selection,
     selection === "section" ? placementId : undefined,
   );
   const proposal = reviewSectionProposal(host, section, request);

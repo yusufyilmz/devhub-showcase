@@ -46,6 +46,7 @@ const compositionWire = headingWire.extend({
     )
     .max(6),
 });
+const introWire = z.strictObject({ ...metadata, body: z.string().trim().min(1).max(3000) });
 const block = z.strictObject({
   ...fields,
   kind: z.enum(kinds),
@@ -214,6 +215,20 @@ export class PageForgeProposalModel {
     );
     if (create) return compositionWire.parse(raw);
     return { ...headingWire.parse(raw), body: "", services: [] };
+  }
+
+  async intro(
+    prompt: string,
+    current: { heading: string; description: string },
+    signal?: AbortSignal,
+  ) {
+    const raw = await this.generate(
+      JSON.stringify({ ...current, request: prompt }),
+      "Revise only the introduction under the heading, leaving its language unchanged unless requested. Return the introduction as body.",
+      z.toJSONSchema(introWire),
+      signal,
+    );
+    return { ...introWire.parse(raw), heading: current.heading, services: [] };
   }
 
   private async generate(

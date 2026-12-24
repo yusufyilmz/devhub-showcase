@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   assets: vi.fn(),
   bill: vi.fn(),
   composition: vi.fn(),
+  intro: vi.fn(),
   page: vi.fn(),
   read: vi.fn(),
   workspace: vi.fn(),
@@ -37,6 +38,7 @@ vi.mock("@/features/billing/services/server", () => ({
 vi.mock("@internal/assistant/pageforge-proposal", () => ({
   PageForgeProposalModel: class {
     composition = mocks.composition;
+    intro = mocks.intro;
   },
 }));
 
@@ -104,6 +106,43 @@ describe("Section Builder copy review", () => {
     expect(approved).toEqual(expected);
     expect(section.document.header?.title).toBe(original);
     expect(mocks.bill).toHaveBeenCalledTimes(1);
+  });
+
+  it("changes only the intro and refuses a foreign or expired review", async () => {
+    const description = section.document.header?.description ?? "";
+    mocks.intro.mockResolvedValue({
+      body: "Open late",
+      heading: original,
+      missingFacts: [],
+      services: [],
+      summary: "Shorten",
+    });
+    const request = { ...payload, selected: { ...payload.selected, description } };
+    const result = await proposeSectionCopy(scope, request);
+    expect(mocks.intro).toHaveBeenCalledWith(
+      payload.prompt,
+      { description, heading: original },
+      expect.any(AbortSignal),
+    );
+    expect(mocks.composition).not.toHaveBeenCalled();
+    const expected = structuredClone(section);
+    expected.document.header = { ...expected.document.header, description: "Open late" };
+    expect(await acceptSectionCopy(scope, result.ticket)).toEqual(expected);
+    mocks.workspace.mockResolvedValueOnce({ user: { id: id() } });
+    await expect(acceptSectionCopy(scope, result.ticket)).rejects.toThrow();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(Date.now() + 30 * 60_000);
+    try {
+      await expect(acceptSectionCopy(scope, result.ticket)).rejects.toThrow();
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it("refuses a changed saved intro before billing", async () => {
+    const selected = { ...payload.selected, description: "Not what is saved" };
+    await expect(proposeSectionCopy(scope, { ...payload, selected })).rejects.toThrow();
+    expect(mocks.bill).not.toHaveBeenCalled();
+    expect(mocks.intro).not.toHaveBeenCalled();
   });
 
   it("creates fresh editable text and services without a saved design or database mutation", async () => {

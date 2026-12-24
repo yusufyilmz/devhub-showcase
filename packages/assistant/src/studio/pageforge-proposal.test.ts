@@ -99,6 +99,28 @@ describe("PageForge assistant proposals", () => {
     });
   });
 
+  it("limits an intro edit to the introduction", async () => {
+    const generate = vi.fn();
+    const model = new PageForgeProposalModel({ generate } as unknown as AssistantService);
+    const copy = { body: "Open late", missingFacts: [], summary: "Shorter intro" };
+    const current = { description: "We are open late", heading: "Our kitchen" };
+    const request = (value: unknown) => {
+      generate.mockResolvedValueOnce({ output_text: JSON.stringify(value), status: "completed" });
+      return model.intro("Shorten", current);
+    };
+    await expect(request(copy)).resolves.toEqual({
+      ...copy,
+      heading: "Our kitchen",
+      services: [],
+    });
+    await expect(request({ ...copy, heading: "New" })).rejects.toThrow();
+    await expect(request({ ...copy, body: " " })).rejects.toThrow();
+    expect(generate.mock.calls[0]?.[1]).toMatchObject({
+      input: JSON.stringify({ ...current, request: "Shorten" }),
+      store: false,
+    });
+  });
+
   it("assembles a validated two-page proposal with an internal action", () => {
     const proposal = buildPageForgeSiteProposal(
       {
