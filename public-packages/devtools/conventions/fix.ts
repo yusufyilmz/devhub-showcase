@@ -4,8 +4,8 @@ import { basename, dirname, extname, resolve } from "node:path";
 
 import { parse } from "@babel/parser";
 
-import { createCliLogger } from "../../shared/logger/log.ts";
-import { projectPath } from "../../shared/project.ts";
+import { createCliLogger } from "../shared/logger/log.ts";
+import { projectPath } from "../shared/project.ts";
 import { hookName, type Violation } from "./check.ts";
 
 export function suggestedName(issue: Violation): string | undefined {

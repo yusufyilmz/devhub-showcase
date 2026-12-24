@@ -2,8 +2,33 @@ import { spawnSync } from "node:child_process";
 
 import { Command, Option } from "commander";
 
-import { lookupRepository } from "./engine.ts";
+import {
+  findSymbol,
+  getArtifactSection,
+  lookupRepository,
+  searchCapabilities,
+  searchCatalog,
+  searchDesign,
+  searchDocs,
+  searchLedgers,
+  searchSkills,
+} from "./engine.ts";
 import type { LookupOptions } from "./types.ts";
+
+const modes = {
+  capability: searchCapabilities,
+  catalog: searchCatalog,
+  design: searchDesign,
+  docs: searchDocs,
+  figma: searchLedgers,
+  ledger: searchLedgers,
+  section: getArtifactSection,
+  skills: searchSkills,
+  symbol: findSymbol,
+} as const;
+
+type Mode = keyof typeof modes;
+type CommandOptions = LookupOptions & { pretty?: boolean } & Partial<Record<Mode, boolean>>;
 
 /** Indented output for people. jq adds colors when stdout is a terminal. */
 function printPretty(json: string) {
@@ -14,11 +39,20 @@ function printPretty(json: string) {
 }
 
 export function makeLookupCommand() {
-  return new Command("lookup")
+  const command = new Command("lookup")
     .description(
       "Search public symbols, catalogs, capabilities, docs, skills, design and Figma. Returns one JSON response.",
     )
     .argument("<query>", "Exact export name, quoted search terms, or a result or locator ID")
+    .option("--symbol", "Find an exact exported symbol")
+    .option("--capability", "Search capabilities")
+    .option("--design", "Search design guidance")
+    .option("--section", "Retrieve a full result by its ID")
+    .option("--docs", "Search documentation")
+    .option("--ledger", "Search Figma ledgers")
+    .option("--figma", "Alias for --ledger")
+    .option("--skills", "Search agent skills")
+    .option("--catalog", "Search catalogs")
     .option("--root <path>", "Project directory (defaults to the current repository)")
     .option("--package <name>", "Restrict to a package")
     .addOption(
@@ -47,13 +81,48 @@ Symbol usage
 Examples
   devtools lookup Button --package @example/widgets --limit 1 --max-tokens 1000
   devtools lookup Button --pretty
+  devtools lookup --symbol Button
+  devtools lookup --design 'form spacing'
+  devtools lookup --figma Button
+  devtools lookup --section '<id>'
   devtools lookup '<id>'`,
     )
-    .action((query: string, { pretty, ...options }: LookupOptions & { pretty?: boolean }) => {
-      const output = lookupRepository(query, options);
+    .action((query: string, flags: CommandOptions) => {
+      const {
+        pretty,
+        symbol,
+        capability,
+        design,
+        section,
+        docs,
+        ledger,
+        figma,
+        skills,
+        catalog,
+        ...options
+      } = flags;
+      const selected = {
+        capability,
+        catalog,
+        design,
+        docs,
+        figma,
+        ledger,
+        section,
+        skills,
+        symbol,
+      };
+      const active = (Object.keys(modes) as Mode[]).filter((mode) => selected[mode]);
+      if (active.length > 1) {
+        command.error("Choose only one lookup mode", { code: "lookup.conflictingModes" });
+        return;
+      }
+      const mode = active[0];
+      const output = (mode ? modes[mode] : lookupRepository)(query, { ...options, format: "json" });
       if (output.stdout && pretty) printPretty(output.stdout);
       else if (output.stdout) process.stdout.write(output.stdout);
       if (output.diagnostic) process.stderr.write(`${output.diagnostic}\n`);
       process.exitCode = output.exitCode;
     });
+  return command;
 }

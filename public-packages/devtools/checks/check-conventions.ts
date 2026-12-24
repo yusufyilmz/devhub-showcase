@@ -5,20 +5,20 @@ import { dirname, posix, resolve } from "node:path";
 import { parse } from "@babel/parser";
 import { Command } from "commander";
 
-import { createCliLogger, writeJson } from "../shared/logger/log.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { readSettings } from "../shared/settings.ts";
-import { sourceFiles } from "../shared/source-files.ts";
-import { inspectBarrel } from "./conventions/barrels.ts";
+import { inspectBarrel } from "../conventions/barrels.ts";
 import {
   checkFile,
   checkFolder,
   checkImport,
   selectViolations,
   type Violation,
-} from "./conventions/check.ts";
-import { fixConventions } from "./conventions/fix.ts";
-import { moduleKind } from "./conventions/module-kind.ts";
+} from "../conventions/check.ts";
+import { fixConventions } from "../conventions/fix.ts";
+import { moduleKind } from "../conventions/module-kind.ts";
+import { createCliLogger, writeJson } from "../shared/logger/log.ts";
+import { repoRoot } from "../shared/repository.ts";
+import { readSettings } from "../shared/settings.ts";
+import { sourceFiles } from "../shared/source-files.ts";
 
 function inspect(root: string, file: string, files: ReadonlySet<string>): Violation[] {
   const source = readFileSync(resolve(root, file), "utf8");

@@ -6,10 +6,18 @@ import { Command } from "commander";
 
 import { repoRoot, workspacePackageDirs } from "../shared/repository.ts";
 
-type Group = "builds" | "artifacts" | "cache";
-type CleanOptions = { all?: boolean; artifacts?: boolean; cache?: boolean; dryRun?: boolean };
+type Group = "builds" | "artifacts" | "cache" | "dependencies";
 
-// Match only workspace-level outputs. Source folders can also be named build or coverage.
+type CleanOptions = {
+  all?: boolean;
+  artifacts?: boolean;
+  cache?: boolean;
+  dependencies?: boolean;
+  dryRun?: boolean;
+};
+
+// Match only workspace-level outputs.
+// Source folders can also be named build or coverage.
 const outputs: Record<Group, string[]> = {
   artifacts: [
     ".nyc_output",
@@ -43,16 +51,24 @@ const outputs: Record<Group, string[]> = {
     "node_modules/.vite-temp",
     "node_modules/.vitest-cache",
   ],
+  dependencies: ["node_modules"],
 };
 
 const patterns: Record<Group, { directory: string; name: RegExp }[]> = {
-  artifacts: [{ directory: "", name: /^visual-report(-attempt-\d+)?\.html$/ }],
-  // Build info that outlives its output makes TypeScript skip the next build.
+  artifacts: [
+    {
+      directory: "",
+      name: /^visual-report(-attempt-\d+)?\.html$/,
+    },
+  ],
+  // Build info that outlives its output makes TypeScript
+  // skip the next build.
   builds: [
     { directory: "", name: /\.tsbuildinfo$/ },
     { directory: "node_modules/.tmp", name: /\.tsbuildinfo$/ },
   ],
   cache: [],
+  dependencies: [],
 };
 
 function isOwnPath(path: string) {
@@ -64,13 +80,19 @@ function generatedPaths(directory: string, root: string, groups: Group[]) {
     ...outputs[group],
     ...patterns[group].flatMap(({ directory: parent, name }) => {
       const path = join(directory, parent);
+
       if (!isOwnPath(path)) return [];
+
       return readdirSync(path)
         .filter((entry) => name.test(entry))
         .map((entry) => join(parent, entry));
     }),
   ]);
-  if (groups.includes("cache")) names.push(...turboCache(directory, root));
+
+  if (groups.includes("cache")) {
+    names.push(...turboCache(directory, root));
+  }
+
   return names
     .map((name) => join(directory, name))
     .filter(isOwnPath)
@@ -79,19 +101,28 @@ function generatedPaths(directory: string, root: string, groups: Group[]) {
 
 function turboCache(directory: string, root: string) {
   const turbo = join(directory, ".turbo");
+
   if (directory !== root) return [".turbo"];
   if (!isOwnPath(turbo)) return [];
-  // Root .turbo can also hold the project's remote cache configuration.
+
+  // Root .turbo can also hold the project's
+  // remote cache configuration.
   return readdirSync(turbo)
     .filter((entry) => /^(cache|runs|turbo-.*\.log)$/.test(entry))
     .map((entry) => join(".turbo", entry));
 }
 
-function selectedGroups({ all, artifacts, cache }: CleanOptions): Group[] {
-  if (all) return ["builds", "artifacts", "cache"];
+function selectedGroups({ all, artifacts, cache, dependencies }: CleanOptions): Group[] {
+  if (all) {
+    return ["builds", "artifacts", "cache", "dependencies"];
+  }
+
   const groups: Group[] = [];
+
   if (artifacts) groups.push("artifacts");
   if (cache) groups.push("cache");
+  if (dependencies) groups.push("dependencies");
+
   return groups.length ? groups : ["builds"];
 }
 
@@ -99,12 +130,21 @@ export function clean(directory: string, options: CleanOptions) {
   const { all = false, dryRun = false } = options;
   const root = realpathSync(directory);
   const groups = selectedGroups(options);
-  const found = [...new Set([root, ...workspacePackageDirs(root)])].flatMap((path) =>
-    generatedPaths(path, root, groups),
-  );
+
+  const found = [
+    ...new Set(
+      [...new Set([root, ...workspacePackageDirs(root)])].flatMap((path) =>
+        generatedPaths(path, root, groups),
+      ),
+    ),
+  ];
+
+  // Avoid deleting nested paths separately when their
+  // parent directory is already scheduled for removal.
   const candidates = found.filter(
     (path) => !found.some((parent) => path.startsWith(`${parent}${sep}`)),
   );
+
   if (!candidates.length) return [];
 
   const tracked = execFileSync(
@@ -117,33 +157,53 @@ export function clean(directory: string, options: CleanOptions) {
   )
     .split("\0")
     .filter(Boolean);
-  if (all && tracked.length)
+
+  if (all && tracked.length) {
     throw new Error(
       `Cleanup stopped. Found tracked files in generated output:\n${tracked.join("\n")}`,
     );
+  }
+
   const paths = candidates.filter((path) => {
     const key = path.split(sep).join("/");
-    if (!tracked.some((file) => file === key || file.startsWith(`${key}/`))) return true;
+
+    if (!tracked.some((file) => file === key || file.startsWith(`${key}/`))) {
+      return true;
+    }
+
     console.warn(`Skipped tracked content: ${path}`);
+
     return false;
   });
+
   if (!dryRun) {
-    for (const path of paths) rmSync(join(root, path), { force: true, recursive: true });
+    for (const path of paths) {
+      rmSync(join(root, path), {
+        force: true,
+        recursive: true,
+      });
+    }
   }
+
   return paths;
 }
 
 if (import.meta.main) {
   new Command("devtools clean")
-    .description("Remove build output. Add a flag to clean other generated files instead")
+    .description("Remove build output. Add flags to clean other generated files or dependencies")
     .option("--artifacts", "Remove test results, coverage, reports and screenshots")
     .option("--cache", "Remove tool caches, including Next.js, Storybook, Vite and Turbo")
-    .option("--all", "Remove all three groups, and stop if any of it is tracked")
+    .option("--dependencies", "Remove root and workspace node_modules")
+    .option("--all", "Remove builds, artifacts, caches and dependencies; stop if any are tracked")
     .option("--dry-run", "List the paths without deleting them")
     .action((options: CleanOptions) => {
       const paths = clean(repoRoot, options);
+
       console.log(`${options.dryRun ? "Would remove" : "Removed"} ${paths.length} paths`);
-      for (const path of paths) console.log(path);
+
+      for (const path of paths) {
+        console.log(path);
+      }
     })
     .parse();
 }
