@@ -3681,6 +3681,9 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 2 | [Open](https://mydevstudio.vercel.app/test-owner/icon.svg) | `/test-owner/icon.svg` | Open the icon and share.png; check name/initials, role, accent and the share image dimensions. | Branding matches the published profile; share image is 1200×630 and does not fetch arbitrary profile media. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/missing-portfolio/share.png) | `/missing-portfolio/share.png` | Repeat page/asset requests for private and missing usernames, including while signed in. | No private content or fallback person appears. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/sitemap.xml) | `/sitemap.xml` | Compare published, withdrawn and unlisted records; inspect robots.txt as well. | Only currently discoverable profiles are listed; crawler rules do not replace server authorization. | Not run |
+| 5 | [Open](https://mydevstudio.vercel.app/tr) | `/tr` | Compare the head of `/tr` with `/`, then open `/login`. | Each home language names itself as canonical and lists `en`, `tr` and `x-default`; `/login` claims no canonical URL; the sitemap holds both homes. | Not run |
+| 6 | [Open](https://mydevstudio.vercel.app/llms.txt) | `/llms.txt` | Compare with the sitemap, including a withdrawn and an unlisted record. | Plain text listing the same public pages, sites and portfolios and nothing else. | Not run |
+| 7 | [Open](https://mydevstudio.vercel.app/test-owner) | `/:handle`, `/:handle/:collection/:entry` | Validate a published site page, collection list and entry with the schema.org validator. | A website node plus a page, collection or post node; pages below home carry a breadcrumb trail. | Not run |
 
 ### Related evidence and detail
 

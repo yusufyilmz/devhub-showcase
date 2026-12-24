@@ -56,11 +56,11 @@ describe("PortfolioSeo", () => {
         person,
         urls.studio.portfolioUrl("example-owner"),
       );
-      expect(structured).toMatchObject({
+      expect(structured["@graph"][1]).toMatchObject({
         sameAs: expect.arrayContaining([person.website]),
         url: urls.studio.portfolioUrl("example-owner"),
       });
-      expect(getProfileStructuredData()).toMatchObject({ "@type": "WebSite" });
+      expect(getProfileStructuredData()["@graph"][0]).toMatchObject({ "@type": "WebSite" });
     });
     it("requests no indexing for unlisted pages without treating them as private", () => {
       const metadata = portfolioMetadata(

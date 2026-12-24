@@ -12,6 +12,10 @@ test("public discovery lists published profiles and excludes private workspaces"
   expect(xml).not.toMatch(/\/admin(?:\/|<)/);
   expect(xml).not.toContain("private-seo-portfolio");
   expect(xml).not.toContain("/portfolios/examples");
+  expect(xml).toContain('hreflang="tr"');
+  const llms = await (await request.get("/llms.txt")).text();
+  expect(llms).toContain("http://localhost:3100/yusufyilmz");
+  expect(llms).not.toContain("private-seo-portfolio");
   const robots = await request.get("/robots.txt");
   expect(await robots.text()).toContain("Sitemap: http://localhost:3100/sitemap.xml");
   expect(await robots.text()).toContain("Disallow: /*/edit");
@@ -25,9 +29,25 @@ test("homepage and sign-in keep platform branding without personal structured da
     const structured = JSON.parse(
       (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
     );
-    expect(structured["@type"]).toBe("WebSite");
+    expect(structured["@graph"][0]["@type"]).toBe("WebSite");
   }
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+});
+
+test("each home language names itself and both alternates", async ({ page }) => {
+  for (const [path, canonical] of [
+    ["/", "http://localhost:3100"],
+    ["/tr", "http://localhost:3100/tr"],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
+    await expect(page.locator('link[rel="alternate"][hreflang="tr"]')).toHaveAttribute(
+      "href",
+      "http://localhost:3100/tr",
+    );
+  }
+  await page.goto("/login");
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });
 
 test("homepage publishes a branded social image", async ({ page, request }) => {

@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { cache } from "react";
 
 import { urls } from "@internal/config";
+import { getMessages, type Locale } from "@internal/config/i18n";
 import type { PortfolioProfile } from "@internal/types";
-import { createPageMetadata, createStructuredData } from "@mystudio/ui/seo";
+import { createPageMetadata, createSiteSchema } from "@mystudio/ui/seo";
 
 import { appConfig } from "@/config/index";
 import { createProfileStructuredData } from "@/features/pageforge/portfolios/public/profile-structured-data";
@@ -21,22 +23,44 @@ export const platformSeo = {
 };
 
 export const platformDescription = platformSeo.description;
-const platformTitle = `${platformSeo.name} | ${platformSeo.shareTitle}`;
 
-export const platformMetadata = createPageMetadata({
-  canonical: urls.studio.siteUrl().toString(),
-  description: platformDescription,
-  icons: { icon: "/studio-icon.svg" },
-  image: { alt: platformTitle, url: new URL(platformSeo.imagePath, platformSeo.url).href },
-  keywords: ["portfolio", "portfolio builder", "developer portfolio", "CV", platformSeo.name],
-  siteName: platformSeo.name,
-  title: platformTitle,
-});
+export const homeLanguageUrls = {
+  en: platformSeo.url,
+  tr: new URL("/tr", platformSeo.url).href,
+};
 
-export const platformStructuredData = createStructuredData({
-  "@type": "WebSite",
+/** `/` and `/tr` are the two languages of one page, so each names itself and the other. */
+export function createHomeMetadata(locale: Locale): Metadata {
+  const turkish = locale === "tr" ? getMessages(locale).home.homeHeroSection : undefined;
+  const title = `${platformSeo.name} | ${turkish?.createWebsite ?? platformSeo.shareTitle}`;
+  return {
+    ...createPageMetadata({
+      canonical: homeLanguageUrls[locale],
+      description: turkish?.description ?? platformDescription,
+      icons: { icon: "/studio-icon.svg" },
+      image: { alt: title, url: new URL(platformSeo.imagePath, platformSeo.url).href },
+      keywords: ["portfolio", "portfolio builder", "developer portfolio", "CV", platformSeo.name],
+      languages: { ...homeLanguageUrls, "x-default": homeLanguageUrls.en },
+      locale: locale === "tr" ? "tr_TR" : "en_US",
+      siteName: platformSeo.name,
+      title,
+    }),
+    metadataBase: platformSeo.url,
+  };
+}
+
+// Pages inherit the root layout's metadata, so it must not claim the homepage as their URL.
+const { alternates: _alternates, openGraph, ...inherited } = createHomeMetadata("en");
+
+export const platformMetadata: Metadata = {
+  ...inherited,
+  openGraph: { ...openGraph, url: undefined },
+};
+
+export const platformStructuredData = createSiteSchema({
   description: platformDescription,
   name: platformSeo.name,
+  publisher: { logo: new URL("/studio-icon.svg", platformSeo.url).href },
   url: platformSeo.url,
 });
 export { isPlatformPath, isStudioPath } from "../utils/site-paths";

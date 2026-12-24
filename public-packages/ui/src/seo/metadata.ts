@@ -6,6 +6,8 @@ type PageMetadata = Pick<Metadata, "icons" | "keywords" | "robots"> & {
   canonical: string;
   description: string;
   image?: { alt: string; url: string };
+  /** hreflang alternates, keyed by language code or "x-default". */
+  languages?: Record<string, string>;
   locale?: string;
   siteName: string;
   title: string;
@@ -18,6 +20,7 @@ export function createPageMetadata({
   icons,
   image,
   keywords,
+  languages,
   locale,
   robots,
   siteName,
@@ -26,7 +29,7 @@ export function createPageMetadata({
 }: PageMetadata): Metadata {
   const images = image ? [{ ...image, ...shareImageSize }] : undefined;
   return {
-    alternates: { canonical },
+    alternates: { canonical, ...(languages ? { languages } : {}) },
     description,
     icons,
     keywords,

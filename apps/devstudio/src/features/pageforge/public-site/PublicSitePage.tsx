@@ -6,6 +6,7 @@ import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
 import { PageDocument, PageForgeCollectionList } from "@internal/pageforge/renderer";
 import { ReportPageForgeSite } from "@internal/pageforge/site-builder";
 import { Button } from "@mystudio/ui/button";
+import { ArticleSchema, SiteSchema } from "@mystudio/ui/seo";
 
 import {
   getPageForgeCustomOrigin,
@@ -99,9 +100,28 @@ export async function generatePublicSiteMetadata(props: Props): Promise<Metadata
 export default async function PublicSitePage(props: Props) {
   const route = await load(props);
   if (route.kind === "collection") {
-    const { collection } = route;
+    const { canonical, collection, origin } = route;
+    const { entry, handle, settings } = collection;
+    const home = pageForgePublicUrl(handle, "", origin);
+    const list = pageForgePublicUrl(handle, collection.slug, origin);
     return (
       <>
+        <SiteSchema locale={settings.language} name={settings.title} url={home} />
+        <ArticleSchema
+          as={
+            entry ? (collection.kind === "post" ? "BlogPosting" : "CreativeWork") : "CollectionPage"
+          }
+          author={entry?.byline}
+          breadcrumbs={[
+            { name: settings.title, url: home },
+            { name: collection.title, url: list },
+            ...(entry ? [{ name: entry.title, url: canonical }] : []),
+          ]}
+          description={entry?.summary}
+          siteUrl={home}
+          title={entry?.title ?? collection.title}
+          url={canonical}
+        />
         <PublicCollectionView
           collection={collection}
           entry={collection.entry}
@@ -115,6 +135,9 @@ export default async function PublicSitePage(props: Props) {
     );
   }
   const { canonical, origin, release } = route;
+  const home = pageForgePublicUrl(release.handle, "", origin);
+  const { seo, title: pageTitle } = release.content.document;
+  const title = seo?.title ?? pageTitle;
   const ownerSite = await getPageForgeDrafts()
     .then((drafts) => drafts.listSites())
     .then((sites) => sites.find((site) => site.handle === release.handle))
@@ -133,6 +156,26 @@ export default async function PublicSitePage(props: Props) {
   );
   return (
     <>
+      <SiteSchema
+        locale={release.locale ?? release.settings.language}
+        name={release.settings.title}
+        url={home}
+      />
+      <ArticleSchema
+        as="WebPage"
+        breadcrumbs={
+          release.path
+            ? [
+                { name: release.settings.title, url: home },
+                { name: title, url: canonical },
+              ]
+            : []
+        }
+        description={seo?.description}
+        siteUrl={home}
+        title={title}
+        url={canonical}
+      />
       <PageDocument
         allowEmailDraft
         assets={release.assets}

@@ -36,6 +36,17 @@ export function BidPreview() {
 }
 ```
 
+## SEO
+
+`@mystudio/ui/seo` holds what a page tells search engines and assistants:
+
+- `createPageMetadata` builds Next.js metadata, with optional hreflang `languages`.
+- `SiteSchema` and `ArticleSchema` render JSON-LD linked by `@id`. `createSiteSchema` and `createArticleSchema` return the same data, and `JsonLd` renders any other schema.org object.
+- `createLlmsText` builds the body of an `/llms.txt` route.
+- `createShareImage` draws the 1200×630 social image.
+
+Pass only published content: everything here is public.
+
 ## Account menu
 
 `ProfileMenu` opens a dropdown by default. Give it the links the account can use and a sign-out callback. Menu items have no individual borders. Use `presentation="panel"` when embedding account details and custom children inside another surface.

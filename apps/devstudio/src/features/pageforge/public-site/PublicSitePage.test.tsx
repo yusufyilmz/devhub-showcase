@@ -1,6 +1,8 @@
+import { renderToStaticMarkup } from "react-dom/server";
+
 import { describe, expect, it, vi } from "vitest";
 
-import { generatePublicSiteMetadata } from "./PublicSitePage";
+import PublicSitePage, { generatePublicSiteMetadata } from "./PublicSitePage";
 import type { CollectionQuery } from "./public-collection";
 
 vi.mock("next/navigation", () => ({
@@ -8,7 +10,19 @@ vi.mock("next/navigation", () => ({
     throw new Error(url);
   },
 }));
-vi.mock("./public-release", () => ({ getPublicRelease: async () => null }));
+const { getRelease } = vi.hoisted(() => ({
+  getRelease: vi.fn(async (): Promise<unknown> => null),
+}));
+vi.mock("./public-release", () => ({ getPublicRelease: getRelease }));
+vi.mock("@internal/pageforge/renderer", () => ({
+  PageDocument: () => null,
+  PageForgeCollectionList: () => null,
+}));
+vi.mock("@internal/lib/services/pageforge-drafts", () => ({
+  getPageForgeDrafts: async () => ({ listSites: async () => [] }),
+}));
+vi.mock("./PublicCollectionView", () => ({ PublicCollectionView: () => null }));
+vi.mock("@internal/pageforge/site-builder", () => ({ ReportPageForgeSite: () => null }));
 vi.mock("../access/builder-access", () => ({ isPageForgeEnabled: () => true }));
 vi.mock("../publishing/domain-routing", () => ({
   getPageForgeCustomOrigin: async () => "https://new.example",
@@ -22,10 +36,13 @@ vi.mock("@internal/lib/services/pageforge-collections", () => ({
     _tag: string,
     page: number,
   ) => ({
-    entries: entry ? [{ slug: entry }] : [],
+    entries: entry ? [{ byline: "Ada", slug: entry, summary: "Warm days", title: "Summer" }] : [],
     handle: "new-owner",
+    kind: "post",
     page,
+    settings: { title: "Ada's site" },
     slug,
+    title: "Journal",
   }),
 }));
 
@@ -57,5 +74,58 @@ describe("public collection aliases", () => {
     await expect(
       metadata({ page: "2", tag: "art" }, "old-owner", ["journal", "summer"]),
     ).rejects.toThrow(/^https:\/\/new\.example\/journal\/summer$/);
+  });
+});
+
+function structuredData(html: string) {
+  return [...html.matchAll(/ld\+json">(.*?)<\/script>/g)].map((match) =>
+    JSON.parse(match[1] ?? ""),
+  );
+}
+
+describe("public page structured data", () => {
+  it("names the published page and its place in the site", async () => {
+    getRelease.mockResolvedValue({
+      alternates: {},
+      collections: [],
+      content: { document: { title: "About" }, sections: [] },
+      handle: "new-owner",
+      path: "about",
+      routes: [],
+      settings: { language: "en", title: "Ada's site" },
+    });
+    const html = renderToStaticMarkup(
+      await PublicSitePage({
+        params: Promise.resolve({ handle: "new-owner", path: ["about"] }),
+        searchParams: Promise.resolve({}),
+      }),
+    );
+    getRelease.mockResolvedValue(null);
+    const [site, page] = structuredData(html);
+    expect(site["@graph"][0]).toMatchObject({ "@type": "WebSite", inLanguage: "en" });
+    expect(page["@graph"][0]).toMatchObject({ "@type": "WebPage", headline: "About" });
+    expect(page["@graph"][1]["@type"]).toBe("BreadcrumbList");
+  });
+});
+
+describe("public collection structured data", () => {
+  it("links an entry to its site, author and breadcrumb trail", async () => {
+    const html = renderToStaticMarkup(
+      await PublicSitePage({
+        params: Promise.resolve({ handle: "new-owner", path: ["journal", "summer"] }),
+        searchParams: Promise.resolve({}),
+      }),
+    );
+    const [site, article] = structuredData(html);
+    expect(site["@graph"][0]).toMatchObject({ "@type": "WebSite", name: "Ada's site" });
+    expect(article["@graph"][0]).toMatchObject({
+      "@type": "BlogPosting",
+      author: { name: "Ada" },
+      headline: "Summer",
+      url: "https://new.example/journal/summer",
+    });
+    expect(article["@graph"][1].itemListElement.map((item: { item: string }) => item.item)).toEqual(
+      ["https://new.example/", "https://new.example/journal", "https://new.example/journal/summer"],
+    );
   });
 });

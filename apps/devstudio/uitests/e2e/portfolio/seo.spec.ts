@@ -20,7 +20,7 @@ test("portfolio metadata and branding use its published identity", async ({ page
   );
   await expect(page.locator(".folio-monogram")).toHaveText("DE");
   const structured = await page.locator('script[type="application/ld+json"]').textContent();
-  expect(JSON.parse(structured ?? "{}")).toMatchObject({
+  expect(JSON.parse(structured ?? "{}")["@graph"][1]).toMatchObject({
     "@type": "Person",
     name: "Designer Example",
     url: "http://localhost:3100/designer-example",

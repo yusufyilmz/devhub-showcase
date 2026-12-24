@@ -40,8 +40,9 @@ test("public policies have platform metadata and crawl allowances", async ({ pag
     const structured = JSON.parse(
       (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
     );
-    expect(structured["@type"]).toBe("WebSite");
-    expect(structured["@type"]).not.toBe("Person");
+    const types = structured["@graph"].map((node: { "@type": string }) => node["@type"]);
+    expect(types).toContain("WebSite");
+    expect(types).not.toContain("Person");
   }
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Allow: /auth/privacy$");
