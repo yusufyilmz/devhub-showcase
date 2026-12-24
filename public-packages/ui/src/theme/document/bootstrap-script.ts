@@ -15,6 +15,8 @@ export type ThemeBootstrapOptions = {
   version: number;
   fallbackMode: AppearanceMode;
   accountTheme?: ThemeOverrides;
+  /** A chosen brand without a chosen theme removes `data-theme`, so the brand colors apply. */
+  brandReplacesTheme?: boolean;
 };
 
 /**
@@ -23,6 +25,7 @@ export type ThemeBootstrapOptions = {
  */
 export function themeBootstrapScript({
   accountTheme,
+  brandReplacesTheme = false,
   fallbackMode,
   storageKey,
   version,
@@ -55,6 +58,12 @@ export function themeBootstrapScript({
         continue;
       }
       if (key === "brand") {
+        if (${brandReplacesTheme} && !options.theme.includes(preferences.theme)) {
+          defaults.theme = root.getAttribute("data-theme");
+          delete root.dataset.theme;
+          root.dataset.brand = value;
+          continue;
+        }
         root.dataset.accent = value;
         if (root.dataset.theme) root.dataset.brand = value;
         continue;

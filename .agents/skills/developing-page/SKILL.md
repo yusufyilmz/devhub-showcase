@@ -9,19 +9,17 @@ Every page uses the shared page components. Only a layout, a renderer or a full-
 
 ## Choose the workflow
 
-| Page | Example | Workflow |
-| --- | --- | --- |
-| Signed-in workspace | `/studio/billing` | [Studio page](workflows/studio-page.md) |
-| Product, legal or sign-in | `/`, `/privacy` | [Platform page](workflows/platform-page.md) |
-| A customer's portfolio or site | `/[username]` | [Site page](workflows/site-page.md) |
-| Any other app, such as MyDevPortfolio or Mezatonline | Setup screen | [Generic page](workflows/generic-page.md) |
+1. If this skill's folder has `references/host.md`, read it for this repository's page types, layouts and the workflow for each.
+2. Without that file, or if no page type there matches, use the [generic page](workflows/generic-page.md) workflow. It works in any app that installs `@mystudio/ui`.
+
+Find a page component's import and story in the catalog of the `using-mystudio-ui` skill, or in the installed package's types. Take spacing, backgrounds and heading styles from the [design guide](../../../DESIGN.md).
 
 ## Who renders what
 
 | Part | Component | Used in |
 | --- | --- | --- |
 | `html`, `body`, theme script, providers | `PageShell` | The root layout, once |
-| Header, footer, skip link | `StudioLayout`, `PlatformLayout` or the app's own layout | Route layouts |
+| Header, footer, skip link | The app's own layout, `StudioLayout` or `PlatformLayout` | Route layouts |
 | `main`, width, spacing | `StudioPage` or `PageMain` | Each page, unless its layout already renders `main` |
 | `h1`, description, back link, actions | `StudioPage` props or `PageHeading` | Each page |
 | Page background | The `background` prop | `StudioPage`, `PlatformLayout`, `PageMain` or `PageShell` |
@@ -34,8 +32,8 @@ Every page uses the shared page components. Only a layout, a renderer or a full-
 4. Set a background through the `background` prop, not with fixed or absolute layers. Keep working screens plain unless asked. Check text in light and dark.
 5. Keep `<header>` for a card, dialog or section that has its own heading below `h1`. It is correct HTML, so do not replace it with `PageHeading`.
 6. The route file loads data and checks access. The screen receives data, links, actions and translated text as props.
-7. Leave full-screen tools alone, such as Page Builder, Site Builder, the template gallery and chat. They need exactly one `main` with an id and `tabIndex={-1}`.
+7. Leave full-screen tools alone, such as an editor or chat. They need exactly one `main` with an id and `tabIndex={-1}`.
 
 ## Finish
 
-Add or update the screen's story, then follow the [verification gates](../../../AGENTS.md#verification-gates). Check desktop and mobile widths, keyboard focus after "Skip to content" and any changed background in both modes.
+Add or update the screen's story, then run the matching checks from the repository's `AGENTS.md`. Check desktop and mobile widths, keyboard focus after "Skip to content" and any changed background in both modes.

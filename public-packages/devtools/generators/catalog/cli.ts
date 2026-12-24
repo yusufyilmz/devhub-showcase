@@ -11,7 +11,7 @@ import {
   isWorkspacePackage,
   type RegistryRenderer,
 } from "./catalogs.ts";
-import { generateInstalledCatalog } from "./installed.ts";
+import { generateInstalledCatalog, generateSkillCatalogs } from "./installed.ts";
 
 interface CliOptions extends CatalogOptions {
   /** The UI package comes from node_modules instead of this workspace. */
@@ -92,9 +92,20 @@ export function runCatalogCli(
 ) {
   try {
     const options = parseArguments(args, checkOnly, preset);
+    const root = options.root ?? repoRoot;
     const result = options.installed
-      ? generateInstalledCatalog(options.root ?? repoRoot, options.installed, options.check)
+      ? generateInstalledCatalog(
+          root,
+          { marker: "component-catalog", output: "UI-CATALOG.md", package: options.installed },
+          options.check,
+        )
       : generateCatalogs({ ...options, renderRegistry });
+    if (!options.installed && !options.package) {
+      const skills = generateSkillCatalogs(root, options.check);
+      result.changed.push(...skills.changed);
+      result.packages.push(...skills.packages);
+      result.stale.push(...skills.stale);
+    }
     if (options.check && result.stale.length) {
       process.stderr.write(
         `Catalogs out of date: ${result.stale.join(", ")}\nRegenerate with ${regenerationCommand(options)}\n`,

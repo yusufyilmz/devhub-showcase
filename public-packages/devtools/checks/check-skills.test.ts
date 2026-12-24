@@ -76,7 +76,11 @@ describe("standalone execution", () => {
     expect(
       f.run("./cli.ts", "scaffold", "true", "--description", "Check named templates").status,
     ).toBe(0);
-    expect(f.run("../../checks/check-skills.ts").status).toBe(0);
+    // A draft fails only on the TODOs left to complete.
+    const draft = f.run("../../checks/check-skills.ts").stderr;
+    const errors = draft.split("\n").filter((line) => line.includes("[error"));
+    expect(errors.length).toBeGreaterThan(0);
+    for (const error of errors) expect(error).toContain("[error placeholder]");
     expect(f.run("./cli.ts", "scaffold", "blank", "--description", "  ").status).toBe(1);
   });
 });

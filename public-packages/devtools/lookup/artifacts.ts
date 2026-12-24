@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { registerRows } from "../design/figma/register-rows.ts";
 import { withoutCatalogLookup } from "../generators/catalog/guidance.ts";
+import { skillCatalogs } from "../generators/catalog/installed.ts";
 import { catalogOutputs } from "../generators/catalog/outputs.ts";
 import { repositoryRoot } from "../shared/repository/repository.ts";
 import { SKILL_DISCOVERY_TARGETS } from "./artifact-paths.ts";
@@ -168,6 +169,7 @@ export class ArtifactReader {
             "CATALOG.md",
             ...workspaceDirectories(this).map((dir) => path.posix.join(dir, "CATALOG.md")),
             ...catalogOutputs(this.root).values(),
+            ...Object.values(skillCatalogs).map(({ output }) => output),
           ].filter((file) => this.read(file, true) !== undefined)
         : this.skillFiles();
     const rows = [...new Set(files)]
@@ -207,7 +209,9 @@ export class ArtifactReader {
       const real = fs.realpathSync(absolute);
       if (seen.has(real)) return [];
       seen.add(real);
-      return discoverMarkdown(this.root, dir);
+      return discoverMarkdown(this.root, dir).filter(
+        (file) => path.posix.basename(file) !== "CATALOG.md",
+      );
     });
   }
   /** Read dedicated inventory folders only, never arbitrary workspace JSON or CSV data. */
@@ -289,7 +293,8 @@ export class ArtifactReader {
         const manifest = this.read(path.posix.join(dir, "package.json"), true);
         return manifest && JSON.parse(manifest).name === name;
       });
-    return owner || path.posix.dirname(file);
+    const installed = Object.values(skillCatalogs).find(({ output }) => output === file);
+    return owner || (installed ? `node_modules/${installed.package}` : path.posix.dirname(file));
   }
   private catalogRecords(file: string): LookupRecord[] {
     const content = this.read(file);

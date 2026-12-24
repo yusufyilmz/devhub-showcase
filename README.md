@@ -129,7 +129,7 @@ The root, `apps/` and `packages/` are private. `public-packages/` contains the t
 
 | npm | What ships | Start here |
 | --- | --- | --- |
-| [`@mystudio/ui`](https://www.npmjs.com/package/@mystudio/ui) | React components, layout and section primitives, theme tokens, motion and effects. | [Next.js setup](public-packages/ui/docs/npm.md) · [Component index](UI-CATALOG.md#component-index) |
+| [`@mystudio/ui`](https://www.npmjs.com/package/@mystudio/ui) | React components, layout and section primitives, theme tokens, motion and effects. | [Next.js setup](public-packages/ui/docs/npm.md) · [Component index](.agents/skills/using-mystudio-ui/references/CATALOG.md#component-index) |
 | [`@mystudio/services`](https://www.npmjs.com/package/@mystudio/services) | Authentication, billing, caching, rate limits, HTTP helpers and notifications. | [Entry points and optional providers](public-packages/services/README.md) |
 | [`@mystudio/devtools`](https://www.npmjs.com/package/@mystudio/devtools) | Workspace lookup, catalog and instruction generators, checks and reusable presets. | [CLI setup](public-packages/devtools/docs/npm.md) · [Commands](public-packages/devtools/README.md) |
 

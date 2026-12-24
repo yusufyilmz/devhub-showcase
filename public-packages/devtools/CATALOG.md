@@ -75,7 +75,7 @@ The table below is generated from the CLI registry. Use the help command in each
 | `devtools pr prepush` | Run package.json scripts before a push | `devtools pr prepush --help` |
 | `devtools publish` | Publish local Changesets releases or check npm archives | `devtools publish --help` |
 | `devtools setup` | Prepare the Studio workspace | `devtools setup --help` |
-| `devtools skills` | Create, validate and link repository skills | `devtools skills --help` |
+| `devtools skills` | Install, create, validate and link repository skills | `devtools skills --help` |
 | `devtools storybook` | Manage Storybook titles | `devtools storybook --help` |
 | `devtools verify:changeset` | Check that changesets cover each changed public package | `devtools verify:changeset --help` |
 

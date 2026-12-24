@@ -16,3 +16,8 @@ conventions: |-
   - Editing at `/{username}/edit` compares the requested name with the signed-in owner's draft, and a mismatched name returns 404. Reject cross-origin mutations and compare the profile ID and saved revision on the server.
   - The private PDF at `/api/cv` rechecks the account and requested profile against the saved draft. Keep its responses private and uncached.
   - Studio owns the Supabase migrations. Add them under `apps/devstudio/supabase/migrations`.
+
+testing: |-
+  ### Browser Tests
+
+  Run `pnpm exec playwright install chromium`, `pnpm --filter devportfolio build:e2e` and `pnpm test:e2e:devportfolio`. CI runs this suite on pull requests that affect the app. Do not run it alongside Studio's browser suite, because both use port 3101.

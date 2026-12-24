@@ -123,3 +123,33 @@ describe("installed UI catalogs", () => {
     expect(existsSync(join(f.root, "UI-CATALOG.md"))).toBe(false);
   });
 });
+
+describe("skill catalogs", () => {
+  it("refreshes and checks an installed skill's catalog without flags", ({ onTestFinished }) => {
+    const f = client();
+    onTestFinished(f.cleanup);
+    const file = ".agents/skills/using-mystudio-services/references/CATALOG.md";
+    const block = (body: string) =>
+      `<!-- BEGIN:service-catalog -->\n\n${body}\n\n<!-- END:service-catalog -->\n`;
+    f.write("node_modules/@mystudio/services/package.json", '{"version":"1.2.0"}');
+    f.write("node_modules/@mystudio/services/CATALOG.md", block("## HTTP"));
+    const run = (...args: string[]) =>
+      spawnSync(
+        process.execPath,
+        [join(import.meta.dirname, "cli.ts"), "--root", f.root, ...args],
+        {
+          cwd: f.root,
+          encoding: "utf8",
+        },
+      );
+    expect(run().status).toBe(0);
+    expect(existsSync(join(f.root, file))).toBe(false);
+    f.write(file, block("old"));
+    const stale = run("--check");
+    expect(stale.status).toBe(1);
+    expect(stale.stderr).toContain(file);
+    expect(run().status).toBe(0);
+    expect(readFileSync(join(f.root, file), "utf8")).toContain("`@mystudio/services@1.2.0`");
+    expect(run("--check").status).toBe(0);
+  });
+});

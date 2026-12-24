@@ -129,6 +129,8 @@ When the Superpowers skills are installed, use `brainstorming` for open design c
 | Scope a product change and check business rules | [repo-product-direction](.agents/skills/repo-product-direction/SKILL.md) → [repo-business](.agents/skills/repo-business/SKILL.md) |
 | Create or resume an implementation plan | [create-plan](.agents/skills/create-plan/SKILL.md) |
 | Implement or debug Studio features and shared packages | [repo-development](.agents/skills/repo-development/SKILL.md) |
+| Use @mystudio/ui components, styles or scoped themes in an app | [using-mystudio-ui](.agents/skills/using-mystudio-ui/SKILL.md) |
+| Integrate @mystudio/services or replace a local helper | [using-mystudio-services](.agents/skills/using-mystudio-services/SKILL.md) |
 | Add or restructure a page, its heading, width or background | [developing-page](.agents/skills/developing-page/SKILL.md) |
 | Build UI and document its states | [repo-ui](.agents/skills/repo-ui/SKILL.md) → [repo-storybook](.agents/skills/repo-storybook/SKILL.md) |
 | Change site sections or PageForge blocks | [repo-sections](.agents/skills/repo-sections/SKILL.md) |
@@ -160,15 +162,17 @@ Name a file that exports only hooks in camelCase with the `use` prefix (e.g. `us
 
 ### Placement and Shared Code
 
-Packages never import apps, and `public-packages/` never imports `@internal/*`. Search the [component catalog](UI-CATALOG.md#component-index) before building UI, and consult the owning catalog before changing exports. Before adding or moving code, exports, dependencies or PageForge sections, read [placement and public interfaces](docs/conventions.md#placement-and-public-interfaces) and [shared UI and PageForge](docs/conventions.md#shared-ui-and-pageforge).
+Packages never import apps, and `public-packages/` never imports `@internal/*`. Search the [component catalog](.agents/skills/using-mystudio-ui/references/CATALOG.md#component-index) before building UI, and consult the owning catalog before changing exports. Before adding or moving code, exports, dependencies or PageForge sections, read [placement and public interfaces](docs/conventions.md#placement-and-public-interfaces) and [shared UI and PageForge](docs/conventions.md#shared-ui-and-pageforge).
 
 ### Environment and Database
 
-Each app owns its environment binding and database migrations. Read its guide: [devstudio](apps/devstudio/AGENTS.md) or [devportfolio](apps/devportfolio/AGENTS.md). Expose public keys through `experimental__runtimeEnv` and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
+Each app owns its environment binding. Studio owns the database migrations for all apps. Read the app's guide: [devstudio](apps/devstudio/AGENTS.md) or [devportfolio](apps/devportfolio/AGENTS.md). Expose public keys through `experimental__runtimeEnv` and keep shared modules independent of app env. See [environment configuration](docs/conventions.md#environment-configuration).
 
 ### Editing and Agent Files
 
 Edit canonical files in `.agents/{skills,agents,hooks,plans}`. Claude directories are symlinks. Only Claude Code runs hooks from `.claude/settings.json`. Preview links with `pnpm skills symlink --dry-run`. See the [agent guide](.agents/README.md).
+
+Other apps install `using-mystudio-ui`, `using-mystudio-services` and `developing-page` with `devtools skills install <name>`. The command also writes `references/CATALOG.md` from the installed package. Keep paths and commands of this repository in their `references/host.md`, and add a `@mystudio/devtools` changeset when a shared file changes.
 
 Re-read files after `pnpm exec biome check --write <paths>`. On macOS use `sed -i ''` for in-place edits.
 

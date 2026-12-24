@@ -165,7 +165,7 @@
     "next.config.*": "next-env.d.ts, global.d.ts",
     "package.json": "exports.json, exports.ts, pnpm-lock.yaml, pnpm-workspace.yaml",
     "plopfile.js": "plopfile.js, plop-templates",
-    "README.md": "README.md, CATALOG.md, UI-CATALOG.md, DESIGN.md, SECURITY.md, CONTRIBUTING.md, LICENSE, CHANGELOG.md",
+    "README.md": "README.md, CATALOG.md, DESIGN.md, SECURITY.md, CONTRIBUTING.md, LICENSE, CHANGELOG.md",
     "tsconfig.json": "tsconfig*, tsdown.config.*, meta.json, tsdoc.json",
     "turbo.json": "meta.json",
     "utils.ts": "helpers.*, utils.*",

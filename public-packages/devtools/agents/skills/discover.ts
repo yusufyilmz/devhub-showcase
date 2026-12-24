@@ -134,5 +134,9 @@ export function discover(root: string, settings: SkillSettings) {
         "Add a folder with a SKILL.md entry.",
       ),
     );
-  return { entries, files: folders.length ? discoverDocs(root, folders) : [], findings };
+  // Generated catalogs are searched, not read whole, so the size and wording rules do not apply.
+  const files = folders.length
+    ? discoverDocs(root, folders).filter((file) => path.basename(file) !== "CATALOG.md")
+    : [];
+  return { entries, files, findings };
 }

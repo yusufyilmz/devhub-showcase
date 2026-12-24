@@ -1,6 +1,6 @@
 # Generic page
 
-For any app that installs `@mystudio/ui`, inside or outside this repository. This file has no repository links, so another project can copy it. Adjust paths and import style to that project.
+For any app that installs `@mystudio/ui`, inside or outside this repository. Adjust paths and import style to that project.
 
 ## Requirements
 
@@ -44,7 +44,3 @@ When the layout already renders `main`, leave out `PageMain`. Render `PageHeadin
 - If a painted layout covers the page background, add `has-[[data-page-background]]:isolate` to the painted element.
 - Wrap these components once if the app needs its own spacing or heading font. Do not repeat overrides on every page.
 - The app supplies text, links and data. Do not copy the components into the app.
-
-## In Mezatonline
-
-Its `PageLayout` renders `main`, and `ShellLayout` adds spacing and the page heading. Pages use `ShellLayout`, not `PageMain`. To allow a page background, add a `background` prop to its `PageLayout`.

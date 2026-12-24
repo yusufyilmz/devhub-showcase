@@ -69,7 +69,7 @@
       "!!**/test-results",
       "!!**/generated",
       "!**/CATALOG.md",
-      "!UI-CATALOG.md",
+      "!**/CHANGELOG.md",
       "!**/CLAUDE.md",
       "!**/next-env.d.ts",
       "!**/*.generated.*",

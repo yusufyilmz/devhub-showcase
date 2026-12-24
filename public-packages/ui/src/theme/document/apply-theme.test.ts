@@ -32,4 +32,52 @@ describe("applyDocumentTheme", () => {
     expect(root().dataset.radius).toBeUndefined();
     expect(root().dataset.theme).toBe("platform");
   });
+
+  it.each(["emerald", "burgundy", "graphite", "copper", "aurora", "cyan"])(
+    "lets the %s brand replace the theme when the host asks",
+    (brand) => {
+      root().dataset.accent = "host";
+
+      applyDocumentTheme(
+        root(),
+        { brandReplacesTheme: true, preferences: { brand }, theme: "royal-indigo" },
+        {},
+      );
+
+      expect(root().dataset.brand).toBe(brand);
+      expect(root().dataset.theme).toBeUndefined();
+      expect(root().dataset.accent).toBe("host");
+    },
+  );
+
+  it("keeps a chosen theme next to the chosen brand", () => {
+    applyDocumentTheme(
+      root(),
+      {
+        brandReplacesTheme: true,
+        preferences: { brand: "copper", theme: "winter" },
+        theme: "royal-indigo",
+      },
+      {},
+    );
+
+    expect(root().dataset.theme).toBe("winter");
+    expect(root().dataset.brand).toBe("copper");
+  });
+
+  it("brings the page's own theme back when the replacing brand is removed", () => {
+    const restore: AppearanceRestore = {};
+    root().dataset.theme = "royal-indigo";
+    applyDocumentTheme(
+      root(),
+      { brandReplacesTheme: true, preferences: { brand: "copper" } },
+      restore,
+    );
+    expect(root().dataset.theme).toBeUndefined();
+
+    applyDocumentTheme(root(), { brandReplacesTheme: true, preferences: {} }, restore);
+
+    expect(root().dataset.theme).toBe("royal-indigo");
+    expect(root().dataset.brand).toBeUndefined();
+  });
 });

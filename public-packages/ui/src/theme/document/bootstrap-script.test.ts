@@ -81,4 +81,30 @@ describe("theme bootstrap script", () => {
 
     expect(root().dataset.mode).toBe("dark");
   });
+
+  it.each(["emerald", "burgundy", "graphite", "copper", "aurora", "cyan"])(
+    "lets the %s brand replace the theme when the host asks",
+    (brand) => {
+      root().dataset.theme = "royal-indigo";
+      root().dataset.accent = "host";
+      save("host:theme", 3, { brand });
+
+      run({ brandReplacesTheme: true });
+
+      expect(root().dataset.brand).toBe(brand);
+      expect(root().dataset.theme).toBeUndefined();
+      expect(root().dataset.accent).toBe("host");
+      expect(JSON.parse(root().dataset.appearanceDefaults ?? "{}").theme).toBe("royal-indigo");
+    },
+  );
+
+  it("keeps a chosen theme next to the chosen brand", () => {
+    root().dataset.theme = "royal-indigo";
+    save("host:theme", 3, { brand: "copper", theme: "winter" });
+
+    run({ brandReplacesTheme: true });
+
+    expect(root().dataset.theme).toBe("winter");
+    expect(root().dataset.brand).toBe("copper");
+  });
 });

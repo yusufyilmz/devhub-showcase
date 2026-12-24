@@ -103,7 +103,7 @@ export function registerCommands(program: Command) {
   });
   register("clean", "Remove build output, test artifacts or caches", "repository/clean/cli");
   register("lookup", "Search repository symbols and guides");
-  register("skills", "Create, validate and link repository skills", "agents/skills/cli");
+  register("skills", "Install, create, validate and link repository skills", "agents/skills/cli");
   register("storybook", "Manage Storybook titles", "storybook/cli");
 
   program.commandsGroup("Git workflows");

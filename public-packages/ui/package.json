@@ -339,8 +339,8 @@
     "build": "node scripts/build.mjs",
     "check:conventions": "devtools check conventions --path public-packages/ui",
     "depcheck": "devtools check depcheck --workspace \"$PWD\"",
-    "prepack": "pnpm run build && node scripts/pack-catalog.mjs",
-    "postpack": "node scripts/pack-catalog.mjs --clean",
+    "prepack": "pnpm run build && node ../devtools/mystudio/pack/pack-catalog.mjs",
+    "postpack": "node ../devtools/mystudio/pack/pack-catalog.mjs --clean",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"

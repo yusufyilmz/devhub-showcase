@@ -4,6 +4,10 @@ query: requireConfirmedUser
 
 # Services catalog
 
+Keep entries inside the `service-catalog` markers. `devtools skills install using-mystudio-services` copies that block into apps that install this package from npm.
+
+<!-- BEGIN:service-catalog -->
+
 ## Authentication
 
 Use `@mystudio/services/auth` for `requireConfirmedUser`, `AuthAccessError`, `AuthClient` and `sameOrigin`. See the [host setup](README.md#authentication).
@@ -75,3 +79,5 @@ See the [usage example](README.md#browser-storage-and-user-state).
 | `@mystudio/services/notifications/worker` | Generates a service worker for visible push, safe click navigation, receipt-based foreground deduplication and public offline fallback |
 
 Notification imports work without React, Supabase or a database client. Apps own authorization, persistence, scheduling and their manifest. The companion `@mystudio/ui/socials/notification-preferences` accepts presentation props and callbacks; it does not choose an API or store subscriptions.
+
+<!-- END:service-catalog -->

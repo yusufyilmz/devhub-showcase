@@ -103,6 +103,7 @@ wip
 .claude/workflows
 project-tree.txt
 
-# Built from UI-CATALOG.md while packing @mystudio/ui
+# Copied from the skill folders while packing
+public-packages/services/CATALOG.md
 public-packages/ui/CATALOG.md
 pr_affected.test.ts.log

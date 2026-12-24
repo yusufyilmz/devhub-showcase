@@ -58,9 +58,9 @@ function size(file: SkillFile, findings: Finding[]) {
   const suggestion = "Move specialized material into linked references.";
   if (lines > limit)
     findings.push(warning(file.path, "lines", `${lines} lines exceed ${limit}.`, suggestion));
-  // The lookup hook in .agents/hooks blocks whole-file reads above the same size.
-  if (bytes > 8000)
-    findings.push(warning(file.path, "bytes", `${bytes} bytes exceed 8,000.`, suggestion));
+  // About 5,000 tokens, the same budget the audit uses for a skill body.
+  if (bytes > 20_000)
+    findings.push(warning(file.path, "bytes", `${bytes} bytes exceed 20,000.`, suggestion));
 }
 
 export function validateSkills(

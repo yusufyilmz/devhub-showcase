@@ -13,6 +13,8 @@ export type ThemeModeSwitchProps = {
   onValueChange?: (value: ThemeMode) => void;
   disabled?: boolean;
   className?: string;
+  /** Translated names for the group and each mode. */
+  labels?: Partial<Record<ThemeMode | "group", string>>;
 };
 
 const modes = [
@@ -28,10 +30,11 @@ export function ThemeModeSwitch({
   onValueChange,
   disabled = false,
   className,
+  labels,
 }: ThemeModeSwitchProps) {
   return (
     <SegmentedControl
-      aria-label="Theme"
+      aria-label={labels?.group ?? "Theme"}
       className={cn(
         "gap-xs border-0 bg-transparent p-xs",
         "[&>button]:size-9 [&>button]:flex-none [&>button]:rounded-lg [&>button]:border-border [&>button]:bg-background [&>button]:px-0",
@@ -46,7 +49,7 @@ export function ThemeModeSwitch({
         label: (
           <>
             <Icon aria-hidden="true" className="size-4" />
-            <span className="sr-only">{label}</span>
+            <span className="sr-only">{labels?.[mode] ?? label}</span>
           </>
         ),
         value: mode,

@@ -18,7 +18,14 @@ export function createImportChecker(root: string, packageAlias?: string) {
 
   return (file: string, specifier: string): (Violation & { replacement?: string })[] => {
     if (!specifier.startsWith("./") && !specifier.startsWith("../")) return [];
-    if (/[?#]/.test(specifier) || /\.(?![cm]?[jt]sx?$)[a-z0-9]+$/i.test(specifier)) return [];
+    // Dotted module names such as ./chat.store are code. Only static assets are skipped.
+    if (
+      /[?#]/.test(specifier) ||
+      /\.(?:css|scss|sass|less|svg|png|jpe?g|gif|webp|avif|ico|json|md|mdx|txt|csv|html|woff2?|ttf|otf|eot|wasm)$/i.test(
+        specifier,
+      )
+    )
+      return [];
     const absolute = resolve(root, file);
     if (!resolver.findTsconfigSync(absolute)) return [];
     const lookup = (name: string) => resolver.resolveFileSync(absolute, name).path;

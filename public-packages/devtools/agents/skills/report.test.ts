@@ -85,8 +85,8 @@ describe("diagnostic scope", () => {
     onTestFinished(f.cleanup);
     f.entry("one", "x\n".repeat(501));
     f.entry("two", "x\n".repeat(801));
-    f.write(".agents/skills/one/references/guide.md", "x".repeat(8001));
-    f.write(".agents/skills/two/references/limit.md", "x".repeat(8000));
+    f.write(".agents/skills/one/references/guide.md", "x".repeat(20_001));
+    f.write(".agents/skills/two/references/limit.md", "x".repeat(20_000));
     const result = f.run("../../checks/check-skills.ts", "--json");
     expect(result.status).toBe(0);
     expect(

@@ -85,6 +85,10 @@ Use the repository [skill map](../../AGENTS.md#skill-map) to choose a skill for 
 
 Verify the changed behavior and report any checks you could not run.
 
+### Browser Tests
+
+Run `pnpm exec playwright install chromium`, `pnpm --filter devportfolio build:e2e` and `pnpm test:e2e:devportfolio`. CI runs this suite on pull requests that affect the app. Do not run it alongside Studio's browser suite, because both use port 3101.
+
 <!-- mystudio:agents.md:end id=verification -->
 
 <!-- mystudio:agents.md:begin id=topic-docs -->

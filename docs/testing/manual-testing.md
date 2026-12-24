@@ -856,7 +856,7 @@ Use the Node version from [`.nvmrc`](../../.nvmrc), the pinned pnpm version and 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | Run `pnpm generate:catalogs` twice, then `pnpm check:catalogs`. | The second run writes nothing and check mode passes. | Passed locally for all 14 workspaces. |
-| 2 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | Run `pnpm generate:catalogs --package=@mystudio/ui` and `pnpm check:catalogs --package=@mystudio/ui`. Open the [UI catalog](../../UI-CATALOG.md). | The component index retains descriptions and links. The lookup command and manifest link replace the export, script and dependency tables. | Passed locally. |
+| 2 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | Run `pnpm generate:catalogs --package=@mystudio/ui` and `pnpm check:catalogs --package=@mystudio/ui`. Open the [UI catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md). | The component index retains descriptions and links. The lookup command and manifest link replace the export, script and dependency tables. | Passed locally. |
 | 3 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | In a disposable workspace, change a guide and run `pnpm check:catalogs --root=<fixture> --package=<name>`. Run the regeneration command it prints and check again. | Check mode reports the stale catalog without writing it. Regeneration clears the error. | Passed locally in a disposable package. |
 | 4 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | Run `pnpm --filter @mystudio/devtools exec vitest run catalog lookup checks/check-catalogs.test.ts cli-client.test.ts`. | Fixtures verify guide migration, read-only checks, validation, registry markers, symbol discovery and coverage hints. An export-only edit changes lookup results without making the catalog stale. | Passed locally in automated fixtures. |
 | 5 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | Run `pnpm --silent lookup Button --package @mystudio/ui --limit 2`. Repeat with `ButtonProps`. | Both resolve to `@mystudio/ui/button`. The component has a catalog reference. A type needs no individual catalog entry. | Passed locally. Lookup returned the UI catalog for `Button` and no catalog warning for `ButtonProps`. |
@@ -1736,7 +1736,7 @@ On 15 December 2026, the local Chromium fixture showed all seven shared sections
 
 ### Related evidence and detail
 
-- [Product direction skill](../../.agents/skills/repo-product-direction/SKILL.md) and the [UI catalog](../../UI-CATALOG.md).
+- [Product direction skill](../../.agents/skills/repo-product-direction/SKILL.md) and the [UI catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md).
 - [uitests/e2e/home/home.spec.ts](../../apps/devstudio/uitests/e2e/home/home.spec.ts) and [uitests/e2e/home/examples.spec.ts](../../apps/devstudio/uitests/e2e/home/examples.spec.ts) (updated for V12; not run in this change).
 
 Return to the [manual testing index](#index).
@@ -3831,7 +3831,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 ## shared-ui-inventory
 
-Use the [shared UI component catalog](../../UI-CATALOG.md#component-index) to find current exports, source files and Storybook examples. Use the [review plan](#shared-ui-review-plan) to choose a review batch and the [manual review notes](#shared-ui-styles) for interaction steps and recorded results. The [built-in sections guide](#built-in-sections) covers section renderers.
+Use the [shared UI component catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#component-index) to find current exports, source files and Storybook examples. Use the [review plan](#shared-ui-review-plan) to choose a review batch and the [manual review notes](#shared-ui-styles) for interaction steps and recorded results. The [built-in sections guide](#built-in-sections) covers section renderers.
 
 ---
 
@@ -3849,7 +3849,7 @@ Use this plan to continue the component polish already underway. The [review inv
 
 ### 2. Review the component and its callers
 
-1. Read the component, styles, public exports, stories, and representative callers. Use the [UI catalog](../../UI-CATALOG.md) and [package exports](../../public-packages/ui/package.json) to find primitives and parts that the inventory groups on one row.
+1. Read the component, styles, public exports, stories, and representative callers. Use the [UI catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md) and [package exports](../../public-packages/ui/package.json) to find primitives and parts that the inventory groups on one row.
 2. Use the closest Once UI reference. Start with the [component overview](https://docs.once-ui.com/components/overview), [foundations](https://docs.once-ui.com/basics), [modules](https://docs.once-ui.com/modules), or [blocks](https://docs.once-ui.com/blocks/quickStart). Record the specific example that informed the review.
 3. If a component has no dedicated story, find a composition that renders it and record the story and how to exercise the component. Add a focused story when the existing examples cannot expose a relevant state.
 
@@ -4417,7 +4417,7 @@ Return to the [manual testing index](#index).
 
 ## ui-component-families
 
-Run `pnpm storybook` with local fixtures. Use [the catalog](../../UI-CATALOG.md#component-index) to check the family imports and the Sections group at 390px and 1440px.
+Run `pnpm storybook` with local fixtures. Use [the catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#component-index) to check the family imports and the Sections group at 390px and 1440px.
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4954,7 +4954,7 @@ Return to the [manual testing index](#index).
 
 ## ui-cards
 
-Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:6006/?path=/story/ui-cards-card--default) and the [MetricCard stories](http://localhost:6006/?path=/story/ui-cards-metric-card--up) and the [ContentItem stories](http://localhost:6006/?path=/story/ui-cards-card-card-content--stacked) listed in the [Cards catalog](../../UI-CATALOG.md#cards). Compare each Card treatment in Light and Dark with the Figma Card master. Check that the Glass treatment remains readable over a patterned background. In MetricCard, confirm the chart is absent in Compact and that the trend colour matches up, down and flat. In ContentItem, confirm Row places the leading visual beside the content and that Actions remain reachable with the keyboard. Status: **Not run** by hand.
+Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:6006/?path=/story/ui-cards-card--default) and the [MetricCard stories](http://localhost:6006/?path=/story/ui-cards-metric-card--up) and the [ContentItem stories](http://localhost:6006/?path=/story/ui-cards-card-card-content--stacked) listed in the [Cards catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#cards). Compare each Card treatment in Light and Dark with the Figma Card master. Check that the Glass treatment remains readable over a patterned background. In MetricCard, confirm the chart is absent in Compact and that the trend colour matches up, down and flat. In ContentItem, confirm Row places the leading visual beside the content and that Actions remain reachable with the keyboard. Status: **Not run** by hand.
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4985,9 +4985,9 @@ Return to the [manual testing index](#index).
 
 ## ui-displays
 
-Start Storybook with `pnpm storybook` and open the [Displays catalog](../../UI-CATALOG.md#display--media). Open the default stories for [DataTable](http://localhost:6006/?path=/story/ui-collections-data-table--default), [Carousel](http://localhost:6006/?path=/story/ui-collections-carousel--default) and [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) with `globals=theme:platform;brand:default`. Compare Light and Dark at 343 px and 1120 px. In DataTable, select a row by passing its id and confirm the selected state is visible in both modes. Clear the data and confirm the empty message spans every column. In Carousel, move with the Previous and Next buttons and the arrow keys, and confirm the position text follows. Turn on reduced motion and confirm the slide change is immediate. In Gallery, check that the mosaic feature item spans two columns on wide screens and that a linked GalleryItem can be reached with Tab and shows the focus ring. In Code, CodeBlock and InlineCode, scroll a long line sideways in CodeBlock and confirm it can be focused with the keyboard. Other manual checks are pending.
+Start Storybook with `pnpm storybook` and open the [Displays catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#display--media). Open the default stories for [DataTable](http://localhost:6006/?path=/story/ui-collections-data-table--default), [Carousel](http://localhost:6006/?path=/story/ui-collections-carousel--default) and [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) with `globals=theme:platform;brand:default`. Compare Light and Dark at 343 px and 1120 px. In DataTable, select a row by passing its id and confirm the selected state is visible in both modes. Clear the data and confirm the empty message spans every column. In Carousel, move with the Previous and Next buttons and the arrow keys, and confirm the position text follows. Turn on reduced motion and confirm the slide change is immediate. In Gallery, check that the mosaic feature item spans two columns on wide screens and that a linked GalleryItem can be reached with Tab and shows the focus ring. In Code, CodeBlock and InlineCode, scroll a long line sideways in CodeBlock and confirm it can be focused with the keyboard. Other manual checks are pending.
 
-Start Storybook with `pnpm storybook`. Open each story from the [Displays catalog](../../UI-CATALOG.md#display--media).
+Start Storybook with `pnpm storybook`. Open each story from the [Displays catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#display--media).
 
 | Open | Do | Expected | Manual result |
 | --- | --- | --- | --- |
@@ -5007,7 +5007,7 @@ Start Storybook with `pnpm storybook`. Open each story from the [Displays catalo
 | [Timeline](http://localhost:6006/?path=/story/ui-collections-timeline--default) | Compare the Default and Narrow stories. | The current event has a primary marker, the others a muted one, and a line joins them. | Not run |
 | [TimelineItem](http://localhost:6006/?path=/story/ui-collections-timeline--timeline-item-current) | Compare Current and Past. | Only Current uses the primary marker. | Not run |
 
-Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../UI-CATALOG.md#display--media) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it.
+Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#display--media) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it.
 
 | Open | Do | Expected | Manual result |
 | --- | --- | --- | --- |
@@ -5049,7 +5049,7 @@ Return to the [manual testing index](#index).
 
 ## ui-feedback
 
-Start Storybook with `pnpm storybook`. Open the [Feedback catalog](../../UI-CATALOG.md#feedback) and the Actions catalog entries for Button and IconButton.
+Start Storybook with `pnpm storybook`. Open the [Feedback catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#feedback) and the Actions catalog entries for Button and IconButton.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5079,7 +5079,7 @@ Return to the [manual testing index](#index).
 
 ## ui-forms
 
-Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-forms-text-field--default), [Textarea](http://localhost:6006/?path=/story/ui-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-forms-radio-group--default) and [RadioButton](http://localhost:6006/?path=/story/ui-forms-radio-group--radio-button-default). Use the [Forms catalog](../../UI-CATALOG.md#forms) for the Figma links.
+Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-forms-text-field--default), [Textarea](http://localhost:6006/?path=/story/ui-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-forms-radio-group--default) and [RadioButton](http://localhost:6006/?path=/story/ui-forms-radio-group--radio-button-default). Use the [Forms catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#forms) for the Figma links.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5092,7 +5092,7 @@ Start Storybook with `pnpm storybook`. Open the default stories for [Label](http
 
 **Not run.** Manual checks for these components have not been performed. Automated checks cover behaviour; compare the stories with the Figma PNGs before marking the batch complete.
 
-Start Storybook with `pnpm storybook` and compare the stories in the [Forms catalog](../../UI-CATALOG.md#forms) in Light and Dark, at 343 px and 1120 px. Use the keyboard only for the first pass.
+Start Storybook with `pnpm storybook` and compare the stories in the [Forms catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#forms) in Light and Dark, at 343 px and 1120 px. Use the keyboard only for the first pass.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5165,7 +5165,7 @@ Start Storybook with `pnpm storybook`. Use the Platform palette in Light and Dar
 
 ## ui-overlays
 
-Start Storybook with `pnpm storybook`. Open each default story from the [Overlays catalog](../../UI-CATALOG.md#overlays). Use the keyboard only first: Tab to the trigger, press Enter or Space, then Escape. Repeat each with the mouse. Check Light and Dark in the toolbar, and check a narrow viewport for Drawer, Sheet and AlertDialog.
+Start Storybook with `pnpm storybook`. Open each default story from the [Overlays catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#overlays). Use the keyboard only first: Tab to the trigger, press Enter or Space, then Escape. Repeat each with the mouse. Check Light and Dark in the toolbar, and check a narrow viewport for Drawer, Sheet and AlertDialog.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5201,7 +5201,7 @@ Return to the [manual testing index](#index).
 
 The December 12 review confirmed 22 React associations to `public-packages/ui` and 321 local previews. The changes were unpublished. Verify remote Storybook links and the Dev Mode slots for `AssistantFeedback`, `AssistantProposal` and `PublishedSources`.
 
-Run `pnpm storybook` with the fictional [Chat fixtures](../../UI-CATALOG.md#chat). No account or provider is needed. Use the platform brand. Results below are from local Chromium on December 12, 2026. [Studio chat](#studio-chat) uses the shared chat screen and needs a separate app test.
+Run `pnpm storybook` with the fictional [Chat fixtures](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#chat). No account or provider is needed. Use the platform brand. Results below are from local Chromium on December 12, 2026. [Studio chat](#studio-chat) uses the shared chat screen and needs a separate app test.
 
 | Story and action | Expected | Result |
 | --- | --- | --- |
@@ -5255,7 +5255,7 @@ Return to the [manual testing index](#index).
 
 ## ui-editors
 
-Start Storybook with `pnpm storybook`. Use the default Platform theme and compare the [Figma Editors and Customizers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1155-20899) with the [UI Editors catalog](../../UI-CATALOG.md#editors) in light, dark and phone-width views.
+Start Storybook with `pnpm storybook`. Use the default Platform theme and compare the [Figma Editors and Customizers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1155-20899) with the [UI Editors catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#editors) in light, dark and phone-width views.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5285,7 +5285,7 @@ Return to the [manual testing index](#index).
 
 ## ui-layout
 
-Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../UI-CATALOG.md#layout) and the default stories.
+Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#layout) and the default stories.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5297,7 +5297,7 @@ Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../UI-CATALO
 | [EditorToolbar](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--statuses) | Read each status. Press Tab through the buttons. | Failed reads Retry save. Saving and Saved disable Save. Stale is shown as danger. |
 | [PreviewToolbar](http://localhost:6006/?path=/story/ui-layout-preview-toolbar--interactive) | Click Phone, then Dark. | The pressed choice shows the outline style and an underline. Each group changes independently. |
 
-Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../UI-CATALOG.md#layout) and check each default story in Light and Dark at 343 px and 1120 px. Every check is **Not run**.
+Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#layout) and check each default story in Light and Dark at 343 px and 1120 px. Every check is **Not run**.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5435,7 +5435,7 @@ Return to the [manual testing index](#index).
 
 ## ui-navigation
 
-Run `pnpm storybook` and open the local fixtures under **UI / Navigation**, listed in the [Navigation catalog](../../UI-CATALOG.md#navigation).
+Run `pnpm storybook` and open the local fixtures under **UI / Navigation**, listed in the [Navigation catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#navigation).
 
 1. Open [Sidebar](http://localhost:6006/?path=/story/ui-navigation-sidebar--expanded) at `/?path=/story/ui-navigation-sidebar--expanded`. Switch to Icon Rail. The five sidebar parts share a folder and links keep accessible names when collapsed. Chromium measured 256px expanded and 48px collapsed, with no page overflow at 390px light or 1440px dark. Manual screen reader review remains pending.
 2. Open [Navigation Menu](http://localhost:6006/?path=/story/ui-navigation-navigation-menu--all-variants) at `/?path=/story/ui-navigation-navigation-menu--all-variants`. Check the panel, destinations, navbar item and flat menu list under that family. Browser stories passed. Visual comparison remains pending.
@@ -5466,7 +5466,7 @@ Return to the [manual testing index](#index).
 
 ## ui-typography
 
-Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-typography-content-text--default) and the other default stories in the [Typography catalog](../../UI-CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. Open [Responsive Compositions](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions&globals=theme:platform;brand:default) and find Library stat. At a container width of 700 px or less the panel sits below the intro with a 20 px inset. Above 700 px it sits beside the intro with a 32 px inset. The number and its label share a baseline at each width. Compare the 1000 px example with the [Figma desktop component](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1291-1235). With reduced motion enabled, verify the default text is immediately visible. Chromium verified the Library stat layout, inset and number/label alignment at all three widths in Platform Light and Dark. Other manual checks are pending.
+Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-typography-content-text--default) and the other default stories in the [Typography catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. Open [Responsive Compositions](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions&globals=theme:platform;brand:default) and find Library stat. At a container width of 700 px or less the panel sits below the intro with a 20 px inset. Above 700 px it sits beside the intro with a 32 px inset. The number and its label share a baseline at each width. Compare the 1000 px example with the [Figma desktop component](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1291-1235). With reduced motion enabled, verify the default text is immediately visible. Chromium verified the Library stat layout, inset and number/label alignment at all three widths in Platform Light and Dark. Other manual checks are pending.
 
 Open the [PageHeading examples](http://localhost:6006/?path=/story/ui-typography-page-heading--examples&globals=theme:platform;brand:default) and [SectionHeading examples](http://localhost:6006/?path=/story/ui-sections-section-heading--examples&globals=theme:platform;brand:default) in Light and Dark and compare them with the [Figma heading examples](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2783-1256). Expected: Geist type, accent lines that fade into the theme colour, and filled plus text buttons on the marketing headings. Chromium confirmed title sizes, fonts and layout in Platform Light and Dark on 2026-12-10. Other brands are **Not run**.
 

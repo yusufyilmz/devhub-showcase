@@ -64,6 +64,17 @@ export async function checkClientCommands(t, dir) {
     cli("check", "agents");
     cli("check", "links", "--no-external");
     client.assert.ok(JSON.parse(execute("devtools", "lookup", "SampleWidget")).sources.symbol > 0);
+    mkdirSync(join(root, "node_modules/@mystudio/ui"), { recursive: true });
+    write("node_modules/@mystudio/ui/package.json", '{"version":"9.0.0"}');
+    write(
+      "node_modules/@mystudio/ui/CATALOG.md",
+      "<!-- BEGIN:component-catalog -->\n\nButton\n\n<!-- END:component-catalog -->\n",
+    );
+    client.assert.match(
+      cli("skills", "install", "using-mystudio-ui"),
+      /using-mystudio-ui\/SKILL\.md/,
+    );
+    client.assert.match(read(".agents/skills/using-mystudio-ui/SKILL.md"), /@mystudio\/ui/);
     client.assert.match(cli("check", "scripts", "sample", "--flag", "a b"), /client --flag,a b/);
     client.assert.match(cli("check", "unit", "--flag", "a b"), /client --flag,a b/);
     write("package-lock.json", "{}");

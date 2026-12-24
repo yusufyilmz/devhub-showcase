@@ -6,7 +6,7 @@ Use this guide when reviewing a component or updating a mapping in the MyStudio 
 
 ## Story structure
 
-- Follow **Browse components** on Welcome to the [shared UI catalog](../../../UI-CATALOG.md). Find the public imports and Figma links there, then open the component’s stories from the Storybook sidebar.
+- Follow **Browse components** on Welcome to the [shared UI catalog](../../../.agents/skills/using-mystudio-ui/references/CATALOG.md). Find the public imports and Figma links there, then open the component’s stories from the Storybook sidebar.
 - Open [Welcome](http://localhost:6006/?path=/story/storybook-welcome--welcome) for the entry points and [Tokens & themes](http://localhost:6006/?path=/story/storybook-foundations--overview) for live specimens. Compare the five groups with [Foundations in the Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3144-3723). Values come from the shared CSS. Use the [open foundation gaps](../../../DESIGN.md#open-gaps) for known gaps between Figma and the runtime.
 - Colocate stories with the public component. Start with a useful standalone example and named variants. Add composition stories when the component accepts slots or participates in a larger layout. Keep story IDs stable. See [SectionHeading](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions) for width groups with labeled specimens.
 - The UI component canvas provides a neutral frame and constrained width. Use `layout: "fullscreen"` for stories that need the full viewport. Keep `pageCanvas` and `sectionCanvas` for their existing page and section uses.
@@ -18,7 +18,7 @@ Use this guide when reviewing a component or updating a mapping in the MyStudio 
 
 ### Register and ID verification
 
-Use the default build index for the [UI catalog](../../../UI-CATALOG.md). The [manual checks](../../../docs/testing/manual-testing.md#contents) use `pnpm storybook`, which loads the combined library. The [source folders](../../../apps/storybook-app/.storybook/story-scope.ts) differ between these modes. A story with an automatic title can have two IDs. To check a manual link, prefix the index command below with `STORYBOOK_SCOPE=combined` and match the story by `importPath` and `exportName`.
+Use the default build index for the [UI catalog](../../../.agents/skills/using-mystudio-ui/references/CATALOG.md). The [manual checks](../../../docs/testing/manual-testing.md#contents) use `pnpm storybook`, which loads the combined library. The [source folders](../../../apps/storybook-app/.storybook/story-scope.ts) differ between these modes. A story with an automatic title can have two IDs. To check a manual link, prefix the index command below with `STORYBOOK_SCOPE=combined` and match the story by `importPath` and `exportName`.
 
 The [family register](figma/ui-migration-register.csv) records the source files, Figma IDs, Storybook examples and review gaps for each component family. Store paths relative to the repository root. Set `stories` to the owning CSF paths and `story_ids` to the real IDs from the generated index. Use `storybook_variants` for JSON entries with `nodeId`, `storyId`, and an optional `cell` equal to the gallery label. Record missing implementations, unmapped variants and shared specimens in `storybook_gap`. Record render, accessibility, and Dev Mode evidence in their existing columns. A valid entry proves the story resolves in the index.
 

@@ -99,7 +99,7 @@ See [workspace ownership](architecture.md#workspace-ownership) for the full map.
 
 ### Shared UI and PageForge
 
-- Search the [component catalog](../UI-CATALOG.md#component-index) and confirm [public exports](../public-packages/ui/package.json). Use subpaths such as `@mystudio/ui/button` and `@mystudio/ui/card`. Read the [variant guide](../DESIGN.md#card) for cards. Preserve legacy consumers until their screens migrate.
+- Search the [component catalog](../.agents/skills/using-mystudio-ui/references/CATALOG.md#component-index) and confirm [public exports](../public-packages/ui/package.json). Use subpaths such as `@mystudio/ui/button` and `@mystudio/ui/card`. Read the [variant guide](../DESIGN.md#card) for cards. Preserve legacy consumers until their screens migrate.
 - Extend existing styled compositions with [semantic tokens](../public-packages/ui/src/styles/tokens/index.css). Use `gap-x-(--spacing-lg)` because `gap-x-lg` and `gap-y-sm` are absent from `spacing-utilities.css`. Storybook's `next/image` stand-in needs `absolute inset-0 size-full` for `fill`. Use generic glyphs with brand names in Lucide 1.x.
 - Put reusable sections, chat presentation and portable controls in UI. Assistant workflows and PDF rendering belong in `assistant`. Keep routes, credentials and data access with their owners.
 - Build shared primitives in [UI sections](../public-packages/ui/src/sections). Put PageForge code in one of four folders: `editor` (screens), `renderer` (page display), `document` (rules without React) or `catalog` (ready-made designs). Checks fail on any other top folder. Align the [schema](../packages/types/src/page/pageforge/schema.ts), SQL `site_sections_document_check`, `save_site_page` variant checks and [renderer](../packages/pageforge/src/renderer/PageComposition.tsx). Starters use `starter-kit.ts` from `packages/pageforge/src/catalog/templates/block-templates.ts`.
@@ -212,7 +212,7 @@ See the [PageForge folder map and save example](../packages/pageforge/README.md#
 
 ### `public-packages/ui` — reusable interface
 
-Find the closest exported composition in the [UI catalog](../UI-CATALOG.md). UI owns portable controls, sections, theme and chat primitives. Assistant screens, model workflows and PDF rendering live in `@internal/assistant`.
+Find the closest exported composition in the [UI catalog](../.agents/skills/using-mystudio-ui/references/CATALOG.md). UI owns portable controls, sections, theme and chat primitives. Assistant screens, model workflows and PDF rendering live in `@internal/assistant`.
 
 Organize `@mystudio/ui` by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1174-1041). Use one kebab-case folder per component family. Group section templates in flat category folders such as `sections/editorial` and `sections/contact`. Keep the reusable frames and slots in `sections/core` and profile-specific compositions under `portfolio`. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `public-packages/ui/src/styles`.
 
@@ -232,7 +232,7 @@ Declare one explicit `./<component-name>` entry in `package.json` for each publi
 }
 ```
 
-Consumers use `import { Button } from "@mystudio/ui/button"`. Update the component's row in the [catalog guide](../public-packages/ui/catalog.guide.md#component-index) in the same change as its export, description or design reference. Run `pnpm generate:catalogs --package @mystudio/ui` to refresh the [component guide](../UI-CATALOG.md). Run `pnpm --silent lookup Button --package @mystudio/ui` to check the current export and its usage.
+Consumers use `import { Button } from "@mystudio/ui/button"`. Update the component's row in the [catalog guide](../public-packages/ui/catalog.guide.md#component-index) in the same change as its export, description or design reference. Run `pnpm generate:catalogs --package @mystudio/ui` to refresh the [component guide](../.agents/skills/using-mystudio-ui/references/CATALOG.md). Run `pnpm --silent lookup Button --package @mystudio/ui` to check the current export and its usage.
 
 #### Categories and boundaries
 

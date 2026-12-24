@@ -186,6 +186,8 @@ export function fixConventions(
       log.info(
         `${dryRun ? "WOULD RENAME" : "RENAMED"} ${from} -> ${to} (${edits.size} reference file(s))`,
       );
+      if (from.toLowerCase() === to.toLowerCase() && !dryRun)
+        log.info(`Record the case-only rename in Git with: git mv ${from} ${to}`);
       count++;
     } catch (error) {
       log.warn(`SKIP ${from}: ${String(error)}`);

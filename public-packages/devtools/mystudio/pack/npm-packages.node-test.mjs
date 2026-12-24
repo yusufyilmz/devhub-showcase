@@ -336,9 +336,13 @@ function checkServices(t, dir, entries, pkg, workspace) {
     entries.every(
       (file) =>
         !file ||
-        /^package\/(?:dist\/.*\.(?:js|d\.ts)|LICENSE|README\.md|package\.json)$/.test(file),
+        /^package\/(?:dist\/.*\.(?:js|d\.ts)|CATALOG\.md|LICENSE|README\.md|package\.json)$/.test(
+          file,
+        ),
     ),
   );
+  const catalog = run(dir, "tar", "-xOzf", "package.tgz", "package/CATALOG.md");
+  t.assert.match(catalog, /<!-- BEGIN:service-catalog -->[\s\S]+<!-- END:service-catalog -->/);
   const providers = [
     "@supabase/ssr",
     "@supabase/supabase-js",
@@ -389,7 +393,7 @@ async function checkTools(t, dir, entries, pkg, workspace, folder) {
   for (const file of entries) {
     t.assert.match(
       file,
-      /^package\/(?:LICENSE|README\.md|package\.json|dist\/(?:.*\.(?:js|d\.ts)|(?:lint|compile\/typescript)\/[^/]+\.json|\.config\/[^/]+|(?:[\w-]+\/)+templates\/.*\.hbs))$/,
+      /^package\/(?:LICENSE|README\.md|package\.json|dist\/(?:.*\.(?:js|d\.ts)|(?:lint|compile\/typescript)\/[^/]+\.json|\.config\/[^/]+|(?:[\w-]+\/)+templates\/.*\.hbs|agents\/skills\/shared\/.*\.md))$/,
     );
   }
   t.assert.ok(!Object.hasOwn(pkg.dependencies, "tsx"));

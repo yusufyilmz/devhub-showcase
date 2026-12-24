@@ -18,7 +18,9 @@ import { useThemeSettings } from "./useThemeStore";
 export type ThemeProviderProps = {
   /** The app's store, from `createThemeStore`. */
   store: ThemeStore;
-  accent: AppearanceValue<"accent">;
+  accent?: AppearanceValue<"accent">;
+  /** A chosen brand without a chosen theme removes `data-theme`, so the brand colors apply. */
+  brandReplacesTheme?: boolean;
   children: ReactNode;
   defaultIconColor?: AppearanceValue<"icon-color">;
   defaultTheme?: AppearanceValue<"theme"> | null;
@@ -34,6 +36,7 @@ export type ThemeProviderProps = {
 export function ThemeProvider({
   store,
   accent,
+  brandReplacesTheme,
   children,
   defaultIconColor = "inherit",
   defaultTheme,
@@ -58,6 +61,7 @@ export function ThemeProvider({
         root,
         {
           accent,
+          brandReplacesTheme,
           iconColor: defaultIconColor,
           mode: resolved,
           pointerEffects: defaultPointerEffects,
@@ -84,6 +88,7 @@ export function ThemeProvider({
   }, [
     store,
     accent,
+    brandReplacesTheme,
     defaultIconColor,
     defaultTheme,
     defaultMode,

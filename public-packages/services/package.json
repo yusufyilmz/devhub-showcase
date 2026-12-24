@@ -38,6 +38,7 @@
     "./user": "./src/user/index.ts"
   },
   "files": [
+    "CATALOG.md",
     "dist"
   ],
   "scripts": {
@@ -45,7 +46,8 @@
     "depcheck": "devtools check depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "lint": "biome lint .",
-    "prepack": "node -e \"require('node:fs').rmSync('dist',{force:true,recursive:true})\" && pnpm run build",
+    "prepack": "node -e \"require('node:fs').rmSync('dist',{force:true,recursive:true})\" && pnpm run build && node ../devtools/mystudio/pack/pack-catalog.mjs",
+    "postpack": "node ../devtools/mystudio/pack/pack-catalog.mjs --clean",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"

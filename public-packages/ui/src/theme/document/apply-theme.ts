@@ -12,6 +12,8 @@ import { type ThemePreferences, themePreferenceAliases } from "../model/preferen
 export type AppearanceRestore = Record<string, string | null>;
 
 export type DocumentTheme = {
+  /** A chosen brand without a chosen theme removes `data-theme`, so the brand colors apply. */
+  brandReplacesTheme?: boolean;
   /** The viewer's saved choices. */
   preferences: ThemePreferences;
   /** Light or dark. Omit when the host manages the mode itself. */
@@ -118,7 +120,29 @@ function restoreValue(
   else root.setAttribute(attributeName(key), value);
 }
 
-function applyPreferences(root: HTMLElement, saved: ThemePreferences, restore: AppearanceRestore) {
+function applyBrand(
+  root: HTMLElement,
+  { brand, theme }: ThemePreferences,
+  restore: AppearanceRestore,
+  brandReplacesTheme: boolean,
+) {
+  if (!brand || !accentThemes.has(brand)) return;
+  if (brandReplacesTheme && !isAppearanceValue("theme", theme)) {
+    if (!("theme" in restore)) restore.theme = root.getAttribute("data-theme");
+    delete root.dataset.theme;
+    root.dataset.brand = brand;
+    return;
+  }
+  root.dataset.accent = brand;
+  if (root.dataset.theme) root.dataset.brand = brand;
+}
+
+function applyPreferences(
+  root: HTMLElement,
+  saved: ThemePreferences,
+  restore: AppearanceRestore,
+  brandReplacesTheme: boolean,
+) {
   const preferences =
     root.dataset.theme && isAppearanceValue("theme", saved.theme)
       ? { ...interfaceThemePresets[saved.theme], ...saved }
@@ -129,10 +153,7 @@ function applyPreferences(root: HTMLElement, saved: ThemePreferences, restore: A
     if (key in preferences) continue;
     restoreValue(root, key, value, restore);
   }
-  if (preferences.brand && accentThemes.has(preferences.brand)) {
-    root.dataset.accent = preferences.brand;
-    if (root.dataset.theme) root.dataset.brand = preferences.brand;
-  }
+  applyBrand(root, preferences, restore, brandReplacesTheme);
   applyAliases(root, preferences);
 }
 
@@ -142,7 +163,15 @@ function applyPreferences(root: HTMLElement, saved: ThemePreferences, restore: A
  */
 export function applyDocumentTheme(
   root: HTMLElement,
-  { accent, iconColor, mode, pointerEffects, preferences, theme }: DocumentTheme,
+  {
+    accent,
+    brandReplacesTheme = false,
+    iconColor,
+    mode,
+    pointerEffects,
+    preferences,
+    theme,
+  }: DocumentTheme,
   restore: AppearanceRestore,
 ) {
   if (accent !== undefined) restore.accent = accent;
@@ -153,11 +182,13 @@ export function applyDocumentTheme(
     root.classList.toggle("dark", mode === "dark");
   }
   // Reapply the page's own values before overlaying the viewer's choices.
+  // A theme passed by the host is newer than one a brand replaced earlier.
+  if (theme !== undefined) Reflect.deleteProperty(restore, "theme");
   if (theme) root.dataset.theme = preferences.theme ?? theme;
   else if (theme === null) delete root.dataset.theme;
   delete root.dataset.brand;
   if (accent !== undefined) root.dataset.accent = accent;
-  applyPreferences(root, preferences, restore);
+  applyPreferences(root, preferences, restore, brandReplacesTheme);
 }
 
 /** Sets the page's portfolio theme unless the viewer chose one. */

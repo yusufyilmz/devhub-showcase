@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 
 import { CollectionDetail, CollectionList } from "./CollectionContent";
 import { CompositionFrame } from "./CompositionFrame";
@@ -74,7 +74,10 @@ export const Gallery: Story = {
   play: async ({ canvas, userEvent, canvasElement }) => {
     const trigger = canvas.getByRole("button", { name: "Open photo: Orbit" });
     await userEvent.click(trigger);
-    await expect(canvasElement.ownerDocument.querySelector('[role="dialog"]')).toBeVisible();
+    // The panel fades in from zero opacity, so wait for it to show.
+    await waitFor(() =>
+      expect(canvasElement.ownerDocument.querySelector('[role="dialog"]')).toBeVisible(),
+    );
     await userEvent.keyboard("{Escape}");
   },
 };

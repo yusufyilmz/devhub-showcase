@@ -41,4 +41,4 @@ Review one skill at a time.
 2. Before shortening or merging, make a checklist for each original trigger. Include required steps, permissions, stop conditions, checks, helper scripts and specialist references. Confirm commands, paths and exports against the checkout.
 3. Keep the common workflow in `SKILL.md`. Link an existing owner for repeated instructions. Move specialized examples out only when a clear trigger tells the reader to open them. Keep invocation metadata and check incoming links before removing a reference.
 4. Repeat one representative task per original trigger from the new entry point. Follow the links the task requires. Account for each checklist item as retained, moved (link its new location) or obsolete (cite the evidence). Restore missing steps or unreachable guidance before removing the old route.
-5. Follow the [checks and behavior tests](../create-skill/workflows/create-and-evaluate.md#4-check). Report sizes, the checklist results and which cases ran.
+5. Follow the [checks and behavior tests](../create-skill/workflows/create-and-evaluate.md#5-check). Report sizes, the checklist results and which cases ran.

@@ -307,7 +307,7 @@ Give each screen a clear heading and primary action. Group related content with 
 
 ### Consumer workflow
 
-Check the [catalog](UI-CATALOG.md#component-index) and [exports](public-packages/ui/package.json). Reuse the closest component, supply app data and actions through props, then compare the story and consuming screen at the same width and theme.
+Check the [catalog](.agents/skills/using-mystudio-ui/references/CATALOG.md#component-index) and [exports](public-packages/ui/package.json). Reuse the closest component, supply app data and actions through props, then compare the story and consuming screen at the same width and theme.
 
 ### Product surfaces
 
@@ -374,7 +374,7 @@ MyStudio’s [global stylesheet](apps/devstudio/src/styles/globals.css) scans ap
 | Shadcn semantic token | `public-packages/ui/src/styles/tokens/color/palettes.css` |
 | Document defaults | `public-packages/ui/src/styles/foundation/document.css` |
 | Section layout | [Section](public-packages/ui/src/sections/core/section/Section.tsx) |
-| Site header or nav | [Header](public-packages/ui/src/layout/header/Header.tsx) and [navigation](UI-CATALOG.md#navigation) |
+| Site header or nav | [Header](public-packages/ui/src/layout/header/Header.tsx) and [navigation](.agents/skills/using-mystudio-ui/references/CATALOG.md#navigation) |
 
 Use [platform primitives](public-packages/ui/src/styles/tokens/color/platform.css) for Platform-specific values. For published sites, check the [PageForge palette and section rules](packages/pageforge/docs/portfolio-presentation.md).
 
@@ -871,7 +871,7 @@ Published chrome includes fixed 10px navigation and language triggers. Studio bu
 
 ### 05 Shared UI component contracts
 
-The recipes below are the pieces that define the look, in the same sense as Airbnb's search bar, listing card, and primary button. Controls, sections, editors, and chat surfaces from `public-packages/ui` are listed in [the UI catalog](UI-CATALOG.md). Visual rules stay here. The catalog is the inventory. Package catalogs are generated with `pnpm generate:catalogs`; edit `catalog.guide.md` for written guidance and run `pnpm check:catalogs` to verify the outputs.
+The recipes below are the pieces that define the look, in the same sense as Airbnb's search bar, listing card, and primary button. Controls, sections, editors, and chat surfaces from `public-packages/ui` are listed in [the UI catalog](.agents/skills/using-mystudio-ui/references/CATALOG.md). Visual rules stay here. The catalog is the inventory. Package catalogs are generated with `pnpm generate:catalogs`; edit `catalog.guide.md` for written guidance and run `pnpm check:catalogs` to verify the outputs.
 
 #### Toggle controls
 
@@ -993,7 +993,7 @@ Use the named variants instead of setting size by hand. `h1`–`h6` map to the t
 
 ### 06 Navigation and page chrome
 
-In [Navigation](UI-CATALOG.md#navigation), keep related parts beside the parent and import them from the same package entry. For example, `@mystudio/ui/sidebar` provides `Sidebar`, `TeamSwitcher`, `NavMain`, `SidebarNavigationList`, `SidebarNavRow` and `NavUser`. These parts share the sidebar’s collapsed state. Each keeps its own Figma master, story and tests.
+In [Navigation](.agents/skills/using-mystudio-ui/references/CATALOG.md#navigation), keep related parts beside the parent and import them from the same package entry. For example, `@mystudio/ui/sidebar` provides `Sidebar`, `TeamSwitcher`, `NavMain`, `SidebarNavigationList`, `SidebarNavRow` and `NavUser`. These parts share the sidebar’s collapsed state. Each keeps its own Figma master, story and tests.
 
 #### Platform and Studio layouts
 
@@ -1068,7 +1068,7 @@ Compose [ChatWindow](public-packages/ui/src/chat/chat-window/ChatWindow.tsx) wit
 
 #### Section library
 
-Find the [section primitives](UI-CATALOG.md#sections) in `public-packages/ui/src/sections`. Use `Card` for service items and `RadioButton` for labelled choices in `RadioGroup`. Pass the form name and selected value to the group. Existing `SectionCard` wrappers and custom `RadioGroupItem` labels remain supported.
+Find the [section primitives](.agents/skills/using-mystudio-ui/references/CATALOG.md#sections) in `public-packages/ui/src/sections`. Use `Card` for service items and `RadioButton` for labelled choices in `RadioGroup`. Pass the form name and selected value to the group. Existing `SectionCard` wrappers and custom `RadioGroupItem` labels remain supported.
 
 Use `@mystudio/ui/section` for the shared frame. It accepts a background, header, cover, content and footer. Keep screen-specific headings, item counts and calls to action in the consumer.
 
@@ -1276,7 +1276,7 @@ Choose the plan that owns the master. Use the [same checklist](#execution-checkl
 ### Scope and reuse
 
 1. Record the task, owner, baseline revision, page and node IDs, allowed edits and exclusions. For a review, collect evidence only. For a Figma or React change, edit the requested side and report differences on the other. For paired work, verify each independently.
-2. Check the [Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1174-1041) by purpose, aliases and properties. Compare each visible part with the [catalog](UI-CATALOG.md#component-index), exports, story, tests and actual consumer. Record the master and variant IDs, public import or parent slot, decision and reason. Reuse a variant or compose existing primitives before adding a new contract.
+2. Check the [Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1174-1041) by purpose, aliases and properties. Compare each visible part with the [catalog](.agents/skills/using-mystudio-ui/references/CATALOG.md#component-index), exports, story, tests and actual consumer. Record the master and variant IDs, public import or parent slot, decision and reason. Reuse a variant or compose existing primitives before adding a new contract.
 3. Preserve IDs, keys, swaps, properties, overrides, prototype links and reference specimens. Check icon size, stroke, contrast and accessibility on the parent. Keep decorative icons hidden from assistive technology. Report missing states or slots to the owner.
 4. For parallel reviews, use one owner per folder and coordinate sequential Figma calls. Follow [checkout and Storybook rules](AGENTS.md) for implementation. Keep publication separate from verification.
 

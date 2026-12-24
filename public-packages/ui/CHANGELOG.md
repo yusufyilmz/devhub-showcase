@@ -13,7 +13,7 @@
 - cf4d5fc: Add `ToastProvider` and `useNotification` to `@mystudio/ui/toast`. The provider holds the current notification and the show and close actions; place a `ToastViewport` inside it to draw the toast.
 - 5e89385: Add `PageMain` to `@mystudio/ui/page-shell` and `StudioPage` to `@mystudio/ui/studio` for one main landmark with shared widths, heading and an optional page background. `PlatformLayout` accepts `background`.
 - 5e89385: Add `@mystudio/ui/theme/provider` (`createThemeStore`, `ThemeProvider`, `useThemeAccount`, `useThemeSync`, `useThemeSettings`) and the saved theme record helpers in `@mystudio/ui/theme/document`. Add `AppearanceConfigProvider` to `@mystudio/ui/appearance` for translated panel, dialog and toggle text and hidden settings, `closeLabel` on `DialogContent` and `clearLabel` on `SearchBar`.
-  
+
   `MouseCircle` now follows the `effect-allow-pointer-effects` setting: it is hidden when pointer effects are off, including through reduced motion or a "none" transition or animation choice.
 
 ## 2.1.0

@@ -1,6 +1,8 @@
 import { cpSync, readdirSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 
+import { sharedSkills } from "../../agents/skills/install.ts";
+
 const root = resolve(import.meta.dirname, "../..");
 const output = resolve(root, "dist");
 
@@ -26,4 +28,12 @@ for (const asset of [
     filter: (source) => source !== resolve(root, "lint/README.md"),
     recursive: true,
   });
+}
+
+// `devtools skills install` copies these into other apps. Repository-only files stay here.
+const skills = resolve(root, "../../.agents/skills");
+for (const [name, files] of Object.entries(sharedSkills)) {
+  for (const file of files) {
+    cpSync(resolve(skills, name, file), resolve(output, "agents/skills/shared", name, file));
+  }
 }

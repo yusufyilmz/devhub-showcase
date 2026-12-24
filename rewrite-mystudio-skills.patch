@@ -1,0 +1,539 @@
+diff --git before/mystudio/.agents/skills/using-mystudio-ui/SKILL.md after/mystudio/.agents/skills/using-mystudio-ui/SKILL.md
+index 5117dbc..e10e1b6 100644
+--- before/mystudio/.agents/skills/using-mystudio-ui/SKILL.md
++++ after/mystudio/.agents/skills/using-mystudio-ui/SKILL.md
+@@ -1,28 +1,84 @@
+ ---
+-name: "using-mystudio-ui"
+-description: "Use when consuming @mystudio/ui in an app, choosing a public component import, wiring themes or fixing token, provider and portal styling issues. For changes to the library itself use repo-ui."
++name: using-mystudio-ui
++description: "Use when choosing or importing @mystudio/ui controls in MyStudio, adding a theme preference, or fixing missing utilities, preview colors and portaled menus. Use repo-ui for visual review and developing-page for page structure."
+ ---
+ 
+-# Use @mystudio/ui in an app
++# Use @mystudio/ui in MyStudio
+ 
+-Start with the screen and the state that needs to change. Check the [local UI workflow](../repo-ui/SKILL.md) before visual edits for design and Storybook prerequisites. For layout alone, use the [page workflow](../developing-page/SKILL.md).
++## Boundary
+ 
+-## Find a supported component
++The library supplies controls, tokens and theme primitives. The app supplies translated copy, data, navigation, persistence and callbacks. Keep authorization at the server action or route even if a control is hidden. For a lookup request, return the public import, supported props and one local caller. Edit only for a requested change.
+ 
+-1. Open the relevant group in [UI-CATALOG.md](../../../UI-CATALOG.md#component-index). Find a comparable use in the app. Keep navigation, data, translations, permissions and callbacks with the host.
+-2. Run `pnpm --silent lookup "ThemeScope" --package @mystudio/ui --limit 1 --max-tokens 1000` with the exact export name. Pass its result ID as the next query for callers and stories. Check the [export map](../../../public-packages/ui/package.json) and source.
+-3. Verify the public subpath, props, slots and variants before adding a wrapper. If the catalog is ahead of the package, compose available controls and report the missing API. Never import from package internals or silently change versions.
++## Read first
+ 
+-## Apply the design rules
++1. Choose a family in [UI-CATALOG.md](../../../UI-CATALOG.md#component-index). Read the [styling policy](../../../DESIGN.md#02-stylesheet-architecture-and-mandatory-styling-policy) and the affected part of [theming](../../../DESIGN.md#theming-pipeline). Check [spacing](../../../DESIGN.md#spacing) or [motion and effects](../../../DESIGN.md#effects-and-motion-variables) only when needed.
++2. Before visual edits follow [repo-ui](../repo-ui/SKILL.md) and [Storybook](../repo-storybook/SKILL.md) for reuse, design and story requirements. Check the [package exports](../../../public-packages/ui/package.json) and [styling guide](../../../public-packages/ui/docs/styling.md) for the public entry and CSS contract.
+ 
+-Follow the local [styling policy](../../../DESIGN.md#02-stylesheet-architecture-and-mandatory-styling-policy), [spacing](../../../DESIGN.md#spacing) and [effects](../../../DESIGN.md#effects-and-motion-variables). Start with a variant, then compose with Tailwind utilities backed by design tokens. Pair surfaces and text, for example `bg-card text-card-foreground`. Use `cn` from `@mystudio/ui/cn` for overrides. Keep custom CSS to documented exceptions.
++## Map
+ 
+-- **Missing styles.** Verify that the root stylesheet imports `@mystudio/ui/foundation.css` once. For missing utilities, check the host's `@source` coverage and literal class names before adding styles.
+-- **Document theme.** Follow [shared styling](../../../public-packages/ui/docs/styling.md) and [product themes](../repo-product-direction/references/theming.md). Reuse the existing [Studio](../../../apps/devstudio/src/components/page-shell/PageProviders.tsx) or [portfolio](../../../apps/devportfolio/src/providers/PageProviders.tsx) provider. Keep preset, mode and brand separate. App preferences must not change a published site.
+-- **Preview.** Use `ThemeScope` from `@mystudio/ui/theme-scope`. For a light preview inside a dark page, set `mode="light"` and leave unrelated options unset to inherit. Keep system mode at the root. If a menu loses the preview theme, inspect its portal target. For a custom portal, spread the attributes from `useThemeScope()` onto its content, preserving existing styles.
++| File or symbol | Job | Must avoid |
++| --- | --- | --- |
++| [Studio globals](../../../apps/devstudio/src/styles/globals.css) and [portfolio globals](../../../apps/devportfolio/src/styles/globals.css) | Load foundation and scan host sources | Loading portfolio CSS into every consumer |
++| [Studio providers](../../../apps/devstudio/src/components/page-shell/PageProviders.tsx) and [portfolio providers](../../../apps/devportfolio/src/providers/PageProviders.tsx) | Bind the app store to `ThemeProvider` | Sharing visitor preferences with published site content |
++| [ThemeScope](../../../public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) and [context](../../../public-packages/ui/src/theme/theme-scope/context.ts) | Compute local attributes and portal styles | Mutating the root to recolor a single preview |
+ 
+-For a new preference, trace the [theming pipeline](../../../DESIGN.md#theming-pipeline) from allowed values and the picker through persistence, reload and reset to a computed style on the actual control. Check older saved values.
++## Procedure
+ 
+-## Verify the result
++### Use a control or fix missing styles
+ 
+-Run the [required checks](../../../AGENTS.md#verification-gates) for the change. Compare the screen and any available story at narrow and wide widths in light, dark and another brand. Test keyboard focus, disabled and error states, long labels and reduced motion. For a preview, open an overlay and check that siblings stay unchanged. Report what you rendered and any unverified states.
++1. Run `pnpm --silent lookup "ThemeScope" --package @mystudio/ui --limit 1 --max-tokens 1000` from the root with the exact export name. Pass its result ID as the next query for callers, props and stories. Confirm the result in the source barrel.
++2. Compare the nearest caller and test with the public props, slots and variants. Reuse an existing adapter when it already maps app state. Keep labels and handlers in the app. Update the caller, its test and its story together.
++3. For an unstyled control, check that the root stylesheet imports `@mystudio/ui/foundation.css` once. Check the host's `@source` paths and literal utility names before adding CSS. Use variants first, then Tailwind utilities and `cn` from `@mystudio/ui/cn`. Document any necessary CSS exception.
++
++### Change a document preference
++
++1. Trace the setting from [appearance options](../../../public-packages/ui/src/theme/model/appearance.ts) through [normalization](../../../public-packages/ui/src/theme/model/preferences.ts) and its picker. Use `appearanceOptions[key]` and `AppearanceValue<typeof key>` for allowed choices. Preserve legacy aliases.
++2. Follow [Studio's store](../../../apps/devstudio/src/features/account/theme-store.ts) or the [portfolio store](../../../apps/devportfolio/src/features/theme/theme-store.ts) through bootstrap and [document application](../../../public-packages/ui/src/theme/document/index.ts). Reuse the host's storage key and version. Check reload and reset with old and invalid values.
++3. For a new shared choice follow [persisted choices](../../../docs/reference/shared-packages.md#synchronize-persisted-choices). Check the picker labels, CSS mapping and saved model together. Keep the published portfolio setting independent.
++
++### Fix a preview or overlay
++
++1. Use `ThemeScope` from `@mystudio/ui/theme-scope` around the smallest affected region. Set only the intended overrides. Resolve system mode at the root. Use `mode="light"` or `mode="dark"` for a fixed preview.
++2. Check the overlay's actual mount point. For custom portal content, call `useThemeScope()` in a descendant of the scope and spread its result on the detached surface. Preserve existing styles when merging the returned `style`. Avoid a second document provider.
++3. Open and close the overlay. Compare its computed background and foreground with the trigger, adjacent preview and root. A root attribute alone cannot prove that the correct surface changed.
++
++## Rules and traps
++
++- Use semantic pairs such as `bg-card text-card-foreground` and `bg-popover text-popover-foreground`. An ancestor's dark class may still match inside a light preview. Preserve focus rings and reduced motion.
++- An explicit preset selects its own defaults. A density override alone should leave colors alone. An `isolated` scope starts with Platform and light mode, drops the inherited brand and still respects disabled animation and transition.
++- If an export is missing, use a supported composition or report the gap. Avoid private imports and unrequested upgrades. If a change leaks outside the intended scope, revert only your override and retest the original caller.
++
++## Example
++
++The [IsolatedPreview story](../../../public-packages/ui/src/theme/theme-scope/ThemeScope.stories.tsx) checks the inner preview even under a dark blue Studio parent. This minimal version uses the same public API.
++
++```tsx
++import { ThemeScope } from "@mystudio/ui/theme-scope";
++
++export function Preview() {
++  return (
++    <ThemeScope brand="blue" mode="dark" theme="studio">
++      <ThemeScope isolated>Independent preview</ThemeScope>
++    </ThemeScope>
++  );
++}
++```
++
++Expect `data-theme="platform"`, `data-mode="light"` and no `data-brand` on the inner scope. For a branded example see [FeaturedPortfolio](../../../apps/devportfolio/src/features/home/components/Home.tsx), which explicitly selects Paper, light and violet.
++
++## Verify
++
++For scope changes extend [ThemeScope.test.tsx](../../../public-packages/ui/src/theme/theme-scope/ThemeScope.test.tsx) with a sibling, root and portal assertion. Run from the root and check that Vitest selects the file.
++
++```sh
++pnpm test public-packages/ui/src/theme/theme-scope/ThemeScope.test.tsx
++pnpm test:storybook public-packages/ui/src/theme/theme-scope/ThemeScope.stories.tsx
++```
++
++For document changes also run `pnpm test public-packages/ui/src/theme/provider/ThemeProvider.test.tsx`. Compare the first paint and hydrated screen in the affected app.
++
++Check narrow and wide layouts, light and dark modes, another brand, long labels, keyboard focus, disabled controls and reduced motion. Run `pnpm typecheck` and the [affected checks](../../../AGENTS.md#verification-gates) for code changes. Report the states you actually exercised.
++
++## Related skills
++
++Use [developing-page](../developing-page/SKILL.md) for landmarks and gutters, [design-implementation](../design-implementation/SKILL.md) for Figma comparison and [using-mystudio-services](../using-mystudio-services/SKILL.md) for the account storage adapter.
+diff --git before/mystudio/.agents/skills/using-mystudio-services/SKILL.md after/mystudio/.agents/skills/using-mystudio-services/SKILL.md
+index 929cc72..c4d0ab7 100644
+--- before/mystudio/.agents/skills/using-mystudio-services/SKILL.md
++++ after/mystudio/.agents/skills/using-mystudio-services/SKILL.md
+@@ -1,31 +1,88 @@
+ ---
+-name: "using-mystudio-services"
+-description: "Use when integrating @mystudio/services in an app, replacing a local helper or checking imports for auth, billing, HTTP bodies, caching, rate limits, preferences or notifications. Leave product policy and database changes with repo-development."
++name: using-mystudio-services
++description: "Use when importing @mystudio/services in MyStudio or replacing app helpers for request bodies, sign in, limits, caching, storage, notifications or billing. Use repo-development for business policy, database changes and permissions."
+ ---
+ 
+-# Use @mystudio/services in an app
++# Use @mystudio/services in MyStudio
+ 
+-Trace the caller, existing adapter, runtime and nearest test. Write down what the caller expects on success, denial and provider failure. Preserve that contract when replacing a local helper.
++## Boundary
+ 
+-Search the [services catalog](../../../public-packages/services/CATALOG.md) with `pnpm --silent lookup "readBoundedBody" --package @mystudio/services --limit 1 --max-tokens 1000`. Substitute the exact export, then query its result ID for callers. Check the [manifest](../../../public-packages/services/package.json), source and [README](../../../public-packages/services/README.md).
++The package supplies reusable operations. The caller owns configuration, trusted identity, policy, storage keys and HTTP responses. For a lookup, return the public subpath, runtime, caller and failure contract. For a migration, preserve that contract and prove it with a caller test.
+ 
+-Check the entry point, types and optional dependencies before editing. Import from a public subpath only. If a helper is absent or has a different signature, keep the working adapter and identify the gap. Do not copy private source or change package versions to make a suggestion work.
++## Read first
+ 
+-## Choose the boundary
++1. Locate the capability in the [services catalog](../../../public-packages/services/CATALOG.md). Check the [manifest](../../../public-packages/services/package.json) and [package guide](../../../public-packages/services/README.md) for the module and its peers. Follow [host ownership](../repo-development/workflows/lib.md) for domain work.
++2. Run `pnpm --silent lookup "readBoundedBody" --package @mystudio/services --limit 1 --max-tokens 1000` with the exact export. Query its result ID for the implementation and importers. Verify the signature and optional dependencies before editing.
+ 
+-The paths below are relative to `@mystudio/services`. Open only the relevant part of the package README.
++## Map
+ 
+-| Need | Entry point and host responsibility |
+-| --- | --- |
+-| Sign in or verify a session | Use `/auth/client` in the browser, `/auth/server` for request cookies and `/auth/session` for verification. Preserve origin, callback and attempt checks in `/auth/handlers`. A refreshed session alone grants no resource access. |
+-| Bound a request | `readBoundedBody` from `/http` returns raw bytes or `null` over the limit. Reject oversize input before parsing. Preserve raw bytes for signature checks. |
+-| Cache or enforce a quota | Use `/cache` for Redis, `/cache/memory` for a single process and `/rate-limiter` for fixed windows. Keep key scope, expiry and failure policy in the host. A cache miss can fall back to a read. A failed quota check must not grant access. |
+-| Save preferences | Use `/storage` for browser storage and account preferences. Preserve keys, validation, migration and sign out cleanup. Treat `/user` as display data only. |
+-| Deliver notifications | Separate `/notifications/client`, `/notifications/worker` and `/notifications/server`. Validate destinations and bind subscriptions to the verified owner. |
+-| Handle billing | Keep `/billing/stripe` on the server and separate from `/billing/simulated-order`. Preserve origin, account, sandbox and duplicate event checks. |
++Subpaths below follow `@mystudio/services`.
+ 
+-Follow the [service workflow](../repo-development/workflows/lib.md) for product policy. Keep verified identity, configuration and responses in app adapters. Preserve owner filters, publication and revision guards in the domain layer. Keep public packages independent of apps and internal packages.
++| Entry or caller | Job | Must avoid |
++| --- | --- | --- |
++| `/auth/client`, `/auth/server`, `/auth/session` | Browser client, cookie client and verified session respectively | Treating cookie refresh or `/user` display data as permission |
++| `/http` | `readBoundedBody(request, limit)` reads bytes once | Trusting Content-Length or reading the consumed stream again |
++| `/cache`, `/cache/memory`, `/rate-limiter` | Redis, process memory and fixed windows | Using process memory for a shared quota |
++| `/storage` | Browser storage and versioned preferences | Deriving identity from stored state |
++| `/notifications/client`, `/notifications/worker`, `/notifications/server` | Permission, worker generation and delivery | Shipping provider credentials to the browser |
++| [Request limits](../../../packages/lib/src/services/rate-limiter/request-limits.ts) | Derive separate client and account counters | Passing clear email addresses into keys |
++| [Stripe webhook](../../../apps/devstudio/src/app/api/billing/webhook/route.ts) | Verify raw bytes, select events and call `synchronize` from `/billing/stripe` | Trusting parsed JSON or accepting live events |
+ 
+-## Verify the adapter
++## Procedure
+ 
+-Run focused tests, affected types and the [host checks](../../../AGENTS.md#verification-gates). Test the changed boundary, for example an exact byte limit and one byte over without a length header, a second account and expiry for counters, or a stale preference after account switch. For protected operations, test signed out, wrong owner and allowed access. Use fictional fixtures. Keep credentials and request bodies out of logs. Report local, hosted and provider evidence separately.
++### Replace a helper
++
++1. Trace imports, mocks and indirect users. Record the runtime, input units, missing value, exceptions and current response. Add a failing case for a behavior fix or a passing characterization test for a migration.
++2. Import the narrow public subpath. Keep a thin adapter where the host supplies settings, keys or error translation. If the signature differs or an optional peer is missing, keep the working path and describe what is missing. Avoid private imports and silent upgrades.
++3. Move callers and mocks together. Remove a duplicate only after checking remaining references and proving parity. On regression undo only your migration edits, retaining unrelated local changes and the failing test.
++
++### Bind a protected request
++
++1. For user operations bind the server client to the request and verify identity as in [billing account](../../../apps/devstudio/src/features/billing/services/account.ts). Keep origin, redirect and password attempt checks when using `/auth/handlers`. For webhooks verify the provider signature instead of relying on browser cookies.
++2. For a bounded body, pass a positive safe integer in bytes. Invalid limits throw `RangeError`. A missing body yields empty bytes. Oversize input returns `null`, including a stream that exceeds its declared length. Handle it before parsing. Validate the resulting payload separately.
++3. Preserve caller scoped clients, owner filters, publication and revision guards in the domain layer. Keep settings and responses in the app. Public packages cannot import internal packages or apps.
++
++### Integrate state or notifications
++
++1. For saved browser data inspect [browser storage](../../../public-packages/services/src/storage/browser-storage.ts). Preserve keys, validate old records and rehydrate after mount. `versionedStorage` ignores other versions. Check [account preferences](../../../public-packages/services/src/storage/account-preferences.ts) before binding account changes.
++2. For notifications, bind subscriptions to the verified account, validate destinations and refresh server data on delivery. Check permission denial, offline recovery and account changes. Keep rendering and translated messages in the app.
++
++## Rules and traps
++
++- `RateLimiter.isAllowed` throws `rate_limited` after the permitted attempts. Preserve atomic increment and expiry. Distinguish an exhausted window from provider failure. A failed quota check cannot grant access.
++- `allowPasswordSignIn` checks 20 attempts per address and 5 per normalized email over 900 seconds. Billing uses a separate 60 second window. The request store rejects incomplete Redis settings and unavailable hosted configuration. Keep the local fallback limited to development and tests.
++- Use fictional fixtures. Keep secrets, document bytes and raw requests out of logs. Stop before hosted writes, migrations or publication without explicit approval.
++
++## Example
++
++The [Studio webhook](../../../apps/devstudio/src/app/api/billing/webhook/route.ts) returns 503 when gateway setup fails. Its signature check consumes the original bytes.
++
++```ts
++const raw = await readBoundedBody(request, 1_000_000);
++if (!raw) return new Response("Payload too large", { status: 413 });
++event = gateway.stripe.webhooks.constructEvent(
++  Buffer.from(raw),
++  request.headers.get("stripe-signature") || "",
++  gateway.config.webhook,
++);
++```
++
++Bad signatures and live events return 400. Unsupported events are acknowledged without synchronization. For supported events require a customer and pass the event ID into synchronization. A failed sync returns 503 so delivery can retry.
++
++## Verify
++
++For the webhook run the first two commands together. Extend [body tests](../../../public-packages/services/src/http/read-body.test.ts) for exact bytes and stream cancellation and [route tests](../../../apps/devstudio/src/app/api/billing/webhook/route.test.ts) for rejection before sync, duplicate events and retries. For quota changes run the third command and check a second account, expiry and outage.
++
++```sh
++pnpm test public-packages/services/src/http/read-body.test.ts
++pnpm test apps/devstudio/src/app/api/billing/webhook/route.test.ts
++pnpm test packages/lib/src/services/rate-limiter/request-limits.test.ts
++```
++
++For route changes run `pnpm build:devstudio`. With a local fixture confirm that rejected events create no billing changes.
++
++For protected paths cover signed out, wrong owner and allowed access. Run `pnpm typecheck` and the [affected gates](../../../AGENTS.md#verification-gates). Report local, hosted and provider checks separately.
++
++## Related skills
++
++Use [repo-development](../repo-development/SKILL.md) for product rules and persistence, [using-mystudio-ui](../using-mystudio-ui/SKILL.md) for controls and [repo-review](../repo-review/SKILL.md) for a review of the resulting diff.
+diff --git before/mezatonline/.agents/skills/using-mystudio-ui/SKILL.md after/mezatonline/.agents/skills/using-mystudio-ui/SKILL.md
+index e0622a1..cedf558 100644
+--- before/mezatonline/.agents/skills/using-mystudio-ui/SKILL.md
++++ after/mezatonline/.agents/skills/using-mystudio-ui/SKILL.md
+@@ -1,28 +1,84 @@
+ ---
+-name: "using-mystudio-ui"
+-description: "Use when consuming @mystudio/ui in an app, choosing a public component import, wiring themes or fixing token, provider and portal styling issues. For changes to the library itself use repo-ui."
++name: using-mystudio-ui
++description: "Use when choosing or importing @mystudio/ui controls in Mezatonline, adding a theme preference, or fixing missing utilities, preview colors and portaled menus. Use repo-ui for visual review and developing-page for page structure."
+ ---
+ 
+-# Use @mystudio/ui in an app
++# Use @mystudio/ui in Mezatonline
+ 
+-Start with the screen and the state that needs to change. Check the [local UI workflow](../repo-ui/SKILL.md) before visual edits for design and Storybook prerequisites. For layout alone, use the [page workflow](../developing-page/SKILL.md).
++## Boundary
+ 
+-## Find a supported component
++The library supplies controls, tokens and theme primitives. The app supplies translated copy, data, navigation, persistence and callbacks. Keep authorization at the server action or route even if a control is hidden. For a lookup request, return the public import, supported props and one local caller. Edit only for a requested change.
+ 
+-1. Open the relevant group in [UI-CATALOG.md](../../../UI-CATALOG.md#component-index). Find a comparable use in the app. Keep navigation, data, translations, permissions and callbacks with the host.
+-2. Run `pnpm --silent lookup "ThemeScope" --limit 1 --max-tokens 1000` with the exact name. Check [availability](../../../UI-CATALOG.md#check-availability) in `node_modules/@mystudio/ui/package.json` and the matching declarations. App lookup can miss installed symbols.
+-3. Verify the public subpath, props, slots and variants before adding a wrapper. If the catalog is ahead of the package, compose available controls and report the missing API. Never import from package internals or silently change versions.
++## Read first
+ 
+-## Apply the design rules
++1. Choose a family in [UI-CATALOG.md](../../../UI-CATALOG.md#component-index). Read the [styling policy](../../../DESIGN.md#styling-and-token-ownership) and the affected part of [theming](../../../DESIGN.md#theming-pipeline). Check [spacing](../../../DESIGN.md#spacing) or [motion and effects](../../../DESIGN.md#effects-and-motion-variables) only when needed.
++2. Before visual edits follow [repo-ui](../repo-ui/SKILL.md) and [Storybook](../repo-storybook/SKILL.md) for reuse, design and story requirements. Check [availability](../../../UI-CATALOG.md#check-availability) in `node_modules/@mystudio/ui/package.json` and the matching declarations. The installed release defines the usable props.
+ 
+-Follow the local [styling policy](../../../DESIGN.md#styling-and-token-ownership), [spacing](../../../DESIGN.md#spacing) and [effects](../../../DESIGN.md#effects-and-motion-variables). Start with a variant, then compose with Tailwind utilities backed by design tokens. Pair surfaces and text, for example `bg-card text-card-foreground`. Use `cn` from `@mystudio/ui/cn` for overrides. Keep custom CSS to documented exceptions.
++## Map
+ 
+-- **Missing styles.** Verify that the root stylesheet imports `@mystudio/ui/foundation.css` once. For missing utilities, check the host's `@source` coverage and literal class names before adding styles.
+-- **Document theme.** Keep the [locale shell](../../../src/components/page/LocaleThemeShell.tsx) and [theme store](../../../src/runtime/user/theme-store.ts) in charge of mode and saved preferences. Preserve the marketplace palette when switching modes. Verify [scoped themes](../../../docs/conventions.md#scoped-themes) and both English and Turkish labels.
+-- **Preview.** Use `ThemeScope` from `@mystudio/ui/theme-scope`. For a light preview inside a dark page, set `mode="light"` and leave unrelated options unset to inherit. Keep system mode at the root. If a menu loses the preview theme, inspect its portal target. For a custom portal, spread the attributes from `useThemeScope()` onto its content, preserving existing styles.
++| File or symbol | Job | Must avoid |
++| --- | --- | --- |
++| [Locale layout](../../../src/app/%5Blocale%5D/layout.tsx) and [globals](../../../src/styles/globals.css) | Load the boot script, foundation and marketplace CSS | Dropping the app scan path `@source "../"` |
++| [AppearanceMenu](../../../src/components/header/AppearanceMenu.tsx) | Maps `PalettePicker` choices to `AppearanceDialog` preferences | Keeping a stale brand alongside a new preset |
++| [LocaleThemeShell](../../../src/components/page/LocaleThemeShell.tsx) | Bridges next-themes, `ThemeContext` and account persistence | Reapplying the same server value on every render |
++| [Theme store](../../../src/runtime/user/theme-store.ts) | Applies attributes and saves a snapshot for reload | Writing mode from the snapshot or losing unrelated settings |
+ 
+-For a new preference, trace the [theming pipeline](../../../DESIGN.md#theming-pipeline) from allowed values and the picker through persistence, reload and reset to a computed style on the actual control. Check older saved values.
++## Procedure
+ 
+-## Verify the result
++### Use a control or fix missing styles
+ 
+-Run the [required checks](../../../AGENTS.md#verification-gates) for the change. Compare the screen and any available story at narrow and wide widths in light, dark and another brand. Test keyboard focus, disabled and error states, long labels and reduced motion. For a preview, open an overlay and check that siblings stay unchanged. Report what you rendered and any unverified states.
++1. Run `pnpm --silent lookup "ThemeScope" --limit 1 --max-tokens 1000` from the root with the exact export name. Lookup can return only docs for installed components. Follow the [marketplace integrations](../../../CATALOG.md#shared-ui) into the app before deciding a component is missing.
++2. Compare the nearest caller and test with the public props, slots and variants. Reuse an existing adapter when it already maps app state. Keep labels and handlers in the app. Update the caller, its test and its story together.
++3. For an unstyled control, check that the root stylesheet imports `@mystudio/ui/foundation.css` once. Check the host's `@source` paths and literal utility names before adding CSS. Use variants first, then Tailwind utilities and `cn` from `@mystudio/ui/cn`. Document any necessary CSS exception.
++
++### Change a document preference
++
++1. Trace [paletteIds and paletteAttributes](../../../src/runtime/storage/marketplace-appearance.ts) into `marketplacePalettes(mode)`. Generate options from the IDs so the picker stays current. Update English and Turkish labels together.
++2. Follow `setAppearanceValues` through [preference validation](../../../src/runtime/storage/theme-preferences.ts), `saveAppearance` and `applyDocumentTheme`. Check the first paint script and saved snapshot for stale attributes. Preserve a valid radius when a palette is unknown.
++3. Compare a signed out reload and an account reload. The shell waits 700 ms before calling the optional persistence callback. A local change alone cannot establish that the account saved. Test a refresh with unchanged settings and then settings changed elsewhere.
++
++### Fix a preview or overlay
++
++1. Use `ThemeScope` from `@mystudio/ui/theme-scope` around the smallest affected region. Set only the intended overrides. Resolve system mode at the root. Use `mode="light"` or `mode="dark"` for a fixed preview.
++2. Check the overlay's actual mount point. For custom portal content, call `useThemeScope()` in a descendant of the scope and spread its result on the detached surface. Preserve existing styles when merging the returned `style`. Avoid a second document provider.
++3. Open and close the overlay. Compare its computed background and foreground with the trigger, adjacent preview and root. A root attribute alone cannot prove that the correct surface changed.
++
++## Rules and traps
++
++- Use semantic pairs such as `bg-card text-card-foreground` and `bg-popover text-popover-foreground`. An ancestor's dark class may still match inside a light preview. Preserve focus rings and reduced motion.
++- The locale layout and `next-themes` default to dark. The shell's reset sets dark, clears overrides, restores Indigo and Classic, and preserves the mouse circle. Test System separately. Use the actual shell when older design notes disagree.
++- If an export is missing, use a supported composition or report the gap. Avoid private imports and unrequested upgrades. If a change leaks outside the intended scope, revert only your override and retest the original caller.
++
++## Example
++
++Trace a switch from Emerald to Indigo in [AppearanceMenu](../../../src/components/header/AppearanceMenu.tsx). The picker must remove both previous color keys, keep other choices and write the new preset. The existing handler uses this mapping.
++
++```tsx
++onChange={(id) => {
++  const { theme: _theme, brand: _brand, ...rest } = values;
++  const attributes = paletteAttributes(id);
++  theme?.preferences?.setValues(
++    "data-theme" in attributes
++      ? { ...rest, theme: attributes["data-theme"] }
++      : { ...rest, brand: attributes["data-brand"] },
++  );
++}}
++```
++
++Expect `royal-indigo` as the selected theme, with Emerald cleared and the previous radius intact. Switch mode, open a dialog and reload to check the choice survives.
++
++## Verify
++
++Extend [shell tests](../../../src/components/page/LocaleThemeShell.test.tsx) for mode changes and [boot tests](../../../tests/theme.test.mjs) for invalid and restored values. Run from the root.
++
++```sh
++pnpm exec vitest run --project unit src/components/page/LocaleThemeShell.test.tsx tests/theme.test.mjs
++```
++
++For a control, run its caller's test, for example `pnpm exec vitest run --project unit src/features/notifications/components/NotificationBell.test.tsx`. Test English and Turkish in the app. This repository has no standalone Storybook host.
++
++Check narrow and wide layouts, light and dark modes, another brand, long labels, keyboard focus, disabled controls and reduced motion. Run `pnpm typecheck` and the [affected checks](../../../AGENTS.md#verification-gates) for code changes. Report the states you actually exercised.
++
++## Related skills
++
++Use [developing-page](../developing-page/SKILL.md) for landmarks and gutters, [design-implementation](../design-implementation/SKILL.md) for Figma comparison and [using-mystudio-services](../using-mystudio-services/SKILL.md) for the account storage adapter.
+diff --git before/mezatonline/.agents/skills/using-mystudio-services/SKILL.md after/mezatonline/.agents/skills/using-mystudio-services/SKILL.md
+index c91cc8a..e552ad9 100644
+--- before/mezatonline/.agents/skills/using-mystudio-services/SKILL.md
++++ after/mezatonline/.agents/skills/using-mystudio-services/SKILL.md
+@@ -1,31 +1,90 @@
+ ---
+-name: "using-mystudio-services"
+-description: "Use when integrating @mystudio/services in an app, replacing a local helper or checking imports for auth, billing, HTTP bodies, caching, rate limits, preferences or notifications. Leave product policy and database changes with repo-development."
++name: using-mystudio-services
++description: "Use when importing @mystudio/services in Mezatonline or replacing app helpers for request bodies, sign in, limits, caching, storage, notifications or billing. Use repo-development for business policy, database changes and permissions."
+ ---
+ 
+-# Use @mystudio/services in an app
++# Use @mystudio/services in Mezatonline
+ 
+-Trace the caller, existing adapter, runtime and nearest test. Write down what the caller expects on success, denial and provider failure. Preserve that contract when replacing a local helper.
++## Boundary
+ 
+-Use `pnpm --silent lookup "readBoundedBody" --limit 1 --max-tokens 1000` with the relevant symbol. Check [app bindings](../../../CATALOG.md#infrastructure). Lookup can miss installed symbols. Under `node_modules/@mystudio/services/`, check `package.json`, the matching declaration and `README.md`.
++The package supplies reusable operations. The caller owns configuration, trusted identity, policy, storage keys and HTTP responses. For a lookup, return the public subpath, runtime, caller and failure contract. For a migration, preserve that contract and prove it with a caller test.
+ 
+-Check the entry point, types and optional dependencies before editing. Import from a public subpath only. If a helper is absent or has a different signature, keep the working adapter and identify the gap. Do not copy private source or change package versions to make a suggestion work.
++## Read first
+ 
+-## Choose the boundary
++1. Start with [app bindings](../../../CATALOG.md#infrastructure) and [services and repositories](../repo-development/references/services-and-repositories.md). Check `package.json`, the matching declaration and `README.md` under `node_modules/@mystudio/services/` for the installed contract.
++2. Run `pnpm --silent lookup "readBoundedBody" --limit 1 --max-tokens 1000` with the exact export. Follow a useful result ID. App lookup can miss installed exports, so confirm them in the package. Verify the signature and optional dependencies before editing.
+ 
+-The paths below are relative to `@mystudio/services`. Open only the relevant part of the package README.
++## Map
+ 
+-| Need | Entry point and host responsibility |
+-| --- | --- |
+-| Sign in or verify a session | Use `/auth/client` in the browser, `/auth/server` for request cookies and `/auth/session` for verification. Preserve origin, callback and attempt checks in `/auth/handlers`. A refreshed session alone grants no resource access. |
+-| Bound a request | `readBoundedBody` from `/http` returns raw bytes or `null` over the limit. Reject oversize input before parsing. Preserve raw bytes for signature checks. |
+-| Cache or enforce a quota | Use `/cache` for Redis, `/cache/memory` for a single process and `/rate-limiter` for fixed windows. Keep key scope, expiry and failure policy in the host. A cache miss can fall back to a read. A failed quota check must not grant access. |
+-| Save preferences | Use `/storage` for browser storage and account preferences. Preserve keys, validation, migration and sign out cleanup. Treat `/user` as display data only. |
+-| Deliver notifications | Separate `/notifications/client`, `/notifications/worker` and `/notifications/server`. Validate destinations and bind subscriptions to the verified owner. |
+-| Handle billing | Keep `/billing/stripe` on the server and separate from `/billing/simulated-order`. Preserve origin, account, sandbox and duplicate event checks. |
++Subpaths below follow `@mystudio/services`.
+ 
+-Follow [marketplace services](../repo-development/references/services-and-repositories.md). Keep verified identity, pilot permissions and resource checks on the server. Preserve RLS and the offer RPCs, including `place_auction_offer`. Payments remain simulated.
++| Entry or caller | Job | Must avoid |
++| --- | --- | --- |
++| `/auth/client`, `/auth/server`, `/auth/session` | Browser client, cookie client and verified session respectively | Treating cookie refresh or `/user` display data as permission |
++| `/http` | `readBoundedBody(request, limit)` reads bytes once | Trusting Content-Length or reading the consumed stream again |
++| `/cache`, `/cache/memory`, `/rate-limiter` | Redis, process memory and fixed windows | Using process memory for a shared quota |
++| `/storage` | Browser storage and versioned preferences | Deriving identity from stored state |
++| `/notifications/client`, `/notifications/worker`, `/notifications/server` | Permission, worker generation and delivery | Shipping provider credentials to the browser |
++| [Verified session](../../../src/server/supabase/session.ts) | Supplies validated app settings to `readVerifiedSession` | Granting staff scope from profile metadata |
++| [Evidence policy](../../../src/features/selling/draft/item-evidence.ts) and [repository](../../../src/server/repositories/item-evidence.ts) | Validate category and type, then store privately | Exposing paths or signed URLs in responses |
++| [Theme storage](../../../src/runtime/storage/theme-storage.ts) | Binds `versionedStorage` to the marketplace key | Treating an incompatible record as current |
+ 
+-## Verify the adapter
++## Procedure
+ 
+-Run focused tests, affected types and the [host checks](../../../AGENTS.md#verification-gates). Test the changed boundary, for example an exact byte limit and one byte over without a length header, a second account and expiry for counters, or a stale preference after account switch. For protected operations, test signed out, wrong owner and allowed access. Use fictional fixtures. Keep credentials and request bodies out of logs. Report local, hosted and provider evidence separately.
++### Replace a helper
++
++1. Trace imports, mocks and indirect users. Record the runtime, input units, missing value, exceptions and current response. Add a failing case for a behavior fix or a passing characterization test for a migration.
++2. Import the narrow public subpath. Keep a thin adapter where the host supplies settings, keys or error translation. If the signature differs or an optional peer is missing, keep the working path and describe what is missing. Avoid private imports and silent upgrades.
++3. Move callers and mocks together. Remove a duplicate only after checking remaining references and proving parity. On regression undo only your migration edits, retaining unrelated local changes and the failing test.
++
++### Bind a protected request
++
++1. Keep same origin checks before protected writes and use `readVerifiedSession()` for the confirmed member. Preserve pilot checks, role gates and owner filters. Pass the session client to the repository so RLS still applies.
++2. For a bounded body, pass a positive safe integer in bytes. Invalid limits throw `RangeError`. A missing body yields empty bytes. Oversize input returns `null`, including a stream that exceeds its declared length. Handle it before parsing. Validate the resulting payload separately.
++3. Keep offers and buy now operations on `place_auction_offer` and their existing RPCs. Preserve simulated payments and order history. Keep `/billing/simulated-order` separate from `/billing/stripe`.
++
++### Integrate state or notifications
++
++1. Follow [storage keys](../../../src/runtime/storage/local-storage.ts) through [theme storage](../../../src/runtime/storage/theme-storage.ts) and the [store](../../../src/runtime/user/theme-store.ts). Preserve `mezatonline:theme` version 2. Other versions are ignored. Validate saved mode and preferences on merge and rehydrate after mount.
++2. For notifications, bind subscriptions to the verified account, validate destinations and refresh server data on delivery. Check permission denial, offline recovery and account changes. Keep rendering and translated messages in the app.
++
++## Rules and traps
++
++- `RateLimiter.isAllowed` throws `rate_limited` after the permitted attempts. Preserve atomic increment and expiry. Distinguish an exhausted window from provider failure. A failed quota check cannot grant access.
++- For a request budget keep the existing scope, expiry and failure response. For the [notification bell](../../../src/features/notifications/components/NotificationBell.tsx), `useNotificationRefresh` and `useBrowserOnline` belong to `@mystudio/ui/notifications`. The delivery service does not own those hooks.
++- Use fictional fixtures. Keep secrets, document bytes and raw requests out of logs. Stop before hosted writes, migrations or publication without explicit approval.
++
++## Example
++
++The [item evidence route](../../../src/app/%5Blocale%5D/%28marketplace%29/account/items/evidence/route.ts) rejects a foreign origin with 403 and a missing session with 401 before consuming the upload.
++
++```ts
++const body = await readBoundedBody(request, maxEvidenceBytes + 65_536);
++if (!body) return new Response(null, { status: 413 });
++
++const form = await new Response(body, {
++  headers: { "content-type": request.headers.get("content-type") ?? "" },
++})
++  .formData()
++  .catch(() => null);
++```
++
++The extra 65,536 bytes allow multipart framing. The file itself still has a 4 MiB limit. Reject malformed or empty input with 400, an oversize file with 413 and unsupported bytes with 415. Load the item for the verified owner. If submission fails after upload, remove the uploaded file and return 422. Success returns 204.
++
++## Verify
++
++Run the relevant suites from the root.
++
++```sh
++pnpm exec vitest run --project unit src/features/selling/draft/item-evidence.test.ts src/server/repositories/item-evidence.test.ts
++pnpm exec vitest run --project unit src/components/page/LocaleThemeShell.test.tsx tests/theme.test.mjs
++pnpm exec vitest run --project unit src/features/notifications/components/NotificationBell.test.tsx
++```
++
++Policy and repository tests do not exercise the HTTP route. For a route change add `route.test.ts` beside it for the two byte limits, missing length header, owner denial and cleanup. Run `pnpm build`. Submit a fictional file locally and check that only a status is returned.
++
++For protected paths cover signed out, wrong owner and allowed access. Run `pnpm typecheck` and the [affected gates](../../../AGENTS.md#verification-gates). Report local, hosted and provider checks separately.
++
++## Related skills
++
++Use [repo-development](../repo-development/SKILL.md) for product rules and persistence, [using-mystudio-ui](../using-mystudio-ui/SKILL.md) for controls and [repo-review](../repo-review/SKILL.md) for a review of the resulting diff.
+diff --git before/mezatonline/.agents/skills/save-tokens/SKILL.md after/mezatonline/.agents/skills/save-tokens/SKILL.md
+index 0a609a7..88834d5 100644
+--- before/mezatonline/.agents/skills/save-tokens/SKILL.md
++++ after/mezatonline/.agents/skills/save-tokens/SKILL.md
+@@ -1,45 +1,70 @@
+ ---
+ name: save-tokens
+-description: "Use for multi-step Mezatonline work, long sessions, repeated searches, noisy checks or requests to reduce context cost. Covers devtools lookup, Notion, Figma and resuming after compaction."
++description: "Use for multi-step Mezatonline work, repeated searches, noisy checks, limited context or resuming after compaction. Covers devtools lookup, Notion and Figma. For rewriting a skill or producing a standalone handoff use compact-context."
+ ---
+ 
+-# Spend fewer tokens
++# Keep a Mezatonline session focused
+ 
+-If context is growing, identify the largest repeated input first. Load only the relevant skill section, catalog row or failing test.
++## Boundary
+ 
+-## Find the next fact
++Reduce repeated reads, large tool responses and transcript replay. Preserve the requested scope, permissions, required checks and evidence of failure. For a known file, go straight to the relevant lines.
+ 
+-1. Check the branch and working tree. For ongoing work, open only the matching plan or handoff. Confirm its next step against the current files. For a behavior change, start with the nearest test.
+-2. For a known file, read the relevant range directly. For discovery, use a public term with devtools from the root.
++## Read first
+ 
+-   ```sh
+-   pnpm --silent lookup "auction" --limit 1 --max-tokens 1000
+-   ```
++Check `git status --short --branch` and the [session rules](../../../AGENTS.md#session-start-protocol). On resume, read the matching handoff or plan and confirm its next step against the worktree. Read the nearest test before a behavior change.
+ 
+-3. Inspect `sources`, `status` and the first result. Substitute its ID for the query to expand a preview. Page with the same filters only if the answer is missing. A budget error or zero symbols cannot prove absence. Follow [lookup recovery](../repository-lookup/workflows/search-and-stop.md).
+-4. For app code, narrow to the owner, for example `rg -l 'AuctionPanel' src/features/auctions`. Find line numbers before reading large files. Verify installed package exports separately. Stop when you have the caller, contract and test.
++## Map
+ 
+-## Keep output small
++| Source | Use it for | Watch for |
++| --- | --- | --- |
++| [Root scripts](../../../package.json) and [lookup options](../repository-lookup/references/commands.md) | `pnpm --silent lookup` runs `devtools lookup` | Its token count covers the response, not total session cost |
++| [Catalog](../../../CATALOG.md#features) and [workspace map](../repo-development/references/overview.md) | Choose a feature folder and its caller | App symbols and installed exports can be absent from results |
++| [Test projects](../../../vitest.config.mjs) | Select the unit or database suite | A passing unit run cannot prove database behavior |
++| [Verification runner](../../hooks/verification/run-verification.sh) | Saves a private full log and returns the command's status | Automatic filtering depends on the host. Do not wrap a command twice |
++| [Verification gates](../../../AGENTS.md#verification-gates) | Decide what must run after the focused check | A short log cannot establish which files ran |
+ 
+-- Batch independent reads. Reuse verified paths and decisions until inputs change. Inspect `git diff --stat` and the relevant hunks, including staged work separately. Check new files directly.
+-- Fetch one Notion card or a filtered view with only needed properties. For Figma, locate the exact node by name and ID before capturing it.
+-- Run focused checks first, then the [required gates](../../../AGENTS.md#verification-gates). For noisy output, use a private temporary log and return the original status even when the filter finds nothing.
++## Procedure
++
++### Find one fact
++
++1. Name the missing fact. Use a public export or feature name with `--limit 1 --max-tokens 1000`. Keep credentials, member data and raw requests out of queries, logs and summaries.
++2. Check status, source counts and the first result. For a relevant preview, query its ID. Use the same query and filters with `--cursor` only if more results would change the decision.
++3. For app code, run `rg -l` in the owning folder, then `rg -n` on one file. Read only the matching range. Check package declarations for imported APIs. Stop once the caller, contract and test answer the question.
++4. For Notion, fetch one card or a filtered view with only the required fields. For Figma, identify the frame and node ID before requesting a screenshot. Batch independent reads and reuse results until inputs change.
++
++### Keep a noisy check honest
++
++1. Run the focused test first and check the file count. For noisy output use the existing runner from the root, for example `/bin/bash .agents/hooks/verification/run-verification.sh -- pnpm check:docs`. If output already includes `Full log`, use that file.
++2. At 4,000 bytes or less the runner prints everything. Above that it shows up to eight diagnostics and the final 2,000 bytes. Look up the first failure in the saved file with `rg -n -m 5 'FAIL|Error|error' "$log"` after assigning the printed path to `log`. Read the surrounding lines once. Empty matches do not establish success.
++3. After two attempts with the same failure, revisit the cause and check concurrent edits before patching again. Rerun the affected check and complete the required gates.
++
++### Resume or change topic
++
++1. Compare `git diff --stat` with `git diff --cached --stat`. Inspect only relevant hunks and check untracked files separately. Preserve prior work.
++2. Before compaction, keep decisions, paths, failed or pending checks and one next action. Use the [handoff format](../compact-context/SKILL.md#mode-1-conversation-handoff). For a new session, point to the handoff and name the next action.
++3. On resume verify the branch and file state. If they differ, refresh only the changed facts. Continue the task unless the user asked to stop. Report the result and failed or skipped checks.
++
++## Rules and traps
++
++Lookup exit 3 means simplify the query once. Exit 4 means the budget was too small, even if stdout is empty. Increase it or use a locator. For exits 1 and 2 check syntax and inputs respectively. If dependencies block lookup, report it and use the owning catalog directly. Never infer absence from a truncated response or pipe a live check through `head`.
++
++## Example
++
++For “why is Confirm disabled until terms are accepted?”, run from the root.
+ 
+ ```sh
+-(
+-  log=$(mktemp) || exit 1
+-  result=0
+-  pnpm check:docs >"$log" 2>&1 || result=$?
+-  printf 'exit %s, log %s\n' "$result" "$log"
+-  if [ "$result" -ne 0 ]; then
+-    grep -inEm 12 'error|fail|×' "$log" || tail -n 12 "$log"
+-  fi
+-  exit "$result"
+-)
++pnpm --silent lookup "AuctionPanel" --limit 1 --max-tokens 1000
++rg -l 'AuctionPanel' src/features/auctions
++rg -n 'termsChecked|currentVersion' src/features/auctions/components/AuctionPanel.tsx
++pnpm exec vitest run --project unit src/features/auctions/components/AuctionPanel.test.tsx
+ ```
+ 
+-Check test counts. Never put secrets, member data or raw requests in queries, logs or handoffs. If two attempts fail the same way, revisit the cause before editing again.
++[LotPage](../../../src/features/auctions/components/LotPage.tsx) supplies the panel. [ConfirmOffer](../../../src/features/auctions/components/AuctionPanel.tsx) checks the current terms. The [panel test](../../../src/features/auctions/components/AuctionPanel.test.tsx) distinguishes pending acceptance, already accepted and unavailable status. For an explanation, stop here.
++
++## Verify
++
++Confirm the example selects one test file and the matching cases pass. For a logging issue, run `node --test .agents/hooks/verification/verification.node-test.mjs`. Its [fixtures](../../hooks/verification/verification.node-test.mjs) check private log permissions, exact failure status, signal handling and capture failure. If capture fails, the command streams its output. Check the original exit status before reporting success.
+ 
+-## Resume without replaying the session
++## Related skills
+ 
+-Before compaction or a topic change, use the [handoff format](../compact-context/SKILL.md#mode-1-conversation-handoff). Keep decisions, changed paths, outstanding checks and one next action. For a fresh session, give a short resume prompt pointing to the handoff. Recheck the diff on resume. Continue the same task while context permits. When done, lead with the result, list failed or skipped checks and stop.
++Use [repository-lookup](../repository-lookup/SKILL.md) for paging and stale IDs, [repo-workflow](../repo-workflow/SKILL.md) for failing checks and [create-plan](../create-plan/SKILL.md) for ongoing implementation tracking.

@@ -28,7 +28,10 @@
     "roots": ["apps/devstudio", "apps/devportfolio"],
     "workspaceGuides": false
   },
-  "catalogOutputs": { "@mystudio/ui": "UI-CATALOG.md" },
+  "catalogOutputs": {
+    "@mystudio/services": ".agents/skills/using-mystudio-services/references/CATALOG.md",
+    "@mystudio/ui": ".agents/skills/using-mystudio-ui/references/CATALOG.md"
+  },
   "catalogRenderer": "public-packages/devtools/mystudio/catalog/ui-registry.ts",
   "checkConfigDirectory": ".config",
   "checks": { "secrets": "check:secrets:worktree" },

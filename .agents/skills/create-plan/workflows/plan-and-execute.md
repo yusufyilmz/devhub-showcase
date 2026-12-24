@@ -2,10 +2,10 @@
 
 ## Write
 
-1. Trace the current behavior from its entry point through validation, service, repository and UI. Use [repository-lookup](../../repository-lookup/SKILL.md) for discovery and read the matching source. Plans built on guessed paths fail at the first step.
+1. Read `AGENTS.md`, the owning app's `AGENTS.md`, the [engineering conventions](../../../../docs/conventions.md), the [architecture](../../../../docs/architecture.md) and the skills for the area. Trace the current behavior from its entry point through validation, service, repository and UI. Use [repository-lookup](../../repository-lookup/SKILL.md) for discovery and read the matching source. Plans built on guessed paths fail at the first step.
 2. Check whether the behavior already exists. Link the source and nearest test. Record it as verified only after observing the required result. Otherwise plan the missing check.
 3. Order work by dependency: contracts, failing tests, implementation, wider checks, rollout. Keep each task small enough to review and verify alone. "Finish everything" cannot be verified.
-4. Give each task exact paths, commands from the current `package.json` and an expected result. Cover owner isolation, secrets, package boundaries and older saved data where they apply.
+4. Write each step as numbered actions: the test to add with its cases and assertions, the failure you expect, the change with its names and signatures, the rerun and the wider checks. Give exact paths, commands from the current `package.json` and the expected output. Cover owner isolation, secrets, package boundaries and older saved data where they apply.
 5. For new or changed features, include the [manual guide](../../manual-feature-guide/SKILL.md).
 6. If a task depends on something unavailable, such as a provider account, write the fallback and how it will be verified later.
 

@@ -14,9 +14,9 @@
 - cf4d5fc: Add a read-only source convention checker with workspace scoping and JSON diagnostics. It reports dotted module roles and companions whose basename differs from their source, and renames both with `--fix`.
 - cb4474f: `check duplicates` also reads a project override named `jscpd.json`, the new name of the bundled preset. `check ui-effects` also reads its data as `ui-effects-` prefixed files directly in `checkConfigDirectory`.
 - cb4474f: `devtools check skills` now also checks the documents agents read, runs Biome formatting and markdownlint when installed, and accepts `--external`. `--affected` checks the affected files itself instead of running the `check:skills` script.
-  
+
   The skill file size warning drops from 65,536 to 8,000 bytes.
-  
+
   It also rejects `pnpm --filter` commands that name no package or a missing script.
 - 5e89385: Let `check-conventions` limit the top folders of a source root through `sourceFolders` in `repo-cli.json`, add `--root`, and run its errors on the staged snapshot with `devtools check conventions`.
 

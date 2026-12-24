@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { parse } from "@babel/parser";
@@ -19,6 +19,7 @@ import {
 import { fixConventions } from "./conventions/fix.ts";
 import { createImportChecker } from "./conventions/import-paths.ts";
 import { moduleKind } from "./conventions/module-kind.ts";
+import { exactCasePath } from "./conventions/real-case.ts";
 
 function inspect(
   root: string,
@@ -122,51 +123,74 @@ new Command("devtools check conventions")
       const root = resolve(options.root);
       const sourceFolders = readSettings(root).sourceFolders ?? {};
       const log = createCliLogger({ category: "conventions", stream: process.stderr });
-      const all = new Set(
-        sourceFiles(root, ["."], true).filter((file) => existsSync(resolve(root, file))),
-      );
-      let selected = sourceFiles(root, [options.path], true).filter((file) => all.has(file));
-      if (options.changed) {
-        const git = (args: string[]) =>
-          execFileSync("git", [...args, "-z", "--", options.path], {
-            cwd: root,
-            encoding: "utf8",
-          }).split("\0");
-        const changed = new Set([
-          ...git(["diff", "--name-only", "HEAD"]),
-          ...git(["ls-files", "--others", "--exclude-standard"]),
-        ]);
-        selected = selected.filter((file) => changed.has(file));
-      }
-      const issues: Violation[] = [];
+      // Git may list a renamed file under its old case. Use the casing on disk, and skip deleted files.
+      const onDisk = (files: string[]) =>
+        files
+          .map((file) => exactCasePath(root, file))
+          .filter((file): file is string => file !== undefined);
       const checkPath = createImportChecker(root, options.packageAlias);
-      const edits = new Map<Violation, { start: number; end: number; replacement: string }>();
-      for (const file of selected.sort()) {
-        issues.push(...checkFolder(file, sourceFolders));
-        if (
-          !file.includes("/src/") ||
-          !/\.(?:tsx?|jsx?|mts|cts)$/.test(file) ||
-          /\.d\.ts$/.test(file)
-        )
-          continue;
-        try {
-          issues.push(...inspect(root, file, all, checkPath, edits));
-        } catch (error) {
-          issues.push({ file, message: String(error), rule: "parse-error", severity: "error" });
+      const scan = () => {
+        const all = new Set(onDisk(sourceFiles(root, ["."], true)));
+        let selected = onDisk(sourceFiles(root, [options.path], true)).filter((file) =>
+          all.has(file),
+        );
+        if (options.changed) {
+          const git = (args: string[]) =>
+            execFileSync("git", [...args, "-z", "--", options.path], {
+              cwd: root,
+              encoding: "utf8",
+            }).split("\0");
+          const changed = new Set(
+            onDisk([
+              ...git(["diff", "--name-only", "HEAD"]),
+              ...git(["ls-files", "--others", "--exclude-standard"]),
+            ]),
+          );
+          selected = selected.filter((file) => changed.has(file));
         }
-      }
-      const filtered = selectViolations(
-        issues.filter(
-          (issue) =>
-            !options.rule ||
-            issue.rule === options.rule ||
-            (options.rule === "import-paths" &&
-              ["relative-import", "deep-relative-import"].includes(issue.rule)),
-        ),
-        options.errors ? "error" : options.warnings ? "warning" : options.info ? "info" : undefined,
-      );
-      if (options.fix || options.dryRun) {
-        const importIssues = filtered.filter((issue) => edits.has(issue));
+        const issues: Violation[] = [];
+        const edits = new Map<Violation, { start: number; end: number; replacement: string }>();
+        for (const file of selected.sort()) {
+          issues.push(...checkFolder(file, sourceFolders));
+          if (
+            !file.includes("/src/") ||
+            !/\.(?:tsx?|jsx?|mts|cts)$/.test(file) ||
+            /\.d\.ts$/.test(file)
+          )
+            continue;
+          try {
+            issues.push(...inspect(root, file, all, checkPath, edits));
+          } catch (error) {
+            issues.push({ file, message: String(error), rule: "parse-error", severity: "error" });
+          }
+        }
+        return {
+          edits,
+          issues: selectViolations(
+            issues.filter(
+              (issue) =>
+                !options.rule ||
+                issue.rule === options.rule ||
+                (options.rule === "import-paths" &&
+                  ["relative-import", "deep-relative-import"].includes(issue.rule)),
+            ),
+            options.errors
+              ? "error"
+              : options.warnings
+                ? "warning"
+                : options.info
+                  ? "info"
+                  : undefined,
+          ),
+        };
+      };
+      // Rewrites the import specifiers that have edits. Returns how many were applied or proposed.
+      const applyImportEdits = (
+        issues: Violation[],
+        edits: Map<Violation, { start: number; end: number; replacement: string }>,
+        dryRun: boolean,
+      ) => {
+        const importIssues = issues.filter((issue) => edits.has(issue));
         for (const file of new Set(importIssues.map((issue) => issue.file))) {
           let source = readFileSync(resolve(root, file), "utf8");
           for (const edit of importIssues
@@ -175,19 +199,28 @@ new Command("devtools check conventions")
             .sort((a, b) => b.start - a.start)) {
             source = source.slice(0, edit.start) + edit.replacement + source.slice(edit.end);
           }
-          if (!options.dryRun) writeFileSync(resolve(root, file), source);
+          if (!dryRun) writeFileSync(resolve(root, file), source);
         }
+        return importIssues.length;
+      };
+      const first = scan();
+      let filtered = first.issues;
+      if (options.fix && !options.dryRun) {
+        // Rename first, so import rewrites are computed from the renamed files.
+        const renamed = fixConventions(root, first.issues, sourceFiles(root, ["."], true), false);
+        const second = scan();
+        const imports = applyImportEdits(second.issues, second.edits, false);
+        log.info(`${imports} import fix(es) applied`);
         log.info(
-          `${importIssues.length} import fix(es) ${options.dryRun ? "proposed" : "applied"}`,
+          `${renamed} filename fix(es) applied; rerun the checker to review remaining diagnostics.`,
         );
-        const count = fixConventions(
-          root,
-          filtered,
-          sourceFiles(root, ["."], true),
-          !!options.dryRun,
-        );
+        filtered = scan().issues;
+      } else if (options.dryRun) {
+        const imports = applyImportEdits(first.issues, first.edits, true);
+        log.info(`${imports} import fix(es) proposed`);
+        const count = fixConventions(root, first.issues, sourceFiles(root, ["."], true), true);
         log.info(
-          `${count} filename fix(es) ${options.dryRun ? "proposed" : "applied"}; rerun the checker to review remaining diagnostics.`,
+          `${count} filename fix(es) proposed; rerun the checker to review remaining diagnostics.`,
         );
       }
       const errors = filtered.filter((issue) => issue.severity === "error").length;

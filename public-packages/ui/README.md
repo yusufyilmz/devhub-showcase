@@ -8,10 +8,10 @@ Find a reusable React component, load its styles or check how it works across th
 
 | Task | Start here |
 | --- | --- |
-| Find an existing control, story or public import | [Component catalog](../../UI-CATALOG.md#component-index) and [package exports](package.json) |
+| Find an existing control, story or public import | [Component catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#component-index) and [package exports](package.json) |
 | Load CSS, diagnose missing utilities or scope a preview theme | [Styling and themes](docs/styling.md) |
 | Compare a story with its Figma master or check Code Connect | [Storybook and Code Connect](docs/storybook.md) |
-| Build a reusable section or edit a saved page | [Section primitives](../../UI-CATALOG.md#sections) and [PageForge’s section contract](../../packages/pageforge/docs/section-contract.md) |
+| Build a reusable section or edit a saved page | [Section primitives](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#sections) and [PageForge’s section contract](../../packages/pageforge/docs/section-contract.md) |
 
 ## Use it in a Next.js app
 

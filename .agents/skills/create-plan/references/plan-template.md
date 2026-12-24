@@ -1,6 +1,6 @@
 # Plan template
 
-Copy the block into `.agents/plans/YYYY-MM-DD-short-slug.md`. Drop sections that do not apply, except the checklist. Replace every example with verified repository details.
+Copy the block into `.agents/plans/YYYY-MM-DD-short-slug.md`. Keep every heading. Under one that does not apply, write why. Replace every example with verified repository details.
 
 ````md
 # <Feature> plan
@@ -69,9 +69,19 @@ Request flow, ownership, storage, validation and where the code goes. Note trade
 
 **Uses and provides:** Names and signatures taken from the findings or earlier steps, and those later steps rely on.
 
-**Work:** The failing test's name and assertions, the smallest change that passes it, and each command with its expected output.
+**Work:**
+
+1. Add `<test name>` to `<test file>`, asserting the result and one failure case.
+2. Run `<command>`. Expected: `<failure message>`.
+3. Change `<symbol>` in `<path>`: new signature, behavior, error handling and callers to update.
+4. Run `<command>`. Expected: `<pass output>`.
+5. Run `<typecheck and lint commands>`.
 
 **Accept when:** Named tests pass and the described behavior is visible.
+
+### Step 2: <Integration>
+
+**Paths:**, **Uses and provides:**, **Work:** and **Accept when:** as in step 1. Name the entry point that calls the new code, the owner isolation and older saved data cases, and the route, browser or manual check that proves the behavior.
 
 ## Verification
 

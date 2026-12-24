@@ -80,7 +80,10 @@ describe("UI package boundaries", () => {
   });
 
   it("lists each category once in the component catalog", async () => {
-    const catalog = await readFile(resolve(root, "../../UI-CATALOG.md"), "utf8");
+    const catalog = await readFile(
+      resolve(root, "../../.agents/skills/using-mystudio-ui/references/CATALOG.md"),
+      "utf8",
+    );
 
     const [, componentIndex = ""] = catalog.split("\n## Component index\n");
 

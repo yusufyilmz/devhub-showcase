@@ -226,4 +226,26 @@ describe("ThemeProvider", () => {
       expect(pointer()).toBe(glow ? null : "0");
     });
   });
+
+  it("swaps the default theme for a brand and back again on reset", () => {
+    mount({ accent: undefined, brandReplacesTheme: true, defaultTheme: "royal-indigo" });
+
+    choose({ brand: "copper" });
+    expect(root().dataset.brand).toBe("copper");
+    expect(root().dataset.theme).toBeUndefined();
+    expect(root().dataset.accent).toBeUndefined();
+
+    fireEvent.click(screen.getByRole("button", { name: "reset" }));
+    expect(root().dataset.theme).toBe("royal-indigo");
+    expect(root().dataset.brand).toBeUndefined();
+  });
+
+  it("restores a new page default after a brand replaced the first one", () => {
+    root().dataset.appearanceDefaults = JSON.stringify({ theme: "royal-indigo" });
+    saved({});
+
+    mount({ brandReplacesTheme: true, defaultTheme: "winter" });
+
+    expect(root().dataset.theme).toBe("winter");
+  });
 });

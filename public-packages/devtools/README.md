@@ -449,7 +449,22 @@ Exit status 0 means the selected checks passed. Errors and strict warnings exit 
 
 The [project policy](../../repo-cli.json) specifies required Claude and Codex links, optional Cursor links and confirmed retired packages. pnpm-managed dependency links are excluded. Write explicit script commands, such as `node scripts/check.mjs`, and literal template references such as `templates/item.md` after the word “Use”. Paths starting with `scripts/`, `templates/` or `assets/` are skill-relative. Use `.agents/skills/…` for a repository-relative path. Commands are inspected as text. Label examples clearly and complete unresolved authoring markers in active instructions.
 
-**Warnings** cover entries above 500 lines, other documents above 800 lines and files above 8,000 bytes. Audits use the lookup tokenizer (`cl100k_base`) and warn above 5,000 body tokens. The sum of complete entry files estimates inventory size. Actual sessions load a subset. Shared trigger words and repeated paragraphs across skills and the root guide indicate possible overlap. The audit also flags ambiguous references and possibly outdated examples. Inspect the cited locations before changing instructions or consolidating skills.
+**Warnings** cover entries above 500 lines, other documents above 800 lines and files above 20,000 bytes. Audits use the lookup tokenizer (`cl100k_base`) and warn above 5,000 body tokens. The sum of complete entry files estimates inventory size. Actual sessions load a subset. Shared trigger words and repeated paragraphs across skills and the root guide indicate possible overlap. The audit also flags ambiguous references and possibly outdated examples. Inspect the cited locations before changing instructions or consolidating skills.
+
+### Install the shared skills in another app
+
+```sh
+pnpm exec devtools skills install using-mystudio-ui --dry-run
+pnpm exec devtools skills install using-mystudio-ui
+```
+
+Name one or more of `using-mystudio-ui`, `using-mystudio-services` and `developing-page`. Without a name the command lists them and exits 1. Each skill is copied into the app's `.agents/skills`. The command also writes the package's catalog to `references/CATALOG.md` in the skill, from the installed release of `@mystudio/ui` or `@mystudio/services`. If the package is missing or its release has no catalog, the command exits 1. The skills also link to `DESIGN.md` at the project root.
+
+After updating a package, run `devtools generate catalog` to refresh these catalogs. `devtools check catalogs` reports a stale one.
+
+An app can add its own paths, callers and limits in `references/host.md`. That file is optional and never replaced.
+
+Run it again after updating the package. If a shared file has local edits, that skill is left as it is and the command exits 1. Move the notes to `host.md`, then add `--force`. The installed versions come from the devtools package, so they change with its releases.
 
 ```sh
 pnpm skills scaffold my-skill --description "Check deployment inputs before a release." --dry-run
@@ -473,7 +488,7 @@ In another project without custom registry markers, run `pnpm exec devtools gene
 
 The [catalog template](generators/catalog/templates/template.hbs) adds a package-specific lookup example and a link to `package.json`. Keep prose and component rows in `catalog.guide.md` beside the manifest. Use an H1 for the title and optional YAML frontmatter such as `query: Button` for the example. Choose an exact public export or a search term from the guide. See the [UI guide](../../public-packages/ui/catalog.guide.md).
 
-To write a package's catalog outside its folder, map the package name to a Markdown file in `catalogOutputs` in `repo-cli.json`. Relative links are rewritten for the new location. MyStudio writes `@mystudio/ui` to `UI-CATALOG.md`.
+To write a package's catalog outside its folder, map the package name to a Markdown file in `catalogOutputs` in `repo-cli.json`. Relative links are rewritten for the new location. MyStudio writes the UI and services catalogs into the skills that use them.
 
 Lookup reads declared symbols from source when you search. Changing only a symbol, script or dependency version leaves the Markdown unchanged. The generator still validates workspace dependency references and export target shapes. It also stops when a guide names an import of its own package that `exports` does not make public, or a `src/` path that does not exist. Text in fenced code blocks and placeholders such as `src/<name>.ts` are skipped. Host code can pass a registry renderer to `runCatalogCli` for custom markers.
 

@@ -1,4 +1,4 @@
-<!-- Generated catalog. Edit catalog.guide.md and regenerate. -->
+<!-- Generated catalog. Edit public-packages/services/catalog.guide.md and regenerate. -->
 
 # Services catalog
 
@@ -9,14 +9,18 @@ Search by exact export name or keyword from the repository root.
 pnpm --silent lookup "requireConfirmedUser" --package @mystudio/services --limit 2
 ```
 
-Pass a result ID as the next query for details. See [lookup options](../../public-packages/devtools/README.md#token-bounded-repository-lookup).
+Pass a result ID as the next query for details. See [lookup options](../../../../public-packages/devtools/README.md#token-bounded-repository-lookup).
 
-See [package.json](package.json) for exports, scripts and dependencies.
+See [package.json](../../../../public-packages/services/package.json) for exports, scripts and dependencies.
 <!-- END:catalog-lookup -->
+
+Keep entries inside the `service-catalog` markers. `devtools skills install using-mystudio-services` copies that block into apps that install this package from npm.
+
+<!-- BEGIN:service-catalog -->
 
 ## Authentication
 
-Use `@mystudio/services/auth` for `requireConfirmedUser`, `AuthAccessError`, `AuthClient` and `sameOrigin`. See the [host setup](README.md#authentication).
+Use `@mystudio/services/auth` for `requireConfirmedUser`, `AuthAccessError`, `AuthClient` and `sameOrigin`. See the [host setup](../../../../public-packages/services/README.md#authentication).
 
 | Entry | Responsibility |
 | --- | --- |
@@ -40,7 +44,7 @@ Use `@mystudio/services/auth` for `requireConfirmedUser`, `AuthAccessError`, `Au
 | `@mystudio/services/billing/stripe` | Sandbox Stripe gateway, pricing, checkout, portal, leases and synchronization |
 | `@mystudio/services/billing/simulated-order` | Simulated payment validation, order transitions and idempotent retries |
 
-The host supplies a `BillingStore`, verified identities, feature rules and limits. [Studio](../../apps/devstudio/src/features/billing) connects these to the [billing controls](../ui/src/displays/billing).
+The host supplies a `BillingStore`, verified identities, feature rules and limits. [Studio](../../../../apps/devstudio/src/features/billing) connects these to the [billing controls](../../../../public-packages/ui/src/displays/billing).
 
 ## HTTP bodies
 
@@ -59,11 +63,11 @@ Import from `@mystudio/services/cache` on the server. The host supplies the sett
 
 ## In-memory cache
 
-`@mystudio/services/cache/memory` exports `MemoryCacheClient` without loading Upstash. Each instance supports the same cache and fixed-window counter operations in one process. See the [usage example](README.md#in-memory-cache).
+`@mystudio/services/cache/memory` exports `MemoryCacheClient` without loading Upstash. Each instance supports the same cache and fixed-window counter operations in one process. See the [usage example](../../../../public-packages/services/README.md#in-memory-cache).
 
 ## Rate limiter
 
-Use `@mystudio/services/rate-limiter` for a single fixed window. `RateLimiter` accepts a `RateLimitStore`, an attempt limit and a window in seconds. See the [usage example](README.md). Studio's multi-counter policies remain in `@internal/lib/services/rate-limits`.
+Use `@mystudio/services/rate-limiter` for a single fixed window. `RateLimiter` accepts a `RateLimitStore`, an attempt limit and a window in seconds. See the [usage example](../../../../public-packages/services/README.md). Studio's multi-counter policies remain in `@internal/lib/services/rate-limits`.
 
 ## Browser storage and user state
 
@@ -72,7 +76,7 @@ Use `@mystudio/services/rate-limiter` for a single fixed window. `RateLimiter` a
 | `@mystudio/services/storage` | `localStorageBase`, `sessionStorageBase`, `versionedStorage` and `createAccountPreferenceSession` |
 | `@mystudio/services/user` | `createUserStore`: an app's display cache of the signed-in user and its sync hook |
 
-See the [usage example](README.md#browser-storage-and-user-state).
+See the [usage example](../../../../public-packages/services/README.md#browser-storage-and-user-state).
 
 ## Notifications
 
@@ -85,3 +89,5 @@ See the [usage example](README.md#browser-storage-and-user-state).
 | `@mystudio/services/notifications/worker` | Generates a service worker for visible push, safe click navigation, receipt-based foreground deduplication and public offline fallback |
 
 Notification imports work without React, Supabase or a database client. Apps own authorization, persistence, scheduling and their manifest. The companion `@mystudio/ui/socials/notification-preferences` accepts presentation props and callbacks; it does not choose an API or store subscriptions.
+
+<!-- END:service-catalog -->

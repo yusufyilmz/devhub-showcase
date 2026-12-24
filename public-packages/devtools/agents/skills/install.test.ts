@@ -1,0 +1,128 @@
+import fs from "node:fs";
+import { join } from "node:path";
+
+import { describe, expect, it, onTestFinished } from "vitest";
+
+import { skillCatalogs } from "../../generators/catalog/installed.ts";
+import { project } from "./fixture.ts";
+import { sharedSkills } from "./install.ts";
+
+const cli = "./cli.ts";
+const names = Object.keys(sharedSkills);
+const ui = ".agents/skills/using-mystudio-ui";
+
+function app() {
+  const f = project();
+  onTestFinished(f.cleanup);
+  f.write("package.json", "{}");
+  for (const { marker, package: name } of Object.values(skillCatalogs)) {
+    f.write(`node_modules/${name}/package.json`, '{"version":"1.0.0"}');
+    f.write(
+      `node_modules/${name}/CATALOG.md`,
+      `<!-- BEGIN:${marker} -->\n\n${"Long row. ".repeat(3000)}\n\n<!-- END:${marker} -->\n`,
+    );
+  }
+  return {
+    ...f,
+    exists: (file: string) => fs.existsSync(join(f.root, file)),
+    install: (...args: string[]) => f.run(cli, "install", ...args),
+    read: (file: string) => fs.readFileSync(join(f.root, file), "utf8"),
+  };
+}
+
+describe("skills install", () => {
+  it("installs the named skills without repository-only files", () => {
+    const f = app();
+    expect(f.install(...names).status).toBe(0);
+    for (const [name, files] of Object.entries(sharedSkills)) {
+      const installed = fs
+        .readdirSync(join(f.root, ".agents/skills", name), { recursive: true })
+        .filter((file) => String(file).endsWith(".md"))
+        .sort();
+      expect(installed).toEqual(
+        [...files, ...(name in skillCatalogs ? ["references/CATALOG.md"] : [])].sort(),
+      );
+    }
+  });
+
+  it("passes validation once the app has a design guide", () => {
+    const f = app();
+    expect(f.install(...names).stdout).toContain("DESIGN.md");
+    expect(f.run(cli, "validate").status).toBe(1);
+    f.write("DESIGN.md", "# Design\n");
+    const complete = f.run(cli, "validate");
+    expect(complete.stdout + complete.stderr).toContain("0 errors, 0 warnings");
+    expect(complete.status).toBe(0);
+    expect(f.install(...names).stdout).not.toContain("DESIGN.md");
+  });
+
+  it("installs the skill but fails when the package has no catalog", () => {
+    const f = app();
+    fs.rmSync(join(f.root, "node_modules/@mystudio/services/CATALOG.md"));
+    const result = f.install("using-mystudio-services");
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("@mystudio/services@1.0.0 does not include a catalog");
+    expect(f.exists(".agents/skills/using-mystudio-services/SKILL.md")).toBe(true);
+  });
+
+  it("refreshes the catalog after a package update", () => {
+    const f = app();
+    f.install("using-mystudio-ui");
+    f.write("node_modules/@mystudio/ui/package.json", '{"version":"1.1.0"}');
+    expect(f.install("using-mystudio-ui").status).toBe(0);
+    expect(f.read(`${ui}/references/CATALOG.md`)).toContain("@mystudio/ui@1.1.0");
+  });
+
+  it("lists the available names and writes nothing without one", () => {
+    const f = app();
+    const result = f.install();
+    expect(result.status).toBe(1);
+    for (const name of names) expect(result.stderr).toContain(name);
+    expect(f.exists(".agents")).toBe(false);
+  });
+
+  it("installs only the named skill and rejects an unknown one before writing", () => {
+    const f = app();
+    const unknown = f.install("using-mystudio-ui", "repo-ui");
+    expect(unknown.status).toBe(1);
+    expect(unknown.stderr).toContain("repo-ui");
+    expect(f.exists(".agents")).toBe(false);
+    expect(f.install("using-mystudio-ui").status).toBe(0);
+    expect(fs.readdirSync(join(f.root, ".agents/skills"))).toEqual(["using-mystudio-ui"]);
+  });
+
+  it("writes nothing on a dry run", () => {
+    const f = app();
+    const result = f.install("using-mystudio-ui", "--dry-run");
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain(`Would write ${ui}/SKILL.md`);
+    expect(f.exists(".agents")).toBe(false);
+  });
+
+  it("changes nothing when run again", () => {
+    const f = app();
+    f.install(...names);
+    const result = f.install(...names);
+    expect(result.status).toBe(0);
+    expect(result.stdout).not.toContain("Wrote");
+  });
+
+  it("keeps an edited skill whole until forced, and never replaces the host file", () => {
+    const f = app();
+    f.write(`${ui}/SKILL.md`, "local edit\n");
+    f.write(`${ui}/references/evaluation.md`, "local cases\n");
+    const kept = f.install(...names);
+    expect(kept.status).toBe(1);
+    expect(kept.stdout + kept.stderr).toContain("--force");
+    expect(f.read(`${ui}/SKILL.md`)).toBe("local edit\n");
+    expect(f.exists(`${ui}/references/host.md`)).toBe(false);
+    // Other skills are still installed.
+    expect(f.exists(".agents/skills/developing-page/SKILL.md")).toBe(true);
+
+    f.write(`${ui}/references/host.md`, "# Our notes\n");
+    expect(f.install("using-mystudio-ui", "--force").status).toBe(0);
+    expect(f.read(`${ui}/SKILL.md`)).toContain("name: using-mystudio-ui");
+    expect(f.read(`${ui}/references/host.md`)).toBe("# Our notes\n");
+    expect(f.read(`${ui}/references/evaluation.md`)).toBe("local cases\n");
+  });
+});

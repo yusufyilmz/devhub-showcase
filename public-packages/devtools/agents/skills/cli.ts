@@ -5,12 +5,29 @@ import { Command } from "commander";
 import { runSkills } from "../../checks/check-skills.ts";
 import { formatError, setFailure } from "../../shared/helpers.ts";
 import { logError } from "../../shared/logger/log.ts";
+import { installSkills } from "./install.ts";
 import { scaffoldSkill } from "./scaffold.ts";
 import { symlinkSkills } from "./symlink.ts";
 
 const program = new Command("devtools skills").description(
-  "Scaffold, validate, and link repository skills in .agents/skills",
+  "Install, scaffold, validate, and link repository skills in .agents/skills",
 );
+
+program
+  .command("install")
+  .description("Copy the named shared MyStudio skills into .agents/skills")
+  .argument("[names...]", "Skills to install. Leave out to see the available names")
+  .option("--root <path>", "Repository root", process.cwd())
+  .option("--dry-run", "Print files without writing them")
+  .option("--force", "Replace shared files that differ. Never replaces references/host.md")
+  .action((names: string[], options: { dryRun?: boolean; force?: boolean; root: string }) => {
+    try {
+      if (installSkills(path.resolve(options.root), names, options) !== 0) setFailure();
+    } catch (error) {
+      logError(formatError(error));
+      setFailure();
+    }
+  });
 
 program
   .command("symlink")
