@@ -1,5 +1,19 @@
 # @mystudio/ui
 
+## 4.0.0
+
+### Major Changes
+
+- 220acb7: `PageHeader` and `PageFooter` no longer contain the MyStudio brand or copy, so any app can use them. `PlatformLayout` and `StudioLayout` supply it and keep their props.
+  
+  - `PageHeader` needs a `brand` in place of `homeHref`. It also takes `menuGroups`, `navigationEnd`, `linkAs`, `closeLabel`, `className`, `barClassName` and a `current` flag on each link. Without links it shows no menu button.
+  - `PageFooter` needs a `brand` in place of `homeHref`. Use `groups` for `footerGroups`, `action` for `createHref`, and `description`, `navigationLabel` and `credit` or `copyright` for `footerLabels`. It also takes `themeLabels`, `settings`, `className` and `contentClassName`.
+  - `MobileMenu` takes a `closeLabel`. `PlatformLayout` and `StudioLayout` take `labels.closeMenu`.
+
+### Patch Changes
+
+- 2ebf150: Restore the orbit backdrop in `ChatWindow` (now without card border and shadow), the hover tint on lifted cards, and hover highlighting in `ThemeDemoBlock` and `LibraryBlock`.
+
 ## 3.0.0
 
 ### Major Changes
