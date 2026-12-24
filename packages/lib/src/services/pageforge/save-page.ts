@@ -4,7 +4,7 @@ import { applyPageForgeEdits, type PageForgeEditRequest } from "@internal/pagefo
 import type { PageForgePageScope } from "@internal/types";
 
 import type { PageForgeDraftRepository } from "../../repositories/pageforge/drafts";
-import { PageForgePersistenceError } from "./errors";
+import { PageForgePersistenceError } from "../../repositories/pageforge/errors";
 
 export async function savePageForgeEdits(
   repository: Pick<PageForgeDraftRepository, "readPage" | "readRequest" | "savePage">,

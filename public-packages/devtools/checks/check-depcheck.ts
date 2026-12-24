@@ -2,10 +2,10 @@ import { resolve } from "node:path";
 
 import { Command } from "commander";
 
-import { resultsDirOption } from "../health/options.ts";
+import { runTool } from "../shared/cli/run.ts";
 import { checkDependencies, defaultConfig } from "../shared/depcheck-workspaces.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { runTool } from "../shared/run.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
+import { resultsDirOption } from "./health/options.ts";
 
 type Options = {
   config: string;
@@ -14,7 +14,7 @@ type Options = {
   workspaces?: boolean;
 };
 
-new Command("check-depcheck")
+new Command("devtools check depcheck")
   .description("Detect missing and unused dependencies with depcheck")
   .option("--workspace <directory>", "Check one workspace instead of the repository root")
   .option("--workspaces", "Check every workspace in parallel with Turbo")

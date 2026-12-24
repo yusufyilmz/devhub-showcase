@@ -4,10 +4,10 @@ import { join } from "node:path";
 
 import { Command } from "commander";
 
-import { affectedDocs, baseOption } from "../pr/affected.ts";
+import { affectedDocs, baseOption } from "../repository/pr/affected.ts";
+import { runTool } from "../shared/cli/run.ts";
 import { configFile } from "../shared/configs.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { runTool } from "../shared/run.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 
 type LintOptions = {
   affected?: boolean;
@@ -17,7 +17,7 @@ type LintOptions = {
   globs: boolean;
 };
 
-const program = new Command("check-docs")
+const program = new Command("devtools check docs")
   .description("Check agent instructions, Markdown formatting and lint rules")
   .action(() => {
     process.exitCode = runTool("turbo", ["run", "//#check:docs:tasks", "--env-mode=loose"]);

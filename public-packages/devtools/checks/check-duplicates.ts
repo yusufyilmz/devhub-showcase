@@ -1,14 +1,16 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import { Command } from "commander";
 
-import { configFile } from "../shared/configs.ts";
-import { runTool } from "../shared/run.ts";
+import { runTool } from "../shared/cli/run.ts";
+import { configFile, projectConfigPath } from "../shared/configs.ts";
 import { settings } from "../shared/settings.ts";
 
-const config = configFile(".jscpd.json");
+// Projects that still name their override .jscpd.json keep it.
+const legacy = projectConfigPath(".jscpd.json");
+const config = existsSync(legacy) ? legacy : configFile("jscpd.json");
 
-new Command("check-duplicates")
+new Command("devtools check duplicates")
   .description("Detect duplicated code with jscpd")
   .option("-c, --config <file>", "Use a different jscpd configuration")
   .allowUnknownOption()

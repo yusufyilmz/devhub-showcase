@@ -1,8 +1,8 @@
 import { Command } from "commander";
 
-import { run, scriptManager } from "../shared/run.ts";
+import { run, scriptManager } from "../shared/cli/run.ts";
 
-new Command("check-security")
+new Command("devtools check security")
   .description("Audit dependencies for high and critical vulnerabilities")
   .option("--prod", "Audit production dependencies only")
   .action(({ prod }) => {

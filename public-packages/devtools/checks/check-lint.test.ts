@@ -4,8 +4,8 @@ import { delimiter, join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { repoRoot } from "../shared/repository.ts";
-import { project } from "../skills/fixture.ts";
+import { project } from "../agents/skills/fixture.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 
 function lint(args: readonly string[]) {
   const f = project();

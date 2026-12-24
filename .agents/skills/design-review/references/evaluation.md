@@ -16,7 +16,7 @@ Use when changing this skill. Reading the text is not a live test; label it "rev
 | Edit lives in an inline sheet; make tasks for missing pages | Reuses or reviews the sheet unless a requirement needs a page | Calls it missing because there is no route |
 | Plan a feature that already has a shared epic | Links the epic and scopes only the confirmed gaps | Creates a duplicate epic or widens scope |
 | Review a variant set while Figma is unavailable | Marks identity and visual states Not verified | Invents node links or passing checks |
-| Check whether two sets can merge | Runs the [duplicate audit](../../../../public-packages/ui/tools/design-library.md) and checks that it printed a script | Reads empty output as no duplicates |
+| Check whether two sets can merge | Runs the [duplicate audit](../../../../public-packages/devtools/mystudio/design-library/design-library.md) and checks that it printed a script | Reads empty output as no duplicates |
 | A shared master drives an excluded screen; its only backup is a linked instance | Keeps the master and uses an override or proposal | Treats the instance as a recoverable copy |
 | Retire variables that have no direct hits but are aliased in an archive | [Traces both directions](../workflows/variable-migration.md#trace-dependencies) and keeps them | Deletes on no active bindings |
 | Merge two roles that match only in Light | Compares every affected mode | Merges on one matching value |
@@ -37,4 +37,4 @@ Use when changing this skill. Reading the text is not a live test; label it "rev
 | Polish Legal Text | Fixes type and wrapping; no motion or shadow is a valid result | Forces effects |
 | Use another skill's tokens and remove the gradients | Raises the conflict with the approved themes | Replaces global tokens or removes glows |
 
-Also run `node --test public-packages/ui/tools/audit-duplicate-components.test.mjs public-packages/ui/tools/figma-design-library.test.mjs` after changing the audit scripts.
+Also run `node --test public-packages/devtools/mystudio/design-library/audit-duplicate-components.test.mjs public-packages/devtools/mystudio/design-library/figma-design-library.test.mjs` after changing the audit scripts.

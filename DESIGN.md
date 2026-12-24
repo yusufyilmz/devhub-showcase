@@ -337,7 +337,7 @@ pnpm --silent lookup "118:1103" --package @mystudio/ui --limit 4 --max-tokens 40
 pnpm --silent lookup "<record-id>" --max-tokens 4000
 ```
 
-Check screens and templates on the [live Figma pages](#figma-library). Use the [Plugin API](public-packages/ui/tools/design-library.md#look-up-one-variable-or-frame) for current layer values and bindings.
+Check screens and templates on the [live Figma pages](#figma-library). Use the [Plugin API](public-packages/devtools/mystudio/design-library/design-library.md#look-up-one-variable-or-frame) for current layer values and bindings.
 
 ### 01 Design principles and sources of truth
 
@@ -1246,7 +1246,7 @@ For published changes start with [release comparison](.agents/skills/design-impl
 
 Use [design and code review](.agents/skills/design-implementation/workflows/compare-and-sync.md#match-the-same-experience) to separate shared token changes from component differences. Report where code is better and where behavior or structure diverges substantially. Both may apply. Its approved follow-up retained the searchable picker, one System and Page default reset, the readable Footer and the selected card's border and badge.
 
-Before resizing a component, [match its variant and parent width](public-packages/ui/tools/design-library.md#match-the-story-to-the-reference). The 20 December local replay resolved all 11 differences against the 12 December sample by correcting Storybook fixtures. The compact Button and Studio primary keep their distinct sizes. The mobile Cover fits its parent. Check [sidebar focus and phone layouts](docs/testing/manual-testing.md#ui-design-library-pilot) separately from frame dimensions.
+Before resizing a component, [match its variant and parent width](public-packages/devtools/mystudio/design-library/design-library.md#match-the-story-to-the-reference). The 20 December local replay resolved all 11 differences against the 12 December sample by correcting Storybook fixtures. The compact Button and Studio primary keep their distinct sizes. The mobile Cover fits its parent. Check [sidebar focus and phone layouts](docs/testing/manual-testing.md#ui-design-library-pilot) separately from frame dimensions.
 
 Start with the [current Figma index](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1840-903). Reuse an earlier review only when its master, dependencies and reviewed states still match.
 
@@ -1263,7 +1263,6 @@ Choose the plan that owns the master. Use the [same checklist](#execution-checkl
 | Plan | Scope |
 | --- | --- |
 | [Design Library](.agents/plans/2026-12-12-ui-design-library.md) | Shared foundations, controls, effects, assets and reusable components |
-| [UI alignment and lock](.agents/plans/2026-12-20-ui-alignment-and-lock.md) | Component reviews, theme checks, Code Connect and approval before locking families |
 | [Sections](.agents/plans/2026-12-12-ui-sections.md) | Structure, compositions, templates and Section Builder handoff |
 | [Editors & Customizers](.agents/plans/2026-12-12-ui-editors.md) | Appearance, layout choices, outline, canvas, inspectors and builder integration |
 | [Socials](.agents/plans/2026-12-12-ui-socials.md) | Activity, comments, reactions, notifications and messages |
@@ -1291,7 +1290,7 @@ Choose the plan that owns the master. Use the [same checklist](#execution-checkl
 
 ### Capture the baseline
 
-Use the [extraction workflow](public-packages/ui/tools/design-library.md#run-a-category-check). For example, `node public-packages/ui/tools/figma-design-library.mjs --effects "Overlays"` emits a script to run with `use_figma`. Use `--page` for another page and narrow large reads by family, variant and layer range. Check for truncation. Inspect standalone layers and overrides outside the extractor's master inventory separately.
+Use the [extraction workflow](public-packages/devtools/mystudio/design-library/design-library.md#run-a-category-check). For example, `node public-packages/devtools/mystudio/design-library/figma-design-library.mjs --effects "Overlays"` emits a script to run with `use_figma`. Use `--page` for another page and narrow large reads by family, variant and layer range. Check for truncation. Inspect standalone layers and overrides outside the extractor's master inventory separately.
 
 Capture before screenshots and exact layer values for each affected set or standalone component. Record the state, content, width, mode IDs, variable aliases, style IDs, instance scale, overrides, visible and hidden children, layer order, Auto Layout, fill/hug/fixed sizing, constraints and clipping. Compare the same fixture in Storybook when applicable. Mark unavailable evidence **Not verified**.
 
@@ -1311,7 +1310,7 @@ Inspect existing modes on a frame in [Foundations](https://www.figma.com/design/
 | Radius | Base, Square, Small, Rounded or Pill | `data-radius` |
 | Spacing | Comfortable, Compact or Spacious | `data-spacing` |
 
-Use a [scoped Figma lookup](public-packages/ui/tools/design-library.md#look-up-one-variable-or-frame) for each relevant layer's collection, variable ID, alias chain, mode and WEB binding. Compare the resolved value with the [theme sources](public-packages/ui/src/styles/tokens/index.css) and actual computed style. Verify the default, an inherited value, a local override and its removal.
+Use a [scoped Figma lookup](public-packages/devtools/mystudio/design-library/design-library.md#look-up-one-variable-or-frame) for each relevant layer's collection, variable ID, alias chain, mode and WEB binding. Compare the resolved value with the [theme sources](public-packages/ui/src/styles/tokens/index.css) and actual computed style. Verify the default, an inherited value, a local override and its removal.
 
 | Area | Figma checks | Theme and browser checks |
 | --- | --- | --- |
@@ -1353,7 +1352,7 @@ Match the whole stack to an existing shadow, directional panel or background blu
 
 Prefer native reactions on the canonical component. Label any linked simulation and explain the limitation. Record saved configuration, actual prototype playback and runtime behavior separately.
 
-Follow prototype triggers to their destination variants. Inspect Smart Animate, native tracks and keyframes using the [handoff workflow](public-packages/ui/tools/design-library.md#handoff-and-comparison). Record which properties change, trigger, delay, duration, easing or spring, stagger, playback limits and loop. Check hover, focus-visible, press, selected, disabled, loading, enter, exit, disclosure, drag and scroll where supported. Preserve intentional motion and report missing states separately.
+Follow prototype triggers to their destination variants. Inspect Smart Animate, native tracks and keyframes using the [handoff workflow](public-packages/devtools/mystudio/design-library/design-library.md#handoff-and-comparison). Record which properties change, trigger, delay, duration, easing or spring, stagger, playback limits and loop. Check hover, focus-visible, press, selected, disabled, loading, enter, exit, disclosure, drag and scroll where supported. Preserve intentional motion and report missing states separately.
 
 Trace `data-hover`, `data-pointer`, `data-motion`, `data-reveal`, `data-parallax`, `data-text-effect`, `data-transition-effect` and `data-marquee` to active handlers or CSS. Inspect computed transforms, opacity and layout during playback with `getAnimations()`. Verify reduced motion, disabled transitions, disabled animations and `data-effect-allow-motion="0"` independently, including nested overrides. Content must remain visible and usable. Check keyboard alternatives, touch without hover, dismissal, focus return and pause or stop controls for continuous movement.
 
@@ -1378,13 +1377,13 @@ pnpm exec vitest run --project @mystudio/ui public-packages/ui/src/<folder>
 pnpm exec biome check public-packages/ui/src/<folder>
 pnpm test:storybook public-packages/ui/src/<folder>
 pnpm check:ui-effects
-pnpm verify:affected
+pnpm verify
 pnpm --filter storybook-app build-storybook:ui
 ```
 
-`pnpm check:ui-effects` compares components against a [fixed baseline](public-packages/devtools/mystudio/configs/ui-effects/component-baseline.json). Investigate flags against the owning surface before changing styles.
+`pnpm check:ui-effects` compares components against a [fixed baseline](.config/ui-effects-component-baseline.json). Investigate flags against the owning surface before changing styles.
 
-For the Storybook CLI, run `npx storybook tools test run <story-files>` from `apps/storybook-app`. Include focused states and `AllVariants`. Investigate [effect snapshot flags](public-packages/ui/tools/design-library.md#refresh-the-effects-audit-for-this-page) against the actual owner. For mapping changes follow [Code Connect QA](public-packages/ui/docs/storybook.md#code-connect-migration). Record local parsing, variant mappings, remote associations, Storybook links and Dev Mode separately. Never infer publication from a local check.
+For the Storybook CLI, run `npx storybook tools test run <story-files>` from `apps/storybook-app`. Include focused states and `AllVariants`. Investigate [effect snapshot flags](public-packages/devtools/mystudio/design-library/design-library.md#refresh-the-effects-audit-for-this-page) against the actual owner. For mapping changes follow [Code Connect QA](public-packages/ui/docs/storybook.md#code-connect-migration). Record local parsing, variant mappings, remote associations, Storybook links and Dev Mode separately. Never infer publication from a local check.
 
 ### Batch report
 
@@ -1508,7 +1507,7 @@ These results describe the December 12–13 comparison at `0f67e05d` with local 
 | Theme, mode and brand | Figma matched 200 values across 40 combinations for background, card, primary, primary foreground and ring. The five foundation groups had semantic bindings, with 140 text styles and 13 effect styles in the file. |
 | Palette samples | Chromium matched 567 samples across Copper, Platform, Violet, Emerald, Sand, Slate, Graphite, White and Aurora in light and dark. RGB allowed one 8-bit step with alpha measured separately. |
 | Shadow strength | Six styles retained their IDs. All 960 color and opacity comparisons passed across four strengths. The Editors review matched 32 strength and mode cases. Four directional panel styles lacked direct color bindings. |
-| Scoped appearance | The [browser pilot](public-packages/ui/tools/design-library.md#replay-the-pilot-in-chromium) matched 96 shadow cases after the scope fix for 36 stale direct reads of `1184:1049`. It also matched 120 radius and 324 text-size cases at a 16px root. Nine other pilot comparisons differed. The shared library remained unpublished at handoff. |
+| Scoped appearance | The [browser pilot](public-packages/devtools/mystudio/design-library/design-library.md#replay-the-pilot-in-chromium) matched 96 shadow cases after the scope fix for 36 stale direct reads of `1184:1049`. It also matched 120 radius and 324 text-size cases at a 16px root. Nine other pilot comparisons differed. The shared library remained unpublished at handoff. |
 | Effects | The Appearance review covered 46 variables across 172 mode values. All 144 numeric Chromium comparisons passed at None, Subtle, Balanced and Expressive. |
 | Migration | Across 23 brands, two modes and three densities, the original foundation and app comparisons matched 24 semantic roles and rendered text, fills, padding, radii, shadows and dark display. These 138 combinations per entry covered explicit brand hosts only. |
 
@@ -1544,7 +1543,7 @@ The December 12 refresh covers the variable inventory and raw intensity values. 
 
 ### Open gaps
 
-The following differences were open at the December review. Check the [live bindings](public-packages/ui/tools/design-library.md#look-up-one-variable-or-frame) before treating them as current.
+The following differences were open at the December review. Check the [live bindings](public-packages/devtools/mystudio/design-library/design-library.md#look-up-one-variable-or-frame) before treating them as current.
 
 - The Palette Pilot lacked Aqua, Blue, Burgundy, Gray, Green, Indigo, Magenta, Moss, Orange, Pink, Red and Yellow modes. The December 10 Chromium samples passed the tested text and focus combinations in both modes. Figma approval remains separate.
 - Raw `--destructive` measured about 3:1 as text or under white. A Violet dark brand Tag measured 2.77:1. Use [validation text and action roles](#reference-palette) and check contrast against the rendered surface.
@@ -1554,10 +1553,10 @@ The following differences were open at the December review. Check the [live bind
 
 ### Recheck the foundations
 
-Run `pnpm --filter @mystudio/ui exec vitest run src/styles src/theme` for styles, palette and scope checks. When persisted options change, [synchronize the packaged model](docs/reference/shared-packages.md#synchronize-persisted-choices). Build with `pnpm --filter mystudio build:e2e` and repeat the [appearance and portfolio checks](docs/testing/manual-testing.md#contents) for a named theme and a published page without a brand override.
+Run `pnpm --filter @mystudio/ui exec vitest run src/styles src/theme` for styles, palette and scope checks. When persisted options change, [synchronize the packaged model](docs/reference/shared-packages.md#synchronize-persisted-choices). Build with `pnpm --filter devstudio build:e2e` and repeat the [appearance and portfolio checks](docs/testing/manual-testing.md#contents) for a named theme and a published page without a brand override.
 
 The recorded workspace checks used Node 26.13.1 and pnpm 12.30.1. Frozen installation, exports, architecture, catalogs, 21 focused UI cases, typecheck, fixture and Storybook builds passed. The themes playground ran at 1440px and 390px. The design schema linter 0.4.0 reported zero errors and 18 warnings on the original review, then 19 warnings after the transparent ghost-button check. The earlier formatting run flagged two unrelated files on the baseline. These measurements apply only to that snapshot.
 
 ### Earlier design evidence
 
-The December 5 [source evidence](public-packages/ui/docs/figma/history/2026-12-05-source-evidence.md), [page comparison](public-packages/ui/docs/figma/history/2026-12-05-page-version-review.md) and [package validation](public-packages/ui/docs/figma/history/prior-package-validation.md) describe earlier snapshots. Check the current family register and source before reusing a result.
+Check the current family register and source before reusing a result.

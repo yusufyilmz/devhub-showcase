@@ -1,10 +1,10 @@
 import { Command } from "commander";
 
-import { generateDesign } from "../design/generate.ts";
+import { generateDesign } from "../generators/design/generate.ts";
 import { formatError } from "../shared/helpers.ts";
-import { repoRoot } from "../shared/repository.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 
-await new Command("check-design")
+await new Command("devtools check design")
   .description("Check the DESIGN.md value blocks without writing files")
   .option("--root <directory>", "Project root", repoRoot)
   .action(async ({ root }) => {

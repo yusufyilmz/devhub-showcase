@@ -1,9 +1,9 @@
 import { Command } from "commander";
 
-import { runTool } from "../shared/run.ts";
+import { runTool } from "../shared/cli/run.ts";
 import { settings } from "../shared/settings.ts";
 
-const program = new Command("check-i18n")
+const program = new Command("devtools check i18n")
   .description("Run translation checks with Vitest")
   .option("--project <workspace>", "Vitest project name")
   .argument("[files...]", "Translation test files")

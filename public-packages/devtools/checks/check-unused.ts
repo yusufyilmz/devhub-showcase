@@ -1,15 +1,15 @@
 import { Command } from "commander";
 
-import { unused } from "../health/dependencies.ts";
-import { resultsDirOption } from "../health/options.ts";
-import { runHealthCheck } from "../health/result.ts";
-import { runSourceCheck } from "../health/source.ts";
-import { checkDocs } from "../links/unused-docs.ts";
+import { runTool } from "../shared/cli/run.ts";
 import { knipArgs } from "../shared/knip.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { runTool } from "../shared/run.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
+import { unused } from "./health/dependencies.ts";
+import { resultsDirOption } from "./health/options.ts";
+import { runHealthCheck } from "./health/result.ts";
+import { runSourceCheck } from "./health/source.ts";
+import { checkDocs } from "./links/unused-docs.ts";
 
-const program = new Command("check-unused")
+const program = new Command("devtools check unused")
   .description(
     "Check unused code, dependencies, files, docs and CSS. Combine flags to narrow the scan.",
   )

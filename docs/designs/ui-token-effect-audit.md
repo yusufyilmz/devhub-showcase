@@ -2,7 +2,7 @@
 
 Use this plan for one component, family, composition or category at a time. Start with **reuse**, then check the owning surface, its nested parts and a real use of the component. Forms was the first category reviewed on December 12, 2026.
 
-`pnpm check:ui-effects` compares current components against the [saved component effects](../../public-packages/devtools/mystudio/configs/ui-effects/component-baseline.json) from the previous library. Keep this baseline fixed when updating current styles.
+`pnpm check:ui-effects` compares current components against the [saved component effects](../../.config/ui-effects-component-baseline.json) from the previous library. Keep this baseline fixed when updating current styles.
 
 ## Active UI plans
 
@@ -53,7 +53,7 @@ For icons, verify the glyph, size, stroke, colour, contrast and accessible name 
 
 ### Capture the baseline
 
-Use the [extraction workflow](../../public-packages/ui/tools/design-library.md#run-a-category-check). For example, `node packages/ui/tools/figma-design-library.mjs --effects "Overlays"` emits a script to run with `use_figma`. Use `--page` for another page and narrow large reads by family, variant and layer range. Check for truncation. Inspect standalone layers and overrides outside the extractor's master inventory separately.
+Use the [extraction workflow](../../public-packages/devtools/mystudio/design-library/design-library.md#run-a-category-check). For example, `node public-packages/devtools/mystudio/design-library/figma-design-library.mjs --effects "Overlays"` emits a script to run with `use_figma`. Use `--page` for another page and narrow large reads by family, variant and layer range. Check for truncation. Inspect standalone layers and overrides outside the extractor's master inventory separately.
 
 Capture before screenshots and exact layer values for each affected set or standalone component. Record the state, content, width, mode IDs, variable aliases, style IDs, instance scale, overrides, visible and hidden children, layer order, Auto Layout, fill/hug/fixed sizing, constraints and clipping. Compare the same fixture in Storybook when applicable. Mark unavailable evidence **Not verified**.
 
@@ -90,7 +90,7 @@ Use the [shared class merger](../../public-packages/ui/src/styles/cn.ts) for nam
 
 ## 3. Compare Figma bindings with the active theme
 
-Use a [scoped Figma lookup](../../public-packages/ui/tools/design-library.md#look-up-one-variable-or-frame) for each relevant layer's collection, variable ID, alias chain, mode and WEB binding. Compare the resolved value with the [theme sources](../../public-packages/ui/src/styles/tokens/index.css) and actual computed style. Verify the default, an inherited value, a local override and its removal.
+Use a [scoped Figma lookup](../../public-packages/devtools/mystudio/design-library/design-library.md#look-up-one-variable-or-frame) for each relevant layer's collection, variable ID, alias chain, mode and WEB binding. Compare the resolved value with the [theme sources](../../public-packages/ui/src/styles/tokens/index.css) and actual computed style. Verify the default, an inherited value, a local override and its removal.
 
 | Area | Figma checks | Theme and browser checks |
 | --- | --- | --- |
@@ -195,7 +195,7 @@ Solid buttons follow the existing Button styles. Preserve the floating Header's 
 
 ## 7. Verify interaction and motion
 
-Follow prototype triggers to their destination variants. Inspect Smart Animate, native tracks and keyframes using the [handoff workflow](../../public-packages/ui/tools/design-library.md#handoff-and-comparison). Record which properties change, trigger, delay, duration, easing or spring, stagger, playback limits and loop. Check hover, focus-visible, press, selected, disabled, loading, enter, exit, disclosure, drag and scroll where supported. Preserve intentional motion and report missing states separately.
+Follow prototype triggers to their destination variants. Inspect Smart Animate, native tracks and keyframes using the [handoff workflow](../../public-packages/devtools/mystudio/design-library/design-library.md#handoff-and-comparison). Record which properties change, trigger, delay, duration, easing or spring, stagger, playback limits and loop. Check hover, focus-visible, press, selected, disabled, loading, enter, exit, disclosure, drag and scroll where supported. Preserve intentional motion and report missing states separately.
 
 Trace `data-hover`, `data-pointer`, `data-motion`, `data-reveal`, `data-parallax`, `data-text-effect`, `data-transition-effect` and `data-marquee` to active handlers or CSS. Inspect computed transforms, opacity and layout during playback with `getAnimations()`. Verify reduced motion, disabled transitions, disabled animations and `data-effect-allow-motion="0"` independently, including nested overrides. Content must remain visible and usable. Check keyboard alternatives, touch without hover, dismissal, focus return and pause or stop controls for continuous movement.
 
@@ -220,11 +220,11 @@ pnpm exec vitest run --project @shared/ui packages/ui/src/<folder>
 pnpm exec biome check packages/ui/src/<folder>
 pnpm test:storybook packages/ui/src/<folder>
 pnpm check:ui-effects
-pnpm verify:affected
+pnpm verify
 pnpm --filter storybook-app build-storybook:ui
 ```
 
-For the Storybook CLI, run `npx storybook tools test run <story-files>` from `apps/storybook-app`. Include focused states and `AllVariants`. Investigate [effect snapshot flags](../../public-packages/ui/tools/design-library.md#refresh-the-effects-audit-for-this-page) against the actual owner. For mapping changes follow [Code Connect QA](../../public-packages/ui/docs/storybook.md#code-connect-migration). Record local parsing, variant mappings, remote associations, Storybook links and Dev Mode separately. Never infer publication from a local check.
+For the Storybook CLI, run `npx storybook tools test run <story-files>` from `apps/storybook-app`. Include focused states and `AllVariants`. Investigate [effect snapshot flags](../../public-packages/devtools/mystudio/design-library/design-library.md#refresh-the-effects-audit-for-this-page) against the actual owner. For mapping changes follow [Code Connect QA](../../public-packages/ui/docs/storybook.md#code-connect-migration). Record local parsing, variant mappings, remote associations, Storybook links and Dev Mode separately. Never infer publication from a local check.
 
 ## 9. Batch report
 

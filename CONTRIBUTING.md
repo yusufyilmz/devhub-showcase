@@ -28,17 +28,17 @@ For a change that affects npm users, run `pnpm changeset` at the root. Select th
 
 Run `pnpm pr:prepare` before committing. Biome formats and organizes imports in files changed since the merge base with `origin/main`, including pending edits and non-ignored new files. If the base is unavailable, it covers local changes against `HEAD`. It then regenerates and checks workspace catalogs and the agent guide, leaving the results unstaged for review.
 
-- `pnpm pr:commit-push` runs `pnpm precommit` on staged files, then affected verification, before it commits and pushes. If a catalog or the agent guide is out of date, run `pnpm pr:prepare`, review the diff and stage the intended files before retrying.
-- `pnpm pr:stage-commit-push` prepares the working tree before staging everything and running affected verification.
-- `pnpm pr:new` prepares the feature branch and runs `pnpm verify:full` before pushing. If any uncommitted files remain, it stops so you can review and commit them. On success it pushes the branch and creates a draft PR.
+- `pnpm pr:commit-push` runs `pnpm precommit` on staged files, then `pnpm verify`, before it commits and pushes. If a catalog or the agent guide is out of date, run `pnpm pr:prepare`, review the diff and stage the intended files before retrying.
+- `pnpm pr:stage-commit-push` prepares the working tree before staging everything and running `pnpm verify`.
+- `pnpm pr:new` prepares the feature branch and runs `pnpm verify` before pushing. If any uncommitted files remain, it stops so you can review and commit them. On success it pushes the branch and creates a draft PR.
 
 ## Verify before opening a PR
 
 Husky runs `pnpm precommit` before each commit and `pnpm prepush` before each branch push. Both are lists of root `package.json` scripts, run in order until one fails. To change what a hook runs, edit its list:
 
 ```json
-"precommit": "devtools precommit lint:staged check:precommit",
-"prepush": "devtools prepush lint lint:docs check:links"
+"precommit": "devtools pr precommit lint:staged check:precommit",
+"prepush": "devtools pr prepush lint lint:docs check:links"
 ```
 
 `pnpm lint:staged` runs Biome before Markdownlint because both can edit `.md` files. Then `pnpm check:precommit` runs the remaining checks in parallel on the staged result. Use `pnpm check` to run all six checks without applying fixes.
@@ -49,10 +49,10 @@ The hook compares against the remote commit supplied by Git, or the merge base w
 
 Use `pnpm prepush` to compare against `origin/main`, `pnpm prepush --base HEAD~1` for a custom base, or `pnpm prepush --dry-run` to preview the scripts.
 
-During development, use `pnpm check` for staged changes and `pnpm verify` for repository checks and affected typechecks and tests. Before opening a PR, run the full suite including production and Storybook builds. Run the separate browser tests for relevant changes.
+During development, use `pnpm check` for staged changes and `pnpm verify` for repository checks and affected typechecks and tests. Run it before opening a PR; CI runs all typechecks, tests and both builds once the PR is ready. Run the separate browser tests for relevant changes.
 
 ```sh
-pnpm verify:full
+pnpm verify
 pnpm exec playwright install chromium
 pnpm test:e2e
 ```

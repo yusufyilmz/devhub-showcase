@@ -1,0 +1,39 @@
+# Links in these fields are relative to this app folder. Code spans use repository paths.
+session: |-
+  1. Read the [Studio app workflow](../../.agents/skills/repo-development/workflows/studio.md) before editing. It holds the route, access, naming and test rules.
+  2. Read the repository [AGENTS.md](../../AGENTS.md) for shared checks, the owner map and the [skill map](../../AGENTS.md#skill-map).
+
+process: |-
+  Use the repository [skill map](../../AGENTS.md#skill-map) to choose a skill for the task. Follow its linked skills in order.
+
+conventions: |-
+  ### Placement
+
+  - Keep Next.js entry points and route-bound Server Actions in `apps/devstudio/src/app`. Pass fetched data, navigation and actions into screens. Group screens, server bindings and tests by domain under `src/features/<domain>`. Use `src/components` for page shells and menus, `src/i18n` for locale helpers, `src/styles` for global CSS and fonts, and `src/lib` across app features. Cache server-confirmed display fields with `useUserStorageSync` from Studio’s `src/features/account/user-store.ts`.
+  - Keep app-specific plans, storage and actions in Studio’s `src/features/billing`. `@internal/lib` owns Studio quota policies. Use `@internal/lib/services/calendar` with Studio calendar service bindings.
+  - Keep homepage sections, preview data and styles in `apps/devstudio/src/features/platform/home`.
+  - Check `isPlaceholderUsername()` before linking public profiles with a default `cv-<uuid>` username. Match homepage and README claims to the [feature inventory](../../docs/features.md), including setup requirements. Keep both `packages/config/src/i18n/messages/{en,tr}/home.ts` FAQs aligned with visible feature cards.
+  - Compare light, dark and one alternate theme with the [live site](https://mydevstudio.vercel.app/) when changing Studio visuals.
+
+  ### MyStudio Page Domains
+
+  Read [product direction](../../.agents/skills/repo-product-direction/SKILL.md) for Studio and PageForge tickets or user-facing pages. Use Notion tickets and V12 screens for scope, content and flow. Keep existing URLs. Use the same names in Figma, React, architecture and docs. Some names below are planned and have no component yet, so search before importing one.
+
+  | Category | Directory | Page, layout and navigation | Purpose |
+  | --- | --- | --- | --- |
+  | Platform Pages | `platform` | `PlatformPage`, `PlatformLayout`, `PlatformNavigation` | Product pages, pricing, examples, templates, docs, legal and authentication. Some require sign-in. |
+  | Studio Pages | `studio` | `StudioPage`, `StudioLayout`, `StudioNavigation` | Signed-in site management, builders, Calendar, Assistant and account settings, including `/[username]/edit`. |
+  | Site Pages | `site` | `SitePage`, `SiteLayout`, `SiteNavigation` | User-created portfolios, shops, blogs and CVs. Sites may be public, private, password-protected or unpublished. |
+
+  Keep App and Workspace within Studio. Use one root `PageShell` for providers and compose each domain's header, navigation and footer in its layout. Studio screens render `StudioPage` from `@mystudio/ui/studio` instead of their own `<main>`; pass `background` there or to `PlatformLayout` for a page background. Keep shared components independent of these domains. Never call `notFound()` in `apps/devstudio/src/app/layout.tsx`. Return `null` from the layout lookup and let the route page call it. Next 16 tags this error as `NEXT_HTTP_ERROR_FALLBACK;404`.
+
+  ### Environment and Database
+
+  Studio binds `@internal/config/env` in `apps/devstudio/src/env/index.ts`. Update the owning schema and environment example together. Studio uses `packages/config/src/env/index.ts`. See [environment configuration](../../docs/conventions.md#environment-configuration).
+
+  Studio owns the Supabase configuration and migrations for all apps. Add migrations under `apps/devstudio/supabase/migrations` and run the [app-specific local helpers](../../README.md#local-database-commands) from the root.
+
+testing: |-
+  ### Browser Tests
+
+  For browser tests run `pnpm exec playwright install chromium`, `pnpm --filter devstudio build:e2e` and `pnpm test:e2e`. CI skips the Studio browser suite while `browser-studio` in [ci.yml](../../.github/workflows/ci.yml) has `if: false`, so run affected journeys locally.

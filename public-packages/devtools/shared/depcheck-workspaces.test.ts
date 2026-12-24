@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { formatDepcheckOutput, healthStatus } from "./depcheck-workspaces.ts";
-import { repoRoot, workspacePackageDirs } from "./repository.ts";
+import { repoRoot, workspacePackageDirs } from "./repository/repository.ts";
 
 describe("depcheck workspaces", () => {
   it("finds each app, package, and tool that has its own package.json", () => {
@@ -37,7 +37,7 @@ describe("depcheck workspaces", () => {
   it("gives every workspace the script that Turbo runs", () => {
     for (const directory of workspacePackageDirs(repoRoot)) {
       const { scripts } = JSON.parse(readFileSync(join(directory, "package.json"), "utf8"));
-      expect(scripts?.depcheck, directory).toBe('devtools check-depcheck --workspace "$PWD"');
+      expect(scripts?.depcheck, directory).toBe('devtools check depcheck --workspace "$PWD"');
     }
   });
 

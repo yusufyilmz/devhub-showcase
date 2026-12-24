@@ -18,7 +18,7 @@ import { SectionHeading } from "@mystudio/ui/section-heading";
   >
     {/* Content */}
   </Section>
-</PlatformLayout>
+</PlatformLayout>;
 ```
 
 - Do not add `PageMain` or `<main>`. The layout already has one.

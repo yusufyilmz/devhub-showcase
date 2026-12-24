@@ -17,7 +17,7 @@ paths = [
 description = "Figma file key in UI effects snapshot"
 targetRules = ["generic-api-key"]
 paths = [
-  '''^public-packages/devtools/mystudio/configs/ui-effects/figma-snapshot\.json$''',
+  '''^\.config/ui-effects-figma-snapshot\.json$''',
 ]
 
 # The linkedin-client-id rule reads any 14-character word after "linkedIn...:" as an ID.

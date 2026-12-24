@@ -7,7 +7,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 describe("skill validation commands", () => {
-  for (const [entry, ...args] of [["./check-skills.ts"], ["../skills/cli.ts", "validate"]]) {
+  for (const [entry, ...args] of [["./check-skills.ts"], ["../agents/skills/cli.ts", "validate"]]) {
     it(`previews, fixes and rejects broken references via ${entry}`, (t) => {
       const cwd = fs.mkdtempSync(join(tmpdir(), "skills test "));
       t.after(() => fs.rmSync(cwd, { force: true, recursive: true }));

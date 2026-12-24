@@ -27,7 +27,7 @@ import {
 import { type PageForgePageDraft, pageForgePageDraftSchema } from "@internal/types/page";
 import type { Json, SupabaseDbClient } from "@internal/types/supabase";
 
-import { PageForgePersistenceError } from "../../services/pageforge/errors";
+import { PageForgePersistenceError } from "./errors";
 
 type StartingDesign = {
   design: PageForgePageDraft;

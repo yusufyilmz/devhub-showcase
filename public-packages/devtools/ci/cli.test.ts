@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { project } from "../skills/fixture.ts";
+import { project } from "../agents/skills/fixture.ts";
 
 const report = JSON.stringify({
   stats: { expected: 2, flaky: 0, skipped: 0, unexpected: 0 },
@@ -16,7 +16,7 @@ describe("CI reports", () => {
     onTestFinished(client.cleanup);
     client.write("browser results.json", report);
     const result = client.run(
-      "../cli.ts",
+      "../../cli/index.ts",
       "ci",
       "playwright-summary",
       "Browser tests",
@@ -38,12 +38,12 @@ describe("CI reports", () => {
     onTestFinished(client.cleanup);
     const rules = ["--app", "web", "--app-path", "apps/web/", "--shared-path", "libs/"];
     const run = (...paths: string[]) =>
-      client.run("../cli.ts", "ci", "changes", "--paths", ...rules, ...paths);
+      client.run("../../cli/index.ts", "ci", "changes", "--paths", ...rules, ...paths);
     expect(run("apps/web/page.tsx").stdout.trim()).toBe('{"web":true}');
     expect(run("libs/a.ts").stdout.trim()).toBe('{"web":true}');
     expect(run("pnpm-lock.yaml").stdout.trim()).toBe('{"web":true}');
     expect(run("apps/api/a.ts", "docs/a.md").stdout.trim()).toBe('{"web":false}');
-    expect(client.run("../cli.ts", "ci", "changes", "--paths", "a.ts").status).not.toBe(0);
+    expect(client.run("../../cli/index.ts", "ci", "changes", "--paths", "a.ts").status).not.toBe(0);
   });
 
   it("writes an HTML report with local baselines and a default output path", ({
@@ -53,7 +53,13 @@ describe("CI reports", () => {
     onTestFinished(client.cleanup);
     client.write("results.json", report);
     client.write("screenshots/mobile/home.png", "sample");
-    const result = client.run("../cli.ts", "ci", "visual-report", "results.json", "screenshots");
+    const result = client.run(
+      "../../cli/index.ts",
+      "ci",
+      "visual-report",
+      "results.json",
+      "screenshots",
+    );
     expect(result.status, result.stderr).toBe(0);
     const html = readFileSync(join(client.root, "visual-report.html"), "utf8");
     expect(html).toContain("No differences");
@@ -64,7 +70,8 @@ describe("CI reports", () => {
   it("distinguishes an absent report from a malformed one", ({ onTestFinished }) => {
     const client = project();
     onTestFinished(client.cleanup);
-    const summary = () => client.run("../cli.ts", "ci", "playwright-summary", "E2E", "run.json");
+    const summary = () =>
+      client.run("../../cli/index.ts", "ci", "playwright-summary", "E2E", "run.json");
     expect(summary().stdout).toContain("No report was produced");
     client.write("run.json", "private fixture data");
     const result = summary();

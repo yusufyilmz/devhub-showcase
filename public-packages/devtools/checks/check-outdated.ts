@@ -1,8 +1,8 @@
 import { Command } from "commander";
 
-import { run, scriptManager } from "../shared/run.ts";
+import { run, scriptManager } from "../shared/cli/run.ts";
 
-new Command("check-outdated")
+new Command("devtools check outdated")
   .description("List outdated production dependencies")
   .allowUnknownOption()
   .argument("[args...]", "Extra arguments for the underlying command")

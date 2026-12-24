@@ -41,8 +41,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
+    "build": "tsdown",
+    "depcheck": "devtools check depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "lint": "biome lint .",
     "prepack": "node -e \"require('node:fs').rmSync('dist',{force:true,recursive:true})\" && pnpm run build",
@@ -68,6 +68,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "stripe": "catalog:",
+    "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "web-push": "catalog:",

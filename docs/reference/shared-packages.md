@@ -84,8 +84,8 @@ MyStudio uses the Tailwind PostCSS integration. Storybook uses [the Vite integra
 
 ### Synchronize persisted choices
 
-After changing a source in [the UI model list in `uiModels.files`](../../repo-cli.json), run `pnpm exec devtools sync-ui-models`. Add `--dry-run` to preview changes or `--check` to fail on stale copies without writing. A CLI test checks the packaged copies against their sources.
+After changing a source in [the UI model list in `uiModels.files`](../../repo-cli.json), run `pnpm exec devtools figma sync-ui-models`. Add `--dry-run` to preview changes or `--check` to fail on stale copies without writing. A CLI test checks the packaged copies against their sources.
 
 ### Validate the integration
 
-Run `pnpm verify:affected` and the affected builds. [Shared component checks](../../apps/devstudio/tests/ui-component-styles.test.ts) and [app view checks](../../apps/devstudio/tests/component-styles.test.ts) detect missing stylesheets. Browser checks cover Chromium with desktop and mobile viewports. Record other browser results separately.
+Run `pnpm verify` and the affected builds. [Shared component checks](../../apps/devstudio/tests/ui-component-styles.test.ts) and [app view checks](../../apps/devstudio/tests/component-styles.test.ts) detect missing stylesheets. Browser checks cover Chromium with desktop and mobile viewports. Record other browser results separately.

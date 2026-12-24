@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { project } from "../skills/fixture.ts";
+import { project } from "../agents/skills/fixture.ts";
 import { summarize } from "./playwright-summary.ts";
 
 const stats = { expected: 3, flaky: 0, skipped: 1, unexpected: 0 };

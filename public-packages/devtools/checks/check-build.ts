@@ -1,8 +1,8 @@
 import { Command } from "commander";
 
-import { runScript } from "../shared/run.ts";
+import { runScript } from "../shared/cli/run.ts";
 
-new Command("check-build")
+new Command("devtools check build")
   .description("Build all workspaces, optionally including Storybook")
   .option("--storybook", "Include the Storybook build")
   .action(({ storybook }) => {

@@ -9,7 +9,7 @@
 
 ## Merge or move
 
-1. Check duplicates with `node public-packages/ui/tools/audit-duplicate-components.cjs`, which prints a read-only Figma script. Empty output is not proof of no duplicates.
+1. Check duplicates with `node public-packages/devtools/mystudio/design-library/audit-duplicate-components.cjs`, which prints a read-only Figma script. Empty output is not proof of no duplicates.
 2. List consumers and snapshot them.
 3. Map each old property, default, variant, override and reaction to its new place.
 4. Move original nodes so IDs and keys survive. Test one customized consumer before the rest.

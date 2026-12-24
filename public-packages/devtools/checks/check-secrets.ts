@@ -1,9 +1,9 @@
 import { Command } from "commander";
 
-import { run } from "../shared/run.ts";
+import { run } from "../shared/cli/run.ts";
 import { scanWorktree } from "../shared/secret-scan.ts";
 
-new Command("check-secrets")
+new Command("devtools check secrets")
   .description("Scan the staged diff with Gitleaks and redact matches")
   .option(
     "--worktree [directory]",

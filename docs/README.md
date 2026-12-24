@@ -16,6 +16,7 @@ Open the matching source when editing it. For Figma inventory data, use the [rec
 - [Feature availability](features.md#availability) for product claims, [Studio guides](dev-studio/README.md) for implementation details.
 - [Focused tests](testing.md#focused-runs), [CI jobs](testing.md#parallel-ci-jobs), [deployments](deployments.md), [logging and monitoring](observability.md).
 - [Evidence records](evidence/README.md) for dated rollout and handoff notes.
+- [Reference records](reference/README.md) for ownership and access decisions, [design registers](designs/README.md) for UI plans.
 - [Design and Figma](../DESIGN.md#figma-library), [Trello integration](../packages/trello/README.md).
 
 ## App guides

@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 
 import { Command } from "commander";
 
-import { resultsDirOption } from "../health/options.ts";
-import { result, runHealthCheck } from "../health/result.ts";
 import { settings } from "../shared/settings.ts";
+import { resultsDirOption } from "./health/options.ts";
+import { result, runHealthCheck } from "./health/result.ts";
 
 export function environment(schema: string, example: string) {
   const keys = new Set(
@@ -42,7 +42,7 @@ export function checkEnvironment() {
 }
 
 if (import.meta.main) {
-  new Command("check-env")
+  new Command("devtools check env")
     .addOption(resultsDirOption())
     .description("Compare environment schema keys with examples and public bindings")
     .action(({ resultsDir }) => runHealthCheck("env", checkEnvironment, resultsDir))

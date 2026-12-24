@@ -6,8 +6,8 @@ import { describe, expect, it } from "vitest";
 
 import { parse } from "yaml";
 
-import { repoRoot } from "../../shared/repository.ts";
-import { project } from "../../skills/fixture.ts";
+import { project } from "../../agents/skills/fixture.ts";
+import { repoRoot } from "../../shared/repository/repository.ts";
 import { deploymentSelection } from "./changes.ts";
 
 function yaml(path: string) {
@@ -101,7 +101,7 @@ describe("GitHub workflows", () => {
       expect(job.steps[0].with.ref).toBeUndefined();
     }
     const last = publish.steps.at(-1);
-    expect(last.run).toBe("node public-packages/devtools/pack/release.mjs");
+    expect(last.run).toBe("node public-packages/devtools/mystudio/pack/release.mjs");
     expect(JSON.stringify(publish.steps.slice(0, -1))).not.toMatch(/secrets\.|NPM_TOKEN/);
     expect(last.env.NODE_AUTH_TOKEN).toContain("secrets.NPM_TOKEN");
     expect(last.env.NPM_RELEASE_MERGE).toContain("needs.packages.outputs.merge");
@@ -212,7 +212,7 @@ describe("GitHub workflows", () => {
     expect(jobs.checks["continue-on-error"]).toBe(true);
     for (const [id, run] of [
       ["health", 'pnpm check:health --pr --github-output "$GITHUB_OUTPUT"'],
-      ["audit", 'pnpm check:quality --pr --github-output "$GITHUB_OUTPUT"'],
+      ["audit", 'pnpm check:health --audit --pr --github-output "$GITHUB_OUTPUT"'],
     ] as const) {
       expect(jobs.checks.steps).toContainEqual(
         expect.objectContaining({ "continue-on-error": true, id, run }),
@@ -232,6 +232,18 @@ describe("GitHub workflows", () => {
     expect(secrets["continue-on-error"]).toBeFalsy();
     expect(secrets.steps).toContainEqual(
       expect.objectContaining({ uses: expect.stringMatching(/^gitleaks\//) }),
+    );
+  });
+
+  it("fails ready pull requests on new duplicate code", () => {
+    const { steps } = yaml(".github/workflows/ci.yml").jobs.quality;
+    // The base branch must be present to compare against.
+    expect(steps[0].with["fetch-depth"]).toBe(0);
+    expect(steps).toContainEqual(
+      expect.objectContaining({
+        if: expect.stringContaining("!github.event.pull_request.draft"),
+        run: "pnpm check:duplicates --baseline-from-ref origin/main --fail-on-new-clones",
+      }),
     );
   });
 

@@ -1,62 +1,14 @@
 import { execFileSync } from "node:child_process";
-import {
-  copyFileSync,
-  existsSync,
-  globSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { dirname, join, resolve } from "node:path";
-
-import { parse } from "@babel/parser";
+import { globSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const dist = join(root, "dist");
 const src = join(root, "src");
 
-// Keep the module tree and React directives. TypeScript's bundler resolution leaves
-// relative specifiers without extensions, which native ESM consumers cannot load.
-function withExtension(file, specifier) {
-  const target = resolve(dirname(file), specifier);
-  for (const suffix of [".js", "/index.js"]) {
-    const path = target + suffix;
-    if (existsSync(path) || existsSync(path.replace(/\.js$/, ".d.ts"))) {
-      return specifier + suffix;
-    }
-  }
-  throw new Error(`Missing relative module ${specifier} in ${file}`);
-}
-
-// Babel 8 uses `source` for static imports, re-exports, dynamic imports and
-// nested TypeScript import types such as `import("./model").Value`.
-function collectSpecifiers(node, refs) {
-  if (!node?.type) return;
-  if (node.source?.type === "StringLiteral") refs.push(node.source);
-  for (const child of Object.values(node)) {
-    if (Array.isArray(child)) {
-      for (const item of child) collectSpecifiers(item, refs);
-    } else if (child?.type) collectSpecifiers(child, refs);
-  }
-}
-
-function rewriteImports(file) {
-  const source = readFileSync(file, "utf8");
-  const { program } = parse(source, {
-    plugins: file.endsWith(".d.ts") ? [["typescript", { dts: true }]] : [],
-    sourceType: "module",
-  });
-  const refs = [];
-  collectSpecifiers(program, refs);
-  let result = source;
-  for (const ref of refs.sort((a, b) => b.start - a.start)) {
-    if (!ref.value.startsWith(".") || /\.(?:css|js|json)$/.test(ref.value)) continue;
-    const value = withExtension(file, ref.value);
-    result = result.slice(0, ref.start) + JSON.stringify(value) + result.slice(ref.end);
-  }
-  if (result !== source) writeFileSync(file, result);
-}
+// tsdown writes the JavaScript, declarations, and CSS and declaration assets from tsdown.config.ts.
+// Its log goes to stderr: `pnpm pack --json` runs this build, and stdout must stay JSON.
+execFileSync("tsdown", [], { cwd: root, stdio: ["inherit", 2, "inherit"] });
 
 const excluded = [
   "**/assets/**",
@@ -77,34 +29,33 @@ const excluded = [
   "**/testing.*",
 ];
 
-rmSync(dist, { force: true, recursive: true });
-
-execFileSync("tsc", ["-p", "tsconfig.build.json"], {
-  cwd: root,
-  stdio: "inherit",
-});
-
-for (const path of globSync(["**/*.css", "**/*.d.ts"], {
-  cwd: src,
-  exclude: excluded,
-})) {
-  mkdirSync(dirname(join(dist, path)), { recursive: true });
-  copyFileSync(join(src, path), join(dist, path));
-}
-
-// TypeScript exclusions do not prevent imported files from being emitted.
-const unexpectedFiles = globSync(excluded, {
-  cwd: dist,
-});
-
+// Entries are filtered by the config; this guards against dev-only modules imported by production code.
+const unexpectedFiles = globSync(excluded, { cwd: dist });
 if (unexpectedFiles.length > 0) {
   throw new Error(
     `Development-only files included in production build:\n${unexpectedFiles.join("\n")}`,
   );
 }
 
-for (const path of globSync(["**/*.js", "**/*.d.ts"], {
-  cwd: dist,
-})) {
-  rewriteImports(join(dist, path));
+// tsdown drops side-effect CSS imports and leaves a marker in their place, in source order.
+// Restore each import so consumers still load the stylesheets the source asked for.
+const markers = /\/\* empty css[^*]*\*\//g;
+for (const file of globSync(["**/*.ts", "**/*.tsx"], { cwd: src, exclude: excluded })) {
+  const cssImports = [
+    ...readFileSync(join(src, file), "utf8").matchAll(
+      /^import\s+["'](\.{1,2}\/[^"']+\.css)["'];?/gm,
+    ),
+  ].map((match) => match[1]);
+  if (cssImports.length === 0) continue;
+  const output = join(dist, file.replace(/\.tsx?$/, ".js"));
+  const content = readFileSync(output, "utf8");
+  const markerCount = content.match(markers)?.length ?? 0;
+  if (markerCount !== cssImports.length) {
+    throw new Error(`Expected ${cssImports.length} CSS markers in ${file}, found ${markerCount}`);
+  }
+  let index = 0;
+  writeFileSync(
+    output,
+    content.replace(markers, () => `import ${JSON.stringify(cssImports[index++])};`),
+  );
 }

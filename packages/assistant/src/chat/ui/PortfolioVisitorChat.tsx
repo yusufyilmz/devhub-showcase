@@ -2,9 +2,9 @@
 
 import type { ReactNode } from "react";
 
-import { streamPortfolioAnswer } from "../portfolio-stream";
 import type { ChatIdentity } from "../state";
 import { chatStorage } from "../state";
+import { streamPortfolioAnswer } from "../state/portfolio-stream";
 import { ChatScreen } from "./ChatScreen";
 import { useVisitorChat } from "./useVisitorChat";
 

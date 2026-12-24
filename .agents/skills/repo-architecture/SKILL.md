@@ -16,6 +16,6 @@ Find the owner of a behavior, or choose one for new code. Answer from source. Ed
    - Keep code beside its only caller until another workspace needs it.
    - A new public entry needs an export in the owner's `package.json`, not a deep alias or forwarding file.
    - Move code, tests, exports, dependencies and callers together.
-5. **Check** a change against the [enforced boundaries](../../../docs/architecture.md#enforced-workspace-boundaries) with `pnpm check:boundaries`, `pnpm check:architecture` and `pnpm check:exports`. If exports changed, also run `pnpm generate:catalogs` and `pnpm check:catalogs`.
+5. **Check** a change against the [enforced boundaries](../../../docs/architecture.md#enforced-workspace-boundaries) with `pnpm check:boundaries`, `pnpm check:imports`, `pnpm check:circular` and `pnpm check:exports`. If exports changed, also run `pnpm generate:catalogs` and `pnpm check:catalogs`.
 
 Answer with the owner's path and a one-sentence reason, the import to use, the affected callers and tests, and the checks to run. If two owners are defensible, recommend one and say what would change the choice. To implement it, continue with the [development decision map](../repo-development/SKILL.md#decision-map).

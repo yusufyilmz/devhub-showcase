@@ -2,10 +2,10 @@ import { spawnSync } from "node:child_process";
 
 import { Command } from "commander";
 
-import { resultsDirOption } from "../health/options.ts";
-import { result, runHealthCheck } from "../health/result.ts";
-import { toolCommand } from "../shared/run.ts";
+import { toolCommand } from "../shared/cli/run.ts";
 import { settings } from "../shared/settings.ts";
+import { resultsDirOption } from "./health/options.ts";
+import { result, runHealthCheck } from "./health/result.ts";
 
 export function accessibility() {
   const run = spawnSync(
@@ -33,7 +33,7 @@ export function accessibility() {
 }
 
 if (import.meta.main) {
-  new Command("check-accessibility")
+  new Command("devtools check accessibility")
     .addOption(resultsDirOption())
     .description("Check source files using Biome accessibility rules")
     .action(({ resultsDir }) => runHealthCheck("accessibility", accessibility, resultsDir))

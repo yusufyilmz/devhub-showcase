@@ -1,10 +1,10 @@
 import { Command } from "commander";
 
+import { checkEffects } from "../design/ui-effects/check.ts";
 import { formatError } from "../shared/helpers.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { checkEffects } from "./ui-effects/check.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 
-new Command("check-ui-effects")
+new Command("devtools check ui-effects")
   .description("Compare UI declarations with saved Figma and component effects")
   .option("--root <directory>", "Project root", repoRoot)
   .option("--figma-script", "Print the read-only Figma export script")

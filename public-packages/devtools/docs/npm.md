@@ -26,7 +26,7 @@ For catalog guides with custom registry markers, set `catalogRenderer` in the in
 
 ## Using the installed commands
 
-Try `npx devtools agents --dry-run`, `npx devtools check-exports` or `npx devtools check-links --no-external` from the client root. A named package can run `npx devtools catalogs` and then `npx devtools check-catalogs`. These commands work in a single project or a workspace.
+Try `npx devtools generate agents --dry-run`, `npx devtools check exports` or `npx devtools check links --no-external` from the client root. A named package can run `npx devtools generate catalog` and then `npx devtools check catalogs`. These commands work in a single project or a workspace.
 
 - `check-build`, `check-types`, `check-unit`, `check-coverage` and `check-lint` run the client's `build`, `typecheck`, `test`, `test:coverage` and `lint` scripts. `checks` discovers `check:<name>` scripts.
 - `check`, `verify` and `health` require Turbo task groups in the host. Git workflows need a Git checkout. The license check needs pnpm.
@@ -35,4 +35,4 @@ Try `npx devtools agents --dry-run`, `npx devtools check-exports` or `npx devtoo
 - `sync-ui-models` reads `uiModels.files` from that file. Map each output under `uiSource` (default `src`) to a project-relative TypeScript source. Use `--dry-run` to preview changes.
 - `ci playwright-summary "Browser tests" results.json` prints Markdown. `ci visual-report results.json screenshots/ [output.html]` embeds PNG baselines and differences in an HTML page. Paths are relative to the current directory.
 - `figma diff` uses `figma.fileUrl`, `figma.pages` and a project-relative `figma.register` CSV in `repo-cli.json`. The CSV needs the columns `record,figma_nodes,export,source,stories,tests,css,code_connect` and one `family` row per mapped component. Supply `--from before.json --to after.json` for offline snapshots or set `FIGMA_ACCESS_TOKEN` for online comparisons. The other `figma` commands use the project's Code Connect CLI and `figma.config.json`.
-- `check-ui-effects` reads Code Connect mappings under `uiSource` and project snapshots in `ui-effects/` under `checkConfigDirectory` (default `tools/configs`). Set the first entry in `figma.pages` for a design library export.
+- `check-ui-effects` reads Code Connect mappings under `uiSource` and project snapshots in `ui-effects/` under `checkConfigDirectory` (default `tools/configs`), or `ui-effects-` prefixed files in that directory. Set the first entry in `figma.pages` for a design library export.

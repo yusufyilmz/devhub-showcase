@@ -4,8 +4,6 @@ import type { Database, SupabaseDbClient } from "@internal/types/supabase";
 import { keysToCamelCase } from "@internal/utils";
 import type { Logger } from "@internal/utils/logger";
 
-import { referralFormatter } from "../../../services/pageforge/portfolio/formatter";
-
 // PostgREST can embed this relation as an object when it detects the unique foreign key.
 function getReviewState(review: { state: string } | { state: string }[] | null) {
   return Array.isArray(review) ? review[0]?.state : review?.state;
@@ -78,3 +76,23 @@ export class ReferralService implements ResourceService<Referral> {
     }
   }
 }
+
+interface ReferralForGpt {
+  contactInfo?: string | null;
+  feedback?: string | null;
+  name?: string | null;
+  recommendation?: string | null;
+  relationship?: string | null;
+}
+
+export const referralFormatter = (referrals: ReferralForGpt[]): string => {
+  return referrals
+    .map(
+      (referral) =>
+        `Referral: ${referral.name || "Unknown"}, Relationship: ${referral.relationship || "N/A"},
+      Feedback: ${referral.feedback || "No feedback"},
+      Recommendation: ${referral.recommendation || "No recommendation"},
+      Contact: ${referral.contactInfo || "No contact info"}`,
+    )
+    .join("\n");
+};

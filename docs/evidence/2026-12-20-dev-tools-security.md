@@ -8,7 +8,7 @@ The review started at `9912e7a100ecdb723c4dcd63d0c311057f4a2235` on `main` with 
 
 | ID | Severity | Local result |
 | --- | --- | --- |
-| F1 | Medium | [External link checks](../../public-packages/devtools/links/check.ts) now report the document, line, host and HTTP status or a fixed failure message. The [tests](../../public-packages/devtools/links/check.test.ts) verified that the issue object and output omit credentials, paths, query values, fragments and raw provider exceptions. The compiled check also omitted a fictional query value after a mocked HTTP failure. |
+| F1 | Medium | [External link checks](../../public-packages/devtools/checks/links/check.ts) now report the document, line, host and HTTP status or a fixed failure message. The [tests](../../public-packages/devtools/checks/links/check.test.ts) verified that the issue object and output omit credentials, paths, query values, fragments and raw provider exceptions. The compiled check also omitted a fictional query value after a mocked HTTP failure. |
 | F2 | Low | The [worktree scan](../../public-packages/devtools/shared/secret-scan.ts) reports unreadable files and directories using relative paths, continues scanning and returns exit code 2 for incomplete coverage. The [tests](../../public-packages/devtools/shared/secret-scan.test.ts) cover clean input, matches, read failures and mixed results. The packaged scanner returned 2 after a simulated read failure and omitted the clean result. |
 
 ## Verification
@@ -22,16 +22,12 @@ The review started at `9912e7a100ecdb723c4dcd63d0c311057f4a2235` on `main` with 
 
 ## Release rehearsal
 
-The [consumer checks](../../public-packages/devtools/pack/npm-packages.node-test.mjs) passed offline using a temporary store populated from the local pnpm cache. npm dry-run checksums matched the tarballs installed in clean projects. The candidates had no lifecycle scripts or development dependencies. The workspace manifests remained private.
+The [consumer checks](../../public-packages/devtools/mystudio/pack/npm-packages.node-test.mjs) passed offline using a temporary store populated from the local pnpm cache. npm dry-run checksums matched the tarballs installed in clean projects. The candidates had no lifecycle scripts or development dependencies. The workspace manifests remained private.
 
 | Candidate | Files | Export keys | Checks |
 | --- | --- | --- | --- |
 | `@mystudio/devtools@0.1.0` | 291 | 19 | Three CLI entry points, standalone commands, declarations, presets and the optional build helper |
 | `@mystudio/services@0.1.0` | 83 | 24 | Portable imports including HTTP and a second install with optional providers |
 | `@mystudio/ui@0.1.0` | 596 | 239 | Component and stylesheet resolution, strict and non-strict TypeScript, and the [UI review](2026-12-20-shared-ui-security.md) |
-
-## Follow-up
-
-The first hosted run passed the audit and all 1,633 tests, then stopped because the temporary consumer added optional providers to a frozen lockfile. Publication was skipped. The [rehearsal](../../public-packages/devtools/pack/npm-packages.node-test.mjs) now allows only the disposable consumer to update its lockfile. The repository install remains frozen.
 
 Check the latest [release validation on PR #270](https://github.com/yusufyilmz/mystudio/pull/270/checks) before merging. After an approved release, compare npm versions, integrity and provenance with the validated artifacts. No public publish was attempted during the local review.

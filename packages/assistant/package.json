@@ -13,7 +13,7 @@
     "./fitness-context": "./src/fitness/fitness-context.ts",
     "./cv": "./src/cv/index.ts",
     "./cv-response": "./src/cv/pdf/cv-response.ts",
-    "./stream-client": "./src/chat/portfolio-stream.ts",
+    "./stream-client": "./src/chat/state/portfolio-stream.ts",
     "./cv.hbs": {
       "types": "./src/cv/pdf/cv-template.d.ts",
       "default": "./templates/cv.json.hbs"
@@ -26,7 +26,7 @@
   "main": "src/index.ts",
   "scripts": {
     "build": "tsdown",
-    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
+    "depcheck": "devtools check depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "lint": "biome lint .",

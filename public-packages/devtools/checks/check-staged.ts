@@ -4,11 +4,11 @@ import { basename, join, matchesGlob } from "node:path";
 
 import { Command, Option } from "commander";
 
-import { guards, hasScript, manifest, stagedPaths, withIndex } from "../pr/staged.ts";
+import { checkStagedSkills } from "../agents/skills/changes.ts";
+import { guards, hasScript, manifest, stagedPaths, withIndex } from "../repository/pr/staged.ts";
+import { runScript } from "../shared/cli/run.ts";
 import { configFile } from "../shared/configs.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { runScript } from "../shared/run.ts";
-import { checkStagedSkills } from "../skills/changes.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 import { preview } from "./preview.ts";
 
 function run(command: string, args: string[], cwd = repoRoot, env = process.env) {
@@ -97,7 +97,7 @@ function main(task: string | undefined, options: Options) {
 }
 
 try {
-  new Command("check")
+  new Command("devtools check")
     .description("Check the staged Git snapshot using the check group in turbo.json")
     .argument("[task]", "Only check biome, markdown, skills, catalogs, conventions or agents")
     .addOption(

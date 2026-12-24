@@ -485,7 +485,7 @@
       }
     },
     {
-      "includes": ["public-packages/devtools/vitest/**", "public-packages/devtools/**"],
+      "includes": ["public-packages/devtools/**"],
       "linter": {
         "rules": {
           "complexity": {

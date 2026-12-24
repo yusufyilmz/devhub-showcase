@@ -59,13 +59,13 @@ jobs:
         shell: bash
         run: |
           gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
-            node public-packages/devtools/pack/release.mjs --check-merge >> "$GITHUB_OUTPUT"
+            node public-packages/devtools/mystudio/pack/release.mjs --check-merge >> "$GITHUB_OUTPUT"
       - name: Select version increases from the merged release
         id: release
         if: steps.merge.outputs.merge == github.sha
         run: |
           before=$(git rev-parse HEAD^1)
-          node "$GITHUB_WORKSPACE/public-packages/devtools/pack/release.mjs" --check-version "$before" >> "$GITHUB_OUTPUT"
+          node "$GITHUB_WORKSPACE/public-packages/devtools/mystudio/pack/release.mjs" --check-version "$before" >> "$GITHUB_OUTPUT"
       - name: Require changesets for changed public packages
         if: github.event_name == 'pull_request'
         run: pnpm verify:changeset --since origin/main
@@ -74,7 +74,7 @@ jobs:
       - run: pnpm check:boundaries
       - run: pnpm --filter '@mystudio/*' typecheck
       - run: pnpm exec vitest run --project @mystudio/devtools --project @mystudio/services --project @mystudio/ui --maxWorkers=3
-      - run: node --test public-packages/devtools/pack/release.node-test.mjs
+      - run: node --test public-packages/devtools/mystudio/pack/release.node-test.mjs
       - name: Validate archives and run the npm publication dry run
         env:
           NPM_RELEASE_DIR: ${{ runner.temp }}/npm-release
@@ -150,7 +150,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            public-packages/devtools/pack/release.mjs
+            public-packages/devtools/mystudio/pack/release.mjs
             public-packages/devtools/package.json
             public-packages/services/package.json
             public-packages/ui/package.json
@@ -178,4 +178,4 @@ jobs:
           NPM_RELEASE_MERGE: ${{ needs.packages.outputs.merge }}
           NPM_RELEASE_PACKAGES: ${{ needs.packages.outputs.releases }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: node public-packages/devtools/pack/release.mjs
+        run: node public-packages/devtools/mystudio/pack/release.mjs

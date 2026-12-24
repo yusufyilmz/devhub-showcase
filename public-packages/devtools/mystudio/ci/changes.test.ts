@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { project } from "../../skills/fixture.ts";
+import { project } from "../../agents/skills/fixture.ts";
 import { classifyChanges, currentDeployment, deploymentSelection } from "./changes.ts";
 
 describe("Studio deployment selection", () => {
@@ -38,7 +38,7 @@ describe("Studio deployment selection", () => {
 
   it("selects only Studio for app and shared changes and skips unrelated paths", () => {
     expect(classifyChanges(["apps/devstudio/package.json"])).toEqual({ studio: true });
-    expect(classifyChanges(["public-packages/devtools/vitest/support/vitest-setup.ts"])).toEqual({
+    expect(classifyChanges(["public-packages/devtools/testing/setup.ts"])).toEqual({
       studio: true,
     });
     expect(classifyChanges(["public-packages/ui/src/index.ts"])).toEqual({ studio: true });

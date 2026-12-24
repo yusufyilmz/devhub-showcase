@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { code, table } from "../../catalog/table.ts";
+import { code, table } from "../../generators/catalog/table.ts";
 import { hostModule, settings } from "../host.ts";
 
 interface Section {

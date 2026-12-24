@@ -1,6 +1,6 @@
 # DevStudio app
 
-Dev studio Next.js app for MStudio. The workspace package is `mydevstudio`.
+Next.js app for MyStudio. The workspace package is `devstudio`.
 
 - `src/app` owns routes, layouts, metadata and route-bound Server Actions.
 - `src/features` groups screens, server bindings, stories and tests by feature.

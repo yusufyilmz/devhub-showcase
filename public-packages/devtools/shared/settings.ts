@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { repoRoot } from "./repository.ts";
+import { repoRoot } from "./repository/repository.ts";
 
 export interface SkillSettings {
   optionalAliases?: string[];

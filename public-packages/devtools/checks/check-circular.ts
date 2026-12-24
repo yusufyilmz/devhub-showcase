@@ -1,9 +1,9 @@
 import { Command } from "commander";
 
+import { runTool } from "../shared/cli/run.ts";
 import { knipArgs } from "../shared/knip.ts";
-import { runTool } from "../shared/run.ts";
 
-new Command("check-circular")
+new Command("devtools check circular")
   .description("Detect dependency cycles with Knip")
   .allowUnknownOption()
   .argument("[args...]", "Additional Knip options")

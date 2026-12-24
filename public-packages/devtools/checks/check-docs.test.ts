@@ -4,8 +4,8 @@ import { delimiter, join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { project } from "../agents/skills/fixture.ts";
 import { configFile } from "../shared/configs.ts";
-import { project } from "../skills/fixture.ts";
 
 describe("docs CLI", () => {
   it("passes literal Markdown paths without expanding the configured globs", ({

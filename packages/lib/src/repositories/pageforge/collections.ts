@@ -10,7 +10,7 @@ import {
 } from "@internal/types";
 import type { SupabaseDbClient } from "@internal/types/supabase";
 
-import { PageForgePersistenceError } from "../../services/pageforge/errors";
+import { PageForgePersistenceError } from "./errors";
 
 type CollectionInput = z.output<typeof pageForgeCollectionInputSchema>;
 type EntryInput = z.output<typeof pageForgeEntryInputSchema>;

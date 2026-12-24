@@ -88,11 +88,11 @@ pnpm check:skills
 
 ### Check a skill change
 
-Run `pnpm check:skills:validate` for fast feedback on the current checkout. The full command also runs the authoring tests. Staged checks use the index and include skills that link to changed targets. Keep the two required editor links pointing at the canonical directory. The optional Cursor link is checked when present.
+`pnpm check:skills` checks skills and the other documents agents read: `.agents/` except plans, `docs/`, every `AGENTS.md`, `CLAUDE.md` and `README.md`, and the root `DESIGN.md`, `CONTRIBUTING.md` and `SECURITY.md`. Add `--affected` to check only what your changes can affect. Staged checks use the index and include skills that link to changed targets. Keep the two required editor links pointing at the canonical directory. The optional Cursor link is checked when present.
 
-Use `pnpm audit:skills` for local suggestions or `pnpm --silent report:skills` for JSON. Only `pnpm check:skills:strict` makes warnings fail. Token estimates describe file sizes. They cannot establish runtime activation.
+Add `--audit` for suggestions, `--json` for a report, `--strict` to fail on warnings and `--external` to request web links. Token estimates describe file sizes. They cannot establish runtime activation. Run `pnpm test:agent-authoring` after changing the authoring scripts.
 
-Preview formatting with `pnpm fix:skills --dry-run` and review the proposed paths before `pnpm fix:skills`. This only formats validated entry headers. Correct invalid fields, links and instructions by hand. See [the command reference](../public-packages/devtools/README.md#skills-and-checks).
+Preview repairs with `pnpm fix:skills --dry-run` and review the proposed paths before `pnpm fix:skills`. It formats skill headers and Markdown and applies lint fixes. Correct invalid fields, links and instructions by hand. See [the command reference](../public-packages/devtools/README.md#skills-and-checks).
 
 Read each SKILL.md for the full contract before invoking helpers. A script recording evidence is not equivalent to running tests. A skill being visible through `.claude/skills` does not guarantee a generated subagent works in a different agent runtime.
 

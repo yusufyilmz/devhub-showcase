@@ -30,13 +30,13 @@ Move detail into linked files only when it is not needed every time. Then reread
 pnpm check:skills
 pnpm check:docs
 pnpm check:links
-pnpm audit:skills
+pnpm check:skills --audit
 pnpm skills symlink --dry-run
 ```
 
 Run each changed helper’s tests directly, including any outside the [root test list](../../../../package.json). Exercise the actual command on a fixture and check both its output and side effects.
 
-`audit:skills` compares sizes and suggests overlaps. Read both passages before merging them, since some repetition is deliberate routing. Preview frontmatter formatting with `pnpm fix:skills --dry-run`.
+`--audit` compares sizes and suggests overlaps. Read both passages before merging them, since some repetition is deliberate routing. Preview header and Markdown repairs with `pnpm fix:skills --dry-run`.
 
 ## 5. Test the behavior
 

@@ -1,10 +1,10 @@
 import { spawnSync } from "node:child_process";
 import { relative } from "node:path";
 
+import { toolCommand } from "./cli/run.ts";
 import { configFile } from "./configs.ts";
 import { createConsoleUI } from "./logger/console-ui.ts";
-import { repoRoot } from "./repository.ts";
-import { toolCommand } from "./run.ts";
+import { repoRoot } from "./repository/repository.ts";
 
 export const defaultConfig = configFile(".depcheckrc");
 

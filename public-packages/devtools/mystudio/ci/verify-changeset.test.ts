@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { project } from "../../skills/fixture.ts";
+import { project } from "../../agents/skills/fixture.ts";
 
 function repository() {
   const fixture = project();
@@ -70,8 +70,8 @@ describe("verify:changeset", () => {
       ".changeset/other.md",
       f.note("ui").replace(": patch", ': patch\n"@mystudio/services": minor'),
     );
-    f.write("public-packages/devtools/cli.ts", "export {};");
-    f.git("add", "public-packages/devtools/cli.ts");
+    f.write("public-packages/devtools/cli/index.ts", "export {};");
+    f.git("add", "public-packages/devtools/cli/index.ts");
     expect(f.check().stderr).toContain("@mystudio/devtools");
     f.write(".changeset/tools.md", f.note("devtools"));
     expect(f.check().status).toBe(0);
@@ -105,7 +105,7 @@ describe("verify:changeset", () => {
       "public-packages/ui/src/link.test.tsx",
       "public-packages/ui/src/link.stories.tsx",
       "public-packages/devtools/mystudio/ci/check.ts",
-      "public-packages/devtools/pack/release.mjs",
+      "public-packages/devtools/mystudio/pack/release.mjs",
     ]) {
       f.write(path, "export {};");
     }

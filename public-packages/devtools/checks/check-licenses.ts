@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process";
 
 import { Command } from "commander";
 
-import { resultsDirOption } from "../health/options.ts";
-import { result, runHealthCheck } from "../health/result.ts";
+import { resultsDirOption } from "./health/options.ts";
+import { result, runHealthCheck } from "./health/result.ts";
 
 export function licenses(groups: Record<string, { name: string }[]>) {
   const common = new Set([
@@ -35,7 +35,7 @@ export function checkLicenses() {
 }
 
 if (import.meta.main) {
-  new Command("check-licenses")
+  new Command("devtools check licenses")
     .addOption(resultsDirOption())
     .description("Find licenses outside the common permissive list")
     .action(({ resultsDir }) => runHealthCheck("licenses", checkLicenses, resultsDir))

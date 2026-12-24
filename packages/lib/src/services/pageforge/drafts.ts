@@ -7,7 +7,7 @@ import { PageForgeDraftRepository } from "../../repositories/pageforge/drafts";
 import { savePageForgeEdits } from "./save-page";
 import { requirePageForgeSession } from "./session";
 
-export { PageForgePersistenceError } from "./errors";
+export { PageForgePersistenceError } from "../../repositories/pageforge/errors";
 
 /** Draft workspace for the confirmed owner of the current session. */
 export async function getPageForgeDrafts() {

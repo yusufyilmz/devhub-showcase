@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { parse } from "yaml";
 
-import { repoRoot, workspacePackageDirs } from "../../shared/repository.ts";
+import { repoRoot, workspacePackageDirs } from "../../shared/repository/repository.ts";
 
 function config(path: string) {
   return parse(readFileSync(join(repoRoot, path), "utf8"));

@@ -3,7 +3,7 @@ import type { SupabaseDbClient } from "@internal/types/supabase";
 import { requireConfirmedUser } from "@mystudio/services/auth";
 
 import { createClient } from "../../db/clients/server";
-import { isPortfolioAdmin } from "../../repositories/management/index";
+import { isPortfolioAdmin } from "../../repositories/managed-portfolios/index";
 import {
   ProfileAccessError,
   ProfileConflictError,

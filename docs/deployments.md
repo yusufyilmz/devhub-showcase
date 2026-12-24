@@ -31,7 +31,7 @@ The command skips private workspaces, tests, stories, internal tooling and docum
 
 The workflow validates the merged code and compares it with its first parent. It selects a package only if a removed changeset names it and its stable version increased. A manual version edit alone cannot trigger a release. Missing history and invalid versions for a selected package fail validation.
 
-On the release branch, run `node public-packages/devtools/pack/release.mjs --check-version "$(git rev-parse origin/main)"` to preview selection without contacting npm. For example, `releases=ui` selects UI alone. An empty `releases=` skips publication. To rehearse versioning locally, use a disposable checkout because `pnpm changeset:version` edits manifests and consumes pending notes.
+On the release branch, run `node public-packages/devtools/mystudio/pack/release.mjs --check-version "$(git rev-parse origin/main)"` to preview selection without contacting npm. For example, `releases=ui` selects UI alone. An empty `releases=` skips publication. To rehearse versioning locally, use a disposable checkout because `pnpm changeset:version` edits manifests and consumes pending notes.
 
 For a [local release](../public-packages/devtools/README.md#check-a-local-npm-release), preview with `pnpm devtools publish --force --dry-run`. The live command uses your npm account and prompts for 2FA when needed.
 
@@ -49,9 +49,9 @@ For a [local release](../public-packages/devtools/README.md#check-a-local-npm-re
 | [Services](../public-packages/services/README.md) | Compiled modules and declarations. Tests cover portable imports and optional providers separately. |
 | [UI](../public-packages/ui/docs/npm.md) | Compiled React modules, declarations and CSS plus styling guidance. All subpaths resolve without stories, tests or app media. |
 
-The [packaging step](../public-packages/devtools/pack/candidate.mjs) keeps the workspace version and removes development dependencies and scripts only in the temporary archive. On release merge, the validation job retains the exact archives that passed the [consumer tests](../public-packages/devtools/pack/npm-packages.node-test.mjs). A separate job verifies their checksums, then checks each selected manifest and registry version before publishing with provenance. Only this job can request an OIDC token.
+The [packaging step](../public-packages/devtools/mystudio/pack/candidate.mjs) keeps the workspace version and removes development dependencies and scripts only in the temporary archive. On release merge, the validation job retains the exact archives that passed the [consumer tests](../public-packages/devtools/mystudio/pack/npm-packages.node-test.mjs). A separate job verifies their checksums, then checks each selected manifest and registry version before publishing with provenance. Only this job can request an OIDC token.
 
-npm publishes packages individually. If a run stops after a partial release, rerun the failed job with the original artifacts. The [release script](../public-packages/devtools/pack/release.mjs) skips an existing version with matching integrity and stops on different bytes. For a conflicting version, investigate the existing release and add a new changeset for that package. Confirm each released version and its provenance on npm after publication.
+npm publishes packages individually. If a run stops after a partial release, rerun the failed job with the original artifacts. The [release script](../public-packages/devtools/mystudio/pack/release.mjs) skips an existing version with matching integrity and stops on different bytes. For a conflicting version, investigate the existing release and add a new changeset for that package. Confirm each released version and its provenance on npm after publication.
 
 ## Existing deployment target and configuration
 

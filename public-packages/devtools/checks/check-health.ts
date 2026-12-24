@@ -1,13 +1,13 @@
 import { Command, Option } from "commander";
 
-import { collect } from "../health/collect.ts";
-import { resultsDirOption } from "../health/options.ts";
-import { output, totals, writePrSummary, writeReport } from "../health/report.ts";
-import { scanSources } from "../health/source.ts";
-import { healthTasks } from "../health/turbo.ts";
+import { runScript, runTool } from "../shared/cli/run.ts";
 import { createConsoleUI } from "../shared/logger/console-ui.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { runScript, runTool } from "../shared/run.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
+import { collect } from "./health/collect.ts";
+import { resultsDirOption } from "./health/options.ts";
+import { output, totals, writePrSummary, writeReport } from "./health/report.ts";
+import { scanSources } from "./health/source.ts";
+import { healthTasks } from "./health/turbo.ts";
 import { preview } from "./preview.ts";
 
 type Options = {
@@ -25,7 +25,7 @@ function taskGroup({ audit, pr }: Options) {
 }
 
 if (import.meta.main) {
-  new Command("health")
+  new Command("devtools check health")
     .addOption(resultsDirOption().hideHelp())
     .description("Run the maintenance checks in turbo.json and write the health report")
     .argument("[check]", "Run one configured check without writing the report")

@@ -33,7 +33,7 @@ Run `pnpm storybook` from the workspace root. Check the following stories at 390
 | [Entry grid](http://localhost:6006/?path=/story/ui-collections-item-collections--entry-grid) | Resize the grid. Check that card media, metadata and actions stay inside each card. | Not run |
 | [Section backgrounds](http://localhost:6006/?path=/story/ui-sections-section-background--presets) | Compare all six presets. Decoration stays behind content and does not intercept clicks. | Not run |
 
-Keep component rows inside the `component-catalog` markers. `devtools catalogs --ui` copies that block into apps that install this package from npm.
+Keep component rows inside the `component-catalog` markers. `devtools generate catalog --ui` copies that block into apps that install this package from npm.
 
 ### Entry template
 

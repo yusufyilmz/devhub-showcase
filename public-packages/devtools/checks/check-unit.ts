@@ -1,8 +1,8 @@
 import { Command } from "commander";
 
-import { runScript } from "../shared/run.ts";
+import { runScript } from "../shared/cli/run.ts";
 
-new Command("check-unit")
+new Command("devtools check unit")
   .description("Run the workspace test suites")
   .allowUnknownOption()
   .argument("[args...]", "Extra arguments for the underlying command")

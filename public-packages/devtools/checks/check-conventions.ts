@@ -5,20 +5,20 @@ import { resolve } from "node:path";
 import { parse } from "@babel/parser";
 import { Command } from "commander";
 
+import { sourceFiles } from "../shared/filesystem/source-files.ts";
+import { createCliLogger, writeJson } from "../shared/logger/log.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
+import { readSettings } from "../shared/settings.ts";
 import {
   checkFile,
   checkFolder,
   checkImport,
   selectViolations,
   type Violation,
-} from "../conventions/check.ts";
-import { fixConventions } from "../conventions/fix.ts";
-import { createImportChecker } from "../conventions/import-paths.ts";
-import { moduleKind } from "../conventions/module-kind.ts";
-import { createCliLogger, writeJson } from "../shared/logger/log.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { readSettings } from "../shared/settings.ts";
-import { sourceFiles } from "../shared/source-files.ts";
+} from "./conventions/check.ts";
+import { fixConventions } from "./conventions/fix.ts";
+import { createImportChecker } from "./conventions/import-paths.ts";
+import { moduleKind } from "./conventions/module-kind.ts";
 
 function inspect(
   root: string,
@@ -83,7 +83,7 @@ function inspect(
   ];
 }
 
-new Command("check-conventions")
+new Command("devtools check conventions")
   .description("Report source naming, companion and test-support violations (read-only by default)")
   .option("--root <directory>", "Project root", repoRoot)
   .option("--path <path>", "Repository-relative scope", ".")

@@ -2,7 +2,7 @@ import type { Dirent } from "node:fs";
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
-import { workspacePackageDirs } from "./repository.ts";
+import { workspacePackageDirs } from "./repository/repository.ts";
 import { readSettings } from "./settings.ts";
 
 function isConditionMap(value: object) {

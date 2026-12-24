@@ -1,8 +1,8 @@
 import { Command } from "commander";
 
-import { runScript } from "../shared/run.ts";
+import { runScript } from "../shared/cli/run.ts";
 
-new Command("check-coverage")
+new Command("devtools check coverage")
   .description("Run unit tests with coverage")
   .allowUnknownOption()
   .argument("[args...]", "Extra arguments for the underlying command")

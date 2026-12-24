@@ -36,7 +36,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
+    "depcheck": "devtools check depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "lint": "biome lint .",
     "lint:fix": "biome lint . --write",

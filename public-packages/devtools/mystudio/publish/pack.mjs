@@ -1,7 +1,7 @@
 import { renameSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
-import { packCandidate } from "../../pack/candidate.mjs";
+import { packCandidate } from "../pack/candidate.mjs";
 
 // pnpm pack runs the selected package's prepack build. Use CI's archive format
 // without installing a temporary consumer or running the test suite.

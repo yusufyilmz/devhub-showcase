@@ -1,6 +1,6 @@
 import { createTask, defaultDetails, type Task, type Workspace } from "@internal/types";
 
-import { reminderInstant } from "../notifications/reminders";
+import { reminderInstant } from "../fitness-notifications/reminders";
 import type { Day, Reminder } from "./day-contracts";
 
 const repeatDays = { daily: [0, 1, 2, 3, 4, 5, 6], weekdays: [1, 2, 3, 4, 5], weekends: [0, 6] };

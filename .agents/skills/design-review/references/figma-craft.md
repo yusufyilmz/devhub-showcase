@@ -4,7 +4,7 @@
 
 Confirm the file, page and node from the live file, not from an old link. Start at the visible instance, follow it to its main component, set, page and library. List variants, properties, swaps, slots and nested instances. Check truncated output and excluded pages before counting. Exclude archives and test frames from usage counts.
 
-For many layers use the [bounded extractor](../../../../public-packages/ui/tools/design-library.md#run-a-category-check).
+For many layers use the [bounded extractor](../../../../public-packages/devtools/mystudio/design-library/design-library.md#run-a-category-check).
 
 ## Build
 

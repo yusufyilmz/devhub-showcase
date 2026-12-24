@@ -1,0 +1,18 @@
+# Links in these fields are relative to this app folder. Code spans use repository paths.
+session: |-
+  1. Read the [app guide](README.md) and [route ownership](../../docs/reference/mydevportfolio.md) before editing this app.
+  2. Read the repository [AGENTS.md](../../AGENTS.md) for shared checks, the owner map and the [skill map](../../AGENTS.md#skill-map).
+
+process: |-
+  Use the repository [skill map](../../AGENTS.md#skill-map) to choose a skill for the task. Follow its linked skills in order.
+
+conventions: |-
+  ### MyDevPortfolio Rules
+
+  - MyDevPortfolio runs on port 3002 and edits portfolios. Studio runs on port 3001 and keeps the public URLs and original editor. Read [route ownership](../../docs/reference/mydevportfolio.md) before changing a route.
+  - Use `MYDEVPORTFOLIO_ORIGIN` for authoring links and `MYSTUDIO_ORIGIN` for public and fallback links. See [origins](src/utils/origins.ts).
+  - Each app handles its own session. Register each approved callback URL independently. Sign-in uses `/login` and `/auth/callback`, logout uses `POST /logout`, and a successful sign-in goes to `/start`.
+  - Never include a session, draft, user ID, management grant or arbitrary return URL in an app link. The destination must authenticate the owner again.
+  - Editing at `/{username}/edit` compares the requested name with the signed-in owner's draft, and a mismatched name returns 404. Reject cross-origin mutations and compare the profile ID and saved revision on the server.
+  - The private PDF at `/api/cv` rechecks the account and requested profile against the saved draft. Keep its responses private and uncached.
+  - Studio owns the Supabase migrations. Add them under `apps/devstudio/supabase/migrations`.

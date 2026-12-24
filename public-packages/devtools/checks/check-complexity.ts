@@ -1,8 +1,8 @@
 import { Command } from "commander";
 
-import { runTool } from "../shared/run.ts";
+import { runTool } from "../shared/cli/run.ts";
 
-new Command("check-complexity")
+new Command("devtools check complexity")
   .description("Check cognitive complexity with Biome")
   .allowUnknownOption()
   .argument("[args...]", "Extra arguments for the underlying command")

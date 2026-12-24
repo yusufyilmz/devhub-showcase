@@ -42,4 +42,4 @@ The description is all an agent sees when choosing a skill. Say what the skill d
 
 ## What the checks prove
 
-`pnpm check:skills` validates frontmatter, links, size and placeholders and runs the tests listed in `test:agent-authoring`. It also warns above 800 lines or 65,536 bytes. It cannot show that a skill triggers, works in every runtime or gives correct advice.
+`pnpm check:skills` validates frontmatter, links, size, placeholders and Markdown formatting. Run `pnpm test:agent-authoring` for the helper tests. It also warns above 800 lines or 8,000 bytes. It cannot show that a skill triggers, works in every runtime or gives correct advice.

@@ -11,7 +11,7 @@
 | `src/companion/ui` | `@internal/assistant/companion/ui` connects tips, progress and notices to the shared avatar and guide |
 | `src/chat/visitor` | Main and premium visitor chat, portfolio context, and model tests |
 | `src/chat/replies` | Reply classification, prompts, referrals, and summaries |
-| `src/chat/portfolio-stream.ts` | Browser streaming through `@internal/assistant/stream-client` |
+| `src/chat/state/portfolio-stream.ts` | Browser streaming through `@internal/assistant/stream-client` |
 | `src/generation` | Provider client, token budgets, and structured generation used across features |
 | `src/cv/import` | Extraction of a CV draft for review |
 | `src/cv/model` | Preparing and formatting CV content for assistants |
@@ -20,7 +20,7 @@
 | `src/studio/pageforge-proposal.ts` | PageForge draft proposals |
 | `src/fitness`, `src/jobs` | Fitness proposals and job workflows |
 
-The PDF template is in [templates/cv.json.hbs](templates/cv.json.hbs). Shared request and document contracts live in `@internal/types`. Proposals remain drafts until their owners review and save them.
+The PDF template is in [templates/cv.json.hbs](templates/cv.json.hbs). Shared request and document contracts live in `@internal/types`. Proposals remain drafts until their owners review and save them. Browser code never imports models or providers; the folder and import rules are in [source folders](../../docs/conventions.md#source-folders).
 
 ## Integration boundaries
 

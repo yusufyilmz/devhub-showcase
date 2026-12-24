@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { withoutCatalogLookup } from "../catalog/guidance.ts";
-import { catalogOutputs } from "../catalog/outputs.ts";
-import { registerRows } from "../shared/register-rows.ts";
-import { repositoryRoot } from "../shared/repository.ts";
+import { registerRows } from "../design/figma/register-rows.ts";
+import { withoutCatalogLookup } from "../generators/catalog/guidance.ts";
+import { catalogOutputs } from "../generators/catalog/outputs.ts";
+import { repositoryRoot } from "../shared/repository/repository.ts";
 import { SKILL_DISCOVERY_TARGETS } from "./artifact-paths.ts";
 import { importPath, parseCatalog, validPackageName } from "./catalog.ts";
 import { catalogAudience } from "./catalog-sections.ts";

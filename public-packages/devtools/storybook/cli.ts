@@ -33,7 +33,7 @@ export function makeRewriteTitlesCommand(): Command {
     });
 }
 
-const program = new Command("storybook")
+const program = new Command("devtools storybook")
   .description("Storybook scaffolding, story variant generation, and asset tooling.")
   .addCommand(makeRewriteTitlesCommand())
   .configureHelp({

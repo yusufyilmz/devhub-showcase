@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
-import { project } from "../../skills/fixture.ts";
+import { project } from "../../agents/skills/fixture.ts";
 import { runPublish } from "./publish.ts";
 
 const version = "0.1.0";

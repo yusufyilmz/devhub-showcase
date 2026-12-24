@@ -12,7 +12,7 @@ const changesCommand = new Command("changes")
   .helpOption(false)
   .action((args: string[]) => changes(args));
 
-new Command("ci")
+new Command("devtools ci")
   .description("Create reports from Playwright results and select changed apps")
   .addCommand(changesCommand)
   .addCommand(playwrightSummary)

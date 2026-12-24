@@ -18,7 +18,6 @@ const verificationScripts = new Set([
   "check:exports",
   "check:links",
   "check:lint",
-  "check:quick",
   "check:skills",
   "check:types",
   "check:unit",
@@ -41,7 +40,6 @@ const verificationScripts = new Set([
   "typecheck",
   "typecheck:affected",
   "verify",
-  "verify:affected",
 ]);
 
 function isVerification(command) {

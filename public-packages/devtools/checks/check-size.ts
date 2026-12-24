@@ -1,13 +1,13 @@
 import { Command } from "commander";
 
-import { bundle, projectBuild } from "../health/bundle.ts";
-import { resultsDirOption } from "../health/options.ts";
-import { previousBundle } from "../health/report.ts";
-import { runHealthCheck } from "../health/result.ts";
-import { runSourceCheck } from "../health/source.ts";
+import { bundle, projectBuild } from "./health/bundle.ts";
+import { resultsDirOption } from "./health/options.ts";
+import { previousBundle } from "./health/report.ts";
+import { runHealthCheck } from "./health/result.ts";
+import { runSourceCheck } from "./health/source.ts";
 
 if (import.meta.main) {
-  new Command("check-size")
+  new Command("devtools check size")
     .addOption(resultsDirOption())
     .description("Check source file sizes and client bundle growth. Run both by default.")
     .option("--files", "Report source files over 500 lines")

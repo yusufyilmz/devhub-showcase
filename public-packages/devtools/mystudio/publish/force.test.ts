@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { project } from "../../skills/fixture.ts";
+import { project } from "../../agents/skills/fixture.ts";
 import { forcePublish } from "./force.ts";
 
 function setup(pending = false) {

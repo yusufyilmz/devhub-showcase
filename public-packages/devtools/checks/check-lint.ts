@@ -1,9 +1,9 @@
 import { Command, Option } from "commander";
 
-import { catalogOutputs } from "../catalog/outputs.ts";
-import { baseOption, changedPaths, regularFiles } from "../pr/affected.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { runScript, runTool } from "../shared/run.ts";
+import { catalogOutputs } from "../generators/catalog/outputs.ts";
+import { baseOption, changedPaths, regularFiles } from "../repository/pr/affected.ts";
+import { runScript, runTool } from "../shared/cli/run.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 
 type LintOptions = {
   affected?: boolean;
@@ -16,7 +16,7 @@ type LintOptions = {
   biome?: boolean;
 };
 
-const program = new Command("check-lint")
+const program = new Command("devtools check lint")
   .description("Run the repository linter or select one alternative lint check")
   .addOption(new Option("--format", "Check formatting").conflicts(["assist", "packages", "strict"]))
   .addOption(new Option("--assist", "Check Biome assists").conflicts(["packages", "strict"]))

@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { withoutCatalogLookup } from "../catalog/guidance.ts";
-import { catalogOutputs } from "../catalog/outputs.ts";
+import { withoutCatalogLookup } from "../generators/catalog/guidance.ts";
+import { catalogOutputs } from "../generators/catalog/outputs.ts";
 import { SKIP_DIR_NAMES } from "./artifact-paths.ts";
 import { propsOf } from "./props.ts";
 import type { LookupRecord, SymbolUsage } from "./types.ts";

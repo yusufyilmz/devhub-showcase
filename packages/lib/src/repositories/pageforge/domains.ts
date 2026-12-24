@@ -5,7 +5,7 @@ import { env } from "@internal/config/env";
 import { type PageForgeDomainClaim, pageForgeDomainClaimSchema } from "@internal/types";
 import type { Database, SupabaseDbClient } from "@internal/types/supabase";
 
-import { PageForgePersistenceError } from "../../services/pageforge/errors";
+import { PageForgePersistenceError } from "./errors";
 
 const routeSchema = z.object({ active: z.boolean(), handle: z.string(), hostname: z.string() });
 export class PageForgeDomainRepository {

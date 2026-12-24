@@ -1,6 +1,6 @@
 #!/bin/sh
 # PreToolUse(Read|Bash): point agents to the lookup CLI.
-# Read: block whole-file reads of large catalogs and DESIGN.md. Reads with offset or limit pass.
+# Read: block whole-file reads of large catalogs, DESIGN.md and the Figma family register. Reads with offset or limit pass.
 # Bash: let searches across all apps or packages run, with a reminder at most every 30 minutes.
 input=$(cat)
 command=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
@@ -24,7 +24,7 @@ file=$(printf '%s' "$input" | jq -r '.tool_input.file_path // empty')
 partial=$(printf '%s' "$input" | jq -r '.tool_input | has("offset") or has("limit")')
 
 case "$(basename "$file")" in
-  CATALOG.md|UI-CATALOG.md|DESIGN.md) ;;
+  CATALOG.md|UI-CATALOG.md|DESIGN.md|ui-migration-register.csv) ;;
   *) exit 0 ;;
 esac
 

@@ -48,7 +48,7 @@ jobs:
       - name: Quality audit
         id: audit
         continue-on-error: true
-        run: pnpm check:quality --pr --github-output "$GITHUB_OUTPUT"
+        run: pnpm check:health --audit --pr --github-output "$GITHUB_OUTPUT"
 
   comment:
     name: Report health and quality

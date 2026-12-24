@@ -4,10 +4,10 @@ import { join, relative } from "node:path";
 
 import { Command, Option } from "commander";
 
+import { projectManifest, run, runScript, scriptManager } from "../../shared/cli/run.ts";
 import { createConsoleUI } from "../../shared/logger/console-ui.ts";
-import { hostDirectory } from "../../shared/project.ts";
-import { repoRoot } from "../../shared/repository.ts";
-import { projectManifest, run, runScript, scriptManager } from "../../shared/run.ts";
+import { hostDirectory } from "../../shared/repository/project.ts";
+import { repoRoot } from "../../shared/repository/repository.ts";
 
 const log = createConsoleUI("setup");
 const defaultsFile = join(repoRoot, ".env.development");

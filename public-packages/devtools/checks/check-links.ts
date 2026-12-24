@@ -2,11 +2,11 @@ import path from "node:path";
 
 import { Command, Option } from "commander";
 
-import { reportLinks } from "../links/check.ts";
-import { affectedLinks, baseOption } from "../pr/affected.ts";
+import { affectedLinks, baseOption } from "../repository/pr/affected.ts";
 import { formatError, setFailure } from "../shared/helpers.ts";
 import { logError } from "../shared/logger/log.ts";
-import { repoRoot } from "../shared/repository.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
+import { reportLinks } from "./links/check.ts";
 
 interface CheckLinksCommandOptions {
   affected?: boolean;
@@ -18,7 +18,7 @@ interface CheckLinksCommandOptions {
   root?: string;
 }
 
-const program = new Command("check-links")
+const program = new Command("devtools check links")
   .description("Validate Markdown links. --fix repairs unambiguous missing local documents")
   .option("--root <path>", "Project root", process.cwd())
   .option("--paths <paths...>", "Files, directories, or globs to check within --root")

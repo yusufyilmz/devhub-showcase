@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { project } from "../skills/fixture.ts";
+import { project } from "../agents/skills/fixture.ts";
 
 describe("catalog checks", () => {
   it("checks all, named and configured UI catalogs without writing them", ({ onTestFinished }) => {

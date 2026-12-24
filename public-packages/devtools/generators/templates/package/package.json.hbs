@@ -1,6 +1,6 @@
 { "name": "{{packagePrefix}}{{kebabCase packageName}}", "version": "1.0.0",
 "private": true, "exports": { ".": "./src/index.ts" }, "main": "src/index.ts",
-"scripts": { "build": "tsdown", "depcheck": "devtools check-depcheck --workspace
+"scripts": { "build": "tsdown", "depcheck": "devtools check depcheck --workspace
 \"$PWD\"", "format": "biome format --write .", "format:check": "biome format .",
 "lint": "biome lint .", "lint:fix": "biome lint --write .", "typecheck": "tsc
 --noEmit" }, "dependencies": {}, "devDependencies": {

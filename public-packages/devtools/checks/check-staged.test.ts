@@ -5,9 +5,9 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { project } from "../skills/fixture.ts";
+import { project } from "../agents/skills/fixture.ts";
 
-const precommit = fileURLToPath(new URL("../pr/precommit.ts", import.meta.url));
+const precommit = fileURLToPath(new URL("../repository/pr/precommit.ts", import.meta.url));
 
 function fixture() {
   const f = project();

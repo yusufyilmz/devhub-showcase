@@ -1,9 +1,9 @@
 import { Command } from "commander";
 
-import { runTool } from "../shared/run.ts";
+import { runTool } from "../shared/cli/run.ts";
 import { preview } from "./preview.ts";
 
-new Command("verify")
+new Command("devtools check verify")
   .description("Run repository checks, then typecheck and test affected workspaces")
   .option("--full", "Check types and tests across all workspaces, build and run maintenance audits")
   .option("--fresh", "Accepted for compatibility. Turbo manages task caching.")

@@ -19,8 +19,8 @@ Everything the executor would otherwise have to look up. Paths are relative to t
 
 ### Files read
 
-| File and lines | What it does and what matters here | Used by |
-| --- | --- | --- |
+| File and lines         | What it does and what matters here                      | Used by    |
+| ---------------------- | ------------------------------------------------------- | ---------- |
 | `<path>:<start>-<end>` | Behavior, constraints and surprises, not only its topic | P1.1, P1.2 |
 
 ### Contracts and excerpts
@@ -41,8 +41,8 @@ The specific repository rules and skill or library guidance for this change, sta
 
 ### Commands already run
 
-| Command | Observed result |
-| --- | --- |
+| Command                        | Observed result                   |
+| ------------------------------ | --------------------------------- |
 | `<baseline test or typecheck>` | Pass count, failure or key output |
 
 ### Ruled out and unknown

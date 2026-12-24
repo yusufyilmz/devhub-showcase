@@ -39,7 +39,7 @@ function printPretty(json: string) {
 }
 
 export function makeLookupCommand() {
-  const command = new Command("lookup")
+  const command = new Command("devtools lookup")
     .description(
       "Search public symbols, catalogs, capabilities, docs, skills, design and Figma. Returns one JSON response.",
     )

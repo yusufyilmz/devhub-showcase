@@ -6,7 +6,7 @@
     "build": "next build",
     "build:e2e": "node uitests/build-fixture-app.mjs",
     "demo:seed": "node --env-file-if-exists=.env.local scripts/seed-demo.mjs",
-    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
+    "depcheck": "devtools check depcheck --workspace \"$PWD\"",
     "dev": "next dev --hostname=127.0.0.1 --port=3001",
     "format": "biome format --write .",
     "format:check": "biome format .",

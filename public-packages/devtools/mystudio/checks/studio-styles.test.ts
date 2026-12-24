@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { compile } from "@tailwindcss/node";
 
-import { repoRoot } from "../../shared/repository.ts";
+import { repoRoot } from "../../shared/repository/repository.ts";
 
 describe("Studio styles", () => {
   it("emits document and browser defaults once in the Studio stylesheet", async () => {

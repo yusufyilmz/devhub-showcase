@@ -1,6 +1,6 @@
 import { Command } from "commander";
 
-import { projectManifest, runScript } from "../shared/run.ts";
+import { projectManifest, runScript } from "../shared/cli/run.ts";
 import { settings } from "../shared/settings.ts";
 
 // Expose the checks the host actually defines. Nested scripts need an explicit alias.
@@ -12,7 +12,7 @@ const checks: Record<string, string> = Object.fromEntries(
 );
 Object.assign(checks, settings.checks);
 
-const program = new Command("checks").description("Repository checks");
+const program = new Command("devtools check scripts").description("Repository checks");
 
 for (const [name, script] of Object.entries(checks)) {
   program

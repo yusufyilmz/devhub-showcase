@@ -7,7 +7,6 @@
       "check:agents": "Check AGENTS.md without writing",
       "check:design": "Check the DESIGN.md values without writing",
       "check:health": "Run maintenance checks and save the report",
-      "check:quick": "Check lint, complexity and package exports",
       "dev:both": "Start Studio and MyDevPortfolio together",
       "dev:devportfolio": "Start MyDevPortfolio on port 3002",
       "dev:devstudio": "Start MyStudio on port 3001",
@@ -24,15 +23,14 @@
       "test:affected": "Test what changed since origin/main",
       "test:unit": "Run the unit projects in one Vitest invocation",
       "typecheck": "Check root and workspace types",
-      "verify": "Run static and security checks, then affected typechecks and tests",
-      "verify:affected": "Run quick checks, affected types and tests",
-      "verify:full": "Run static and security checks, all typechecks and tests, builds and maintenance audits"
+      "verify": "Run repository and security checks, then affected typechecks and tests"
     },
+    "roots": ["apps/devstudio", "apps/devportfolio"],
     "workspaceGuides": false
   },
   "catalogOutputs": { "@mystudio/ui": "UI-CATALOG.md" },
   "catalogRenderer": "public-packages/devtools/mystudio/catalog/ui-registry.ts",
-  "checkConfigDirectory": "public-packages/devtools/mystudio/configs",
+  "checkConfigDirectory": ".config",
   "checks": { "secrets": "check:secrets:worktree" },
   "design": {
     "colors": [
@@ -97,6 +95,7 @@
     "themeOptions": "@mystudio/ui/theme/appearance"
   },
   "i18n": { "files": ["packages/config/src/i18n/messages.test.ts"], "project": "@internal/config" },
+  "pr": { "verify": "verify" },
   "skills": {
     "optionalAliases": [".cursor/skills"],
     "requiredAliases": [".claude/skills", ".codex/skills"],
@@ -106,7 +105,49 @@
     }
   },
   "sourceFolders": {
-    "packages/pageforge/src": ["catalog", "document", "editor", "renderer"]
+    "packages/assistant/src": [
+      "chat",
+      "companion",
+      "cv",
+      "fitness",
+      "generation",
+      "jobs",
+      "studio"
+    ],
+    "packages/lib/src": ["db", "repositories", "services"],
+    "packages/pageforge/src": ["catalog", "document", "editor", "renderer"],
+    "public-packages/ui/src": [
+      "actions",
+      "assets",
+      "blocks",
+      "cards",
+      "chat",
+      "collections",
+      "cv",
+      "displays",
+      "editors",
+      "effects",
+      "feedback",
+      "forms",
+      "hooks",
+      "icons",
+      "jobs",
+      "layout",
+      "motion",
+      "navigation",
+      "overlays",
+      "planning",
+      "platform",
+      "portfolio",
+      "sections",
+      "seo",
+      "socials",
+      "studio",
+      "styles",
+      "theme",
+      "typography",
+      "utils"
+    ]
   },
   "staged": {
     "skipAgents": [

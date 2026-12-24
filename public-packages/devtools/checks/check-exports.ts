@@ -5,10 +5,10 @@ import { Command } from "commander";
 import { checkExports } from "../shared/exports.ts";
 import { formatError, setFailure } from "../shared/helpers.ts";
 import { createConsoleUI } from "../shared/logger/console-ui.ts";
-import { repoRoot } from "../shared/repository.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 
 const log = createConsoleUI("exports");
-const program = new Command("check-exports")
+const program = new Command("devtools check exports")
   .description("Check package export keys, files, wildcard targets and public paths")
   .option("--root <directory>", "Workspace root", repoRoot)
   .action(async ({ root }: { root: string }) => {

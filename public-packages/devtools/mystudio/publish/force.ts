@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseEnv } from "node:util";
 
-import { repoRoot } from "../../shared/repository.ts";
+import { repoRoot } from "../../shared/repository/repository.ts";
 
 type Release = {
   kind: string;

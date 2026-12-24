@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 
-import { repoRoot } from "../shared/repository.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 
 type Task = { taskId: string; command: string; dependencies: string[] };
 

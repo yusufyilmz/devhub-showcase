@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { repoRoot } from "../shared/repository.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 
 describe("duplicates CLI", () => {
   it("uses project-relative scan paths and output even with a nested config", () => {
@@ -17,9 +17,10 @@ describe("duplicates CLI", () => {
     );
     expect(result.status, result.stderr).toBe(0);
     expect(JSON.parse(result.stdout)).toMatchObject({
+      fail_on_empty: true,
       output_dir: "reports/jscpd",
-      paths: ["apps", "packages", "public-packages"],
-      threshold: 5,
+      paths: ["apps", "packages", "public-packages", "docs", ".agents"],
+      threshold: 0.3,
     });
   });
 });

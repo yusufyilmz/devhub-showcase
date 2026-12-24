@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { registerRows } from "./register-rows.ts";
+import { registerRows } from "../design/figma/register-rows.ts";
 
 describe("Figma register rows", () => {
   it.each(["", "\n"])("preserves trailing empty fields with suffix %j", (suffix) => {

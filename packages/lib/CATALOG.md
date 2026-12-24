@@ -26,9 +26,9 @@ See [package.json](package.json) for exports, scripts and dependencies.
 
 Repositories receive the database client or transaction they need. Services receive repositories where applicable. The shared database layer does not replace caller-scoped authenticated clients with a global session.
 
-Services: `account/`, `calendar/`, `companion/`, `fitness/`, `jobs/`, `management/`, `meal/`, `notifications/`, `pageforge/`, `profile/`, `rate-limiter/`, `schedule/`, `task/` and `workspace/`. Portfolio services are in `pageforge/portfolio/`.
+Services: `account/`, `calendar/`, `companion/`, `cv/`, `fitness/`, `fitness-notifications/`, `jobs/`, `managed-portfolios/`, `meal/`, `pageforge/`, `profile/`, `rate-limiter/`, `schedule/`, `task/` and `workspace/`. Portfolio services are in `pageforge/portfolio/`.
 
-Repositories: `management/`, `notifications/`, `pageforge/`, `profile/` and `workspace/`.
+Repositories: `fitness-notifications/`, `managed-portfolios/`, `pageforge/`, `profile/` and `workspace/`.
 
 Tests sit beside their implementation. There are no files at the roots of `services/` or `repositories/`.
 
@@ -47,9 +47,9 @@ App adapters supply verified identity, cookies and configuration. Shared impleme
 | `@internal/lib/services/published-profile` | `src/services/profile/published-profile.ts` | Public snapshot reads and username resolution |
 | `@internal/lib/services/profile-history` | `src/services/profile/history.ts` | Owner-scoped saved revision reads |
 | `@internal/lib/services/google-profile` | `src/services/profile/google-profile.ts` | Selected Google People fields and bounded IO |
-| `@internal/lib/services/cv-library` | `src/services/profile/cv-library.ts` | Load and save CV variants |
-| `@internal/lib/services/cv-import` | `src/services/profile/cv-import.ts` | Reviewed CV drafts |
-| `@internal/lib/services/cv-file` | `src/services/profile/cv-file.ts` | Bounded CV upload validation |
+| `@internal/lib/services/cv-library` | `src/services/cv/cv-library.ts` | Load and save CV variants |
+| `@internal/lib/services/cv-import` | `src/services/cv/cv-import.ts` | Reviewed CV drafts |
+| `@internal/lib/services/cv-file` | `src/services/cv/cv-file.ts` | Bounded CV upload validation |
 
 Public profile reads use separate explicit website and CV snapshots. Canonical repository saves remain private; the existing publication argument does not publish. Username alias resolution returns no private document or account identity.
 
@@ -62,7 +62,7 @@ Public profile reads use separate explicit website and CV snapshots. Canonical r
 | `@internal/lib/services/pageforge-domains` | `src/services/pageforge/domains.ts` | Site domains and route lookup |
 | `@internal/lib/services/pageforge-releases` | `src/services/pageforge/releases.ts` | Published releases, public paths, assets and reports |
 | `@internal/lib/services/section-library` | `src/services/pageforge/portfolio/section-library.ts` | Load and save the section library |
-| `@internal/lib/services/managed-portfolios` | `src/services/management/index.ts` | Managed portfolio access, creation, transfer and saves |
+| `@internal/lib/services/managed-portfolios` | `src/services/managed-portfolios/index.ts` | Managed portfolio access, creation, transfer and saves |
 | `@internal/lib/services/portfolio-publication` | `src/services/pageforge/portfolio/publication.ts` | Publication status and guarded changes |
 | `@internal/lib/services/publication-schedule` | `src/services/pageforge/portfolio/schedule.ts` | Schedule, cancel, run and status operations |
 | `@internal/lib/services/portfolio-password` | `src/services/pageforge/portfolio/password.ts` | Password hashing and signed browser grants |
@@ -71,8 +71,6 @@ Public profile reads use separate explicit website and CV snapshots. Canonical r
 | `@internal/lib/services/portfolio-resources` | `src/services/pageforge/portfolio/resources.ts` | Published resources and optional testimonials |
 | `@internal/lib/services/portfolio-reviews` | `src/services/pageforge/portfolio/reviews.ts` | Review queue, moderation and referral intake |
 | `@internal/lib/services/referral-category` | `src/services/pageforge/portfolio/referral-category.ts` | Referral category guard |
-| `@internal/lib/services/portfolio-formatter` | `src/services/pageforge/portfolio/formatter.ts` | Portfolio row formatters |
-| `@internal/lib/services/resource-manager` | `src/services/pageforge/portfolio/resource-manager.ts` | `ResourceManager` |
 
 ### Jobs
 
@@ -88,19 +86,10 @@ Public profile reads use separate explicit website and CV snapshots. Canonical r
 
 | Export | Source | Use |
 | --- | --- | --- |
-| `@internal/lib/services/workspace` | `src/services/workspace/index.ts` | Workspace service, access and saves |
-| `@internal/lib/services/workspace-access` | `src/services/workspace/access.ts` | `WorkspaceAccessService` and access errors |
 | `@internal/lib/services/workspace-defaults` | `src/services/workspace/defaults.ts` | Empty and fictional demo workspaces |
 | `@internal/lib/services/task` | `src/services/task/index.ts` | `TaskService` and plan helpers |
-| `@internal/lib/services/schedule` | `src/services/schedule/index.ts` | Schedule, agenda and task operations |
-| `@internal/lib/services/scheduling` | `src/services/schedule/scheduling.ts` | `ScheduleService` |
-| `@internal/lib/services/agenda` | `src/services/schedule/agenda.ts` | `AgendaService` and calendar item conversion |
 | `@internal/lib/services/calendar` | `src/services/calendar/index.ts` | Calendar models, ranges and Google Calendar access |
 | `@internal/lib/services/studio-calendar` | `src/services/calendar/studio-tasks.ts` | Studio calendar tasks and their changes |
-| `@internal/lib/services/meal` | `src/services/meal/index.ts` | Meal, shopping and weekly planning |
-| `@internal/lib/services/meal-planning` | `src/services/meal/planning.ts` | `MealPlanningService` |
-| `@internal/lib/services/shopping-list` | `src/services/meal/shopping-list.ts` | `ShoppingListService` |
-| `@internal/lib/services/weekly-planning` | `src/services/meal/weekly-planning.ts` | `WeeklyPlanningService` and quantity labels |
 
 Task validation preserves earlier basic details, standalone exercise prescriptions, set history and postponed-workout details without rewriting stored JSON. Workspace writes retain owner filters, atomic transactions and revision conflict guards.
 
@@ -110,8 +99,7 @@ Task validation preserves earlier basic details, standalone exercise prescriptio
 | --- | --- | --- |
 | `@internal/lib/services/fitness` | `src/services/fitness/index.ts` | Fitness day changes and the planning services they use |
 | `@internal/lib/services/workout-draft` | `src/services/fitness/workout-draft.ts` | Workout draft targets and additions |
-| `@internal/lib/services/fitness-notifications` | `src/services/notifications/index.ts` | Subscriptions, test delivery and reminder dispatch |
-| `@internal/lib/services/fitness-reminders` | `src/services/notifications/reminders.ts` | Timezone and DST-aware reminder calculations |
+| `@internal/lib/services/fitness-notifications` | `src/services/fitness-notifications/index.ts` | Subscriptions, test delivery and reminder dispatch |
 | `@internal/lib/services/companion-progress` | `src/services/companion/index.ts` | Private feature completion |
 | `@internal/lib/services/rate-limits` | `src/services/rate-limiter/limits.ts` | Studio quotas and attempt limits |
 

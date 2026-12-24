@@ -50,10 +50,10 @@ Studio's editor link stays unchanged. The [handoff adapter](../../apps/devportfo
 Build both fixture apps, then run the checks from the repository root.
 
 ```sh
-pnpm exec vitest run --project mydevportfolio apps/devportfolio/uitests/compatibility/owner-handoff.test.ts
-pnpm --filter mystudio build:e2e
-pnpm --filter mydevportfolio build:e2e
-MYDEVPORTFOLIO_COMPAT=1 pnpm --filter mydevportfolio exec playwright test compatibility
+pnpm exec vitest run --project devportfolio apps/devportfolio/uitests/compatibility/owner-handoff.test.ts
+pnpm --filter devstudio build:e2e
+pnpm --filter devportfolio build:e2e
+MYDEVPORTFOLIO_COMPAT=1 pnpm --filter devportfolio exec playwright test compatibility
 ```
 
 The test servers use Studio on `localhost:3100`, a disposable Supabase transport fixture on `127.0.0.1:3101`, MyDevPortfolio on `127.0.0.1:3102` and a second Studio process with the builder disabled on `localhost:3103`. The [site test](../../apps/devportfolio/uitests/compatibility/pageforge.spec.ts) exercises local PGlite releases. These tests use synthetic sessions. Check the real provider, preview callback configuration and hosted domain routing separately before rollout.

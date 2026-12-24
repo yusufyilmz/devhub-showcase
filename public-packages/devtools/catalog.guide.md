@@ -23,6 +23,6 @@ These commands are registered only in the MyStudio workspace: `devtools publish`
 Edit this guide for authored guidance and `cli/register.ts` for command registration. Do not edit the generated table.
 
 ```sh
-pnpm exec devtools catalogs --package @mystudio/devtools
-pnpm exec devtools catalogs --package @mystudio/devtools --check
+pnpm exec devtools generate catalog --package @mystudio/devtools
+pnpm exec devtools generate catalog --package @mystudio/devtools --check
 ```

@@ -1,8 +1,8 @@
 import { Command } from "commander";
 
-import { runScript } from "../shared/run.ts";
+import { runScript } from "../shared/cli/run.ts";
 
-new Command("check-types")
+new Command("devtools check types")
   .description("Check root and workspace TypeScript projects")
   .allowUnknownOption()
   .argument("[args...]", "Extra arguments for the underlying command")

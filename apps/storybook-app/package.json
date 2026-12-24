@@ -8,7 +8,7 @@
     "build-storybook": "storybook build",
     "build-storybook:ui": "STORYBOOK_SCOPE=ui storybook build",
     "chromatic": "chromatic",
-    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
+    "depcheck": "devtools check depcheck --workspace \"$PWD\"",
     "dev": "vite",
     "format": "biome format --write .",
     "format:check": "biome format .",

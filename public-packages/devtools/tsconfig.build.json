@@ -11,11 +11,8 @@
     "**/*.test.ts",
     "**/vitest.config.ts",
     "mystudio",
-    "mocks",
-    "support",
-    "vitest",
-    "skills/fixture.ts",
-    "pack/pack-templates.ts"
+    "testing",
+    "agents/skills/fixture.ts"
   ],
   "extends": "./tsconfig.json"
 }

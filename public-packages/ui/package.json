@@ -337,8 +337,8 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check:conventions": "devtools check-conventions --path public-packages/ui",
-    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
+    "check:conventions": "devtools check conventions --path public-packages/ui",
+    "depcheck": "devtools check depcheck --workspace \"$PWD\"",
     "prepack": "pnpm run build && node scripts/pack-catalog.mjs",
     "postpack": "node scripts/pack-catalog.mjs --clean",
     "test": "vitest run",
@@ -382,6 +382,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "storybook": "catalog:",
+    "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

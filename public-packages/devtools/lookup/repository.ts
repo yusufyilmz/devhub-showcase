@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { parse } from "@babel/parser";
 
-import { workspacePackageDirs } from "../shared/repository.ts";
+import { workspacePackageDirs } from "../shared/repository/repository.ts";
 import { digest } from "./markdown.ts";
 
 interface ArtifactReader {

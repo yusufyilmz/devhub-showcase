@@ -15,8 +15,8 @@ The deployed demo setup is an explicit administrative action. Its temporary Pro 
 For future setup, the server-only helper is:
 
 ```sh
-pnpm --filter web demo:seed --owner-id VERIFIED_ACCOUNT_UUID
-pnpm --filter web demo:seed --owner-id VERIFIED_ACCOUNT_UUID --apply --grant-pro
+pnpm --filter devstudio demo:seed --owner-id VERIFIED_ACCOUNT_UUID
+pnpm --filter devstudio demo:seed --owner-id VERIFIED_ACCOUNT_UUID --apply --grant-pro
 ```
 
 Run with server environment configuration in the web app's ignored .env.local or process environment. A Stripe test key is required. The first command is a dry run. Existing grants, real portfolios, published records, nonempty workspaces, non-Google accounts and the main portfolio are rejected. The helper is not a public HTTP endpoint. Its final profile write checks ownership, revision and publication again to avoid overwriting a concurrent edit. It never resets usage or existing grants.

@@ -10,7 +10,7 @@ import {
 } from "@internal/types";
 import type { SupabaseDbClient } from "@internal/types/supabase";
 
-import { PageForgePersistenceError } from "../../services/pageforge/errors";
+import { PageForgePersistenceError } from "./errors";
 
 const releaseSchema = z.object({
   alternates: z.record(z.string(), z.string()).default({}),

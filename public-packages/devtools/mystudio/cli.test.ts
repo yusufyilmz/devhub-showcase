@@ -4,9 +4,9 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { project } from "../agents/skills/fixture.ts";
 import { configFile } from "../shared/configs.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { project } from "../skills/fixture.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 
 const folder = join(import.meta.dirname, "..");
 const { bin } = JSON.parse(readFileSync(join(folder, "package.json"), "utf8"));
@@ -55,7 +55,7 @@ describe("workspace CLI", () => {
     expect(local.stdout).toContain("--development");
     const linked = run(client.root, "--help");
     expect(linked.status, linked.stderr).toBe(0);
-    expect(linked.stdout).toContain("check-imports");
+    expect(linked.stdout).toContain("check");
     expect(linked.stdout).not.toContain("MyStudio");
     expect(run(client.root, "setup", "--help").stdout).not.toContain("--development");
     const unavailable = run(client.root, "setup");
@@ -65,8 +65,8 @@ describe("workspace CLI", () => {
 
   it("selects the Studio dependency rules and keeps shared defaults for other checks", () => {
     expect(configFile(".dependency-cruiser.cjs")).toBe(
-      join(import.meta.dirname, "configs/.dependency-cruiser.cjs"),
+      join(repoRoot, ".config/.dependency-cruiser.cjs"),
     );
-    expect(configFile(".jscpd.json")).toBe(join(folder, "mystudio/configs/.jscpd.json"));
+    expect(configFile("jscpd.json")).toBe(join(repoRoot, ".config/jscpd.json"));
   });
 });

@@ -5,7 +5,7 @@
   "scripts": {
     "build": "next build",
     "build:e2e": "node uitests/build-fixture-app.mjs",
-    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
+    "depcheck": "devtools check depcheck --workspace \"$PWD\"",
     "dev": "next dev --hostname=127.0.0.1 --port=3002",
     "lint": "biome lint .",
     "start": "next start --port=3002",

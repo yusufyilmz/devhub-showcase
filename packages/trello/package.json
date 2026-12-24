@@ -10,7 +10,7 @@
   "main": "src/index.ts",
   "scripts": {
     "build": "tsdown",
-    "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
+    "depcheck": "devtools check depcheck --workspace \"$PWD\"",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "lint": "biome lint .",

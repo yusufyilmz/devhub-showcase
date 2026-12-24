@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 
-import { oxc } from "./public-packages/devtools/vitest/shared.ts";
+import { oxc } from "./public-packages/devtools/testing/shared.ts";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 

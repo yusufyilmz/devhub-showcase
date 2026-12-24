@@ -25,9 +25,9 @@
     "envMode": "strict",
     "inputs": [
       "pnpm-workspace.yaml",
-      "public-packages/devtools/tsconfig/*.json",
-      "public-packages/devtools/tsconfig/*.d.ts",
-      "public-packages/devtools/tsdown/*.ts"
+      "public-packages/devtools/compile/typescript/*.json",
+      "public-packages/devtools/compile/typescript/*.d.ts",
+      "public-packages/devtools/compile/tsdown/*.ts"
     ],
     "passThroughEnv": ["NODE_OPTIONS"],
     "remoteCache": { "enabled": true, "signature": true },
@@ -44,7 +44,6 @@
         "//#check:circular"
       ]
     },
-    "//#check:assist": { "cache": false },
     "//#check:boundaries": { "cache": false },
     "//#check:build": { "cache": false },
     "//#check:bundle-size": { "cache": false },
@@ -56,6 +55,7 @@
     "//#check:coverage": { "cache": false },
     "//#check:css": { "cache": false, "dependsOn": ["//#check:source:scan"] },
     "//#check:depcheck": { "cache": false },
+    "//#check:design": { "cache": false },
     "//#check:docs:format": { "cache": false },
     "//#check:docs:tasks": {
       "dependsOn": ["//#check:agents", "//#check:docs:format", "//#lint:docs"]
@@ -64,7 +64,6 @@
     "//#check:env": { "cache": false },
     "//#check:exports": { "cache": false },
     "//#check:file-size": { "cache": false, "dependsOn": ["//#check:source:scan"] },
-    "//#check:format": { "cache": false },
     "//#check:i18n": { "cache": false },
     "//#check:imports": { "cache": false },
     "//#check:licenses": { "cache": false },
@@ -86,17 +85,22 @@
       "dependsOn": ["//#check:complexity", "//#check:exports", "//#check:lint"]
     },
     "//#check:repository:tasks": {
-      "dependsOn": ["//#check:agents", "//#check:links", "//#check:skills:tasks"]
+      "dependsOn": [
+        "//#check:agents",
+        "//#check:catalogs",
+        "//#check:design",
+        "//#check:docs:format",
+        "//#lint:docs",
+        "//#check:links",
+        "//#check:skills",
+        "//#test:agent-authoring"
+      ]
     },
     "//#check:secrets": { "cache": false },
     "//#check:secrets:worktree": { "cache": false },
     "//#check:security": { "cache": false },
     "//#check:security:prod": { "cache": false },
-    "//#check:skills:strict": { "cache": false },
-    "//#check:skills:tasks": {
-      "dependsOn": ["//#check:skills:validate", "//#test:agent-authoring"]
-    },
-    "//#check:skills:validate": { "cache": false },
+    "//#check:skills": { "cache": false },
     "//#check:source:scan": { "cache": false },
     "//#check:staged:agents": { "cache": false },
     "//#check:staged:biome": { "cache": false },
@@ -121,11 +125,9 @@
     "//#check:ui-catalog": { "cache": false },
     "//#check:ui-effects": { "cache": false },
     "//#check:unit": { "cache": false },
-    "//#check:unused": { "cache": false },
     "//#check:unused:code": { "cache": false },
     "//#check:unused:deps": { "cache": false },
     "//#check:unused:docs": { "cache": false },
-    "//#check:unused:files": { "cache": false },
     "//#check:workspaces:depcheck": { "cache": false },
     "//#health:pr:tasks": {
       "dependsOn": [
@@ -159,13 +161,9 @@
       ]
     },
     "//#test:agent-authoring": { "cache": false },
-    "//#verify:builds": { "cache": false, "dependsOn": ["//#verify:full:tests"] },
     "//#verify:checks": {
       "dependsOn": ["//#check:static", "//#check:security", "//#check:secrets"]
     },
-    "//#verify:full:tasks": { "dependsOn": ["//#verify:builds"] },
-    "//#verify:full:tests": { "cache": false, "dependsOn": ["//#verify:full:types"] },
-    "//#verify:full:types": { "cache": false, "dependsOn": ["//#verify:checks"] },
     "//#verify:tasks": { "dependsOn": ["//#verify:tests"] },
     "//#verify:tests": { "cache": false, "dependsOn": ["//#verify:types"] },
     "//#verify:types": { "cache": false, "dependsOn": ["//#verify:checks"] },

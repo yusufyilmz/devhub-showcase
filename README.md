@@ -119,7 +119,7 @@ flowchart TD
 | [PageForge](packages/pageforge/README.md) and [Storybook](apps/storybook-app/README.md) | Editors, document previews and interactive examples. The owner preview and published site share a page renderer. |
 | [Domain services](packages/lib/CATALOG.md) and [Assistant](packages/assistant/README.md) | Ownership checks, revision handling and persistence. The assistant prepares proposals and renders PDFs. |
 | [Types](packages/types/README.md) and [config](packages/config/README.md) | Document schemas, environment validation and translations. |
-| [Test tooling](public-packages/devtools/vitest/README.md) and [browser journeys](apps/devstudio/uitests/e2e) | Fictional accounts, provider mocks, shared fixtures and Playwright scenarios. |
+| [Test tooling](public-packages/devtools/testing/README.md) and [browser journeys](apps/devstudio/uitests/e2e) | Fictional accounts, provider mocks, shared fixtures and Playwright scenarios. |
 
 The server verifies the session and checks access to each private resource. Supabase enforces row-level security in PostgreSQL. A missing or private username never falls back to another person’s portfolio. See [request and data flows](docs/architecture.md) and the [workspace map](packages/README.md).
 
@@ -180,18 +180,16 @@ Use [the environment example](.env.example) and [configuration guide](docs/conve
 
 ## Everyday commands
 
-Run commands from the repository root. Start with [focused tests](docs/testing.md#focused-runs) for the part you changed. Install Gitleaks for `pnpm check`, `pnpm verify` and `pnpm verify:full`.
+Run commands from the repository root. Start with [focused tests](docs/testing.md#focused-runs) for the part you changed. Install Gitleaks for `pnpm check` and `pnpm verify`.
 
 | Goal | Command |
 | --- | --- |
 | Look up a component and its usage | `pnpm --silent lookup Button --package @mystudio/ui --limit 1` |
 | Check Markdown and local links | `pnpm check:docs` and `pnpm check:links` |
-| Check lint, complexity and package exports | `pnpm check:quick` |
 | Run Vitest or test a Storybook file | `pnpm test:unit` or `pnpm test:storybook <story-file>` |
 | Run Studio browser journeys | Follow the [Playwright setup](docs/testing.md#focused-runs), then `pnpm test:e2e` |
 | Check staged files or verify affected workspaces | `pnpm check` or `pnpm verify` |
 | Build the app or Storybook | `pnpm build:devstudio` or `pnpm build:storybook` |
-| Run full checks, tests, builds and maintenance audits | `pnpm verify:full` |
 | Record a package change and preview pending versions | `pnpm changeset`, then `pnpm changeset:status` |
 | Check that every changed public package has a [changeset](docs/deployments.md#npm-package-checks) | `pnpm verify:changeset` |
 | Test the three npm archives in disposable projects | `pnpm test:publish` |

@@ -1,11 +1,11 @@
 import { existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
-import { projectPath } from "./project.ts";
-import { repoRoot } from "./repository.ts";
+import { projectPath } from "./repository/project.ts";
+import { repoRoot } from "./repository/repository.ts";
 import { readSettings } from "./settings.ts";
 
-const defaults = join(import.meta.dirname, "../checks/configs");
+const defaults = join(import.meta.dirname, "../config");
 
 /** Project-owned inputs such as design snapshots have no bundled fallback. */
 export function projectConfigPath(name: string, root = repoRoot) {

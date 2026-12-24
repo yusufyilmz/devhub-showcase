@@ -3,11 +3,11 @@ import { dirname, resolve } from "node:path";
 
 import { Command } from "commander";
 
+import { runTool } from "../shared/cli/run.ts";
 import { configFile } from "../shared/configs.ts";
-import { repoRoot } from "../shared/repository.ts";
-import { runTool } from "../shared/run.ts";
+import { sourceFiles } from "../shared/filesystem/source-files.ts";
+import { repoRoot } from "../shared/repository/repository.ts";
 import { settings } from "../shared/settings.ts";
-import { sourceFiles } from "../shared/source-files.ts";
 
 const CSS_IMPORT = /^\s*import\s+(?:[^"'\n]*?\sfrom\s+)?["'](\.{1,2}\/[^"']+\.css)["']/gm;
 
@@ -27,7 +27,7 @@ function missingCssImports(paths: string[]) {
   return missing;
 }
 
-new Command("check-imports")
+new Command("devtools check imports")
   .description("Check dependency boundaries with dependency-cruiser")
   .option("--config <file>", "Dependency rules", configFile(".dependency-cruiser.cjs"))
   .option("--output-type <format>", "Output format", "err")

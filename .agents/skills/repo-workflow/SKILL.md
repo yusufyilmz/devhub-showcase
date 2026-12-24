@@ -9,13 +9,13 @@ description: Use when setting up the MyStudio workspace, choosing which checks t
 
 Follow [Start locally](../../../README.md#start-locally) with the Node version in `.nvmrc` and the pnpm version in `package.json`. The README also lists the [database](../../../README.md#local-database-commands) and [everyday](../../../README.md#everyday-commands) commands. These are easy to miss:
 
-- `pnpm start` runs `pnpm --filter mystudio start` to serve the built app.
+- `pnpm start` runs `pnpm --filter devstudio start` to serve the built app.
 - `pnpm --filter storybook-app storybook:kill` stops Storybook on port 6006 and `storybook:clean` deletes its optimizer cache. Port 6006 may hold someone else's session, so check before stopping it.
 
 ## Choose checks
 
 1. Start with the smallest check that covers the changed behavior. Use the [verification gates](../../../AGENTS.md#verification-gates) by change type and [focused runs](../../../docs/testing.md#focused-runs) for one unit or browser test.
-2. During implementation run `pnpm check:quick` and focused tests. For a small change, follow the targeted gates and report skipped checks. For larger changes run `pnpm verify` and the affected builds. Before a PR, or if the affected selection looks incomplete, run `pnpm verify:full`. See [standard checks](../../../docs/testing.md#standard-checks).
+2. During implementation run `pnpm lint` and focused tests. For a small change, follow the targeted gates and report skipped checks. For larger changes and before a PR, run `pnpm verify` and the affected builds. If the affected selection looks incomplete, also run `pnpm test` and `pnpm typecheck`. See [standard checks](../../../docs/testing.md#standard-checks).
 3. After changing exports or catalog inputs, run `pnpm generate:catalogs` and `pnpm check:catalogs`.
 4. If the task is only to verify, leave out commands that write, such as `lint:fix`, `format` and `clean`.
 

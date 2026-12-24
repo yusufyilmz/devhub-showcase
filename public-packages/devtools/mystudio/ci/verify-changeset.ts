@@ -5,7 +5,7 @@ import { join, relative } from "node:path";
 import { parseChangesetFile } from "@changesets/parse";
 import { Command } from "commander";
 
-import { repoRoot, workspacePackageDirs } from "../../shared/repository.ts";
+import { repoRoot, workspacePackageDirs } from "../../shared/repository/repository.ts";
 
 function git(...args: string[]) {
   return execFileSync("git", args, { cwd: repoRoot, encoding: "utf8", stdio: "pipe" }).trimEnd();
@@ -31,8 +31,6 @@ function publicPackages() {
 }
 
 function ships(name: string, path: string) {
-  // The workflow's upload guard runs after packaging and is never part of the archive.
-  if (name === "@mystudio/devtools" && path === "pack/release.mjs") return false;
   if (/\.(?:test|node-test|spec|stories|examples|fixtures|figma|mock|mocks)\./.test(path))
     return false;
   if (/^(?:mystudio|src\/(?:assets|story-helpers))\//.test(path)) return false;
