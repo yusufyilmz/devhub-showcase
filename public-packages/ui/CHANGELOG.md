@@ -1,5 +1,21 @@
 # @mystudio/ui
 
+## 2.2.0
+
+### Minor Changes
+
+- 5e89385: Add the `eclipse`, `folded-light`, `portfolio-halo` and `home-orbit` effects to `Background`, `Card` and page backgrounds.
+- de092e7: Refactors
+- de092e7: Add `@mystudio/ui/page-shell`: the document frame that apps share. Pass the language, mode, theme attributes, an optional boot script, structured data and `background` (any `Background` settings, drawn behind the page), and wrap your providers as children.
+- cf4d5fc: Add `@mystudio/ui/theme/document`, which applies a theme and saved choices to the page (`applyDocumentTheme`, `themeBootstrapScript` with the host's storage key and version), and `useIsMobile` at `@mystudio/ui/is-mobile`. Export `cleanThemePreferences`, `themePreferenceAliases` and the `ThemePreferences` type from `@mystudio/ui/theme/appearance`.
+- 5e89385: `Notifications` takes translated `copy` (including the unread text), `seeAllHref`, an item `href` and a polite `notice` area. Defaults look and behave as before.
+- 5e89385: Add `@mystudio/ui/notification-inbox` (`NotificationInbox`, `NotificationMarkAll`, `PendingFieldset`, `FocusOnMount`), the `useBrowserOnline` and `useNotificationRefresh` hooks on `@mystudio/ui/notifications`, and `unreadBadge="count"` for the bell.
+- cf4d5fc: Add `ToastProvider` and `useNotification` to `@mystudio/ui/toast`. The provider holds the current notification and the show and close actions; place a `ToastViewport` inside it to draw the toast.
+- 5e89385: Add `PageMain` to `@mystudio/ui/page-shell` and `StudioPage` to `@mystudio/ui/studio` for one main landmark with shared widths, heading and an optional page background. `PlatformLayout` accepts `background`.
+- 5e89385: Add `@mystudio/ui/theme/provider` (`createThemeStore`, `ThemeProvider`, `useThemeAccount`, `useThemeSync`, `useThemeSettings`) and the saved theme record helpers in `@mystudio/ui/theme/document`. Add `AppearanceConfigProvider` to `@mystudio/ui/appearance` for translated panel, dialog and toggle text and hidden settings, `closeLabel` on `DialogContent` and `clearLabel` on `SearchBar`.
+  
+  `MouseCircle` now follows the `effect-allow-pointer-effects` setting: it is hidden when pointer effects are off, including through reduced motion or a "none" transition or animation choice.
+
 ## 2.1.0
 
 ### Minor Changes

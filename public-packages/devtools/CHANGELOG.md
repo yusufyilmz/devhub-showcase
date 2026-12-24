@@ -1,5 +1,30 @@
 # @mystudio/devtools
 
+## 2.0.0
+
+### Major Changes
+
+- 652b10a: The default `checkConfigDirectory` is now `.config` instead of `tools/configs`. Move your check overrides and data from `tools/configs/` to `.config/`, or set `"checkConfigDirectory": "tools/configs"` in `repo-cli.json` to keep the old location.
+
+### Minor Changes
+
+- de092e7: Refactors
+- 108d09f: Make `catalogs` and `check-catalogs` fail when a `catalog.guide.md` names a package import missing from `exports` or a `src/` path that does not exist.
+- 108d09f: Add the `catalogOutputs` setting to write a package catalog outside its folder. Catalog generation, lookup and affected lint follow the configured file.
+- cf4d5fc: Add a read-only source convention checker with workspace scoping and JSON diagnostics. It reports dotted module roles and companions whose basename differs from their source, and renames both with `--fix`.
+- cb4474f: `check duplicates` also reads a project override named `jscpd.json`, the new name of the bundled preset. `check ui-effects` also reads its data as `ui-effects-` prefixed files directly in `checkConfigDirectory`.
+- cb4474f: `devtools check skills` now also checks the documents agents read, runs Biome formatting and markdownlint when installed, and accepts `--external`. `--affected` checks the affected files itself instead of running the `check:skills` script.
+  
+  The skill file size warning drops from 65,536 to 8,000 bytes.
+  
+  It also rejects `pnpm --filter` commands that name no package or a missing script.
+- 5e89385: Let `check-conventions` limit the top folders of a source root through `sourceFolders` in `repo-cli.json`, add `--root`, and run its errors on the staged snapshot with `devtools check conventions`.
+
+### Patch Changes
+
+- 652b10a: `check conventions` treats icons built with `createLucideIcon` as React components, so their files use PascalCase.
+- 5e89385: The Vitest preset no longer resolves the removed `runtime` workspace.
+
 ## 1.3.0
 
 ### Minor Changes
