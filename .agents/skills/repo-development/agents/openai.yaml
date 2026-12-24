@@ -1,4 +1,4 @@
 interface:
-  display_name: "Develop MyStudio"
-  short_description: "Route MyStudio changes to the owning code and tests"
+  display_name: "Repository Development"
+  short_description: "Route changes to the owning code and tests"
   default_prompt: "Use $repo-development to trace this change to its owner, implement it and verify the affected behavior."

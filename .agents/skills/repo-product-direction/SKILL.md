@@ -7,7 +7,7 @@ description: "Use when working from a Notion ticket or V12 mockup, or when addin
 
 MyStudio is moving from a portfolio builder to a site platform. Every user-facing change must fit that product and match the finish of the deployed site at <https://mydevstudio.vercel.app/>.
 
-For design planning, visual review or Figma changes, use [design review](../design-review/SKILL.md) with [DESIGN.md](../../../DESIGN.md). For an inventory, [group screens and embedded views by journey](../design-review/workflows/plan-work.md). For implementation, choose the [development workflow](../repo-development/SKILL.md#decision-map).
+For design planning, visual review or Figma changes, use [design review](../design-review/SKILL.md) with [DESIGN.md](../../../DESIGN.md). For an inventory, [group screens and embedded views by journey](../design-review/workflows/plan-work.md). For implementation, choose the [development workflow](../repo-development/references/host.md#decision-map).
 
 1. Read [the product model](references/product-model.md) to place the work: which surface, which route, which audience.
 2. Read [the visual direction](references/visual-direction.md) before writing any markup or CSS. It defines the quality bar and the mistakes to avoid.

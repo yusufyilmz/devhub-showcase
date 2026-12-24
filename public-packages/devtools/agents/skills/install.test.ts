@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 
 import { describe, expect, it, onTestFinished } from "vitest";
 
@@ -36,14 +36,55 @@ describe("skills install", () => {
     expect(f.install(...names).status).toBe(0);
     for (const [name, files] of Object.entries(sharedSkills)) {
       const installed = fs
-        .readdirSync(join(f.root, ".agents/skills", name), { recursive: true })
-        .filter((file) => String(file).endsWith(".md"))
+        .readdirSync(join(f.root, ".agents/skills", name), {
+          recursive: true,
+          withFileTypes: true,
+        })
+        .filter((entry) => entry.isFile())
+        .map((entry) =>
+          relative(join(f.root, ".agents/skills", name), join(entry.parentPath, entry.name)),
+        )
         .sort();
       expect(installed).toEqual(
         [...files, ...(name in skillCatalogs ? ["references/CATALOG.md"] : [])].sort(),
       );
     }
   });
+
+  it("keeps this repository out of the general skills", () => {
+    const f = app();
+    f.install(...names);
+    for (const [name, files] of Object.entries(sharedSkills)) {
+      if (name in skillCatalogs || name === "developing-page") continue;
+      for (const file of files)
+        expect(f.read(`.agents/skills/${name}/${file}`), `${name}/${file}`).not.toMatch(
+          /(?<![@-])mystudio|PageForge|Mezatonline|devstudio|public-packages/i,
+        );
+    }
+  });
+
+  it("also installs the skills a named skill links to", () => {
+    const f = app();
+    const result = f.install("save-tokens");
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("Also installing");
+    expect(fs.readdirSync(join(f.root, ".agents/skills")).sort()).toEqual([
+      "compact-context",
+      "create-skill",
+      "repository-lookup",
+      "save-tokens",
+    ]);
+  });
+
+  it("validates each skill installed on its own", () => {
+    for (const name of names) {
+      const f = app();
+      f.write("DESIGN.md", "# Design\n");
+      expect(f.install(name).status, name).toBe(0);
+      const result = f.run(cli, "validate");
+      expect(result.stdout + result.stderr, name).toContain("0 errors, 0 warnings");
+    }
+  }, 120_000);
 
   it("passes validation once the app has a design guide", () => {
     const f = app();
@@ -83,9 +124,9 @@ describe("skills install", () => {
 
   it("installs only the named skill and rejects an unknown one before writing", () => {
     const f = app();
-    const unknown = f.install("using-mystudio-ui", "repo-ui");
+    const unknown = f.install("using-mystudio-ui", "repo-sections");
     expect(unknown.status).toBe(1);
-    expect(unknown.stderr).toContain("repo-ui");
+    expect(unknown.stderr).toContain("repo-sections");
     expect(f.exists(".agents")).toBe(false);
     expect(f.install("using-mystudio-ui").status).toBe(0);
     expect(fs.readdirSync(join(f.root, ".agents/skills"))).toEqual(["using-mystudio-ui"]);

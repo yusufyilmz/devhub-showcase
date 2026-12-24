@@ -33,10 +33,10 @@ A version that is better built but looks worse is not done. Stop, keep both and 
 2. Composite translucent layers over their backdrop in paint order.
 3. Over gradients and images, measure the weakest area behind the text and report where it is.
 
-Follow the [contrast targets](../../../../DESIGN.md#motion-and-interaction-language) and [screen acceptance checks](../../../../DESIGN.md#visual-acceptance-checklist).
+Follow the contrast targets and screen acceptance checks in [DESIGN.md](../../../../DESIGN.md).
 
 ## Exercise the control
 
-Use pointer, touch and keyboard with overlays and glows on. Check that decoration does not intercept clicks, focus is visible and returns, disabled actions cannot run, selection and errors read without colour and drag has another way. Follow the [44px mobile preference](../../../../DESIGN.md#responsive-layout-and-density).
+Use pointer, touch and keyboard with overlays and glows on. Check that decoration does not intercept clicks, focus is visible and returns, disabled actions cannot run, selection and errors read without colour and drag has another way. Prefer 44px touch targets on mobile, unless the design guide sets another size.
 
-Check saved reactions, prototype playback and [running behaviour](../../../../DESIGN.md#verify-interaction-and-motion) as three separate claims.
+Check saved reactions, prototype playback and running behaviour as three separate claims.

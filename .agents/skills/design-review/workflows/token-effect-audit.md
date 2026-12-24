@@ -1,6 +1,6 @@
 # Token and effect audit
 
-For one component, family, composition or category. Work in order. The rules are in `DESIGN.md`; open each linked section at its step.
+For one component, family, composition or category. Work in order. The rules are in [DESIGN.md](../../../../DESIGN.md); open the matching section at each step.
 
 ## Allowed scope
 
@@ -13,14 +13,14 @@ For one component, family, composition or category. Work in order. The rules are
 
 ## Steps
 
-1. **Scope and reuse.** Record target, IDs, owner, allowed edits, exclusions and baseline, and check the Design Library for each visible part. [Scope and reuse](../../../../DESIGN.md#scope-and-reuse)
-2. **Baseline.** Screenshots and exact layer values before any change. [Capture the baseline](../../../../DESIGN.md#capture-the-baseline)
-3. **Theme bindings.** Colour, type, layout, corners and surface in every mode. [Compare bindings](../../../../DESIGN.md#compare-figma-bindings-with-the-active-theme), [spacing conversions](../../../../DESIGN.md#spacing-conversions)
-4. **Tokens in code.** What the code would use for each value. [Tokens and effects in code](../../../../DESIGN.md#tokens-and-effects-in-code), [additional theme values](../../../../DESIGN.md#additional-theme-values)
-5. **Effects in Figma.** The whole stack, including raw effects without a style. [Effects in Figma](../../../../DESIGN.md#effects-in-figma), [recipes](../../../../DESIGN.md#effects-and-motion-variables)
-6. **Shadows.** One elevation per visible surface. [Which components need a shadow](../../../../DESIGN.md#which-components-need-a-shadow)
-7. **Interaction and motion.** [Verify interaction](../../../../DESIGN.md#verify-interaction-and-motion)
-8. **Visual checks.** Themes, widths, density, shadow strength and intensity. [Visual verification](../../../../DESIGN.md#visual-verification-and-checks)
-9. **Report.** Rescan the same layers and report before and after. [Batch report](../../../../DESIGN.md#batch-report)
+1. **Scope and reuse.** Record target, IDs, owner, allowed edits, exclusions and baseline, and check the design library for each visible part.
+2. **Baseline.** Screenshots and exact layer values before any change.
+3. **Theme bindings.** Colour, type, layout, corners and surface in every mode, including spacing conversions.
+4. **Tokens in code.** What the code would use for each value, including extra theme values.
+5. **Effects in Figma.** The whole stack, including raw effects without a style.
+6. **Shadows.** One elevation per visible surface.
+7. **Interaction and motion.** Verify hover, focus, pressed states, motion and reduced motion.
+8. **Visual checks.** Themes, widths, density, shadow strength and intensity.
+9. **Report.** Rescan the same layers and report before and after.
 
-Finish with the [execution checklist](../../../../DESIGN.md#execution-checklist). Pilot one family with a nested surface before expanding, and review shared primitives before what uses them.
+Finish with the design guide's execution checklist if it has one. Pilot one family with a nested surface before expanding, and review shared primitives before what uses them.

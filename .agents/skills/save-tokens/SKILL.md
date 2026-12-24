@@ -5,6 +5,8 @@ description: "Use at the start of a task that needs more than a few tool calls, 
 
 # Spend fewer tokens
 
+If this skill's folder has `references/host.md`, read it for this repository's paths, commands and extra rules.
+
 Every step sends the whole conversation again. A long session with many small steps costs more than anything else, so keep sessions short, steps few and results small. Never save tokens by skipping a needed check or hiding a failure.
 
 ## Before you start
@@ -17,7 +19,7 @@ Every step sends the whole conversation again. A long session with many small st
 
 | Need | Do | Avoid |
 | --- | --- | --- |
-| Find a component, export, owner or guide | [Lookup](../repository-lookup/SKILL.md) with the exact name, `--limit 1 --max-tokens 1000` | `grep` across `apps` and `packages` |
+| Find a component, export, owner or guide | [Lookup](../repository-lookup/SKILL.md) with the exact name, `--limit 1 --max-tokens 1000` | `grep` across the whole repository |
 | Find other text | Search one folder. Start with `-l`, or cap the output with `head` | Printing every match |
 | Read a file over 300 lines | Find the line with `grep -n`, then read that range | Reading it whole, or `cat` |
 | Read the same file again | Only after it changed, and only the changed part | Checking an edit that succeeded |
@@ -30,7 +32,7 @@ Every step sends the whole conversation again. A long session with many small st
 Keep the real exit code. Do not pipe a check into `head` or `tail`.
 
 ```sh
-pnpm check:docs >"$TMPDIR/docs.log" 2>&1; code=$?; echo "exit $code"; [ "$code" = 0 ] || grep -nE "ERROR|error|FAIL|×" "$TMPDIR/docs.log" | head -20
+pnpm exec devtools check docs >"$TMPDIR/docs.log" 2>&1; code=$?; echo "exit $code"; [ "$code" = 0 ] || grep -nE "ERROR|error|FAIL|×" "$TMPDIR/docs.log" | head -20
 ```
 
 If the same error survives two fixes, stop patching. Find the cause again before a third try.

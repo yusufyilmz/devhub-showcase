@@ -12,4 +12,4 @@ One receipt per batch, in the existing plan or task when asked to record it.
 | Status    | Design, React, Storybook and Code Connect recorded separately                |
 | Next      | Next action, owner or blocker, what was left unchanged                       |
 
-Follow the [batch report](../../../../DESIGN.md#batch-report) for counts. A design pass does not complete an implementation task.
+Follow the batch report rules in [DESIGN.md](../../../../DESIGN.md) for counts. A design pass does not complete an implementation task.

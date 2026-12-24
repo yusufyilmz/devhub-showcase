@@ -35,7 +35,7 @@ The description is all an agent sees when choosing a skill, and long skill lists
 | --- | --- |
 | "Helps with billing." | No trigger |
 | "Use for billing. Reads the webhook, checks the signature, then updates the plan." | The steps replace the skill |
-| "Use when Stripe checkout, webhooks, plan changes or premium access fail or need changing, including duplicate events. For prices shown on a page, use repo-ui." | Situations, symptoms and a boundary |
+| "Use when Stripe checkout, webhooks, plan changes or premium access fail or need changing, including duplicate events. For prices shown on a page, use the UI skill." | Situations, symptoms and a boundary |
 
 Name a new skill after the action or subject a user would mention, such as `developing-page`. Keep the name of an existing skill, because routes and links depend on it.
 
@@ -65,17 +65,8 @@ If a section does not apply, remove it and say why in the handoff. Take facts fr
 - When a skill covers alternatives, such as several providers, keep the choice in `SKILL.md` and give each alternative its own file, so an agent reads only one. Start a linked file longer than 300 lines with a table of contents.
 - Link skills and files with normal Markdown links and say whether the reader must open them. An `@path` reference loads the whole file at once.
 - For workflows that modify files or external data, specify the required authorization, when to stop and how to recover the affected work without overwriting other edits.
-- `scripts/` holds deterministic work that agents would otherwise rewrite. Document inputs and failures, and colocate a test. Check `pnpm skills` for an existing command first.
+- `scripts/` holds deterministic work that agents would otherwise rewrite. Document inputs and failures, and colocate a test. Check `pnpm exec devtools --help` for an existing command first.
 - `assets/` holds templates and fixtures used in the output. Keep secrets, customer content and compiled binaries out.
-
-## Skills that other apps install
-
-`using-mystudio-ui`, `using-mystudio-services` and `developing-page` are also copied into apps such as Mezatonline, where this repository's files do not exist.
-
-- `SKILL.md` and any shared workflow link only to files inside the skill's own folder and to the root `DESIGN.md`. Link `DESIGN.md` without a heading anchor, since headings differ between apps. `references/CATALOG.md` is generated from the package, here by `pnpm generate:catalogs` and in other apps by the install command. Name package files by their installed place, such as `docs/styling.md` in `@mystudio/ui`, and other skills by name.
-- Put this repository's paths, callers, limits and commands in `references/host.md`. It is optional in other apps, so name it as text and write "if the folder has it". Keep the skill usable without it.
-- Other apps get them with `pnpm exec devtools skills install <name>`. List every shared file in `sharedSkills` in [install.ts](../../../../public-packages/devtools/agents/skills/install.ts). Files not listed, such as `references/evaluation.md`, stay here. A change to a shared file needs a `@mystudio/devtools` changeset.
-- The installed package can be older than the skill. Tell the reader to confirm new exports and props first.
 
 ## Match the form to the failure
 
@@ -100,13 +91,13 @@ Avoid "unless it matters" and similar endings. They hand the decision back to th
 - Describe the method, not the session that led to it.
 - Use one name for each thing throughout the skill.
 - Point to `--help` for long flag lists.
-- State each rule once within a skill. Link to `AGENTS.md`, `docs/conventions.md` and the [workspace map](../../repo-architecture/references/workspace.md) instead of copying whole package guides that will drift.
+- State each rule once within a skill. Link to `AGENTS.md` and the owning docs instead of copying whole package guides that will drift.
 - Leave out general knowledge the agent already has. Keep repository facts, traps and commands.
 - Avoid dated status, ticket progress and local preview IDs. They go stale quickly.
 - Write original text. Check the license before including outside material, and avoid runtime dependencies on upstream repositories or network access.
 - A skill must do what its description says and nothing hidden. Never include credentials, ways around access checks or instructions that send data elsewhere.
-- Mark quoted examples clearly and remove scaffold placeholders. The [project settings](../../../../repo-cli.json) list retired names and editor requirements.
+- Mark quoted examples clearly and remove scaffold placeholders. The project's `repo-cli.json`, if present, lists retired names and editor requirements.
 
 ## What the checks prove
 
-`pnpm check:skills` validates frontmatter, links, size, placeholders and Markdown formatting. Run `pnpm test:agent-authoring` for the helper tests. It also warns above 800 lines or 20,000 bytes. It cannot show that a skill triggers, works in every runtime or gives correct advice.
+`devtools check skills` validates frontmatter, links, size, placeholders and Markdown formatting. It also warns above 800 lines or 20,000 bytes. It cannot show that a skill triggers, works in every runtime or gives correct advice.

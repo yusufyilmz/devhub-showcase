@@ -5,7 +5,9 @@ description: "Create, review or improve skills in .agents/skills. Use when addin
 
 # Author a repository skill
 
-A skill earns its place when the task recurs and an agent would get it wrong without help. Put one-off facts in docs, rules that always apply in [rules.yaml](../../rules.yaml) and isolated delegated work in a [subagent](../create-subagent/SKILL.md).
+If this skill's folder has `references/host.md`, read it for this repository's paths, commands and extra rules.
+
+A skill earns its place when the task recurs and an agent would get it wrong without help. Put one-off facts in docs, rules that always apply in `AGENTS.md` or `.agents/rules.yaml` and isolated delegated work in a subagent.
 
 ## Where the result belongs
 
@@ -18,7 +20,7 @@ A skill earns its place when the task recurs and an agent would get it wrong wit
   assets/         # optional: templates and fixtures used in the output
 ```
 
-Edit only `.agents/skills`. `.claude/skills` and `.codex/skills` are links to it, and `pnpm skills symlink` can add the optional `.cursor/skills` link. Never write a separate copy into a linked folder.
+Edit only `.agents/skills`. `pnpm exec devtools skills symlink` links the editor folders, such as `.claude/skills`, to it. Never write a separate copy into a linked folder.
 
 ## Procedure
 
@@ -30,22 +32,20 @@ Give each skill one reusable capability.
 4. Write the [description](references/authoring-standards.md#description) from the user's words, without the steps. Choose the [form of each instruction](references/authoring-standards.md#match-the-form-to-the-failure) from what goes wrong without it.
 5. Check every path, command, export and link against the current source. Stale facts do more harm than missing ones because agents trust them.
 6. [Test the behavior](references/testing-skills.md). Ask before starting agents. Work on one skill at a time.
-7. Run `pnpm check:skills`, `pnpm check:docs` and `pnpm check:links`. After adding, renaming or removing a skill, update the routes in [rules.yaml](../../rules.yaml) and run `pnpm generate:agents-md`.
+7. Run `pnpm exec devtools check skills`, `check docs` and `check links`. If the repository generates `AGENTS.md`, update the routes in `.agents/rules.yaml` after adding, renaming or removing a skill and run `pnpm exec devtools generate agents`.
 
 ## Scaffold
 
 ```sh
-pnpm skills scaffold <name> --description "Use when ..." --dry-run
-pnpm skills scaffold <name> --description "Use when ..."
+pnpm exec devtools skills scaffold <name> --description "Use when ..." --dry-run
+pnpm exec devtools skills scaffold <name> --description "Use when ..."
 ```
 
-The first command only lists the files. The second writes `SKILL.md`, `references/overview.md` and `workflows/overview.md`. Each part to fill in is marked, and `pnpm check:skills` fails until you complete it or delete the file. Rename the two overview files after their content.
+The first command only lists the files. The second writes `SKILL.md`, `references/overview.md` and `workflows/overview.md`. Each part to fill in is marked, and `devtools check skills` fails until you complete it or delete the file. Rename the two overview files after their content.
 
 - Always pass `--description`. Without it the skill gets a generic one that triggers nothing.
 - An invalid name or description stops the command. If the folder exists, the command changes nothing and exits 1. Read that skill and edit it instead.
 - `scripts/` and `assets/` are not created. Add them only when needed.
-
-To change what new skills start with, edit the [templates](../../../public-packages/devtools/agents/skills/templates) or [scaffold.ts](../../../public-packages/devtools/agents/skills/scaffold.ts), not a second scaffolder. The checks are in [validate.ts](../../../public-packages/devtools/agents/skills/validate.ts). Both ship in `@mystudio/devtools`, so add a changeset.
 
 ## Common mistakes
 

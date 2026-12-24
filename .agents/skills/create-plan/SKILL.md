@@ -5,6 +5,8 @@ description: "Write, resume or check off implementation plans in .agents/plans. 
 
 # Plan and track implementation
 
+If this skill's folder has `references/host.md`, read it for this repository's paths, commands and extra rules.
+
 Plans outlive a session, and another agent often executes them. The file alone must show what is done, why, and everything the planner learned about the code, so the executor does not repeat the research.
 
 - **New plan.** Read the affected source first, then fill the [template](references/plan-template.md) at `.agents/plans/YYYY-MM-DD-short-slug.md`. The [workflow](workflows/plan-and-execute.md#write) covers ordering and scope. Record [codebase findings](workflows/plan-and-execute.md#record-findings) as you read, not from memory at the end. A new plan is ready when someone with only that file could carry it out. It needs:

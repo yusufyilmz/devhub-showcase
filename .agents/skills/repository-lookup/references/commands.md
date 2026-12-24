@@ -1,6 +1,6 @@
 # Lookup options
 
-Use Node from `.nvmrc` and the repository pnpm version. Run `pnpm --silent lookup "Button"` for one JSON page across symbols, catalogs, capabilities, docs, skills, design and Figma. Search text uses every query word. Export names are case-sensitive.
+Use Node from `.nvmrc` and the repository pnpm version. Run `pnpm --silent exec devtools lookup "Button"` for one JSON page across symbols, catalogs, capabilities, docs, skills, design and Figma. Search text uses every query word. Export names are case-sensitive.
 
 | Option                  | Meaning                                                                |
 | ----------------------- | ---------------------------------------------------------------------- |
@@ -11,7 +11,7 @@ Use Node from `.nvmrc` and the repository pnpm version. Run `pnpm --silent looku
 | `--max-tokens <number>` | Limit the whole response, default 4000.                                |
 | `--cursor <cursor>`     | Continue with the same query and filters.                              |
 
-For a complete record run `pnpm --silent lookup '<id>'` with a current result or locator ID.
+For a complete record run `pnpm --silent exec devtools lookup '<id>'` with a current result or locator ID.
 
 ## Symbol usage
 

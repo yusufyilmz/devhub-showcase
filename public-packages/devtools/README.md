@@ -480,7 +480,16 @@ pnpm exec devtools skills install using-mystudio-ui --dry-run
 pnpm exec devtools skills install using-mystudio-ui
 ```
 
-Name one or more of `using-mystudio-ui`, `using-mystudio-services` and `developing-page`. Without a name the command lists them and exits 1. Each skill is copied into the app's `.agents/skills`. The command also writes the package's catalog to `references/CATALOG.md` in the skill, from the installed release of `@mystudio/ui` or `@mystudio/services`. If the package is missing or its release has no catalog, the command exits 1. The skills also link to `DESIGN.md` at the project root.
+Name one or more shared skills. Without a name the command lists them and exits 1.
+
+| Area | Skills |
+| --- | --- |
+| `@mystudio` packages | `using-mystudio-ui`, `using-mystudio-services`, `developing-page` |
+| Repository work | `repo-development`, `repo-workflow`, `repo-pr`, `repo-review`, `repo-ui`, `repo-storybook`, `repository-lookup` |
+| Design | `design-review`, `design-implementation` |
+| Agents and sessions | `create-plan`, `create-skill`, `create-subagent`, `compact-context`, `save-tokens` |
+
+Skills that a named skill links to are installed with it. Each one is copied into the app's `.agents/skills`. For the `using-mystudio-*` skills the command also writes the package's catalog to `references/CATALOG.md`, from the installed release of `@mystudio/ui` or `@mystudio/services`. If the package is missing or its release has no catalog, the command exits 1. Some skills link to `DESIGN.md` at the project root.
 
 After updating a package, run `devtools generate catalog` to refresh these catalogs. `devtools check catalogs` reports a stale one.
 

@@ -5,7 +5,7 @@ Store each agent in `.agents/agents/<kebab-case-name>.md`. `.claude/agents` is a
 ```md
 ---
 name: access-reviewer
-description: Review MyStudio server changes for authorization regressions. Use when a diff touches identity, permissions or ownership.
+description: Review server changes for authorization regressions. Use when a diff touches identity, permissions or ownership.
 tools: Read, Grep, Glob
 model: inherit
 ---
@@ -23,7 +23,7 @@ Return:
 - Open questions.
 ```
 
-See [security-reviewer](../../../agents/security-reviewer.md) for a complete example.
+Read an existing file in `.agents/agents` for a complete example.
 
 ## Tools
 

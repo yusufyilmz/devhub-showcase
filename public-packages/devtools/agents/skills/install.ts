@@ -8,7 +8,58 @@ import { logError, logInfo } from "../../shared/logger/log.ts";
 
 /** Skills other apps can install, with the files that work outside this repository. */
 export const sharedSkills: Record<string, readonly string[]> = {
+  "compact-context": ["SKILL.md"],
+  "create-plan": [
+    "SKILL.md",
+    "references/plan-template.md",
+    "scripts/mark-task.mjs",
+    "workflows/plan-and-execute.md",
+  ],
+  "create-skill": [
+    "SKILL.md",
+    "references/authoring-standards.md",
+    "references/testing-skills.md",
+    "workflows/create-and-evaluate.md",
+  ],
+  "create-subagent": [
+    "SKILL.md",
+    "references/claude-agent-format.md",
+    "scripts/scaffold-agent.mjs",
+    "workflows/create-and-review.md",
+  ],
+  "design-implementation": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "workflows/build-from-figma.md",
+    "workflows/code-connect.md",
+    "workflows/compare-and-sync.md",
+  ],
+  "design-review": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/figma-craft.md",
+    "references/library-organization.md",
+    "references/property-sheet.md",
+    "references/review-receipt.md",
+    "references/visual-quality.md",
+    "workflows/component-review.md",
+    "workflows/create-component.md",
+    "workflows/finishing-pass.md",
+    "workflows/page-art-direction.md",
+    "workflows/plan-work.md",
+    "workflows/sections.md",
+    "workflows/token-effect-audit.md",
+    "workflows/variable-migration.md",
+  ],
   "developing-page": ["SKILL.md", "workflows/generic-page.md"],
+  "repo-development": ["SKILL.md", "agents/openai.yaml"],
+  "repo-pr": ["SKILL.md"],
+  "repo-review": ["SKILL.md"],
+  "repo-storybook": ["SKILL.md"],
+  "repo-ui": ["SKILL.md", "references/rendered-review.md"],
+  "repo-workflow": ["SKILL.md"],
+  "repository-lookup": ["SKILL.md", "references/commands.md", "workflows/search-and-stop.md"],
+  "save-tokens": ["SKILL.md"],
   "using-mystudio-services": ["SKILL.md"],
   "using-mystudio-ui": [
     "SKILL.md",
@@ -27,8 +78,21 @@ function sourceDir() {
     : fileURLToPath(new URL("../../../../.agents/skills/", import.meta.url));
 }
 
+/** The named skills and every shared skill their files link to, directly or through another one. */
+function withLinkedSkills(source: string, names: string[]) {
+  const all = new Set(names);
+  // A Set iterates over entries added during the loop, so this follows links to any depth.
+  for (const name of all)
+    for (const file of sharedSkills[name] ?? []) {
+      const content = fs.readFileSync(path.join(source, name, file), "utf8");
+      for (const [, linked = ""] of content.matchAll(/\]\((?:\.\.\/)+([a-z0-9-]+)\//g))
+        if (linked in sharedSkills) all.add(linked);
+    }
+  return [...all];
+}
+
 /**
- * Copy the named shared skills into `.agents/skills` and write each skill's catalog from the installed
+ * Copy the named shared skills, and the ones they link to, into `.agents/skills` and write each skill's catalog from the installed
  * package. An app can keep its own notes in
  * `references/host.md`, which is never touched. A skill with local edits is left whole unless `force`
  * is set.
@@ -49,7 +113,12 @@ export function installSkills(
   let needsDesign = false;
   let failed = false;
 
-  for (const name of new Set(names)) {
+  const selected = withLinkedSkills(source, names);
+  const linked = selected.filter((name) => !names.includes(name));
+  if (linked.length)
+    logInfo(`Also installing ${linked.join(", ")}: the named skills link to them.`);
+
+  for (const name of selected) {
     const target = path.join(root, ".agents", "skills", name);
     const relative = path.relative(root, target);
     const changed: { content: string; file: string }[] = [];

@@ -25,7 +25,7 @@ If you may start agents, run the cases before writing and record what fails. See
 Before writing, read the source, its callers, its tests and the owning docs. Note the files, symbols, limits and failure cases you find, because they become the skill's content. For a new skill, scaffold it, fill in every section of `SKILL.md` to the [depth standard](../references/authoring-standards.md#depth) and delete the files you do not need:
 
 ```sh
-pnpm skills scaffold short-skill-name --description "What it does. Use when ..."
+pnpm exec devtools skills scaffold short-skill-name --description "What it does. Use when ..."
 ```
 
 Choose the [form for each instruction](../references/authoring-standards.md#match-the-form-to-the-failure) from what went wrong. Move detail into linked files only when it is not needed every time. Then reread the result as an agent with no context from this session. Wherever that agent would have to search or guess, add the fact.
@@ -33,16 +33,16 @@ Choose the [form for each instruction](../references/authoring-standards.md#matc
 ## 5. Check
 
 ```sh
-pnpm check:skills
-pnpm check:docs
-pnpm check:links
-pnpm check:skills --audit
-pnpm skills symlink --dry-run
+pnpm exec devtools check skills
+pnpm exec devtools check docs
+pnpm exec devtools check links
+pnpm exec devtools check skills --audit
+pnpm exec devtools skills symlink --dry-run
 ```
 
-Run each changed helper’s tests directly, including any outside the [root test list](../../../../package.json). Exercise the actual command on a fixture and check both its output and side effects.
+Run each changed helper’s tests directly, including any outside the root test script. Exercise the actual command on a fixture and check both its output and side effects.
 
-`--audit` compares sizes and suggests overlaps. Read both passages before merging them, since some repetition is deliberate routing. Preview header and Markdown repairs with `pnpm fix:skills --dry-run`.
+`--audit` compares sizes and suggests overlaps. Read both passages before merging them, since some repetition is deliberate routing. Preview header and Markdown repairs with `pnpm exec devtools check skills --fix --dry-run`.
 
 ## 6. Test the behavior
 

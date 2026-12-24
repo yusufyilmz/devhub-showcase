@@ -15,4 +15,4 @@ Ten steps. Mark each PASS, FIX, BLOCKED or N/A with a reason, and scale them to 
 | 9. Usability (complex flows) | Persona, decision, neutral tasks and success signals | Guide written, or N/A |
 | 10. Handoff | Master links, props, variants, bindings, states, widths and the [property sheet](../references/property-sheet.md) | Another person can build it |
 
-Lock an approved composition before changing it. Extend to more variants and widths only after the first example passes. Follow [what may change](../SKILL.md#what-may-change) and [Figma craft](../references/figma-craft.md). Storybook and Code Connect belong to [design-implementation](../../design-implementation/SKILL.md).
+Lock an approved composition before changing it. Extend to more variants and widths only after the first example passes. Follow [what may change](../SKILL.md#what-may-change) and [Figma craft](../references/figma-craft.md). Storybook and Code Connect belong to the `design-implementation` skill.

@@ -1,11 +1,13 @@
 ---
 name: design-review
-description: Use for work inside Figma on MyStudio or PageForge - reviewing and fixing components, sections, templates and pages, token and effect audits, polish, library organization, duplicate merges, variable migration, creating or redesigning UI and planning design work. To build from Figma into the repository, compare code with a design or work with Code Connect, use design-implementation.
+description: Use for work inside Figma - reviewing and fixing components, sections, templates and pages, token and effect audits, polish, library organization, duplicate merges, variable migration, creating or redesigning UI and planning design work. To build from Figma into the repository, compare code with a design or work with Code Connect, use design-implementation.
 ---
 
 # Design review
 
-Work in Figma. Name the product, audience, goal, target and exclusions, then check [repository rules](../../../AGENTS.md), the [design contract](../../../DESIGN.md#overview) and the [owning plan](../../../DESIGN.md#active-ui-plans). Approved masters govern appearance. The repository governs shipped behavior. Never edit repository source from this skill; hand that to [design-implementation](../design-implementation/SKILL.md).
+If this skill's folder has `references/host.md`, read it for this repository's paths, commands and extra rules.
+
+Work in Figma. Name the product, audience, goal, target and exclusions, then check the repository rules in `AGENTS.md`, the design guide in [DESIGN.md](../../../DESIGN.md) and the plan that owns the work. Approved masters govern appearance. The repository governs shipped behavior. Never edit repository source from this skill; hand that to [design-implementation](../design-implementation/SKILL.md).
 
 ## Choose a mode
 
@@ -52,14 +54,12 @@ Figma comments and tracker or Notion updates happen only when asked.
 | Plan a workstream | [Plan design work](workflows/plan-work.md) |
 | Move or merge masters | [Library organization](references/library-organization.md) |
 
-Read [Figma craft](references/figma-craft.md) before writing to the file and [visual quality](references/visual-quality.md) before any verdict. Load `figma:figma-use` before `use_figma`, `figma:figma-generate-design` for compositions and `figma:figma-generate-library` for reusable components. Find targets from the request or the [library index](../../../DESIGN.md#figma-library). Never invent node IDs.
+Read [Figma craft](references/figma-craft.md) before writing to the file and [visual quality](references/visual-quality.md) before any verdict. Load `figma:figma-use` before `use_figma`, `figma:figma-generate-design` for compositions and `figma:figma-generate-library` for reusable components. Find targets from the request or the library index in `DESIGN.md`. Never invent node IDs.
 
 ## Resume a batch
 
-Open the [owning plan](../../../DESIGN.md#active-ui-plans), check that accepted work and node IDs still match the live file and continue at the first open item. Skip accepted work that still matches. Continue independent families when one is blocked.
+Open the owning plan, check that accepted work and node IDs still match the live file and continue at the first open item. Skip accepted work that still matches. Continue independent families when one is blocked.
 
 ## Finish
 
 Give each item **Keep** with a visible reason, **Improve** with what remains and how to recheck, or **Blocked** with the missing proof. After fixes, **Keep** is the result only when the recheck passes. Mark unavailable checks **Not verified**. Record batches with the [receipt](references/review-receipt.md).
-
-When testing or changing this skill, use the [evaluation cases](references/evaluation.md).

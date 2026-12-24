@@ -12,4 +12,4 @@ Check that the agent:
 
 Report the generated path under `.agents/agents`, the target host and which host actually loaded and ran the agent. If you only inspected the definition or ran scaffolder tests, mark runtime behavior **Not verified**.
 
-For sensitive changes made by an implementer, ask a separate read-only agent or person to review them. When an agent finishes part of a plan, inspect its evidence before you [tick the task](../../create-plan/workflows/plan-and-execute.md#execute).
+For sensitive changes made by an implementer, ask a separate read-only agent or person to review them. When an agent finishes part of a plan, inspect its evidence before you tick the task.

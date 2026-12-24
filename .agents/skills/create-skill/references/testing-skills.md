@@ -81,4 +81,4 @@ If the `skill-creator` skill is installed, its scripts can run this loop, collec
 - Remove instructions that changed nothing or sent agents on detours.
 - Rerun all cases, not only the failed one. Stop when the user is satisfied, the cases pass, or two rounds bring no improvement. Report which one it was.
 
-Keep cases worth rerunning in the skill's `references/evaluation.md`, as [design review](../../design-review/references/evaluation.md) does. Leave run output out of the repository.
+Keep cases worth rerunning in the skill's `references/evaluation.md`. Leave run output out of the repository.

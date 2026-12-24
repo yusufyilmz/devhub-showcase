@@ -21,7 +21,7 @@ One JSON response includes counts for symbols, catalogs, capabilities, docs, ski
 
 ## Product scope
 
-Use the [workspace map](skills/repo-architecture/references/workspace.md) to choose an owner. For implementation, use the [development decision map](skills/repo-development/SKILL.md#decision-map) and the [Studio app workflow](skills/repo-development/workflows/studio.md). For design and Figma work, use [design review](skills/design-review/SKILL.md) for Figma or [design implementation](skills/design-implementation/SKILL.md) for code, with the [local design guide](../DESIGN.md).
+Use the [workspace map](skills/repo-architecture/references/workspace.md) to choose an owner. For implementation, use the [development decision map](skills/repo-development/references/host.md#decision-map) and the [Studio app workflow](skills/repo-development/workflows/studio.md). For design and Figma work, use [design review](skills/design-review/SKILL.md) for Figma or [design implementation](skills/design-implementation/SKILL.md) for code, with the [local design guide](../DESIGN.md).
 
 ## Keep context small and complete
 

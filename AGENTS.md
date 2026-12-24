@@ -173,7 +173,7 @@ Each app owns its environment binding. Studio owns the database migrations for a
 
 Edit canonical files in `.agents/{skills,agents,hooks,plans}`. Claude directories are symlinks. Only Claude Code runs hooks from `.claude/settings.json`. Preview links with `pnpm skills symlink --dry-run`. See the [agent guide](.agents/README.md).
 
-Other apps install `using-mystudio-ui`, `using-mystudio-services` and `developing-page` with `devtools skills install <name>`. The command also writes `references/CATALOG.md` from the installed package. Keep paths and commands of this repository in their `references/host.md`, and add a `@mystudio/devtools` changeset when a shared file changes.
+Other apps install the skills listed in `sharedSkills` with `devtools skills install <name>`, so keep their shared files free of this repository. The command also writes `references/CATALOG.md` for the `using-mystudio-*` skills from the installed package. Keep paths and commands of this repository in their `references/host.md`, and add a `@mystudio/devtools` changeset when a shared file changes.
 
 Re-read files after `pnpm exec biome check --write <paths>`. On macOS use `sed -i ''` for in-place edits.
 

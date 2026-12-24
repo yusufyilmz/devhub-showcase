@@ -1,4 +1,4 @@
 interface:
   display_name: "Design Review"
-  short_description: "Review and fix MyStudio designs in Figma"
-  default_prompt: "Use $design-review to review this MyStudio or PageForge target in Figma, fix what you find within it and report each change."
+  short_description: "Review and fix product designs in Figma"
+  default_prompt: "Use $design-review to review this target in Figma, fix what you find within it and report each change."

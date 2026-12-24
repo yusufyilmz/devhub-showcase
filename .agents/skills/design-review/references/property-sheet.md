@@ -6,14 +6,16 @@ One sheet per component. It records what the design says and what was actually c
 
 One row for every layer that paints something, in every variant and state. Include hidden layers that appear in a state. Write "none" when a value is deliberately absent, so an omission is visible.
 
-| Group | Check | Rules |
-| --- | --- | --- |
-| Colour | Fills, text, icons, gradients and stops, paint opacity, blend mode | [Theme bindings](../../../../DESIGN.md#compare-figma-bindings-with-the-active-theme) |
-| Borders | Width per side, colour, radius per corner, inside or outside stroke, focus ring | [Theme bindings](../../../../DESIGN.md#compare-figma-bindings-with-the-active-theme) |
-| Effects | Every drop and inner shadow in order, blur, backdrop blur, glow, masks, patterns | [Shadows](../../../../DESIGN.md#which-components-need-a-shadow), [effects](../../../../DESIGN.md#effects-in-figma), [recipes](../../../../DESIGN.md#effects-and-motion-variables) |
-| Type | Family, size, weight, line height, letter spacing, case, mixed runs | [Tokens in code](../../../../DESIGN.md#tokens-and-effects-in-code) |
-| Layout | Padding and gap per side, hug, fill or fixed, min and max size, clipping, wrapping | [Spacing conversions](../../../../DESIGN.md#spacing-conversions) |
-| Behaviour | Hover, focus, pressed, selected, disabled, loading, empty, error, motion and reduced motion | [Interaction](../../../../DESIGN.md#verify-interaction-and-motion) |
+| Group | Check |
+| --- | --- |
+| Colour | Fills, text, icons, gradients and stops, paint opacity, blend mode |
+| Borders | Width per side, colour, radius per corner, inside or outside stroke, focus ring |
+| Effects | Every drop and inner shadow in order, blur, backdrop blur, glow, masks, patterns |
+| Type | Family, size, weight, line height, letter spacing, case, mixed runs |
+| Layout | Padding and gap per side, hug, fill or fixed, min and max size, clipping, wrapping |
+| Behaviour | Hover, focus, pressed, selected, disabled, loading, empty, error, motion and reduced motion |
+
+Judge each group against the repository's [DESIGN.md](../../../../DESIGN.md).
 
 ## Columns
 

@@ -1,7 +1,7 @@
 # Review a component, set or instance
 
 1. **Identify.** Resolve the selection to its main component and set, including remote masters. Record node links, key, page and version. A detached copy or lookalike is a finding.
-2. **Find the baseline.** Find the approved master or reference and the [family record](../../../../DESIGN.md#look-up-a-record). Verify both against the live file.
+2. **Find the baseline.** Find the approved master or reference and the family record in [DESIGN.md](../../../../DESIGN.md). Verify both against the live file.
 3. **Inspect structure.** Variant axes and defaults, property names and types, swaps and slots, Auto Layout, sizing and constraints. Flag missing or duplicate states only when the combination is supported.
 4. **Fill the [property sheet](../references/property-sheet.md).** Trace each alias to its value in the active mode. Include hidden children and overrides.
 5. **Render.** Defaults, interaction states, real sizes, Light, Dark and long content. Record which variants were inspected and which were rendered.

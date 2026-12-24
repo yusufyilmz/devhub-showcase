@@ -9,7 +9,7 @@
 
 ## Merge or move
 
-1. Check duplicates with `node public-packages/devtools/mystudio/design-library/audit-duplicate-components.cjs`, which prints a read-only Figma script. Empty output is not proof of no duplicates.
+1. Check for duplicates, with the repository's audit script if it has one. Empty output is not proof of no duplicates.
 2. List consumers and snapshot them.
 3. Map each old property, default, variant, override and reaction to its new place.
 4. Move original nodes so IDs and keys survive. Test one customized consumer before the rest.
@@ -17,4 +17,4 @@
 
 ## Layout
 
-Follow [library organization](../../../../DESIGN.md#library-organization): one category layer, component family sections, masters with their Light and Dark examples beside them and QA frames apart. Keep canvases compact without resizing the components themselves. Never delete evidence or hide open gaps.
+Follow the library rules in [DESIGN.md](../../../../DESIGN.md), or by default: one category layer, component family sections, masters with their Light and Dark examples beside them and QA frames apart. Keep canvases compact without resizing the components themselves. Never delete evidence or hide open gaps.

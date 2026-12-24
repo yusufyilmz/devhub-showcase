@@ -15,7 +15,7 @@ const program = new Command("devtools skills").description(
 
 program
   .command("install")
-  .description("Copy the named shared MyStudio skills into .agents/skills")
+  .description("Copy the named shared skills into .agents/skills")
   .argument("[names...]", "Skills to install. Leave out to see the available names")
   .option("--root <path>", "Repository root", process.cwd())
   .option("--dry-run", "Print files without writing them")

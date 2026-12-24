@@ -85,12 +85,12 @@ Request flow, ownership, storage, validation and where the code goes. Note trade
 
 ## Verification
 
-| Check | Command or procedure | Result |
-| --- | --- | --- |
-| Targeted tests | `pnpm exec vitest run --project <workspace-name> <test-file>` | Not run |
-| Static, security and affected checks | `pnpm verify` | Not run |
-| Browser flow, when affected | `pnpm test:e2e:devstudio` | Not run |
-| Manual guide, for features | The feature's section in `docs/testing/manual-testing.md` | Not run |
+| Check                                | Command or procedure                      | Result  |
+| ------------------------------------ | ----------------------------------------- | ------- |
+| Targeted tests                       | `<test command> <test-file>`              | Not run |
+| Static, security and affected checks | `<verify command>`                        | Not run |
+| Browser flow, when affected          | `<browser test command>`                  | Not run |
+| Manual check, for features           | `<manual testing guide section or steps>` | Not run |
 
 ## Risk and rollback
 
