@@ -3,15 +3,18 @@ import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "../../actions/button";
+import { Brand } from "../../navigation/brand";
 import { SkipLink } from "../../navigation/skip-link";
 import { ThemeToggle, type ThemeToggleOptions } from "../../navigation/theme-toggle";
 import { cn } from "../../styles/cn";
 import type { BackgroundProps } from "../background/types";
-import { PageFooter, type PageFooterProps } from "../footer/PageFooter";
-import { PageHeader, type PageHeaderProps } from "../header/PageHeader";
+import { PageHeader } from "../header/PageHeader";
+import type { PageHeaderProps } from "../header/types";
 import { PageMain } from "../page-shell/PageMain";
+import { MyStudioFooter, type MyStudioFooterProps } from "./MyStudioFooter";
 
 const defaultLabels = {
+  closeMenu: "Close menu",
   menu: "Open navigation",
   myStudio: "My studio",
   navigation: "Main navigation",
@@ -21,8 +24,8 @@ const defaultLabels = {
   switchToLight: "Switch to light theme",
 };
 
-export type PlatformLayoutProps = Pick<PageHeaderProps, "homeHref" | "links"> &
-  Pick<PageFooterProps, "createHref" | "footerGroups" | "footerLabels"> & {
+export type PlatformLayoutProps = Pick<PageHeaderProps, "links"> &
+  Pick<MyStudioFooterProps, "createHref" | "footerGroups" | "footerLabels" | "homeHref"> & {
     accountMenu?: ReactNode;
     action?: { href: string; signedIn: boolean };
     /** Any `Background` settings, drawn across the window behind this page. */
@@ -52,7 +55,7 @@ export function PlatformLayout({
   footerLabels,
   footerLanguage,
   headerLanguage,
-  homeHref,
+  homeHref = "/",
   labels,
   links,
   mainClassName,
@@ -79,8 +82,11 @@ export function PlatformLayout({
             {accountMenu}
           </>
         }
+        brand={
+          <Brand aria-label="MyStudio" className="max-[560px]:[&>span]:hidden" href={homeHref} />
+        }
+        closeLabel={copy.closeMenu}
         context="public"
-        homeHref={homeHref}
         links={links}
         menuLabel={copy.menu}
         navigationLabel={copy.navigation}
@@ -103,7 +109,7 @@ export function PlatformLayout({
         {children}
       </PageMain>
       {showFooter && (
-        <PageFooter
+        <MyStudioFooter
           createHref={createHref}
           footerGroups={footerGroups}
           footerLabels={footerLabels}

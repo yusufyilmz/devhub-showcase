@@ -16,7 +16,7 @@ describe("Footer", () => {
   afterEach(cleanup);
 
   it("exports the page footer with its language slot", () => {
-    render(<PageFooter language={<button type="button">Language</button>} />);
+    render(<PageFooter brand="Example" language={<button type="button">Language</button>} />);
     const footer = within(screen.getByRole("contentinfo"));
     expect(footer.getByRole("button", { name: "Language" })).toBeTruthy();
   });

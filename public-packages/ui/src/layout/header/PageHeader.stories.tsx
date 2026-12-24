@@ -3,12 +3,18 @@ import { expect, waitFor, within } from "storybook/test";
 
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
+import { Link } from "../../navigation/link";
 import { SearchBar } from "../../navigation/search-bar";
 import { PageHeader } from "./index";
 
 const meta = {
   args: {
     actions: <Button variant="outline">Sign in</Button>,
+    brand: (
+      <Link className="font-semibold" href="/" variant="plain">
+        Fieldnotes
+      </Link>
+    ),
     links: [
       { href: "/examples", label: "Examples" },
       { href: "/themes", label: "Themes" },
@@ -46,7 +52,63 @@ export const WithSearch: Story = {
   },
 };
 
+/** The app names the current link, adds one link after the bar and groups the compact menu. */
+export const GroupedMenu: Story = {
+  args: {
+    closeLabel: "Menüyü kapat",
+    links: [
+      { current: false, href: "#all", label: "Tümü" },
+      { current: true, href: "#watches", label: "Saat" },
+    ],
+    menuGroups: [
+      {
+        links: [
+          { current: false, href: "#all", label: "Tüm ilanlar" },
+          { current: false, href: "#sell", label: "Satış yap" },
+        ],
+      },
+      {
+        label: "Kategoriler",
+        links: [{ current: true, href: "#watches", label: "Kol saatleri" }],
+      },
+    ],
+    menuLabel: "Menüyü aç",
+    navigationEnd: (
+      <Link className="text-sm font-semibold" href="#sell">
+        Satış yap
+      </Link>
+    ),
+    navigationLabel: "Ana gezinme",
+    // Search keeps the menu button at every width, so the play function can open it.
+    search: <SearchBar aria-label="İlan ara" placeholder="İlan ara" />,
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const menu = canvas.getByRole("button", { name: "Menüyü aç" });
+    await userEvent.click(menu);
+    const page = within(canvasElement.ownerDocument.body);
+    const categories = within(await page.findByRole("navigation", { name: "Kategoriler" }));
+    const link = categories.getByRole("link", { name: "Kol saatleri" });
+    await expect(link).toHaveAttribute("aria-current", "page");
+    await waitFor(() => expect(page.getByRole("button", { name: "Menüyü kapat" })).toBeVisible());
+    await userEvent.click(page.getByRole("button", { name: "Menüyü kapat" }));
+    await waitFor(() => expect(page.queryByRole("dialog")).toBeNull());
+  },
+};
+
+/** The same destinations in the bar on wide screens. */
+export const HighlightedLink: Story = {
+  args: { ...GroupedMenu.args, search: undefined },
+};
+
+/** Without destinations there is no menu button. */
+export const BrandOnly: Story = { args: { links: [] } };
+
 export const AllVariants: Story = {
   parameters: { layout: "padded" },
-  render: () => <StoryGallery stories={{ Default, default: meta, WithSearch }} wide />,
+  render: () => (
+    <StoryGallery
+      stories={{ BrandOnly, Default, default: meta, GroupedMenu, HighlightedLink, WithSearch }}
+      wide
+    />
+  ),
 };

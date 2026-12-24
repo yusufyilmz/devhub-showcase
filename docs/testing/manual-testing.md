@@ -364,19 +364,35 @@ Production and preview require Redis for request limits. Development and tests c
 
 **Prerequisites:** A signed-in fixture builder at `http://localhost:3001` (`pnpm dev:devstudio` with local Supabase) or the Storybook stories listed below. Use fictional names only.
 
-**Manual result:** Not run. Record the commit, tester, date, screen width and evidence when executing this guide.
+**Manual result:** Run on 24 December 2026 by Claude Code at `1a94455f7` with uncommitted header and footer edits from another session, at 1440 px and 390 px in Playwright Chromium. Run first against the Playwright fixtures, then steps 1–8 again against local Supabase (all 67 migrations) with disposable accounts. The second run used a temporary production build on port 3002 with `PAGEFORGE_BUILDER=true`, signed in through the dev server on 3001. Outcomes matched. Hosted site and real phone: **Not run**.
 
 | Step | Route or story | Action | Expected | Result |
 | --- | --- | --- | --- | --- |
-| 1 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Open at 1440 px and 390 px. | A step indicator, the question, a describe box with Suggest a start and four chips, a blank-page form, six designs with real previews, and See all templates. No app pages block. | Not run |
-| 2 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Type “a menu for our restaurant” and press Suggest a start. Then type “zzzz” and press it again. | The first suggestion is Olive & Ember. The second shows “No design matches yet” and offers the blank page. | Not run |
-| 3 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Filter by Business, then Personal and creative, then All. | The buttons show their pressed state and the designs change with each filter. | Not run |
-| 4 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Enter “Seasonal menu” in the blank-page field and choose Create private draft. | The page editor opens with `?editor=simple` in the address and the draft is private. Retrying the same request does not create a second site. | Not run |
-| 5 | [Make it yours](http://localhost:3001/studio/sites/templates?starter=restaurant-menu&editor=simple) | Change the site name, choose Calm, switch Menu off and on, then choose Phone. | The preview updates its colours, device and pages. Home stays on and cannot be switched off. | Not run |
-| 6 | [Make it yours](http://localhost:3001/studio/sites/templates?starter=restaurant-menu&editor=simple) | Enter an unavailable handle such as `studio`, then a handle already in use. | The form keeps its values and shows the matching message. | Not run |
-| 7 | [Make it yours](http://localhost:3001/studio/sites/templates?starter=restaurant-menu&editor=simple) | Choose Create private draft with a valid handle. | The home page opens with `?editor=simple`. The chosen look is the site’s appearance. | Not run |
-| 8 | [Gallery](http://localhost:3001/studio/sites/templates) | Open a design without the flag and choose Use. | The existing gallery and apply form appear with no look choice. | Not run |
-| 9 | [Storybook](http://localhost:6006/?path=/story/pageforge-src-editor-templates-createsitescreen--default) and [Make it yours](http://localhost:6006/?path=/story/pageforge-src-editor-templates-makeityours--default) | Open the stories and check the play results at 1440 px and 390 px. | Desktop and phone layouts fit without horizontal scrolling. | Not run |
+| 1 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Open at 1440 px and 390 px. | A step indicator, the question, a describe box with Suggest a start and four chips, a blank-page form, six designs with real previews, and See all templates. No app pages block. | **Passed** at both widths. No horizontal scrolling. |
+| 2 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Type “a menu for our restaurant” and press Suggest a start. Then type “zzzz” and press it again. | The first suggestion is Olive & Ember. The second shows “No design matches yet” and offers the blank page. | **Passed.** |
+| 3 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Filter by Business, then Personal and creative, then All. | The buttons show their pressed state and the designs change with each filter. | **Passed.** |
+| 4 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Enter “Seasonal menu” in the blank-page field and choose Create private draft. | The page editor opens with `?editor=simple` in the address and the draft is private. Retrying the same request does not create a second site. | **Passed.** A double click sent one request. Replaying it returned the same page and only one site existed. |
+| 5 | [Make it yours](http://localhost:3001/studio/sites/templates?starter=restaurant-menu&editor=simple) | Change the site name, choose Calm, switch Menu off and on, then choose Phone. | The preview updates its colours, device and pages. Home stays on and cannot be switched off. | **Failed.** Name, look, switches and locked Home respond. Problems 1–3. |
+| 6 | [Make it yours](http://localhost:3001/studio/sites/templates?starter=restaurant-menu&editor=simple) | Enter an unavailable handle such as `studio`, then a handle already in use. | The form keeps its values and shows the matching message. | **Partly passed.** Both keep the form values. The taken handle message is right, including for another account’s portfolio username. Problem 4. |
+| 7 | [Make it yours](http://localhost:3001/studio/sites/templates?starter=restaurant-menu&editor=simple) | Choose Create private draft with a valid handle. | The home page opens with `?editor=simple`. The chosen look is the site’s appearance. | **Passed.** Home opened with `?editor=simple` in the Calm colours. |
+| 8 | [Gallery](http://localhost:3001/studio/sites/templates) | Open a design without the flag and choose Use. | The existing gallery and apply form appear with no look choice. | **Passed.** The apply form has no look choice. |
+| 9 | [Storybook](http://localhost:6006/?path=/story/pageforge-src-editor-templates-createsitescreen--default) and [Make it yours](http://localhost:6006/?path=/story/pageforge-src-editor-templates-makeityours--default) | Open the stories and check the play results at 1440 px and 390 px. | Desktop and phone layouts fit without horizontal scrolling. | **Passed.** 9 story tests passed, and 9 stories had no horizontal scrolling at either width. |
+
+### Problems found on 24 December 2026
+
+None are fixed.
+
+1. **Menu switch changes nothing in the preview.** The preview has no page navigation (step 5).
+2. **Phone preview is not phone shaped at 1440 px.** The frame keeps its width and the content is scaled up (step 5).
+3. **The preview does not use the site name.** Only the caption changes. The preview header says “Restaurant and QR Menu”, while the created draft's header shows the entered name (step 5).
+4. **The reserved handle message does not fit.** `studio` gets “Enter a valid site handle using letters, numbers, and hyphens.” (step 6).
+5. **“Your name is already on it”** appears above the sample name Olive & Ember. The test account had no name of its own.
+6. **A new draft opens with “Unsaved changes”** and a notice about the new row layout with “Return to original editor”.
+7. **Sample previews look unfinished.** They show a “Home” heading, and Photo Gallery shows “Add an approved photo”.
+8. **The step indicator is uneven on the gallery apply form.** “Private draft” sits outside it (step 8).
+9. **The companion covers form controls** on Make it yours at 390 px.
+10. **Console warning:** missing list `key` in `ThemeScope`, passed from `PageDocument`.
+11. **The prerequisites are incomplete.** With `pnpm dev:devstudio` and local Supabase, Create site returned 404 until `PAGEFORGE_BUILDER=true` was set.
 
 ## agent-companion
 
@@ -5488,6 +5504,7 @@ Run `pnpm storybook` and open the local fixtures under **UI / Navigation**, list
 | Compare each story with its Figma frame in Light and Dark. | Layout and spacing match. Not run. |
 | Tab through the menus, switches, sidebar and pagination. Open ProfileMenu, TeamSwitcher and MobileMenu, then press Escape. | Focus is visible, the menu closes and focus returns to its trigger. Not run. |
 | Open Navbar, SiteHeader and Navigator on a phone width. | Nothing overflows and every destination is reachable. Not run. |
+| Open [PageHeader Grouped Menu](http://localhost:6006/?path=/story/ui-layout-header-page-header--grouped-menu) and [PageFooter Turkish](http://localhost:6006/?path=/story/ui-layout-footer-page-footer--turkish) at 375px and 1440px. | Only the example brand shows. The menu lists its groups under their headings, marks the current link and closes after a choice. Theme mode names are Turkish. Browser stories passed. Manual keyboard review not run. |
 | Open NavigationMenu **Inline Panels** and choose Explore, on desktop and at 375px. | The panel drops below the bar; Overview and Docs do not move; the column divider is straight. Not run. |
 | Open ProfileMenu and EditorToolbar **Wide** at 320px; open Tag, CardContent **Solid Treatment**, Code **Types** and ChatStarters in Light, Dark and another brand. | The page name stays on one line, Preview and Save stay reachable, and text is readable, including red text such as Delete, Sign out, error alerts and danger tags. Not run. |
 

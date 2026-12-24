@@ -199,7 +199,7 @@ A task with smaller parts listed under it is ticked when those parts are done.
 - [ ] **P2.6** Test paste and touch on a real phone and list the problems.
 - [ ] **P3.1** Build Create site and Make it yours from Figma. PFG-174, STU-PG-05.02
 - [x] **P3.4** Build the Create site and Make it yours screens behind the flag.
-- [ ] **P3.5** Run the Create site manual steps and record the results.
+- [x] **P3.5** Run the Create site manual steps and record the results.
 - [ ] **P3.2** Raise the quality of the starters. PFG-013
 - [ ] **P3.6** Finish the restaurant starter.
 - [ ] **P3.7** Finish one portfolio starter.
@@ -246,5 +246,6 @@ A task with smaller parts listed under it is ticked when those parts are done.
 | P4.1 | Design-model interface, OpenAI and Anthropic adapters, recipe format; tests pass; no live call; Anthropic off by default |
 | P4.2 | Draft design guide, 10 tagged references and search with tests; owner review of the guide pending |
 | P3.4 | Behind ?editor=simple: both screens, looks and page choices; 24 Dec tests for templates, looks and site actions passed; manual steps not run |
+| P3.5 | 24 Dec, fixtures and local Supabase: steps 1–4 and 7–9 passed, 6 partly, 5 failed; [eleven problems listed](../../docs/testing/manual-testing.md#simple-create-site), none fixed |
 | P4.4 | 20 briefs and runner in generation/comparison; tests passed 24 Dec with fake models; no live call |
 | P5.4 | Behind ?editor=simple: three heading versions, apply, stale check and one undo; ask-ai and SimpleAskAi tests passed 24 Dec; no live call |

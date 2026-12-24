@@ -74,6 +74,20 @@ describe("PlatformLayout", () => {
     );
   });
 
+  it("supplies the MyStudio brand and credit around the shared header and footer", () => {
+    render(
+      <PlatformLayout footerLabels={{ description: "Kendi siteni kur." }} homeHref="/tr">
+        Home
+      </PlatformLayout>,
+    );
+    const header = within(screen.getByRole("banner"));
+    expect(header.getByRole("link", { name: "MyStudio" }).getAttribute("href")).toBe("/tr");
+    const footer = screen.getByRole("contentinfo");
+    expect(footer.querySelector('[data-slot="brand"]')?.getAttribute("href")).toBe("/tr");
+    expect(footer.textContent).toContain(`© ${new Date().getFullYear()} MyStudio`);
+    expect(footer.textContent).toContain("Kendi siteni kur.");
+  });
+
   it("links back to the localized home and respects signed-in destinations", () => {
     render(
       <PlatformLayout

@@ -1,19 +1,22 @@
 import type { ReactNode } from "react";
 
+import { Brand } from "../../navigation/brand";
 import { SkipLink } from "../../navigation/skip-link";
 import { ThemeToggle, type ThemeToggleOptions } from "../../navigation/theme-toggle";
-import { PageFooter, type PageFooterProps } from "../footer/PageFooter";
-import { PageHeader, type PageHeaderProps } from "../header/PageHeader";
+import { PageHeader } from "../header/PageHeader";
+import type { PageHeaderProps } from "../header/types";
+import { MyStudioFooter, type MyStudioFooterProps } from "../platform/MyStudioFooter";
 
 const defaultLabels = {
+  closeMenu: "Close menu",
   navigation: "Studio navigation",
   skip: "Skip to content",
   switchToDark: "Switch to dark theme",
   switchToLight: "Switch to light theme",
 };
 
-export type StudioLayoutProps = Pick<PageHeaderProps, "homeHref" | "links" | "search"> &
-  Pick<PageFooterProps, "footerGroups" | "footerLabels"> & {
+export type StudioLayoutProps = Pick<PageHeaderProps, "links" | "search"> &
+  Pick<MyStudioFooterProps, "footerGroups" | "footerLabels" | "homeHref"> & {
     children: ReactNode;
     companionLabels?: ThemeToggleOptions["companionLabels"];
     /** Studio screens provide their own main landmark with this id. */
@@ -33,7 +36,7 @@ export function StudioLayout({
   footerGroups,
   footerLabels,
   footerLanguage,
-  homeHref,
+  homeHref = "/",
   labels,
   links,
   search,
@@ -49,8 +52,9 @@ export function StudioLayout({
       <SkipLink href={`#${contentId}`}>{copy.skip}</SkipLink>
       <PageHeader
         actions={tools}
+        brand={<Brand aria-label="MyStudio" className="max-lg:[&>span]:hidden" href={homeHref} />}
+        closeLabel={copy.closeMenu}
         context="studio"
-        homeHref={homeHref}
         links={links}
         menuLabel={copy.navigation}
         navigationLabel={copy.navigation}
@@ -64,7 +68,7 @@ export function StudioLayout({
       />
       {children}
       {showFooter && (
-        <PageFooter
+        <MyStudioFooter
           footerGroups={footerGroups}
           footerLabels={footerLabels}
           homeHref={homeHref}

@@ -2,10 +2,21 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { exampleFooter, turkishLayout } from "../../__mocks__/layout";
 import { StoryGallery } from "../../__mocks__/StoryGallery";
+import { Button } from "../../actions/button";
+import { Link } from "../../navigation/link";
 import { PageFooter } from "./index";
 
 const meta = {
-  args: { footerGroups: exampleFooter("/login") },
+  args: {
+    brand: (
+      <Link className="font-semibold" href="/" variant="plain">
+        Fieldnotes
+      </Link>
+    ),
+    copyright: "© 2026 Fieldnotes",
+    description: "Notes and photos from places worth a second visit.",
+    groups: exampleFooter("/login"),
+  },
   component: PageFooter,
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "UI/Layout/Footer/Page Footer",
@@ -15,17 +26,25 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const WithCreateLink: Story = { args: { createHref: "/studio/sites/new" } };
+export const WithAction: Story = {
+  args: { action: <Link href="/new">Write a note</Link> },
+};
+/** Host settings replace the theme mode and language controls. */
+export const CustomSettings: Story = {
+  args: { settings: <Button variant="outline">Appearance</Button> },
+};
 export const Turkish: Story = {
   args: {
-    createHref: "/studio/sites/new",
-    footerGroups: turkishLayout.footerGroups,
-    footerLabels: turkishLayout.footerLabels,
-    homeHref: turkishLayout.homeHref,
+    description: "Yeniden görmeye değer yerlerden notlar ve fotoğraflar.",
+    groups: turkishLayout.footerGroups,
+    navigationLabel: turkishLayout.footerLabels.navigation,
+    themeLabels: { dark: "Koyu", group: "Tema", light: "Açık", system: "Sistem" },
   },
 };
 
 export const AllVariants: Story = {
   parameters: { layout: "padded" },
-  render: () => <StoryGallery stories={{ Default, default: meta, Turkish, WithCreateLink }} wide />,
+  render: () => (
+    <StoryGallery stories={{ CustomSettings, Default, default: meta, Turkish, WithAction }} wide />
+  ),
 };

@@ -16,6 +16,8 @@ export type MobileMenuProps = {
   onOpenChange: (open: boolean) => void;
   /** Accessible name of the trigger, such as "Open menu". */
   label: string;
+  /** Accessible name of the button that closes the panel. */
+  closeLabel?: string;
   /** Heading shown at the top of the panel. */
   title?: string;
   /** Menu items, usually MenuItems with the vertical layout. */
@@ -33,6 +35,7 @@ export function MobileMenu({
   open,
   onOpenChange,
   label,
+  closeLabel = "Close menu",
   title = "Menu",
   children,
   footer,
@@ -57,7 +60,7 @@ export function MobileMenu({
       >
         <PopoverClose asChild>
           <Button
-            aria-label="Close menu"
+            aria-label={closeLabel}
             className="absolute end-(--spacing-md) top-(--spacing-md) size-10"
             presentation="icon"
             size="sm"

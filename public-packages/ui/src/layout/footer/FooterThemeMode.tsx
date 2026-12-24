@@ -1,11 +1,15 @@
 "use client";
 
-import { ThemeModeSwitch } from "../../navigation/theme-mode-switch";
+import { ThemeModeSwitch, type ThemeModeSwitchProps } from "../../navigation/theme-mode-switch";
 import { useThemeControls } from "../../navigation/theme-toggle/theme-context";
 
-export function FooterThemeMode() {
+export function FooterThemeMode({ labels }: Pick<ThemeModeSwitchProps, "labels">) {
   const { mode, preferences } = useThemeControls();
   return (
-    <ThemeModeSwitch onValueChange={preferences.setMode} value={preferences.activeMode ?? mode} />
+    <ThemeModeSwitch
+      labels={labels}
+      onValueChange={preferences.setMode}
+      value={preferences.activeMode ?? mode}
+    />
   );
 }
