@@ -2,12 +2,17 @@ import styles from "./playground.module.css";
 
 import { useId, useRef, useState } from "react";
 
+import {
+  blockFields,
+  type CopyField,
+  headingFields,
+  regionFields,
+} from "@internal/pageforge/sections";
 import type { PageForgeSectionDraft, PageForgeSectionNode } from "@internal/types/page";
 import { Button } from "@mystudio/ui/button";
 import { ChevronRight, Trash2 } from "@mystudio/ui/icons";
 import { Input } from "@mystudio/ui/input";
 
-import { blockFields, type CopyField, headingFields, regionFields } from "./copy-fields";
 import { allocate } from "./fixtures";
 import { type Edit, parts, partTitle } from "./parts";
 

@@ -1,6 +1,6 @@
 import type React from "react";
 
-import { PortfolioSection as Section } from "../../sections/core/PortfolioSection";
+import { PortfolioSection as Section } from "../../section/portfolio-section";
 import { getPortfolioCopy } from "../languages";
 import { ReferralItem } from "./ReferralItem";
 import { referralSectionStyles } from "./referrals-styles";

@@ -2,8 +2,8 @@
 import { type ReactNode, useId } from "react";
 
 import { Checkbox } from "../../forms/checkbox";
-import { Section } from "../core/section";
-import { SectionHeading } from "../core/section-heading";
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
 
 // The private app supplies authorized view data and verifies every write.
 // No fitness records or actions are part of the site document.

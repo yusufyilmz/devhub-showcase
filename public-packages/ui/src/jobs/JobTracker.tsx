@@ -4,7 +4,7 @@ import { useId } from "react";
 import { Button } from "../actions/button";
 import { Card } from "../cards/card";
 import { Badge } from "../feedback/badge";
-import { SectionHeading } from "../sections/core/section-heading";
+import { SectionHeading } from "../section/section-heading";
 import type { JobActions, JobTrackerGroups, JobTrackerLabels } from "./types";
 
 const lanes = [

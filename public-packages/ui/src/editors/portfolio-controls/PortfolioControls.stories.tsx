@@ -2,9 +2,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
 import { VariantGallery } from "../../__mocks__/VariantGallery";
-import { EducationFields, ExperienceFields, ProjectFields } from "../../cv/fields/CareerFields";
-import { ProfileFields } from "../../cv/fields/ProfileFields";
-import { SkillsFields } from "../../cv/fields/SkillsFields";
+import {
+  EducationFields,
+  ExperienceFields,
+  ProjectFields,
+} from "../../portfolio/cv/fields/CareerFields";
+import { ProfileFields } from "../../portfolio/cv/fields/ProfileFields";
+import { SkillsFields } from "../../portfolio/cv/fields/SkillsFields";
 import { AssistantTools } from "./AssistantTools";
 import { CollectionEditor } from "./CollectionEditor";
 import { CreatePortfolioForm } from "./CreatePortfolioForm";

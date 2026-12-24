@@ -2,7 +2,7 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { Footer, FooterPlatform } from "./index";
+import { Footer, FooterPlatform, PageFooter } from "./index";
 
 const owner = {
   email: "hello@avery.example",
@@ -14,6 +14,12 @@ const owner = {
 
 describe("Footer", () => {
   afterEach(cleanup);
+
+  it("exports the page footer with its language slot", () => {
+    render(<PageFooter language={<button type="button">Language</button>} />);
+    const footer = within(screen.getByRole("contentinfo"));
+    expect(footer.getByRole("button", { name: "Language" })).toBeTruthy();
+  });
 
   it("renders a contentinfo landmark with the copyright text", () => {
     render(<Footer copyright="© 2026 Fictional Studio" />);

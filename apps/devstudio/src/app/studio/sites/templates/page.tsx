@@ -6,6 +6,7 @@ import {
   pageForgeTemplateKey,
 } from "@internal/pageforge/templates";
 import {
+  MakeItYours,
   StarterApplyForm,
   StarterGallery,
   TemplateLivePreview,
@@ -23,10 +24,11 @@ import { applyStarter } from "../actions";
 export default async function PageForgeTemplates({
   searchParams,
 }: {
-  searchParams: Promise<{ preview?: string; starter?: string }>;
+  searchParams: Promise<{ editor?: string; preview?: string; starter?: string }>;
 }) {
   await requirePageForgeBuilder();
-  const { preview, starter: selected } = await searchParams;
+  const { editor, preview, starter: selected } = await searchParams;
+  const simple = editor === "simple";
   if (!selected && !preview) return <StarterGallery sitesPath={sitesPath} />;
   const locale = await getInterfaceLocale(sitesPath);
   const starter: PageForgeStarter | undefined =
@@ -43,7 +45,7 @@ export default async function PageForgeTemplates({
     );
   }
   const { pages, label } = starter;
-  const detailHref = `${sitesPath}/templates?starter=${starter.id}`;
+  const detailHref = `${sitesPath}/templates?starter=${starter.id}${simple ? "&editor=simple" : ""}`;
   const previewPages = pages.map(({ document, id, key, sections }) => ({
     content: pageForgePageContentSchema.parse({ document, sections }),
     id,
@@ -55,6 +57,17 @@ export default async function PageForgeTemplates({
   }
 
   const key = pageForgeTemplateKey(starter);
+  if (simple) {
+    return (
+      <MakeItYours
+        action={applyStarter.bind(null, key)}
+        backHref={`${sitesPath}/new?editor=simple`}
+        locale={locale}
+        requestId={crypto.randomUUID()}
+        starter={starter}
+      />
+    );
+  }
   return (
     <StarterGallery selected={starter.id} sitesPath={sitesPath}>
       <StarterApplyForm

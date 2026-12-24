@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import type { SectionItem } from "../core/types";
+import type { SectionItem } from "../../section/types";
 
 export type FAQBlockProps = Omit<ComponentProps<"section">, "title"> & {
   title: ReactNode;

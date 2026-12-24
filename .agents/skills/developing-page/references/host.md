@@ -11,4 +11,6 @@ Facts about this repository only. `devtools skills install` does not copy this f
 
 The full-screen tools here are Page Builder, Site Builder, the template gallery and chat. Leave their page structure alone.
 
+For a new or restructured page run the full [rendered review](../../repo-ui/references/rendered-review.md).
+
 After a change follow the [verification gates](../../../../AGENTS.md#verification-gates).

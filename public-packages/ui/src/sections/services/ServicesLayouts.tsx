@@ -1,9 +1,9 @@
 import "./services-layouts.css";
 
 import { Card } from "../../cards/card";
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
 import { SectionItemContent } from "../content/SectionItemContent";
-import { Section } from "../core/section";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 
 export function ServicesPackages({ section, language }: SectionProps) {

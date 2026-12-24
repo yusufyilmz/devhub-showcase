@@ -49,6 +49,19 @@ Run `pnpm generate:catalogs` for every workspace package, or add `--package @int
 
 Use the `repo-` prefix for repository workflows and product rules. [repo-development](skills/repo-development/SKILL.md) covers Studio features and changes across packages. [repo-ui](skills/repo-ui/SKILL.md) covers shared UI and browser review. [repo-workflow](skills/repo-workflow/SKILL.md) covers setup, choosing checks and diagnosing build or CI failures. Keep the public name in sync with its folder and update [the routes](rules.yaml) before regenerating the root guide.
 
+## UI skill hook
+
+[require-ui-skill.sh](hooks/require-ui-skill.sh) runs in Claude Code and stops a UI edit until the matching skill is open. Each session and each subagent opens its own.
+
+| File | Skill to open first |
+| --- | --- |
+| `page`, `layout`, `loading`, `error` or `not-found` under an app's `src/app` | `developing-page` |
+| Other `.tsx`, `.css` and `styles.ts` files in the apps, `@mystudio/ui` and the PageForge editor and renderer | `repo-ui`, `using-mystudio-ui` or `design-implementation` |
+
+Call the Skill tool or read the skill's `SKILL.md`, then repeat the edit. Tests and stories are not checked. The hook finds shell edits by pattern, so it can miss an unusual command or stop one that only mentions a UI file. It proves that a skill was opened, not that it was followed. Codex does not run it.
+
+Run its tests with `node --test .agents/hooks/require-ui-skill.node-test.mjs`.
+
 ## Optional Claude Code verification hook
 
 [filter-hook.mjs](hooks/verification/filter-hook.mjs) handles Claude Code’s `PreToolUse` event for supported foreground pnpm commands. The repository leaves this hook disabled by default.

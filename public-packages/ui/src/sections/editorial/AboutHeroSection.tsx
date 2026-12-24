@@ -3,10 +3,10 @@ import "./about-hero-section.css";
 import { cn } from "cn";
 
 import { HeroSurface } from "../../blocks/hero-surface";
+import { SectionFrame, sectionFrameProseClassName } from "../../section/section-frame";
+import { SectionHeading } from "../../section/section-heading";
 import { SectionItems } from "../content/SectionItems";
 import { isSectionImage } from "../content/section-image";
-import { SectionFrame, sectionFrameProseClassName } from "../core/SectionFrame";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 
 export function AboutHeroSection(props: SectionProps) {

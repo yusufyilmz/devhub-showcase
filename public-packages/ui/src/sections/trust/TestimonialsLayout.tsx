@@ -2,12 +2,12 @@ import "./testimonials-layout.css";
 
 import { Card } from "../../cards/card";
 import { Avatar } from "../../feedback/avatar";
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
 import { getNameInitials } from "../../utils/initials";
 import { safeLink as isWebLink } from "../../utils/safe-link";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { isSectionImage } from "../content/section-image";
-import { Section } from "../core/section";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 
 type Testimonial = SectionProps["section"]["items"][number];

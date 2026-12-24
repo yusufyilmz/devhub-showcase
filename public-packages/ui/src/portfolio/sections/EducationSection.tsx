@@ -1,7 +1,7 @@
 import type React from "react";
 
 import { Timeline } from "../../collections/timeline";
-import { PortfolioSection as Section } from "../../sections/core/PortfolioSection";
+import { PortfolioSection as Section } from "../../section/portfolio-section";
 import { getPortfolioCopy } from "../languages";
 import { EducationItem } from "./EducationItem";
 import { educationSectionStyles } from "./education-styles";

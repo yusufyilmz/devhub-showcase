@@ -37,4 +37,6 @@ pnpm test:storybook public-packages/ui/src/theme/theme-scope/ThemeScope.stories.
 pnpm test public-packages/ui/src/theme/document public-packages/ui/src/theme/provider/ThemeProvider.test.tsx
 ```
 
+For a visible change run the [rendered review](../../repo-ui/references/rendered-review.md).
+
 Then follow the [verification gates](../../../../AGENTS.md#verification-gates). Use the [evaluation cases](evaluation.md) when revising this skill.

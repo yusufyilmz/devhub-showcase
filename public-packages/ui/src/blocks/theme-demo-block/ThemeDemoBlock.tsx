@@ -1,7 +1,7 @@
 import { Card } from "../../cards/card";
 import { PortfolioDemo } from "../../displays/portfolio-demo";
-import { Section } from "../../sections/core/section";
-import { SectionHeading } from "../../sections/core/section-heading";
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
 import { cn } from "../../styles/cn";
 import { PreviewThemeBoundary } from "../../theme/preview-theme";
 import { ThemeDemoPicker } from "./ThemeDemoPicker";

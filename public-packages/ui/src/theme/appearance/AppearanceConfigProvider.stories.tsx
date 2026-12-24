@@ -41,7 +41,7 @@ const meta = {
     </AppearanceConfigProvider>
   ),
   tags: ["autodocs"],
-  title: "UI/Theme/AppearanceConfigProvider",
+  title: "UI/Theme/Appearance/Appearance Config Provider",
 } satisfies Meta<typeof AppearanceConfigProvider>;
 
 export default meta;

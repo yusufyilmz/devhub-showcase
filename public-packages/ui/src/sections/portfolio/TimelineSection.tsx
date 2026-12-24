@@ -4,10 +4,10 @@ import { cn } from "cn";
 
 import { Card } from "../../cards/card";
 import { Timeline } from "../../collections/timeline";
+import { SectionFrame, sectionFrameProseClassName } from "../../section/section-frame";
+import { SectionHeading } from "../../section/section-heading";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItems } from "../content/SectionItems";
-import { SectionFrame, sectionFrameProseClassName } from "../core/SectionFrame";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 
 type TimelineSectionProps = SectionProps & {

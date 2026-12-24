@@ -1,10 +1,10 @@
 import { cn } from "cn";
 
+import { SectionFrame, sectionFrameProseClassName } from "../../section/section-frame";
+import { SectionHeading } from "../../section/section-heading";
 import { NativeCoverVideo } from "../content/NativeCoverVideo";
 import { SectionItems } from "../content/SectionItems";
 import { isNativeVideoSource } from "../content/section-image";
-import { SectionFrame, sectionFrameProseClassName } from "../core/SectionFrame";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 
 function FeaturedVideoReel({

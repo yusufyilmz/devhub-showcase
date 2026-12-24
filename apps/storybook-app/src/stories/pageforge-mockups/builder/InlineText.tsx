@@ -2,13 +2,12 @@ import styles from "./playground.module.css";
 
 import { useState } from "react";
 
-import type { SectionCommand } from "@internal/pageforge/sections";
+import type { CopyField, SectionCommand } from "@internal/pageforge/sections";
 import { Button } from "@mystudio/ui/button";
 import { Check, Pencil, Sparkles, X } from "@mystudio/ui/icons";
 import { Input } from "@mystudio/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@mystudio/ui/popover";
 
-import type { CopyField } from "./copy-fields";
 import type { Photo } from "./fixtures";
 
 export type Picking = {

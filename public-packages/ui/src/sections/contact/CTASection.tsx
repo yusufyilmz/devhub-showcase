@@ -7,9 +7,9 @@ import { CTABlock } from "../../blocks/cta-block";
 import { getSocialWork } from "../../displays/media/social-work";
 import { getPortfolioCopy } from "../../portfolio/languages";
 import { safeLink as isWebLink } from "../../utils/safe-link";
+import { CollectionFrame } from "../CollectionFrame";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItems } from "../content/SectionItems";
-import { CollectionFrame } from "../core/CollectionFrame";
 import type { SectionProps } from "../types";
 
 export function CTASection(props: SectionProps) {

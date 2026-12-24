@@ -142,6 +142,26 @@ A guide from an earlier version, which ends with `<!-- END:generated-agents -->`
 
 `pnpm pr:prepare` refreshes the guide. The commit hook checks the staged version without regenerating it. `pnpm check:docs` also checks the guide.
 
+## Package exports
+
+`devtools generate exports` fills `exports` and `publishConfig.exports` for each workspace package that has an `exports.config.json`. Other packages stay unchanged. `src/<name>/index.ts` and `src/<group>/<name>/index.ts` both become `./<name>`. The published list points to the matching files in `dist`.
+
+```json
+{
+  "nested": ["sections"],
+  "publishTypes": true,
+  "skip": ["section/section-frame"],
+  "exports": { "./sheet": "./src/overlays/drawer/Sheet.tsx" }
+}
+```
+
+- `nested` lists groups that keep their path, such as `./sections/career`.
+- `publishTypes` adds the `types` path beside `default` in the published list.
+- `skip` lists folders without an automatic name: private ones, or ones named in `exports`.
+- `exports` lists the single files, stylesheets and extra names that the folder rule cannot cover.
+
+Any other folder with an index file becomes public, so check the added and removed names that the command prints. It writes nothing when two targets want the same name. Use `--check` to report stale lists without writing. `devtools check exports` also reports them.
+
 ## DESIGN.md values
 
 `devtools generate design` fills the `colors`, `spacing` and `rounded` values in the YAML header of `DESIGN.md` from your CSS. `devtools check design` reports stale values. Typography and the text below the header stay yours.
@@ -263,6 +283,7 @@ The shortcuts below belong to this repository. Use the executable column when se
 | Compare Figma components | `devtools figma diff` | `pnpm figma:diff` |
 | Preview the agent guide | `devtools generate agents --dry-run` | `pnpm generate:agents-md --dry-run` |
 | Generate catalogs | `devtools generate catalog` or `devtools generate catalog --ui` | `pnpm generate:catalogs` or `pnpm generate:ui-catalog` |
+| Generate package exports | `devtools generate exports` | `pnpm generate:exports` |
 | Manage skills or stories | `devtools skills` or `devtools storybook` | `pnpm skills` or `pnpm storybook:tools` |
 | Preview folder renames | `devtools check kebab-folders src --dry-run` | `pnpm kebab-folders src --dry-run` |
 | Check UI model copies | `devtools figma sync-ui-models --check` | `pnpm sync-ui-models --check` |
@@ -344,12 +365,13 @@ Append `--list` to `devtools check health`, `verify` or `verify --full` to previ
 
 ### Convention checks
 
-`pnpm exec devtools check conventions` reports all naming and source-organization findings. `--path public-packages/ui` or `--changed` limits the scope. `--rule <name>` filters by rule.
+`pnpm exec devtools check conventions` reports all naming and source-organization findings. `--path public-packages/ui` or `--changed` limits the scope. `--changed` covers uncommitted files only. For a pull request, use `--changed --all` to add the commits since `pr.base` (default `origin/main`). It needs that branch and its history, so a CI checkout needs `fetch-depth: 0`. `--rule <name>` filters by rule.
 
 - `--errors` (alias `--error`), `--warnings` (alias `--warning`) and `--info` show one severity. Omit them to show all three.
 - `--fix --dry-run` previews the supported filename fixes and `--fix` applies them. Review the diff and rerun the check. Other findings stay manual.
 - Only errors fail by default. `--strict` also fails on warnings. Informational suggestions never fail or trigger fixes.
-- `--rule barrel-imports` reviews relative deep imports. These findings are advisory.
+- `--rule import-paths` reviews unresolved and deep relative imports. An unknown rule name fails and lists the allowed names.
+- Naming and import checks cover files under `src/` and in the folders of each source root listed in `sourceFolders`.
 
 ### Add or remove a check
 
@@ -358,7 +380,7 @@ Append `--list` to `devtools check health`, `verify` or `verify --full` to previ
 3. Register `//#check:<name>` under `tasks` in [turbo.json](../../turbo.json). Set `cache` to `false` for live checks. Add the task ID to the appropriate `dependsOn` list. Remove it from that list to stop running it in the group. For verification, add parallel checks to `//#verify:checks` so they finish before TypeScript.
 4. Preview the group and run the standalone command. A health check can use [runHealthCheck](checks/health/result.ts) to return details. One parent writes the report. Never include raw logs or secrets.
 
-Set `sourceFolders` in [repo-cli.json](../../repo-cli.json) to list the top folders allowed in a source root, such as `packages/example/src`. `check conventions` reports a file in any other folder. Files directly in the root and test support folders such as `__mocks__` are allowed.
+Set `sourceFolders` in [repo-cli.json](../../repo-cli.json) to list the top folders allowed in a source root, such as `packages/example/src`. `check conventions` reports a file in any other folder. Files directly in the root and test support folders such as `__mocks__` are allowed. A source root without `src/`, such as `tools/example`, also gets naming and import checks in its folders. Outside `src/`, `*.config` modules keep their names.
 
 For staged guards, `staged.skipCatalogs` and `staged.skipAgents` in [repo-cli.json](../../repo-cli.json) list paths known to have no effect on each generator. Unknown paths, deletions and both sides of renames participate in selection. For maintenance, set `health.sources` and `health.accessibility` to select scan directories.
 

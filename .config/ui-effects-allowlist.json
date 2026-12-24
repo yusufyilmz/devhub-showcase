@@ -220,7 +220,7 @@
     "reason": "Master 1372:3010 applies the gradient to the Studio workspace card. Masonry positions arbitrary children. Its gradient example uses the Card gradient variant."
   },
   {
-    "component": "sections/core/collection-grid",
+    "component": "section/collection-grid",
     "effect": "shadow-md",
     "reason": "Master 2540:1385 raises the individual items. The story supplies Paper with shadow-md. The layout grid stays flat."
   },

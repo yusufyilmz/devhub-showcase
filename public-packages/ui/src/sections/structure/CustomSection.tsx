@@ -2,12 +2,12 @@ import { cn } from "cn";
 
 import { Card } from "../../cards/card";
 import { Separator } from "../../layout/separator";
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
+import { CollectionFrame } from "../CollectionFrame";
 import { ItemMedia } from "../content/ItemMedia";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItems } from "../content/SectionItems";
-import { CollectionFrame } from "../core/CollectionFrame";
-import { Section } from "../core/section";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 import { ListRow } from "./ListRow";
 

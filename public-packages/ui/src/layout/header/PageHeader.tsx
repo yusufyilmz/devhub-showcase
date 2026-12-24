@@ -8,17 +8,19 @@ import { MenuItems } from "../../navigation/navigation-menu/MenuItems";
 import { cn } from "../../styles/cn";
 import { Header, type HeaderProps } from "./Header";
 
-type PageHeaderProps = Pick<HeaderProps, "actions" | "context" | "search" | "settings"> & {
-  home: string;
-  links: { href: string; label: string }[];
+export type PageHeaderProps = Pick<HeaderProps, "actions" | "context" | "search" | "settings"> & {
+  homeHref?: string;
+  links?: { href: string; label: string }[];
   navigationLabel: string;
   menuLabel: string;
 };
 
-/** Keep one set of destinations for the floating bar and its compact menu. */
+const noLinks: NonNullable<PageHeaderProps["links"]> = [];
+
+/** The MyStudio bar: one set of destinations for the floating bar and its compact menu. */
 export function PageHeader({
-  home,
-  links,
+  homeHref = "/",
+  links = noLinks,
   navigationLabel,
   menuLabel,
   context,
@@ -90,7 +92,7 @@ export function PageHeader({
             <Brand
               aria-label="MyStudio"
               className={studio ? "max-lg:[&>span]:hidden" : "max-[560px]:[&>span]:hidden"}
-              href={home}
+              href={homeHref}
             />
           </>
         }

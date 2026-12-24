@@ -8,11 +8,11 @@ import { Card } from "../../cards/card";
 import { Media } from "../../displays/media";
 import { getSocialWork } from "../../displays/media/social-work";
 import { Chip } from "../../feedback/chip";
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
 import { Eyebrow } from "../../typography/eyebrow";
 import { safeLink as isWebLink } from "../../utils/safe-link";
 import { isSectionImage } from "../content/section-image";
-import { Section } from "../core/section";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 
 export type PostsEditorialLayout = "featured-article" | "issue-index" | "filtered-index";

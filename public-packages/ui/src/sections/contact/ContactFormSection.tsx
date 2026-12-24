@@ -2,8 +2,8 @@ import "./contact-form-section.css";
 
 import { Card } from "../../cards/card";
 import { getPortfolioCopy } from "../../portfolio/languages";
-import { Section } from "../core/section";
-import { SectionHeading } from "../core/section-heading";
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
 import type { SectionProps } from "../types";
 import { SectionContactView } from "./SectionContactView";
 

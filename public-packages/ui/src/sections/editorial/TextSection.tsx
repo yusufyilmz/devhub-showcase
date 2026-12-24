@@ -1,10 +1,10 @@
 import { cn } from "cn";
 
 import { Separator } from "../../layout/separator";
+import { SectionFrame } from "../../section/section-frame";
+import { SectionHeading } from "../../section/section-heading";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItemsFrame } from "../content/SectionItems";
-import { SectionFrame } from "../core/SectionFrame";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 
 export function TextSection(props: SectionProps) {

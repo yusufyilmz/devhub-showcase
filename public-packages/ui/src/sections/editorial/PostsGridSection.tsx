@@ -1,4 +1,4 @@
-import { CollectionFrame } from "../core/CollectionFrame";
+import { CollectionFrame } from "../CollectionFrame";
 import type { SectionProps } from "../types";
 import { PostsEditorial, type PostsEditorialLayout } from "./PostsEditorial";
 import { SectionPostsView } from "./SectionPostsView";

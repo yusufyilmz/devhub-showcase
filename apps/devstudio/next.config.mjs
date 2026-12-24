@@ -1,3 +1,8 @@
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const appRoot = dirname(fileURLToPath(import.meta.url));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // TypeScript 7 provides the native CLI rather than the existing JavaScript API.
@@ -15,6 +20,8 @@ const nextConfig = {
       },
     ];
   },
+  output: "standalone",
+  outputFileTracingRoot: resolve(appRoot, "../.."),
   reactStrictMode: true,
   async redirects() {
     return [

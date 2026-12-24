@@ -1,6 +1,6 @@
 import { type ComponentProps, useId } from "react";
 
-import { SectionHeading } from "../../sections/core/section-heading";
+import { SectionHeading } from "../../section/section-heading";
 import { cn } from "../../styles/cn";
 import { WeekDay } from "./WeekDay";
 

@@ -1,8 +1,8 @@
 import { ScrollProcess, type ScrollProcessStep } from "../../effects/scroll-process";
+import { Section } from "../../section/section";
 import { ItemMedia } from "../content/ItemMedia";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItems } from "../content/SectionItems";
-import { Section } from "../core/section";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 

@@ -17,7 +17,7 @@ The [presentation stylesheet](../../../public-packages/ui/src/sections/section-p
 | Frame | A top hairline and `3.5rem` vertical padding separate adjacent sections. Anchored sections with `data-section-type` leave 100px of scroll margin. |
 | Heading | A direct `h2` without a heading variant uses `clamp(27px, 3vw, 42px)`, line height 1.15 and a `1.5rem` bottom margin. |
 | Body | Paragraphs use muted foreground with line height 1.8. Text links are underlined. Links rendered as buttons keep their control styling. |
-| Grid | The default is three columns. `data-columns` can select one, two or four. The gallery and section grids collapse at 700px and below. Check the [view rules](../../../public-packages/ui/src/sections/core/section-views.css) for row and column overrides. |
+| Grid | The default is three columns. `data-columns` can select one, two or four. The gallery and section grids collapse at 700px and below. Check the [view rules](../../../public-packages/ui/src/section/section-views.css) for row and column overrides. |
 | Media | Team and profile images crop to a circle up to 180px wide. Client logos keep their full image in a 120px-high area. |
 | Long content | Text wraps inside the frame. Preformatted code scrolls within its own surface. Check long URLs and filenames at 320px. |
 

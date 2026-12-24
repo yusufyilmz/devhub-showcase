@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
 
-import { PortfolioSection as Section } from "../../sections/core/PortfolioSection";
+import { PortfolioSection as Section } from "../../section/portfolio-section";
 import { cn } from "../../styles/cn";
 import { LanguageItem } from "./LanguageItem";
 

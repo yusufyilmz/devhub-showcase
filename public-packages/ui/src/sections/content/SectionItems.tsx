@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 
 import { Card } from "../../cards/card";
+import { SectionCollection } from "../../section/section-collection";
+import { SectionFrame, sectionFrameProseClassName } from "../../section/section-frame";
+import { SectionHeading } from "../../section/section-heading";
+import type { SectionItem } from "../../section/types";
 import { cn } from "../../styles/cn";
-import { SectionCollection } from "../core/SectionCollection";
-import { SectionFrame, sectionFrameProseClassName } from "../core/SectionFrame";
-import { SectionHeading } from "../core/section-heading";
-import type { SectionItem } from "../core/types";
 import { StepList } from "../help/StepList";
 import { presenterStyles } from "../styles";
 import type { SectionProps, SpecialViewOptions } from "../types";

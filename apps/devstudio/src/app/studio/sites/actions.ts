@@ -9,7 +9,8 @@ import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases"
 import { createStartingLayout, draftPageSlug } from "@internal/pageforge/pages";
 import {
   instantiatePageForgeTemplate,
-  pageForgeStarters,
+  pageForgeAcceptedStarters,
+  pageForgeLookSchema,
   pageForgeTemplateKey,
 } from "@internal/pageforge/templates";
 import type { StarterApplyIssue } from "@internal/pageforge/templates/ui";
@@ -144,7 +145,7 @@ export async function createPageFromTitle(
     }
     return { error: reason(error), title };
   }
-  redirect(destination);
+  redirect(`${destination}${form.get("editor") === "simple" ? "?editor=simple" : ""}`);
 }
 
 export async function claimSiteHandle(siteId: string, form: FormData) {
@@ -319,7 +320,8 @@ export async function applyStarter(
   form: FormData,
 ): Promise<StarterApplyIssue> {
   const drafts = await requirePageForgeBuilder();
-  if (!pageForgeStarters.some((starter) => pageForgeTemplateKey(starter) === key)) return "starter";
+  if (!pageForgeAcceptedStarters.some((starter) => pageForgeTemplateKey(starter) === key))
+    return "starter";
 
   const title = z.string().trim().min(1).max(120).safeParse(form.get("title"));
   if (!title.success) return "title";
@@ -329,12 +331,15 @@ export async function applyStarter(
     .object({ choices: z.array(z.string()).min(1).max(50), home: z.string() })
     .safeParse({ choices: form.getAll("page"), home: form.get("home") });
   if (!pages.success) return "pages";
+  const look = parseLook(form.get("look"));
+  if (!look) return "look";
   const id = pageForgeIdSchema.safeParse(form.get("requestId"));
   if (!id.success) return "save";
 
   const selection = {
     ...pages.data,
     ...(handle.data && { handle: handle.data }),
+    ...(look.look && { look: look.look }),
     key,
     title: title.data,
   };
@@ -361,13 +366,44 @@ export async function applyStarter(
   }
   const saved = pageForgeIdSchema.safeParse(siteId);
   if (!saved.success) return "save";
-  if (selection.choices.length === 1) {
+  return redirectToNewSite(
+    drafts,
+    saved.data,
+    selection.choices.length,
+    form.get("editor") === "simple",
+  );
+}
+
+type StarterDrafts = Awaited<ReturnType<typeof requirePageForgeBuilder>>;
+
+/** Opens the new site: the home page in the simple editor, otherwise the page or site as before. */
+async function redirectToNewSite(
+  drafts: StarterDrafts,
+  siteId: string,
+  pageCount: number,
+  simple: boolean,
+): Promise<never> {
+  const suffix = simple ? "?editor=simple" : "";
+  if (simple) {
+    const site = await drafts.readSite(siteId).catch(() => null);
+    const home = site?.settings.homePageId;
+    if (home) redirect(`${pagePath(siteId, home)}${suffix}`);
+  }
+  if (pageCount === 1) {
     // Retries can return a previously created site with different IDs than this invocation generated.
     // The creation succeeded even if the follow-up read fails. Keep the site accessible.
-    const persisted = await drafts.listPages(saved.data).catch(() => []);
-    if (persisted.length === 1 && persisted[0]) redirect(pagePath(saved.data, persisted[0].id));
+    const persisted = await drafts.listPages(siteId).catch(() => []);
+    if (persisted.length === 1 && persisted[0])
+      redirect(`${pagePath(siteId, persisted[0].id)}${suffix}`);
   }
-  redirect(sitePath(saved.data));
+  redirect(`${sitePath(siteId)}${suffix}`);
+}
+
+/** The look is optional; an unknown value is rejected rather than ignored. */
+function parseLook(raw: FormDataEntryValue | null) {
+  if (raw === null || raw === "") return { look: undefined };
+  const parsed = pageForgeLookSchema.safeParse(raw);
+  return parsed.success ? { look: parsed.data } : null;
 }
 
 export async function addStarterPage(siteId: string, form: FormData) {

@@ -1,9 +1,9 @@
 import { cn } from "cn";
 
 import { FAQList } from "../../collections/faq-list";
-import { SectionAccordion } from "../core/SectionAccordion";
-import { Section } from "../core/section";
-import { SectionHeading } from "../core/section-heading";
+import { Section } from "../../section/section";
+import { SectionAccordion } from "../../section/section-accordion";
+import { SectionHeading } from "../../section/section-heading";
 import type { FAQBlockProps } from "./faq-types";
 
 const faqLayouts = {

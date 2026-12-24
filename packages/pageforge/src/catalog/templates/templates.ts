@@ -3,13 +3,16 @@ import { z } from "zod";
 import { type PageForgeSection, pageForgeSiteSchema } from "@internal/types";
 
 import { pageForgeBlockStarters } from "./block-templates";
+import { type PageForgeLookId, pageForgeLookAppearance } from "./looks";
 import { editorialPortfolioStarter, portfolioStarter } from "./portfolio-starters";
+import { pageForgeRetiredStarters } from "./retired-starters";
 import {
   copy,
   fixtureId,
   starterIds as ids,
   intro,
   link,
+  list,
   type Starter,
   type StarterPage,
   sample,
@@ -123,21 +126,45 @@ export const pageForgePilotStarters: readonly Starter[] = [
     label: "Restaurant and QR Menu",
     pages: [
       starterPage(40, "intro", "Home", "flow", [
-        intro("Olive & Ember", "A seasonal neighbourhood restaurant."),
-        copy("Opening hours", "Tuesday to Sunday, 12:00 to 22:00. Closed Monday."),
+        intro(
+          "Olive & Ember",
+          "A seasonal, wood-fired neighbourhood kitchen. Sample copy: replace the name, dishes and details with your own.",
+        ),
+        list("features", "Why guests come back", [
+          {
+            body: "Vegetables and fish from a short list of growers, changed with the seasons.",
+            icon: "sparkles",
+            title: "Seasonal menu",
+          },
+          {
+            body: "Small plates for sharing, then a short list of wood-fired mains.",
+            icon: "check",
+            title: "Shared plates",
+          },
+          {
+            body: "Ask the team about allergies and dietary needs before you order.",
+            icon: "star",
+            title: "Dietary care",
+          },
+        ]),
+        copy("Opening hours", "Tuesday to Sunday, 12:00 to 22:00. Closed Monday. Sample hours."),
+        copy(
+          "Find us",
+          "Sample address: 12 Example Street. Ask about private dining for groups of up to twelve.",
+        ),
         link("View the menu", { pageId: fixtureId(41), type: "page" }),
         link("Open sample booking", { type: "external", url: "https://example.com/booking" }),
       ]),
       starterPage(41, "menu", "Menu", "flow", [
         {
-          body: "Ask the team about allergies before ordering.",
+          body: "Prices in euros. Ask the team about allergies before ordering.",
           heading: "Seasonal menu",
           kind: "text",
           menu: {
             categories: [
               {
                 items: [
-                  { dietary: "Vegan", name: "Marinated olives", price: 0 },
+                  { dietary: "Vegan", name: "Marinated olives", price: 4.5 },
                   { dietary: "Vegetarian", name: "Market salad", price: 6.5 },
                 ],
                 name: "Small plates",
@@ -149,6 +176,13 @@ export const pageForgePilotStarters: readonly Starter[] = [
                 ],
                 name: "Mains",
               },
+              {
+                items: [
+                  { dietary: "Vegetarian", name: "Olive oil cake", price: 6 },
+                  { dietary: "Vegan", name: "Dark chocolate sorbet", price: 5.5 },
+                ],
+                name: "Desserts",
+              },
             ],
             currency: "EUR",
           },
@@ -156,7 +190,7 @@ export const pageForgePilotStarters: readonly Starter[] = [
         },
       ]),
     ],
-    version: 1,
+    version: 2,
   },
 ];
 
@@ -279,19 +313,43 @@ const expansionStarters: readonly Starter[] = [
     id: "service-event",
     label: "Service and Event",
     pages: [
-      starterPage(90, "intro", "Home", "cover", [
-        intro("Gather Studio", "Planning and facilitation for workshops and small events."),
+      starterPage(90, "intro", "Home", "flow", [
+        intro(
+          "Gather Studio",
+          "Planning and facilitation for workshops, team days and small private events. Sample copy: replace with your own details.",
+        ),
+        list("steps", "How we work", [
+          { body: "Tell us the group, the goal and the date you have in mind.", title: "Brief" },
+          { body: "We agree the format, venue and running order together.", title: "Plan" },
+          { body: "We facilitate the day and send written notes within a week.", title: "Run" },
+        ]),
         copy("Events we support", "Team workshops, community gatherings and small private events."),
         link("See services", { pageId: fixtureId(91), type: "page" }),
       ]),
       starterPage(91, "services", "Services", "flow", [
+        list("features", "Services", [
+          {
+            body: "Half or full-day sessions for up to 30 people.",
+            icon: "sparkles",
+            meta: "Sample length",
+            title: "Workshop facilitation",
+          },
+          {
+            body: "Away days with agendas, breaks and follow-up notes.",
+            icon: "check",
+            meta: "Half or full day",
+            title: "Team days",
+          },
+          {
+            body: "Small celebrations and private gatherings, planned from start to finish.",
+            icon: "star",
+            meta: "By request",
+            title: "Private events",
+          },
+        ]),
         copy(
-          "Workshop facilitation",
-          "Share your group size, goals and accessibility requirements.",
-        ),
-        copy(
-          "No dates listed",
-          "Send a date inquiry and wait for confirmation before making arrangements.",
+          "Dates",
+          "No dates are listed yet. Send a date inquiry and wait for confirmation before making arrangements.",
         ),
         link("Open sample availability inquiry", {
           type: "external",
@@ -299,7 +357,7 @@ const expansionStarters: readonly Starter[] = [
         }),
       ]),
     ],
-    version: 1,
+    version: 2,
   },
 ];
 
@@ -309,6 +367,14 @@ export const pageForgeStarters: readonly Starter[] = [
   ...pageForgePilotStarters,
   ...expansionStarters,
   pageForgeStarter,
+];
+
+export { type PageForgeLookId, pageForgeLookSchema, pageForgeLooks } from "./looks";
+
+/** Every version the server accepts: the gallery's current versions plus retired ones for retries. */
+export const pageForgeAcceptedStarters: readonly Starter[] = [
+  ...pageForgeStarters,
+  ...pageForgeRetiredStarters,
 ];
 
 export function pageForgeTemplateKey(starter: Pick<Starter, "id" | "version">) {
@@ -321,11 +387,17 @@ export function instantiatePageForgeTemplate(input: {
   home: string;
   title: string;
   slug?: string;
+  /** Closed colour choice stored as the site appearance. */
+  look?: PageForgeLookId;
   /** Stable destination for a retried one-page allocation. */
   singlePageId?: string;
 }) {
-  const starter = pageForgeStarters.find((entry) => pageForgeTemplateKey(entry) === input.key);
+  const starter = pageForgeAcceptedStarters.find(
+    (entry) => pageForgeTemplateKey(entry) === input.key,
+  );
   if (!starter) throw new Error("Unknown starter version");
+  const appearance = input.look === undefined ? undefined : pageForgeLookAppearance(input.look);
+  if (input.look !== undefined && !appearance) throw new Error("Unknown look");
   const selected = starter.pages.filter(({ key }) => input.choices.includes(key));
   if (
     !selected.length ||
@@ -348,6 +420,7 @@ export function instantiatePageForgeTemplate(input: {
       language: "en",
       navigation: selected.map(({ id }) => pageIds.get(id)),
       schemaVersion: 1,
+      ...(appearance && { appearance }),
       theme: "system",
       title: input.title,
     },

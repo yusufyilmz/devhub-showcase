@@ -23,6 +23,15 @@ describe("conventions", () => {
   it("allows framework names", () => {
     expect(checkFile("apps/site/src/app/[id]/page.tsx", files, true)).toEqual([]);
   });
+  it("checks files under a listed source root that has no src folder", () => {
+    const rules = (file: string) =>
+      checkFile(file, files, false, false, ["tools/kit"]).map((issue) => issue.rule);
+    expect(rules("tools/kit/checks/Bad_Name.ts")).toEqual(["file-naming"]);
+    expect(rules("tools/kit/tool.config.ts")).toEqual([]);
+    expect(rules("tools/other/Bad_Name.ts")).toEqual([]);
+    expect(rules("tools/kit/testing/next.config.ts")).toEqual([]);
+    expect(checkFile("packages/ui/src/next.config.ts", files, false)).toHaveLength(1);
+  });
   it("rejects production fixture imports", () => {
     expect(checkImport(source, "./Button.fixtures")).toHaveLength(1);
     expect(checkImport("Button.stories.tsx", "./Button.fixtures")).toEqual([]);

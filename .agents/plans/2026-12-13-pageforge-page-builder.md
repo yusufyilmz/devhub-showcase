@@ -1,36 +1,24 @@
 # PageForge Page Builder implementation plan
 
-**13 December 2026 · In progress · based on `ba2f4dac`.** Give an owner one place to create a private page, arrange real sections, inspect it on a phone, save it and publish the reviewed version. First make an interactive Storybook study. The production milestones below require separate evidence.
+**Status:** The study (P1.1–P1.4) is done. The unticked tasks are older than the code. Trimmed on 24 December 2026; the full history is in git. New editor work belongs in the [builder plan](2026-12-24-easy-builder-and-ai.md).
 
-## Private preview · 14 December 2026
+**Goal:** One place to create a private page, arrange real sections, check it on a phone, save it and publish the reviewed version.
 
-[PFG-109](https://app.notion.com/p/43031f7bdb5681eea3d5d70da0b7b524) and [PFG-134](https://app.notion.com/p/43131f7bdb5681499af1ca0d35fca995) share a reader for the owner preview. Legacy pages keep their original renderer. Grouped pages validate page and image references before rendering. See the [mockups](../../apps/storybook-app/src/stories/pageforge-mockups/README.md) and [local evidence](../../docs/testing/manual-testing.md#pageforge-page-builder).
+## Before you build anything here
 
-Deploy compatible readers first. Before enabling v2 writes, align template creation, transfer, release projection, `site_sections_document_check`, `save_site_page` ownership and revision checks, and `private.pageforge_section_asset_ids`. Compare the active release before and after a v2 draft save, then publish separately. Roll back by disabling new writes and keeping both readers. Never rewrite historical releases.
+Much of P2 to P4 already exists. The boxes stay open because nobody compared each acceptance below with the code. Take one ticket per session, compare it, and tick it only with evidence.
 
-## Source and decisions
+| Tasks | What other records say | What is left |
+| --- | --- | --- |
+| P2.1, P2.2 | The [board plan](2026-12-16-mydevstudio-board-priorities.md) records local tests for readers, atomic saves, replay and conflicts (PFG-108–110) | Compare and tick |
+| P2.3, P3.1 | The editor, preview and layout controls exist (PFG-111–113, 116) | Compare. Add no scope to the detailed editor |
+| P3.2 | PFG-115 is built. PFG-114 continues as Step 3 of the builder plan | Compare PFG-115 |
+| P3.3 | PFG-117 is built locally | The hosted journey, P0.2 in the builder plan |
+| P4.1 | PFG-119 is built and waits for manual checks | Continues as Step 5 of the builder plan |
+| P4.2 | Waits for customer need | Step 8 of the builder plan |
+| P4.3 | PFG-122 and 123 are partly built | Compare, then the three examples in PFG-124 |
 
-Read all 49 entries in the [Page Builder view](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43031f7bdb568158b943000cc72b09b8) on 13 December. Four foundational cards were In review. The other 45, including PFG-107–124, were Not started. These are board states. The [product requirements](https://app.notion.com/p/42b31f7bdb5681bfa0afc50523907a8a) keep title-only creation and explicit publication. The [V12 handoff](https://app.notion.com/p/42c31f7bdb56814a8bf5c33f12a9e35d) supplies journeys. [Unified Studio](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3103-48918), [Add page](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3097-36500), [blank](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3101-47426) and [the page editor](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3094-28610) establish scope, breadcrumbs and return paths.
-
-The [Section Builder plan](2026-12-13-pageforge-section-builder.md) records the chosen [Simple Editor](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--simple-editor). Keep its fixed Add/Layout and inspector/Theme tools, overlay drawers, outside dismissal and compact bottom dock. Let the page own arrangement, selection, the current section and one undo history. Reuse section commands and content editing. A page group is a band with one or more named columns. A column can hold several placements. A section's internal rows and cards stay inside that section.
-
-**First review · [PFG-107](https://app.notion.com/p/43031f7bdb5681838063c04e7c39f811).** Open [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) and compare [Blank](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--blank-builder). Use a fictional designer's About page. Start empty, add a full-width Hero, a split with a pinned Profile and a Work list, then Contact. Select a group, column and section. Change the split with pointer and keyboard. Change a local gap, edit text, return to the page and undo. On phone, check reading order and move a section without dragging. Verify that zoom, inspecting a target, browsing a preset and canceling never create history.
-
-### Study boundary
-
-- Keep fixture-only state alongside [PageForge stories](../../apps/storybook-app/src/stories/pageforge-mockups/PageForge.stories.tsx) in [the story folder](../../apps/storybook-app/src/stories/pageforge-mockups/builder). Reuse [section commands and history](../../packages/pageforge/src/sections/index.ts), [the existing preview](../../apps/storybook-app/src/stories/pageforge-mockups/builder/SectionPreview.tsx) and [floating tools](../../apps/storybook-app/src/stories/pageforge-mockups/builder/FloatingTools.tsx). Keep edits in browser storage. Use bundled media or local uploads. No credentials, server writes, AI requests or live publication.
-- Test stable identities, moves, duplication, canceled changes, collapsed columns and undo in a colocated model test first. Add story interactions before wiring the screen. A passing mockup is evidence for usability only. No Figma completion, schema change or rollout follows from it.
-- Try both a prefilled example and a new page in the same site. Inspect controls by scope. Keep page/section theme separate from the editor, and keep preview scale independent of authored column size. Measure the actual scroll boundary where Profile releases. Check a short viewport and a long rail.
-
-## Current route and ownership
-
-The authenticated Page Builder belongs to **Studio Pages**. Its controls and navigation belong to `StudioPage`, `StudioLayout` and `StudioNavigation`. The authored preview and visitor output represent **Site Pages**, with `SitePage`, `SiteLayout` and `SiteNavigation`. Keep the shared section primitives independent of either domain, retain the single provider shell and preserve existing URLs. Platform Pages remain separate.
-
-[The editor](../../apps/devstudio/src/features/pageforge/page-builder/PageBuilder.tsx) and [usePageDraft](../../packages/pageforge/src/editor/page-builder/original/use-page-draft.ts) reach `/studio/sites/[siteId]/pages/[pageId]` actions, [page-draft](../../apps/devstudio/src/features/pageforge/page-builder/page-draft.ts), [edits](../../packages/pageforge/src/pages/page-edits.ts), [save](../../packages/lib/src/services/pageforge/save-page.ts), [repository](../../packages/lib/src/repositories/pageforge/drafts.ts) and `save_site_page`. [The schema](../../packages/types/src/page/pageforge/schema.ts) has four whole-page layouts and ordered placements referencing separate records. The edit service already understands Aside relocation, request replay and expected revision. Preserve those guarantees. [Release reads](../../packages/lib/src/repositories/pageforge/releases.ts) must keep working.
-
-For each step write the failing case, capture the failure, make the smallest change and rerun it before refactoring. Check the owning contract and previous version at each boundary.
-
-## Production sequence
+## Acceptance by ticket
 
 | Tickets | Change and observable acceptance |
 | --- | --- |
@@ -46,50 +34,14 @@ For each step write the failing case, capture the failure, make the smallest cha
 | [PFG-122](https://app.notion.com/p/43031f7bdb5681de9167cdc0e36b90f2), [PFG-123](https://app.notion.com/p/43031f7bdb568126a737e96d9841096f) | Reuse canonical Section Builder capabilities and one history. Verify blank block insertion and return. Save private group/section presets and duplicate pages with fresh identities. Reject ineligible references before commit. Preserve earlier copies. |
 | [PFG-124](https://app.notion.com/p/43031f7bdb5681f4916adbbf4ecd501a) | Repeat on sticky About, a motion portfolio and a showroom with local product spacing. Include AI followed by a manual edit and a template mixed with a personal preset. Record remaining issues against their owners. |
 
-### Related journeys in the same view
+## Rules to keep
 
-| Surface | Owning tickets and boundary |
-| --- | --- |
-| Existing baseline | [PFG-006](https://app.notion.com/p/42831f7bdb56817b9f57c3a24faf3029), [PFG-007](https://app.notion.com/p/42831f7bdb5681e1b78fde5a0e6ee89b), [PFG-008](https://app.notion.com/p/42831f7bdb568197a7c4fd1c56422b1f), [PFG-009](https://app.notion.com/p/42831f7bdb5681119cf6d4a5e8f039f1), [PFG-010](https://app.notion.com/p/42831f7bdb5681cbbfe3e2afd08f58ae) cover composition, site/page lifecycle, manual authoring, immutable releases and the two-page pilot. Retest before extending. |
-| Site entry | [STU-PG-05.01](https://app.notion.com/p/43131f7bdb5681eb89cbcacf51b64a2d), [PFG-026](https://app.notion.com/p/42b31f7bdb568110adb6ecad4d458b72), [PFG-059](https://app.notion.com/p/42c31f7bdb5681eda23ed7acd475a9a6), [PFG-060](https://app.notion.com/p/42c31f7bdb56819188cbd7df7b1e4a29), [PFG-061](https://app.notion.com/p/42c31f7bdb5681c0a304f68089eff17c), [PFG-062](https://app.notion.com/p/42c31f7bdb568182b70dc7f5a68419fa), [PFG-063](https://app.notion.com/p/42c31f7bdb5681659e27ea24efd65ab2), [PFG-065](https://app.notion.com/p/42c31f7bdb56812db481c81956526355) own dashboard, sites, handle, settings and domains. Keep them outside page content. |
-| Page creation | [STU-PG-05.02](https://app.notion.com/p/43131f7bdb568110aaa5c02032c04d53), [PFG-027](https://app.notion.com/p/42b31f7bdb5681619eb8c078a70b046f), [PFG-066](https://app.notion.com/p/42c31f7bdb568138941df8b88ea6b688), [PFG-068](https://app.notion.com/p/42c31f7bdb56812ea871d22a439e51a4), [PFG-069](https://app.notion.com/p/42c31f7bdb56814ebf9ae63e2493d073), [PFG-070](https://app.notion.com/p/42c31f7bdb5681af94cde1bdee76debe), [PFG-078](https://app.notion.com/p/42c31f7bdb5681d7a71fd1b29d57688c) own title, template, layout, starting sections and import. Preserve site and first-home rules. |
-| Editing | [STU-PG-05.03](https://app.notion.com/p/43131f7bdb568111bcbfed38076bdf76), [PFG-075](https://app.notion.com/p/42c31f7bdb5681b68efaf80f95df3657), [PFG-064](https://app.notion.com/p/42c31f7bdb5681ef8b6bc5e34b032f01), [PFG-077](https://app.notion.com/p/42c31f7bdb5681e198cfef1b007a65c0), [PFG-079](https://app.notion.com/p/42c31f7bdb5681619b16f6f778ef0603) own desktop/mobile editing, translations, collections and assistant. Preserve EN/TR labels independently of authored language. |
-| Preview and release | [STU-PG-05.04](https://app.notion.com/p/43131f7bdb568121a80bf6a1d63085be), [PFG-076](https://app.notion.com/p/42c31f7bdb56810cb1fdfcb4b879b17d), [PFG-033](https://app.notion.com/p/42b31f7bdb568106982fd4ad85517644), [PFG-080](https://app.notion.com/p/42c31f7bdb5681e4a02ad542d7df4afd), [PFG-081](https://app.notion.com/p/42c31f7bdb568171ae36c5b8a4aba069), [PFG-032](https://app.notion.com/p/42b31f7bdb56815cbff8eae0a10b16fb) own private access, visibility, review, publication and clean visitor URLs. |
+- Keep the current reader and the last published release available during any rollout.
+- If a compatibility check fails, turn off new writes. Never save a composed draft as a flat layout.
+- A page group holds named columns, and a column holds several sections. A section's own rows and cards stay inside the section.
+- Zoom, selection and open panels are never saved and never enter undo history.
 
-## Verification and rollback
-
-| Stage | Run from the repository root |
-| --- | --- |
-| Prototype | `pnpm exec vitest run --project storybook apps/storybook-app/src/stories/pageforge-mockups/builder/pageModel.test.ts`, `pnpm test:storybook apps/storybook-app/src/stories/pageforge-mockups/PageForge.stories.tsx`, `pnpm storybook`. Check [the manual guide](../../docs/testing/manual-testing.md#pageforge-page-builder) at 320, 390, 768 and 1440px plus keyboard, touch, 200% zoom, reduced motion, theme isolation and long content. |
-| Contract and storage | `pnpm exec vitest run --project @internal/types --project @internal/pageforge --project @internal/lib --project mystudio packages/types/src/page/pageforge packages/pageforge/src packages/lib/src/services/pageforge apps/devstudio/src/features/pageforge apps/devstudio/src/app/studio/sites packages/pageforge/src/editor/original`. Use `pnpm supabase:start` with disposable owner/other/visitor fixtures for SQL, replay and release tests. |
-| Studio | `pnpm --filter mystudio build:e2e` then `pnpm --filter mystudio exec playwright test studio/pageforge --project=desktop-chromium --project=mobile-chromium`. Extend [the fixture](../../apps/devstudio/uitests/e2e/studio/pageforge/blank-site.spec.ts) with the actual new route flows. Verify providers and hosted releases separately. |
-| Workspace | `pnpm check:docs`, `pnpm check:links`, `pnpm verify:affected`, `pnpm build:storybook`. Add Studio build when changing Studio. Run catalog generation and checks for changed inputs, then `pnpm verify:full` before PR. |
-
-Keep the current reader and last published release available during rollout. Disable new writes on compatibility failure. Never downgrade a composed draft to a flat layout on save. The Storybook study can be removed independently of stored pages.
-
-### Local review handoff
-
-From [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder), hover over a section or choose it in Outline and click **Edit section**. The [connected Section Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--open-section-builder) starts with just that placement. Its layout, content, design and image edits stay local until **Done**. **Cancel** discards the visit. The page restores selection, scroll and preview settings. Use **Undo** to revert the visit as one change. The standalone Simple Editor still opens the restaurant sample.
-
-[Desktop](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder) and Blank open in Desktop with Fit at every pane width. [Phone](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder-phone) opens the same sample stacked. Phone and windows up to 980px place all four tools at the bottom. On wider desktops, they stay on the sides. The drawers overlay the page without resizing it. Verified at seven widths from 320 to 1440px. The catalog review covered 34 PageForge stories, three catalog sizes and eight shared picker stories.
-
-The [desktop sidebars](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-builder-desktop) open with the page theme selected. Use Sidebars above 980px to switch between pinned panels and floating tools. The same menus appear in both. The [Services layout](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-section-layout) starts with its layout tiles visible.
-
-Open Outline on the left for structure and Design on the right for the current selection. The [Page Design](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-design) and [Section Design](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--section-design) stories use the [builder categories](http://127.0.0.1:6006/?path=/story/ui-editors-appearance-appearance-options--builder-categories). Theme, Color, Font, Spacing, Surface, Motion and Effects edit the chosen scope. Layout follows the [selected page, group or section](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3051-22456). Settings outside the section schema stay in the local undo history.
-
-Use Add → Browse all in the [Page Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--page-catalog) or [Section Builder](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--simple-editor). Their shared [Section Catalog](http://127.0.0.1:6006/?path=/story/ui-sections-live-section-preview-section-catalog--default) uses CatalogPicker and the same draft renderers as the canvas. The [homepage picker](https://github.com/yusufyilmz/mystudio/blob/b4bc746ccd46d71084c8eef326ff11ff2008d531/public-packages/ui/src/sections/live-section-preview/library-picker.tsx) informed search, thumbnails and keeping the active preview visible. The current gallery shows insertable examples for each builder. Open the [portfolio catalog](http://127.0.0.1:6006/?path=/story/pageforge-portfolio-section-catalog--browse) in the same Storybook.
-
-The Customize tab in the right inspector follows the selected section or card. The component menu lists the supported cards, galleries, FAQs, heading and footer in that section. Layout choices made while browsing apply only on insertion. Each addition and each later customization can be undone.
-
-The mockup composes Sidebar, PreviewFrame and PreviewToolbar with the following inspector controls.
-
-- [Theme](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2982-7636) uses [ThemeCustomizer](http://127.0.0.1:6006/?path=/story/ui-theme-theme-customizer--independent-scopes) with [AppearanceOptions](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1535-6421) in controlled mode. Choose a [portfolio theme](http://127.0.0.1:6006/?path=/story/ui-theme-theme-picker--theme-options) under Theme and the [brand palette](http://127.0.0.1:6006/?path=/story/ui-editors-palette-picker--brand) under Color. Spacing includes corners and container width. Cards offer mode, brand and font. Page light and Page dark only change the preview.
-- [Layout](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2990-14458) uses LayoutPicker for groups, spacing, backgrounds and content arrangement. The [card styles](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2991-18143) preview the seven Card variants. The shared SectionBackground supplies effect samples in the section editor.
-- The [Section Templates](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3352-36045) reference opens from Add. Each of the ten section examples links to its corresponding design from the inspector. The study uses sample content and does not implement every template variant.
-
-The [Page Builder walkthrough](../../docs/testing/manual-testing.md#pageforge-page-builder) covers both starting points, native drag, keyboard resize, page switching, phone order, sticky release and theme changes. The first usability review should check whether someone can find the About page switcher, insert Contact below both columns and tell the page spacing from local spacing without hints. The portfolio artwork is a fictional fixture. Page Builder and Blank Builder save separate localStorage drafts, with uploaded images in IndexedDB. Refresh restores the current page or unfinished section and clears undo history. Full Studio integration, browser zoom at 200%, Turkish labels, hosted comparisons and the Figma presentation walkthrough still need verification.
-
-The PFG-107 testing notes remain in the repository. Automatic approval review blocked copying the local walkthrough into Notion without explicit permission. No board status changed.
+Run `pnpm test packages/pageforge/src/document/pages packages/pageforge/src/editor/page-builder` for local checks and the [manual guide](../../docs/testing/manual-testing.md#pageforge-page-builder) for hand checks.
 
 ## Execution checklist
 

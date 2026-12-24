@@ -24,7 +24,7 @@ export default async function EditPage({
   searchParams,
   params,
 }: {
-  searchParams: Promise<{ builder?: string }>;
+  searchParams: Promise<{ builder?: string; editor?: string }>;
   params: Promise<{ siteId: string; pageId: string }>;
 }) {
   const result = await readPageForgeBuilderPage(params);
@@ -34,7 +34,8 @@ export default async function EditPage({
   }
   const { collections, design, designAvailable, site, page, pages, siteId, pageId } = result;
   const assets = await (await getPageForgeReleases()).listAssets(siteId);
-  if (design || (designAvailable && (await searchParams).builder !== "original")) {
+  const query = await searchParams;
+  if (design || (designAvailable && query.builder !== "original")) {
     const scope = { base: page.revision, pageId, siteId };
     return (
       <DesignBuilder
@@ -68,6 +69,8 @@ export default async function EditPage({
             : undefined
         }
         settings={site.settings}
+        // Trial switch for the simple editor. Off unless the address asks for it.
+        simpleEditor={query.editor === "simple"}
         siteId={siteId}
         snapshot={design}
       />

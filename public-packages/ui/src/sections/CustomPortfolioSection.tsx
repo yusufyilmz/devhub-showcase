@@ -1,11 +1,11 @@
 import { Media } from "../displays/media";
 import { getSocialWork } from "../displays/media/social-work";
 import { getPortfolioCopy } from "../portfolio/languages";
+import { Section } from "../section/section";
+import { SectionCollection } from "../section/section-collection";
+import type { SectionItem } from "../section/types";
 import { safeLink as isWebLink } from "../utils/safe-link";
 import { PreviewEmbed } from "./content/PreviewEmbed";
-import { SectionCollection } from "./core/SectionCollection";
-import { Section } from "./core/section";
-import type { SectionItem } from "./core/types";
 import { RenderSection } from "./RenderSection";
 import { customPortfolioSectionClassName, customPortfolioSectionInlineStyle1 } from "./styles";
 import type { SectionProps } from "./types";

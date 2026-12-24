@@ -1,8 +1,27 @@
 import { basename, dirname, join } from "node:path";
 
+export const ruleNames = [
+  "companion-basename",
+  "companion-colocation",
+  "companion-naming",
+  "deep-relative-import",
+  "directory-naming",
+  "file-naming",
+  "fixture-imports",
+  "fixture-naming",
+  "hook-naming",
+  "parse-error",
+  "relative-import",
+  "source-folders",
+  "support-organization",
+  "wildcard-export",
+] as const;
+
+export type Rule = (typeof ruleNames)[number];
+
 export type Violation = {
   file: string;
-  rule: string;
+  rule: Rule;
   message: string;
   severity: "error" | "warning" | "info";
   /** Filename that resolves the issue, when it cannot be derived from the current name. */
@@ -42,20 +61,32 @@ export function isSupport(file: string): boolean {
   );
 }
 
+/** Counts the path segments above the source code of a file, or returns -1 for other files. */
+export function sourceDepth(file: string, sourceRoots: readonly string[] = []): number {
+  const parts = file.split("/");
+  const src = parts.indexOf("src");
+  if (src >= 0) return src + 1;
+  // A listed root without src/ keeps its tool configs at the top, so only its folders are source.
+  const root = sourceRoots.find((item) => file.startsWith(`${item}/`));
+  const depth = root?.split("/").length ?? 0;
+  return root && parts.length > depth + 1 ? depth : -1;
+}
+
 export function checkFile(
   file: string,
   files: ReadonlySet<string>,
   component: boolean,
   hook = false,
+  sourceRoots: readonly string[] = [],
 ): Violation[] {
   const issues: Violation[] = [];
-  const add = (rule: string, message: string, severity: Violation["severity"] = "error") =>
+  const add = (rule: Rule, message: string, severity: Violation["severity"] = "error") =>
     issues.push({ file, message, rule, severity });
   const parts = file.split("/");
-  const src = parts.indexOf("src");
-  if (src < 0 || !extension.test(file)) return issues;
-  const app = parts[src + 1] === "app" && parts[0] === "apps";
-  for (const folder of parts.slice(src + 1, -1)) {
+  const depth = sourceDepth(file, sourceRoots);
+  if (depth < 0 || !extension.test(file)) return issues;
+  const app = parts[depth] === "app" && parts[0] === "apps";
+  for (const folder of parts.slice(depth, -1)) {
     const routeSegment =
       app && /^(?:\[.*\]|\(.*\)|@.+|_.*|[a-z0-9-]+(?:\.[a-z0-9-]+)+)$/.test(folder);
     if (!kebab.test(folder) && !support.test(folder) && !routeSegment) {
@@ -63,9 +94,11 @@ export function checkFile(
     }
   }
   const name = basename(file).replace(extension, "");
-  if (name.endsWith(".generated") || name === "index" || (app && framework.test(name)))
+  // Outside src/, a .config module is a tool preset. Its name can be a public export path.
+  const preset = name.endsWith(".config") && !parts.includes("src");
+  if (name.endsWith(".generated") || name === "index" || preset || (app && framework.test(name)))
     return issues;
-  if (parts.slice(src + 1, -1).includes("story-helpers")) {
+  if (parts.slice(depth, -1).includes("story-helpers")) {
     add("support-organization", "Consider __storybook__ for shared story-only helpers", "info");
   }
   const role = name.match(companion)?.[1];

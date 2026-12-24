@@ -1,6 +1,13 @@
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const appRoot = dirname(fileURLToPath(import.meta.url));
+
 /** @type {import("next").NextConfig} */
 const config = {
   experimental: { serverActions: { bodySizeLimit: "4mb" }, useTypeScriptCli: true },
+  output: "standalone",
+  outputFileTracingRoot: resolve(appRoot, "../.."),
   reactStrictMode: true,
   serverExternalPackages: ["openai", "pino", "pdfmake", "sharp"],
   transpilePackages: [

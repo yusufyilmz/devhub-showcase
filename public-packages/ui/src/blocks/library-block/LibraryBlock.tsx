@@ -1,8 +1,8 @@
 import "./library-block.css";
 
 import { Card } from "../../cards/card";
-import { Section } from "../../sections/core/section";
-import { SectionHeading } from "../../sections/core/section-heading";
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
 import { cn } from "../../styles/cn";
 import { previewMonoClass } from "../../theme/preview-theme/styles";
 import type { LibraryBlockProps, LibraryWorkflow } from "./types";

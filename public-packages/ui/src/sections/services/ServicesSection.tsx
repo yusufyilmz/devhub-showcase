@@ -1,7 +1,7 @@
 import "./services-section.css";
 
+import { Section } from "../../section/section";
 import { SectionItems } from "../content/SectionItems";
-import { Section } from "../core/section";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 import { ServicesEditorial } from "./ServicesEditorial";

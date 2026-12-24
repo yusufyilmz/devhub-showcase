@@ -35,10 +35,10 @@ Commits, pushes and tracker updates follow [repository rules](../../../AGENTS.md
 - Fill the [property sheet](../design-review/references/property-sheet.md). Missing shadows, borders and effects come from building from a picture.
 - Reuse before building. Look up components with `component-docs` and follow [repo-ui](../repo-ui/SKILL.md).
 - Never hard code a value to hide a missing token. Report it.
-- The work is not done while a sheet row is unexplained or unchecked.
+- The work is not done while a sheet row is unexplained or unchecked, or before the [rendered review](../repo-ui/references/rendered-review.md) has a decision.
 
 ## Report
 
-Say what was built or changed, which rows differ or were not checked, missing tokens, test results and the Code Connect status. Keep design approval, browser behavior and mapping as separate claims.
+Say what was built or changed, which rows differ or were not checked, missing tokens, the rendered review decision, weak points in the design itself, test results and the Code Connect status. Keep design approval, browser behavior and mapping as separate claims.
 
 When testing or changing this skill, use the [evaluation cases](references/evaluation.md).

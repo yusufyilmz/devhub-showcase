@@ -370,3 +370,78 @@ describe("createPageFromTitle", () => {
     expect(createTitledPage).not.toHaveBeenCalled();
   });
 });
+
+describe("applyStarter looks and the simple editor", () => {
+  const siteId = "10000000-0000-4000-8000-000000000001";
+  const pageId = "10000000-0000-4000-8000-000000000002";
+
+  beforeEach(() => {
+    vi.resetAllMocks();
+    mocks.requireBuilder.mockResolvedValue({
+      applyTemplate: mocks.applyTemplate,
+      listPages: vi.fn().mockResolvedValue([]),
+    });
+  });
+
+  it("stores the look in the template settings and in the retry selection", async () => {
+    mocks.applyTemplate.mockResolvedValue(siteId);
+    const form = starterForm();
+    form.set("look", "calm");
+    await expect(applyStarter(key, null, form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${siteId};`),
+    });
+    const [, , draft, , request] = mocks.applyTemplate.mock.calls[0] ?? [];
+    expect(draft.settings.appearance).toEqual({ brand: "aqua" });
+    expect(request.selection).toMatchObject({ look: "calm" });
+  });
+
+  it("rejects a look outside the closed list before persistence", async () => {
+    const form = starterForm();
+    form.set("look", "neon");
+    await expect(applyStarter(key, null, form)).resolves.toBe("look");
+    expect(mocks.applyTemplate).not.toHaveBeenCalled();
+  });
+
+  it("opens the home page with the simple editor flag kept", async () => {
+    mocks.requireBuilder.mockResolvedValue({
+      applyTemplate: mocks.applyTemplate,
+      listPages: vi.fn().mockResolvedValue([]),
+      readSite: vi.fn().mockResolvedValue({ id: siteId, settings: { homePageId: pageId } }),
+    });
+    mocks.applyTemplate.mockResolvedValue(siteId);
+    const form = starterForm();
+    form.set("editor", "simple");
+    await expect(applyStarter(key, null, form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${siteId}/pages/${pageId}?editor=simple`),
+    });
+  });
+
+  it("still accepts a retired version of a changed starter for retries", async () => {
+    mocks.applyTemplate.mockResolvedValue(siteId);
+    const form = new FormData();
+    form.set("title", "Fictional studio");
+    form.set("requestId", requestId);
+    form.append("page", "intro");
+    form.set("home", "intro");
+    await expect(applyStarter("restaurant-menu@1", null, form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${siteId}`),
+    });
+    expect(mocks.applyTemplate.mock.calls[0]?.[0]).toBe("restaurant-menu@1");
+  });
+});
+
+describe("createPageFromTitle with the simple editor", () => {
+  it("keeps the simple editor flag when the blank page opens", async () => {
+    const siteId = "10000000-0000-4000-8000-000000000001";
+    const pageId = "10000000-0000-4000-8000-000000000002";
+    const createFirstPage = vi.fn().mockResolvedValue({ pageId, siteId });
+    mocks.requireBuilder.mockResolvedValue({ createFirstPage });
+    const form = new FormData();
+    form.set("title", "Seasonal menu");
+    form.set("requestId", requestId);
+    form.set("editor", "simple");
+    await expect(createPageFromTitle(null, { title: "" }, form)).rejects.toMatchObject({
+      digest: expect.stringContaining(`/studio/sites/${siteId}/pages/${pageId}?editor=simple`),
+    });
+  });
+});

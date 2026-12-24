@@ -1,10 +1,10 @@
 import "./about-section.css";
 
+import { SectionFrame } from "../../section/section-frame";
+import { SectionHeading } from "../../section/section-heading";
 import { ItemMedia } from "../content/ItemMedia";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItemsFrame } from "../content/SectionItems";
-import { SectionFrame } from "../core/SectionFrame";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 
 export function AboutSection(props: SectionProps) {

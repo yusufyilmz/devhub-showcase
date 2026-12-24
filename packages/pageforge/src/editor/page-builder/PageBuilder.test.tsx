@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { type PageForgePageDraft, pageForgePageDraftSchema } from "@internal/types/page";
@@ -898,5 +898,306 @@ describe("Page layout proposals", () => {
     expect(await screen.findByRole("alert")).toBeTruthy();
     click("Discard proposal");
     expect(screen.getByRole<HTMLButtonElement>("button", { name: "Undo" }).disabled).toBe(true);
+  });
+});
+
+describe("editing on the page", () => {
+  afterEach(cleanup);
+
+  const canvas = () => within(screen.getByRole("region", { name: "Page canvas" }));
+  const editor = () => screen.queryByRole("textbox", { name: "Title" });
+
+  function open(text: string) {
+    fireEvent.click(canvas().getByText(text));
+  }
+
+  it("changes clicked text, saves it and undoes it in one step", async () => {
+    const { props, save } = setup();
+    render(<PageBuilder {...props} simpleEditor />);
+
+    open("Private dining");
+    fill("Title", "Chef's table");
+    click("Apply");
+
+    expect(canvas().getByText("Chef's table")).toBeTruthy();
+    expect(editor()).toBeNull();
+    click("Save design");
+    await waitFor(() => expect(save).toHaveBeenCalled());
+    expect(save.mock.calls[0]?.[2]).toContain("Chef's table");
+    click("Undo");
+    expect(canvas().getByText("Private dining")).toBeTruthy();
+  });
+
+  it("opens from the keyboard and applies with Enter", () => {
+    render(<PageBuilder {...setup().props} simpleEditor />);
+
+    fireEvent.keyDown(canvas().getByText("Services"), { key: "Enter" });
+    const input = screen.getByRole("textbox", { name: "Heading" });
+    fireEvent.change(input, { target: { value: "What we serve" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+
+    expect(canvas().getByText("What we serve")).toBeTruthy();
+  });
+
+  it("keeps the old text on Escape", () => {
+    render(<PageBuilder {...setup().props} simpleEditor />);
+
+    open("Private dining");
+    fill("Title", "Chef's table");
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Title" }), { key: "Escape" });
+
+    expect(editor()).toBeNull();
+    expect(canvas().getByText("Private dining")).toBeTruthy();
+  });
+
+  it("returns focus to the text after Escape", async () => {
+    render(<PageBuilder {...setup().props} simpleEditor />);
+    const text = canvas().getByText("Private dining");
+
+    open("Private dining");
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Title" }), { key: "Escape" });
+
+    await waitFor(() => expect(document.activeElement).toBe(text));
+  });
+
+  it("refuses empty required text", () => {
+    render(<PageBuilder {...setup().props} simpleEditor />);
+
+    open("Private dining");
+    fill("Title", " ");
+
+    expect(screen.getByRole("alert").textContent).toBe("Enter some text.");
+    expect(screen.getByRole("button", { name: "Apply" }).hasAttribute("disabled")).toBe(true);
+  });
+
+  it("is off unless the host turns it on", () => {
+    render(<PageBuilder {...setup().props} />);
+
+    open("Private dining");
+
+    expect(editor()).toBeNull();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Section design");
+  });
+
+  it("replaces a clicked photo and undoes it in one step", () => {
+    const { page, props } = setup();
+    const assets = [
+      { bytes: 1, id: id(60), label: "Dining room", status: "approved" as const },
+      { bytes: 1, id: id(61), label: "Garden table", status: "approved" as const },
+      { bytes: 1, id: id(62), label: "Withdrawn", status: "revoked" as const },
+    ];
+    Object.assign(page.sections[0]!.document, {
+      cover: { alt: "Dining room", assetId: id(60), enabled: true },
+    });
+    render(
+      <PageBuilder {...props} assets={assets} assetUrl={(key) => `/img/${key}`} simpleEditor />,
+    );
+    const photo = () => canvas().getByRole("img", { name: /Dining room|Garden table/ });
+
+    fireEvent.click(photo());
+    expect(screen.queryByRole("button", { name: "Withdrawn" })).toBeNull();
+    click("Garden table");
+
+    expect(photo().getAttribute("src")).toBe(`/img/${id(61)}`);
+    expect(screen.queryByRole("button", { name: "Garden table" })).toBeNull();
+    click("Undo");
+    expect(photo().getAttribute("src")).toBe(`/img/${id(60)}`);
+  });
+});
+
+describe("editing a section in place", () => {
+  afterEach(cleanup);
+
+  const canvas = () => within(screen.getByRole("region", { name: "Page canvas" }));
+  const heading = () => screen.getByRole<HTMLInputElement>("textbox", { name: "Heading" });
+
+  function openSection() {
+    fireEvent.click(canvas().getByRole("button", { name: "Edit section" }));
+  }
+
+  it("applies panel changes to the page at once, without Cancel and Done", async () => {
+    const { props, save } = setup();
+    render(<PageBuilder {...props} simpleEditor />);
+
+    openSection();
+    fireEvent.change(heading(), { target: { value: "What we serve" } });
+
+    expect(screen.queryByRole("button", { name: "Done" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Cancel" })).toBeNull();
+    click("Save design");
+    await waitFor(() => expect(save).toHaveBeenCalled());
+    expect(save.mock.calls[0]?.[2]).toContain("What we serve");
+    click("Undo");
+    expect(heading().value).toBe("Services");
+  });
+
+  it("keeps the spaces while a heading is being typed", () => {
+    render(<PageBuilder {...setup().props} simpleEditor />);
+
+    openSection();
+    fireEvent.change(heading(), { target: { value: "What " } });
+
+    expect(heading().value).toBe("What ");
+  });
+
+  it("keeps an unfinished value in the panel and off the page until it is valid", () => {
+    render(<PageBuilder {...setup().props} simpleEditor />);
+
+    openSection();
+    fireEvent.change(heading(), { target: { value: "x".repeat(400) } });
+
+    expect(heading().value).toHaveLength(400);
+    expect(canvas().queryByText("x".repeat(400))).toBeNull();
+    click("Undo");
+    expect(heading().value).toBe("Services");
+  });
+});
+
+describe("the simple editor", () => {
+  afterEach(cleanup);
+
+  const tools = () => screen.queryByRole("group", { name: "Page tools" });
+  const list = () => within(screen.getByRole("region", { name: "Sections" }));
+
+  async function saved(save: ReturnType<typeof setup>["save"]) {
+    click("Save design");
+    await waitFor(() => expect(save).toHaveBeenCalled());
+    return JSON.parse(save.mock.calls.at(-1)![2]) as PageForgePageDraft;
+  }
+
+  it("lists the sections in place of the tool dock, which More options brings back", () => {
+    render(<PageBuilder {...splitPage().props} simpleEditor />);
+
+    expect(list().getByRole("button", { name: "Edit Services" })).toBeTruthy();
+    expect(list().getByRole("button", { name: "Edit Contact" })).toBeTruthy();
+    expect(tools()).toBeNull();
+    click("Page options");
+    expect(tools()).toBeTruthy();
+    click("Simple view");
+    expect(tools()).toBeNull();
+  });
+
+  it("opens a section from the list and hides it", async () => {
+    const { props, save } = setup();
+    render(<PageBuilder {...props} simpleEditor />);
+
+    click("Edit Services");
+    fireEvent.click(screen.getByRole("switch", { name: "Show section" }));
+
+    const page = await saved(save);
+    expect(page.document.groups[0]?.slots[0]?.placements[0]?.visible).toBe(false);
+  });
+
+  it("reorders sections from the list", async () => {
+    const { props, save, services, row } = splitPage();
+    render(<PageBuilder {...props} simpleEditor />);
+
+    click("Edit Contact");
+    click("Move Contact up");
+
+    const page = await saved(save);
+    const ids = page.document.groups.flatMap((group) =>
+      group.slots.flatMap((slot) => slot.placements.map((item) => item.sectionId)),
+    );
+    expect(ids).toEqual([row.slots[1]!.placements[0]!.sectionId, services.sectionId]);
+  });
+
+  it("opens the section catalog from Add section", () => {
+    render(<PageBuilder {...setup().props} simpleEditor />);
+
+    click("Add section");
+
+    expect(screen.getByRole("heading", { name: "Section catalog" })).toBeTruthy();
+  });
+});
+
+describe("saving automatically in the simple editor", () => {
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  function start(props: PageBuilderProps) {
+    vi.useFakeTimers();
+    render(<PageBuilder {...props} />);
+    click("Edit Services");
+  }
+  const type = (value: string) => fill("Heading", value);
+  const wait = (time = 2000) => act(() => vi.advanceTimersByTimeAsync(time));
+
+  it("saves once after the owner stops typing", async () => {
+    const { props, save } = setup();
+    start({ ...props, simpleEditor: true });
+
+    type("What");
+    await wait(1000);
+    type("What we serve");
+    await wait(1000);
+    expect(save).not.toHaveBeenCalled();
+    await wait();
+    await wait();
+
+    expect(save).toHaveBeenCalledOnce();
+    expect(save.mock.calls[0]?.[2]).toContain("What we serve");
+    expect(screen.getByRole("status").textContent).toBe("Saved draft");
+  });
+
+  it("leaves the first save of a page to the owner", async () => {
+    const { props, save } = setup();
+    start({ ...props, simpleEditor: true, snapshot: { ...props.snapshot!, revision: 0 } });
+
+    type("What we serve");
+    await wait(10_000);
+
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("does not repeat a failed save until something changes", async () => {
+    const { props, save } = setup();
+    save.mockResolvedValue({ error: "Could not save" });
+    start({ ...props, simpleEditor: true });
+
+    type("First");
+    await wait();
+    await wait(10_000);
+    expect(save).toHaveBeenCalledOnce();
+    expect(screen.getByRole("status").textContent).toBe("Could not save");
+    type("Second");
+    await wait();
+
+    expect(save).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps editing open while a save is on its way", async () => {
+    const { props, save } = setup();
+    save.mockReturnValue(new Promise(() => {}));
+    start({ ...props, simpleEditor: true });
+
+    type("First");
+    await wait();
+    expect(screen.getByRole("status").textContent).toBe("Saving…");
+    // A second save beside the first would report a false conflict.
+    expect(screen.getByRole<HTMLButtonElement>("button", { name: "Saving…" }).disabled).toBe(true);
+    type("Second");
+    await wait(10_000);
+
+    expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Heading" }).value).toBe("Second");
+    expect(save).toHaveBeenCalledOnce();
+  });
+
+  it("stays off in the detailed editor", async () => {
+    const { props, save } = setup();
+    vi.useFakeTimers();
+    render(<PageBuilder {...props} />);
+    fireEvent.click(
+      within(screen.getByRole("region", { name: "Page canvas" })).getByRole("button", {
+        name: "Edit section",
+      }),
+    );
+    type("What we serve");
+    click("Done");
+    await wait(10_000);
+
+    expect(save).not.toHaveBeenCalled();
   });
 });

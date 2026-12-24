@@ -36,7 +36,7 @@ const meta = {
   component: NotificationInbox,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Socials/NotificationInbox",
+  title: "UI/Socials/Notification Inbox",
 } satisfies Meta<typeof NotificationInbox>;
 
 export default meta;

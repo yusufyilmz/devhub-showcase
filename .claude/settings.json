@@ -35,6 +35,15 @@
           }
         ],
         "matcher": "Edit|Write|MultiEdit"
+      },
+      {
+        "hooks": [
+          {
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/require-ui-skill.sh\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "Read|Bash|Edit|Write|MultiEdit|Skill"
       }
     ],
     "SessionStart": [

@@ -63,10 +63,11 @@ The table below is generated from the CLI registry. Use the help command in each
 | `devtools clean` | Remove build output, test artifacts or caches | `devtools clean --help` |
 | `devtools figma` | Compare releases, manage Code Connect and sync UI models | `devtools figma --help` |
 | `devtools figma sync-ui-models` | Sync files listed in repo-cli.json | `devtools figma sync-ui-models --help` |
-| `devtools generate` | Generate catalogs, types, agent guides and DESIGN.md values | `devtools generate --help` |
+| `devtools generate` | Generate catalogs, exports, types, agent guides and DESIGN.md values | `devtools generate --help` |
 | `devtools generate agents` | Generate the repository agent guide | `devtools generate agents --help` |
 | `devtools generate catalog` | Generate package catalogs | `devtools generate catalog --help` |
 | `devtools generate design` | Fill DESIGN.md values from the project CSS | `devtools generate design --help` |
+| `devtools generate exports` | Fill package exports from source folders | `devtools generate exports --help` |
 | `devtools generate types` | Generate types from local Supabase with Biome | `devtools generate types --help` |
 | `devtools help` | Show the options of a command | `devtools help --help` |
 | `devtools lookup` | Search repository symbols and guides | `devtools lookup --help` |

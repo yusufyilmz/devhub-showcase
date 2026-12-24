@@ -646,3 +646,63 @@ export const CustomDefinitionArchive: StoryObj<typeof meta> = {
     await expect(args.save).not.toHaveBeenCalled();
   },
 };
+
+export const TypeOnThePage: StoryObj<typeof meta> = {
+  args: { simpleEditor: true, snapshot: splitSnapshot() },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvas.getByRole("region", { name: "Page canvas" }));
+    const text = await page.findByText("Private dining");
+    await userEvent.click(text);
+    const body = within(canvasElement.ownerDocument.body);
+    const input = await body.findByRole("textbox", { name: "Title" });
+    // The highlight sits on the clicked text, also inside the scaled canvas.
+    const highlight = body.getByRole("button", { name: "Title" }).getBoundingClientRect();
+    const clicked = text.getBoundingClientRect();
+    await expect(Math.abs(highlight.left - clicked.left)).toBeLessThan(2);
+    await expect(Math.abs(highlight.top - clicked.top)).toBeLessThan(2);
+    await userEvent.clear(input);
+    await userEvent.type(input, "Chef's table{Enter}");
+    await expect(await page.findByText("Chef's table")).toBeVisible();
+  },
+};
+
+function photoSnapshot() {
+  const snapshot = splitSnapshot();
+  const cover = {
+    alt: "Illustrated journal",
+    assetId: "10000000-0000-4000-8000-000000000002",
+    enabled: true,
+  };
+  for (const { document } of snapshot.page.sections.slice(0, 1)) Object.assign(document, { cover });
+  return snapshot;
+}
+
+export const ReplaceAPhoto: StoryObj<typeof meta> = {
+  args: { simpleEditor: true, snapshot: photoSnapshot() },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvas.getByRole("region", { name: "Page canvas" }));
+    const photo = await page.findByRole("img", { name: "Illustrated journal" });
+    await userEvent.click(photo);
+    const body = within(canvasElement.ownerDocument.body);
+    const highlight = body.getByRole("button", { name: "Replace image" }).getBoundingClientRect();
+    await expect(Math.abs(highlight.top - photo.getBoundingClientRect().top)).toBeLessThan(2);
+    await userEvent.click(body.getByRole("button", { name: "Color palette" }));
+    await expect(await page.findByRole("img", { name: "Color palette" })).toBeVisible();
+  },
+};
+
+export const SimpleEditorView: StoryObj<typeof meta> = {
+  args: { simpleEditor: true, snapshot: photoSnapshot() },
+  play: async ({ canvas, userEvent }) => {
+    const list = within(await canvas.findByRole("region", { name: "Sections" }));
+    await userEvent.click(list.getByRole("button", { name: "Edit Services" }));
+    const panel = within(canvas.getByRole("region", { name: "Section options" }));
+    const heading = panel.getByRole("textbox", { name: "Heading" });
+    await userEvent.clear(heading);
+    await userEvent.type(heading, "What we serve");
+    const page = within(canvas.getByRole("region", { name: "Page canvas" }));
+    // A narrow window shows the page under its own tab, so only its content is checked here.
+    await expect(await page.findByText("What we serve")).toBeInTheDocument();
+    await expect(canvas.queryByRole("button", { name: "Done" })).toBeNull();
+  },
+};

@@ -8,8 +8,8 @@ import { Input } from "../../forms/input";
 import { Label } from "../../forms/label";
 import { SelectField, SelectItem } from "../../forms/select";
 import { Switch } from "../../forms/switch";
-import { Section } from "../core/section";
-import { SectionHeading } from "../core/section-heading";
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
 import { type Submission, useSubmission } from "./useSubmission";
 
 export type ScheduleReminder = {

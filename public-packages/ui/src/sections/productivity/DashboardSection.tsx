@@ -1,6 +1,6 @@
 import { MetricCard } from "../../cards/metric-card";
 import { safeLink } from "../../utils/safe-link";
-import { CollectionFrame } from "../core/CollectionFrame";
+import { CollectionFrame } from "../CollectionFrame";
 import type { SectionProps } from "../types";
 
 export function DashboardSection({ section }: SectionProps) {

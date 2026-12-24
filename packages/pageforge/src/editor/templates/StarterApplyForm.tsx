@@ -15,6 +15,7 @@ export type StarterApplyIssue =
   | "title"
   | "handle"
   | "pages"
+  | "look"
   | "starter"
   | "duplicate"
   | "capacity"
@@ -25,6 +26,7 @@ const messages: Record<StarterApplyIssue, string> = {
   capacity: "Your plan limit has been reached. Free a site slot, then try again.",
   duplicate: "That site handle is already taken. Choose a different handle and try again.",
   handle: "Enter a valid site handle using letters, numbers, and hyphens.",
+  look: "Choose one of the offered looks and try again.",
   pages: "Include at least one page and choose an included page as the homepage.",
   paused: "Site creation is temporarily paused. Try again later.",
   save: "We couldn’t confirm that the site was saved. Try again with the same details.",

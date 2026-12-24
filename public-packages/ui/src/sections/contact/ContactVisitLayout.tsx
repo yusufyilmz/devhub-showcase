@@ -2,10 +2,10 @@ import "./contact-info-section.css";
 
 import { Button } from "../../actions/button";
 import { LocationMap } from "../../displays/location-map";
+import { SectionFrame } from "../../section/section-frame";
+import { SectionHeading } from "../../section/section-heading";
 import { safeLink as isWebLink } from "../../utils/safe-link";
 import { PreviewEmbed } from "../content/PreviewEmbed";
-import { SectionFrame } from "../core/SectionFrame";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 import { loadingLabels } from "./map-labels";
 

@@ -9,6 +9,8 @@
     "./pages": "./src/document/pages/index.ts",
     "./pages/assistant": "./src/document/pages/assistant-contract.ts",
     "./pages/edits": "./src/document/pages/page-edits.ts",
+    "./recipes": "./src/document/recipes/index.ts",
+    "./references": "./src/catalog/references/search.ts",
     "./portfolio": "./src/document/portfolio/index.ts",
     "./portfolio/appearance": "./src/editor/portfolio/appearance/AppearanceEditor.tsx",
     "./portfolio/assistant": "./src/editor/portfolio/AssistantTools.tsx",

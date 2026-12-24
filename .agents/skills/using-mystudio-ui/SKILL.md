@@ -21,14 +21,18 @@ For “can we use this?” give the import, relevant props and defaults, a calle
 - Read `docs/styling.md` in the package before changing styles or themes.
 - Before a visual edit follow the `repo-ui` and `repo-storybook` skills, if the repository has them.
 
-## Map
+## Choose the workflow
 
-| Symptom | Start here | Check |
-| --- | --- | --- |
-| Missing styles in one app | The app's global stylesheet | `@mystudio/ui/foundation.css` loads once, and `@source` covers every folder with app classes |
-| Wrong on first paint | The root layout and `themeBootstrapScript` from `@mystudio/ui/theme/document` | Initial HTML, saved version and account overrides before React mounts |
-| Wrong after mount or reset | The app's providers and `ThemeProvider` from `@mystudio/ui/theme/provider` | Route defaults and the app's single visitor store |
-| Only a preview or menu is wrong | `ThemeScope` and `useThemeScope` from `@mystudio/ui/theme-scope` | Local attributes and the actual portal surface |
+Find the matching row, then follow its workflow. Finish with [the checks](#verify).
+
+| Job or symptom | Start here | Check | Workflow |
+| --- | --- | --- | --- |
+| Add, choose or replace a control | [Choose the right export](#choose-the-right-export) | Props, states and current callers | [Choose a control](workflows/choose-control.md) |
+| Missing styles in one app | The app's global stylesheet | `@mystudio/ui/foundation.css` loads once, and `@source` covers every folder with app classes | [Fix missing styles](workflows/fix-missing-styles.md) |
+| Wrong on first paint | The root layout and `themeBootstrapScript` from `@mystudio/ui/theme/document` | Initial HTML, saved version and account overrides before React mounts | [Change a theme preference](workflows/change-theme-preference.md) |
+| Wrong after mount or reset | The app's providers and `ThemeProvider` from `@mystudio/ui/theme/provider` | Route defaults and the app's single visitor store | [Change a theme preference](workflows/change-theme-preference.md) |
+| A brand hides the page preset, or a new theme choice | `appearanceOptions` from `@mystudio/ui/theme/appearance` | Boot script and provider use the same options | [Change a theme preference](workflows/change-theme-preference.md) |
+| Only a preview or menu is wrong | `ThemeScope` and `useThemeScope` from `@mystudio/ui/theme-scope` | Local attributes and the actual portal surface | [Scope a preview](workflows/scope-preview.md) |
 
 ## Choose the right export
 
@@ -55,58 +59,9 @@ These exports look alike. Each path is a subpath of `@mystudio/ui`. For anything
 | Show scheduled events | `EventCalendar` from `/event-calendar` | `Calendar` |
 | Hide one optional group | `Collapsible` from `/collapsible` | `Accordion`, which is for several related sections |
 
-## Procedure
-
-### Choose or replace a control
-
-1. Follow the public subpath in the package `exports` to its `.d.ts` file for props, and to the code beside it for defaults. Find current callers by searching the app for the import path.
-2. Check the nearest adapter's element, submit behavior, accessible name, pending state, error and retry. Preserve its localized copy and handlers. Reuse an existing wrapper when it already maps these states.
-3. Change the caller, its test and story together. If the API falls short, compose supported exports or report the gap. A shared API change belongs with the library owner. Keep private source imports out of callers.
-
-### Diagnose missing styles
-
-1. Compare the same variant in its story and host. If the whole host is unstyled, check the root layout loads its globals and imports `@mystudio/ui/foundation.css` once. The foundation scans UI. Keep portfolio CSS optional.
-2. For one missing utility check the host's relative `@source` and spell out complete class names. For a missing component rule check its own CSS import reaches the build. See `docs/styling.md` in the package.
-3. Use a variant first, then token utilities and `cn` from `@mystudio/ui/cn`. Pair `bg-card text-card-foreground` or `bg-popover text-popover-foreground`. Keep focus visible. Explain any CSS exception at its owner.
-
-### Change a document preference
-
-1. Check `appearanceOptions`, `AppearanceValue<typeof key>` and `cleanThemePreferences` from `@mystudio/ui/theme/appearance`, and the picker. Preserve legacy aliases. A new choice needs its label, CSS and validation together, so it belongs with the library owner.
-2. Trace the app's theme store into its provider. Match the boot key and version to the store. A version mismatch ignores the saved record. Keep any escaping around the inline script intact.
-3. Compare the server attributes, first paint and hydrated root, then switch routes and reset. In `applyDocumentTheme` from `@mystudio/ui/theme/document`, an omitted host theme keeps the current one and `null` clears it. Preserve newer route defaults on reset.
-
-### Scope a preview or portal
-
-1. Wrap the smallest region in `ThemeScope` from `@mystudio/ui/theme-scope`. Put `theme`, `brand` and resolved `mode` on the scope. Use `appearance={{ spacing: "compact" }}` for density alone. Resolve System at the root.
-2. The package overlays, such as `DropdownMenu`, already forward the scope. In custom portal content call `useThemeScope()` below the provider. Spread the attributes on the detached surface and merge its styles with the returned `style`.
-3. Compare computed colors on trigger, open menu, sibling and root. If a change escapes the preview, remove only your override and retest. A dark ancestor can still match a light preview.
-
-## Rules and traps
-
-- A preset supplies defaults. An ordinary nested scope can still inherit a brand. Use `isolated` for an independent preview. Disabled animation and transition still win.
-- Brand replacement is opt-in and missing from older releases. Check that the installed types include `brandReplacesTheme`. If the host requests it, pass `brandReplacesTheme` consistently to bootstrap and provider. A valid brand alone then removes the page preset. An explicit valid theme survives. Check the host forwards the option before relying on it.
-
-## Example
-
-The inner region must stay independent of a dark blue parent.
-
-```tsx
-import { ThemeScope } from "@mystudio/ui/theme-scope";
-
-export function Preview() {
-  return (
-    <ThemeScope brand="blue" mode="dark" theme="studio">
-      <ThemeScope isolated>Independent preview</ThemeScope>
-    </ThemeScope>
-  );
-}
-```
-
-Expect Platform, light mode and no `data-brand` inside. The parent stays dark and blue.
-
 ## Verify
 
-Run the caller's test and story, then the app's typecheck. Take the commands from the repository's `AGENTS.md`. Check that the tests you named really ran, then keyboard, long labels, narrow and wide layouts, both modes, a second brand and reduced motion. For a scoped preview also check inheritance, portals and unaffected siblings. Report untested states.
+Run the caller's test and story, then the app's typecheck. Take the commands from the repository's `AGENTS.md`. Check that the tests you named really ran, then keyboard, long labels, narrow and wide layouts, both modes, a second brand and reduced motion. Look at every state the control really has, such as hover, focus, selected, disabled, loading and error. Keep one shadow level per surface. Report untested states.
 
 ## Related skills
 

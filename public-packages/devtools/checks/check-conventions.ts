@@ -3,8 +3,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { parse } from "@babel/parser";
-import { Command } from "commander";
+import { Command, Option } from "commander";
 
+import { pullRequestBase } from "../repository/pr/base.ts";
 import { sourceFiles } from "../shared/filesystem/source-files.ts";
 import { createCliLogger, writeJson } from "../shared/logger/log.ts";
 import { repoRoot } from "../shared/repository/repository.ts";
@@ -13,7 +14,9 @@ import {
   checkFile,
   checkFolder,
   checkImport,
+  ruleNames,
   selectViolations,
+  sourceDepth,
   type Violation,
 } from "./conventions/check.ts";
 import { fixConventions } from "./conventions/fix.ts";
@@ -27,6 +30,7 @@ function inspect(
   files: ReadonlySet<string>,
   checkPath: ReturnType<typeof createImportChecker>,
   edits: Map<Violation, { start: number; end: number; replacement: string }>,
+  sourceRoots: readonly string[],
 ): Violation[] {
   const source = readFileSync(resolve(root, file), "utf8");
   const ast = parse(source, {
@@ -79,21 +83,41 @@ function inspect(
   return [
     ...barrelIssues,
     ...pathIssues,
-    ...checkFile(file, files, kind === "component", kind === "hook"),
+    ...checkFile(file, files, kind === "component", kind === "hook", sourceRoots),
     ...imports.flatMap((specifier) => checkImport(file, specifier)),
   ];
+}
+
+/** The commit where the branch left the pull request base. */
+function branchPoint(root: string): string {
+  const { ref } = pullRequestBase(readSettings(root).pr?.base ?? "origin/main");
+  try {
+    return execFileSync("git", ["merge-base", "HEAD", ref], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {
+    throw new Error(`No merge base with ${ref}. Fetch it with its history, then run again.`);
+  }
 }
 
 new Command("devtools check conventions")
   .description("Report source naming, companion and test-support violations (read-only by default)")
   .option("--root <directory>", "Project root", repoRoot)
   .option("--path <path>", "Repository-relative scope", ".")
-  .option("--rule <rule>", "Filter by rule name (import-paths includes both relative import rules)")
+  .addOption(
+    new Option(
+      "--rule <rule>",
+      "Filter by rule name (import-paths includes both relative import rules)",
+    ).choices([...ruleNames, "import-paths"]),
+  )
   .option(
     "--package-alias <prefix>",
     "Opt in to package-local aliases, e.g. @ui/ (requires build support)",
   )
   .option("--changed", "Only staged, unstaged and untracked changes")
+  .option("--all", "With --changed, also include the commits since the pull request base")
   .option("--json", "Emit JSON diagnostics")
   .option("--error, --errors", "Show and fix errors only")
   .option("--warning, --warnings", "Show and fix warnings only")
@@ -107,6 +131,7 @@ new Command("devtools check conventions")
       path: string;
       rule?: string;
       changed?: boolean;
+      all?: boolean;
       packageAlias?: string;
       json?: boolean;
       strict?: boolean;
@@ -120,8 +145,10 @@ new Command("devtools check conventions")
         throw new Error("Choose one severity filter, or omit filters to include all diagnostics.");
       if (options.packageAlias && !/^[@#][a-zA-Z0-9_-]+\/$/.test(options.packageAlias))
         throw new Error("Package alias must be a prefix such as @ui/ or #ui/.");
+      if (options.all && !options.changed) throw new Error("--all needs --changed.");
       const root = resolve(options.root);
       const sourceFolders = readSettings(root).sourceFolders ?? {};
+      const sourceRoots = Object.keys(sourceFolders);
       const log = createCliLogger({ category: "conventions", stream: process.stderr });
       // Git may list a renamed file under its old case. Use the casing on disk, and skip deleted files.
       const onDisk = (files: string[]) =>
@@ -129,6 +156,7 @@ new Command("devtools check conventions")
           .map((file) => exactCasePath(root, file))
           .filter((file): file is string => file !== undefined);
       const checkPath = createImportChecker(root, options.packageAlias);
+      const since = options.all ? branchPoint(root) : "HEAD";
       const scan = () => {
         const all = new Set(onDisk(sourceFiles(root, ["."], true)));
         let selected = onDisk(sourceFiles(root, [options.path], true)).filter((file) =>
@@ -139,10 +167,11 @@ new Command("devtools check conventions")
             execFileSync("git", [...args, "-z", "--", options.path], {
               cwd: root,
               encoding: "utf8",
+              maxBuffer: 64 * 1024 * 1024,
             }).split("\0");
           const changed = new Set(
             onDisk([
-              ...git(["diff", "--name-only", "HEAD"]),
+              ...git(["diff", "--name-only", since]),
               ...git(["ls-files", "--others", "--exclude-standard"]),
             ]),
           );
@@ -153,13 +182,13 @@ new Command("devtools check conventions")
         for (const file of selected.sort()) {
           issues.push(...checkFolder(file, sourceFolders));
           if (
-            !file.includes("/src/") ||
+            sourceDepth(file, sourceRoots) < 0 ||
             !/\.(?:tsx?|jsx?|mts|cts)$/.test(file) ||
             /\.d\.ts$/.test(file)
           )
             continue;
           try {
-            issues.push(...inspect(root, file, all, checkPath, edits));
+            issues.push(...inspect(root, file, all, checkPath, edits, sourceRoots));
           } catch (error) {
             issues.push({ file, message: String(error), rule: "parse-error", severity: "error" });
           }

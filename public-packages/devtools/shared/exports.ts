@@ -2,6 +2,7 @@ import type { Dirent } from "node:fs";
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
+import { generateExports } from "../generators/exports/generate.ts";
 import { workspacePackageDirs } from "./repository/repository.ts";
 import { readSettings } from "./settings.ts";
 
@@ -163,6 +164,11 @@ export async function checkExports(root: string) {
   const packages = workspacePackageDirs(root);
   const settings = readSettings(root);
   const results: { name: string; errors: string[] }[] = [];
+  const stale = new Set(
+    generateExports({ check: true, root })
+      .filter(({ changed }) => changed)
+      .map(({ name }) => name),
+  );
   for (const directory of packages.length ? packages : [root]) {
     const manifest: { name?: string; exports?: unknown } = JSON.parse(
       await readFile(path.join(directory, "package.json"), "utf8"),
@@ -177,6 +183,8 @@ export async function checkExports(root: string) {
         ? Object.entries(field)
         : [[".", field]];
     const errors = await checkPackage(directory, entries, name, settings.exports?.[name]);
+    if (stale.has(name))
+      errors.push(`${name} exports are out of date. Run devtools generate exports.`);
     results.push({ errors, name });
   }
   return results;

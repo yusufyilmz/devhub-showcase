@@ -20,4 +20,23 @@ describe("Studio templates", () => {
       "/studio/sites/templates",
     );
   });
+
+  it("opens Make it yours with a look and pages behind the simple editor flag", async () => {
+    render(
+      await Page({
+        searchParams: Promise.resolve({ editor: "simple", starter: "editorial-portfolio" }),
+      }),
+    );
+    expect(screen.getByRole("radio", { name: "Warm" })).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Site name" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Back" }).getAttribute("href")).toBe(
+      "/studio/sites/new?editor=simple",
+    );
+  });
+
+  it("keeps the current apply form without the flag", async () => {
+    render(await Page({ searchParams: Promise.resolve({ starter: "editorial-portfolio" }) }));
+    expect(screen.queryByRole("radio", { name: "Warm" })).toBeNull();
+    expect(screen.getByRole("textbox", { name: "Site name" })).toBeTruthy();
+  });
 });

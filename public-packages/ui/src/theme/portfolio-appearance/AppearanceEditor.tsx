@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "../../actions/button";
 import { Card } from "../../cards/card";
 import { SelectField, SelectItem } from "../../forms/select";
-import { SectionHeading } from "../../sections/core/section-heading";
+import { SectionHeading } from "../../section/section-heading";
 import type { ColorMode } from "../model/portfolio-themes";
 import { PalettePicker } from "../palette-picker";
 import { ThemePicker } from "../theme-picker";

@@ -2,7 +2,7 @@ import "./about-me-section.css";
 
 import { Button as StudioButton } from "../../actions/button";
 import { Avatar } from "../../feedback/avatar";
-import { PortfolioSection as Section } from "../../sections/core/PortfolioSection";
+import { PortfolioSection as Section } from "../../section/portfolio-section";
 import { Typography } from "../../typography/typography";
 import { getNameInitials } from "../../utils/initials";
 import { getPortfolioCopy } from "../languages";

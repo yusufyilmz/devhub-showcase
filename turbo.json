@@ -51,6 +51,7 @@
     "//#check:ci:tasks": { "dependsOn": ["//#check:static", "//#check:security"] },
     "//#check:circular": { "cache": false },
     "//#check:complexity": { "cache": false },
+    "//#check:conventions": { "cache": false },
     "//#check:conventions:errors": { "cache": false },
     "//#check:coverage": { "cache": false },
     "//#check:css": { "cache": false, "dependsOn": ["//#check:source:scan"] },
@@ -159,7 +160,8 @@
         "//#check:duplicates",
         "//#check:depcheck",
         "//#check:workspaces:depcheck",
-        "//#check:unused:deps"
+        "//#check:unused:deps",
+        "//#check:conventions"
       ]
     },
     "//#test:agent-authoring": { "cache": false },

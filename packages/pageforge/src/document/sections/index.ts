@@ -14,6 +14,14 @@ export {
 } from "./command-schema";
 export { applySectionCommands } from "./commands";
 export {
+  blockFields,
+  type CopyField,
+  headingFields,
+  regionFields,
+  type SectionTextField,
+  sectionTextFields,
+} from "./copy-fields";
+export {
   createSection,
   importServicesComposition,
   readSection,
@@ -27,6 +35,7 @@ export {
   type SectionResources,
   sectionReferences,
 } from "./identity";
+export { type SectionImageField, sectionImageFields } from "./image-fields";
 export {
   confirmInsertion,
   contentPosition,

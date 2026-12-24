@@ -9,6 +9,8 @@ import { guards, hasScript, manifest, stagedPaths, withIndex } from "../reposito
 import { runScript } from "../shared/cli/run.ts";
 import { configFile } from "../shared/configs.ts";
 import { repoRoot } from "../shared/repository/repository.ts";
+import { readSettings } from "../shared/settings.ts";
+import { sourceDepth } from "./conventions/check.ts";
 import { preview } from "./preview.ts";
 
 function run(command: string, args: string[], cwd = repoRoot, env = process.env) {
@@ -58,7 +60,8 @@ function lint(directory: string, files: string[], markdown: boolean) {
 function check(directory: string, paths: string[], task: string) {
   if (task === "skills") return checkStagedSkills(directory, paths);
   if (task === "conventions") {
-    const needed = paths.some((file) => file.includes("/src/") || file === "repo-cli.json");
+    const roots = Object.keys(readSettings(directory).sourceFolders ?? {});
+    const needed = paths.some((file) => file === "repo-cli.json" || sourceDepth(file, roots) >= 0);
     const script = "check:conventions:errors";
     if (needed && hasScript(directory, script) && runScript(script, ["--root", directory]))
       throw new Error(`${script} failed.`);

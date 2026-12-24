@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import type { ContentGroupLayout } from "../core/content-group";
+import type { ContentGroupLayout } from "../../section/content-group";
 
 export function columns(left: number) {
   return `minmax(0,${left}fr) minmax(0,${100 - left}fr)`;

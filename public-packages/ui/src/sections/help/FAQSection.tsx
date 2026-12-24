@@ -1,6 +1,6 @@
+import { CollectionFrame } from "../CollectionFrame";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItems } from "../content/SectionItems";
-import { CollectionFrame } from "../core/CollectionFrame";
 import type { SectionProps } from "../types";
 import { FAQBlock } from "./FAQBlock";
 

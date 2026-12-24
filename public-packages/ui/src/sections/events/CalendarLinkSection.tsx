@@ -4,10 +4,10 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Card } from "../../cards/card";
 import { getSocialWork } from "../../displays/media/social-work";
+import { Section } from "../../section/section";
 import { safeLink as isWebLink } from "../../utils/safe-link";
 import { SectionItemContent } from "../content/SectionItemContent";
 import { SectionItems } from "../content/SectionItems";
-import { Section } from "../core/section";
 import { presenterStyles, sectionPresentationClassName } from "../styles";
 import type { SectionProps } from "../types";
 

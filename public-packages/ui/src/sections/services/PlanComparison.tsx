@@ -4,8 +4,8 @@ import { cn } from "cn";
 import { Check } from "lucide-react";
 
 import { Button } from "../../actions/button";
+import { Section } from "../../section/section";
 import { safeLink as isWebLink } from "../../utils/safe-link";
-import { Section } from "../core/section";
 import type { SectionProps } from "../types";
 
 export function PlanComparison({

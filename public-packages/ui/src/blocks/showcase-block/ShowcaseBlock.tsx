@@ -1,5 +1,5 @@
-import { Section } from "../../sections/core/section";
-import { SectionHeading } from "../../sections/core/section-heading";
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
 import { cn } from "../../styles/cn";
 import { ShowcaseCarousel } from "./ShowcaseCarousel";
 import type { ShowcaseBlockProps } from "./types";

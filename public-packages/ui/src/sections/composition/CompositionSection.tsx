@@ -2,8 +2,8 @@ import Image from "next/image";
 import { useId } from "react";
 
 import { Button } from "../../actions/button";
+import { Section, type SectionLayout } from "../../section/section";
 import { cn } from "../../styles/cn";
-import { Section, type SectionLayout } from "../core/section";
 import {
   GalleryContent,
   GalleryCover,

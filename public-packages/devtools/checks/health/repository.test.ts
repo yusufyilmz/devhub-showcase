@@ -17,6 +17,7 @@ describe("repository health", () => {
     expect(new Set(all).size).toBe(all.length);
     expect(health).toContain("check:accessibility");
     expect(audit).toContain("check:workspaces:depcheck");
+    expect(audit).toContain("check:conventions");
   });
 
   it("runs each live check once, sharing the source scan across three checks", () => {

@@ -1,4 +1,4 @@
-import "../core/section-views.css";
+import "../../section/section-views.css";
 
 import type { CSSProperties } from "react";
 

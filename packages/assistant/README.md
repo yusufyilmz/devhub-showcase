@@ -12,7 +12,7 @@
 | `src/chat/visitor` | Main and premium visitor chat, portfolio context, and model tests |
 | `src/chat/replies` | Reply classification, prompts, referrals, and summaries |
 | `src/chat/state/portfolio-stream.ts` | Browser streaming through `@internal/assistant/stream-client` |
-| `src/generation` | Provider client, token budgets, and structured generation used across features |
+| `src/generation` | Provider client, token budgets, and structured generation used across features. `design-model.ts` is the PageForge design-model interface with OpenAI and optional Anthropic adapters, cost estimates and the `comparison` runner |
 | `src/cv/import` | Extraction of a CV draft for review |
 | `src/cv/model` | Preparing and formatting CV content for assistants |
 | `src/cv/pdf` | Preparing and rendering PDFs and their HTTP responses |

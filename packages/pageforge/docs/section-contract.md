@@ -57,7 +57,7 @@ The [strict draft](../../types/src/page/pageforge/section-draft.ts) owns the sec
 
 ## Fields, controls and rendering
 
-[Capabilities](../src/document/sections/capabilities.ts) expose schema version 2, registry version 1, limits, fields, defaults, child kinds and commands. [Builder record](../../types/src/page/pageforge/builder.ts) version and save revisions are independent. [SectionBuilder](../src/editor/section-builder/SectionBuilder.tsx) edits the draft. [ComposedSection](../src/renderer/ComposedSection.tsx) supplies the public [Section](../../../public-packages/ui/src/sections/core/section/Section.tsx) slots. Shared UI receives props and children. Only the editor supplies selection tools.
+[Capabilities](../src/document/sections/capabilities.ts) expose schema version 2, registry version 1, limits, fields, defaults, child kinds and commands. [Builder record](../../types/src/page/pageforge/builder.ts) version and save revisions are independent. [SectionBuilder](../src/editor/section-builder/SectionBuilder.tsx) edits the draft. [ComposedSection](../src/renderer/ComposedSection.tsx) supplies the public [Section](../../../public-packages/ui/src/section/section/Section.tsx) slots. Shared UI receives props and children. Only the editor supplies selection tools.
 
 | Draft field | Validation and authoring | Visitor result |
 | --- | --- | --- |

@@ -2,8 +2,8 @@ import "./orbit-hero.css";
 
 import { Background } from "../../layout/background";
 import { OrbitRings } from "../../layout/background/OrbitRings";
-import { Section } from "../../sections/core/section";
-import { landingEyebrowClass } from "../../sections/core/section-heading/styles";
+import { Section } from "../../section/section";
+import { landingEyebrowClass } from "../../section/section-heading/styles";
 import { cn } from "../../styles/cn";
 import { Eyebrow } from "../../typography/eyebrow";
 import type { HeroBlockProps } from "./types";

@@ -1,7 +1,7 @@
 import "./services-section.css";
 
+import { Section } from "../../section/section";
 import { SectionItemContent } from "../content/SectionItemContent";
-import { Section } from "../core/section";
 import type { SectionProps } from "../types";
 
 export function ServicesEditorial({ section, language }: SectionProps) {

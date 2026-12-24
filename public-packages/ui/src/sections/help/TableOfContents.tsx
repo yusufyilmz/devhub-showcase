@@ -1,4 +1,4 @@
-import { SectionHeading } from "../core/section-heading";
+import { SectionHeading } from "../../section/section-heading";
 import type { SectionProps } from "../types";
 import { ContentsRow } from "./ContentsRow";
 

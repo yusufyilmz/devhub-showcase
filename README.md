@@ -190,6 +190,7 @@ Run commands from the repository root. Start with [focused tests](docs/testing.m
 | Run Studio browser journeys | Follow the [Playwright setup](docs/testing.md#focused-runs), then `pnpm test:e2e` |
 | Check staged files or verify affected workspaces | `pnpm check` or `pnpm verify` |
 | Build the app or Storybook | `pnpm build:devstudio` or `pnpm build:storybook` |
+| Build a Docker image | `pnpm docker:build:devstudio` or `pnpm docker:build:devportfolio` |
 | Record a package change and preview pending versions | `pnpm changeset`, then `pnpm changeset:status` |
 | Check that every changed public package has a [changeset](docs/deployments.md#npm-package-checks) | `pnpm verify:changeset` |
 | Test the three npm archives in disposable projects | `pnpm test:publish` |

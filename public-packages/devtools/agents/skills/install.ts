@@ -10,7 +10,13 @@ import { logError, logInfo } from "../../shared/logger/log.ts";
 export const sharedSkills: Record<string, readonly string[]> = {
   "developing-page": ["SKILL.md", "workflows/generic-page.md"],
   "using-mystudio-services": ["SKILL.md"],
-  "using-mystudio-ui": ["SKILL.md"],
+  "using-mystudio-ui": [
+    "SKILL.md",
+    "workflows/change-theme-preference.md",
+    "workflows/choose-control.md",
+    "workflows/fix-missing-styles.md",
+    "workflows/scope-preview.md",
+  ],
 };
 
 function sourceDir() {

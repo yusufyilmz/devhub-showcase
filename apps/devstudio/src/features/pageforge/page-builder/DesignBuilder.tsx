@@ -14,6 +14,7 @@ import {
 type Props = Pick<
   PageBuilderProps,
   | "initial"
+  | "simpleEditor"
   | "recoveryOwner"
   | "presets"
   | "snapshot"

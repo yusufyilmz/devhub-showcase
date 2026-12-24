@@ -1,0 +1,24 @@
+{
+  "exports": {
+    "./auth/client": "./src/auth/client.ts",
+    "./auth/config": "./src/auth/config.ts",
+    "./auth/handlers": "./src/auth/create-auth-handler.ts",
+    "./auth/login": "./src/auth/local-test-login.ts",
+    "./auth/middleware": "./src/auth/middleware.ts",
+    "./auth/oauth": "./src/auth/oauth.ts",
+    "./auth/providers": "./src/auth/providers.ts",
+    "./auth/server": "./src/auth/server.ts",
+    "./auth/session": "./src/auth/session.ts",
+    "./billing/handler": "./src/billing/handler.ts",
+    "./billing/server": "./src/billing/server.ts",
+    "./billing/simulated-order": "./src/billing/simulated-order.ts",
+    "./billing/stripe": "./src/billing/stripe.ts",
+    "./cache/memory": "./src/cache/memory-cache.ts",
+    "./http": "./src/http/read-body.ts",
+    "./notifications/client": "./src/notifications/client.ts",
+    "./notifications/server": "./src/notifications/server.ts",
+    "./notifications/websocket": "./src/notifications/websocket.ts",
+    "./notifications/worker": "./src/notifications/worker.ts"
+  },
+  "publishTypes": true
+}

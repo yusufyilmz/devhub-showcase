@@ -1,4 +1,4 @@
-import { CollectionFrame } from "../core/CollectionFrame";
+import { CollectionFrame } from "../CollectionFrame";
 import type { SectionProps } from "../types";
 import { SectionMapView } from "./SectionMapView";
 

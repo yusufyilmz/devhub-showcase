@@ -1,8 +1,8 @@
 import { cn } from "cn";
 
+import { SectionFrame, sectionFrameProseClassName } from "../../section/section-frame";
+import { SectionHeading } from "../../section/section-heading";
 import { SectionItems } from "../content/SectionItems";
-import { SectionFrame, sectionFrameProseClassName } from "../core/SectionFrame";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 import { ShowcaseTemplateGallery, type TemplateGalleryActions } from "./ShowcaseTemplateGallery";
 

@@ -95,7 +95,7 @@ See [workspace ownership](architecture.md#workspace-ownership) for the full map.
 - Keep hooks, contexts, stores and storage adapters with the feature that owns them. Put generic state that other projects need in a public package, such as `@mystudio/services/storage`, `@mystudio/services/user` or `@mystudio/ui/toast`. Keep app-only state in the app. Keep portable visual components and their presentation contracts in `public-packages/ui/src`.
 - Use `@internal/*` for private libraries and tools. Keep public npm packages under `public-packages/` with the `@mystudio` scope. Import UI through the public subpaths of `@mystudio/ui` in `public-packages/ui`.
 - Keep `@mystudio/services`, `@mystudio/ui` and `@mystudio/devtools` free of workspace dependencies. Services and UI may list `@mystudio/devtools` as a dev dependency for their Vitest config. Hosts supply routes, translations, storage and data. Keep commands under `public-packages/devtools` and reusable presets in `public-packages/devtools/{biome,tsconfig,tsdown,vitest}`. Keep host overrides and Figma snapshots in `.config`. Each standalone check has a Commander entry in `checks/check-<name>.ts`. Configure command groups in `turbo.json` and project settings in `repo-cli.json`. See [package integration](reference/shared-packages.md) and [CLI tools](../public-packages/devtools/README.md).
-- Consult the owning catalog before changing exports. Edit package guidance in `catalog.guide.md`, the manifest and source exports as needed. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
+- Consult the owning catalog before changing exports. Edit package guidance in `catalog.guide.md`, the manifest and source exports as needed. For UI and services, run `pnpm generate:exports` instead of editing the export lists in the manifest. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
 
 ### Shared UI and PageForge
 
@@ -214,7 +214,7 @@ See the [PageForge folder map and save example](../packages/pageforge/README.md#
 
 Find the closest exported composition in the [UI catalog](../.agents/skills/using-mystudio-ui/references/CATALOG.md). UI owns portable controls, sections, theme and chat primitives. Assistant screens, model workflows and PDF rendering live in `@internal/assistant`.
 
-Organize `@mystudio/ui` by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1174-1041). Use one kebab-case folder per component family. Group section templates in flat category folders such as `sections/editorial` and `sections/contact`. Keep the reusable frames and slots in `sections/core` and profile-specific compositions under `portfolio`. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `public-packages/ui/src/styles`.
+Organize `@mystudio/ui` by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1174-1041). Use one kebab-case folder per component family. Group section templates in flat category folders such as `sections/editorial` and `sections/contact`. Keep the reusable frames and slots in `section` and profile-specific compositions under `portfolio`. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `public-packages/ui/src/styles`.
 
 Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give each public component one colocated story file. Cover private parts through the parent stories; independently public parts have their own stories. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../public-packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog guide](../public-packages/ui/catalog.guide.md#component-index) and Code Connect metadata. Keep the source tree in the [Code Connect configuration](../figma.config.json).
 
@@ -222,7 +222,14 @@ Run `pnpm check:ui-effects` to compare the Code Connect components' effect decla
 
 #### Public component imports
 
-Declare one explicit `./<component-name>` entry in `package.json` for each public component. Short subpaths match existing UI imports and let the component move between categories without changing consumer code. Keep public names unique across categories. Export package-wide styles under a dedicated subpath when consumers need them. Keep stories, tests, Code Connect templates and internal helpers outside the public export map.
+Run `pnpm generate:exports` after adding, moving or removing a public folder in `@mystudio/ui` or `@mystudio/services`. It fills `exports` and `publishConfig.exports` in `package.json` from two sources:
+
+- An index file at `src/<name>/index.ts` or `src/<category>/<name>/index.ts` becomes `./<name>`. Folders under `sections` keep their path, as in `./sections/career`.
+- `exports.config.json` beside the manifest lists the rest. Use `exports` for single files, stylesheets and extra names. Use `skip` for private folders and for folders that `exports` names differently.
+
+A new folder with an index file is public unless `skip` lists it. The command stops when two folders want the same name, and `pnpm check:exports` fails when the lists are out of date.
+
+Short subpaths match existing UI imports and let the component move between categories without changing consumer code. Keep public names unique across categories. Export package-wide styles under a dedicated subpath when consumers need them. Keep stories, tests, Code Connect templates and internal helpers outside the public export map.
 
 ```json
 {
@@ -236,7 +243,7 @@ Consumers use `import { Button } from "@mystudio/ui/button"`. Update the compone
 
 #### Categories and boundaries
 
-Create a category folder with its first component. The Design Library categories map to `typography`, `icons`, `actions`, `forms`, `cards`, `overlays`, `feedback`, `layout`, `navigation`, `displays` and `collections`. Product families also use `planning`, `socials`, `chat` and `editors`. Put ready-made page blocks, such as `HeroBlock` and `CTABlock`, in `blocks`, and the frames and slots they sit in under `sections`. Keep shared artwork in `assets` and shared behavior in `theme`, `effects`, `motion` and `hooks`.
+Create a category folder with its first component. The Design Library categories map to `typography`, `icons`, `actions`, `forms`, `cards`, `overlays`, `feedback`, `layout`, `navigation`, `displays` and `collections`. Product families also use `planning`, `socials`, `chat` and `editors`. Put ready-made page blocks, such as `HeroBlock` and `CTABlock`, in `blocks`, and the frames and slots they sit in under `section`. Keep shared artwork in `assets` and shared behavior in `theme`, `effects`, `motion` and `hooks`.
 
 Keep SVG files in `public-packages/ui/src/assets`. Group reusable illustrations under `artwork/<family>` and profile examples under `examples`. Studio and Storybook serve these at `/artwork/…` and `/examples/…`. App-specific icons and fixtures live in `studio` or `storybook`. Keep public links relative so existing URLs survive checkout moves. Only put public files in these directories.
 
@@ -344,6 +351,8 @@ For a single-domain package such as Trello, put role folders (components, servic
 ### Source folders
 
 `check-conventions` fails on a top folder under a source root that is not listed in `sourceFolders` in [repo-cli.json](../repo-cli.json). Files directly in the root and support folders such as `__mocks__` are allowed. To add a folder, update `sourceFolders` and this section together.
+
+Each listed root is checked for naming and imports, including `public-packages/devtools`, which has no `src/`.
 
 - `packages/lib/src`: `db`, `repositories`, `services`. Repositories never import services. `db` never imports services, except `db/migrations/convert-v1-workspace.ts`. The rules are `lib-repositories-without-services` and `lib-db-without-services`.
 - `packages/assistant/src`: `chat`, `companion`, `cv`, `fitness`, `generation`, `jobs`, `studio`. Browser code in `chat/ui`, `chat/state`, `studio/ui` and `companion` never imports models, providers, server replies, or lib. Tests and stories may. The rule is `assistant-browser-without-models`.

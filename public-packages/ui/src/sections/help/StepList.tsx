@@ -1,4 +1,4 @@
-import type { SectionItem } from "../core/types";
+import type { SectionItem } from "../../section/types";
 import { Step } from "./Step";
 
 export function StepList({ items }: { items: SectionItem[] }) {

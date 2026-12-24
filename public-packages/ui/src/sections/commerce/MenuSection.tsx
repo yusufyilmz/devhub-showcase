@@ -1,8 +1,8 @@
+import { Section } from "../../section/section";
+import { SectionHeading } from "../../section/section-heading";
+import { CollectionFrame } from "../CollectionFrame";
 import { SectionItems } from "../content/SectionItems";
 import { isSectionImage } from "../content/section-image";
-import { CollectionFrame } from "../core/CollectionFrame";
-import { Section } from "../core/section";
-import { SectionHeading } from "../core/section-heading";
 import type { SectionProps } from "../types";
 import { DishRow } from "./DishRow";
 

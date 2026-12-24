@@ -2,7 +2,12 @@ import styles from "./playground.module.css";
 
 import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 
-import { renderSectionBody } from "@internal/pageforge/sections";
+import {
+  blockFields,
+  headingFields,
+  regionFields,
+  renderSectionBody,
+} from "@internal/pageforge/sections";
 import type { PageForgeSectionDraft, PageForgeSectionNode } from "@internal/types/page";
 import {
   Accordion,
@@ -23,7 +28,6 @@ import { SectionHeader } from "@mystudio/ui/section-header";
 import { ContentTabs } from "@mystudio/ui/tabs";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
 
-import { blockFields, headingFields, regionFields } from "./copy-fields";
 import { artwork } from "./fixtures";
 import { EditableImage } from "./ImageEditor";
 import { InlineText, type Picking } from "./InlineText";

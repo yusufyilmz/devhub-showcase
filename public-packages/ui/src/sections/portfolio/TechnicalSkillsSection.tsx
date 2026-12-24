@@ -1,5 +1,5 @@
+import { CollectionFrame } from "../CollectionFrame";
 import { SectionItems } from "../content/SectionItems";
-import { CollectionFrame } from "../core/CollectionFrame";
 import type { SectionProps } from "../types";
 
 export function TechnicalSkillsSection(props: SectionProps) {

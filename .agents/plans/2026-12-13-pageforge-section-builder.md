@@ -1,28 +1,34 @@
 # PageForge Section Builder implementation plan
 
-**In progress · 13 December 2026 · based on `ba2f4dac`.** The goal is for an owner to start blank or from a preset, edit a section, undo, save, reopen it and see the same approved content on the published site.
+**Status:** Built, except the two open tasks below. Trimmed on 24 December 2026; the full history is in git. New editor work belongs in the [builder plan](2026-12-24-easy-builder-and-ai.md).
 
-**Current focus · SB4 and SB5.** See the [connected editor checks](../../docs/testing/manual-testing.md#pageforge-section-authoring) and [migration register](../../packages/pageforge/docs/section-builder-inventory.md). The [Event options prototype](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3097-32545) remains the reference for the Services group.
+**Goal:** An owner starts blank or from a preset, edits a section, undoes, saves, reopens it and sees the same approved content on the published site.
 
-This is the engineering workstream for the [Sections plan](2026-12-12-ui-sections.md). The [Editors plan](2026-12-12-ui-editors.md) owns controls and the [page plan](mystudio-page-creation-and-editing-plan.md) owns the broader creation journey. Use the [33 DevHub tickets](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb56813db715000ca2576752), [epic and SB-R01–12](https://app.notion.com/p/43131f7bdb56816eb2f0f0e5da34cf52) and [product requirements](https://app.notion.com/p/42b31f7bdb5681bfa0afc50523907a8a).
+**Where to look:** [section contract](../../packages/pageforge/docs/section-contract.md), [surfaces](../../packages/pageforge/docs/section-surfaces.md), [migration register](../../packages/pageforge/docs/section-builder-inventory.md) and [manual checks](../../docs/testing/manual-testing.md#pageforge-section-authoring).
 
-## After PR 266 · 19 December 2026
+## Open work
 
-The [desktop and phone fixture](../../apps/devstudio/uitests/e2e/studio/pageforge/blank-site.spec.ts) reproduced a rename that left the saved design behind. Site Builder now checks the page and design revisions in one rename. Both browsers reopened Field notes under the original ID, kept the other draft intact and still served only the old Journal URL to visitors. All 44 local browser cases passed across PageForge, library import, Calendar and Fitness.
+Both tasks are too large for one session. Take one ticket at a time and record it on that ticket. The builder plan pauses category work beyond what its starters need.
 
-For PFG-108, PFG-122 and PFG-123, use `PageBuilder` from `@internal/pageforge/page-builder`, `pageForgePageDraftSchema` from `@internal/types/page` and `createSectionPreset`, `applySectionCommands`, `reviewSectionProposal` and `acceptSectionProposal` from `@internal/pageforge/sections`. The [editor tests](../../packages/pageforge/src/editor/page-builder/PageBuilder.test.tsx) compare manual and reviewed edits, undo, discard, conflict recovery and unload warnings. The proposal provider was simulated. Copies use fresh IDs. Save the copy as a draft before publishing a reviewed release.
+- **SB5.1:** compare one category with its original designs. The tickets are in [Template adoption](#template-adoption).
+- **SB5.2:** finish the remaining migration rows, workspace checks, manual guides and rollout readiness.
+- **Left from Gate A, 16 December. Check whether each is still true first:**
+  - old portfolio, clone, template and transfer paths
+  - the source picker and card-title binding for PFG-154
+  - lost responses and concurrent edits before new writers are enabled
+  - hosted checks and visual approval
 
-Public role cards and the public role index bring the catalog to 189 templates. All 189 passed local database round trips. The browser checks covered 3,402 width and theme combinations. Keyboard tests covered the role filters, destination controls and chapter disclosures.
+## Rules to keep
 
-The [review guide](../../docs/testing/manual-testing.md#pageforge-section-authoring) and [register](../../packages/pageforge/docs/section-builder-inventory.md#verification-boundary) distinguish local checks from hosted rollout and historical design comparison.
+- Ship readers before writers. Test older text, v1, Services JSON, mixed pages, old portfolios and past releases.
+- Never rewrite a past release. Roll back by pausing new writes and keeping both readers.
+- One save has one expected revision and one request ID. Retry the same payload with the same ID. Reject stale revisions and other owners.
+- A new image field must pass through `private.pageforge_section_asset_ids`. Keep it in line with `site_sections_document_check` and `save_site_page`.
+- Hosted migrations, deployment, publication and removal of old code each need approval.
 
-## PFG-140 · 19 December 2026
+## Hosted migrations
 
-The [register](../../packages/pageforge/docs/section-builder-inventory.md) accounts for 79 families, 142 historical masters, 534 native observations and 237 mapped choices. There are now 187 catalog entries. Nine previously deferred choices have working comparisons. Two older parent sets now use DisclosureItem. The [app checks](../../packages/pageforge/docs/section-app-comparisons.mjs) distinguish owner actions from visitor examples.
-
-All 187 entries passed copy, edit, save, reopen and publish in an isolated database. The new [shop fixture](../../apps/devstudio/uitests/e2e/studio/pageforge/section-layouts.spec.ts) passed on phone and desktop. Requests for payment require the owning app. Native design approval, third-party services and live publication remain separate.
-
-Hosted Supabase accepted the four PageForge changes below. The hosted ledger assigns its own timestamps. Check names and definitions before attempting a replay.
+The hosted database gave these its own timestamps. Check names and definitions before any replay.
 
 | Repository migration                                | Hosted version   |
 | --------------------------------------------------- | ---------------- |
@@ -31,146 +37,13 @@ Hosted Supabase accepted the four PageForge changes below. The hosted ledger ass
 | `20261219122702_pageforge_section_layouts`          | `20261219123203` |
 | `20261219124917_pageforge_historical_group_targets` | `20261219125217` |
 
-The linked database had no saved builder or release page rows during preflight. Existing functions matched the expected definitions. After application, the trigger was active, private functions had no guest or signed-in execution grants and a synthetic hidden poster returned zero images. The security advisor showed the same seven existing findings. A synthetic read retained an old empty link target while fresh publication and hidden children produced no target. No site was published.
+## Facts worth keeping
 
-## Catalog and compatibility · 18 December 2026
+- The register covers 79 families, 142 original masters and 189 catalog entries. All 189 passed local database round trips.
+- Rename, two-page editing, presets, conflict recovery and collection withdrawal passed local browser checks. AI answers were simulated.
+- Marketplace work moved to the separate Mezatonline backlog as MT-127, MT-128 and MT-129.
 
-[PR 265](https://github.com/yusufyilmz/mystudio/pull/265) adds 27 portfolio and education choices, [ten editorial layouts](../../packages/pageforge/src/sections/editorial-layouts.ts) and [32 other layouts](../../packages/pageforge/src/sections/catalog-variations.ts). The [register](../../packages/pageforge/docs/section-builder-inventory.md) maps 178 entries across the same 79 families, including standalone examples. See the [contract](../../packages/pageforge/docs/section-contract.md), [surface controls](../../packages/pageforge/docs/section-surfaces.md) and [local checks](../../docs/testing/manual-testing.md#pageforge-section-authoring).
-
-- The isolated database test copies and edits every entry with approved images, saves it, reads it back and compares preview with published output. Local validation rejects duplicate identities, invalid destinations and incompatible presentation options.
-- The focused editor supports button groups, link layout, video posters, ordered collections, optional Markdown and an explicit public inquiry address. Changing a text source to a collection clears Markdown. Tool and owner previews keep the form inactive.
-- Full visual and behavioral comparison with the historical variants, connected app behavior, live provider checks and hosted rollout remain open. Local fixtures confer no access to private data.
-
-## Connected editor · 17 December 2026
-
-The [PFG-139 handoff](https://app.notion.com/p/43131f7bdb56810a9fe2c5f1d91b681a) moved to the separate [Mezatonline backlog](https://app.notion.com/p/41f31f7bdb5680088a79de7c044be391) as [MT-127](https://app.notion.com/p/43931f7bdb5681dc8f0ccf98290abb0e), [MT-128](https://app.notion.com/p/43931f7bdb56814f9153c5415538bb0c) and [MT-129](https://app.notion.com/p/43931f7bdb56812d9feadd7d8fb2cdfc). These track marketplace structure, collections and authenticated cutover separately. Fitness stays in DevHub.
-
-- **Gate A.** [PR 263](https://github.com/yusufyilmz/mystudio/pull/263) compares Services, Gallery, FAQ and Mixed with their public releases. The compatible reader, asset checks, lost-response retry and release isolation are covered locally. The Studio host uses `pageForgeSectionDraftSchema` from `@internal/types/page` and `createSectionPreset`, `copySection`, `applySectionCommands` and the proposal operations from `@internal/pageforge/sections`.
-- **Gate B.** The connected [Page Builder](../../packages/pageforge/src/editor/page-builder/PageBuilder.tsx) supplies the owner-approved assets, published collection fields, current revision, return focus and save action. Done groups the local section edits into one page change. Cancel restores the prior page. A duplicate receives new internal identities. The same [preview](../../packages/pageforge/src/editor/preview/PageDocument.tsx) consumes saved and released documents. Two pages, four presets, conflict recovery and collection withdrawal passed local desktop and phone fixture checks. Creation and heading review ran with simulated provider responses. A reusable private library remains with PFG-123.
-- **Layout checks.** Product Bento, Service Packages and Workshop pricing fit 375px, 768px and 1440px in light, dark and Bloom with reduced motion. All 27 local checks passed.
-- **Adoption.** See the [per-family register](../../packages/pageforge/docs/section-builder-inventory.md) for all 79 families, 142 mapped masters and 232 source files. The [release privacy migration](../../apps/devstudio/supabase/migrations/20261217120000_pageforge_release_privacy.sql) filters hidden card content, withdrawn sources and anonymous image access on new and old releases. It was checked locally with owner, other-owner and anonymous queries. Hosted application is pending. A catalog example proves authored insertion only. The remaining review includes variant fidelity, live domain behavior, native design approval and deployed verification.
-
-## Section Builder compatibility · 16 December 2026
-
-**SB3.1–3.3 in progress · working tree at `4297d90a`.** The [linked board](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43131f7bdb56813db715000ca2576752) has 34 tickets. The [local guide](../../docs/testing/manual-testing.md#pageforge-page-builder) lists fixtures and expected results.
-
-- [x] **PFG-134 and PFG-154.** Recover unreadable drafts in the owner editor, original builder and saved preview. Reject overwrites before saving. Use the same published collection summaries in the page and focused section and retain authored fallback text.
-- [x] **PFG-133 and PFG-144.** Use the shared FAQ and gallery layouts. Verify switching Gallery from grid to masonry to cards preserves image order, captions and alt text. Save FAQ tabs, reload and navigate with the keyboard in the editor and saved preview.
-- [x] **PFG-135 and PFG-138.** Replay mixed edits after object keys are reordered, preserve list order, undo and redo together and reject stale or partial changes. Exercise mixed content and image approval through local SQL, anonymous release reads and rollback. All 18 PageForge fixture cases and 17 focused stories passed locally. The narrow Bloom example checks that FAQ labels wrap and that the section fits the slot. Both saved layouts fit 375px, 768px and 1440px with reduced motion in light, dark and Bloom. All 18 local width and theme checks passed.
-- [ ] **Next for Gate A.** Check remaining old portfolio, clone, template and transfer paths and the full responsive and theme matrix. Complete the source picker and card-title binding for PFG-154 separately. Recheck lost responses and concurrent edits before enabling new writers. Hosted verification and visual approval remain open.
-
-## Private preview · 14 December 2026
-
-[PFG-109](https://app.notion.com/p/43031f7bdb5681eea3d5d70da0b7b524) and [PFG-134](https://app.notion.com/p/43131f7bdb5681499af1ca0d35fca995) share a reader for the owner preview. Legacy pages keep their original renderer. Grouped pages validate page and image references before rendering. See the [mockups](../../apps/storybook-app/src/stories/pageforge-mockups/README.md) and [local evidence](../../docs/testing/manual-testing.md#pageforge-page-builder).
-
-Deploy compatible readers first. Before enabling v2 writes, align template creation, transfer, release projection, `site_sections_document_check`, `save_site_page` ownership and revision checks, and `private.pageforge_section_asset_ids`. Compare the active release before and after a v2 draft save, then publish separately. Roll back by disabling new writes and keeping both readers. Never rewrite historical releases.
-
-## What the three prototypes tell us
-
-| Figma reference | Boundary to test |
-| --- | --- |
-| [Section structure](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3352-36044) | Follow the [composition contract](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3190-5200). A Section renders a decorative Background, optional Header, optional foreground Cover, one ordered body and optional Footer. The same blocks can form different presets. Layouts arrange children and renderers own behavior such as disclosure or sliding. |
-| [Site creation](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1196-57984) | Studio can start a private draft from a title alone, a design or a suggested start. Support an empty page with zero sections. Site setup, portfolio import, address selection and publishing stay with the host. A site template may supply several pages. |
-| [Site editor](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1196-57985) | [Add section](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3092-25536) creates a placement on the current page. [Add content](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3099-41062) adds a block, layout group or eligible connected widget to the selected body or group. It leaves the page's section count unchanged. |
-
-**First complete fixture · Olive Kitchen → Services → Event options.** Start from the Services preset on the Services page. Name the section “Event options” and give its header the heading “Good food, shared together.” Keep Cover off, then add intro text followed by a grid with Private dining and Catering cards. The Footer holds “Plan your event” and “See the menu” in order. Start with a transparent static background and inherit the page theme. Change the grid and edit just Catering, then save and reopen. Check the original IDs, order, intro, actions and theme. Today's list proof covers only part of this tree.
-
-The prototypes use prepared states. Treat sample text, save indicators and linked screens as examples. Verify the actual commands and persistence independently. For example, the [blank state](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3097-34639) shows “Untitled section” in the outline and “Services” in the inspector. Use a single section name for both, independent of the page name, preset, anchor and visible heading. Keep example copy and empty-state prompts out of saved content.
-
-## What can run in parallel
-
-| Start | Work and exit condition |
-| --- | --- |
-| Now · [PFG-129](https://app.notion.com/p/43131f7bdb5681c78a73f301218117ed) and [PFG-142](https://app.notion.com/p/43131f7bdb5681a7be87f9815b316081) in progress | Build strict types, capability metadata, adapters, commands and deterministic tests. Reconcile current changes with both ticket owners before editing the same definitions. Use current public UI contracts for fields. Leave uncertain visual options unavailable until verified. |
-| Alongside the engine · [PFG-141](https://app.notion.com/p/43131f7bdb5681dc92bcf05b2512a3ba) done, [PFG-136](https://app.notion.com/p/43131f7bdb5681a9892fd1156852de4f) in review | The Figma reviewer owns visual decisions and existing masters. For each family capture stable identity, required/optional fields, compatible layouts, slots, actions, responsive behavior and unresolved gaps. Reuse the native consolidation receipt. A design change should usually update a preset or adapter. Change stored data only for a new authored concept. |
-| As each structure contract stabilizes | Build its renderer and approved preset slices. Services comes first. Complete the four examples and persistence tests in Gate A before implementing the full Section Editor. |
-| After Gate A and the PFG-136 design handoff | Integrate focused editing into Studio and run Gate B. Remaining template categories can advance independently on verified primitives. |
-
-## Starting point and package decisions
-
-- [The current schema](../../packages/types/src/page/pageforge/schema.ts) supports five stored kinds, 16 placement variants and four page layouts. [The Services proof](../../packages/types/src/page/pageforge/section-composition.ts) already has an outer ID, v2 list, service nodes, bounded groups, optional header and Cover. [Its test](../../packages/types/src/page/pageforge/section-composition.test.ts) deliberately rejects that v2 document at the v1 storage boundary. [Storybook](../../apps/storybook-app/src/stories/pageforge-mockups/services-composition.stories.tsx) currently reloads an in-memory string.
-- [PageForge](../../packages/pageforge/package.json) exports `./templates` and `./sections`. Studio, template previews and tests use the [shared v1 starters](../../packages/pageforge/src/templates/templates.ts). The editable section drafts have separate recipes. PageForge owns cloning and transfer formats. Lib owns draft storage.
-- The [PageForge package](../../packages/pageforge/package.json) keeps portable operations separate from editor UI. The live references are [Studio features](../../apps/devstudio/src/features/pageforge), [PageForge services](../../packages/lib/src/services/pageforge) and the [original editor](../../packages/pageforge/src/editor). The architecture check keeps UI and service dependencies out of the builder.
-
-| Owner | Proposed responsibility |
-| --- | --- |
-| `packages/types/src/page/pageforge/` | Extend the existing Zod contract and registry. Infer TypeScript types from the schemas. Keep serializable definitions independent of React. The [portfolio registry](../../packages/types/src/section/section-registry.ts) remains the mapping for legacy profile content and behavior. |
-| `packages/pageforge/src/sections/` → `@internal/pageforge/sections` | Pure logic usable by the browser and server. Add `index.ts`, `capabilities.ts`, `commands.ts`, `identity.ts`, `references.ts` and `history.ts` as tested behaviors land. Build editable presets with `src/templates`. No app, UI, lib or database imports. |
-| `public-packages/ui/src/sections/` and Studio's `views/pageforge/` | UI owns reusable presentation. A thin Studio renderer binds typed section data to public components and supplies legacy bodies and authorized app actions. Reuse the same mapping in canvas, template preview, saved preview and visitor rendering. |
-| `packages/lib/src/services/pageforge/`, repositories and Studio | Keep page operations, save, authorization, revision checks and release projection in their current owners. Studio supplies route context, selection, service bindings and one page history. |
-
-## 1. Types, capabilities and commands
-
-**PFG-129/135/142 · SB-R01–04, R07, R09, R11.** For each slice run the named failing case first, implement the smallest behavior, rerun it, then refactor with compatibility tests green.
-
-1. Keep the existing `{ id, document }` envelope. Separate shared leaf schemas before composing the reader to prevent a circular import between `schema.ts` and `section-composition.ts`. Preserve the Services proof and legacy list readers. Proposed general form is a v2 composition with a registered preset reference when useful. Decide its discriminator and placement mapping in PFG-129 before persistence. Test the existing `kind: "list"` proof explicitly so v1 code expecting `items` never receives a v2 `content` tree.
-2. Derive node unions, allowed children, limits, defaults, editable fields, control options, allowed commands and bounded JSON Schema for tools from the same definitions. Test projections against strict runtime validation, including refinements JSON Schema cannot express. Distinguish authored blocks, editable presets and connected widgets. Registry version, document schema version and storage revision serve different purposes. Keep design IDs, callbacks, arbitrary CSS/HTML, credentials, private records and host navigation outside the payload.
-3. Use one ordered body with stable IDs for groups, nodes, items and actions. Start with Stack, Row, Grid, Split and Masonry, two authored group levels, no nested Sections. Test exact and over-limit counts, cycles, duplicate IDs, missing targets and invalid child kinds. Check the current 24-item list, 48-image gallery and 48-node proof limits separately. Preserve valid older content. A single list drives all widths. Page slots, sticky placement and edge-to-edge width belong to PFG-108/111.
-4. Implement insert, update, move across groups, duplicate, remove, group/ungroup, layout, visibility and set/reset. Target IDs with explicit destination and order. Moving retains IDs. Allocate fresh nested IDs once per copy, rewrite internal references and preserve eligible external references. Reuse that traversal for imports and PFG-123 preset copies. Reject the entire batch on any bad operation.
-5. Coordinate the batch format with PFG-110. Extend [page-edits.ts](../../packages/pageforge/src/pages/page-edits.ts) with section operations. Resolve placement → section on the server and check the permitted target. Use the same reducer for optimistic edits and server replay. Group one intent into one reversible change, coalesce only compatible gestures, clear redo on a new edit. Undo after save creates a new change against the confirmed revision. Selection, open tabs, device, zoom and preview interactions stay ephemeral.
-
-### Row and item sizing
-
-The [layout helpers](../../packages/pageforge/src/sections/layout.ts) use relative weights in a separate [page layout draft](../../packages/types/src/page/pageforge/section-layout.ts). Drag a shared border to trade height between adjacent rows or width between adjacent columns. A 1 / 3 / 1 page can become 1.5 / 2.5 / 1. Splitting the middle row starts with equal widths and keeps its placement on the left. A 70 / 30 split leaves the outer rows alone. Pointer measurements stay local. Release creates one history entry and Escape cancels the gesture.
-
-Click inside a cell to edit its section or choose content for an empty slot. Show Add row, Add column and Delete on the selection, separately from resize handles. Adding a sibling halves the selected space. Removing a cell transfers its weight to the previous neighbor, or the next for the first cell. Keep a final row. Return detached placement IDs to the page owner and preserve the section documents. Wire pointer, keyboard, touch and inspector controls in Studio during SB4.1.
-
-The [playground](http://127.0.0.1:6006/?path=/story/pageforge--playground) and [blank sheet](http://127.0.0.1:6006/?path=/story/pageforge--blank-page) exercise these operations with shared UI components. The provisional [size rules](../../packages/pageforge/src/sections/sizing.ts) use a sheet of five row units and 100% width. Gallery initially needs 1.5 units and 20% width. Apply the largest minimum on each axis across visible blocks. Keep these numbers configurable outside the saved layout. The editor shows fixed proportions. Preview preserves row heights as minimums, lets content grow and stacks columns at phone widths.
-
-The [editor prototype](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--editor) tests the [three-panel editor](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2990-14458) alongside a collapsible horizontal tray and a searchable [Add content dialog](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2985-7489). Blocks and layouts append to the targeted section. Whole sections fill or replace a cell. The outline retains hidden tracks for editing and Preview collapses them. Track visibility and page styling are local to the story. The companion previews a fixed spacing change through the proposal commands. Persistence, provider calls and the final interaction design remain open.
-
-Click or right-click visible text to edit it in place. Enter or the checkmark applies one undoable change. Escape cancels. Shift+Enter adds a line in descriptions. Review grammar suggestions and sample AI rewrites before applying them. Click the space around a card’s text to edit its fields, override its inherited styling or add a sibling in the same group. Keep Preview free of editing controls. Editor and Simple Editor keep separate browser drafts. Page Builder also restores an unfinished section alongside its original page so Cancel still works after a refresh. Grammar rules and AI examples run locally.
-
-**Selected editor direction · 14 December.** Keep [Simple Editor](http://127.0.0.1:6006/iframe.html?viewMode=story&id=pageforge--simple-editor) as the working prototype. Keep Editor available for comparison with the same sample page. Simple Editor groups Add, Outline, Section and Design at the upper right. They share a bottom bar on small screens. Each drawer slides out beside its buttons. The buttons and canvas stay in place. Click outside to dismiss it or select another preview item to go directly to its editor. It clears the drop targets during a drag. Minimize it to keep its current tab and selection. Select a cell to reveal resize handles and [actions on its edges](http://127.0.0.1:6006/?path=/story/pageforge--section-actions). Add space on any side that fits, hide or restore content, or delete a cell with a sibling. Selecting a card opens its settings directly. Theme starts at page scope and can target just the selected section. Both stories let users replace gallery images and standalone photos, adjust a 3:2 crop, and edit captions and alt text. The story keeps local files and crop positions in its undo history. This does not change published assets or saved documents.
-
-### Insertion tests before building controls
-
-- **Add section.** [Page Builder](../../packages/pageforge/src/editor/page-builder/PageBuilder.tsx) can target a row and insert above or below it. Capture site, page, revision, region and the selected placement ID when opening the picker. On confirmation, validate the target and resolve its current index. Insert immediately after it, including between two existing sections. For an empty page insert at zero. With no selection propose appending to the chosen region. If the target vanished or the revision changed, keep the proposal for review without writing.
-- **Templates, Blank and AI.** Search, filter, preview, switch tabs, edit a prompt or cancel without changing history. Confirm once to create fresh placement, section and descendant IDs and focus the new section. The [blank path](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3097-37049) starts with an empty body. One undo removes the insertion and redo restores the same IDs.
-- **Add content.** Insert a [first card](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3106-42723) into the empty body, then insert into a nested group. Resolve the parent and position by ID. Reject a nested Section, excessive depth or a stale target without partial changes. When [no widgets are connected](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2990-18025), keep ordinary content available.
-
-## 2. Shared structure and rendering
-
-**PFG-130–134/142/144 · SB-R03–08, R11.** Before exposing an option, record its schema, default, renderer, inspector control, legacy mapping and test against the [capability reference](https://app.notion.com/p/43131f7bdb5681bfbf8fea92d06fb867). Derive supported choices from source. Keep visual recipes distinct from stored kinds.
-
-| Area | Required behavior |
-| --- | --- |
-| [PFG-130](https://app.notion.com/p/43131f7bdb56819caa4ed61b8ab2398b) shell and actions | Keep [Section](../../public-packages/ui/src/sections/core/section/Section.tsx) in the order above. Use SectionHeading for Header and shared Media for Cover. Preserve SectionHeader compatibility. Header and Footer each own one ordered action region supporting Button, StudioButton, ActionGroup and QuickLinks mixtures. Suppress duplicate nested heading actions. Footer links are independent. Toggle off/on retains data and removes empty markup. |
-| [PFG-131](https://app.notion.com/p/43131f7bdb5681dba82ef70ae57a9dbf) background and theme | Start transparent and static. Map all 13 design axes including structured gradients, geometry, masks and motion to supported runtime values. Keep built-in artwork separate from uploaded media. PFG-120/121 own video, posters and accessible motion. Cover retains crop, alt text and caption. Inherit site → page → group → placement → supported local override. Reset removes the key. Test sibling, portal and Studio isolation. |
-| [PFG-132](https://app.notion.com/p/43131f7bdb568169a680fd2b16901135) cards and [PFG-133](https://app.notion.com/p/43131f7bdb56813b8ca4c7200086d870) collections | Cover seven Card surfaces and two layouts plus appearance, tools, reveal, project, hover and motion options. Preserve meaningful content on touch and keyboard. Map Gallery, Masonry, Cards and Carousel to one ordered media list. Retain the old grid/masonry/featured variants. Support plain and rich FAQ, accessible disclosure, tabs and carousel controls. |
-| PFG-142 body and [PFG-144](https://app.notion.com/p/43431f7bdb5681af87a6fecbfc5a3376) legacy integration | Register rich text, media, provider video and links, including error, consent, missing media and source states. Host UI-v1 bodies through explicit adapters without an extra shell. Keep app-specific data and permissions with the app. |
-
-**Two mappings to prove before exposing controls**
-
-- [Section settings](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3106-43513) bind Show section to existing placement visibility. Map Contained and Full width within the allocated slot. Keep page-level width separate. Test name and anchor edits independently. Hiding the [Cover](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3127-50822) retains the image, crop, description and caption without changing the decorative Background. Resetting [section theme](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3099-35681) restores inherited values without clearing effects.
-- [ContentGroup](/public-packages/ui/src/sections/core/content-group/ContentGroup.tsx) currently exposes layout, uses a fixed default gap and switches at a viewport breakpoint. The Event options grid offers Stack, Row, Grid and Split, gaps of 8/16/24/32px, left/center/right alignment and Stack or Keep layout on small screens. Map these to typed, token-backed choices and test a narrow slot on a wide page. Offer Masonry only for compatible content. Preserve source order and IDs at every width.
-
-Use the [existing composition](../../packages/pageforge/src/editor/preview/PageComposition.tsx) seam and current [public UI exports](../../public-packages/ui/package.json). Dispatch composed records before the legacy frame. Bind the same renderer in `page-builder.tsx`, `template-live-preview.tsx`, the template and preview routes, `public-site.tsx` and `public-collection.tsx`. Test published snapshots independently of editor providers.
-
-## 3. Persistence and safe rollout
-
-**[PFG-134](https://app.notion.com/p/43131f7bdb5681499af1ca0d35fca995) and [PFG-135](https://app.notion.com/p/43131f7bdb56816ba281e311a8e63d3c) · SB-R08–11.** Follow [usePageDraft](../../packages/pageforge/src/editor/page-builder/original/use-page-draft.ts) → `app/studio/sites/[siteId]/pages/[pageId]/actions.ts` → [page-draft.ts](../../apps/devstudio/src/features/pageforge/page-builder/page-draft.ts) → [save-page.ts](../../packages/lib/src/services/pageforge/save-page.ts) → [draft repository](../../packages/lib/src/repositories/pageforge/drafts.ts) → `save_site_page`.
-
-1. Ship compatible readers first. Test v0 text, v1, existing Services JSON, mixed pages, old portfolio documents and immutable releases. Preserve unknown future data for recovery and block destructive saves. Update [transfer.ts](../../packages/pageforge/src/transfer/transfer.ts), starters, import/export, clone, preview and release decoders together. Preserve current media portability rules and byte limits.
-2. Add a new Studio migration based on [the list/gallery migration](../../apps/devstudio/supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql). Align `site_sections_document_check`, placement/variant validation in `save_site_page`, reference checks, approval and `private.pageforge_section_asset_ids`. Validate ownership of retained references, including hidden settings. Project only eligible visible content and assets into public snapshots and allowlists. Check nested Cover, cards, links and galleries plus foreign, hidden, missing and unapproved assets.
-3. Keep one expected revision, request ID and atomic save per batch. Retry the identical payload with the same IDs. Reject ID reuse with a changed payload, stale revisions and wrong owners. Preserve unsaved input and the last confirmed draft on errors. Compare before reapplying a conflict. Test concurrent saves, paused writes, failed second operations and a lost response.
-4. Enable new writers only after compatible readers and SQL pass in the target environment. Roll back by pausing new composition writes while retaining dual readers. Preserve existing releases until an explicit publish. Hosted migrations, deployment, publication and legacy removal require their own authorization.
-
-## 4. Authoring proof and Studio integration
-
-**Gate A · [PFG-138](https://app.notion.com/p/43131f7bdb56811e85f4faab92cecead) before [PFG-137](https://app.notion.com/p/43131f7bdb56816a8467ea9cdb855ee5).** Extend the existing Services story and fixture to cover Event options with the real reducer and renderer. Add Gallery, FAQ and a mixed section with Header, text/media Split, collection, Links and Footer. Prove all four with deterministic manual and mocked AI operations, owner-scoped save/reload, undo, import/export and eligible public output. Record stable exports, actual limits and remaining gaps. Full category conversion and a live AI provider are independent of this gate.
-
-**Focused editor · PFG-136/137, PFG-114/122.** Bind the desktop outline, canvas and inspector to one selection. On [compact screens](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2989-11428) carry the same selection between Outline, Edit and Preview. Selecting a link in Edit opens its controls. Following the link requires Preview. Back to page restores focus to the placement and keeps one draft and undo history. Use existing editors and customizers. Show only working controls. Test keyboard operation, removal focus, reset, save status and [320px Turkish labels](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1344-4812). Localize controls in EN/TR and preserve authored language.
-
-**Shared AI · PFG-118/119.** Extend [the proposal service](../../apps/devstudio/src/features/pageforge/assistant/section-assistant.ts). Limit inputs to selected IDs, supported capabilities, eligible references and revision. In the [new section review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3099-32253), insert Event options only when the author chooses Add section. In the [heading review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3103-48631), apply only the proposed heading when the author chooses Apply changes. Assert unchanged placement count, cards, actions and theme for the edit. Review, diff, cancel and dismiss leave the document untouched. Revalidate scope and versions on acceptance. Apply once through the same operation path with one undo step.
-
-**Recovery and reuse.** [Review save conflict](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2992-15083) compares the newer revision with recoverable local edits. Test both choices without silently overwriting either. [Save copy](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2999-17585) creates a separate draft section in this site. [Save as preset](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2985-8025) creates a private library entry under PFG-123 and leaves the draft unchanged. On insertion inherit the target page theme unless the author retained the section theme. Revalidate connected references and never copy live records into a preset.
-
-**Gate B · PFG-138.** Repeat all four journeys through real Studio controls on two pages. Verify first content, rename, Back/Done, reopen, undo/redo, stale save, template copy, AI create/edit/discard, preview and explicit release. The other page and previous release stay intact. Hand stable interfaces and limitations to the [Page Builder](https://app.notion.com/p/5cc31f7bdb56828d806b81a055a07fc1?v=43031f7bdb568158b943000cc72b09b8) owners for layout, page history, presets and PFG-117 lifecycle checks.
-
-## 5. Template adoption and migration
-
-Use the [migration register](https://app.notion.com/p/43131f7bdb568159a413fbaa0376dd99) and [source inventory](https://app.notion.com/p/43131f7bdb5681f280efcb44f02ab5db). Reconcile PR #233's pinned 15 categories, 79 families, 142 mapped masters and 232 source files with the implementation revision. Keep renamed, removed, shared and blocked rows visible. Each preset needs an independent editable copy, responsive render, working inspector, persistence and consumer evidence. Counts below describe the current design handoffs.
+## Template adoption
 
 | Ticket | Acceptance focus |
 | --- | --- |
@@ -182,24 +55,6 @@ Use the [migration register](https://app.notion.com/p/43131f7bdb568159a413fbaa03
 | [PFG-149](https://app.notion.com/p/43431f7bdb568197a5e3c979d5ef10de) Portfolio & Resume | 22 presets and 66 responsive examples. Preserve case studies, categorical language levels, real file permissions and publication actions. |
 | [PFG-150](https://app.notion.com/p/43431f7bdb56817eac2cc31deebfea57) Education & Learning | Four presets against eight source variants. Preserve program artwork, grouped academic terms, long titles and density. |
 | [PFG-140](https://app.notion.com/p/43131f7bdb56819c9864d7c460708728) | Reconcile app widgets and remaining SEC-CC-00–14 families. Document real consumers and permissions. Keep native approval, React behavior, Code Connect and retirement evidence separate. |
-
-## Verification and evidence
-
-**13 December · local package stage.** [The mixed draft](../../packages/types/src/page/pageforge/section-draft.ts) uses `kind: "composition"`, schema version 2 and the existing record envelope. [The section entry](../../packages/pageforge/src/sections/index.ts) converts the original v2 Services list explicitly. Version 1 persistence stays unchanged. The page owner supplies trusted resources, current revision and placement identity. Confirmation returns an insertion intent. Database idempotency, rendering, editor controls and provider integration remain open.
-
-Focused tests cover the limits, all five layouts, atomic commands, nested ID remapping, inherited settings, scoped proposal review, empty and selected insertion, history and four editable examples. The legacy Studio, service and renderer checks passed separately (86 tests). The [manual guide](../../docs/testing/manual-testing.md#pageforge-services-composition) separates package evidence from the original Storybook proof.
-
-**13 December · SB2.3.** [PageForge templates](../../packages/pageforge/src/templates) now supply all v1 starters. Four duplicate modules and 71 reference copies were checked against their active counterparts at `ba2f4dac` before removal. Storage and the v1 schema are unchanged. All 184 focused tests passed, including clone and transfer checks for every starter. The [local fixture run](../../docs/testing/manual-testing.md#pageforge-block-templates) passed all 12 desktop and mobile cases, including Portfolio and Trainer. Studio and Storybook production builds passed. All 28 starter stories passed in Chromium with the Studio JSX transform enabled in the Storybook test project. Next is SB3.1, sharing section rendering with safe handling of older and unsupported documents.
-
-| Stage | Run from the repository root and record results |
-| --- | --- |
-| Contract and engine | `pnpm exec vitest run --project @internal/types packages/types/src/page/pageforge` and, after project setup, `pnpm exec vitest run --project @internal/pageforge packages/pageforge/src`. Confirm discovery and fail on zero tests. Run `pnpm --filter @internal/pageforge exec tsc --noEmit -p .`. |
-| Integration | `pnpm exec vitest run --project @internal/lib --project mystudio --project @mystudio/ui packages/lib/src/services/pageforge apps/devstudio/src/features/pageforge apps/devstudio/src/app/studio/sites public-packages/ui/src/sections packages/pageforge/src/editor/original/page-composition`. Verify reducer, compatibility, actions and assistant results. |
-| Local database | `pnpm supabase:start` in a disposable local environment. Exercise migration, RPC, RLS, retry, approval and release reads with owner, other owner and visitor fixtures. Record actual SQL outcomes independently of mocked repositories. |
-| Browser | `pnpm storybook` and `pnpm --filter storybook exec storybook tools test run src/stories/pageforge-mockups/services-composition.stories.tsx` plus new pilot stories. Compare 1440/768/375px and narrow slots, long labels, light/dark/alternate theme, touch, keyboard, reduced motion and transparent contrast. Run `pnpm --filter mystudio build:e2e` then `pnpm --filter mystudio exec playwright test studio/pageforge --project=desktop-chromium --project=mobile-chromium` with new authoring fixtures. |
-| Workspace | `pnpm generate:catalogs`, `pnpm check:catalogs`, `pnpm check:exports`, `pnpm check:architecture`, `pnpm check:circular`, `pnpm check:docs`, `pnpm check:links`, `pnpm verify:affected`, `pnpm build:devstudio`, `pnpm build:storybook`. Verify actual package selection and `pnpm verify:full` before a PR. |
-
-Update [manual testing](../../docs/testing/manual-testing.md) and its contents with each changed flow. Record How to test on the existing tickets during implementation, including environment, revision, expected and actual results. Keep unavailable provider, hosted and visual checks marked **Not run**.
 
 ## Execution checklist
 
@@ -224,6 +79,7 @@ Update [manual testing](../../docs/testing/manual-testing.md) and its contents w
 - [x] **SB3.2** Prove reader, SQL, asset, release and revision compatibility locally before enabling composed writes.
 - [x] **SB3.3** Record Gate A evidence for Services, Gallery, FAQ and mixed content.
 - [x] **SB4.1** Integrate the focused editor and its shared AI review flow with one Studio draft. Live provider verification is pending.
-- [x] **SB4.2** Pass Gate B across two fixture pages, including compact selection, rename, conflict recovery and simulated AI creation and editing. See the [Page Builder handoff](#after-pr-266--19-december-2026).
+- [x] **SB4.2** Pass Gate B across two fixture pages, including compact selection, rename, conflict recovery and simulated AI creation and editing.
+<!-- See the [Page Builder handoff](#after-pr-266--19-december-2026). -->
 - [ ] **SB5.1** Reconcile each approved template category and recurring body in its owning ticket.
 - [ ] **SB5.2** Verify remaining DevHub migration rows, workspace checks, manual guides and rollout readiness.

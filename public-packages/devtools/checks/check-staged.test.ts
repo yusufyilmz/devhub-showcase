@@ -35,7 +35,10 @@ function fixture() {
   );
   f.write(
     "repo-cli.json",
-    JSON.stringify({ staged: { skipAgents: ["src/**/*.ts"], skipCatalogs: ["src/**/*.ts"] } }),
+    JSON.stringify({
+      sourceFolders: { "tools/kit": ["checks"] },
+      staged: { skipAgents: ["src/**/*.ts"], skipCatalogs: ["src/**/*.ts"] },
+    }),
   );
   f.write(".gitignore", "bin/\n");
   f.entry("example");
@@ -160,6 +163,13 @@ describe("staged checks", () => {
     expect(unstaged.output).toContain("check:conventions:errors");
     f.git("add", ".");
     expect(f.run(["conventions"]).status).toBe(1);
+  });
+
+  it("checks conventions for a source root that has no src folder", ({ onTestFinished }) => {
+    const f = fixture();
+    onTestFinished(f.cleanup);
+    f.git("add", f.write("tools/kit/checks/example.ts", "valid"));
+    expect(f.run(["conventions"]).output).toContain("check:conventions:errors");
   });
 
   it("keeps literal Markdown paths and verifies deleted generator inputs", ({ onTestFinished }) => {

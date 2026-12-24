@@ -64,6 +64,8 @@ describe("installed UI catalogs", () => {
     expect(result.status, result.stderr).toBe(0);
     const catalog = f.read();
     expect(catalog).toContain("`@example/widgets@2.0.0`");
+    // The rows start at h3, so the file needs an h2 to keep heading levels in order.
+    expect(catalog).toContain(`# @example/widgets catalog\n\n## Component index\n\n${begin}`);
     expect(catalog).not.toContain("Maintainers only");
     expect(catalog).toContain("Costs $& |");
     for (const link of [

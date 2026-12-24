@@ -1,6 +1,6 @@
-import { SectionCollection } from "../../sections/core/SectionCollection";
-import { Section } from "../../sections/core/section";
-import type { SectionItem } from "../../sections/core/types";
+import { Section } from "../../section/section";
+import { SectionCollection } from "../../section/section-collection";
+import type { SectionItem } from "../../section/types";
 import { formatPortfolioPeriod, getPortfolioCopy } from "../languages";
 import { configuredSectionInlineStyle1, configuredSectionStyles } from "./configured-styles";
 import type { ConfiguredContent, ConfiguredSectionViewProps } from "./configured-types";

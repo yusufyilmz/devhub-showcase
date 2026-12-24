@@ -86,21 +86,30 @@ export function registerCommands(program: Command) {
     },
     "checks/check-staged",
   );
-  group(program, "generate", "Generate catalogs, types, agent guides and DESIGN.md values", {
-    agents: {
-      description: "Generate the repository agent guide",
-      module: "agents/instructions/cli",
+  group(
+    program,
+    "generate",
+    "Generate catalogs, exports, types, agent guides and DESIGN.md values",
+    {
+      agents: {
+        description: "Generate the repository agent guide",
+        module: "agents/instructions/cli",
+      },
+      catalog: { description: "Generate package catalogs", module: "generators/catalog/cli" },
+      design: {
+        description: "Fill DESIGN.md values from the project CSS",
+        module: "generators/design/cli",
+      },
+      exports: {
+        description: "Fill package exports from source folders",
+        module: "generators/exports/cli",
+      },
+      types: {
+        description: "Generate types from local Supabase with Biome",
+        module: "generators/typegen/cli",
+      },
     },
-    catalog: { description: "Generate package catalogs", module: "generators/catalog/cli" },
-    design: {
-      description: "Fill DESIGN.md values from the project CSS",
-      module: "generators/design/cli",
-    },
-    types: {
-      description: "Generate types from local Supabase with Biome",
-      module: "generators/typegen/cli",
-    },
-  });
+  );
   register("clean", "Remove build output, test artifacts or caches", "repository/clean/cli");
   register("lookup", "Search repository symbols and guides");
   register("skills", "Install, create, validate and link repository skills", "agents/skills/cli");

@@ -56,7 +56,7 @@ Check icons in their consuming components for the correct glyph, sizing, stroke,
 2. Compare enum keys, booleans, text fields, slots and swaps against Figma. Verify the public examples. Use `pnpm figma:preview` and `pnpm figma:check` for authenticated preview and dry-run validation when authorized.
 3. Publish only with explicit approval. Verify Dev Mode and nested imports separately after publication.
 
-For [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=117-332), compare the [public export](../src/sections/core/section-heading/index.ts) and [template](../src/sections/core/section-heading/SectionHeading.figma.ts) with Dev Mode. Check responsive levels, hidden text and nested actions.
+For [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=117-332), compare the [public export](../src/section/section-heading/index.ts) and [template](../src/section/section-heading/SectionHeading.figma.ts) with Dev Mode. Check responsive levels, hidden text and nested actions.
 
 ### Nested previews
 

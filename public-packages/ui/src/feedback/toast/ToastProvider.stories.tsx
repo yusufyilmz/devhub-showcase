@@ -33,7 +33,7 @@ const meta = {
   component: ToastProvider,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Feedback/Toast/Notification Provider",
+  title: "UI/Feedback/Toast/Toast Provider",
 } satisfies Meta<typeof ToastProvider>;
 
 export default meta;

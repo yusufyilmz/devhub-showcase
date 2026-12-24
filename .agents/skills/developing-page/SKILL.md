@@ -7,6 +7,10 @@ description: "Use when adding a page or route screen, restructuring one, setting
 
 Every page uses the shared page components. Only a layout, a renderer or a full-screen tool writes its own `<main>`.
 
+## Name the job
+
+Before choosing a layout, write one sentence: who reads this page, what they decide first and what they need to see. That decides what leads and which action is primary.
+
 ## Choose the workflow
 
 1. If this skill's folder has `references/host.md`, read it for this repository's page types, layouts and the workflow for each.
@@ -36,4 +40,12 @@ Find a page component's import and story in the catalog of the `using-mystudio-u
 
 ## Finish
 
-Add or update the screen's story, then run the matching checks from the repository's `AGENTS.md`. Check desktop and mobile widths, keyboard focus after "Skip to content" and any changed background in both modes.
+Add or update the screen's story, then run the matching checks from the repository's `AGENTS.md`. Check desktop and mobile widths, keyboard focus after "Skip to content" and any changed background in both modes. Then look at the running page and fix what fails:
+
+- One thing leads and the main action is clear at actual size.
+- The longest text in every language, empty values and a missing image fit.
+- Loading, empty, error and no-permission states look finished.
+- The next step, back and retry work, and entered values survive.
+- The narrow layout is composed on purpose, without sideways scrolling.
+
+Report the result and any check you could not run.

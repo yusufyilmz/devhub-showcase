@@ -79,9 +79,10 @@ For a first run, use `pnpm dev:setup` to create the app's local environment file
 - `pnpm dev:devstudio` — Start MyStudio on port 3001
 - `pnpm figma:diff` — For published Figma comparisons or syncs into code, use [design implementation](.agents/skills/design-implementation/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)
 - `pnpm generate:agents-md` — Regenerate this guide after changing its inputs
-- `pnpm generate:artifacts` — Regenerate package catalogs and this guide
+- `pnpm generate:artifacts` — Regenerate package exports, catalogs and this guide
 - `pnpm generate:catalogs` — Regenerate package catalogs
 - `pnpm generate:design-md` — Refill the DESIGN.md values from the CSS
+- `pnpm generate:exports` — Refill the UI and services exports from their folders
 - `pnpm lookup` — Add a query to search all repository references
 - `pnpm storybook` — Start Storybook on port 6006
 - `pnpm supabase:start` — Start the local Studio database
@@ -158,7 +159,7 @@ When the Superpowers skills are installed, use `brainstorming` for open design c
 
 Read [engineering conventions](docs/conventions.md) before changing code or package boundaries.
 
-Name a file that exports only hooks in camelCase with the `use` prefix (e.g. `useIsMobile.ts`); use `.tsx` only for JSX and preserve the basename in companions. Join module roles with a hyphen (`chat-store.ts`, `chat-context.ts`), even when the module also exports a hook. A dot marks a companion of another file (`chat-store.test.ts`). Run `pnpm exec devtools check conventions --changed` to check naming and source layout. See [convention checks](public-packages/devtools/README.md#convention-checks) for flags. Prefer explicit folder index.ts public exports for cross-folder imports; allow direct imports within the same folder, test support and barrel implementation. Respect package and server/client boundaries. Use `pnpm exec devtools check conventions --rule barrel-imports` to review relative deep imports; barrel findings are advisory and require manual review.
+Name a file that exports only hooks in camelCase with the `use` prefix (e.g. `useIsMobile.ts`); use `.tsx` only for JSX and preserve the basename in companions. Join module roles with a hyphen (`chat-store.ts`, `chat-context.ts`), even when the module also exports a hook. A dot marks a companion of another file (`chat-store.test.ts`). Run `pnpm exec devtools check conventions --changed` to check naming and source layout. See [convention checks](public-packages/devtools/README.md#convention-checks) for flags. Prefer explicit folder index.ts public exports for cross-folder imports; allow direct imports within the same folder, test support and barrel implementation. Respect package and server/client boundaries. Use `pnpm exec devtools check conventions --rule import-paths` to review relative imports; review deep-import warnings by hand.
 
 ### Placement and Shared Code
 

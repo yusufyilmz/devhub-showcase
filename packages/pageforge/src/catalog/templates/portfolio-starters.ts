@@ -7,21 +7,41 @@ export const portfolioStarter = {
   label: "Portfolio",
   pages: [
     starterPage(10, "intro", "Home", "split-scroll", [
-      intro("Alex Rivera", "Independent designer and frontend engineer."),
-      copy("About", "I build accessible product interfaces and design systems."),
+      intro(
+        "Alex Rivera",
+        "Independent designer and frontend engineer. Sample profile: replace it with your own work.",
+      ),
       copy(
         "Projects",
-        "Field Notes · a searchable archive. Studio Kit · a reusable component library.",
+        "Field Notes · a searchable archive for a small print and photo collection. Studio Kit · a reusable component library for teams building forms and workflows.",
       ),
-      copy("Experience", "Studio North · frontend engineer. Paper Works · product designer."),
+      copy(
+        "About",
+        "I build accessible product interfaces and design systems with the teams who use them.",
+      ),
+      list("steps", "Experience", [
+        {
+          body: "Frontend and design-system work for a small product team.",
+          meta: "2022 to present",
+          title: "Frontend engineer · Studio North",
+        },
+        {
+          body: "Interface design and prototyping for print and web projects.",
+          meta: "2019 to 2022",
+          title: "Product designer · Paper Works",
+        },
+      ]),
       link("Contact Alex", { pageId: fixtureId(11), type: "page" }),
     ]),
     starterPage(11, "contact", "Contact", "flow", [
-      copy("Contact", "For project inquiries, describe your team, goals and timing."),
+      copy(
+        "Contact",
+        "For project inquiries, describe your team, goals and timing. Sample text: replace it with your own availability.",
+      ),
       link("Open inquiry form", { type: "external", url: "https://example.com/inquiry" }),
     ]),
   ],
-  version: 1,
+  version: 2,
 } satisfies Starter;
 
 const workId = fixtureId(231);

@@ -10,6 +10,7 @@ Read this when the change is about the portfolio studio: accounts, publication, 
 | --- | --- |
 | [PageForge](../../packages/pageforge/README.md#where-to-make-changes) | Site, page and section builders, saving, publication and [where code belongs](../conventions.md#pageforge) |
 | [Page Builder layouts](../../packages/pageforge/README.md#arrange-sections-in-page-builder) | Move sections, combine columns and [build a full-width hero](../../packages/pageforge/README.md#build-a-full-width-hero) |
+| [Simple editor](simple-editor.md) | Click-to-edit trial, automatic saving and the product decisions behind it |
 | [Personal workspaces](multiuser-cvs.md) | Profile setup, publication, and private downloads |
 | [Fitness reminders](fitness-reminders.md) | Device registration, Web Push and scheduled delivery |
 | [Google login](google-login.md) | Supabase Google sign-in and workspace access |
@@ -27,6 +28,13 @@ Read this when the change is about the portfolio studio: accounts, publication, 
 | [Gallery lightbox](gallery-lightbox.md)       | Gallery presentation and lightbox behavior   |
 | [CV import](cv-import.md)                     | Optional CV extraction into portfolio drafts |
 | [Private CV versions](private-cv-versions.md) | Saved CV versions and job tailoring          |
+
+## AI composer and design
+
+| Guide | Read it for |
+| --- | --- |
+| [AI page composer](ai-page-composer.md) | Recipe format, fact checks, provider settings, cost estimates and the comparison runner |
+| [PageForge design guide](design-guide.md) | Scenes, default looks to avoid, type, spacing, colour and review checks |
 
 ## Premium, billing, and assistants
 

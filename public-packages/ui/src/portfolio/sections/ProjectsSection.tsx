@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Button as StudioButton } from "../../actions/button";
 import { Card } from "../../cards/card";
 import { Media as WorkMedia } from "../../displays/media";
-import { PortfolioSection as Section } from "../../sections/core/PortfolioSection";
+import { PortfolioSection as Section } from "../../section/portfolio-section";
 import { cn } from "../../styles/cn";
 import { safeLink as isWebLink } from "../../utils/safe-link";
 import { getPortfolioCopy } from "../languages";

@@ -97,6 +97,7 @@
 - [Mystudio full-page compositions](#page-compositions)
 - [PageForge assistant requests and review](#pageforge-assistant)
 - [PageForge starter gallery, single-page and multi-page setup](#pageforge-block-templates)
+- [Simple editor: Create site and Make it yours (trial, ?editor=simple)](#simple-create-site)
 - [PageForge Editorial Portfolio starter](#pageforge-editorial-portfolio)
 - [PageForge site and page workflow, private drafts, layout, motion, languages, addresses and publication](#pageforge-site-page-builder)
 - [PageForge Site Builder, Page Builder, save retries, layout and section visibility](#pageforge-builder)
@@ -246,6 +247,7 @@ Deployment tooling covers app routing, non-blocking Code Quality, and free Actio
 | PageForge starter pilot, limits, and rollout | Optional pilot with billing-backed allocation and operator controls | [Open guide](#pageforge-pilot) |
 | MyStudio Figma page parity | Unavailable public pages and starter live preview | [Open guide](#mystudio-page-parity) |
 | PageForge starter gallery, single-page and multi-page setup | Apply shared starters, clone and transfer drafts, edit lists and approve gallery images | [Open guide](#pageforge-block-templates) |
+| Simple editor: Create site and Make it yours | Behind `?editor=simple` only: describe or pick a design, choose a look and pages, create a private draft | [Open guide](#simple-create-site) |
 | PageForge collections | Owner authoring, release projections and public index and detail routes | [Open guide](#pageforge-collections) |
 | PageForge import and export | Private site copies with saved designs, images and collections | [Open guide](#pageforge-transfer) |
 | PageForge assistant | Metered proposal generation and explicit approval through a Server Action | [Open guide](#pageforge-assistant) |
@@ -355,6 +357,26 @@ Production and preview require Redis for request limits. Development and tests c
 | 9 | [Studio chat](http://localhost:3001/studio/chat) | `/studio/chat` | Use a free fixture with ten failed attempts today and try another question. | The provider is skipped. Another free account can still ask a question. | Not run |
 | 10 | [Editor](http://localhost:3001/test-owner/edit) | `/test-owner/edit` | Import a fictional CV with the account at its daily limit. | Extraction stops before calling the provider and the saved draft is unchanged. | Not run |
 | 11 | [Fitness](http://localhost:3001/studio/fitness) | `/studio/fitness` | Enable notifications with a supported test subscription, then send a test notification. | The stub receives one request for the registered channel. Invalid channel paths are rejected before delivery. | Not run |
+
+## simple-create-site
+
+**Scope:** Trial screens behind `?editor=simple`. Without the parameter, `/studio/sites/new` and the template gallery stay as they are. Suggestions are a keyword match over the starter catalog; no AI or model call is made.
+
+**Prerequisites:** A signed-in fixture builder at `http://localhost:3001` (`pnpm dev:devstudio` with local Supabase) or the Storybook stories listed below. Use fictional names only.
+
+**Manual result:** Not run. Record the commit, tester, date, screen width and evidence when executing this guide.
+
+| Step | Route or story | Action | Expected | Result |
+| --- | --- | --- | --- | --- |
+| 1 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Open at 1440 px and 390 px. | A step indicator, the question, a describe box with Suggest a start and four chips, a blank-page form, six designs with real previews, and See all templates. No app pages block. | Not run |
+| 2 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Type “a menu for our restaurant” and press Suggest a start. Then type “zzzz” and press it again. | The first suggestion is Olive & Ember. The second shows “No design matches yet” and offers the blank page. | Not run |
+| 3 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Filter by Business, then Personal and creative, then All. | The buttons show their pressed state and the designs change with each filter. | Not run |
+| 4 | [Create site](http://localhost:3001/studio/sites/new?editor=simple) | Enter “Seasonal menu” in the blank-page field and choose Create private draft. | The page editor opens with `?editor=simple` in the address and the draft is private. Retrying the same request does not create a second site. | Not run |
+| 5 | [Make it yours](http://localhost:3001/studio/sites/templates?starter=restaurant-menu&editor=simple) | Change the site name, choose Calm, switch Menu off and on, then choose Phone. | The preview updates its colours, device and pages. Home stays on and cannot be switched off. | Not run |
+| 6 | [Make it yours](http://localhost:3001/studio/sites/templates?starter=restaurant-menu&editor=simple) | Enter an unavailable handle such as `studio`, then a handle already in use. | The form keeps its values and shows the matching message. | Not run |
+| 7 | [Make it yours](http://localhost:3001/studio/sites/templates?starter=restaurant-menu&editor=simple) | Choose Create private draft with a valid handle. | The home page opens with `?editor=simple`. The chosen look is the site’s appearance. | Not run |
+| 8 | [Gallery](http://localhost:3001/studio/sites/templates) | Open a design without the flag and choose Use. | The existing gallery and apply form appear with no look choice. | Not run |
+| 9 | [Storybook](http://localhost:6006/?path=/story/pageforge-src-editor-templates-createsitescreen--default) and [Make it yours](http://localhost:6006/?path=/story/pageforge-src-editor-templates-makeityours--default) | Open the stories and check the play results at 1440 px and 390 px. | Desktop and phone layouts fit without horizontal scrolling. | Not run |
 
 ## agent-companion
 
@@ -594,7 +616,7 @@ Start the local Studio app with fixture data or run Storybook on port 6006.
 | Page | Action | Expected result | Actual result |
 | --- | --- | --- | --- |
 | [Homepage](http://localhost:3001/) and [sample portfolio](http://localhost:3001/portfolios/examples/maya-chen) | With fresh browser storage, open the sample from the homepage in the same tab, then go back. Open a second tab, switch theme mode in the portfolio, and reload. | Platform palette attributes clear on the portfolio and return on the homepage. The saved mode updates in the second tab and persists after reload. | Both flows passed in desktop and mobile Chromium using the local fixture build. |
-| [Page Shell](http://localhost:6006/?path=/story/ui-layout-page-shell--paper-dark) and [Page Layout](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--editor) | Open the dark shell story. Tab to the skip link in the editor story and press Enter. | The shell renders the chosen palette. The skip link points to the main editor content. | Eight Storybook variants passed rendering and accessibility checks. Manual comparison: Not run. |
+| [Page Shell](http://localhost:6006/?path=/story/ui-layout-page-shell--paper-dark) and [Page Layout](http://localhost:6006/?path=/story/ui-studio-layout-studio-layout--editor) | Open the dark shell story. Tab to the skip link in the editor story and press Enter. | The shell renders the chosen palette. The skip link points to the main editor content. | Eight Storybook variants passed rendering and accessibility checks. Manual comparison: Not run. |
 
 ### Portfolio accent
 
@@ -1687,7 +1709,7 @@ Use the local Mystudio fixture build in desktop and mobile Chromium. Start signe
 | 1 | [Home](http://localhost:3100/) | `/` | Open navigation on a phone. Choose Questions, then Light and Türkçe in the footer. | Six links are available. Questions scrolls to the FAQ. Turkish opens at `/tr` in light mode. | Passed locally in desktop and mobile Chromium. |
 | 2 | [Turkish home](http://localhost:3100/tr) | `/tr` | Open the footer privacy link. | The legal page keeps Turkish and the brand links back to `/tr`. | Passed locally in desktop and mobile Chromium. |
 | 3 | [Account](http://localhost:3100/studio/account) | `/studio/account` | Sign in as the fixture owner. Check the profile menu and footer, then visit the owner’s portfolio editor at `/[username]/edit`. | The workspace shows account controls and a footer. The editor keeps account and appearance controls without footer navigation. | Passed locally in desktop and mobile Chromium. |
-| 4 | [Platform header](http://localhost:6006/?path=/story/ui-platform-layout-platform-layout--visitor) and [Studio header](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--workspace) | `/` and `/studio/account` | Run `pnpm storybook`. Compare light and dark modes, select Pink, then set shadows to None. | The bottom edge and soft glow follow the brand and fade toward the corners. With shadows off, only the line remains. | Verified in local Chromium at 1440 and 390 px. Header heights stayed unchanged. |
+| 4 | [Platform header](http://localhost:6006/?path=/story/ui-platform-layout-platform-layout--visitor) and [Studio header](http://localhost:6006/?path=/story/ui-studio-layout-studio-layout--workspace) | `/` and `/studio/account` | Run `pnpm storybook`. Compare light and dark modes, select Pink, then set shadows to None. | The bottom edge and soft glow follow the brand and fade toward the corners. With shadows off, only the line remains. | Verified in local Chromium at 1440 and 390 px. Header heights stayed unchanged. |
 
 Return to the [manual testing index](#index).
 
@@ -1992,6 +2014,26 @@ Hosted checks and manual testing against a production account are **Not run**.
 ## pageforge-page-builder
 
 For new drafts, use **Page access** → **Public · Visible to visitors** → **Save visibility change** on each page intended for release, including the homepage. See the [PageForge site and page workflow](#pageforge-site-page-builder) for the current review steps.
+
+**Simple editor (trial).** Off by default. In Studio add `?editor=simple` to a page address. Automated checks passed locally on 24 December 2026; the manual steps below are **Not run**.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Type on the page](http://localhost:6006/?path=/story/studio-pageforge-page-builder--type-on-the-page) | `/?path=/story/studio-pageforge-page-builder--type-on-the-page` | Click a heading or card text, change it and press Enter. Choose Undo. | The text changes in place and one Undo restores it. | Not run |
+| 2 | [Replace a photo](http://localhost:6006/?path=/story/studio-pageforge-page-builder--replace-a-photo) | `/?path=/story/studio-pageforge-page-builder--replace-a-photo` | Click the photo, choose another and then Undo. | The photo changes in place and one Undo restores it. | Not run |
+| 3 | [Simple editor story](http://localhost:6006/?path=/story/studio-pageforge-page-builder--simple-editor-view) | `/?path=/story/studio-pageforge-page-builder--simple-editor-view` | Choose Edit on a section, change Heading, Layout and Show section. | The page follows at once. There is no Cancel or Done. | Not run |
+| 4 | [Simple editor story](http://localhost:6006/?path=/story/studio-pageforge-page-builder--simple-editor-view) | `/?path=/story/studio-pageforge-page-builder--simple-editor-view` | Drag a section in the list, then select one and use its move buttons with the keyboard. | Order changes on the page and Undo restores it. | Not run |
+| 5 | [Simple editor story](http://localhost:6006/?path=/story/studio-pageforge-page-builder--simple-editor-view) | `/?path=/story/studio-pageforge-page-builder--simple-editor-view` | Choose More options, then Simple view. Choose Add section and add one. | Every detailed tool is reachable and the new section opens in the short panel. | Not run |
+| 6 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | On an already saved design, change a heading and wait two seconds. | Saving… appears, then Saved draft. Reload keeps the change. | Not run |
+| 7 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | On a page never saved in Page design, change a heading and wait. | Nothing saves until Save design is chosen. | Not run |
+| 8 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | Go offline, change a heading and wait. Reconnect and change it again. | The failure is shown, the text stays, and the next change saves. | Not run |
+| 9 | Same page in two tabs | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | Change the page in tab A, then in tab B. | Tab B shows the newer version dialog and overwrites nothing by itself. | Not run |
+| 10 | Same page on a phone | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | Tap a text and a photo. Use Preview, Sections and Edit. | Boxes fit the screen, the page starts in Phone view and nothing scrolls sideways. | Not run |
+| 11 | Same page | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | Paste formatted text into a text box. Press Escape. | Only plain text is pasted. Nothing changes and focus returns to the text. | Not run |
+| 12 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]` | Without `?editor=simple`, edit a section. | The detailed editor works as before. | Not run |
+| 13 | [Sites](http://localhost:3001/studio/sites) | `/studio/sites/[siteId]/pages/[pageId]?editor=simple` | With AI access, open a section, ask for three versions, use one and then Undo. | Now and Suggested show side by side, only the heading changes and Undo restores it. Each click uses three AI requests. | Not run |
+
+Not editable by clicking yet: tab titles, FAQ questions, header and body button labels, formatted text with several paragraphs, text filled from a collection, background images and video posters. Use the panel or More options. The photo list only offers images already uploaded to the site.
 
 **Section Builder compatibility · 16 December 2026.** Local checks on the working tree at `4297d90a`. Run `pnpm storybook` for the fictional stories. For the disposable owner fixtures run `pnpm --filter devstudio build:e2e` and `pnpm test:e2e --workers=2 studio/pageforge`. The latter starts Studio on port 3100. Use the generated site and page IDs from the address bar. Hosted checks and full visual review are **Not run**.
 
@@ -2585,7 +2627,7 @@ Return to the [manual testing index](#index).
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Home](http://127.0.0.1:6006/?path=/story/app-platform-home-home-page--visitor) | `/?path=/story/app-platform-home-home-page--visitor` | Scroll through the homepage, open a question and select Open sample portfolio. | The homepage sections run from header through footer and the example link opens the portfolio preview. | Chromium verified FAQ expansion and navigation to the sample portfolio. |
 | 2 | [Portfolio](http://127.0.0.1:6006/?path=/story/apps-mystudio-views-porfolio-engineer-engineer-page--published) | `/?path=/story/apps-mystudio-views-porfolio-engineer-engineer-page--published` | Review the Engineer layout and follow a section link. | The section is visible and the link targets the correct heading. | Not run. |
-| 3 | [Studio](http://127.0.0.1:6006/?path=/story/ui-src-studio-layout-studiolayout--editor) | `/?path=/story/ui-src-studio-layout-studiolayout--editor` | Enter a different name and inspect Managed Portfolios and Reviews. | The shell, title hierarchy and footer carry through the studio screens. The editor preview uses an in-memory draft. | Chromium verified the editor’s in-memory save and rendered all three studio stories. |
+| 3 | [Studio](http://127.0.0.1:6006/?path=/story/ui-studio-layout-studio-layout--editor) | `/?path=/story/ui-studio-layout-studio-layout--editor` | Enter a different name and inspect Managed Portfolios and Reviews. | The shell, title hierarchy and footer carry through the studio screens. The editor preview uses an in-memory draft. | Chromium verified the editor’s in-memory save and rendered all three studio stories. |
 | 4 | [Billing](http://127.0.0.1:6006/?path=/story/storybook-billing-page--free-plan) | `/?path=/story/storybook-billing-page--free-plan` | Read the test price and account state. Choose Try Pro checkout. | The fixture shows the Free plan. Checkout returns a local error and keeps the preview open. | Chromium verified the test price, Free status and the local checkout error. |
 | 5 | [Protected portfolio](http://127.0.0.1:6006/?path=/story/ui-forms-portfolio-password-gate--locked) | `/?path=/story/ui-forms-portfolio-password-gate--locked` | Enter a fictional password. Check the Sign In, Studio Assistant and Recovery groups on a narrow screen. | The fixtures show access feedback, both chat roles and recovery pages without opening an account or reaching a provider. | Chromium verified access feedback and visitor chat. All 18 stories fit 1280px light and 390px dark canvases. |
 

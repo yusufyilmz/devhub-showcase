@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 
+import { blockFields, headingFields } from "@internal/pageforge/sections";
 import type { PageForgeSectionLayout } from "@internal/types/page";
 import { Button } from "@mystudio/ui/button";
 import { ArrowUpRight, Asterisk, GripVertical, Pencil, Plus } from "@mystudio/ui/icons";
@@ -17,7 +18,6 @@ import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { previewTheme, readAppearance, spaceFor } from "./appearance";
 import { CanvasActions } from "./CanvasActions";
-import { blockFields, headingFields } from "./copy-fields";
 import { Divider } from "./Divider";
 import { visibleCells } from "./fixtures";
 import { PhotoContext } from "./ImageEditor";

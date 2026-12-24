@@ -107,7 +107,9 @@ export function generateInstalledCatalog(
   // A dry run can come before the skill's folder exists.
   if (fs.existsSync(folder)) safePath(root, target);
   const current = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : undefined;
-  let next = `# ${name} catalog\n\n${block}\n`;
+  // The component list starts at h3. Without an h2 above it, markdownlint rejects the file.
+  const index = /^#{2,} /m.exec(body)?.[0] === "### " ? "## Component index\n\n" : "";
+  let next = `# ${name} catalog\n\n${index}${block}\n`;
   if (current !== undefined) {
     const { after, before } = markedBlock(current, output, marker);
     next = `${before}${block}${after}`;

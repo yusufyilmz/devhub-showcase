@@ -62,7 +62,7 @@ const meta = {
   component: Demo,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Theme/ThemeProvider",
+  title: "UI/Theme/Provider/Theme Provider",
 } satisfies Meta<typeof Demo>;
 
 export default meta;

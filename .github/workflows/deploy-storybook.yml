@@ -90,7 +90,7 @@ jobs:
           apps/storybook-app/src/stories/welcome.stories.tsx
           apps/storybook-app/src/stories/foundations.stories.tsx
           apps/storybook-app/src/stories/migration-qa.stories.tsx
-          public-packages/ui/src/sections/core/section-heading/SectionHeading.stories.tsx
+          public-packages/ui/src/section/section-heading/SectionHeading.stories.tsx
 
       - name: Publish Vercel preview
         if: github.event_name == 'pull_request'
