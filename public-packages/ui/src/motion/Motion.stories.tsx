@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { StoryGallery } from "../story-helpers/StoryGallery";
+import { StoryGallery } from "../__mocks__/StoryGallery";
 import { ThemeScope } from "../theme/theme-scope";
 import { MotionPresence, type MotionPresenceProps } from "./MotionPresence";
 import { useMotionPreference } from "./useMotionPreference";

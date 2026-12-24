@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 import { getMessages, type Locale } from "@internal/config/i18n";
-import { chatStorage } from "@internal/runtime/storage";
 import { Button } from "@mystudio/ui/button";
 
+import { chatStorage } from "../state";
 import { ChatScreen, type ChatScreenProps } from "./ChatScreen";
 
 /** Public product guidance never reads a workspace or calls a provider. */

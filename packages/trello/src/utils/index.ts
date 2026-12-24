@@ -1,3 +1,3 @@
 // Utility Functions
-export * from "./articleMetadata";
-export * from "./boardSurfaceStyle";
+export * from "./article-metadata";
+export * from "./board-surface-style";

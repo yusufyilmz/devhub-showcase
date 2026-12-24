@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { DraftRecovery } from "./DraftRecovery";
 import type { DraftRecoveryState } from "./types";
 
@@ -18,7 +18,7 @@ const recovery = {
 const meta = {
   args: { recovery },
   component: DraftRecovery,
-  title: "PageForge/Portfolio/Recovery/Draft Recovery",
+  title: "UI/Editors/Recovery/Draft Recovery",
 } satisfies Meta<typeof DraftRecovery>;
 export default meta;
 export const Saved: StoryObj<typeof meta> = {};

@@ -2,4 +2,4 @@ export {
   trelloActions,
   trelloSelectors,
   useTrelloStore,
-} from "./trelloStore";
+} from "./trello-store";

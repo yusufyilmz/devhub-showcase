@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor } from "storybook/test";
 
-import { DemoSections, demoSectionIds, ScrollDemo } from "../../story-helpers/ScrollDemo";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { DemoSections, demoSectionIds, ScrollDemo } from "../../__mocks__/ScrollDemo";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { ScrollButton } from "./ScrollButton";
 
 const meta = {

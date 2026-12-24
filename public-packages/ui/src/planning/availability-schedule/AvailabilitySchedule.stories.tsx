@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { AvailabilitySchedule } from "./AvailabilitySchedule";
 import { SchedulingAvailabilityDay } from "./SchedulingAvailabilityDay";
 import { SchedulingTimeWindow } from "./SchedulingTimeWindow";

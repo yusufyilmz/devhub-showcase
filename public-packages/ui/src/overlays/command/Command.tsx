@@ -8,8 +8,8 @@ import { Search, X } from "lucide-react";
 
 import { cn } from "../../styles/cn";
 import { menuRowClass, menuSeparatorClass, menuShadow, menuShortcutClass } from "../menu-styles";
-import { usePortalScope } from "../portal-scope";
-import { useReturnFocus } from "../return-focus";
+import { usePortalScope } from "../usePortalScope";
+import { useReturnFocus } from "../useReturnFocus";
 
 /** A searchable list of commands. Typing filters the items; arrow keys move and Enter selects. */
 export function Command({ className, ...props }: ComponentProps<typeof CommandPrimitive>) {

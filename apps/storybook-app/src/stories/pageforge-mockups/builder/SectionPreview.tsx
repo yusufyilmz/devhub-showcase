@@ -23,7 +23,7 @@ import { SectionHeader } from "@mystudio/ui/section-header";
 import { ContentTabs } from "@mystudio/ui/tabs";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
 
-import { blockFields, headingFields, regionFields } from "./copyFields";
+import { blockFields, headingFields, regionFields } from "./copy-fields";
 import { artwork } from "./fixtures";
 import { EditableImage } from "./ImageEditor";
 import { InlineText, type Picking } from "./InlineText";

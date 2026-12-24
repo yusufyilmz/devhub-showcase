@@ -3,9 +3,9 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor } from "storybook/test";
 
+import { figmaDesign } from "../../__mocks__/figma-design";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
-import { figmaDesign } from "../../story-helpers/figmaDesign";
-import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { cn } from "../../styles/cn";
 import { ChatBubble } from "../chat-bubble";
 import type { ChatStarterOption } from "../chat-starters";

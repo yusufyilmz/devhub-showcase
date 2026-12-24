@@ -5,8 +5,6 @@ import { type ComponentProps, useEffect, useRef, useState } from "react";
 
 import { useLocale, useMessages } from "@internal/config/i18n/react";
 import { AssistantFeedback, AssistantTools } from "@internal/pageforge/portfolio/assistant";
-import { chatStorage } from "@internal/runtime/storage";
-import { useAssistantActions } from "@internal/runtime/studio";
 import type { PortfolioProfile } from "@internal/types";
 import {
   type AiEditProposal,
@@ -22,7 +20,9 @@ import { Label as LibraryLabel } from "@mystudio/ui/label";
 import { ProposalComparison } from "@mystudio/ui/portfolio-controls";
 import { Textarea as LibraryTextarea } from "@mystudio/ui/textarea";
 
+import { chatStorage } from "../../chat/state";
 import { ChatScreen } from "../../chat/ui/ChatScreen";
+import { useAssistantActions } from "./AssistantActions";
 import { isWorkspaceCommand } from "./account-preference-command";
 
 type Props = {

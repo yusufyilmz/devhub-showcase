@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Pagination, type PaginationProps } from "./Pagination";
 
 const meta = {

@@ -11,7 +11,7 @@ import { Textarea } from "@mystudio/ui/textarea";
 import { Typography } from "@mystudio/ui/typography";
 
 import { useTrelloBoards } from "../../hooks/useTrelloBoards";
-import type { BoardService } from "../../services/BoardService";
+import type { BoardService } from "../../services/board-service";
 import type { TrelloBoard } from "../../types";
 import { TrelloBoardCard } from "./TrelloBoardCard";
 

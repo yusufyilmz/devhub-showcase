@@ -2,10 +2,10 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { draftStorage } from "@internal/runtime/storage";
 import { type PageForgePageDraft, pageForgePageDraftSchema } from "@internal/types/page";
 
 import { id, services } from "../../__mocks__/fixtures";
+import { draftStorage } from "../../drafts";
 import { insertPageSection, pageEditor, placementFor } from "../../pages/editor";
 import { createStartingLayout } from "../../pages/starting-layout";
 import {

@@ -1,3 +1,3 @@
 import { defineLibraryConfig } from "@mystudio/devtools/tsdown";
 
-export default defineLibraryConfig();
+export default defineLibraryConfig({ entry: ["src/*/index.ts", "src/theme/provider.ts"] });

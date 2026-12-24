@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
-import { journalDesign } from "./DesignBuilder.fixture";
+import { journalDesign } from "./DesignBuilder.fixtures";
 import { saveDesign } from "./save-design";
 
 const mocks = vi.hoisted(() => ({

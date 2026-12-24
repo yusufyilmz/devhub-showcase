@@ -2,14 +2,14 @@
 
 import type { ReactNode } from "react";
 
+import { companionStorage } from "@internal/assistant/companion";
 import type { Locale } from "@internal/config/i18n";
 import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
-import { NotificationProvider, useNotification } from "@internal/runtime/notifications";
-import { accountPreferenceSession, companionStorage } from "@internal/runtime/storage";
+import { accountPreferenceSession } from "@internal/runtime/storage";
 import { StudioRequestProvider } from "@internal/runtime/studio";
-import { ThemeProvider, type ThemeProviderOptions } from "@internal/runtime/user";
+import { ThemeProvider, type ThemeProviderOptions } from "@internal/runtime/theme/provider";
 import { CompanionLayoutContext, type CompanionLayoutStorage } from "@mystudio/ui/agent-companion";
-import { NotificationViewport } from "@mystudio/ui/toast";
+import { NotificationProvider, NotificationViewport, useNotification } from "@mystudio/ui/toast";
 
 import type { PageShellOptions } from "./types";
 

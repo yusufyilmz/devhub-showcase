@@ -31,7 +31,7 @@ const meta = {
   component: SplitLayout,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Split Layout",
+  title: "UI/Sections/Core/Split Layout",
 } satisfies Meta<typeof SplitLayout>;
 
 export default meta;

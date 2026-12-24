@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { figmaDesign } from "../../__mocks__/figma-design";
+import { GroupedVariantGallery, VariantGallery } from "../../__mocks__/VariantGallery";
 import {
   effectCompositionNames,
   surfaceBorderEffects,
   surfaceMaterials,
 } from "../../effects/surface/surface";
 import { Background } from "../../layout/background";
-import { figmaDesign } from "../../story-helpers/figmaDesign";
-import { GroupedVariantGallery, VariantGallery } from "../../story-helpers/VariantGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { MetricCard } from "../metric-card/MetricCard";
 import { RevealCard } from "../reveal-card/RevealCard";

@@ -3,8 +3,8 @@ import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Card } from "../../cards/card";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Masonry } from "./Masonry";
 
 const cards = [

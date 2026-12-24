@@ -12,7 +12,7 @@ import {
   modalTitleClass,
 } from "../modal-styles";
 import { panelEdgeClasses } from "../panel-styles";
-import { usePortalScope } from "../portal-scope";
+import { usePortalScope } from "../usePortalScope";
 
 export type DrawerDirection = "top" | "bottom" | "left" | "right";
 

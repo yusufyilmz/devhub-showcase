@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { expect } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Badge } from "../../feedback/badge";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { cardStoryImages } from "../story-images";
 import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from ".";
 import { CardGroup } from "./CardGroup";

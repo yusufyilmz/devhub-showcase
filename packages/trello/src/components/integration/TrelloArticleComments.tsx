@@ -6,7 +6,7 @@ import { logger } from "@internal/utils/client-logger";
 import { Button } from "@mystudio/ui/button";
 import { Typography } from "@mystudio/ui/typography";
 
-import { trelloActions } from "../../stores/trelloStore";
+import { trelloActions } from "../../stores/trello-store";
 import type { TrelloCard } from "../../types";
 import { extractCardMetadata, isConvertedFromArticle } from "../../utils";
 import { Flex, Stack } from "../ui";

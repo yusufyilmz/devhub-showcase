@@ -19,12 +19,12 @@ import { Switch } from "@mystudio/ui/switch";
 import { pageForgeSectionPresets as starters } from "../../../templates/templates";
 import { PageForgePageComposition } from "../../preview/PageComposition";
 import { PreviewViewport } from "../../preview/PreviewViewport";
-import { usePreviewControls } from "../../preview/use-preview-controls";
-import { useDraftGuard } from "../use-draft-guard";
+import { usePreviewControls } from "../../preview/usePreviewControls";
+import { useDraftGuard } from "../useDraftGuard";
 import type { ApproveImageAction, GalleryActions } from "./GalleryImagesEditor";
 import { PageForgeLayoutPicker } from "./LayoutPicker";
 import { PageInspector } from "./PageInspector";
-import { type LoadDraftAction, type SaveDraftAction, usePageDraft } from "./use-page-draft";
+import { type LoadDraftAction, type SaveDraftAction, usePageDraft } from "./usePageDraft";
 
 export type OriginalLinks = GalleryActions & {
   audience?: string;

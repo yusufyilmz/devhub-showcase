@@ -12,7 +12,7 @@ import { TextField } from "@mystudio/ui/text-field";
 import { Textarea } from "@mystudio/ui/textarea";
 import { Typography } from "@mystudio/ui/typography";
 
-import { trelloActions } from "../../stores/trelloStore";
+import { trelloActions } from "../../stores/trello-store";
 import type { TrelloCard as TrelloCardType } from "../../types";
 import { TrelloCardComments } from "../integration";
 import { Heading, Label, MarkdownRenderer, Flex as TrelloFlex } from "../ui";

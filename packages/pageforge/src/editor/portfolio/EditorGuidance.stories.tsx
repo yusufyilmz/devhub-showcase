@@ -4,7 +4,7 @@ import { profile } from "@internal/types";
 import { EditorGuidance } from "@mystudio/ui/portfolio-controls";
 
 import { portfolioCompletion } from "./completion";
-import { usePortfolioHistory } from "./use-portfolio-history";
+import { usePortfolioHistory } from "./usePortfolioHistory";
 
 const meta = {
   component: EditorGuidance,

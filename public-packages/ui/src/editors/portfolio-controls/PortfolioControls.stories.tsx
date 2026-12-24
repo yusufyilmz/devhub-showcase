@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { EducationFields, ExperienceFields, ProjectFields } from "../../cv/fields/CareerFields";
 import { ProfileFields } from "../../cv/fields/ProfileFields";
 import { SkillsFields } from "../../cv/fields/SkillsFields";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { AssistantTools } from "./AssistantTools";
 import { CollectionEditor } from "./CollectionEditor";
 import { CreatePortfolioForm } from "./CreatePortfolioForm";
@@ -53,7 +53,7 @@ const caption = { onChange: fn(), value: "A lending tool" };
 const meta = {
   component: ProfileFields,
   parameters: { layout: "padded" },
-  title: "UI/Portfolio/Controls",
+  title: "UI/Editors/Portfolio Controls",
 } satisfies Meta<typeof ProfileFields>;
 
 export default meta;

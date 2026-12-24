@@ -2,10 +2,10 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { SectionLibrary } from "@internal/runtime/studio";
-import { SectionLibraryProvider } from "@internal/runtime/studio";
 import { type PortfolioProfile, profile, type SavedSectionTemplate } from "@internal/types";
 
+import type { SectionLibrary } from "../host";
+import { SectionLibraryProvider } from "../host";
 import { SectionTemplatesEditor } from "./SectionTemplatesEditor";
 
 const sampleProfile = profile as PortfolioProfile;

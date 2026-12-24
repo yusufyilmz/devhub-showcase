@@ -16,7 +16,20 @@
     "src/**/*.examples.*",
     "src/**/*.figma.*",
     "src/**/story-*.ts",
-    "src/**/testing.ts"
+    "src/**/testing.ts",
+    "src/**/assets/**",
+    "src/**/story-helpers/**",
+    "src/**/__mocks__/**",
+    "src/**/__fixtures__/**",
+    "src/**/__test-utils__/**",
+    "src/**/__storybook__/**",
+    "src/**/*.spec.*",
+    "src/**/*.fixtures.*",
+    "src/**/*.mock.*",
+    "src/**/*.mocks.*",
+    "src/**/story-*.*",
+    "src/**/testing.*",
+    "src/__mocks__/**"
   ],
   "extends": "./tsconfig.json"
 }

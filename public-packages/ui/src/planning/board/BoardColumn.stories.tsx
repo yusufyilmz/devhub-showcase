@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 
-import { GroupedVariantGallery } from "../../story-helpers/VariantGallery";
+import { GroupedVariantGallery } from "../../__mocks__/VariantGallery";
 import { Board } from "./Board";
 import { BoardExample, columns } from "./Board.fixtures";
 import { BoardCard } from "./BoardCard";

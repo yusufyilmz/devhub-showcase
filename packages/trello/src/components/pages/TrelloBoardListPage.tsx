@@ -10,7 +10,7 @@ import { Flex } from "@mystudio/ui/flex";
 import { Typography } from "@mystudio/ui/typography";
 
 import { useTrelloStoreReady } from "../../hooks/useTrelloStoreReady";
-import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
+import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trello-store";
 import type { TrelloBoard as TrelloBoardType } from "../../types";
 import { boardSurfaceStyle } from "../../utils";
 import { TrelloBoard } from "../board/TrelloBoard";

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { CvContentPreview } from "../../cv/CvContentPreview";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { DraftPreviewPane } from "./DraftPreviewPane";
 import { EditorSidebar, MobileEditorSidebar } from "./EditorSidebar";
 import { EditorWorkspace } from "./EditorWorkspace";
@@ -44,7 +44,7 @@ const sidebar = {
 const meta = {
   component: EditorWorkspace,
   parameters: { layout: "padded" },
-  title: "UI/Portfolio/Workspace",
+  title: "UI/Editors/Workspace",
 } satisfies Meta<typeof EditorWorkspace>;
 
 export default meta;

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { PublicationControls } from "./PublicationControls";
 import { PublicationSchedule } from "./PublicationSchedule";
 
@@ -54,7 +54,7 @@ const snapshot = { after: { name: "Alex Morgan" }, before: { name: "Alex" } };
 const meta = {
   component: PublicationControls,
   parameters: { layout: "padded" },
-  title: "UI/Portfolio/Publication",
+  title: "UI/Editors/Publication",
 } satisfies Meta<typeof PublicationControls>;
 
 export default meta;

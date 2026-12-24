@@ -52,7 +52,8 @@
     "pdfmake": "catalog:",
     "pino": "catalog:",
     "react": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "zustand": "catalog:"
   },
   "devDependencies": {
     "@mystudio/devtools": "workspace:*",

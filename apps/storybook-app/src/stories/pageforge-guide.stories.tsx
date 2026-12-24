@@ -3,7 +3,7 @@ import { expect } from "storybook/test";
 
 import { FileText, Globe, Layers } from "@mystudio/ui/icons";
 
-import { GuidePage, guideParameters, StoryLink } from "../guide/guide";
+import { GuidePage, guideParameters, StoryLink } from "../guide";
 import { storyHref } from "../links";
 
 const meta = {

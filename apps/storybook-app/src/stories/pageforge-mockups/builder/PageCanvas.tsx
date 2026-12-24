@@ -17,7 +17,7 @@ import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { previewTheme, readAppearance, spaceFor } from "./appearance";
 import { CanvasActions } from "./CanvasActions";
-import { blockFields, headingFields } from "./copyFields";
+import { blockFields, headingFields } from "./copy-fields";
 import { Divider } from "./Divider";
 import { visibleCells } from "./fixtures";
 import { PhotoContext } from "./ImageEditor";
@@ -31,7 +31,7 @@ import {
   type Slot,
   slotName,
   updateGroup,
-} from "./pageModel";
+} from "./page-model";
 import { SectionGrid } from "./SectionGrid";
 import { SectionPreview } from "./SectionPreview";
 import type { Study } from "./usePageStudy";

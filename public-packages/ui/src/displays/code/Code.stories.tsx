@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, spyOn } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Code } from "./Code";
 import type { CodeBlockProps } from "./CodeBlock";
 import { CodeBlock } from "./CodeBlock";

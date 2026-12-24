@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
 
-import { figmaDesign } from "../../story-helpers/figmaDesign";
-import { GroupedVariantGallery, VariantGallery } from "../../story-helpers/VariantGallery";
+import { figmaDesign } from "../../__mocks__/figma-design";
+import { GroupedVariantGallery, VariantGallery } from "../../__mocks__/VariantGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { Button } from "./Button";
 import type { ButtonAppearance, ButtonEffect, ButtonMotion } from "./index";

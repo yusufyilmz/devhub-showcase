@@ -2,23 +2,19 @@
 
 import type { ComponentProps } from "react";
 
-import type {
-  AssistantActions,
-  CvLibrary,
-  PortfolioActions,
-  SectionLibrary,
-} from "@internal/runtime/studio";
+import type { AssistantActions } from "@internal/assistant/studio/ui";
+import { AssistantActionsProvider } from "@internal/assistant/studio/ui";
+import type { SectionLibrary } from "@internal/pageforge/portfolio/host";
 import {
-  AssistantActionsProvider,
-  CvLibraryProvider,
   HeroImageUploadProvider,
-  PortfolioActionsProvider,
   SectionLibraryProvider,
-  uploadHeroImage,
-} from "@internal/runtime/studio";
+} from "@internal/pageforge/portfolio/host";
+import type { CvLibrary, PortfolioActions } from "@internal/runtime/studio";
+import { CvLibraryProvider, PortfolioActionsProvider } from "@internal/runtime/studio";
 
 import { PreviewContent } from "./PreviewContent";
 import { ProfileEditor } from "./ProfileEditor";
+import { uploadHeroImage } from "./upload-hero-image";
 
 export function StudioProfileEditor({
   assistantActions,

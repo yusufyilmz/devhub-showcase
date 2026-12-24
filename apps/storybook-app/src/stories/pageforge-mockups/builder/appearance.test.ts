@@ -4,7 +4,7 @@ import { pageForgeSectionDraftSchema } from "@internal/types/page";
 
 import { previewTheme, readAppearance, setSectionAppearance, spaceFor } from "./appearance";
 import { initialSheet, place, removeCell, slots } from "./fixtures";
-import { makeItem } from "./pageModel";
+import { makeItem } from "./page-model";
 
 describe("Builder appearance", () => {
   it("persists supported effects and keeps editor-only appearance choices separate", () => {

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { VariantGallery } from "../../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../../__mocks__/VariantGallery";
 import { SectionCard } from "./SectionCard";
 
 const meta = {
   component: SectionCard,
-  title: "UI/Sections/Section Card",
+  title: "UI/Sections/Core/Section Card",
 } satisfies Meta<typeof SectionCard>;
 
 export default meta;

@@ -54,7 +54,7 @@ import {
   type Slot,
   slotName,
   updateGroup,
-} from "./pageModel";
+} from "./page-model";
 import { parts } from "./parts";
 import { BrowseCatalog, pageExamples } from "./SectionCatalog";
 import type { Study } from "./usePageStudy";

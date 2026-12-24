@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { TextField, type TextFieldProps } from "./index";
 
 const meta = {

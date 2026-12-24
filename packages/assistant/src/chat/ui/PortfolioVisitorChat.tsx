@@ -2,12 +2,11 @@
 
 import type { ReactNode } from "react";
 
-import type { ChatIdentity } from "@internal/runtime/chat";
-import { chatStorage } from "@internal/runtime/storage";
-
 import { streamPortfolioAnswer } from "../portfolio-stream";
+import type { ChatIdentity } from "../state";
+import { chatStorage } from "../state";
 import { ChatScreen } from "./ChatScreen";
-import { useVisitorChat } from "./use-visitor-chat";
+import { useVisitorChat } from "./useVisitorChat";
 
 export function PortfolioVisitorChat({
   identity,

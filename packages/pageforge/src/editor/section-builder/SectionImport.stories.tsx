@@ -30,7 +30,7 @@ const meta = {
       </div>
     </div>
   ),
-  title: "PageForge/Shared/Section Import",
+  title: "PageForge/Section Builder/Section Import",
 } satisfies Meta<typeof SectionImport>;
 export default meta;
 type Story = StoryObj<typeof meta>;

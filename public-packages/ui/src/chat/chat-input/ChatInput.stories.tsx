@@ -4,9 +4,9 @@ import { flushSync } from "react-dom";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { figmaDesign } from "../../__mocks__/figma-design";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
-import { figmaDesign } from "../../story-helpers/figmaDesign";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { ChatContextBadge } from "../chat-context-badge";
 import { ChatInput, type ChatInputProps } from "./ChatInput";
 

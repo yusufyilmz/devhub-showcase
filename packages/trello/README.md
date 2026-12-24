@@ -31,13 +31,13 @@ Keep credentials on the server. For preview checks, use a disposable Trello boar
 
 ## Existing client integrations
 
-- [useTrelloBoards](src/hooks/useTrelloBoards.ts) uses `TrelloApiService` and the Zustand board store. It uses `@internal/runtime/notifications` for toasts. Error toasts are on by default and success toasts are opt-in. [useTrelloBoardView](src/hooks/useTrelloBoardView.ts) returns loading and error state for list and card operations.
+- [useTrelloBoards](src/hooks/useTrelloBoards.ts) uses `TrelloApiService` and the Zustand board store. It uses `@mystudio/ui/toast` for toasts. Error toasts are on by default and success toasts are opt-in. [useTrelloBoardView](src/hooks/useTrelloBoardView.ts) returns loading and error state for list and card operations.
 - The `TrelloBoardPageSSR` export seeds the client store from an initial board, lists, cards and members. The app supplies that initial data. Studio uses `TrelloBoardWorkspace` for its board route.
-- Older article-linked cards may store metadata in Trello custom fields or a block in the card description. The [metadata reader](src/components/integration/TrelloArticleComments.tsx) tries custom fields first, then uses the [description parser](src/utils/articleMetadata.ts). Studio comments are read from and written to the Trello card.
+- Older article-linked cards may store metadata in Trello custom fields or a block in the card description. The [metadata reader](src/components/integration/TrelloArticleComments.tsx) tries custom fields first, then uses the [description parser](src/utils/article-metadata.ts). Studio comments are read from and written to the Trello card.
 
 ## API troubleshooting
 
-The [direct API client](src/services/TrelloClient.ts) makes up to two retries with a random delay after an HTTP 429. Use the request ID and HTTP status from its logs when investigating failures. Keep credentials, member emails and raw response bodies out of logs.
+The [direct API client](src/services/trello-client.ts) makes up to two retries with a random delay after an HTTP 429. Use the request ID and HTTP status from its logs when investigating failures. Keep credentials, member emails and raw response bodies out of logs.
 
 ## Checks
 

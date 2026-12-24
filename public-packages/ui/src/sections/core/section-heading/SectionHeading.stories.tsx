@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
-import { GroupedVariantGallery } from "../../../story-helpers/VariantGallery";
+import { GroupedVariantGallery } from "../../../__mocks__/VariantGallery";
 import { ThemeScope } from "../../../theme/theme-scope";
 import { SectionHeading } from "./SectionHeading";
 import { TypographyAppearances, TypographyEntrances } from "./TypographyReview.fixtures";
@@ -17,7 +17,7 @@ const meta = {
   component: SectionHeading,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Section Heading",
+  title: "UI/Sections/Core/Section Heading",
 } satisfies Meta<typeof SectionHeading>;
 export default meta;
 type Story = StoryObj<typeof meta>;

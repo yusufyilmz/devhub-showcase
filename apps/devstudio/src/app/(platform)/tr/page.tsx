@@ -1,4 +1,4 @@
-import { renderHome } from "@/features/platform/home/HomeRoute";
+import { renderHome } from "@/features/platform/home/home-route";
 
 export default async function Page({
   searchParams,

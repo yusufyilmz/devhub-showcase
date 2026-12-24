@@ -46,6 +46,10 @@ test("the original owner can moderate testimonials on desktop and at a narrow wi
 
   await approve.click();
   await expect(queue.getByText("1 pending")).toBeVisible();
+  const toast = page.locator('[data-slot="notification-viewport"]');
+  await expect(toast.getByText("Testimonial approved.")).toBeVisible();
+  await toast.getByRole("button", { name: "Dismiss" }).click();
+  await expect(toast.getByText("Testimonial approved.")).toBeHidden();
   await queue.getByRole("button", { name: "Reject testimonial from Sam Example" }).click();
   await expect(queue.getByText("You’re all caught up")).toBeVisible();
   await page.reload();

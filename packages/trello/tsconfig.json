@@ -2,7 +2,6 @@
   "compilerOptions": {
     "paths": {
       "@internal/config": ["../config/src/index.ts"],
-      "@internal/runtime": ["../runtime/src/index.ts"],
       "@internal/utils": ["../utils/src/index.ts"]
     },
     "types": ["node"]

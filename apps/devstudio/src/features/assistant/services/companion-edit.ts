@@ -2,12 +2,12 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 
 import { z } from "zod";
 
+import type { AssistantActions } from "@internal/assistant/studio/ui";
 import {
   readAccountPreferenceRows,
   writeAccountPreferences,
 } from "@internal/lib/services/account-preferences";
 import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
-import type { AssistantActions } from "@internal/runtime/studio";
 import { pageForgeAuthoringSlugSchema, pageForgeSectionSchema } from "@internal/types";
 import type { Json } from "@internal/types/supabase";
 

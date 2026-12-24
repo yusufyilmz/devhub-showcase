@@ -1,6 +1,5 @@
 export type Storage = {
   agentCompanion: string;
-  userConfig: string;
   chat: string;
   draftRecovery: string;
   theme: string;
@@ -16,6 +15,5 @@ export const storage: Storage = {
   draftRecovery: `${name}:draft-recovery`,
   name,
   theme: `${name}:theme`,
-  userConfig: `${name}:user-config`,
   version: 2,
 } as const;

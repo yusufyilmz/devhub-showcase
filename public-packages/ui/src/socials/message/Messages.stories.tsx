@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, waitFor } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { type MessageItem, Messages } from "./Messages";
 
 const items: MessageItem[] = [

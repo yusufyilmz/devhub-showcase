@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { SectionHeading } from "../../sections/core/section-heading";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Typography } from "../../typography/typography";
 import { calendarEvents } from "../story-events";
 import { parseDate, toIso } from "./dates";

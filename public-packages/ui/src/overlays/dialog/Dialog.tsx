@@ -15,7 +15,7 @@ import {
   modalPanelClass,
   modalTitleClass,
 } from "../modal-styles";
-import { usePortalScope } from "../portal-scope";
+import { usePortalScope } from "../usePortalScope";
 
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;

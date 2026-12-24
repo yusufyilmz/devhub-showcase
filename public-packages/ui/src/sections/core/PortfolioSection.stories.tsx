@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { PortfolioSection } from "./PortfolioSection";
 
 const meta = {
@@ -13,7 +13,7 @@ const meta = {
   component: PortfolioSection,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Portfolio Section",
+  title: "UI/Sections/Core/Portfolio Section",
 } satisfies Meta<typeof PortfolioSection>;
 
 export default meta;

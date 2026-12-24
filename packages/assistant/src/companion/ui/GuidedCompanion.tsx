@@ -12,9 +12,9 @@ import { Dialog, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
 import { FeatureGuide } from "@mystudio/ui/feature-guide";
 
 import type { AgentCompanionProps, AgentFeature, AgentGuide } from "../types";
-import { useActivity } from "../use-activity";
-import { useFeatureProgress } from "../use-feature-progress";
-import { useFeatureTips } from "../use-feature-tips";
+import { useActivity } from "../useActivity";
+import { useFeatureProgress } from "../useFeatureProgress";
+import { useFeatureTips } from "../useFeatureTips";
 
 const noFeatures: readonly AgentFeature[] = [];
 

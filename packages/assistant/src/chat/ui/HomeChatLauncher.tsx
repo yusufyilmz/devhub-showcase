@@ -5,10 +5,10 @@ import { useState } from "react";
 import { Sparkles } from "lucide-react";
 
 import type { Locale } from "@internal/config/i18n";
-import { chatStorage } from "@internal/runtime/storage";
 import { ChatWindow } from "@mystudio/ui/chat-window";
 import { Section } from "@mystudio/ui/section";
 
+import { chatStorage } from "../state";
 import { chatWindowCopy } from "./copy";
 
 /**

@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { ThemeProvider, useThemeStore } from "@internal/runtime/user";
+import { ThemeProvider, useThemeStore } from "@internal/runtime/theme/provider";
 
 import { Navigation } from "./Navigation";
 

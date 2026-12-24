@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { expect, screen, waitFor } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
 import { Brand } from "../../navigation/brand";
 import { LanguageSelector } from "../../navigation/language-selector";
@@ -31,7 +32,6 @@ import {
 } from "../../navigation/navigation-menu";
 import { UserMenuTrigger } from "../../navigation/profile-menu";
 import { SearchBar } from "../../navigation/search-bar";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Header } from "./Header";
 
 const publicLinks: MenuItemsItem[] = [

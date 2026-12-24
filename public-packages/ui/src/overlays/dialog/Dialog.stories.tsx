@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
 
+import { figmaDesign } from "../../__mocks__/figma-design";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
-import { figmaDesign } from "../../story-helpers/figmaDesign";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import {
   Dialog,
   DialogClose,

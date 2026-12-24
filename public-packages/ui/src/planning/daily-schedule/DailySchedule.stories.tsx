@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Coffee, Droplet, Dumbbell, Utensils } from "lucide-react";
 import { fn } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { DailySchedule } from "./DailySchedule";
 import { SchedulingActivityRow } from "./SchedulingActivityRow";
 

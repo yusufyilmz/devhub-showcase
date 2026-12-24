@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Archive, Copy, Trash2 } from "lucide-react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import {
   DropdownMenu,
   DropdownMenuContent,

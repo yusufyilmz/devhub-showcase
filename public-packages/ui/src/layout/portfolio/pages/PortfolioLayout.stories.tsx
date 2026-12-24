@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../../__mocks__/StoryGallery";
 import { getPortfolioCopy } from "../../../portfolio/languages";
-import { StoryGallery } from "../../../story-helpers/StoryGallery";
 import { FooterPlatform } from "../../footer";
 import {
   PortfolioEducationList,
@@ -57,7 +57,7 @@ const meta = {
   component: PortfolioLayout,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI/Portfolio/Portfolio Layout",
+  title: "UI/Layout/Portfolio/Pages/Portfolio Layout",
 } satisfies Meta<typeof PortfolioLayout>;
 export default meta;
 type Story = StoryObj<typeof meta>;

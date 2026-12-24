@@ -4,8 +4,8 @@ import { useForm } from "react-hook-form";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Input } from "../input";
 import {
   Form,

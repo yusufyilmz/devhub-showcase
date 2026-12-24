@@ -34,6 +34,7 @@ import {
 import { studioEditorGuide } from "@internal/assistant/companion";
 import { StudioCompanion } from "@internal/assistant/companion/ui";
 import { urls } from "@internal/config/urls";
+import { draftStorage } from "@internal/pageforge/drafts";
 import {
   DraftPreviewPane,
   portfolioCompletion,
@@ -42,14 +43,11 @@ import {
   usePortfolioHistory,
 } from "@internal/pageforge/portfolio/editor";
 import { ResponsivePortfolioPreview } from "@internal/pageforge/portfolio/preview";
-import { useIsMobile } from "@internal/runtime/browser";
-import { draftStorage } from "@internal/runtime/storage";
 import {
   type ProfileActionResult,
   type ProfileSaveInput,
   usePortfolioActions,
 } from "@internal/runtime/studio";
-import { type StoredUser, useUserConfigStore, useUserStorageSync } from "@internal/runtime/user";
 import type { ProfileSnapshot } from "@internal/types";
 import {
   createEmptyProfile,
@@ -60,15 +58,19 @@ import {
   type PortfolioType,
   portfolioTypes,
 } from "@internal/types";
+import type { StoredUser } from "@mystudio/services/user";
 import { Button } from "@mystudio/ui/button";
 import { Card } from "@mystudio/ui/card";
 import { ProfileFields } from "@mystudio/ui/cv-fields";
 import { DraftRecovery } from "@mystudio/ui/draft-recovery";
 import { EditorWorkspace } from "@mystudio/ui/editor-workspace";
 import { Input } from "@mystudio/ui/input";
+import { useIsMobile } from "@mystudio/ui/is-mobile";
 import { Label as LibraryLabel } from "@mystudio/ui/label";
 import { EditorGuidance } from "@mystudio/ui/portfolio-controls";
 import { StudioPageHeading } from "@mystudio/ui/studio";
+
+import { useUserStorageSync, useUserStore } from "@/features/account/user-store";
 
 import type { SetupPosition } from "./PortfolioSetup";
 
@@ -342,7 +344,7 @@ export function ProfileEditor({
   user?: StoredUser | null;
 }) {
   useUserStorageSync(user);
-  const userId = useUserConfigStore((state) => state.user?.id);
+  const userId = useUserStore((state) => state.user?.id);
   const [profession, setProfession] = useState<PortfolioType>(defaultProfession(initial.profile));
   const [scratchBackup, setScratchBackup] = useState<ScratchBackup | null>(null);
   const mobile = useIsMobile();

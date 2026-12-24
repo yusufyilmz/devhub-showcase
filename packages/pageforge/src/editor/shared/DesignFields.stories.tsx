@@ -16,7 +16,7 @@ const meta = {
     write: fn(),
   },
   component: StylePicker,
-  title: "PageForge/Shared/Design fields",
+  title: "PageForge/Shared/Design Fields",
 } satisfies Meta<typeof StylePicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;

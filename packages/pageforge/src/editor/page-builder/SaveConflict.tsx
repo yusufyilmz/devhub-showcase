@@ -6,7 +6,7 @@ import { Button } from "@mystudio/ui/button";
 import { Dialog, DialogContent } from "@mystudio/ui/dialog";
 
 import { sectionName } from "../../pages/editor";
-import type { usePageRecovery } from "./use-page-recovery";
+import type { usePageRecovery } from "./usePageRecovery";
 
 export type SavedDesign = { page: PageForgePageDraft; revision: number };
 

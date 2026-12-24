@@ -55,6 +55,15 @@ Import from `@mystudio/services/cache` on the server. The host supplies the sett
 
 Use `@mystudio/services/rate-limiter` for a single fixed window. `RateLimiter` accepts a `RateLimitStore`, an attempt limit and a window in seconds. See the [usage example](README.md). Studio's multi-counter policies remain in `@internal/lib/services/rate-limits`.
 
+## Browser storage and user state
+
+| Entry | Responsibility |
+| --- | --- |
+| `@mystudio/services/storage` | `localStorageBase`, `sessionStorageBase`, `versionedStorage` and `createAccountPreferenceSession` |
+| `@mystudio/services/user` | `createUserStore`: an app's display cache of the signed-in user and its sync hook |
+
+See the [usage example](README.md#browser-storage-and-user-state).
+
 ## Notifications
 
 | Entry | Responsibility |

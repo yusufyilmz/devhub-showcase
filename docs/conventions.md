@@ -15,14 +15,26 @@ Use these rules across all apps and packages. Framework-required filenames and g
 | Component fixtures | Same component basename | `ComponentName.fixtures.ts`, `ComponentName.fixtures.tsx` |
 | Component styles | Same component basename | `ComponentName.module.css` |
 | Server operations, utilities and services | kebab-case | `get-random.ts`, `fetch-items.ts`, `save-design.ts` |
-| Hooks | kebab-case with `use-` prefix | `use-auth.ts`, `use-query-params.ts` |
-| Non-component companion files | Same kebab-case basename, role suffix | `fetch-items.test.ts`, `fetch-items.fixtures.ts` |
+| Modules with a role | kebab-case, hyphen before the role | `chat-store.ts`, `theme-context.ts`, `draft-storage.ts` |
+| Domain types and schemas | Plain name in the domain folder | `types.ts`, `schema.ts` |
+| Files that export only hooks | camelCase with `use` prefix | `useAuth.ts`, `useQueryParams.ts`, `useAuth.test.ts` |
+| Non-component companion files | Same source basename, role suffix | `fetch-items.test.ts`, `fetch-items.fixtures.ts` |
 | Folders | kebab-case | `navigation-review/`, `site-builder/` |
 | Entry points and framework files | Required conventional names | `index.ts`, `page.tsx`, `layout.tsx`, `route.ts`, `actions.ts` |
 
 Use PascalCase for component identifiers and camelCase for functions, hooks and ordinary variables. A `.tsx` extension alone does not make a file a component: use `.ts` when JSX is not needed. A test for a plain TypeScript module may use `.test.tsx` if it renders JSX; retain the source basename.
 
 Keep component families together, including their parts. Do not add a role suffix to the primary component filename. Prefer descriptive operation names over generic files such as `helpers.ts` when the operation has a clear purpose.
+
+### Roles and companions
+
+A hyphen names what a module is. A dot marks a file that belongs to another file with the same basename.
+
+- Write `chat-store.ts`, not `chat.store.ts`. Its test is `chat-store.test.ts`.
+- Use `types.ts` or `schema.ts` when the folder already names the domain. Use `<Name>.types.ts` only beside the `<Name>` source it describes.
+- Name a service after its operation, such as `save-page.ts`. A `-service` suffix is optional.
+- Keep a context in `<name>-context.ts` and its provider component in `<Name>Provider.tsx`.
+- A store or context may also export its own hooks. Split them into `use*.ts` files when they grow or are reused elsewhere, not one file per hook by default.
 
 ### Fixtures, mocks and test support
 
@@ -56,6 +68,8 @@ src/
 
 Create support folders and companion files only when needed. Do not create empty scaffolding or duplicate fixtures merely to satisfy the layout. When renaming files, update their module references and relevant configuration; do not globally replace unrelated identifiers, labels or URLs.
 
+Use `.tsx` for hooks only when they contain JSX. Use `pnpm exec devtools check-conventions` to report all naming and source-organization findings. Add `--errors` (alias `--error`) for errors only, `--warnings` (alias `--warning`) for warnings only, or `--info` for informational suggestions only. Omit filters to show all three severities. Add `--fix --dry-run` to preview supported fixes for the selected severity, then `--fix` to apply them. Scope with `--path public-packages/ui` or `--changed`. Review the diff and rerun checks after fixes; unsupported findings remain manual. Only selected errors fail by default; `--strict` also fails on selected warnings. Informational suggestions never fail or trigger automatic fixes. Use `--json` for machine-readable diagnostics. The checker is read-only unless fixes are explicitly requested; warnings currently have no automatic fixes. Prefer explicit folder index.ts public exports for cross-folder imports; allow direct imports within the same folder, test support and barrel implementation. Respect package and server/client boundaries. Use `pnpm exec devtools check-conventions --rule barrel-imports` to review relative deep imports; barrel findings are advisory and require manual review.
+
 ## Where code goes
 
 For Studio, choose the first matching owner:
@@ -65,6 +79,8 @@ For Studio, choose the first matching owner:
 3. PageForge builder, renderer or document operation → [PageForge](#pageforge).
 4. Chat screens, guide workflows and proposal review → [Assistant](../packages/assistant/README.md#integration-boundaries).
 5. Generic presentation → `@mystudio/ui`. Reusable server operations → `@internal/lib`. Shared contracts → `@internal/types`.
+
+Hooks, contexts, stores and storage adapters follow their feature. Generic state that other projects need goes to a public package. Use `packages/runtime` only for MyStudio browser state with no single owner. See [state owners](../packages/runtime/catalog.guide.md#what-lives-elsewhere).
 
 See [workspace ownership](architecture.md#workspace-ownership) for the full map.
 
@@ -93,10 +109,10 @@ apps/<app>/src/
 features/auth/
 ├── components/     # SignIn.tsx, SignUp.tsx
 ├── constants/      # Feature-specific constants
-├── hooks/          # use-auth.ts
+├── hooks/          # useAuth.ts
 ├── services/       # auth.ts: API calls for sign-in, sign-out, sign-up
-├── store/          # State management, if required
-├── types/          # auth.types.ts
+├── store/          # auth-store.ts, if required
+├── types.ts        # Feature types
 ├── utils/          # Token handling and other helpers
 └── index.ts
 ```

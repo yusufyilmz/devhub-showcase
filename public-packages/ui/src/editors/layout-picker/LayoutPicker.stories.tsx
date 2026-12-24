@@ -3,8 +3,8 @@ import { type ReactNode, useRef, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
-import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { LayoutPicker, type LayoutPickerProps } from "./LayoutPicker";
 
 /** A tiny browser window with the layout drawn inside, like the Figma thumbnails. */

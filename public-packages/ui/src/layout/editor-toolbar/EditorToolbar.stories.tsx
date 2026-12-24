@@ -3,8 +3,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
-import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { type EditorSaveStatus, EditorToolbar, editorSaveStatuses } from "./EditorToolbar";
 

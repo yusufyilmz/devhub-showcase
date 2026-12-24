@@ -2,10 +2,10 @@ import { useCallback, useEffect } from "react";
 
 import { shallow } from "zustand/shallow";
 
-import { useNotification } from "@internal/runtime/notifications";
+import { useNotification } from "@mystudio/ui/toast";
 
-import type { BoardService } from "../services/BoardService";
-import { trelloActions, trelloSelectors, useTrelloStore } from "../stores/trelloStore";
+import type { BoardService } from "../services/board-service";
+import { trelloActions, trelloSelectors, useTrelloStore } from "../stores/trello-store";
 import type {
   CreateBoardOptions,
   TrelloBoard,

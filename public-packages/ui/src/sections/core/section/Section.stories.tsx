@@ -32,7 +32,7 @@ const meta = {
   component: Section,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI/Sections/Section",
+  title: "UI/Sections/Core/Section",
 } satisfies Meta<typeof Section>;
 
 export default meta;

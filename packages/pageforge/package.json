@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
+    "./drafts": "./src/drafts/index.ts",
     "./page-builder": "./src/editor/page-builder/index.ts",
     "./pages": "./src/pages/index.ts",
     "./pages/assistant": "./src/pages/assistant-contract.ts",
@@ -14,6 +15,7 @@
     "./portfolio/cv-versions": "./src/editor/portfolio/cv-versions/CvVersionsEditor.tsx",
     "./portfolio/editor": "./src/editor/portfolio/editor.ts",
     "./portfolio/field-visibility": "./src/editor/portfolio/FieldVisibilityEditor.tsx",
+    "./portfolio/host": "./src/editor/portfolio/host/index.ts",
     "./portfolio/jobs": "./src/editor/portfolio/jobs/JobsDashboard.tsx",
     "./portfolio/language-settings": "./src/editor/portfolio/LanguageSettingsEditor.tsx",
     "./portfolio/preview": "./src/editor/portfolio/preview/index.ts",
@@ -45,6 +47,7 @@
     "@internal/config": "workspace:*",
     "@internal/runtime": "workspace:*",
     "@internal/types": "workspace:*",
+    "@mystudio/services": "workspace:*",
     "@mystudio/ui": "workspace:*",
     "lucide-react": "catalog:",
     "next": "catalog:",

@@ -4,8 +4,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Lightbox, type LightboxItem } from "./Lightbox";
 
 const fixtures = [

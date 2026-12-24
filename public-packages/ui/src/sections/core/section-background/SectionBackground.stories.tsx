@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { StoryGallery } from "../../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../../__mocks__/StoryGallery";
 import { SectionBackground } from "./SectionBackground";
 
 const meta = {
@@ -12,7 +12,7 @@ const meta = {
   component: SectionBackground,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
-  title: "UI/Sections/Section Background",
+  title: "UI/Sections/Core/Section Background",
 } satisfies Meta<typeof SectionBackground>;
 
 export default meta;

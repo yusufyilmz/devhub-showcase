@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { StoryGallery } from "../../../__mocks__/StoryGallery";
 import { Paper } from "../../../layout/paper";
-import { StoryGallery } from "../../../story-helpers/StoryGallery";
 import { SectionContent } from "./SectionContent";
 
 const meta = {
@@ -22,7 +22,7 @@ const meta = {
   component: SectionContent,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Section Content",
+  title: "UI/Sections/Core/Section Content",
 } satisfies Meta<typeof SectionContent>;
 
 export default meta;

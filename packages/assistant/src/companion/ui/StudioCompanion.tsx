@@ -3,8 +3,9 @@ import { useMemo, useSyncExternalStore } from "react";
 
 import { getMessages, type Locale } from "@internal/config/i18n";
 import { useLocale } from "@internal/config/i18n/react";
-import { accountPreferenceSession, companionStorage } from "@internal/runtime/storage";
+import { accountPreferenceSession } from "@internal/runtime/storage";
 
+import { companionStorage } from "../companion-storage";
 import { studioHomeGuide, studioPublicGuide } from "../guides";
 import type { AgentGuide, AgentNotice, CompanionFeed } from "../types";
 import { GuidedCompanion } from "./GuidedCompanion";

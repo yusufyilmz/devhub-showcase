@@ -15,9 +15,9 @@ Use this guide for package ownership, request boundaries and data flow. For a ne
 | `packages/config` | Non-text defaults and portfolio templates in config. Read validated settings through `@internal/config/env`. Keep credentials server-side. |
 | `packages/types`, `packages/utils` | Shared validation and contracts in types. Domain-independent helpers in utils. |
 | `packages/lib` | Domain operations, private persistence and Studio rate-limit policies |
-| [`public-packages/services`](../public-packages/services/README.md) | Authentication, billing, Redis cache, fixed-window rate limiting and notifications in one package with separate entry points |
+| [`public-packages/services`](../public-packages/services/README.md) | Authentication, billing, Redis cache, fixed-window rate limiting, notifications, browser storage and the signed-in user cache in one package with separate entry points |
 | `packages/assistant` | Chat screens, companion guides, model orchestration, proposals and PDF rendering. Domain services authorize persisted changes. |
-| `packages/runtime` | Browser hooks and stores. Exclude private payloads from telemetry. |
+| `packages/runtime` | MyStudio browser state with no single owner: theme, storage key names, account preferences and shared Studio contexts. Exclude private payloads from telemetry. |
 | `packages/trello` | Board integration |
 | [`public-packages/devtools`](../public-packages/devtools/README.md) | Reusable commands, generators, deployment tools and [TypeScript, Biome, tsdown and check presets](../public-packages/devtools/README.md#shared-presets). The [Studio tools](../public-packages/devtools/README.md#studio-tools) stay out of the npm build. [Design snapshots](../public-packages/devtools/mystudio/configs/ui-effects) live with Studio’s check settings. |
 | [`public-packages/ui`](../public-packages/ui/README.md) | Reusable controls, layouts, theme tokens and foundation CSS. Import through the [`@mystudio/ui` subpaths](../public-packages/ui/package.json). |

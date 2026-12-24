@@ -3,21 +3,11 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    ".": "./src/index.ts",
-    "./api": "./src/api/index.ts",
-    "./http": "./src/http/index.ts",
-    "./debounced": "./src/debounced/index.ts",
-    "./clipboard": "./src/clipboard/index.ts",
-    "./browser": "./src/browser/index.ts",
-    "./notifications": "./src/notifications/index.ts",
-    "./user": "./src/user/index.ts",
     "./storage": "./src/storage/index.ts",
-    "./chat": "./src/chat/index.ts",
     "./studio": "./src/studio/index.ts",
-    "./browser-storage": "./src/storage/browserStorage.ts",
-    "./account-preference-session": "./src/storage/accountPreferenceSession.ts"
+    "./theme": "./src/theme/index.ts",
+    "./theme/provider": "./src/theme/provider.ts"
   },
-  "main": "./src/index.ts",
   "scripts": {
     "build": "tsdown",
     "depcheck": "devtools check-depcheck --workspace \"$PWD\"",
@@ -31,9 +21,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@internal/config": "workspace:*",
     "@internal/types": "workspace:*",
-    "@internal/utils": "workspace:*",
     "@mystudio/services": "workspace:*",
     "@mystudio/ui": "workspace:*",
     "react": "catalog:",

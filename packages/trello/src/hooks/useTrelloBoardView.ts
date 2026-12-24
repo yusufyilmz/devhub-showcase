@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-import type { BoardService } from "../services/BoardService";
+import type { BoardService } from "../services/board-service";
 import type { TrelloBoard, TrelloCard, TrelloList } from "../types";
 
 interface UseTrelloBoardViewOptions {

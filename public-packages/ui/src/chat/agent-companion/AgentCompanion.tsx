@@ -10,7 +10,7 @@ import { Button } from "../../actions/button";
 import { cn } from "../../styles/cn";
 import { AgentAvatar, type AgentAvatarActivity, type AgentAvatarAgent } from "../agent-avatar";
 import { compactLauncherSize, launcherZoomStep } from "./sizing";
-import { useCompanionDock } from "./use-companion-dock";
+import { useCompanionDock } from "./useCompanionDock";
 
 const controlLabels = {
   moveLeft: "Move companion to the left",

@@ -14,7 +14,7 @@ import { TextField } from "@mystudio/ui/text-field";
 import type { PageLayoutAssistant, PageLayoutProposal } from "../../pages/assistant-contract";
 import { PageDocument } from "../preview/PageDocument";
 import { PreviewViewport } from "../preview/PreviewViewport";
-import { usePreviewControls } from "../preview/use-preview-controls";
+import { usePreviewControls } from "../preview/usePreviewControls";
 import type { PageBuilderProps } from "./PageBuilder";
 
 type Props = Pick<

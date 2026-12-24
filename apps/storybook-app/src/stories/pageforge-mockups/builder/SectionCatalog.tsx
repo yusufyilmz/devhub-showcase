@@ -15,7 +15,7 @@ import { previewTheme } from "./appearance";
 import { ComponentLayout } from "./ComponentCustomizer";
 import type { Insert } from "./inserts";
 import { PageContent } from "./PageCanvas";
-import { type Item, library, makeItem } from "./pageModel";
+import { type Item, library, makeItem } from "./page-model";
 import { SectionPreview } from "./SectionPreview";
 
 type Entry = Insert | Item;

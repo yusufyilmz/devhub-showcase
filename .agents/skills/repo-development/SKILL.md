@@ -16,7 +16,7 @@ For stored fields, start with [compatibility](references/persisted-fields.md). O
 | Routes, actions, screens, profile saves or editor recovery | [Studio](workflows/studio.md) |
 | Sign-in, sessions, origins or Google People API consent | [Auth](workflows/auth.md) |
 | Services, persistence, owner checks or Redis quotas | [Lib](workflows/lib.md) |
-| Browser hooks, chat state, debounced requests and drafts | [Runtime](workflows/runtime.md) |
+| Browser hooks, chat state, storage and drafts | [Runtime](workflows/runtime.md) |
 | Visitor chat, prompts, model output, proposals, CV import or extraction | [Assistant](workflows/assistant.md) |
 | CV layout, visibility or downloads | [PDF](workflows/cv-pdf.md) |
 | Interface labels or locale | [i18n](workflows/i18n.md) |

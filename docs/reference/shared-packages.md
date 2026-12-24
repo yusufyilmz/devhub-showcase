@@ -53,7 +53,7 @@ Register each app's callback in Supabase and its origin in Google. Sharing auth 
 
 ## Billing in Studio
 
-The [Studio billing page](../../apps/devstudio/src/features/billing/components/billing-settings.tsx) passes labels, prices, usage and actions to [`@mystudio/ui/billing`](../../public-packages/ui/src/displays/billing). Use `@mystudio/services/billing` for plan periods, usage tracking, pricing validation and safe redirects. Studio owns the plan names, feature limits, portfolio assignment and [Stripe storage adapter](../../apps/devstudio/src/features/billing/services/stripe-store.ts). The [server binding](../../apps/devstudio/src/features/billing/services/server.ts) supplies a session client for account actions and separate service settings for usage reservations. [Stripe settings](../../apps/devstudio/src/features/billing/services/settings.ts) keep return paths and customer idempotency keys stable. The [webhook route](../../apps/devstudio/src/app/api/billing/webhook/route.ts) verifies the signed raw body and rejects live events before synchronization.
+The [Studio billing page](../../apps/devstudio/src/features/billing/components/BillingSettings.tsx) passes labels, prices, usage and actions to [`@mystudio/ui/billing`](../../public-packages/ui/src/displays/billing). Use `@mystudio/services/billing` for plan periods, usage tracking, pricing validation and safe redirects. Studio owns the plan names, feature limits, portfolio assignment and [Stripe storage adapter](../../apps/devstudio/src/features/billing/services/stripe-store.ts). The [server binding](../../apps/devstudio/src/features/billing/services/server.ts) supplies a session client for account actions and separate service settings for usage reservations. [Stripe settings](../../apps/devstudio/src/features/billing/services/settings.ts) keep return paths and customer idempotency keys stable. The [webhook route](../../apps/devstudio/src/app/api/billing/webhook/route.ts) verifies the signed raw body and rejects live events before synchronization.
 
 ## Components in another app
 
@@ -64,7 +64,7 @@ Use the [UI package guide](../../public-packages/ui/README.md) for installation,
 | Responsibility | Where to change it |
 | --- | --- |
 | Credential endpoints, legal links and translations | [Login route](../../apps/devstudio/src/app/(platform)/login/page.tsx) and [layout labels](../../apps/devstudio/src/i18n/layout-labels.ts) |
-| Saved preferences and notifications | [Runtime theme provider](../../packages/runtime/src/user/ThemeProvider.tsx) and [page providers](../../apps/devstudio/src/components/page-shell/PageProviders.tsx) |
+| Saved preferences and notifications | [Runtime theme provider](../../packages/runtime/src/theme/ThemeProvider.tsx) and [page providers](../../apps/devstudio/src/components/page-shell/PageProviders.tsx) |
 | App CSS and source scanning | [Studio global stylesheet](../../apps/devstudio/src/styles/globals.css) loads the foundation, browser and document defaults, and PageForge portfolio styles. |
 | Page and section editing | [PageForge](../../packages/pageforge/README.md#section-builder-reference) owns builders, portfolio layout and PDF settings. |
 

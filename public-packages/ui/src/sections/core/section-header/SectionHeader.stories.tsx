@@ -14,7 +14,7 @@ const meta = {
   component: SectionHeader,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Section Header",
+  title: "UI/Sections/Core/Section Header",
 } satisfies Meta<typeof SectionHeader>;
 
 export default meta;

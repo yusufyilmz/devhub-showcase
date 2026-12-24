@@ -10,7 +10,7 @@
     "./copy": "./src/copy/index.ts",
     "./env": "./src/env/index.ts",
     "./i18n": "./src/i18n/index.ts",
-    "./i18n/react": "./src/i18n/react.tsx"
+    "./i18n/react": "./src/i18n/React.tsx"
   },
   "main": "src/index.ts",
   "scripts": {

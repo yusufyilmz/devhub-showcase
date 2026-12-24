@@ -39,7 +39,7 @@ const meta = {
   args: fixture("saas-landing"),
   component: PageForgePageComposition,
   parameters: { layout: "fullscreen" },
-  title: "PageForge/Original/Page Composition/Block Starters",
+  title: "PageForge/Preview/Block Starters",
 } satisfies Meta<typeof PageForgePageComposition>;
 export default meta;
 type Story = StoryObj<typeof meta>;

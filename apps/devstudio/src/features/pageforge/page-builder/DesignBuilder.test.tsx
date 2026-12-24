@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { DesignBuilder } from "./DesignBuilder";
-import { journalDesign } from "./DesignBuilder.fixture";
+import { journalDesign } from "./DesignBuilder.fixtures";
 
 describe("Collection fields in the design canvas", () => {
   afterEach(cleanup);

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Cover } from "./Cover";
 
 const meta = {

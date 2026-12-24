@@ -4,7 +4,7 @@ import { expect, fn } from "storybook/test";
 import { createSection } from "@internal/pageforge/sections";
 
 import { DesignBuilder } from "./DesignBuilder";
-import { journalDesign } from "./DesignBuilder.fixture";
+import { journalDesign } from "./DesignBuilder.fixtures";
 
 const meta = {
   args: { ...journalDesign, save: async (_base, revision) => ({ revision: revision + 1 }) },

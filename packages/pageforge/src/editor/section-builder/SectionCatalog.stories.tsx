@@ -19,7 +19,7 @@ const meta = {
       </div>
     </div>
   ),
-  title: "PageForge/Shared/Section Catalog",
+  title: "PageForge/Section Builder/Section Catalog",
 } satisfies Meta<typeof SectionCatalog>;
 export default meta;
 type Story = StoryObj<typeof meta>;

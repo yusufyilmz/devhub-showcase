@@ -9,7 +9,7 @@ import { logger } from "@internal/utils/client-logger";
 import { Button } from "@mystudio/ui/button";
 import { Typography } from "@mystudio/ui/typography";
 
-import { type CommentReply, commentsStore } from "../../stores/commentStore";
+import { type CommentReply, commentsStore } from "../../stores/comment-store";
 import type { TrelloCard } from "../../types";
 import { Flex, Stack, TextArea } from "../ui";
 

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
+import { VariantGallery } from "../__mocks__/VariantGallery";
 import { JobInterviewPrep } from "../jobs/JobInterviewPrep";
-import { VariantGallery } from "../story-helpers/VariantGallery";
 import { CvJobReview } from "./CvJobReview";
 import { CvSettingsEditor } from "./CvSettingsEditor";
 import { CvVersionFields } from "./CvVersionFields";
@@ -64,7 +64,7 @@ const prep = { error: "", onGenerate: fn(), overLimit: false, pending: false };
 const meta = {
   component: CvSettingsEditor,
   parameters: { layout: "padded" },
-  title: "UI/Portfolio/CV",
+  title: "UI/CV",
 } satisfies Meta<typeof CvSettingsEditor>;
 
 export default meta;

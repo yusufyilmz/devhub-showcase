@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
 
+import { exampleFooter, turkishLayout } from "../../__mocks__/layout";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { LanguageSelector } from "../../navigation/language-selector";
-import { exampleFooter, turkishLayout } from "../../story-helpers/layout";
-import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { PlatformFooter, PlatformHeader, PlatformLayout } from "./index";
 
 const languages = [

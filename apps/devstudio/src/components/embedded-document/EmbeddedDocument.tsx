@@ -1,5 +1,5 @@
 import type { PageShellOptions } from "../page-shell/types";
-import { useEmbeddedDocumentTheme } from "./use-embedded-theme";
+import { useEmbeddedDocumentTheme } from "./useEmbeddedTheme";
 
 export function EmbeddedDocument({
   appearance,

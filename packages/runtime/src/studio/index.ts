@@ -1,27 +1,10 @@
 export {
-  type AssistantActionResult,
-  type AssistantActions,
-  AssistantActionsContext,
-  AssistantActionsProvider,
-  type InterviewPrepInput,
-  type InterviewPrepResult,
-  useAssistantActions,
-} from "./assistant-actions";
-export {
   type CvLibrary,
   CvLibraryContext,
   CvLibraryProvider,
   type CvLibraryResult,
   useCvLibrary,
-} from "./cv-library";
-export {
-  type HeroImageUpload,
-  HeroImageUploadContext,
-  HeroImageUploadProvider,
-  heroImageLimits,
-  isAllowedHeroImage,
-  useHeroImageUpload,
-} from "./hero-image-upload";
+} from "./CvLibrary";
 export {
   type CvImportExtractActionResult,
   type CvImportStatusActionResult,
@@ -36,18 +19,11 @@ export {
   type ScheduleActionResult,
   type ScheduleChangeInput,
   usePortfolioActions,
-} from "./portfolio-actions";
-export {
-  type SectionLibrary,
-  SectionLibraryContext,
-  SectionLibraryProvider,
-  useSectionLibrary,
-} from "./section-library";
+} from "./PortfolioActions";
 export {
   defaultStudioRequest,
   type StudioRequest,
   StudioRequestContext,
   StudioRequestProvider,
   useStudioRequest,
-} from "./studio-request";
-export { uploadHeroImage } from "./upload-hero-image";
+} from "./StudioRequest";

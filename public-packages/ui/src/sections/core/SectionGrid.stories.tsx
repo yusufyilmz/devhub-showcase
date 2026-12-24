@@ -8,7 +8,7 @@ const meta = {
   component: SectionGrid,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Section Grid",
+  title: "UI/Sections/Core/Section Grid",
 } satisfies Meta<typeof SectionGrid>;
 
 export default meta;

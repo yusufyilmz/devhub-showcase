@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CreditCard, LogOut, Settings } from "lucide-react";
 import { expect, fn } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { MenuItem } from "./MenuItem";
 
 const meta = {

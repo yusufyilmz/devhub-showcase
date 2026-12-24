@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
 import { Media } from "../../displays/media";
-import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { HeroBlock } from "./HeroBlock";
 
 const visual = <Media imageUrl="/examples/atlas-interface.svg" title="Atlas interface" />;

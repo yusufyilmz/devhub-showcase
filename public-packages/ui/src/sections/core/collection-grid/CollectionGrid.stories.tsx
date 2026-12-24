@@ -16,7 +16,7 @@ const meta = {
   component: CollectionGrid,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Collection Grid",
+  title: "UI/Sections/Core/Collection Grid",
 } satisfies Meta<typeof CollectionGrid>;
 
 export default meta;

@@ -3,9 +3,9 @@ import { useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, waitFor } from "storybook/test";
 
-import { companionStorage } from "@internal/runtime/storage";
 import { Button } from "@mystudio/ui/button";
 
+import { companionStorage } from "../companion-storage";
 import { studioPublicGuide } from "../guides";
 import { GuidedCompanion } from "./GuidedCompanion";
 

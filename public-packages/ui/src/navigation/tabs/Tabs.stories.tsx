@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
-import { figmaDesign } from "../../story-helpers/figmaDesign";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { figmaDesign } from "../../__mocks__/figma-design";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { ContentTabs } from "./ContentTabs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./index";
 

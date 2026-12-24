@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { RangeArtwork } from "../../icons/artwork";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
+import { RangeArtwork } from "../../icons";
 import { cardStoryImages } from "../story-images";
 import { RevealCard } from "./RevealCard";
 

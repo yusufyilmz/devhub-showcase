@@ -3,8 +3,9 @@
 import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { accountPreferenceSession, companionStorage } from "@internal/runtime/storage";
-import { useThemeStore } from "@internal/runtime/user";
+import { companionStorage } from "@internal/assistant/companion";
+import { accountPreferenceSession } from "@internal/runtime/storage";
+import { useThemeStore } from "@internal/runtime/theme/provider";
 import { effectOptions } from "@mystudio/ui/theme/appearance";
 
 import { AccountPreferences } from "@/features/account/components/AccountPreferences";

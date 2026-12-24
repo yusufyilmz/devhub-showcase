@@ -39,16 +39,16 @@ import {
   SkillsEditor,
 } from "@internal/pageforge/portfolio/section-editors";
 import { PortfolioLayoutEditor } from "@internal/pageforge/portfolio/templates";
-import { useIsMobile } from "@internal/runtime/browser";
 import { editCvPath } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 import { ProfileFields } from "@mystudio/ui/cv-fields";
 import { DraftRecovery } from "@mystudio/ui/draft-recovery";
 import { EditorWorkspace } from "@mystudio/ui/editor-workspace";
 import { Input } from "@mystudio/ui/input";
+import { useIsMobile } from "@mystudio/ui/is-mobile";
 import { Label } from "@mystudio/ui/label";
 
-import { type DraftProps, useDraft } from "../hooks/use-draft";
+import { type DraftProps, useDraft } from "../hooks/useDraft";
 import { previewWebsite } from "./preview";
 
 const icons = {

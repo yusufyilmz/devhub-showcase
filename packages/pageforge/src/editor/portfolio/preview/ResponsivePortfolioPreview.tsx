@@ -1,6 +1,6 @@
 "use client";
 
-import { useIsMobile } from "@internal/runtime/browser";
+import { useIsMobile } from "@mystudio/ui/is-mobile";
 import { ResponsivePortfolioPreview as Preview } from "@mystudio/ui/portfolio-preview";
 
 import type { ResponsivePortfolioPreviewProps } from "./types";

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import { GroupedVariantGallery } from "../../story-helpers/VariantGallery";
+import { GroupedVariantGallery } from "../../__mocks__/VariantGallery";
 import { Media } from "./Media";
 
 const meta = {

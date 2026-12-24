@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { LayoutGrid, Palette, Type } from "lucide-react";
 import { expect, fn } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Steps, type StepsProps } from "./index";
 
 const numbered = [

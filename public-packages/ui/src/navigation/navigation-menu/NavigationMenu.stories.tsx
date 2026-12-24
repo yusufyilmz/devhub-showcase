@@ -12,10 +12,10 @@ import {
 import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui";
 import { expect, waitFor, within } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
 import { Card } from "../../cards/card";
 import { Background } from "../../layout/background";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { Eyebrow } from "../../typography/eyebrow";
 import { MenuItems } from "./MenuItems";
 import { NavigationMenu } from "./NavigationMenu";

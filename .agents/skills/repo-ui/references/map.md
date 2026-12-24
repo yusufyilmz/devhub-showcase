@@ -9,6 +9,6 @@ Start with the [component index](../../../../public-packages/ui/CATALOG.md#compo
 | Collections and media | [Collections](../../../../public-packages/ui/src/collections) and [displays](../../../../public-packages/ui/src/displays) |
 | Product UI | [Chat](../../../../public-packages/ui/src/chat), [planning](../../../../public-packages/ui/src/planning), [socials](../../../../public-packages/ui/src/socials) and [editors](../../../../public-packages/ui/src/editors) |
 | Sections | [Primitives](../../../../public-packages/ui/src/sections) and [saved document workflow](../../repo-sections/SKILL.md) |
-| Context and stores | [Runtime](../../../../packages/runtime/src) |
+| Context and stores | The owning feature; [state owners](../../repo-development/workflows/runtime.md) lists them |
 
 Use the [current Storybook preview](../../../../apps/storybook-app/.storybook/preview.tsx). For a legacy screen, trace the actual app import first. Keep its saved data, providers and callbacks intact.

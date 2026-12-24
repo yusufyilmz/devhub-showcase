@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { ResponsivePortfolioPreview } from "./ResponsivePortfolioPreview";
 
 const meta = {
@@ -15,7 +15,7 @@ const meta = {
   },
   component: ResponsivePortfolioPreview,
   tags: ["autodocs"],
-  title: "PageForge/Portfolio/Preview/Responsive Portfolio Preview",
+  title: "UI/Editors/Preview/Responsive Portfolio Preview",
 } satisfies Meta<typeof ResponsivePortfolioPreview>;
 export default meta;
 type Story = StoryObj<typeof meta>;

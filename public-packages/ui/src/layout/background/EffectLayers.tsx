@@ -1,6 +1,6 @@
 import "./background.css";
 
-import { LoginOrbitArtwork } from "../../icons/artwork";
+import { LoginOrbitArtwork } from "../../icons";
 import { cn } from "../../styles/cn";
 import { OrbitArtwork } from "./OrbitArtwork";
 import { layerBase } from "./styles";

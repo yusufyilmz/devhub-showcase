@@ -208,7 +208,7 @@ Keep component rows inside the `component-catalog` markers. `devtools catalogs -
 | Spinner | Show a CSS-only loading indicator with a status role. | `@mystudio/ui/spinner` | [Entry](src/feedback/spinner/index.ts) | [Default](http://localhost:6006/?path=/story/feedback-spinner--default) | Pending |
 | StatusIndicator | Mark a state with a coloured dot that always has text. | `@mystudio/ui/status-indicator` | [Entry](src/feedback/status-indicator/index.ts) | [Default](http://localhost:6006/?path=/story/ui-feedback-status-indicator--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=244-5543) |
 | Tag | Label a category or attribute, optionally clickable or removable. | `@mystudio/ui/tag` | [Entry](src/feedback/tag/index.ts) | [Default](http://localhost:6006/?path=/story/ui-feedback-tag--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=244-5498) |
-| Toast | Present inline, floating or compact status messages. | `@mystudio/ui/toast` | [Entry](src/feedback/toast/index.ts) | [Default](http://localhost:6006/?path=/story/ui-feedback-toast--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=244-5552) |
+| Toast | Present inline, floating or compact status messages, and hold the current notification. | `@mystudio/ui/toast` | [Entry](src/feedback/toast/index.ts) | [Default](http://localhost:6006/?path=/story/ui-feedback-toast--default) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=244-5552) |
 
 ### Forms
 
@@ -240,6 +240,8 @@ Keep component rows inside the `component-catalog` markers. `devtools catalogs -
 
 | Component | Description | Import | Source | Storybook | Figma |
 | --- | --- | --- | --- | --- | --- |
+| DocumentTheme | Apply a page’s theme and saved choices to the root element, before paint and on each change. | `@mystudio/ui/theme/document` | [Entry](src/theme/document/index.ts) | None | None |
+| useIsMobile | Tell whether the viewport is narrower than 768 pixels. | `@mystudio/ui/is-mobile` | [Entry](src/hooks/useIsMobile.ts) | None | None |
 | MotionPresence | Animate content that must also animate as it is removed. | `@mystudio/ui/motion-presence` | [Entry](src/motion/MotionPresence.tsx) | [Default](http://localhost:6006/?path=/story/ui-motion--presence-exit) | [Figma](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2620-3634) |
 | ThemeScope | Theme one preview, page or section without changing the rest. | `@mystudio/ui/theme-scope` | [Entry](src/theme/theme-scope/index.ts) | [Default](http://localhost:6006/?path=/story/ui-theme-theme-scope--default) | Pending |
 | PreviewThemeFrame | Paint previews with a shared demo theme and accent that are never saved. | `@mystudio/ui/preview-theme` | [Entry](src/theme/preview-theme/index.ts) | [Default](http://localhost:6006/?path=/story/ui-theme-preview-theme-frame--default) | Pending |

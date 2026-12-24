@@ -394,7 +394,7 @@ Use [ColorPicker](public-packages/ui/src/theme/color-picker/ColorPicker.tsx) fro
 
 Use `ThemeScope` from `@mystudio/ui/theme-scope` to preview a [theme preset](public-packages/ui/src/theme/model/appearance-presets.ts). For example, `<ThemeScope theme="paper" mode="light">` applies the Paper design to one subtree. Use a brand override to change the accent while keeping the layout. Check overlays rendered outside the scope separately.
 
-UI includes its own [appearance choices](public-packages/ui/src/theme/model/appearance.ts) and [preference normalization](public-packages/ui/src/theme/model/preferences.ts). The host supplies persistence through `ThemeContext` from `@mystudio/ui/theme/context`. MyStudio restores preferences [before paint](packages/runtime/src/storage/themeStorage.ts) and writes changes through its [theme store](packages/runtime/src/user/themeStore.ts).
+UI includes its own [appearance choices](public-packages/ui/src/theme/model/appearance.ts) and [preference normalization](public-packages/ui/src/theme/model/preferences.ts). The host supplies persistence through `ThemeContext` from `@mystudio/ui/theme/context`. [Theme application](public-packages/ui/src/theme/document/index.ts) restores preferences before paint and writes them to the page. MyStudio saves changes through its [theme store](packages/runtime/src/theme/theme-store.ts).
 
 For a persisted choice, [synchronize the packaged model](docs/reference/shared-packages.md#synchronize-persisted-choices). Use `appearanceOptions[key]` for the allowed list and `AppearanceValue<typeof key>` for its type. The list includes intensity and [46 effect overrides](#effects-and-motion-variables).
 
@@ -430,7 +430,7 @@ Use the theme, mode and brand props on [ThemeScope](public-packages/ui/src/theme
 
 Use `--blur-level` and `--opacity-level` for new components. The [appearance rules](public-packages/ui/src/styles/tokens/appearance/surface.css) define the blur steps (0, 4, 12, 16, 24, 40 and 64px) and the unitless opacity steps (0, 0.25, 0.5 and 0.75). Preserve the distinct legacy `--blur` and `--opacity` values for existing consumers.
 
-[Preference normalization](packages/runtime/src/storage/themePreferences.ts) keeps older settings usable. Animation maps `base` to `smooth`. Animation and transition map `elastic` to `bouncy`. Border maps `moderate` to `base`. Radius maps `none`, `moderate` and `circle` to `square`, `base` and `pill` respectively. Shadow maps `subtle` to `soft` and `deep` to `strong`. Spacing maps `cozy`, `extra`, `relaxed` and `wide` to `spacious`.
+[Preference normalization](public-packages/ui/src/theme/model/preferences.ts) keeps older settings usable. Animation maps `base` to `smooth`. Animation and transition map `elastic` to `bouncy`. Border maps `moderate` to `base`. Radius maps `none`, `moderate` and `circle` to `square`, `base` and `pill` respectively. Shadow maps `subtle` to `soft` and `deep` to `strong`. Spacing maps `cozy`, `extra`, `relaxed` and `wide` to `spacious`.
 
 The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/appearance/font.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
 
@@ -714,7 +714,7 @@ Ambient artwork reads `--motion-decor` and functional motion reads `--motion-sca
 | Attribute | Values | Sets |
 | --- | --- | --- |
 | `data-transition` | none, base, smooth, bouncy | `--transition-duration`, `--transition-ease`, `--motion-scale` |
-| `data-animation` | none, smooth, bouncy (after [normalization](packages/runtime/src/storage/themePreferences.ts)) | `--anim-speed`, `--anim-ease`, `--motion-decor` |
+| `data-animation` | none, smooth, bouncy (after [normalization](public-packages/ui/src/theme/model/preferences.ts)) | `--anim-speed`, `--anim-ease`, `--motion-decor` |
 | `data-ease` | standard, emphasized | `--ease-in-out` |
 | `data-perspective` | flat (300px), normal (800px), dramatic (1200px) | `--perspective` |
 
@@ -1439,7 +1439,7 @@ Use these names for Figma pages and compositions. Existing URLs stay the same.
 - [ ] **StudioLayout.** Compose [StudioHeader](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--header) with workspace links, optional search and tools, examples, help and theme mode. Include [StudioFooter](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--footer) and an editor composition with the footer hidden.
 - [ ] **[Footer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=713-5815).** Preserve the newer styling. Compare [all variants](http://localhost:6006/?path=/story/ui-layout-footer--all-variants), [saved portfolio](http://localhost:6006/?path=/story/ui-layout-footer--saved-portfolio) and [mobile](http://localhost:6006/?path=/story/ui-layout-footer--mobile). Cover owner or product identity, description, grouped links or custom navigation, Explore and contact links, optional action and platform invitation, credit or copyright, language and theme settings. Check missing optional content and stacked mobile rows.
 
-The [root PageLayout](apps/devstudio/src/components/page-shell/PageLayout.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) scopes appearance. [Runtime storage](packages/runtime/src/storage/themeStorage.ts) owns saved preferences. Keep shared components independent of page ownership.
+The [root PageLayout](apps/devstudio/src/components/page-shell/PageLayout.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) scopes appearance. [Runtime theme storage](packages/runtime/src/theme/theme-storage.ts) owns saved preferences. Keep shared components independent of page ownership.
 
 ### Appearance and pickers
 

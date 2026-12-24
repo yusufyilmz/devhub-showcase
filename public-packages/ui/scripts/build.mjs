@@ -58,14 +58,53 @@ function rewriteImports(file) {
   if (result !== source) writeFileSync(file, result);
 }
 
+const excluded = [
+  "**/assets/**",
+  "**/story-helpers/**",
+  "**/__mocks__/**",
+  "**/__fixtures__/**",
+  "**/__test-utils__/**",
+  "**/__storybook__/**",
+  "**/*.test.*",
+  "**/*.spec.*",
+  "**/*.stories.*",
+  "**/*.examples.*",
+  "**/*.fixtures.*",
+  "**/*.figma.*",
+  "**/*.mock.*",
+  "**/*.mocks.*",
+  "**/story-*.*",
+  "**/testing.*",
+];
+
 rmSync(dist, { force: true, recursive: true });
-execFileSync("tsc", ["-p", "tsconfig.build.json"], { cwd: root, stdio: "inherit" });
+
+execFileSync("tsc", ["-p", "tsconfig.build.json"], {
+  cwd: root,
+  stdio: "inherit",
+});
+
 for (const path of globSync(["**/*.css", "**/*.d.ts"], {
   cwd: src,
-  exclude: ["assets/**", "story-helpers/**"],
+  exclude: excluded,
 })) {
   mkdirSync(dirname(join(dist, path)), { recursive: true });
   copyFileSync(join(src, path), join(dist, path));
 }
-for (const path of globSync(["**/*.js", "**/*.d.ts"], { cwd: dist }))
+
+// TypeScript exclusions do not prevent imported files from being emitted.
+const unexpectedFiles = globSync(excluded, {
+  cwd: dist,
+});
+
+if (unexpectedFiles.length > 0) {
+  throw new Error(
+    `Development-only files included in production build:\n${unexpectedFiles.join("\n")}`,
+  );
+}
+
+for (const path of globSync(["**/*.js", "**/*.d.ts"], {
+  cwd: dist,
+})) {
   rewriteImports(join(dist, path));
+}

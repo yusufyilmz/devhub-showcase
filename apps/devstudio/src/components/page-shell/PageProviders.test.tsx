@@ -3,15 +3,16 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { companionStorage } from "@internal/assistant/companion";
 import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
-import { useNotification } from "@internal/runtime/notifications";
-import { accountPreferenceSession, companionStorage } from "@internal/runtime/storage";
-import { useThemeStore } from "@internal/runtime/user";
+import { accountPreferenceSession } from "@internal/runtime/storage";
+import { useThemeStore } from "@internal/runtime/theme/provider";
 import { AgentCompanion } from "@mystudio/ui/agent-companion";
 import { CompanionSettings } from "@mystudio/ui/appearance";
 import { Dialog } from "@mystudio/ui/dialog";
 import { useThemeControls } from "@mystudio/ui/theme/context";
 import { PortfolioAppearanceDialogContent } from "@mystudio/ui/theme-toggle";
+import { useNotification } from "@mystudio/ui/toast";
 
 import { PageProviders } from "./PageProviders";
 

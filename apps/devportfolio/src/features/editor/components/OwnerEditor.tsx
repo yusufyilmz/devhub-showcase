@@ -14,7 +14,7 @@ import { CvVersions } from "../../cv/components/CvVersions";
 import { OwnerCvLibrary } from "../../cv/components/OwnerCvLibrary";
 import { ProfilePublication } from "../../publication/components/ProfilePublication";
 import { publicationActions } from "../../publication/services/actions";
-import type { DraftProps } from "../hooks/use-draft";
+import type { DraftProps } from "../hooks/useDraft";
 import { PortfolioEditor } from "./PortfolioEditor";
 
 export function OwnerEditor(props: DraftProps & { publicOrigin: string; canSchedule: boolean }) {

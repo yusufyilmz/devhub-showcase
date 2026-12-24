@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import { logger } from "@internal/utils/client-logger";
 
-import { trelloActions } from "../stores/trelloStore";
+import { trelloActions } from "../stores/trello-store";
 
 /**
  * Hook to check if the Trello store is ready for use

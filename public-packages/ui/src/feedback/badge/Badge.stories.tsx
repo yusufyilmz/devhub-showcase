@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Badge } from "./Badge";
 
 const badgeVariants = ["default", "secondary", "destructive", "outline", "ghost", "link"] as const;

@@ -5,7 +5,7 @@
     ".": "./src/index.ts",
     "./board-creation": "./src/board-creation.ts",
     "./pages": "./src/components/pages/index.ts",
-    "./service": "./src/services/TrelloService.ts"
+    "./service": "./src/services/index.ts"
   },
   "main": "src/index.ts",
   "scripts": {
@@ -22,7 +22,6 @@
   },
   "dependencies": {
     "@internal/config": "workspace:*",
-    "@internal/runtime": "workspace:*",
     "@internal/utils": "workspace:*",
     "@mystudio/ui": "workspace:*",
     "react": "catalog:",

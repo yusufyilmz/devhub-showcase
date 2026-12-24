@@ -1,6 +1,6 @@
 # @mystudio/services
 
-Authentication, billing, caching, rate limiting and notifications for ESM applications. Use Node.js 26 or newer. The package includes compiled JavaScript and TypeScript declarations. Import only the entry points your app needs.
+Authentication, billing, caching, rate limiting, notifications, browser storage and a signed-in user cache for ESM applications. Use Node.js 26 or newer. The package includes compiled JavaScript and TypeScript declarations. Import only the entry points your app needs.
 
 ```sh
 npm install @mystudio/services
@@ -23,6 +23,8 @@ For example, the in-memory cache and rate limiter work without an external provi
 | `@mystudio/services/cache/memory` | In-memory cache for a single process | None |
 | `@mystudio/services/http` | Bounded streaming request bodies | None |
 | `@mystudio/services/rate-limiter` | Fixed-window counter with your own store | None |
+| `@mystudio/services/storage` | Browser storage that does not throw, and account preferences | `zustand` for types |
+| `@mystudio/services/user` | Display cache of the signed-in user | `react` and `zustand` |
 | `@mystudio/services/notifications` | Message schema, capabilities and URL checks | None |
 | `@mystudio/services/notifications/client` | Browser registration and permission | None |
 | `@mystudio/services/notifications/websocket` | Live delivery | None |
@@ -106,6 +108,38 @@ await limiter.isAllowed(verifiedAccountId);
 Use a nonempty, server-verified identifier and a distinct store or prefix for each policy. An allowed attempt resolves with no value. An excess attempt throws `Error("rate_limited")`. Provider errors and invalid counts also reject. Handle those failures separately from quota exhaustion.
 
 The store can be any implementation of `RateLimitStore`. It must return the new positive integer count for the provided key and leave the window expiry unchanged on later attempts.
+
+## Browser storage and user state
+
+`@mystudio/services/storage` wraps `localStorage` and `sessionStorage` so blocked storage returns empty values instead of throwing. It contains no app names: pass your own keys, version and event name.
+
+```ts
+import {
+  createAccountPreferenceSession,
+  localStorageBase,
+  versionedStorage,
+} from "@mystudio/services/storage";
+
+const drafts = versionedStorage<{ text: string }>(localStorageBase, "example:drafts", 1);
+const preferences = createAccountPreferenceSession("example-account-preferences");
+```
+
+`versionedStorage` returns Zustand `persist` options with `skipHydration`, and ignores records written with another version. Call `rehydrate()` after mount.
+
+Create one user store for each app:
+
+```ts
+"use client";
+
+import { createUserStore } from "@mystudio/services/user";
+
+export const { useUserStorageSync, useUserStore } = createUserStore({
+  name: "example",
+  version: 1,
+});
+```
+
+The store keeps `id`, `name`, `email` and `avatarUrl` under `example:user-config`. Pass the server-confirmed user to `useUserStorageSync`; `undefined` leaves the cache alone and `null` clears it. It is a display cache only and never decides access.
 
 ## Notifications and Web Push
 

@@ -19,7 +19,6 @@
     "**/*.generated.*",
     "**/*.min.js",
     "**/pnpm-lock.yaml",
-    "**/packages/runtime/src/storage/themePreferences.ts",
     "**/packages/types/src/portfolio/branding.ts",
     "**/packages/types/src/portfolio/languages.ts",
     "**/packages/types/src/portfolio/themes.ts",

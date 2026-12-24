@@ -40,7 +40,7 @@ const meta = {
     ),
   ],
   parameters: { layout: "fullscreen" },
-  title: "PageForge/Original/Page Composition/Pilot Starters",
+  title: "PageForge/Preview/Pilot Starters",
 } satisfies Meta<typeof PageForgePageComposition>;
 export default meta;
 type Story = StoryObj<typeof meta>;

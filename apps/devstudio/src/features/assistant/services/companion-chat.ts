@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 import { answerStudioQuestion } from "@internal/assistant/studio";
+import type { AssistantActions } from "@internal/assistant/studio/ui";
 import { freeChatAllowance } from "@internal/lib/services/rate-limits";
-import type { AssistantActions } from "@internal/runtime/studio";
 
 import { readAccountBillingSummary } from "@/features/billing/services/server";
 

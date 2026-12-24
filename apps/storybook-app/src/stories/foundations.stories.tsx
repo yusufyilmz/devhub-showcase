@@ -6,7 +6,7 @@ import { expect, waitFor } from "storybook/test";
 import { Button } from "@mystudio/ui/button";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
 
-import { foundations, GuidePage, guideParameters, StoryLink } from "../guide/guide";
+import { foundations, GuidePage, guideParameters, StoryLink } from "../guide";
 import { repository } from "../links";
 
 const meta = {

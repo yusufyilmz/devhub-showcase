@@ -4,6 +4,7 @@ export {
   studioCompanionFeatures,
 } from "@internal/config";
 
+export { companionStorage, type TipSettings } from "./companion-storage";
 export { fitnessGuide } from "./fitness-guide";
 export { portfolioGuide, studioEditorGuide, studioHomeGuide, studioPublicGuide } from "./guides";
 export type {

@@ -4,9 +4,8 @@ import { useState } from "react";
 
 import { useMessages } from "@internal/config/i18n/react";
 import { urls } from "@internal/config/urls";
-import { draftStorage } from "@internal/runtime/storage";
+import { draftStorage } from "@internal/pageforge/drafts";
 import { useStudioRequest } from "@internal/runtime/studio";
-import { useUserConfigStore } from "@internal/runtime/user";
 import { cvPath, isPlaceholderUsername } from "@internal/types";
 import {
   BookmarkIcon,
@@ -21,6 +20,8 @@ import {
   SettingsIcon,
 } from "@mystudio/ui/icons";
 import { ProfileMenu as ProfileMenuView } from "@mystudio/ui/profile-menu";
+
+import { useUserStore } from "@/features/account/user-store";
 
 export function ProfileMenuClient({
   canAccessTrello,
@@ -58,7 +59,7 @@ export function ProfileMenuClient({
       const response = await request(urls.auth.session(), { method: "DELETE" });
       if (!response.ok) throw new Error("Could not sign out.");
       draftStorage.clear();
-      useUserConfigStore.getState().clearUser();
+      useUserStore.getState().clearUser();
       window.location.assign("/login");
     } catch {
       setFailure(labels.signOutError);

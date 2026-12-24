@@ -3,8 +3,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { PreviewFrame } from "../preview-frame";
 import { CatalogPicker, type CatalogPickerProps } from "./CatalogPicker";
 import { EditorTreeItem } from "./EditorTreeItem";

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { SectionAccordion } from "./SectionAccordion";
 import { research } from "./SectionViews.fixtures";
 
@@ -10,7 +10,7 @@ const meta = {
   component: SectionAccordion,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Section Accordion",
+  title: "UI/Sections/Core/Section Accordion",
 } satisfies Meta<typeof SectionAccordion>;
 
 export default meta;

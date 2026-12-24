@@ -3,9 +3,9 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { LocaleProvider } from "@internal/config/i18n/react";
-import type { AssistantActions } from "@internal/runtime/studio";
 import { profile, validateProfile } from "@internal/types";
 
+import type { AssistantActions } from "./AssistantActions";
 import { StudioChat } from "./StudioChat";
 
 const initial = {

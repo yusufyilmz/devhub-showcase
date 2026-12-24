@@ -4,7 +4,6 @@ import "./section-templates-editor.css";
 
 import { useEffect, useState } from "react";
 
-import { useSectionLibrary } from "@internal/runtime/studio";
 import {
   applySectionTemplate,
   createSectionTemplate,
@@ -24,6 +23,7 @@ import { CustomPortfolioSection } from "@mystudio/ui/sections";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
 
 import { importPageForge, parseSectionFile } from "../../../portfolio/index";
+import { useSectionLibrary } from "../host";
 import { sectionTemplatesEditorStyles } from "./styles";
 import type { SectionTemplatesEditorOptions } from "./types";
 

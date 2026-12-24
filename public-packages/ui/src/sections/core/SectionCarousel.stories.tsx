@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { SectionCarousel } from "./SectionCarousel";
 import { research } from "./SectionViews.fixtures";
 
@@ -10,7 +10,7 @@ const meta = {
   component: SectionCarousel,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Section Carousel",
+  title: "UI/Sections/Core/Section Carousel",
 } satisfies Meta<typeof SectionCarousel>;
 
 export default meta;

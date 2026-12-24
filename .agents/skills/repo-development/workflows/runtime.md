@@ -1,9 +1,23 @@
 # Browser hooks and client state
 
-Trace the consuming screen to `packages/runtime/src`. PageForge editor-specific behavior stays with the editor. Trello board state has its [own workflow](trello.md).
+State lives with the feature that owns it. Trace the consuming screen to that owner before editing. PageForge editor behavior stays with the editor. Trello board state has its [own workflow](trello.md).
 
-Use `useIsMobile` from `@internal/runtime/browser` for viewport changes. The `isMobile` helper in `@internal/utils` checks the browser user agent and cannot track resizing. For chat, distinguish `@internal/runtime/chat` message state from [Assistant](assistant.md) model replies.
+| State | Owner |
+| --- | --- |
+| Portfolio chat messages and pending prompt | `packages/assistant/src/chat/state` |
+| Companion layout, tips and activity | `@internal/assistant/companion` |
+| Assistant actions | `@internal/assistant/studio/ui` |
+| Draft recovery | `@internal/pageforge/drafts` |
+| Hero upload and section library contexts | `@internal/pageforge/portfolio/host` |
+| Notifications | `@mystudio/ui/toast` |
+| Safe browser storage and versioned persistence | `@mystudio/services/storage` |
+| Signed-in user display cache | `apps/devstudio/src/features/account/user-store.ts`, built by `@mystudio/services/user` |
+| Applying a theme to the page and the bootstrap script | `@mystudio/ui/theme/document` |
+| Mobile breakpoint (`useIsMobile`) | `@mystudio/ui/is-mobile` |
+| Saved theme, storage key names, account preferences, shared Studio contexts | `packages/runtime/src` |
 
-1. Look in `http` for `useFetch`, `api` for typed and debounced requests, `clipboard` for copy feedback, `notifications` for the provider, `storage` for drafts and `user` for preferences. Keep URLs, actions and navigation caller-supplied. Keep client entry points free of server imports and follow [browser logging rules](utils.md).
-2. Hydrate from the confirmed server snapshot. `useUserStorageSync` from `@internal/runtime/user` caches display fields only. Preserve edits and surface rejected revisions and access failures. Retry without dropping identity, origin or revision checks.
-3. Test relevant timing, out-of-order responses, user changes, stale drafts and errors. Verify failed saves in the real editor when affected. Check narrow widths for viewport changes. Export through the domain barrel and update public catalogs only when needed.
+Put generic state that other projects need in a public package. Use runtime only for MyStudio browser state with no single owner. The `isMobile` helper in `@internal/utils` checks the browser user agent and cannot track resizing. For chat, distinguish message state from [Assistant](assistant.md) model replies.
+
+1. Keep URLs, actions and navigation caller-supplied. Keep client entry points free of server imports and follow [browser logging rules](utils.md). Never export browser chat state from `@internal/assistant/chat`, which holds server code.
+2. Hydrate from the confirmed server snapshot. Studio's `useUserStorageSync` caches display fields only. Preserve edits and surface rejected revisions and access failures. Retry without dropping identity, origin or revision checks.
+3. Keep user, portfolio and revision parts in storage keys. Test relevant timing, user changes, stale drafts and blocked storage. Verify failed saves in the real editor when affected. Check narrow widths for viewport changes.

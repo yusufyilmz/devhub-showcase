@@ -3,8 +3,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Mail } from "../../icons";
-import { StoryGallery } from "../../story-helpers/StoryGallery";
 import type { ControlledAppearanceOptionsProps } from "../appearance/AppearanceOptions";
 import { updateAppearance } from "../appearance/options";
 import { type AppearanceValues, appearanceOptions } from "../model/appearance";

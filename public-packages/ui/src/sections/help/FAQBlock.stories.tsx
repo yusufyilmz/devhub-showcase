@@ -16,7 +16,7 @@ const meta = {
   component: FAQBlock,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/FAQ Block",
+  title: "UI/Sections/Help/FAQ Block",
 } satisfies Meta<typeof FAQBlock>;
 
 export default meta;

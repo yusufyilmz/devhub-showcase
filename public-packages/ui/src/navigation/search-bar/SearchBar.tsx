@@ -4,7 +4,7 @@ import { Search, X } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Chip } from "../../feedback/chip";
-import { Input, type InputFieldProps } from "../../forms/input/input";
+import { Input, type InputFieldProps } from "../../forms/input";
 import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 

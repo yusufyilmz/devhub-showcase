@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 
 import type { Locale } from "@internal/config/i18n";
-import type { ThemeMode, ThemeOverrides } from "@internal/runtime/storage";
 import type { StudioRequest } from "@internal/runtime/studio";
+import type { ThemeMode } from "@internal/runtime/theme";
 import type { PortfolioProfile, PortfolioTheme } from "@internal/types";
 import type { AppearanceValue } from "@mystudio/ui/theme/appearance";
+import type { ThemeOverrides } from "@mystudio/ui/theme/document";
 
 type InterfaceTheme = AppearanceValue<"theme">;
 

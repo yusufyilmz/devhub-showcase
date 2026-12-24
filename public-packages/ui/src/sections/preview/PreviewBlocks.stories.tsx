@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { PricingComparison, type PricingLabels } from "./PricingComparison";
 import { ResponsiveMilestones } from "./ResponsiveMilestones";
 import { SearchCollection } from "./SearchCollection";
@@ -29,7 +29,7 @@ const services = ["tabs", "accordion", "carousel", "numbered", "index", "compari
 const meta = {
   component: PricingComparison,
   parameters: { layout: "padded" },
-  title: "UI/Sections/Preview Blocks",
+  title: "UI/Sections/Preview/Preview Blocks",
 } satisfies Meta<typeof PricingComparison>;
 
 export default meta;

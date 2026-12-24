@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { ProposalComparison } from "./ProposalComparison";
 
 const meta = {
   args: { after: "Frontend engineer", before: "Software developer" },
   component: ProposalComparison,
-  title: "PageForge/Portfolio/Proposal Comparison",
+  title: "UI/Editors/Portfolio Controls/Proposal Comparison",
 } satisfies Meta<typeof ProposalComparison>;
 export default meta;
 export const Default: StoryObj<typeof meta> = {};

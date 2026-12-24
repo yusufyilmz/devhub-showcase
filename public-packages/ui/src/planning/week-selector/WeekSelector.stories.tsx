@@ -3,8 +3,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import { figmaDesign } from "../../story-helpers/figmaDesign";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { figmaDesign } from "../../__mocks__/figma-design";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { longDay } from "../event-calendar/dates";
 import { WeekDay } from "./WeekDay";
 import { WeekSelector, type WeekSelectorProps } from "./WeekSelector";

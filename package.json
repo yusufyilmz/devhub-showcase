@@ -29,6 +29,7 @@
     "check:ci": "turbo run '//#check:ci:tasks' --env-mode=loose && pnpm check:types",
     "check:circular": "devtools check-circular",
     "check:complexity": "devtools check-complexity",
+    "check:conventions": "devtools check-conventions",
     "check:coverage": "devtools check-coverage",
     "check:css": "devtools check-unused --css",
     "check:depcheck": "devtools check-depcheck",

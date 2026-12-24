@@ -16,7 +16,7 @@ import { SectionHeading } from "@mystudio/ui/section-heading";
 
 import { GoogleImportReview } from "./GoogleImportReview";
 import type { GoogleImportEditorOptions, GoogleImportWorkspaceOptions } from "./types";
-import { useGoogleImport } from "./use-google-import";
+import { useGoogleImport } from "./useGoogleImport";
 
 export function GoogleImportEditor({
   profile,

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { BasketCollection } from "./BasketCollection";
 import { basketLabels as labels } from "./preview.fixtures";
 
@@ -14,7 +14,7 @@ const checkout = {
 const meta = {
   args: { entries: [{ content: <p>Sample order · €18</p>, id: "sample" }], label: "Bag", labels },
   component: BasketCollection,
-  title: "PageForge/Preview/Basket Collection",
+  title: "UI/Sections/Preview/Basket Collection",
 } satisfies Meta<typeof BasketCollection>;
 export default meta;
 type Story = StoryObj<typeof meta>;

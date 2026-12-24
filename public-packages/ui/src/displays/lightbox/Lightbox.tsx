@@ -6,7 +6,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 
 import { Button, buttonVariants } from "../../actions/button";
-import { useReturnFocus } from "../../overlays/return-focus";
+import { useReturnFocus } from "../../overlays/useReturnFocus";
 import { cn } from "../../styles/cn";
 import { useThemeScope } from "../../theme/theme-scope/context";
 

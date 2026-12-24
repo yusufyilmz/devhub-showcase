@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 import { expect, fn, screen, type UserEventObject, waitFor } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { DropdownMenuItem, DropdownMenuSeparator } from "../../overlays/dropdown-menu";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import {
   NavigationDarkReview,
   NavigationInteractionReview,

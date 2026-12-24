@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
 import { Media } from "../../displays/media";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import type { ItemCollectionEntry } from "./ItemCollections";
 import { ItemCollections } from "./ItemCollections";
 import { ItemContent } from "./ItemContent";

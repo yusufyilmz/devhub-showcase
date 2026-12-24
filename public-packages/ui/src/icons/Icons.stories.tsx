@@ -3,8 +3,8 @@ import { type ComponentProps, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
+import { VariantGallery } from "../__mocks__/VariantGallery";
 import { Button } from "../actions/button";
-import { VariantGallery } from "../story-helpers/VariantGallery";
 import { type AppearanceValue, themeOptions } from "../theme/model/appearance";
 import { ThemeScope } from "../theme/theme-scope";
 import {

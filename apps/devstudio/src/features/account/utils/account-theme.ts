@@ -1,4 +1,4 @@
-import type { ThemeOverrides } from "@internal/runtime/storage";
+import type { ThemeOverrides } from "@mystudio/ui/theme/document";
 
 export function readAccountTheme(values: Record<string, unknown> = {}): ThemeOverrides {
   const mode = values.mode;

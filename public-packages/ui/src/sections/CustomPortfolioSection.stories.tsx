@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { GroupedVariantGallery } from "../story-helpers/VariantGallery";
+import { GroupedVariantGallery } from "../__mocks__/VariantGallery";
 import { CustomPortfolioSection } from "./CustomPortfolioSection";
 import { RenderSection } from "./RenderSection";
 import type { SectionProps } from "./types";

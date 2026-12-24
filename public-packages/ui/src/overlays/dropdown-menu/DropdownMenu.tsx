@@ -15,7 +15,7 @@ import {
   menuShortcutClass,
   radixMenuItemClass,
 } from "../menu-styles";
-import { usePortalScope } from "../portal-scope";
+import { usePortalScope } from "../usePortalScope";
 
 export const DropdownMenu = DropdownMenuPrimitive.Root;
 export const DropdownMenuGroup = DropdownMenuPrimitive.Group;

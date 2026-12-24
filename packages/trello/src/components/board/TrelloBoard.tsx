@@ -9,7 +9,7 @@ import { Flex } from "@mystudio/ui/flex";
 import { TextField } from "@mystudio/ui/text-field";
 import { Typography } from "@mystudio/ui/typography";
 
-import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
+import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trello-store";
 import type { TrelloBoard as TrelloBoardType } from "../../types";
 import { TrelloList } from "../cards/TrelloList";
 import { Heading } from "../ui";

@@ -1,3 +1,5 @@
 export * from "lucide-react";
 
-export * from "./brand";
+export * from "./Artwork";
+export * from "./Brand";
+export * from "./Brand";

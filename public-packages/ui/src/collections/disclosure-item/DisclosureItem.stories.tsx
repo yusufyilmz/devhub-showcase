@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsible";
 import { DisclosureItem } from "./DisclosureItem";
 

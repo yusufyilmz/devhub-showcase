@@ -7,7 +7,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { menuShadow } from "../menu-styles";
-import { usePortalScope } from "../portal-scope";
+import { usePortalScope } from "../usePortalScope";
 
 export const Popover = PopoverPrimitive.Root;
 export const PopoverTrigger = PopoverPrimitive.Trigger;

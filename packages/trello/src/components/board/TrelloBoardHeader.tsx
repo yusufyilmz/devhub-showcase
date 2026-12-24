@@ -11,7 +11,7 @@ import { Flex } from "@mystudio/ui/flex";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@mystudio/ui/select";
 import { Typography } from "@mystudio/ui/typography";
 
-import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
+import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trello-store";
 import type { TrelloBoard } from "../../types";
 import { Heading } from "../ui";
 

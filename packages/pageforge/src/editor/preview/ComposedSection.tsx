@@ -38,8 +38,8 @@ import { scopeProps } from "../shared/theme";
 import { motionLabels } from "./background-media";
 import type { BlockTools } from "./canvas-layout";
 import { FormattedText } from "./FormattedText";
-import { actions, heading, link, orderedLinks, sectionFooter, toolLinks } from "./SectionActions";
 import { SectionInquiry } from "./SectionInquiry";
+import { actions, heading, link, orderedLinks, sectionFooter, toolLinks } from "./section-actions";
 
 type Host = {
   allowEmailDraft?: boolean;

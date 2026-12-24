@@ -5,12 +5,12 @@ import { useState } from "react";
 
 import { MessageCircle, UserRoundPlus } from "lucide-react";
 
-import { type ChatIdentity, PortfolioChatProvider, useChatState } from "@internal/runtime/chat";
 import type { ChatMessage, ChatType } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 
 import { portfolioGuide } from "../../companion/guides";
 import { GuidedCompanion } from "../../companion/ui/GuidedCompanion";
+import { type ChatIdentity, PortfolioChatProvider, useChatState } from "../state";
 import { ChatPopupContainer } from "./ChatPopupContainer";
 
 type ChatSectionProps = {

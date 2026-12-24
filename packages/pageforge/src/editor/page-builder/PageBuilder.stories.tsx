@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 
-import { draftStorage } from "@internal/runtime/storage";
-
 import { id, services } from "../../__mocks__/fixtures";
+import { draftStorage } from "../../drafts";
 import { createSection } from "../../sections";
 import { PageBuilder, type PageBuilderProps } from "./PageBuilder";
 

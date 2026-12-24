@@ -9,7 +9,7 @@ import { logger } from "@internal/utils/client-logger";
 import { Button } from "@mystudio/ui/button";
 import { Typography } from "@mystudio/ui/typography";
 
-import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trelloStore";
+import { trelloActions, trelloSelectors, useTrelloStore } from "../../stores/trello-store";
 import type { TrelloCard as TrelloCardType, TrelloList as TrelloListType } from "../../types";
 import { Flex, Heading, Input, ListContainer, Panel, Stack } from "../ui";
 import { TrelloCard } from "./TrelloCard";

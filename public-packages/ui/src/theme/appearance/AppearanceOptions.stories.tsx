@@ -4,10 +4,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowUpRight, Eye } from "lucide-react";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
 import { CardGroup } from "../../cards/card/CardGroup";
 import { LayoutPicker } from "../../editors/layout-picker";
-import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { type AppearanceValues, interfaceThemePresets } from "../model/appearance";
 import { getPortfolioThemeAppearance } from "../model/portfolio-themes";
 import { ThemeCustomizer } from "../theme-customizer";

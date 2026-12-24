@@ -1,1 +1,0 @@
-export { useCopyClipboard } from "./useCopyClipboard";

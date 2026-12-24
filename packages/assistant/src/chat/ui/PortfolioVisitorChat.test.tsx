@@ -2,8 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { chatStorage } from "@internal/runtime/storage";
-
+import { chatStorage } from "../state";
 import { PortfolioVisitorChat } from "./PortfolioVisitorChat";
 
 const identity = { id: "alex", name: "Alex", revision: 1 };

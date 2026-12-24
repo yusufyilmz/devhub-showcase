@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { SectionLibrary } from "@internal/pageforge/portfolio/host";
 import {
   EducationEditor,
   SectionSettingsEditor,
@@ -16,7 +17,6 @@ import type {
   PortfolioActions,
   ProfileActionResult,
   ProfileSaveInput,
-  SectionLibrary,
 } from "@internal/runtime/studio";
 import {
   getPortfolioSections,

@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { PortfolioSources } from "./PortfolioSources";
 
 const meta = {
   component: PortfolioSources,
   id: "apps-mystudio-views-porfolio-portfolio-chat-portfolio-sources",
-  title: "PageForge/Portfolio/Portfolio Sources",
+  title: "UI/Editors/Portfolio Controls/Portfolio Sources",
 } satisfies Meta<typeof PortfolioSources>;
 
 export default meta;

@@ -4,9 +4,10 @@
 
 | Source | Responsibility |
 | --- | --- |
+| `src/chat/state` | Browser chat store, history and pending prompt. Internal to the package |
 | `src/chat/ui` | `@internal/assistant/chat/ui` supplies the home launcher, visitor screen, referral popup and premium dialog |
-| `src/studio/ui` | `@internal/assistant/studio/ui` supplies Studio chat, owner proposal review, preference commands and the AI profile inspector |
-| `src/companion` | `@internal/assistant/companion` builds guides from the feature lists in `@internal/config` |
+| `src/studio/ui` | `@internal/assistant/studio/ui` supplies Studio chat, owner proposal review, preference commands, the AI profile inspector and the `AssistantActions` context |
+| `src/companion` | `@internal/assistant/companion` builds guides from the feature lists in `@internal/config` and stores companion layout, tips and activity |
 | `src/companion/ui` | `@internal/assistant/companion/ui` connects tips, progress and notices to the shared avatar and guide |
 | `src/chat/visitor` | Main and premium visitor chat, portfolio context, and model tests |
 | `src/chat/replies` | Reply classification, prompts, referrals, and summaries |
@@ -25,7 +26,7 @@ The PDF template is in [templates/cv.json.hbs](templates/cv.json.hbs). Shared re
 
 - Mystudio owns [access and billing adapters](../../apps/devstudio/src/features/assistant), routes, Server Actions and the signed-in workspace. It passes profile snapshots, actions, account controls and published source links to the UI.
 - Import the three `/ui` entries from React code. Use `@internal/assistant/chat`, `@internal/assistant/studio` and `@internal/assistant/jobs` for server workflows. Provider clients and PDF code stay out of the browser.
-- Visitor history uses `@internal/runtime/storage` and is scoped to the portfolio and revision. The main portfolio streams answers. Premium portfolios use an injected Server Action.
+- Visitor history lives in `src/chat/state` and is scoped to the portfolio and revision. `@internal/assistant/chat` holds server code and never exports browser chat state. The main portfolio streams answers. Premium portfolios use an injected Server Action.
 - The [companion service](../lib/src/services/companion/index.ts) verifies the user and request origin and stores progress. Guide actions come from local code. A remote feature record can supply copy and progress only.
 
 ## Mystudio chat ownership

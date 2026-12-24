@@ -264,7 +264,7 @@ function checkUi(t, dir, entries, pkg, workspace) {
     );
     t.assert.doesNotMatch(
       file,
-      /\/(?:assets\/|story-|testing\.ts$)|\.(?:test|stories|examples|figma)\./,
+      /\/(?:assets\/|story-helpers\/|story-|testing\.|__mocks__\/|__fixtures__\/|__test-utils__\/|__storybook__\/)|\.(?:test|spec|stories|examples|fixtures|figma|mock|mocks)\./,
     );
   }
   const catalog = run(dir, "tar", "-xOzf", "package.tgz", "package/CATALOG.md");

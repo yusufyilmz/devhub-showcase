@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { GroupedVariantGallery } from "../../story-helpers/VariantGallery";
+import { GroupedVariantGallery } from "../../__mocks__/VariantGallery";
 import { AboutMeSection } from "./AboutMeSection";
 import { CategoryCard } from "./CategoryCard";
 import { ConfiguredSectionView } from "./ConfiguredSectionView";
@@ -126,7 +126,7 @@ const summary = {
 const meta = {
   component: SummarySection,
   parameters: { layout: "padded" },
-  title: "UI/Portfolio/Sections",
+  title: "UI/Portfolio/Sections/Portfolio Sections",
 } satisfies Meta<typeof SummarySection>;
 
 export default meta;

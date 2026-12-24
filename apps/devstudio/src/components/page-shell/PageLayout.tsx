@@ -3,10 +3,11 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import { themeBootstrapScript } from "@internal/runtime/storage";
+import { themeStorage } from "@internal/runtime/theme";
 import { MouseCircle } from "@mystudio/ui/mouse-circle";
 import { Navigator } from "@mystudio/ui/navigator";
 import { PageShell } from "@mystudio/ui/page-shell";
+import { themeBootstrapScript } from "@mystudio/ui/theme/document";
 
 import { getRouteAppearance } from "../../features/site/utils/site-paths";
 import { EmbeddedDocument } from "../embedded-document";
@@ -76,7 +77,12 @@ export function PageLayout({
   const initialMode = accountTheme?.activeMode;
   const initialDark =
     (initialMode === "light" || initialMode === "dark" ? initialMode : defaultMode) === "dark";
-  const themeScript = themeBootstrapScript(defaultMode, accountTheme).replace(/</g, "\\u003c");
+  const themeScript = themeBootstrapScript({
+    accountTheme,
+    fallbackMode: defaultMode,
+    storageKey: themeStorage.name,
+    version: themeStorage.version,
+  }).replace(/</g, "\\u003c");
 
   return (
     <PageShell

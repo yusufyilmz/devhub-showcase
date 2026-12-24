@@ -3,8 +3,8 @@ import { useRef, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { DockedDrawer } from "./DockedDrawer";
 
 function Example({ defaultOpen = false }: { defaultOpen?: boolean }) {

@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { LinesField } from "./PortfolioFields";
 
 const meta = {
@@ -22,7 +22,7 @@ const meta = {
       />
     );
   },
-  title: "PageForge/Portfolio/Portfolio Fields",
+  title: "UI/Editors/Portfolio Controls/Portfolio Fields",
 } satisfies Meta<typeof LinesField>;
 export default meta;
 type Story = StoryObj<typeof meta>;

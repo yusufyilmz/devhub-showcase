@@ -2,11 +2,11 @@
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
-import { chatStorage } from "@internal/runtime/storage";
 import { Button } from "@mystudio/ui/button";
 
+import { chatStorage } from "../state";
 import { ChatPanel } from "./ChatPanel";
-import { useVisitorChat } from "./use-visitor-chat";
+import { useVisitorChat } from "./useVisitorChat";
 
 export type PortfolioChatProps = {
   sources?: ReactNode;

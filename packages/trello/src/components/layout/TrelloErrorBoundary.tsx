@@ -3,7 +3,6 @@
 import type { FC, ReactNode } from "react";
 import { Component, type ErrorInfo, useMemo, useState } from "react";
 
-import { useNotification } from "@internal/runtime/notifications";
 import { logger } from "@internal/utils/client-logger";
 import {
   Accordion,
@@ -16,6 +15,7 @@ import { Button } from "@mystudio/ui/button";
 import { cn } from "@mystudio/ui/cn";
 import { Dialog, DialogContent } from "@mystudio/ui/dialog";
 import { Flex } from "@mystudio/ui/flex";
+import { useNotification } from "@mystudio/ui/toast";
 import { Typography } from "@mystudio/ui/typography";
 
 interface TrelloErrorBoundaryState {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { NotFound } from "./NotFound";
 
 function Example({ onReturnHome, width = 560 }: { onReturnHome?: () => void; width?: number }) {

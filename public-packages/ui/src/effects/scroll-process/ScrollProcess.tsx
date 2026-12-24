@@ -1,11 +1,11 @@
 "use client";
 
+import { useMediaMatch } from "../../hooks/useMediaMatch";
 import { useMotionPreference } from "../../motion/useMotionPreference";
 import { ScrollProcessPinned } from "./ScrollProcessPinned";
 import { ScrollProcessSidebar } from "./ScrollProcessSidebar";
 import { StaticSteps } from "./StaticSteps";
 import type { ScrollProcessProps } from "./types";
-import { useMediaMatch } from "./useMediaMatch";
 
 /** Pinned scrolling needs room for a sticky stage: a wide and reasonably tall viewport. */
 export const scrollProcessPinnedQuery = "(min-width: 48rem) and (min-height: 36rem)";

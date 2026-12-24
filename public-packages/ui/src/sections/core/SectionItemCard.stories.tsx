@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { SectionItemCard } from "./SectionItemCard";
 
 const meta = {
@@ -11,7 +11,7 @@ const meta = {
   component: SectionItemCard,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Section Item Card",
+  title: "UI/Sections/Core/Section Item Card",
 } satisfies Meta<typeof SectionItemCard>;
 
 export default meta;

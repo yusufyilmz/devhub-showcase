@@ -3,9 +3,9 @@ import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, mocked, waitFor } from "storybook/test";
 
-import type { AssistantActions } from "@internal/runtime/studio";
 import { profile, validateProfile } from "@internal/types";
 
+import type { AssistantActions } from "./AssistantActions";
 import { StudioChat } from "./StudioChat";
 
 const initial = {

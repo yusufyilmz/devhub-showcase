@@ -13,7 +13,7 @@ const meta = {
     layout: "fullscreen",
   },
   tags: ["autodocs"],
-  title: "App/Page Shell",
+  title: "App/Page Shell/Page Layout",
 } satisfies Meta<typeof PageLayout>;
 
 export default meta;

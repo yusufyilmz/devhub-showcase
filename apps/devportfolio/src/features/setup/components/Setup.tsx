@@ -11,7 +11,7 @@ import { DraftRecovery } from "@mystudio/ui/draft-recovery";
 import { Input } from "@mystudio/ui/input";
 import { Label } from "@mystudio/ui/label";
 
-import { type DraftProps, useDraft } from "../../editor/hooks/use-draft";
+import { type DraftProps, useDraft } from "../../editor/hooks/useDraft";
 import { readImport } from "../services/setup-draft";
 
 const labels = {

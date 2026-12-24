@@ -8,7 +8,7 @@ import { Check, Pencil, Sparkles, X } from "@mystudio/ui/icons";
 import { Input } from "@mystudio/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@mystudio/ui/popover";
 
-import type { CopyField } from "./copyFields";
+import type { CopyField } from "./copy-fields";
 import type { Photo } from "./fixtures";
 
 export type Picking = {

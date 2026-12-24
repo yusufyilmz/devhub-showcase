@@ -8,9 +8,9 @@ import type { PageForgeSectionDraft } from "@internal/types/page";
 
 import { allocate, examples, images } from "./builder/fixtures";
 import { LocalStudy } from "./builder/LocalStudy";
-import { isPageSnapshot, isSectionSnapshot } from "./builder/localDraft";
+import { isPageSnapshot, isSectionSnapshot } from "./builder/local-draft";
 import { PageBuilderStudy } from "./builder/PageBuilderStudy";
-import { createPage, type Item, type Slot, toPageDraft } from "./builder/pageModel";
+import { createPage, type Item, type Slot, toPageDraft } from "./builder/page-model";
 import { SectionPlayground } from "./builder/SectionPlayground";
 import { SectionPreview } from "./builder/SectionPreview";
 

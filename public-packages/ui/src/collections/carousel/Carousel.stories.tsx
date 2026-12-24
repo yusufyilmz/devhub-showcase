@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { VideoPlayer } from "../../displays/video-player/VideoPlayer";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { ReviewTimeline } from "../timeline/Timeline.fixtures";
 import type { CarouselProps } from "./Carousel";
 import {

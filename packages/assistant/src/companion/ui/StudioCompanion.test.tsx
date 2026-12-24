@@ -13,7 +13,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { accountPreferenceSession } from "@internal/runtime/storage";
 
 import type { CompanionEvent } from "../types";
-import { useActivity } from "../use-activity";
+import { useActivity } from "../useActivity";
 import { GuidedCompanion } from "./GuidedCompanion";
 import { StudioCompanion } from "./StudioCompanion";
 

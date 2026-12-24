@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import type { GalleryProps } from "./Gallery";
 import { Gallery } from "./Gallery";
 import type { GalleryItemProps } from "./GalleryItem";

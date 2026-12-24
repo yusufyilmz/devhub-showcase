@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { AppearanceEditor } from "./AppearanceEditor";
 import { HeroSettingsEditor } from "./HeroSettingsEditor";
 import { ThemePreview } from "./ThemePreview";
@@ -19,7 +19,7 @@ const value = { accent: "cyan", defaultTheme: "light" } as const;
 const meta = {
   component: ThemePreview,
   parameters: { layout: "padded" },
-  title: "UI/Portfolio/Appearance",
+  title: "UI/Theme/Portfolio Appearance/Appearance",
 } satisfies Meta<typeof ThemePreview>;
 
 export default meta;

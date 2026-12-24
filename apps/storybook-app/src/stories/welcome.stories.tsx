@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { guideParameters, StoryLink } from "../guide/guide";
+import { guideParameters, StoryLink } from "../guide";
 import { figmaNode, repository } from "../links";
 
 const meta = {

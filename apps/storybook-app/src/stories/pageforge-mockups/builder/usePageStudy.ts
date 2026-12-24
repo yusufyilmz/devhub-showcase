@@ -12,7 +12,7 @@ import type { PreviewAppearance } from "@mystudio/ui/preview-toolbar";
 import type { Sheet } from "./fixtures";
 import type { Picking } from "./InlineText";
 import type { Autosave } from "./LocalStudy";
-import type { PageSnapshot, SectionSnapshot } from "./localDraft";
+import type { PageSnapshot, SectionSnapshot } from "./local-draft";
 import {
   addGroup,
   applySectionSheet,
@@ -30,7 +30,7 @@ import {
   revise,
   sectionSheet,
   type Template,
-} from "./pageModel";
+} from "./page-model";
 import type { Edit, TextGesture } from "./parts";
 
 type Drag = { type: "new"; kind: Kind } | { type: "move"; id: string };

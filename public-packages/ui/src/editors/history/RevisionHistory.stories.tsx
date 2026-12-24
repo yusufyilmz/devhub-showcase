@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { RevisionHistory } from "./RevisionHistory";
 
 const base = {
@@ -25,7 +25,7 @@ const base = {
 const meta = {
   component: RevisionHistory,
   parameters: { layout: "padded" },
-  title: "UI/Portfolio/Revision History",
+  title: "UI/Editors/History/Revision History",
 } satisfies Meta<typeof RevisionHistory>;
 
 export default meta;

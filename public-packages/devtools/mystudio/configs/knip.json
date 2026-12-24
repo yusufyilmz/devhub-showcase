@@ -18,7 +18,6 @@
     "public-packages/ui/tools/compare-design-library.mjs"
   ],
   "ignoreIssues": {
-    "packages/runtime/src/storage/themePreferences.ts": ["exports", "types"],
     "packages/types/src/portfolio/branding.ts": ["exports", "types"],
     "packages/types/src/portfolio/languages.ts": ["exports", "types"],
     "packages/types/src/portfolio/themes.ts": ["exports", "types"],

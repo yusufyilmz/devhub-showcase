@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { StoryGallery } from "../../../__mocks__/StoryGallery";
 import { getPortfolioCopy } from "../../../portfolio/languages";
-import { StoryGallery } from "../../../story-helpers/StoryGallery";
 import { EngineerLayout } from "./EngineerLayout";
 
 const labels = getPortfolioCopy();
@@ -33,7 +33,7 @@ const meta = {
   component: EngineerLayout,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
-  title: "UI/Portfolio/Engineer Layout",
+  title: "UI/Layout/Portfolio/Pages/Engineer Layout",
 } satisfies Meta<typeof EngineerLayout>;
 export default meta;
 type Story = StoryObj<typeof meta>;

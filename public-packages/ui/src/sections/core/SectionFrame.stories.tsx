@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { SectionFrame } from "./SectionFrame";
 
 const meta = {
@@ -12,7 +12,7 @@ const meta = {
   component: SectionFrame,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
-  title: "UI/Sections/Section Frame",
+  title: "UI/Sections/Core/Section Frame",
 } satisfies Meta<typeof SectionFrame>;
 
 export default meta;

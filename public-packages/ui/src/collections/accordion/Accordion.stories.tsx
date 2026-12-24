@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./Accordion";
 import { AccordionCollection } from "./AccordionCollection";
 

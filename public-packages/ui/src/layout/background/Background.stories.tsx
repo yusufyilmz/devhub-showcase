@@ -3,14 +3,14 @@ import type { ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
+import { figmaDesign } from "../../__mocks__/figma-design";
+import { DemoSections, demoSectionIds, ScrollDemo } from "../../__mocks__/ScrollDemo";
 import {
   effectCompositionNames,
   surfaceBorderEffects,
   surfaceLightings,
   surfaceMaterials,
 } from "../../effects/surface/surface";
-import { figmaDesign } from "../../story-helpers/figmaDesign";
-import { DemoSections, demoSectionIds, ScrollDemo } from "../../story-helpers/ScrollDemo";
 import { Background } from "./Background";
 import {
   backgroundAnimations,

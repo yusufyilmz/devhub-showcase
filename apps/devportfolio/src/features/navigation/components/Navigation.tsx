@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Check, Moon, Palette, ScrollText, Sun } from "lucide-react";
 
 import { getMessages, type Locale } from "@internal/config/i18n";
-import { useThemeStore } from "@internal/runtime/user";
+import { useThemeStore } from "@internal/runtime/theme/provider";
 import { Brand } from "@mystudio/ui/brand";
 import { Button } from "@mystudio/ui/button";
 import {

@@ -191,11 +191,13 @@ Start in **PageForge** for the editing experience, **Studio** for the website an
 | Handle sign-in, feature flags or URL generation | [Studio services](../../apps/devstudio/src/features/pageforge) |
 | Change who can load a draft or how it gets stored | [Lib services](../lib/src/services/pageforge) → [Private repositories](../lib/src/repositories/pageforge) → [Database migrations](../../apps/devstudio/supabase/migrations) |
 | Upload a draft image, export a site or [request a proposal](../../apps/devstudio/src/app/api/studio/sites/assistant/route.ts) | [Owner API](../../apps/devstudio/src/app/api/studio/sites) |
+| Recover or clear a browser draft | [Draft storage](src/drafts), exported from `@internal/pageforge/drafts` |
+| Supply hero upload or the section library to an editor | [Host contexts](src/editor/portfolio/host), exported from `@internal/pageforge/portfolio/host` |
 | Serve a published image or accept a visitor report | [Visitor API](../../apps/devstudio/src/app/api/pageforge) |
 
 ### Inside the editor
 
-Both page editors use the same [preview controls](src/editor/preview/use-preview-controls.ts) and [draft guard](src/editor/page-builder/use-draft-guard.ts). The original editor works with placements and regions. The grouped editor works with rows, slots and section drafts. [PageDocument](src/editor/preview/PageDocument.tsx) renders both formats for the editor and public site.
+Both page editors use the same [preview controls](src/editor/preview/usePreviewControls.ts) and [draft guard](src/editor/page-builder/useDraftGuard.ts). The original editor works with placements and regions. The grouped editor works with rows, slots and section drafts. [PageDocument](src/editor/preview/PageDocument.tsx) renders both formats for the editor and public site.
 
 | What you’re changing | Where it lives |
 | --- | --- |

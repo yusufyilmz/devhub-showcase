@@ -4,7 +4,7 @@ import { StudioHeading } from "@mystudio/ui/studio";
 import { StudioLayout } from "@mystudio/ui/studio-layout";
 
 import type { BillingRequest } from "../types/types";
-import { BillingSettings } from "./billing-settings";
+import { BillingSettings } from "./BillingSettings";
 
 const request: BillingRequest = async (input, init) => {
   if (init?.method && init.method !== "GET") {

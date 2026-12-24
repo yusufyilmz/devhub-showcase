@@ -8,7 +8,7 @@ import { Flex } from "@mystudio/ui/flex";
 import { Input } from "@mystudio/ui/input";
 import { Typography } from "@mystudio/ui/typography";
 
-import type { BoardService } from "../../services/BoardService";
+import type { BoardService } from "../../services/board-service";
 import type { TrelloBoard, TrelloCard, TrelloList } from "../../types";
 
 interface TrelloBoardViewProps {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
-import { VariantGallery } from "../story-helpers/VariantGallery";
+import { VariantGallery } from "../__mocks__/VariantGallery";
 import { JobsDashboard } from "./JobsDashboard";
 import { JobTracker } from "./JobTracker";
 import { LinkedInInbox } from "./LinkedInInbox";
@@ -100,7 +100,7 @@ const dashboard = {
 const meta = {
   component: JobTracker,
   parameters: { layout: "padded" },
-  title: "UI/Portfolio/Jobs",
+  title: "UI/Jobs",
 } satisfies Meta<typeof JobTracker>;
 
 export default meta;

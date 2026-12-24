@@ -4,10 +4,10 @@ import { type FC, type ReactNode, useEffect, useState } from "react";
 
 import { shallow } from "zustand/shallow";
 
-import { useNotification } from "@internal/runtime/notifications";
 import { logger } from "@internal/utils/client-logger";
 import { cn } from "@mystudio/ui/cn";
 import { Flex } from "@mystudio/ui/flex";
+import { useNotification } from "@mystudio/ui/toast";
 import { Typography } from "@mystudio/ui/typography";
 
 import {
@@ -15,7 +15,7 @@ import {
   trelloActions,
   trelloSelectors,
   useTrelloStore,
-} from "../../stores/trelloStore";
+} from "../../stores/trello-store";
 import type {
   TrelloBoard as TrelloBoardType,
   TrelloCard,

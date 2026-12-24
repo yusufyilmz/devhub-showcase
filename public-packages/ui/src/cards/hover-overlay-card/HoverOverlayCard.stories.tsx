@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { RidgeArtwork } from "../../icons/artwork";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
+import { RidgeArtwork } from "../../icons";
 import { HoverOverlayCard } from "./HoverOverlayCard";
 
 const meta = {

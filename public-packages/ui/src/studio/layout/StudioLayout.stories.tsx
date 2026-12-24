@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { exampleFooter, turkishLayout } from "../../__mocks__/layout";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { UserMenuTrigger } from "../../navigation/profile-menu";
 import { SearchBar } from "../../navigation/search-bar";
-import { exampleFooter, turkishLayout } from "../../story-helpers/layout";
-import { StoryGallery } from "../../story-helpers/StoryGallery";
 import { StudioHeading } from "../heading/StudioHeading";
 import { StudioFooter, StudioHeader, StudioLayout } from "./index";
 

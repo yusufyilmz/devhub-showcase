@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Bookmark, Briefcase, CreditCard, Folders, LogOut, Pencil } from "lucide-react";
 import { expect, fn, within } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { MenuItem } from "../../overlays/menu-item";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import { ProfileMenu } from "./ProfileMenu";
 import { ProfileMenuBackdrop } from "./ProfileMenuBackdrop";

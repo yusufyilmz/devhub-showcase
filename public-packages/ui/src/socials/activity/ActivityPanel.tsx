@@ -6,7 +6,7 @@ import { ExternalLink, Settings } from "lucide-react";
 import { Popover } from "radix-ui";
 
 import { Button } from "../../actions/button";
-import { usePortalScope } from "../../overlays/portal-scope";
+import { usePortalScope } from "../../overlays/usePortalScope";
 import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { ActivityItem } from "./ActivityItem";

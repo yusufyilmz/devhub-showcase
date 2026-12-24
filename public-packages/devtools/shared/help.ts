@@ -15,6 +15,7 @@ export const checkDescriptions: Record<string, string> = {
   "check-catalogs": "Check that package catalogs are up to date",
   "check-circular": "Find circular imports",
   "check-complexity": "Find functions that are too complex",
+  "check-conventions": "Check source naming and test support conventions",
   "check-coverage": "Run unit tests with coverage",
   "check-depcheck": "Find missing and unused dependencies",
   "check-design": "Check that DESIGN.md values match the CSS",

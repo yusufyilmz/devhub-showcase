@@ -3,7 +3,7 @@ import { type ReactNode, useRef } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { ScrollProcess, type ScrollProcessStep } from "./index";
 
 const pilot: ScrollProcessStep[] = [

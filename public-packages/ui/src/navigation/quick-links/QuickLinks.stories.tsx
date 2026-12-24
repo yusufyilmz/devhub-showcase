@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Activity, Briefcase, CreditCard, Globe, LayoutGrid } from "lucide-react";
 import { expect } from "storybook/test";
 
-import { VariantGallery } from "../../story-helpers/VariantGallery";
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { QuickLinkItem } from "./QuickLinkItem";
 import { QuickLinks } from "./QuickLinks";
 

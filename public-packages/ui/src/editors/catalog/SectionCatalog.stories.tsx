@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { GroupedVariantGallery } from "../../story-helpers/VariantGallery";
+import { GroupedVariantGallery } from "../../__mocks__/VariantGallery";
 import { SectionCatalog } from "./SectionCatalog";
 import { SectionCatalogPreview, type SectionPreviewKind } from "./SectionCatalogPreview";
 import { SectionPreviewSurface } from "./SectionPreviewSurface";
@@ -33,7 +33,7 @@ const sections = [
 const meta = {
   component: SectionCatalogPreview,
   parameters: { layout: "padded" },
-  title: "UI/Portfolio/Section Catalog",
+  title: "UI/Editors/Catalog/Section Catalog",
 } satisfies Meta<typeof SectionCatalogPreview>;
 
 export default meta;

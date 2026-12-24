@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { StoryGallery } from "../../story-helpers/StoryGallery";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { ThemeScope } from "../../theme/theme-scope";
 import type { AgentAvatarActivity } from "../agent-avatar";
 import { AgentNotice } from "../agent-notice";

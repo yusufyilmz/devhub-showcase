@@ -4,17 +4,14 @@ import { type ReactNode, useEffect, useState } from "react";
 
 import { Save } from "lucide-react";
 
-import type {
-  AssistantActions,
-  ProfileActionResult,
-  ProfileSaveInput,
-} from "@internal/runtime/studio";
-import { AssistantActionsProvider } from "@internal/runtime/studio";
+import type { ProfileActionResult, ProfileSaveInput } from "@internal/runtime/studio";
 import type { ProfileSnapshot } from "@internal/types";
 import { editCvPath } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 
 import { AiAssistantEditor } from "./AiAssistantEditor";
+import type { AssistantActions } from "./AssistantActions";
+import { AssistantActionsProvider } from "./AssistantActions";
 
 type StudioChatProps = {
   initial: ProfileSnapshot;

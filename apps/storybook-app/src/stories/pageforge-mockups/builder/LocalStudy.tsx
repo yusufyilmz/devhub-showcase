@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 
-import { openDraft } from "./localDraft";
+import { openDraft } from "./local-draft";
 
 export type Autosave<T> = {
   initial?: T;

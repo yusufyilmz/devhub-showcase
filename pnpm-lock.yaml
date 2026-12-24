@@ -796,6 +796,9 @@ importers:
       '@internal/types':
         specifier: workspace:*
         version: link:../../packages/types
+      '@mystudio/services':
+        specifier: workspace:*
+        version: link:../../public-packages/services
       '@mystudio/ui':
         specifier: workspace:*
         version: link:../../public-packages/ui
@@ -905,6 +908,9 @@ importers:
       zod:
         specifier: 'catalog:'
         version: 4.6.7
+      zustand:
+        specifier: 'catalog:'
+        version: 5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     devDependencies:
       '@mystudio/devtools':
         specifier: workspace:*
@@ -1046,6 +1052,9 @@ importers:
       '@internal/types':
         specifier: workspace:*
         version: link:../types
+      '@mystudio/services':
+        specifier: workspace:*
+        version: link:../../public-packages/services
       '@mystudio/ui':
         specifier: workspace:*
         version: link:../../public-packages/ui
@@ -1104,15 +1113,9 @@ importers:
 
   packages/runtime:
     dependencies:
-      '@internal/config':
-        specifier: workspace:*
-        version: link:../config
       '@internal/types':
         specifier: workspace:*
         version: link:../types
-      '@internal/utils':
-        specifier: workspace:*
-        version: link:../utils
       '@mystudio/services':
         specifier: workspace:*
         version: link:../../public-packages/services
@@ -1153,9 +1156,6 @@ importers:
       '@internal/config':
         specifier: workspace:*
         version: link:../config
-      '@internal/runtime':
-        specifier: workspace:*
-        version: link:../runtime
       '@internal/utils':
         specifier: workspace:*
         version: link:../utils
@@ -1371,6 +1371,9 @@ importers:
       '@supabase/supabase-js':
         specifier: 'catalog:'
         version: 2.120.0(@opentelemetry/api@1.9.1)
+      '@testing-library/react':
+        specifier: 'catalog:'
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -1410,6 +1413,9 @@ importers:
       web-push:
         specifier: 'catalog:'
         version: 4.0.0(supports-color@10.2.2)
+      zustand:
+        specifier: 'catalog:'
+        version: 5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
 
   public-packages/ui:
     dependencies:

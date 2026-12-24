@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 import { cn } from "../../styles/cn";
-import { ListContext, type ListStyle } from "./ListContext";
+import { ListContext, type ListStyle } from "./list-context";
 
 export type ListProps = {
   children: ReactNode;

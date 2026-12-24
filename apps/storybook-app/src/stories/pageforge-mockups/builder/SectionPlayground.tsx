@@ -62,7 +62,7 @@ import type { Picking } from "./InlineText";
 import { InsertTray } from "./InsertTray";
 import { replaceDraft } from "./inserts";
 import type { Autosave } from "./LocalStudy";
-import type { SectionSnapshot } from "./localDraft";
+import type { SectionSnapshot } from "./local-draft";
 import type { TextGesture } from "./parts";
 import { SectionGrid } from "./SectionGrid";
 import { SectionPreview } from "./SectionPreview";

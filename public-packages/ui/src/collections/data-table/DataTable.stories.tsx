@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { expect } from "storybook/test";
 
+import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
 import { Media } from "../../displays/media/Media";
 import { Tag } from "../../feedback/tag";
@@ -26,7 +27,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../../overlays/dropdown-menu";
-import { VariantGallery } from "../../story-helpers/VariantGallery";
 import { FolderStack } from "../folder-stack/FolderStack";
 import { reviewFolders } from "../folder-stack/FolderStack.fixtures";
 import { ReviewTimeline } from "../timeline/Timeline.fixtures";
