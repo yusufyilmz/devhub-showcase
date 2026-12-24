@@ -1,9 +1,9 @@
+import { createSectionCatalog } from "@internal/pageforge/catalog";
 import { createStartingLayout, pageEditor } from "@internal/pageforge/pages";
 import { reviewPageLayout } from "@internal/pageforge/pages/assistant";
 import {
   applySectionCommands,
   copySection,
-  createSectionCatalog,
   readSection,
   type SectionCommand,
   serializeSection,

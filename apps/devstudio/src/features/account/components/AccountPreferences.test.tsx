@@ -3,13 +3,12 @@
 import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { companionStorage } from "@internal/assistant/companion";
-import { accountPreferenceSession } from "@internal/runtime/storage";
-import { useThemeStore } from "@internal/runtime/theme/provider";
+import { accountPreferenceSession, companionStorage } from "@internal/assistant/companion";
 import { effectOptions } from "@mystudio/ui/theme/appearance";
 
 import { AccountPreferences } from "@/features/account/components/AccountPreferences";
 import { readAccountPreferencesAction } from "@/features/account/services/account-preferences-action";
+import { themeStore } from "@/features/account/theme-store";
 
 import type { AccountPreferencesData } from "../services/account-preferences-data";
 
@@ -27,14 +26,14 @@ describe("Studio account preference sync", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
-    useThemeStore.setState({ activeMode: null, themePreferences: {} });
+    themeStore.setState({ activeMode: null, themePreferences: {} });
     localStorage.clear();
   });
 
   it("applies server-rendered values immediately", async () => {
     render(<AccountPreferences initial={saved} />);
-    expect(useThemeStore.getState().activeMode).toBe("dark");
-    expect(useThemeStore.getState().themePreferences).toEqual({ font: "serif" });
+    expect(themeStore.getState().activeMode).toBe("dark");
+    expect(themeStore.getState().themePreferences).toEqual({ font: "serif" });
     expect(companionStorage.readLayout("studio")).toMatchObject({ x: 1, y: 0 });
   });
 
@@ -54,7 +53,7 @@ describe("Studio account preference sync", () => {
       return Response.json({ saved: true });
     });
     render(<AccountPreferences initial={{ accountId, preferences }} />);
-    await act(async () => useThemeStore.setState({ themePreferences: {} }));
+    await act(async () => themeStore.setState({ themePreferences: {} }));
     expect(requests.every((patch) => Object.keys(patch).length <= 48)).toBe(true);
     const resets = Object.keys(preferences).filter((key) => key.startsWith("theme:"));
     expect(Object.assign({}, ...requests)).toEqual(
@@ -79,7 +78,7 @@ describe("Studio account preference sync", () => {
       const view = render(<AccountPreferences initial={{ accountId, preferences: {} }} />);
       await act(async () => {
         if (first === "activity") accountPreferenceSession.update("activity:studio", activity);
-        useThemeStore.getState().setActiveMode("light");
+        themeStore.setState({ activeMode: "light" });
         if (first === "theme") accountPreferenceSession.update("activity:studio", activity);
       });
       expect(view.getByRole("status")).toBeTruthy();
@@ -100,15 +99,15 @@ describe("Studio account preference sync", () => {
     vi.stubGlobal("fetch", patch);
 
     render(<AccountPreferences initial={saved} />);
-    await act(async () => useThemeStore.getState().setActiveMode("light"));
+    await act(async () => themeStore.setState({ activeMode: "light" }));
     expect(patch).toHaveBeenCalledOnce();
 
     await act(async () => refresh.resolve(saved));
-    expect(useThemeStore.getState().activeMode).toBe("light");
+    expect(themeStore.getState().activeMode).toBe("light");
   });
 
   it("honors an account reset even when the browser has an older preference", () => {
-    useThemeStore.setState({
+    themeStore.setState({
       activeMode: "light",
       themePreferences: { brand: "aqua", font: "serif" },
     });
@@ -117,8 +116,8 @@ describe("Studio account preference sync", () => {
         initial={{ accountId, preferences: { mode: null, "theme:brand": null } }}
       />,
     );
-    expect(useThemeStore.getState().activeMode).toBeNull();
-    expect(useThemeStore.getState().themePreferences).toEqual({ font: "serif" });
+    expect(themeStore.getState().activeMode).toBeNull();
+    expect(themeStore.getState().themePreferences).toEqual({ font: "serif" });
   });
 
   it("loads account values and saves only the fields changed by the user", async () => {
@@ -128,10 +127,10 @@ describe("Studio account preference sync", () => {
       return Response.json({ saved: true });
     });
     render(<AccountPreferences />);
-    await waitFor(() => expect(useThemeStore.getState().activeMode).toBe("dark"));
-    expect(useThemeStore.getState().themePreferences).toEqual({ font: "serif" });
+    await waitFor(() => expect(themeStore.getState().activeMode).toBe("dark"));
+    expect(themeStore.getState().themePreferences).toEqual({ font: "serif" });
     expect(companionStorage.readLayout("studio")).toMatchObject({ x: 1, y: 0 });
-    useThemeStore.getState().setActiveMode("light");
+    themeStore.setState({ activeMode: "light" });
     companionStorage.writeLayout("studio", { size: 100, x: 0.5, y: 0 });
     await waitFor(() => expect(patch).toHaveBeenCalledTimes(2));
     expect(patch).toHaveBeenNthCalledWith(1, { accountId, preferences: { mode: "light" } });

@@ -10,8 +10,8 @@ import { Check } from "@mystudio/ui/icons";
 import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
 
-import { usePreviewControls } from "../preview/usePreviewControls";
-import { resetThemeSetting } from "../shared/theme";
+import { resetThemeSetting } from "../../renderer/theme";
+import { usePreviewControls } from "../shared/usePreviewControls";
 
 const styles = [
   ["amarena", "Amarena", "Instrument Serif"],

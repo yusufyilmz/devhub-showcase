@@ -4,8 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createEmptyProfile, cvLibraryWriteSchema } from "@internal/types";
 
-import { CvVersions } from "./CvVersions";
-import { OwnerCvLibrary } from "./OwnerCvLibrary";
+import { OwnerCvVersions } from "./OwnerCvVersions";
 
 const actions = vi.hoisted(() => ({ load: vi.fn(), save: vi.fn() }));
 vi.mock("../../../app/api/cv-variants/actions", () => ({
@@ -27,11 +26,7 @@ describe("saved CV versions", () => {
       const library = cvLibraryWriteSchema.parse(input);
       return { ok: true, revision: library.revision + 1, variants: library.variants };
     });
-    render(
-      <OwnerCvLibrary profileId={snapshot.id}>
-        <CvVersions snapshot={snapshot} />
-      </OwnerCvLibrary>,
-    );
+    render(<OwnerCvVersions profileId={snapshot.id} snapshot={snapshot} />);
     const button = (name: string) => screen.getByRole("button", { name });
     await waitFor(() =>
       expect(button("Create fresh version from profile").hasAttribute("disabled")).toBe(false),

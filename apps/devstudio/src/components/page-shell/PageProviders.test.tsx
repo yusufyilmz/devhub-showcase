@@ -3,16 +3,16 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { companionStorage } from "@internal/assistant/companion";
+import { accountPreferenceSession, companionStorage } from "@internal/assistant/companion";
 import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
-import { accountPreferenceSession } from "@internal/runtime/storage";
-import { useThemeStore } from "@internal/runtime/theme/provider";
 import { AgentCompanion } from "@mystudio/ui/agent-companion";
 import { CompanionSettings } from "@mystudio/ui/appearance";
 import { Dialog } from "@mystudio/ui/dialog";
 import { useThemeControls } from "@mystudio/ui/theme/context";
 import { PortfolioAppearanceDialogContent } from "@mystudio/ui/theme-toggle";
 import { useNotification } from "@mystudio/ui/toast";
+
+import { themeStore } from "@/features/account/theme-store";
 
 import { PageProviders } from "./PageProviders";
 
@@ -49,7 +49,7 @@ describe("PageProviders", () => {
 
   afterEach(() => {
     cleanup();
-    useThemeStore.setState({ activeMode: null, themePreferences: {} });
+    themeStore.setState({ activeMode: null, themePreferences: {} });
     document.documentElement.removeAttribute("class");
     for (const key of ["accent", "brand", "iconColor", "mode", "spacing", "theme"]) {
       delete document.documentElement.dataset[key];
@@ -90,7 +90,7 @@ describe("PageProviders", () => {
   });
 
   it("resets the dialog to system mode and page defaults in one action", () => {
-    useThemeStore.setState({
+    themeStore.setState({
       activeMode: "dark",
       themePreferences: { brand: "aqua", spacing: "spacious" },
     });
@@ -104,14 +104,14 @@ describe("PageProviders", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Reset appearance" }));
-    expect(useThemeStore.getState()).toMatchObject({ activeMode: "system", themePreferences: {} });
+    expect(themeStore.getState()).toMatchObject({ activeMode: "system", themePreferences: {} });
     expect(document.documentElement.dataset.mode).toBe("light");
     expect(document.documentElement.dataset.accent).toBe("cyan");
     expect(document.documentElement.dataset.spacing).toBeUndefined();
   });
 
   it("applies runtime appearance on the root and exposes its live mode toggle", () => {
-    useThemeStore.setState({
+    themeStore.setState({
       activeMode: "light",
       themePreferences: { brand: "aqua", spacing: "spacious" },
     });
@@ -128,8 +128,8 @@ describe("PageProviders", () => {
     expect(root.dataset.spacing).toBe("spacious");
     fireEvent.click(screen.getByRole("button", { name: "light" }));
     expect(root.classList.contains("dark")).toBe(true);
-    expect(useThemeStore.getState().activeMode).toBe("dark");
-    act(() => useThemeStore.setState({ themePreferences: {} }));
+    expect(themeStore.getState().activeMode).toBe("dark");
+    act(() => themeStore.setState({ themePreferences: {} }));
     expect(root.dataset.accent).toBe("cyan");
     expect(root.dataset.spacing).toBeUndefined();
   });

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { pageForgePageContentSchema } from "@internal/types";
 
-import { pageForgeStarters } from "../../templates/templates";
+import { pageForgeStarters } from "../../catalog/templates/templates";
 import { TemplateLivePreview } from "./TemplateLivePreview";
 
 const starter = pageForgeStarters.find(({ id }) => id === "restaurant-menu");

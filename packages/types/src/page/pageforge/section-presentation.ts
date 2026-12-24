@@ -42,6 +42,9 @@ const surface = {
     "milky-way",
     "platform",
     "login-orbit",
+    "eclipse",
+    "folded-light",
+    "portfolio-halo",
   ]),
   lighting: z.enum(["none", "ambient", "directional", "accent", "edge"]),
   material: z.enum([

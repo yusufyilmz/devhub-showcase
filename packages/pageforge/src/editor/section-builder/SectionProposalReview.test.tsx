@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createSectionPreset } from "../../sections";
+import { createSectionPreset } from "../../document/sections";
 import { SectionProposalReview } from "./SectionProposalReview";
 
 const original = createSectionPreset({ kind: "services" }, () => crypto.randomUUID());

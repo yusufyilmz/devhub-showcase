@@ -6,7 +6,7 @@
 
 For an image behind several sections, set the [row background in Page Builder](../README.md#build-a-full-width-hero). The row stores the site image in `backgroundAssetId`. Muted, tinted and gradient surfaces become translucent over that image. A transparent section inherits the text colors of the surface underneath. Its content can stay at reading width while the row fills the page.
 
-The [composition renderer](../src/editor/preview/ComposedSection.tsx) sends decoration to SectionBackground. A section without decoration stays transparent and static. The foreground Cover has its own image, crop, alternative text and visibility. Hiding decoration leaves the Cover and readable content in place.
+The [composition renderer](../src/renderer/ComposedSection.tsx) sends decoration to SectionBackground. A section without decoration stays transparent and static. The foreground Cover has its own image, crop, alternative text and visibility. Hiding decoration leaves the Cover and readable content in place.
 
 | [Shared Background](../../../public-packages/ui/src/layout/background/types.ts) | Saved under `document.background` |
 | --- | --- |
@@ -51,8 +51,8 @@ The editor uses typed slots. Arbitrary CSS, event handlers, React children, `asC
 
 ## Editing and verification
 
-[Section commands](../src/sections/fields.ts) patch individual options within a layer or card mode. A different gradient type or presentation kind replaces its previous options. Selecting a named gradient clears the custom gradient and vice versa. Reset a nested group before setting a complete replacement of the same kind.
+[Section commands](../src/document/sections/fields.ts) patch individual options within a layer or card mode. A different gradient type or presentation kind replaces its previous options. Selecting a named gradient clears the custom gradient and vice versa. Reset a nested group before setting a complete replacement of the same kind.
 
-- [Schema coverage](../src/editor/section-builder/SurfaceFields.test.ts) checks public option types and JSON round trips. [Command tests](../src/sections/fields.test.ts) cover patches, replacements and reset.
+- [Schema coverage](../src/editor/section-builder/SurfaceFields.test.ts) checks public option types and JSON round trips. [Command tests](../src/document/sections/fields.test.ts) cover patches, replacements and reset.
 - In local Storybook, try [background visibility](http://localhost:6006/?path=/story/section-builder-surfacefields--restore-background), [card controls](http://localhost:6006/?path=/story/section-builder-surfacefields--card-presentation) and [project media and team](http://localhost:6006/?path=/story/preview-surfacecard--project). Check captions at phone width, disclosure with Enter and hover dismissal with Escape.
-- [Saved rendering tests](../src/editor/preview/SurfaceCard.test.tsx) check visibility and links. The [local database test](../../../apps/devstudio/supabase/tests/pageforge-builder.test.ts) verifies hidden card slots and image IDs on current and historical public reads. The existing release checks and same-site image approval still apply.
+- [Saved rendering tests](../src/renderer/SurfaceCard.test.tsx) check visibility and links. The [local database test](../../../apps/devstudio/supabase/tests/pageforge-builder.test.ts) verifies hidden card slots and image IDs on current and historical public reads. The existing release checks and same-site image approval still apply.

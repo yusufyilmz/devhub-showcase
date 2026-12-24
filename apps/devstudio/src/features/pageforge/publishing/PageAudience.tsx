@@ -8,6 +8,7 @@ import { Badge } from "@mystudio/ui/badge";
 import { Button } from "@mystudio/ui/button";
 import { Chip } from "@mystudio/ui/chip";
 import { Globe, Lock } from "@mystudio/ui/icons";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import { pagePath, previewPath, releasePath, sitePath } from "../routes";
 
@@ -61,17 +62,10 @@ export function PageAudience({
     { label: copy.after, name: title, path: nextPath, visible: available },
   ];
   return (
-    <main
-      className="mx-auto grid w-full max-w-5xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
+    <StudioPage
+      back={{ href: pagePath(siteId, pageId), label: copy.back }}
+      title={format(copy.title, { title })}
     >
-      <Button className="w-fit" href={pagePath(siteId, pageId)} variant="link">
-        {copy.back}
-      </Button>
-      <h1 className="max-w-2xl text-3xl font-semibold wrap-anywhere md:text-5xl">
-        {format(copy.title, { title })}
-      </h1>
       <div aria-live="polite" className="grid gap-md md:grid-cols-2">
         {states.map(({ label, visible, path, name }, index) => {
           const Icon = visible ? Globe : Lock;
@@ -136,6 +130,6 @@ export function PageAudience({
           </Button>
         </div>
       </form>
-    </main>
+    </StudioPage>
   );
 }

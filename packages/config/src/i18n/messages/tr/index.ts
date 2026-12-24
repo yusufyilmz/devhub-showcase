@@ -1,4 +1,5 @@
 import type { Messages } from "../en";
+import { appearanceTr } from "./appearance";
 import { calendarTr } from "./calendar";
 import { chatTr } from "./chat";
 import { fitnessTr } from "./fitness";
@@ -10,6 +11,7 @@ import { sectionsTr } from "./sections";
 import { studioTr } from "./studio";
 
 export const tr: Messages = {
+  appearance: appearanceTr,
   calendar: calendarTr,
   chat: chatTr,
   fitness: fitnessTr,

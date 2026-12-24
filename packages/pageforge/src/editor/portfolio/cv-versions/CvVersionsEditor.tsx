@@ -8,6 +8,8 @@ import { CvJobReview } from "./CvJobReview";
 import { CvVersionFields } from "./CvVersionFields";
 import type { CvLibrary, CvVersionsProps } from "./types";
 
+export type { CvLibraryActions, CvLibraryResult } from "./types";
+
 export function CvVersionsEditor({
   profile,
   sourceRevision,

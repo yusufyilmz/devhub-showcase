@@ -51,10 +51,29 @@ module.exports = {
     },
     {
       comment: "The section builder runs on both client and server with no UI or service bindings.",
-      from: { path: "^packages/pageforge/src/(?!editor/)" },
+      from: { path: "^packages/pageforge/src/(?!editor/|renderer/)" },
       name: "pageforge-shared-contracts-only",
       severity: "error",
-      to: { path: "^(packages/(?!pageforge/src/(?!editor/)|types/)|public-packages/ui/)" },
+      to: {
+        path: "^(packages/(?!pageforge/src/(?!editor/|renderer/)|types/)|public-packages/ui/)",
+      },
+    },
+    {
+      comment: "Document rules stay independent of the designs. Only a starting layout reads them.",
+      from: {
+        path: "^packages/pageforge/src/document/",
+        pathNot: "\\.test\\.tsx?$|/pages/starting-layout\\.ts$",
+      },
+      name: "pageforge-document-without-catalog",
+      severity: "error",
+      to: { path: "^packages/pageforge/src/catalog/" },
+    },
+    {
+      comment: "The renderer also draws public pages, so it never loads an editor. Stories may.",
+      from: { path: "^packages/pageforge/src/renderer/", pathNot: "\\.stories\\.tsx$" },
+      name: "pageforge-renderer-without-editor",
+      severity: "error",
+      to: { path: "^packages/(?!pageforge/src/(?!editor/)|types/|config/)" },
     },
     {
       comment: "PageForge editors use the current design system and portable page contracts.",

@@ -54,9 +54,7 @@ function exportAliases(folder: string, parent = "packages"): Alias[] {
 
 /** Points workspace package imports at their source, so tests need no build. */
 export const workspaceAliases: Alias[] = [
-  ...["assistant", "config", "lib", "runtime", "types", "utils"].flatMap((folder) =>
-    exportAliases(folder),
-  ),
+  ...["assistant", "config", "lib", "types", "utils"].flatMap((folder) => exportAliases(folder)),
   ...exportAliases("services", "public-packages"),
   ...exportAliases("ui", "public-packages"),
 ];

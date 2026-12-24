@@ -13,9 +13,9 @@ import { MoveButtons } from "@mystudio/ui/sortable-list";
 import { Switch } from "@mystudio/ui/switch";
 import { TextField } from "@mystudio/ui/text-field";
 
-import type { SectionCommand } from "../../sections/command-schema";
-import { sectionReferences } from "../../sections/identity";
-import { samplePostingLabel } from "../../sections/search-layouts";
+import { samplePostingLabel } from "../../catalog/sections/search-layouts";
+import type { SectionCommand } from "../../document/sections/command-schema";
+import { sectionReferences } from "../../document/sections/identity";
 import { AssetField, Choice } from "../shared/DesignFields";
 
 export type Dispatch = (commands: SectionCommand[], focus?: string) => boolean;

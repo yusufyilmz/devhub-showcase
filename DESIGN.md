@@ -307,7 +307,7 @@ Give each screen a clear heading and primary action. Group related content with 
 
 ### Consumer workflow
 
-Check the [catalog](public-packages/ui/CATALOG.md#component-index) and [exports](public-packages/ui/package.json). Reuse the closest component, supply app data and actions through props, then compare the story and consuming screen at the same width and theme.
+Check the [catalog](UI-CATALOG.md#component-index) and [exports](public-packages/ui/package.json). Reuse the closest component, supply app data and actions through props, then compare the story and consuming screen at the same width and theme.
 
 ### Product surfaces
 
@@ -374,7 +374,7 @@ MyStudio’s [global stylesheet](apps/devstudio/src/styles/globals.css) scans ap
 | Shadcn semantic token | `public-packages/ui/src/styles/tokens/color/palettes.css` |
 | Document defaults | `public-packages/ui/src/styles/foundation/document.css` |
 | Section layout | [Section](public-packages/ui/src/sections/core/section/Section.tsx) |
-| Site header or nav | [Header](public-packages/ui/src/layout/header/Header.tsx) and [navigation](public-packages/ui/CATALOG.md#navigation) |
+| Site header or nav | [Header](public-packages/ui/src/layout/header/Header.tsx) and [navigation](UI-CATALOG.md#navigation) |
 
 Use [platform primitives](public-packages/ui/src/styles/tokens/color/platform.css) for Platform-specific values. For published sites, check the [PageForge palette and section rules](packages/pageforge/docs/portfolio-presentation.md).
 
@@ -394,7 +394,7 @@ Use [ColorPicker](public-packages/ui/src/theme/color-picker/ColorPicker.tsx) fro
 
 Use `ThemeScope` from `@mystudio/ui/theme-scope` to preview a [theme preset](public-packages/ui/src/theme/model/appearance-presets.ts). For example, `<ThemeScope theme="paper" mode="light">` applies the Paper design to one subtree. Use a brand override to change the accent while keeping the layout. Check overlays rendered outside the scope separately.
 
-UI includes its own [appearance choices](public-packages/ui/src/theme/model/appearance.ts) and [preference normalization](public-packages/ui/src/theme/model/preferences.ts). The host supplies persistence through `ThemeContext` from `@mystudio/ui/theme/context`. [Theme application](public-packages/ui/src/theme/document/index.ts) restores preferences before paint and writes them to the page. MyStudio saves changes through its [theme store](packages/runtime/src/theme/theme-store.ts).
+UI includes its own [appearance choices](public-packages/ui/src/theme/model/appearance.ts) and [preference normalization](public-packages/ui/src/theme/model/preferences.ts). The host supplies persistence through `ThemeContext` from `@mystudio/ui/theme/context`. [Theme application](public-packages/ui/src/theme/document/index.ts) restores preferences before paint and writes them to the page. Each app creates a store with `createThemeStore` and passes it to the [theme provider](public-packages/ui/src/theme/provider/ThemeProvider.tsx) from `@mystudio/ui/theme/provider`.
 
 For a persisted choice, [synchronize the packaged model](docs/reference/shared-packages.md#synchronize-persisted-choices). Use `appearanceOptions[key]` for the allowed list and `AppearanceValue<typeof key>` for its type. The list includes intensity and [46 effect overrides](#effects-and-motion-variables).
 
@@ -742,7 +742,7 @@ Check the [effect presets and recipes](public-packages/ui/src/styles/tokens/effe
 | `data-lighting` | ambient, directional, accent, edge |
 | `data-fill` | gradient |
 | `data-mask` | fade-right, fade-bottom, feathered, clip, diagonal, radial-reveal |
-| `data-background-effect` | aurora, mesh, orbs, grid, spotlight, waves, grain, milky-way, platform, login-orbit |
+| `data-background-effect` | aurora, mesh, orbs, grid, spotlight, waves, grain, milky-way, platform, login-orbit, eclipse, folded-light, portfolio-halo |
 | `data-background-image` | topo, constellation, triangles, circuit, rings, blobs |
 | `data-text-effect` | gradient, word-in |
 | `data-hover` | lift |
@@ -871,7 +871,7 @@ Published chrome includes fixed 10px navigation and language triggers. Studio bu
 
 ### 05 Shared UI component contracts
 
-The recipes below are the pieces that define the look, in the same sense as Airbnb's search bar, listing card, and primary button. Controls, sections, editors, and chat surfaces from `public-packages/ui` are listed in [the UI catalog](public-packages/ui/CATALOG.md). Visual rules stay here. The catalog is the inventory. Package catalogs are generated with `pnpm generate:catalogs`; edit `catalog.guide.md` for written guidance and run `pnpm check:catalogs` to verify the outputs.
+The recipes below are the pieces that define the look, in the same sense as Airbnb's search bar, listing card, and primary button. Controls, sections, editors, and chat surfaces from `public-packages/ui` are listed in [the UI catalog](UI-CATALOG.md). Visual rules stay here. The catalog is the inventory. Package catalogs are generated with `pnpm generate:catalogs`; edit `catalog.guide.md` for written guidance and run `pnpm check:catalogs` to verify the outputs.
 
 #### Toggle controls
 
@@ -993,7 +993,7 @@ Use the named variants instead of setting size by hand. `h1`–`h6` map to the t
 
 ### 06 Navigation and page chrome
 
-In [Navigation](public-packages/ui/CATALOG.md#navigation), keep related parts beside the parent and import them from the same package entry. For example, `@mystudio/ui/sidebar` provides `Sidebar`, `TeamSwitcher`, `NavMain`, `SidebarNavigationList`, `SidebarNavRow` and `NavUser`. These parts share the sidebar’s collapsed state. Each keeps its own Figma master, story and tests.
+In [Navigation](UI-CATALOG.md#navigation), keep related parts beside the parent and import them from the same package entry. For example, `@mystudio/ui/sidebar` provides `Sidebar`, `TeamSwitcher`, `NavMain`, `SidebarNavigationList`, `SidebarNavRow` and `NavUser`. These parts share the sidebar’s collapsed state. Each keeps its own Figma master, story and tests.
 
 #### Platform and Studio layouts
 
@@ -1068,7 +1068,7 @@ Compose [ChatWindow](public-packages/ui/src/chat/chat-window/ChatWindow.tsx) wit
 
 #### Section library
 
-Find the [section primitives](public-packages/ui/CATALOG.md#sections) in `public-packages/ui/src/sections`. Use `Card` for service items and `RadioButton` for labelled choices in `RadioGroup`. Pass the form name and selected value to the group. Existing `SectionCard` wrappers and custom `RadioGroupItem` labels remain supported.
+Find the [section primitives](UI-CATALOG.md#sections) in `public-packages/ui/src/sections`. Use `Card` for service items and `RadioButton` for labelled choices in `RadioGroup`. Pass the form name and selected value to the group. Existing `SectionCard` wrappers and custom `RadioGroupItem` labels remain supported.
 
 Use `@mystudio/ui/section` for the shared frame. It accepts a background, header, cover, content and footer. Keep screen-specific headings, item counts and calls to action in the consumer.
 
@@ -1108,9 +1108,9 @@ Use the shared section frame for reusable presentation. The feature supplies dat
 
 #### Website templates
 
-Templates are editorial compositions assembled from reusable sections. Each template has its own **independent brand identity** (palette, type pairing, imagery), expressed through `data-portfolio-theme` and section settings, not by forking shared components. A template never copies a shared control: it composes `public-packages/ui` components and sections, and it adds only a layout and art direction. Template starters live in `packages/pageforge/src/templates/block-templates.ts`.
+Templates are editorial compositions assembled from reusable sections. Each template has its own **independent brand identity** (palette, type pairing, imagery), expressed through `data-portfolio-theme` and section settings, not by forking shared components. A template never copies a shared control: it composes `public-packages/ui` components and sections, and it adds only a layout and art direction. Template starters live in `packages/pageforge/src/catalog/templates/block-templates.ts`.
 
-The [Editorial Portfolio starter](packages/pageforge/src/portfolio/starters.ts) uses PageForge's cover, split and flow layouts. The Split layout keeps the aside in view while the main content scrolls when the page container is at least 48rem wide. Below that width, the aside follows the main content in reading order.
+The [Editorial Portfolio starter](packages/pageforge/src/catalog/templates/portfolio-starters.ts) uses PageForge's cover, split and flow layouts. The Split layout keeps the aside in view while the main content scrolls when the page container is at least 48rem wide. Below that width, the aside follows the main content in reading order.
 
 #### App templates
 
@@ -1277,7 +1277,7 @@ Choose the plan that owns the master. Use the [same checklist](#execution-checkl
 ### Scope and reuse
 
 1. Record the task, owner, baseline revision, page and node IDs, allowed edits and exclusions. For a review, collect evidence only. For a Figma or React change, edit the requested side and report differences on the other. For paired work, verify each independently.
-2. Check the [Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1174-1041) by purpose, aliases and properties. Compare each visible part with the [catalog](public-packages/ui/CATALOG.md#component-index), exports, story, tests and actual consumer. Record the master and variant IDs, public import or parent slot, decision and reason. Reuse a variant or compose existing primitives before adding a new contract.
+2. Check the [Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1174-1041) by purpose, aliases and properties. Compare each visible part with the [catalog](UI-CATALOG.md#component-index), exports, story, tests and actual consumer. Record the master and variant IDs, public import or parent slot, decision and reason. Reuse a variant or compose existing primitives before adding a new contract.
 3. Preserve IDs, keys, swaps, properties, overrides, prototype links and reference specimens. Check icon size, stroke, contrast and accessibility on the parent. Keep decorative icons hidden from assistive technology. Report missing states or slots to the owner.
 4. For parallel reviews, use one owner per folder and coordinate sequential Figma calls. Follow [checkout and Storybook rules](AGENTS.md) for implementation. Keep publication separate from verification.
 
@@ -1439,7 +1439,7 @@ Use these names for Figma pages and compositions. Existing URLs stay the same.
 - [ ] **StudioLayout.** Compose [StudioHeader](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--header) with workspace links, optional search and tools, examples, help and theme mode. Include [StudioFooter](http://localhost:6006/?path=/story/ui-src-studio-layout-studiolayout--footer) and an editor composition with the footer hidden.
 - [ ] **[Footer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=713-5815).** Preserve the newer styling. Compare [all variants](http://localhost:6006/?path=/story/ui-layout-footer--all-variants), [saved portfolio](http://localhost:6006/?path=/story/ui-layout-footer--saved-portfolio) and [mobile](http://localhost:6006/?path=/story/ui-layout-footer--mobile). Cover owner or product identity, description, grouped links or custom navigation, Explore and contact links, optional action and platform invitation, credit or copyright, language and theme settings. Check missing optional content and stacked mobile rows.
 
-The [root PageLayout](apps/devstudio/src/components/page-shell/PageLayout.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) scopes appearance. [Runtime theme storage](packages/runtime/src/theme/theme-storage.ts) owns saved preferences. Keep shared components independent of page ownership.
+The [root PageLayout](apps/devstudio/src/components/page-shell/PageLayout.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) scopes appearance. The [UI theme store](public-packages/ui/src/theme/provider/theme-store.ts) holds saved preferences under the key each app supplies. Keep shared components independent of page ownership.
 
 ### Appearance and pickers
 

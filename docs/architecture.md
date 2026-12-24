@@ -17,7 +17,6 @@ Use this guide for package ownership, request boundaries and data flow. For a ne
 | `packages/lib` | Domain operations, private persistence and Studio rate-limit policies |
 | [`public-packages/services`](../public-packages/services/README.md) | Authentication, billing, Redis cache, fixed-window rate limiting, notifications, browser storage and the signed-in user cache in one package with separate entry points |
 | `packages/assistant` | Chat screens, companion guides, model orchestration, proposals and PDF rendering. Domain services authorize persisted changes. |
-| `packages/runtime` | MyStudio browser state with no single owner: theme, storage key names, account preferences and shared Studio contexts. Exclude private payloads from telemetry. |
 | `packages/trello` | Board integration |
 | [`public-packages/devtools`](../public-packages/devtools/README.md) | Reusable commands, generators, deployment tools and [TypeScript, Biome, tsdown and check presets](../public-packages/devtools/README.md#shared-presets). The [Studio tools](../public-packages/devtools/README.md#studio-tools) stay out of the npm build. [Design snapshots](../public-packages/devtools/mystudio/configs/ui-effects) live with Studio’s check settings. |
 | [`public-packages/ui`](../public-packages/ui/README.md) | Reusable controls, layouts, theme tokens and foundation CSS. Import through the [`@mystudio/ui` subpaths](../public-packages/ui/package.json). |
@@ -73,9 +72,7 @@ flowchart TD
   App["apps/devstudio"] --> UI["public-packages/ui"]
   App --> Assistant["packages/assistant"]
   App --> Config["packages/config"]
-  App --> Runtime["packages/runtime"]
   App --> Types["packages/types"]
-  Runtime --> Types
   Assistant --> Config
   Assistant --> Types
 ```

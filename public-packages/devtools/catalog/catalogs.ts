@@ -7,6 +7,7 @@ import { parse } from "yaml";
 import { renderHbs } from "../shared/render-hbs.ts";
 import { workspacePatterns as projectPatterns, repoRoot } from "../shared/repository.ts";
 import { catalogQuery, catalogTitle, migrateCatalog, packageGuidance } from "./guidance.ts";
+import { catalogOutputs, rebaseLinks } from "./outputs.ts";
 import { code } from "./table.ts";
 
 export type RegistryRenderer = (template: string, registry: unknown, owner: string) => string;
@@ -40,7 +41,7 @@ interface WorkspacePackage {
   relative: string;
 }
 
-const header = "<!-- Generated catalog. Edit catalog.guide.md and regenerate. -->\n\n";
+const header = (guide: string) => `<!-- Generated catalog. Edit ${guide} and regenerate. -->\n\n`;
 const packageTemplatePath = fileURLToPath(new URL("./templates/template.hbs", import.meta.url));
 function sharedCatalogSource(
   pkg: WorkspacePackage,
@@ -201,15 +202,16 @@ function validateManifest(
     for (const [name, specifier] of Object.entries(manifest[group] ?? {}))
       validateDependency(name, specifier, catalogs, manifest.name);
 }
-function catalogSource(root: string, pkg: WorkspacePackage, cliReadme: string) {
+function catalogSource(root: string, pkg: WorkspacePackage, cliReadme: string, output?: string) {
   const guidePath = path.join(pkg.directory, "catalog.guide.md");
-  const catalogPath = path.join(pkg.directory, "CATALOG.md");
+  const localPath = path.join(pkg.directory, "CATALOG.md");
+  const catalogPath = output ? path.join(root, output) : localPath;
   safePath(root, guidePath);
   safePath(root, catalogPath);
   const guide = fs.existsSync(guidePath) ? fs.readFileSync(guidePath, "utf8") : undefined;
   const migrate =
-    guide === undefined && fs.existsSync(catalogPath)
-      ? migrateCatalog(pkg.manifest.name, fs.readFileSync(catalogPath, "utf8"))
+    guide === undefined && !output && fs.existsSync(localPath)
+      ? migrateCatalog(pkg.manifest.name, fs.readFileSync(localPath, "utf8"))
       : undefined;
   return {
     catalogPath,
@@ -222,6 +224,7 @@ function renderTemplate(
   source: string,
   pkg: WorkspacePackage,
   renderRegistry?: RegistryRenderer,
+  output?: string,
 ): string {
   let rendered = source.replace(/<!-- catalog:([\w-]+) -->/g, (_marker, name: string) => {
     if (name !== "package") throw new Error(`Unknown catalog marker ${name} in ${pkg.relative}`);
@@ -238,7 +241,9 @@ function renderTemplate(
   }
   if (/<!--\s*(?:catalog|registry):/.test(rendered))
     throw new Error(`Malformed or unresolved catalog marker in ${pkg.relative}`);
-  return `${header}${rendered.trimEnd()}\n`;
+  if (!output) return `${header("catalog.guide.md")}${rendered.trimEnd()}\n`;
+  const moved = rebaseLinks(rendered, pkg.relative, path.posix.dirname(output));
+  return `${header(path.posix.join(pkg.relative, "catalog.guide.md"))}${moved.trimEnd()}\n`;
 }
 function same(file: string, content: string) {
   return fs.existsSync(file) && fs.readFileSync(file, "utf8") === content;
@@ -280,13 +285,15 @@ export function generateCatalogs(options: CatalogOptions = {}): CatalogResult {
   if (options.package && !selected.length)
     throw new Error(`Unknown workspace package: ${options.package}`);
   const packages = selected.filter((pkg) => !isPlaceholder(pkg));
+  const outputs = catalogOutputs(root);
   const plans = packages.map((pkg) => {
     validateManifest(pkg.manifest, catalogs);
-    const template = catalogSource(root, pkg, cliReadme);
+    const output = outputs.get(pkg.manifest.name);
+    const template = catalogSource(root, pkg, cliReadme, output);
     return {
       ...template,
       pkg,
-      rendered: renderTemplate(template.source, pkg, options.renderRegistry),
+      rendered: renderTemplate(template.source, pkg, options.renderRegistry, output),
     };
   });
   const result: CatalogResult = {

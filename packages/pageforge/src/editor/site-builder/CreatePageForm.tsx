@@ -7,6 +7,7 @@ import type { PageForgeSettings } from "@internal/types/page";
 import { Button } from "@mystudio/ui/button";
 import { ArrowDown, ArrowUp, Columns2, FileText, PanelTop, X } from "@mystudio/ui/icons";
 import { SectionHeading } from "@mystudio/ui/section-heading";
+import { StudioPage } from "@mystudio/ui/studio";
 import { TextField } from "@mystudio/ui/text-field";
 
 import {
@@ -16,8 +17,8 @@ import {
   type StartingSection,
   startingLayouts,
   startingSections,
-} from "../../pages/starting-layout";
-import { PageDocument } from "../preview/PageDocument";
+} from "../../document/pages/starting-layout";
+import { PageDocument } from "../../renderer/PageDocument";
 
 type State = { title: string; error?: string };
 type Labels = Messages["studio"]["create"];
@@ -278,11 +279,7 @@ export function CreatePageForm({
     });
   }
   return (
-    <main
-      className="mx-auto grid w-full max-w-screen-2xl gap-lg px-md py-xl md:px-xl"
-      id="admin-content"
-      tabIndex={-1}
-    >
+    <StudioPage width="2xl">
       <SectionHeading
         actions={
           <Button href={back} variant="link">
@@ -388,6 +385,6 @@ export function CreatePageForm({
           start={start}
         />
       </div>
-    </main>
+    </StudioPage>
   );
 }

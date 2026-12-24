@@ -4,6 +4,7 @@
 
 ## Contents
 
+- [Visitor theme, mouse glow, account saving and notification bell](#shared-visitor-theme)
 - [UI component families and section imports](#ui-component-families)
 - [Mystudio shared UI migration](#mystudio-shared-ui-migration), including portfolio access, reviews, sign-in, theme switching, the UI foundation and standalone controls
 - [UI typography](#ui-typography)
@@ -539,6 +540,27 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 3. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-options--scoped-editor) at `/?path=/story/ui-editors-appearance-appearance-options--scoped-editor`. Select a visual color mode and palette and open the select fields. **Expected:** The selected mode and palette carry over to the fields. The visual selection callbacks run once each. **Manual result:** **Not run**.
 4. [Open the fixture](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-options--effects) at `/?path=/story/ui-editors-appearance-appearance-options--effects`. Keep the Storybook page in Light, select Dark in the inspector and read the outline button before hovering. **Expected:** The preview changes its background and inherited text together. The surrounding page stays Light. **Manual result:** **Not run**.
 
+## shared visitor theme
+
+**Turkish theme panel, mouse glow, account theme saving and the notification bell**
+
+**Scope/status:** Implemented in `@mystudio/ui`. Studio uses the theme provider and Turkish text.
+
+**Prerequisites** — Studio on port 3001 (`pnpm dev:devstudio`), a fresh signed-out browser with a mouse, a disposable account for the signed-in steps, and Storybook (`pnpm storybook`) for the notification bell.
+
+**Manual result:** Not run. Automated checks are separate evidence.
+
+| Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Sign-in](http://localhost:3001/login?lang=tr) | `/login` | Open Appearance controls, then Theme settings. Search "köşeler". | The dialog, categories, settings, options and buttons are Turkish and the search finds Corners. | Not run |
+| 2 | [Sign-in](http://localhost:3001/login?lang=en) | `/login` | Open the same panel. | The text is English. | Not run |
+| 3 | [Home](http://localhost:3001/) | `/` | Move the mouse. In Effects, Motion accessibility, turn Allow pointer effects off, then on. | The glow follows the pointer, disappears at once when off and returns when on. | Not run |
+| 4 | [Home](http://localhost:3001/) | `/` | Turn on the system's reduced motion setting and move the mouse. | No glow, whatever the panel says. | Not run |
+| 5 | [Home](http://localhost:3001/) | `/` | Change the mode and a font, open a second tab, change them there. Reload. | Both tabs match and the page does not flash another theme. | Not run |
+| 6 | [Studio](http://localhost:3001/studio) | `/studio` | Sign in, change the theme, reload, then sign out. | The account theme saves. Sign-out restores the choices made as a guest. | Not run |
+| 7 | [Studio](http://localhost:3001/studio) | `/studio` | Signed in, go offline and change the theme. Go online and return to the tab. | A message says preferences could not sync, then clears after the retry. | Not run |
+| 8 | [Storybook](http://localhost:6006/?path=/docs/ui-socials-notifications--docs) | Storybook | Open the bell stories with Turkish copy, links and the offline notice. | Text is Turkish, items and "See all" are links, and the notice is announced. | Not run |
+
 ## appearance
 
 **Interface themes, color mode, portfolio swatches and stored preferences**
@@ -834,7 +856,7 @@ Use the Node version from [`.nvmrc`](../../.nvmrc), the pinned pnpm version and 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | Run `pnpm generate:catalogs` twice, then `pnpm check:catalogs`. | The second run writes nothing and check mode passes. | Passed locally for all 14 workspaces. |
-| 2 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | Run `pnpm generate:catalogs --package=@mystudio/ui` and `pnpm check:catalogs --package=@mystudio/ui`. Open the [UI catalog](../../public-packages/ui/CATALOG.md). | The component index retains descriptions and links. The lookup command and manifest link replace the export, script and dependency tables. | Passed locally. |
+| 2 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | Run `pnpm generate:catalogs --package=@mystudio/ui` and `pnpm check:catalogs --package=@mystudio/ui`. Open the [UI catalog](../../UI-CATALOG.md). | The component index retains descriptions and links. The lookup command and manifest link replace the export, script and dependency tables. | Passed locally. |
 | 3 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | In a disposable workspace, change a guide and run `pnpm check:catalogs --root=<fixture> --package=<name>`. Run the regeneration command it prints and check again. | Check mode reports the stale catalog without writing it. Regeneration clears the error. | Passed locally in a disposable package. |
 | 4 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | Run `pnpm --filter @mystudio/devtools exec vitest run catalog lookup checks/check-catalogs.test.ts cli-client.test.ts`. | Fixtures verify guide migration, read-only checks, validation, registry markers, symbol discovery and coverage hints. An export-only edit changes lookup results without making the catalog stale. | Passed locally in automated fixtures. |
 | 5 | [Repository](https://github.com/yusufyilmz/mystudio) | `/yusufyilmz/mystudio` | Run `pnpm --silent lookup Button --package @mystudio/ui --limit 2`. Repeat with `ButtonProps`. | Both resolve to `@mystudio/ui/button`. The component has a catalog reference. A type needs no individual catalog entry. | Passed locally. Lookup returned the UI catalog for `Button` and no catalog warning for `ButtonProps`. |
@@ -1714,7 +1736,7 @@ On 15 December 2026, the local Chromium fixture showed all seven shared sections
 
 ### Related evidence and detail
 
-- [Product direction skill](../../.agents/skills/repo-product-direction/SKILL.md) and the [UI catalog](../../public-packages/ui/CATALOG.md).
+- [Product direction skill](../../.agents/skills/repo-product-direction/SKILL.md) and the [UI catalog](../../UI-CATALOG.md).
 - [uitests/e2e/home/home.spec.ts](../../apps/devstudio/uitests/e2e/home/home.spec.ts) and [uitests/e2e/home/examples.spec.ts](../../apps/devstudio/uitests/e2e/home/examples.spec.ts) (updated for V12; not run in this change).
 
 Return to the [manual testing index](#index).
@@ -1978,7 +2000,7 @@ For new drafts, use **Page access** → **Public · Visible to visitors** → **
 3. Open [Mixed collections](http://localhost:6006/?path=/story/studio-pageforge-page-document--mixed-collections) at `/?path=/story/studio-pageforge-page-document--mixed-collections`. Press ArrowRight from the first FAQ tab. Check that the second answer appears alongside Services, the masonry gallery and the original text section. In [Cards and carousel](http://localhost:6006/?path=/story/studio-pageforge-page-document--cards-and-carousel) at `/?path=/story/studio-pageforge-page-document--cards-and-carousel`, choose Next slide and check that Previous slide becomes available. Both saved layouts passed in Chromium. Open [Narrow collections](http://localhost:6006/?path=/story/studio-pageforge-page-document--narrow-collections) at `/?path=/story/studio-pageforge-page-document--narrow-collections`. In the 287px Bloom example, switch questions with the arrow keys. The full questions should wrap without horizontal scrolling. Local Chromium reproduced the overflow before the fix and passed afterward. Both saved layouts fit 375px, 768px and 1440px with reduced motion in light, dark and Bloom. All 18 local width and theme checks passed.
 4. Open [Bound collection](http://localhost:6006/?path=/story/studio-pageforge-design-builder--bound-collection) at `/?path=/story/studio-pageforge-design-builder--bound-collection`. Select “Saturday lunch on the terrace”, choose Done, then Phone. The published summary should survive section focus and “Summer menu” should remain visible. In [Missing collection](http://localhost:6006/?path=/story/studio-pageforge-design-builder--missing-collection) at `/?path=/story/studio-pageforge-design-builder--missing-collection`, select “Check back soon”. Expect authored fallback text and no previous summary. Both stories passed. Reader tests exclude private entries, unrelated pages and full entry bodies. The editor cannot yet choose a new binding.
 5. Open [Unsupported version](http://localhost:6006/?path=/story/studio-pageforge-draft-unavailable--unsupported-version) at `/?path=/story/studio-pageforge-draft-unavailable--unsupported-version` and [Turkish](http://localhost:6006/?path=/story/studio-pageforge-draft-unavailable--turkish) at `/?path=/story/studio-pageforge-draft-unavailable--turkish`. Check the localized recovery screen. With the future-version owner in [New site](http://localhost:3100/studio/sites/new) at `/studio/sites/new`, create a page, then try the resulting editor URL, `?builder=original` and `/preview`. Try again should reopen the safe screen and All sites should return to `/studio/sites`. No save or raw draft data should appear. Both stories and both browser sizes passed. Repository tests rejected overwriting the newer record.
-6. From the [mixed example](http://localhost:6006/?path=/story/studio-pageforge-page-document--mixed-collections) at `/?path=/story/studio-pageforge-page-document--mixed-collections`, compare the saved order with the mixed fixtures in `packages/pageforge/src/sections/proposals.test.ts` and `apps/devstudio/supabase/tests/pageforge-builder.test.ts`. Run each with `pnpm exec vitest run --project` and the matching project (`@internal/pageforge` and `mystudio`). Check undo, redo, stale revision, a failed batch, another owner, blocked publication with unapproved images, anonymous release reads and rollback. Local tests passed. Object key order can change, item order cannot. The local database kept hidden assets private and preserved the newer draft on rollback.
+6. From the [mixed example](http://localhost:6006/?path=/story/studio-pageforge-page-document--mixed-collections) at `/?path=/story/studio-pageforge-page-document--mixed-collections`, compare the saved order with the mixed fixtures in `packages/pageforge/src/document/sections/proposals.test.ts` and `apps/devstudio/supabase/tests/pageforge-builder.test.ts`. Run each with `pnpm exec vitest run --project` and the matching project (`@internal/pageforge` and `mystudio`). Check undo, redo, stale revision, a failed batch, another owner, blocked publication with unapproved images, anonymous release reads and rollback. Local tests passed. Object key order can change, item order cannot. The local database kept hidden assets private and preserved the newer draft on rollback.
 
 **Device visibility.** Start Storybook and Studio with PageForge enabled. Use a disposable site with a grouped page.
 
@@ -2110,7 +2132,7 @@ Run `pnpm storybook` for the fictional, in-memory examples. For the Studio cases
 | 43 | [Notification consent](http://localhost:6006/?path=/story/app-fitness-fitness-push--consent) | `/studio/fitness` | In the story enable the device, send a simulated test, then disable it. Review [push setup](../dev-studio/fitness-reminders.md) before a device test. | Only an explicit click starts enrollment. A different owner cannot send to or disable the device. Disable before signing out on a shared device. | Consent and failure stories passed. Real delivery and scheduler **Not run**. |
 | 44 | [Saved page rename](http://localhost:3100/studio/sites) | `/studio/sites/[siteId]` → `/studio/sites/[siteId]/pages/[pageId]` | After step 10, choose Page options for Journal → Rename. Set the name to Field notes and slug to `field-notes`. Save, open Field notes and edit the last section. Check the original visitor link. | The name changes in both builders. The editor URL, section IDs, heading, footer and Home draft are unchanged. Only the original Journal URL is public until the next release. | Reproduced the old name in both browsers. Desktop and phone passed after the fix. |
 | 45 | [Cancel an edit](http://localhost:6006/?path=/story/studio-pageforge-page-builder--cancel-section) | `/?path=/story/studio-pageforge-page-builder--cancel-section` | Start a new FAQ, add a question and try to reload. Stay on the page, then Cancel. Repeat with an existing section and choose Done and Save design. | The editor requests a browser warning while edits are unsaved. Cancel or successful save clears it. | The cancelable unload event passed in Chromium and component tests. Native browser dialog appearance was **Not run**. |
-| 46 | [Timeline copies](http://localhost:6006/?path=/story/pageforge-src-editor-preview-semanticcards--first-visible-milestone) | `/?path=/story/pageforge-src-editor-preview-semanticcards--first-visible-milestone` | View the copied current milestone at desktop width, then switch to a phone width. | Discovery is current on desktop. On phone it hides and Prototype becomes current. The item order stays unchanged. | The phone and desktop regression and Chromium story passed. |
+| 46 | [Timeline copies](http://localhost:6006/?path=/story/pageforge-preview-semantic-cards--first-visible-milestone) | `/?path=/story/pageforge-preview-semantic-cards--first-visible-milestone` | View the copied current milestone at desktop width, then switch to a phone width. | Discovery is current on desktop. On phone it hides and Prototype becomes current. The item order stays unchanged. | The phone and desktop regression and Chromium story passed. |
 | 47 | [Role cards](http://localhost:6006/?path=/story/pageforge-editor-search-collection--public-role-cards), [index](http://localhost:6006/?path=/story/pageforge-editor-search-collection--public-role-index) and [destination](http://localhost:6006/?path=/story/section-builder-sectionbuilder--public-role-destination) | `/?path=/story/section-builder-sectionbuilder--public-role-destination` | Insert Public role cards or Public role index. Search and switch between All, Open roles and Closed. Edit Content designer → Links and actions → Destination. Replace `#posting` with an HTTPS address without credentials, turn on Enable action, then restore `#posting`. | The index omits summaries. Closed roles have no action. The open posting becomes a link only after approval. An invalid destination disables it again. | 16 Chromium stories, 34 focused tests and 18 layout checks passed. |
 | 48 | [Chapter](http://localhost:6006/?path=/story/ui-collections-disclosure-item--chapter-open), [collection](http://localhost:6006/?path=/story/ui-collections-accordion--accordion-collection-chapters) and [numbered row](http://localhost:6006/?path=/story/ui-collections-disclosure-item--numbered) | `/?path=/story/ui-collections-disclosure-item--chapter-open` | Tab to each heading. Toggle it with Enter and Space. Compare the chapter and numbered rows at phone and desktop widths. | Focus stays visible. Chapters have a divider and unframed chevron. Numbered rows retain the frame. | 22 tests, 27 Chromium stories and 36 layout checks passed. |
 | 49 | [Portfolio navigation](http://localhost:6006/?path=/story/apps-mystudio-views-published-portfolio-layout--designer) | `/?path=/story/apps-mystudio-views-published-portfolio-layout--designer` | Tab through the wordmark, Explore work and Download CV. Inspect the heading order, accessible names and contrast. | Links target `#main-content`, `#work` and `/alex-morgan/cv.pdf` in the fixture. The section labels identify their content. | All 93 portfolio stories passed the automated accessibility checks. |
@@ -2125,7 +2147,7 @@ Return to the [manual testing index](#index).
 
 ## pageforge-services-composition
 
-**Interactive layout playground** — Start `pnpm storybook` on port 6006. The fictional restaurant page uses the shared PageForge drafts. Editor and Simple Editor save independent drafts on this browser. Use a fresh browser profile for the starting layout. These checks use the initial [component size rules](../../packages/pageforge/src/sections/sizing.ts).
+**Interactive layout playground** — Start `pnpm storybook` on port 6006. The fictional restaurant page uses the shared PageForge drafts. Editor and Simple Editor save independent drafts on this browser. Use a fresh browser profile for the starting layout. These checks use the initial [component size rules](../../packages/pageforge/src/document/sections/sizing.ts).
 
 | Story and route | Action | Expected result | Actual result |
 | --- | --- | --- | --- |
@@ -2150,14 +2172,14 @@ Return to the [manual testing index](#index).
 | [Size limits](http://127.0.0.1:6006/?path=/story/pageforge--size-limits) · `/?path=/story/pageforge--size-limits` | Select Header, grow its row to 1.5 units and choose Gallery. Shrink the row again or try to split it vertically. | At one unit Gallery shows the required space. At 1.5 units and at least 20% width it becomes available. Resizing stops at the limit and Add row stays disabled there. | Passed in local Chromium and Storybook tests. |
 | [Drag and drop](http://127.0.0.1:6006/?path=/story/pageforge--drag-and-drop) · `/?path=/story/pageforge--drag-and-drop` | On a blank page drag Services into the slot. Add a column and drag the existing section across. Drop Gallery into the empty slot. Swap the two, undo, then try the Move button. On the example page drop Gallery onto the one-unit header. | Valid cells highlight. A new choice replaces the target. An existing section moves or swaps with its neighbor only if both fit. The small header stays intact. | Passed in local Chromium. |
 
-**Section builder package** — Use the repository Node and pnpm versions. The [builder tests](../../packages/pageforge/src/sections/index.test.ts) use fictional data. They need no account, database or AI key. This stage has no editor route. The links below show the intended flow in Figma.
+**Section builder package** — Use the repository Node and pnpm versions. The [builder tests](../../packages/pageforge/src/document/sections/index.test.ts) use fictional data. They need no account, database or AI key. This stage has no editor route. The links below show the intended flow in Figma.
 
 | Step | Reference and route | Action | Expected result | Actual result |
 | --- | --- | --- | --- | --- |
 | 1 | [Add section](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3092-25536) · local package | Run `pnpm --filter @internal/pageforge test`. Inspect the insertion and proposal cases. | Cancel leaves the page unchanged. Confirmation resolves the intended position. A stale page, wrong owner, unrelated target or unavailable resource fails without edits. | Passed locally with simulated host data. |
 | 2 | [Event options](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3097-32545) · local package | Inspect the preset, command and history cases in the same run. | Edit Catering, change the layout and reload JSON. The other card, order and footer survive. Undo and redo retain IDs. | Passed locally. |
 | 3 | [Section structure](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3352-36044) · local package | Run `pnpm exec vitest run --project @internal/types packages/types/src/page/pageforge`. | Old Services fixtures still load. The grouped reader accepts valid compositions and rejects invalid trees. | Passed locally. |
-| 4 | [Row and column tests](../../packages/pageforge/src/sections/layout.test.ts) · local package | Run `pnpm --filter @internal/pageforge test src/sections/layout.test.ts`. | Dragging changes 1 / 3 / 1 to 1.5 / 2.5 / 1. Split the middle row and resize to 70 / 30. Selecting the first cell resolves the original placement. Add and delete affect the intended neighbors. Undo restores the prior state. | Passed locally. Studio controls remain **Not run**. |
+| 4 | [Row and column tests](../../packages/pageforge/src/document/sections/layout.test.ts) · local package | Run `pnpm --filter @internal/pageforge test src/document/sections/layout.test.ts`. | Dragging changes 1 / 3 / 1 to 1.5 / 2.5 / 1. Split the middle row and resize to 70 / 30. Selecting the first cell resolves the original placement. Add and delete affect the intended neighbors. Undo restores the prior state. | Passed locally. Studio controls remain **Not run**. |
 
 **Gate A, four saved presets.** Run `pnpm exec vitest run --project mystudio apps/devstudio/supabase/tests/pageforge-builder.test.ts` from the root. The test creates a disposable database, two fictional owners and two approved images. The links below identify the corresponding Studio and visitor routes. The database test renders the saved content directly.
 
@@ -2165,7 +2187,7 @@ Return to the [manual testing index](#index).
 2. From [Sites](http://localhost:3100/studio/sites) at `/studio/sites/[siteId]/pages/[pageId]/preview`, undo, redo, export and read each section, then save the page and reopen it. Expect stable identities and references. **Passed** for all four. A second owner saw no draft and could not write.
 3. At [the fixture homepage](http://localhost:3100/olive-example) on `/olive-example`, compare anonymous reads before and after the reviewed publication. Expect no draft, then the approved content with inherited site brand and page font. **Passed** with identical owner and guest markup and both approved asset IDs. Final editor interaction, full visual review, live AI and hosted publication are **Not run**.
 
-The test uses `createSectionPreset`, `applySectionCommands`, `reviewSectionProposal`, `acceptSectionProposal`, history, `serializeSection` and `readSection` from `@internal/pageforge/sections`, and `PageDocument` from `@internal/pageforge/preview`. A section allows 250,000 bytes, two nested groups, 24 siblings, 48 nodes and 48 gallery images.
+The test uses `createSectionPreset`, `applySectionCommands`, `reviewSectionProposal`, `acceptSectionProposal`, history, `serializeSection` and `readSection` from `@internal/pageforge/sections`, and `PageDocument` from `@internal/pageforge/renderer`. A section allows 250,000 bytes, two nested groups, 24 siblings, 48 nodes and 48 gallery images.
 
 **Scope and prerequisites** — Run `pnpm storybook`. The PFG-129 fixture starts from a fictional PageForge v1 Services list. Its controls save and reload JSON in memory for the active story. Database and published-path acceptance belong to the downstream integration.
 
@@ -2632,9 +2654,9 @@ Run `pnpm --filter mystudio build:e2e` and then `pnpm --filter mystudio exec pla
 
 - Schema and limits: `packages/types/src/page/pageforge/schema.ts`; database checks, the gallery image approval gate and the public image allowlist: `apps/devstudio/supabase/migrations/20261205100000_pageforge_list_gallery_sections.sql`. The migration was checked against a disposable local Postgres 16 with stub tables. It has not been applied to a Supabase project.
 - Gallery rendering and editing: `public-packages/ui/src/sections/composition/GalleryContent.tsx`, `packages/pageforge/src/editor/page-builder/original/GalleryImagesEditor.tsx`; editor uploads use `Accept: application/json` on `apps/devstudio/src/app/api/studio/sites/[siteId]/assets/route.ts`.
-- Starters: `packages/pageforge/src/templates/block-templates.ts`, shared helpers in `starter-kit.ts`.
+- Starters: `packages/pageforge/src/catalog/templates/block-templates.ts`, shared helpers in `starter-kit.ts`.
 - Rendering and editing: `public-packages/ui/src/sections/composition/ListContent.tsx`, `list-editor.tsx`; stories in `block-starters.stories.tsx`.
-- Automated: `packages/pageforge/src/templates/templates.test.ts`, `block-templates.test.ts`, `packages/pageforge/src/transfer/transfer.test.ts`, `pageforge.test.ts` (list and gallery sections), `list-content.test.tsx`, `gallery-content.test.tsx`, `gallery-images-editor.test.tsx`, assets `route.test.ts`.
+- Automated: `packages/pageforge/src/catalog/templates/templates.test.ts`, `block-templates.test.ts`, `packages/pageforge/src/document/transfer/transfer.test.ts`, `pageforge.test.ts` (list and gallery sections), `list-content.test.tsx`, `gallery-content.test.tsx`, `gallery-images-editor.test.tsx`, assets `route.test.ts`.
 - The AI assistant still proposes hero, text and CTA sections only.
 - Brand logos are not bundled. Platform links use generic icons next to the platform name.
 
@@ -3808,7 +3830,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 ## shared-ui-inventory
 
-Use the [shared UI component catalog](../../public-packages/ui/CATALOG.md#component-index) to find current exports, source files and Storybook examples. Use the [review plan](#shared-ui-review-plan) to choose a review batch and the [manual review notes](#shared-ui-styles) for interaction steps and recorded results. The [built-in sections guide](#built-in-sections) covers section renderers.
+Use the [shared UI component catalog](../../UI-CATALOG.md#component-index) to find current exports, source files and Storybook examples. Use the [review plan](#shared-ui-review-plan) to choose a review batch and the [manual review notes](#shared-ui-styles) for interaction steps and recorded results. The [built-in sections guide](#built-in-sections) covers section renderers.
 
 ---
 
@@ -3826,7 +3848,7 @@ Use this plan to continue the component polish already underway. The [review inv
 
 ### 2. Review the component and its callers
 
-1. Read the component, styles, public exports, stories, and representative callers. Use the [UI catalog](../../public-packages/ui/CATALOG.md) and [package exports](../../public-packages/ui/package.json) to find primitives and parts that the inventory groups on one row.
+1. Read the component, styles, public exports, stories, and representative callers. Use the [UI catalog](../../UI-CATALOG.md) and [package exports](../../public-packages/ui/package.json) to find primitives and parts that the inventory groups on one row.
 2. Use the closest Once UI reference. Start with the [component overview](https://docs.once-ui.com/components/overview), [foundations](https://docs.once-ui.com/basics), [modules](https://docs.once-ui.com/modules), or [blocks](https://docs.once-ui.com/blocks/quickStart). Record the specific example that informed the review.
 3. If a component has no dedicated story, find a composition that renders it and record the story and how to exercise the component. Add a focused story when the existing examples cannot expose a relevant state.
 
@@ -4394,7 +4416,7 @@ Return to the [manual testing index](#index).
 
 ## ui-component-families
 
-Run `pnpm storybook` with local fixtures. Use [the catalog](../../public-packages/ui/CATALOG.md#component-index) to check the family imports and the Sections group at 390px and 1440px.
+Run `pnpm storybook` with local fixtures. Use [the catalog](../../UI-CATALOG.md#component-index) to check the family imports and the Sections group at 390px and 1440px.
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4931,7 +4953,7 @@ Return to the [manual testing index](#index).
 
 ## ui-cards
 
-Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:6006/?path=/story/ui-cards-card--default) and the [MetricCard stories](http://localhost:6006/?path=/story/ui-cards-metric-card--up) and the [ContentItem stories](http://localhost:6006/?path=/story/ui-cards-card-card-content--stacked) listed in the [Cards catalog](../../public-packages/ui/CATALOG.md#cards). Compare each Card treatment in Light and Dark with the Figma Card master. Check that the Glass treatment remains readable over a patterned background. In MetricCard, confirm the chart is absent in Compact and that the trend colour matches up, down and flat. In ContentItem, confirm Row places the leading visual beside the content and that Actions remain reachable with the keyboard. Status: **Not run** by hand.
+Start Storybook with `pnpm storybook`. Open the [Card stories](http://localhost:6006/?path=/story/ui-cards-card--default) and the [MetricCard stories](http://localhost:6006/?path=/story/ui-cards-metric-card--up) and the [ContentItem stories](http://localhost:6006/?path=/story/ui-cards-card-card-content--stacked) listed in the [Cards catalog](../../UI-CATALOG.md#cards). Compare each Card treatment in Light and Dark with the Figma Card master. Check that the Glass treatment remains readable over a patterned background. In MetricCard, confirm the chart is absent in Compact and that the trend colour matches up, down and flat. In ContentItem, confirm Row places the leading visual beside the content and that Actions remain reachable with the keyboard. Status: **Not run** by hand.
 
 | Step | Open | Route | Action | Expected | Actual |
 | --- | --- | --- | --- | --- | --- |
@@ -4962,9 +4984,9 @@ Return to the [manual testing index](#index).
 
 ## ui-displays
 
-Start Storybook with `pnpm storybook` and open the [Displays catalog](../../public-packages/ui/CATALOG.md#display--media). Open the default stories for [DataTable](http://localhost:6006/?path=/story/ui-collections-data-table--default), [Carousel](http://localhost:6006/?path=/story/ui-collections-carousel--default) and [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) with `globals=theme:platform;brand:default`. Compare Light and Dark at 343 px and 1120 px. In DataTable, select a row by passing its id and confirm the selected state is visible in both modes. Clear the data and confirm the empty message spans every column. In Carousel, move with the Previous and Next buttons and the arrow keys, and confirm the position text follows. Turn on reduced motion and confirm the slide change is immediate. In Gallery, check that the mosaic feature item spans two columns on wide screens and that a linked GalleryItem can be reached with Tab and shows the focus ring. In Code, CodeBlock and InlineCode, scroll a long line sideways in CodeBlock and confirm it can be focused with the keyboard. Other manual checks are pending.
+Start Storybook with `pnpm storybook` and open the [Displays catalog](../../UI-CATALOG.md#display--media). Open the default stories for [DataTable](http://localhost:6006/?path=/story/ui-collections-data-table--default), [Carousel](http://localhost:6006/?path=/story/ui-collections-carousel--default) and [Gallery](http://localhost:6006/?path=/story/ui-collections-gallery--grid) with `globals=theme:platform;brand:default`. Compare Light and Dark at 343 px and 1120 px. In DataTable, select a row by passing its id and confirm the selected state is visible in both modes. Clear the data and confirm the empty message spans every column. In Carousel, move with the Previous and Next buttons and the arrow keys, and confirm the position text follows. Turn on reduced motion and confirm the slide change is immediate. In Gallery, check that the mosaic feature item spans two columns on wide screens and that a linked GalleryItem can be reached with Tab and shows the focus ring. In Code, CodeBlock and InlineCode, scroll a long line sideways in CodeBlock and confirm it can be focused with the keyboard. Other manual checks are pending.
 
-Start Storybook with `pnpm storybook`. Open each story from the [Displays catalog](../../public-packages/ui/CATALOG.md#display--media).
+Start Storybook with `pnpm storybook`. Open each story from the [Displays catalog](../../UI-CATALOG.md#display--media).
 
 | Open | Do | Expected | Manual result |
 | --- | --- | --- | --- |
@@ -4984,7 +5006,7 @@ Start Storybook with `pnpm storybook`. Open each story from the [Displays catalo
 | [Timeline](http://localhost:6006/?path=/story/ui-collections-timeline--default) | Compare the Default and Narrow stories. | The current event has a primary marker, the others a muted one, and a line joins them. | Not run |
 | [TimelineItem](http://localhost:6006/?path=/story/ui-collections-timeline--timeline-item-current) | Compare Current and Past. | Only Current uses the primary marker. | Not run |
 
-Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../public-packages/ui/CATALOG.md#display--media) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it.
+Not run by hand yet. Start Storybook with `pnpm storybook`. Use the built-in fictional data. Open the [Displays catalog](../../UI-CATALOG.md#display--media) and check each story in Light and Dark at 343 px and 1120 px. Third-party media stays off until the visitor loads it.
 
 | Open | Do | Expected | Manual result |
 | --- | --- | --- | --- |
@@ -5026,7 +5048,7 @@ Return to the [manual testing index](#index).
 
 ## ui-feedback
 
-Start Storybook with `pnpm storybook`. Open the [Feedback catalog](../../public-packages/ui/CATALOG.md#feedback) and the Actions catalog entries for Button and IconButton.
+Start Storybook with `pnpm storybook`. Open the [Feedback catalog](../../UI-CATALOG.md#feedback) and the Actions catalog entries for Button and IconButton.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5056,7 +5078,7 @@ Return to the [manual testing index](#index).
 
 ## ui-forms
 
-Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-forms-text-field--default), [Textarea](http://localhost:6006/?path=/story/ui-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-forms-radio-group--default) and [RadioButton](http://localhost:6006/?path=/story/ui-forms-radio-group--radio-button-default). Use the [Forms catalog](../../public-packages/ui/CATALOG.md#forms) for the Figma links.
+Start Storybook with `pnpm storybook`. Open the default stories for [Label](http://localhost:6006/?path=/story/ui-forms-label--default), [Input](http://localhost:6006/?path=/story/ui-forms-input--default), [TextField](http://localhost:6006/?path=/story/ui-forms-text-field--default), [Textarea](http://localhost:6006/?path=/story/ui-forms-textarea--default), [Checkbox](http://localhost:6006/?path=/story/ui-forms-checkbox--default), [Switch](http://localhost:6006/?path=/story/ui-forms-switch--default), [RadioGroup](http://localhost:6006/?path=/story/ui-forms-radio-group--default) and [RadioButton](http://localhost:6006/?path=/story/ui-forms-radio-group--radio-button-default). Use the [Forms catalog](../../UI-CATALOG.md#forms) for the Figma links.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5069,7 +5091,7 @@ Start Storybook with `pnpm storybook`. Open the default stories for [Label](http
 
 **Not run.** Manual checks for these components have not been performed. Automated checks cover behaviour; compare the stories with the Figma PNGs before marking the batch complete.
 
-Start Storybook with `pnpm storybook` and compare the stories in the [Forms catalog](../../public-packages/ui/CATALOG.md#forms) in Light and Dark, at 343 px and 1120 px. Use the keyboard only for the first pass.
+Start Storybook with `pnpm storybook` and compare the stories in the [Forms catalog](../../UI-CATALOG.md#forms) in Light and Dark, at 343 px and 1120 px. Use the keyboard only for the first pass.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5142,7 +5164,7 @@ Start Storybook with `pnpm storybook`. Use the Platform palette in Light and Dar
 
 ## ui-overlays
 
-Start Storybook with `pnpm storybook`. Open each default story from the [Overlays catalog](../../public-packages/ui/CATALOG.md#overlays). Use the keyboard only first: Tab to the trigger, press Enter or Space, then Escape. Repeat each with the mouse. Check Light and Dark in the toolbar, and check a narrow viewport for Drawer, Sheet and AlertDialog.
+Start Storybook with `pnpm storybook`. Open each default story from the [Overlays catalog](../../UI-CATALOG.md#overlays). Use the keyboard only first: Tab to the trigger, press Enter or Space, then Escape. Repeat each with the mouse. Check Light and Dark in the toolbar, and check a narrow viewport for Drawer, Sheet and AlertDialog.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5178,7 +5200,7 @@ Return to the [manual testing index](#index).
 
 The December 12 review confirmed 22 React associations to `public-packages/ui` and 321 local previews. The changes were unpublished. Verify remote Storybook links and the Dev Mode slots for `AssistantFeedback`, `AssistantProposal` and `PublishedSources`.
 
-Run `pnpm storybook` with the fictional [Chat fixtures](../../public-packages/ui/CATALOG.md#chat). No account or provider is needed. Use the platform brand. Results below are from local Chromium on December 12, 2026. [Studio chat](#studio-chat) uses the shared chat screen and needs a separate app test.
+Run `pnpm storybook` with the fictional [Chat fixtures](../../UI-CATALOG.md#chat). No account or provider is needed. Use the platform brand. Results below are from local Chromium on December 12, 2026. [Studio chat](#studio-chat) uses the shared chat screen and needs a separate app test.
 
 | Story and action | Expected | Result |
 | --- | --- | --- |
@@ -5232,7 +5254,7 @@ Return to the [manual testing index](#index).
 
 ## ui-editors
 
-Start Storybook with `pnpm storybook`. Use the default Platform theme and compare the [Figma Editors and Customizers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1155-20899) with the [UI Editors catalog](../../public-packages/ui/CATALOG.md#editors) in light, dark and phone-width views.
+Start Storybook with `pnpm storybook`. Use the default Platform theme and compare the [Figma Editors and Customizers](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1155-20899) with the [UI Editors catalog](../../UI-CATALOG.md#editors) in light, dark and phone-width views.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5262,7 +5284,7 @@ Return to the [manual testing index](#index).
 
 ## ui-layout
 
-Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../public-packages/ui/CATALOG.md#layout) and the default stories.
+Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../UI-CATALOG.md#layout) and the default stories.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5274,7 +5296,7 @@ Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../public-pa
 | [EditorToolbar](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--statuses) | Read each status. Press Tab through the buttons. | Failed reads Retry save. Saving and Saved disable Save. Stale is shown as danger. |
 | [PreviewToolbar](http://localhost:6006/?path=/story/ui-layout-preview-toolbar--interactive) | Click Phone, then Dark. | The pressed choice shows the outline style and an underline. Each group changes independently. |
 
-Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../public-packages/ui/CATALOG.md#layout) and check each default story in Light and Dark at 343 px and 1120 px. Every check is **Not run**.
+Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../UI-CATALOG.md#layout) and check each default story in Light and Dark at 343 px and 1120 px. Every check is **Not run**.
 
 | Open | Do | Expected |
 | --- | --- | --- |
@@ -5412,7 +5434,7 @@ Return to the [manual testing index](#index).
 
 ## ui-navigation
 
-Run `pnpm storybook` and open the local fixtures under **UI / Navigation**, listed in the [Navigation catalog](../../public-packages/ui/CATALOG.md#navigation).
+Run `pnpm storybook` and open the local fixtures under **UI / Navigation**, listed in the [Navigation catalog](../../UI-CATALOG.md#navigation).
 
 1. Open [Sidebar](http://localhost:6006/?path=/story/ui-navigation-sidebar--expanded) at `/?path=/story/ui-navigation-sidebar--expanded`. Switch to Icon Rail. The five sidebar parts share a folder and links keep accessible names when collapsed. Chromium measured 256px expanded and 48px collapsed, with no page overflow at 390px light or 1440px dark. Manual screen reader review remains pending.
 2. Open [Navigation Menu](http://localhost:6006/?path=/story/ui-navigation-navigation-menu--all-variants) at `/?path=/story/ui-navigation-navigation-menu--all-variants`. Check the panel, destinations, navbar item and flat menu list under that family. Browser stories passed. Visual comparison remains pending.
@@ -5443,7 +5465,7 @@ Return to the [manual testing index](#index).
 
 ## ui-typography
 
-Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-typography-content-text--default) and the other default stories in the [Typography catalog](../../public-packages/ui/CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. Open [Responsive Compositions](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions&globals=theme:platform;brand:default) and find Library stat. At a container width of 700 px or less the panel sits below the intro with a 20 px inset. Above 700 px it sits beside the intro with a 32 px inset. The number and its label share a baseline at each width. Compare the 1000 px example with the [Figma desktop component](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1291-1235). With reduced motion enabled, verify the default text is immediately visible. Chromium verified the Library stat layout, inset and number/label alignment at all three widths in Platform Light and Dark. Other manual checks are pending.
+Start Storybook with `pnpm storybook`. Open [ContentText](http://localhost:6006/?path=/story/ui-typography-content-text--default) and the other default stories in the [Typography catalog](../../UI-CATALOG.md#typography). Compare Light and Dark at 343 px and 1120 px. In ContentText, clear the title and closing independently and verify the remaining paragraphs wrap without empty rows. In PageHeading and SectionHeading, inspect semantic levels, long titles, and action order. Open [Responsive Compositions](http://localhost:6006/?path=/story/ui-sections-section-heading--responsive-compositions&globals=theme:platform;brand:default) and find Library stat. At a container width of 700 px or less the panel sits below the intro with a 20 px inset. Above 700 px it sits beside the intro with a 32 px inset. The number and its label share a baseline at each width. Compare the 1000 px example with the [Figma desktop component](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1291-1235). With reduced motion enabled, verify the default text is immediately visible. Chromium verified the Library stat layout, inset and number/label alignment at all three widths in Platform Light and Dark. Other manual checks are pending.
 
 Open the [PageHeading examples](http://localhost:6006/?path=/story/ui-typography-page-heading--examples&globals=theme:platform;brand:default) and [SectionHeading examples](http://localhost:6006/?path=/story/ui-sections-section-heading--examples&globals=theme:platform;brand:default) in Light and Dark and compare them with the [Figma heading examples](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2783-1256). Expected: Geist type, accent lines that fade into the theme colour, and filled plus text buttons on the marketing headings. Chromium confirmed title sizes, fonts and layout in Platform Light and Dark on 2026-12-10. Other brands are **Not run**.
 

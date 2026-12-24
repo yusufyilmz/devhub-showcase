@@ -11,6 +11,7 @@ import { ProposalPreview } from "@internal/pageforge/site-builder";
 import { Button } from "@mystudio/ui/button";
 import { Input } from "@mystudio/ui/input";
 import { Label } from "@mystudio/ui/label";
+import { StudioPage } from "@mystudio/ui/studio";
 import { Textarea } from "@mystudio/ui/textarea";
 
 import { pageForgeAssistantPath, pagePath, sitesPath } from "../routes";
@@ -98,19 +99,14 @@ export function AssistantView({
   }
 
   return (
-    <main
-      className="mx-auto grid w-full max-w-4xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
+    <StudioPage
+      back={{
+        href: target ? pagePath(target.siteId, target.pageId) : sitesPath,
+        label: target ? "Back to page editor" : "All sites",
+      }}
+      title={target ? "Revise a section" : "Generate a site draft"}
+      width="md"
     >
-      <div>
-        <Button href={target ? pagePath(target.siteId, target.pageId) : sitesPath} variant="link">
-          {target ? "Back to page editor" : "All sites"}
-        </Button>
-        <h1 className="text-3xl font-semibold">
-          {target ? "Revise a section" : "Generate a site draft"}
-        </h1>
-      </div>
       {!enabled && <p>The PageForge assistant is unavailable in this environment.</p>}
       {message && <p role="status">{message}</p>}
       {enabled && (
@@ -173,6 +169,6 @@ export function AssistantView({
           )}
         </>
       )}
-    </main>
+    </StudioPage>
   );
 }

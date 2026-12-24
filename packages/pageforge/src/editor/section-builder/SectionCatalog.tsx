@@ -9,9 +9,9 @@ import { Button } from "@mystudio/ui/button";
 import { CatalogPicker } from "@mystudio/ui/catalog-picker";
 import { ArrowLeft, ChevronRight, Images, Plus } from "@mystudio/ui/icons";
 
-import { createSectionCatalog } from "../../sections/catalog";
-import { applySectionCommands } from "../../sections/commands";
-import { ComposedSection } from "../preview/ComposedSection";
+import { createSectionCatalog } from "../../catalog/sections/catalog";
+import { applySectionCommands } from "../../document/sections/commands";
+import { ComposedSection } from "../../renderer/ComposedSection";
 import { VisualPicker } from "../shared/DesignFields";
 import { SectionImport } from "./SectionImport";
 import { ServiceLayoutFields } from "./ServiceLayoutFields";

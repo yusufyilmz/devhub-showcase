@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { TrelloBoardWorkspace } from "@internal/trello/pages";
 import { Button } from "@mystudio/ui/button";
+import { StudioPage } from "@mystudio/ui/studio";
 import { Toast } from "@mystudio/ui/toast";
 
 import { openBoard } from "@/features/boards/services/get-board-access";
@@ -26,15 +27,7 @@ export default async function TrelloWorkspacePage({
     : [];
 
   return (
-    <main
-      className="studio mx-auto grid w-full max-w-screen-2xl gap-5 px-4 py-8 sm:px-8"
-      id="admin-content"
-    >
-      <div>
-        <Button href="/studio/trello" size="sm" variant="ghost">
-          ← All boards
-        </Button>
-      </div>
+    <StudioPage back={{ href: "/studio/trello", label: "← All boards" }} width="2xl">
       {access.ok &&
       lists?.success &&
       Array.isArray(lists.data) &&
@@ -63,6 +56,6 @@ export default async function TrelloWorkspacePage({
           type="danger"
         />
       )}
-    </main>
+    </StudioPage>
   );
 }

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import { usePortfolioActions } from "@internal/runtime/studio";
 import {
   buildOwnerPortfolioKnowledge,
   buildPublicPortfolioKnowledge,
@@ -14,8 +13,16 @@ import { Card } from "@mystudio/ui/card";
 import { Checkbox } from "@mystudio/ui/checkbox";
 import { Label as LibraryLabel } from "@mystudio/ui/label";
 
-export function AiProfileEditor({ managedId }: { managedId?: string }) {
-  const { knowledge } = usePortfolioActions().profile;
+import type { ProfileActionResult } from "./types";
+
+export function AiProfileEditor({
+  managedId,
+  loadKnowledge: knowledge,
+}: {
+  managedId?: string;
+  /** Reads the saved and published profile. Keep it stable between renders. */
+  loadKnowledge: (managedId?: string) => Promise<ProfileActionResult>;
+}) {
   const [data, setData] = useState<{
     owner: OwnerPortfolioKnowledge;
     public: PublicPortfolioKnowledge | null;

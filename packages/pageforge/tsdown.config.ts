@@ -2,13 +2,13 @@ import { defineLibraryConfig } from "@mystudio/devtools/tsdown";
 
 export default defineLibraryConfig({
   entry: [
-    "src/pages/index.ts",
-    "src/pages/page-edits.ts",
-    "src/pages/assistant-contract.ts",
-    "src/sections/index.ts",
-    "src/templates/templates.ts",
-    "src/transfer/transfer.ts",
-    "src/portfolio/index.ts",
+    "src/document/pages/index.ts",
+    "src/document/pages/page-edits.ts",
+    "src/document/pages/assistant-contract.ts",
+    "src/document/sections/index.ts",
+    "src/catalog/templates/templates.ts",
+    "src/document/transfer/transfer.ts",
+    "src/document/portfolio/index.ts",
   ],
   platform: "neutral",
 });

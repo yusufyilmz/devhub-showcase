@@ -2,8 +2,9 @@
 import { useCallback } from "react";
 
 import { RevisionHistory } from "@internal/pageforge/portfolio/revision-history";
-import { usePortfolioActions } from "@internal/runtime/studio";
 import type { PortfolioProfile } from "@internal/types";
+
+import { usePortfolioActions } from "../portfolio-actions-context";
 export function OwnerRevisionHistory({
   profile,
   managedId,

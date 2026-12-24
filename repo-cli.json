@@ -20,7 +20,7 @@
       "storybook": "Start Storybook on port 6006",
       "supabase:start": "Start the local Studio database",
       "supabase:start:full": "Include Supabase Studio",
-      "test": "Run workspace tests with Turbo",
+      "test": "Run unit tests, optionally filtered by path",
       "test:affected": "Test what changed since origin/main",
       "test:unit": "Run the unit projects in one Vitest invocation",
       "typecheck": "Check root and workspace types",
@@ -30,6 +30,7 @@
     },
     "workspaceGuides": false
   },
+  "catalogOutputs": { "@mystudio/ui": "UI-CATALOG.md" },
   "catalogRenderer": "public-packages/devtools/mystudio/catalog/ui-registry.ts",
   "checkConfigDirectory": "public-packages/devtools/mystudio/configs",
   "checks": { "secrets": "check:secrets:worktree" },
@@ -104,6 +105,9 @@
       "@shared/ui-v2": "@mystudio/ui"
     }
   },
+  "sourceFolders": {
+    "packages/pageforge/src": ["catalog", "document", "editor", "renderer"]
+  },
   "staged": {
     "skipAgents": [
       "apps/*/src/**/*.{js,jsx,ts,tsx,css}",
@@ -126,7 +130,8 @@
       "apps/devstudio/src/features/portfolios/public/": "packages/pageforge/src/portfolio/",
       "apps/storybook-app/src/stories/pageforge-guide.": "packages/pageforge/src/start-here.",
       "apps/storybook-app/src/stories/pageforge-mockups/": "packages/pageforge/src/trials/",
-      "packages/pageforge/src/editor/": "packages/pageforge/src/"
+      "packages/pageforge/src/editor/": "packages/pageforge/src/",
+      "packages/pageforge/src/renderer/": "packages/pageforge/src/preview/"
     },
     "roots": {
       "assistant": "Assistant",

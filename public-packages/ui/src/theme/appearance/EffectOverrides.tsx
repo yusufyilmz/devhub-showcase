@@ -13,6 +13,7 @@ import {
 } from "../../collections/accordion";
 import { type EffectVariable, effectOptions, isAppearanceValue } from "../model/appearance";
 import type { ControlledAppearanceOptionsProps } from "./AppearanceOptions";
+import { useAppearanceText } from "./appearance-config-context";
 import { matchingEffects } from "./options";
 import { appearanceLabel, effectRecipe } from "./styles";
 
@@ -91,6 +92,12 @@ export function EffectOverrides({
   groups?: ReturnType<typeof matchingEffects>;
   searching?: boolean;
 }) {
+  const text = useAppearanceText();
+  const valueName = (key: EffectVariable, value?: string) => {
+    if (value === undefined) return text.defaultOption;
+    const english = choiceLabel(key, value);
+    return text.name(value, key, text.name(english, undefined, english));
+  };
   const intensity = values["effect-intensity"];
   const allowMotion = values["effect-allow-motion"];
   return (
@@ -110,12 +117,20 @@ export function EffectOverrides({
         return (
           <AccordionItem key={group} value={group}>
             <AccordionTrigger>
-              <span className="grow">{group}</span>
-              {count > 0 && <span className="text-muted-foreground text-xs">{count} selected</span>}
+              <span className="grow">{text.name(group)}</span>
+              {count > 0 && (
+                <span className="text-muted-foreground text-xs">
+                  {text.selected.replace("{count}", `${count}`)}
+                </span>
+              )}
             </AccordionTrigger>
             <AccordionContent className="grid gap-md">
               {keys.map((key) => {
-                const label = appearanceLabel(key.slice("effect-".length));
+                const label = text.name(
+                  key,
+                  undefined,
+                  appearanceLabel(key.slice("effect-".length)),
+                );
                 const tiles: (string | undefined)[] = [undefined, ...effectOptions[key]];
                 const control = (
                   <fieldset className="appearance-group" key={key}>
@@ -123,7 +138,7 @@ export function EffectOverrides({
                     <div className="v2-effect-tiles">
                       {tiles.map((value) => (
                         <Button
-                          aria-label={`${label}: ${value === undefined ? "Default" : choiceLabel(key, value)}`}
+                          aria-label={`${label}: ${valueName(key, value)}`}
                           aria-pressed={values[key] === value}
                           className="group/effect appearance-choice v2-effect-field"
                           key={value ?? "default"}
@@ -144,9 +159,7 @@ export function EffectOverrides({
                           variant="unstyled"
                         >
                           <EffectPreview effect={key} value={value} />
-                          <span className="appearance-label">
-                            {value === undefined ? "Default" : choiceLabel(key, value)}
-                          </span>
+                          <span className="appearance-label">{valueName(key, value)}</span>
                         </Button>
                       ))}
                     </div>

@@ -11,3 +11,4 @@ export {
   type ThemeOverrides,
   themeBootstrapScript,
 } from "./bootstrap-script";
+export { readThemeRecord, type ThemeSettings, writeThemeRecord } from "./theme-record";

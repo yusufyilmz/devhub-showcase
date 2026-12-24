@@ -2,7 +2,7 @@
 
 **Goal:** Each hook, context, store and storage adapter sits with the feature that owns it. Generic browser storage and user state move to `@mystudio/services`, so both apps here and Mezatonline can use one copy. `@internal/runtime` keeps only MyStudio browser state that several apps or packages share. Users see no change.
 
-**Status:** In progress. P0.1 and P1.1 to P7.1, including Step 6b, are verified locally. Open: P0.2 (the owner's commit), P7.2 (the full verification table) and P8.1 (Mezatonline, after publishing).
+**Status:** Superseded by [remove runtime and share theme features](2026-12-24-remove-runtime-share-theme.md). P0.1 and P1.1 to P7.1, including Step 6b, are verified locally.
 
 **Scope:** `packages/runtime`, its consumers, and the rules and docs that describe it. Out: changes in the Mezatonline repository, which adopts the packages after a release, visual changes, new features, database or API changes, commits, publishing.
 
@@ -74,9 +74,9 @@ Each step leaves the repository passing and can be reviewed or reverted alone.
 
 ### Step 2: Notifications to UI
 
-**Paths:** `public-packages/ui/src/feedback/toast/{notification-context.ts,NotificationProvider.tsx,NotificationProvider.test.tsx,index.ts}`; callers in both apps, `apps/storybook-app/.storybook/providers.tsx` and `packages/trello`.
+**Paths:** `public-packages/ui/src/feedback/toast/{notification-context.ts,ToastProvider.tsx,ToastProvider.test.tsx,index.ts}`; callers in both apps, `apps/storybook-app/.storybook/providers.tsx` and `packages/trello`.
 
-**Work:** Move the provider, context and test. Keep one `useNotification`; runtime defines it twice today. Add a story showing the provider with `NotificationViewport`. Drop `runtime` from `trello`. Add a minor changeset for `@mystudio/ui`.
+**Work:** Move the provider, context and test. Keep one `useNotification`; runtime defines it twice today. Add a story showing the provider with `ToastViewport`. Drop `runtime` from `trello`. Add a minor changeset for `@mystudio/ui`.
 
 **Accept when:** The moved test passes, including stable action identity, and toasts appear and close in Studio and Storybook.
 
@@ -192,8 +192,8 @@ Revert the commit for a step to undo it. Nothing touches the database. Commits, 
 - [x] **P6.4** Move document theme application to `@mystudio/ui/theme/document`, keeping a thin `ThemeProvider` in runtime.
 - [x] **P6.5** Move `themeBootstrapScript` to `@mystudio/ui/theme/document` with the storage key and version as arguments.
 - [x] **P7.1** Update rules, skills, docs, catalogs and `AGENTS.md`.
-- [ ] **P7.2** Run the verification table and record each result.
-- [ ] **P8.1** After publishing, replace the Mezatonline copies in its own repository.
+- [ ] **P7.2** Run the verification table and record each result. Superseded by the new plan's final checks ([plan](2026-12-24-remove-runtime-share-theme.md)).
+- [ ] **P8.1** After publishing, replace the Mezatonline copies in its own repository. Superseded by the new plan's final checks ([plan](2026-12-24-remove-runtime-share-theme.md)).
 
 ## Completion evidence
 
@@ -201,7 +201,7 @@ Revert the commit for a step to undo it. Nothing touches the database. Commits, 
 | ---- | ----------------- |
 | P0.1 | Local 2026-12-24, Node 26.13.1: runtime chat tests 3/3; test:unit 3623 passed, 4 skipped; typecheck --force 14/14 uncached; lint exit 0 after formatting verify-changeset.ts and boundaries.test.ts; check:exports and check:imports exit 0; check-conventions 0 errors. Builds, stories, browser tests not run. |
 | P1.1 | Local 2026-12-24: no references to deleted exports; typecheck 14/14; check:exports and check:imports exit 0; check:unused fell 496 to 448 exports, 273 to 248 types, same 2 files (fails before and after); runtime tests 20/20 and tsdown build pass. tsdown entry now src/*/index.ts. |
-| P2.1 | Local 2026-12-24: moved provider test passes (stable action identity); toast stories 13/13 in Chromium with a new NotificationProvider story; ui build keeps 'use client' on notification-context; changeset quiet-pans-notify.md (minor). |
+| P2.1 | Local 2026-12-24: moved provider test passes (stable action identity); toast stories 13/13 in Chromium with a new ToastProvider story; ui build keeps 'use client' on notification-context; changeset quiet-pans-notify.md (minor). |
 | P2.2 | Local 2026-12-24: callers use @mystudio/ui/toast; trello has no runtime dependency; trello tests 12/12; typecheck, lint, check:exports, check:imports pass; both apps build; testimonial e2e shows and dismisses the Studio toast (desktop; mobile skips). Needed config export casing fix (React.tsx). |
 | P3.1 | Local 2026-12-24: state in assistant/src/chat/state, not exported from the server chat entry; assistant, runtime, devstudio tests 797/797; chat/companion stories 20/20; e2e portfolio/chat history survives reload; temporary e2e: pending prompt survives the page load (desktop, mobile), then removed. Per portfolio/revision isolation tests pass. |
 | P3.2 | Local 2026-12-24: companionStorage exported from @internal/assistant/companion; companion e2e (position survives reload and account change) and chat specs 26/26; client JS+CSS 5469367 to 5430067 bytes, so no dedicated export; typecheck, lint, exports, imports, both builds pass. |

@@ -2,37 +2,52 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { accountPreferenceSession } from "@internal/runtime/storage";
-import { useThemeStore } from "@internal/runtime/theme/provider";
-import { cleanThemePreferences } from "@mystudio/ui/theme/appearance";
+import { accountPreferenceSession } from "@internal/assistant/companion";
+import type { ThemeOverrides } from "@mystudio/ui/theme/document";
+import { type ThemeAccountConnection, useThemeSync } from "@mystudio/ui/theme/provider";
 
 import { readAccountPreferencesAction } from "@/features/account/services/account-preferences-action";
 import type { AccountPreferencesData } from "@/features/account/services/account-preferences-data";
+import { themeStore } from "@/features/account/theme-store";
 import { readAccountTheme } from "@/features/account/utils/account-theme";
 
 import { appConfig } from "../../../config";
 
-type Theme = ReturnType<typeof useThemeStore.getState>;
 // PATCH /api/account-preferences accepts up to 48 keys, including resets.
 const preferenceBatchSize = 48;
 
-function themePatch(next: Theme, previous: Theme) {
-  const patch: Record<string, unknown> = {};
-  if (next.activeMode !== previous.activeMode) patch.mode = next.activeMode;
-  for (const key of new Set([
-    ...Object.keys(previous.themePreferences),
-    ...Object.keys(next.themePreferences),
-  ])) {
-    const name = key as keyof typeof next.themePreferences;
-    if (next.themePreferences[name] !== previous.themePreferences[name])
-      patch[`theme:${key}`] = next.themePreferences[name] ?? null;
-  }
-  return patch;
+function themePatch({ activeMode, themePreferences }: ThemeOverrides) {
+  return {
+    ...(activeMode !== undefined && { mode: activeMode }),
+    ...Object.fromEntries(
+      Object.entries(themePreferences).map(([key, value]) => [`theme:${key}`, value]),
+    ),
+  };
+}
+
+async function patchPreferences(accountId: string, preferences: Record<string, unknown>) {
+  const response = await fetch(appConfig.routes.accountPreferencesApi, {
+    body: JSON.stringify({ accountId, preferences }),
+    headers: { "Content-Type": "application/json" },
+    keepalive: true,
+    method: "PATCH",
+  });
+  if (!response.ok) throw new Error("Preferences were not saved");
+}
+
+async function saveTheme(accountId: string, change: ThemeOverrides) {
+  const entries = Object.entries(themePatch(change));
+  for (let index = 0; index < entries.length; index += preferenceBatchSize)
+    await patchPreferences(
+      accountId,
+      Object.fromEntries(entries.slice(index, index + preferenceBatchSize)),
+    );
 }
 
 /** Keep the hydrated theme and companion preferences in sync with the signed-in account. */
 export function AccountPreferences({ initial }: { initial?: AccountPreferencesData | null }) {
   const [saveError, setSaveError] = useState(false);
+  const { status } = useThemeSync(themeStore);
   const seed = useRef(initial);
   useEffect(() => {
     const controller = new AbortController();
@@ -40,7 +55,7 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
     let pending: Record<string, unknown> = {};
     let writing = false;
     let refreshing = false;
-    let applying = false;
+    let theme: ThemeAccountConnection | undefined;
     let editRevision = 0;
 
     const reportError = (failed: boolean) => {
@@ -59,13 +74,7 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
       pending = Object.fromEntries(entries.slice(batch.length));
       writing = true;
       try {
-        const response = await fetch(appConfig.routes.accountPreferencesApi, {
-          body: JSON.stringify({ accountId, preferences: patch }),
-          headers: { "Content-Type": "application/json" },
-          keepalive: true,
-          method: "PATCH",
-        });
-        if (!response.ok) throw new Error("Preferences were not saved");
+        await patchPreferences(accountId, patch);
         reportError(false);
       } catch {
         pending = { ...patch, ...pending };
@@ -83,28 +92,29 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
       save();
     }
 
-    const hasChanges = () => writing || Object.keys(pending).length > 0;
+    const hasChanges = () => writing || Object.keys(pending).length > 0 || !!theme?.pending();
     const canApply = () => !controller.signal.aborted && !hasChanges();
 
+    // Disconnecting restores the guest's choices and drops the old account's unsaved changes.
+    function signOut() {
+      accountId = undefined;
+      pending = {};
+      theme?.disconnect();
+      theme = undefined;
+      accountPreferenceSession.load(undefined);
+    }
+
     function applyAccount(data: AccountPreferencesData) {
+      if (accountId && accountId !== data.accountId) signOut();
       accountId = data.accountId;
-      applying = true;
-      try {
-        // Read browser preferences before the account overlay so later provider hydration cannot replace it.
-        if (!useThemeStore.persist.hasHydrated()) useThemeStore.persist.rehydrate();
-        accountPreferenceSession.load(data.preferences, data.accountId);
-        const saved = readAccountTheme(data.preferences);
-        const current = useThemeStore.getState();
-        useThemeStore.setState({
-          activeMode: saved.activeMode === undefined ? current.activeMode : saved.activeMode,
-          themePreferences: cleanThemePreferences({
-            ...current.themePreferences,
-            ...saved.themePreferences,
-          }),
+      accountPreferenceSession.load(data.preferences, data.accountId);
+      const values = readAccountTheme(data.preferences);
+      if (theme) theme.apply(values);
+      else
+        theme = themeStore.connectAccount({
+          save: (change) => saveTheme(data.accountId, change),
+          values,
         });
-      } finally {
-        applying = false;
-      }
     }
 
     async function refresh() {
@@ -115,11 +125,7 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
         const data = await readAccountPreferencesAction();
         if (revision !== editRevision || !canApply()) return;
         if (!data) {
-          if (accountId) {
-            accountId = undefined;
-            accountPreferenceSession.load(undefined);
-            useThemeStore.persist.rehydrate();
-          }
+          if (accountId) signOut();
           return;
         }
         applyAccount(data);
@@ -133,13 +139,13 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
     if (seed.current && canApply()) applyAccount(seed.current);
 
     const stopCompanion = accountPreferenceSession.onChange(queue);
-    const stopTheme = useThemeStore.subscribe((next, previous) => {
-      if (!accountId || applying) return;
-      const patch = themePatch(next, previous);
-      if (Object.keys(patch).length) queue(patch);
+    // A change made while a read is in flight makes that read stale.
+    const stopTheme = themeStore.subscribe(() => {
+      if (theme) editRevision++;
     });
 
     function onFocus() {
+      theme?.retry();
       if (Object.keys(pending).length) save();
       else refresh();
     }
@@ -152,14 +158,11 @@ export function AccountPreferences({ initial }: { initial?: AccountPreferencesDa
       stopCompanion();
       window.removeEventListener("focus", onFocus);
       window.removeEventListener("studio-preferences-saved", onFocus);
-      if (accountId) {
-        accountPreferenceSession.load(undefined);
-        useThemeStore.persist.rehydrate();
-      }
+      if (accountId) signOut();
     };
   }, []);
 
-  return saveError ? (
+  return saveError || status === "error" ? (
     <p role="status">Account preferences could not sync. Return to this tab to retry.</p>
   ) : null;
 }

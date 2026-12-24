@@ -1,9 +1,16 @@
+import { PageHeading } from "@mystudio/ui/page-heading";
+import { PageMain } from "@mystudio/ui/page-shell";
+
 // Placeholder for the new routing. Replace with the feature when it is built.
+const intro = {
+  heading: { description: "This page is coming soon.", level: 1, title: "Sample Fitness app page" },
+  role: "app-page",
+} as const;
+
 export default function Page() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-2xl font-semibold">Sample Fitness app page</h1>
-      <p className="mt-2 text-[var(--muted-foreground)]">This page is coming soon.</p>
-    </main>
+    <PageMain width="md">
+      <PageHeading {...intro} />
+    </PageMain>
   );
 }

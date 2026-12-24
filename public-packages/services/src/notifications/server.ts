@@ -66,11 +66,27 @@ export function validatePushSubscription(input: unknown, allowedHosts: readonly 
 export function subscriptionFingerprint(endpoint: string) {
   return createHash("sha256").update(endpoint).digest("hex");
 }
-export function createPushSender(vapid: {
-  subject: string;
-  publicKey: string;
-  privateKey: string;
-}) {
+export type VapidConfig = { subject: string; publicKey: string; privateKey: string };
+
+const base64url = /^[A-Za-z0-9_-]+$/;
+
+/**
+ * VAPID settings the host read from its own configuration, or `null` unless all three are
+ * valid. It never throws, so key values cannot reach an error message.
+ */
+export function parseVapidConfig(input: Partial<VapidConfig>): VapidConfig | null {
+  const subject = input.subject?.trim();
+  const publicKey = input.publicKey?.trim();
+  const privateKey = input.privateKey?.trim();
+  if (!subject || !publicKey || !privateKey) return null;
+  if (!(subject.startsWith("mailto:") || subject.startsWith("https://"))) return null;
+  // Uncompressed P-256 public key is 65 bytes (87 base64url chars); private key is 32 (43).
+  if (publicKey.length !== 87 || !base64url.test(publicKey)) return null;
+  if (privateKey.length !== 43 || !base64url.test(privateKey)) return null;
+  return { privateKey, publicKey, subject };
+}
+
+export function createPushSender(vapid: VapidConfig) {
   return async (subscription: StoredSubscription, message: NotificationMessage) => {
     validatePushSubscription(subscription);
     const payload = notificationSchema.parse(message);
@@ -127,12 +143,19 @@ export async function deliverQueuedNotifications(
     sent: count("sent"),
   };
 }
-function failureOutcome(error: unknown, attempt: number) {
+/**
+ * What one failed push means: `expired` when the device is gone (404 or 410), `retry` when a
+ * later attempt may work, or `failed` when it never will.
+ */
+export function classifyPushFailure(error: unknown): "expired" | "retry" | "failed" {
   const status =
     error && typeof error === "object" && "statusCode" in error ? error.statusCode : undefined;
   if (status === 404 || status === 410) return "expired";
-  if (attempt >= 3) return "failed";
   if (typeof status === "number" && status >= 400 && status < 500 && status !== 429)
     return "failed";
   return "retry";
+}
+function failureOutcome(error: unknown, attempt: number) {
+  const outcome = classifyPushFailure(error);
+  return outcome === "retry" && attempt >= 3 ? "failed" : outcome;
 }

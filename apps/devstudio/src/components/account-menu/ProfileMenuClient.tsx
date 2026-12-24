@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useMessages } from "@internal/config/i18n/react";
 import { urls } from "@internal/config/urls";
 import { draftStorage } from "@internal/pageforge/drafts";
-import { useStudioRequest } from "@internal/runtime/studio";
 import { cvPath, isPlaceholderUsername } from "@internal/types";
 import {
   BookmarkIcon,
@@ -22,6 +21,8 @@ import {
 import { ProfileMenu as ProfileMenuView } from "@mystudio/ui/profile-menu";
 
 import { useUserStore } from "@/features/account/user-store";
+
+import { useStudioRequest } from "../page-shell/studio-request-context";
 
 export function ProfileMenuClient({
   canAccessTrello,

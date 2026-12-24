@@ -2,7 +2,7 @@
  * Backgrounds draw on ::before and ::after behind the content, so the element needs
  * position: relative and isolation: isolate (Background does this for you):
  *   data-background-effect="aurora | mesh | orbs | grid | spotlight | waves | grain | milky-way |
- *                           platform | login-orbit"
+ *                           platform | login-orbit | eclipse | folded-light | portfolio-halo"
  *   data-background-image="topo | constellation | triangles | circuit | rings | blobs"
  */
 
@@ -241,6 +241,131 @@
   width: 100%;
   height: 100%;
   color: var(--platform-orbit, var(--primary));
+}
+
+/* Eclipse, folded light and portfolio halo follow the Figma artwork, drawn on a 720px canvas
+ * with a separate crop below 40rem. Each layer measures itself, so cards and pages both fit. */
+:is(
+  [data-background-effect="eclipse"],
+  [data-background-effect="folded-light"],
+  [data-background-effect="portfolio-halo"]
+) {
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+:is(
+  [data-background-effect="eclipse"],
+  [data-background-effect="folded-light"],
+  [data-background-effect="portfolio-halo"]
+)::before,
+:is([data-background-effect="folded-light"], [data-background-effect="portfolio-halo"])::after {
+  position: absolute;
+  content: "";
+}
+
+[data-background-effect="eclipse"]::before {
+  --arc-x: clamp(15.625rem, 54cqw, 48rem);
+  --arc-y: max(13.125rem, calc(var(--arc-x) * 0.692));
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse var(--arc-x) var(--arc-y) at 84% 117%,
+      transparent 68%,
+      color-mix(in srgb, var(--primary) 6%, transparent) 74%,
+      color-mix(in srgb, var(--primary) 52%, transparent) 77%,
+      color-mix(in srgb, var(--primary) 8%, transparent) 80%,
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse calc(var(--arc-x) * 1.15) calc(var(--arc-y) * 1.15) at 84% 117%,
+      transparent 57%,
+      color-mix(in srgb, var(--primary) 14%, transparent) 75%,
+      color-mix(in srgb, var(--primary) 4.2%, transparent) 86%,
+      transparent
+    );
+}
+
+/* One lit plane with its seam, and a neutral plane folded the other way. */
+[data-background-effect="folded-light"]::before,
+[data-background-effect="folded-light"]::after {
+  --fold: clamp(1px, 0.1389cqw, 3px);
+  --fold-x: 56%;
+  width: calc(var(--fold) * 1400);
+  height: calc(var(--fold) * 1400);
+  transform-origin: 0 0;
+}
+
+[data-background-effect="folded-light"]::before {
+  --plane: color-mix(in srgb, var(--primary) 6.5%, transparent);
+  --plane-at: calc(var(--fold) * 2.5) calc(var(--fold) * 4.2);
+  top: calc(var(--fold) * 70);
+  left: calc(var(--fold-x) + var(--fold) * 40);
+  background:
+    linear-gradient(
+      to right,
+      transparent 45%,
+      color-mix(in srgb, var(--primary) 18%, transparent) 50%,
+      color-mix(in srgb, var(--primary) 4%, transparent) 55%,
+      transparent
+    )
+    calc(var(--fold) * 100) calc(var(--fold) * 125) / calc(var(--fold) * 260) 100% no-repeat,
+    linear-gradient(var(--plane), var(--plane)) var(--plane-at) / 100% 100% no-repeat;
+  transform: rotate(24deg) translate(calc(var(--fold) * -100), calc(var(--fold) * -125));
+}
+
+[data-background-effect="folded-light"]::after {
+  top: calc(var(--fold) * 140);
+  left: calc(var(--fold-x) + var(--fold) * 100);
+  background: color-mix(in srgb, var(--foreground) 3.5%, transparent);
+  transform: rotate(-24deg);
+}
+
+[data-background-effect="portfolio-halo"]::before {
+  --halo: min(44.4cqw, 44rem);
+  top: 4%;
+  left: 55.5%;
+  width: var(--halo);
+  height: var(--halo);
+  border: 1px solid color-mix(in srgb, var(--primary) 8%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 calc(var(--halo) * 0.1) color-mix(in srgb, var(--primary) 3%, transparent),
+    0 0 0 calc(var(--halo) * 0.2) color-mix(in srgb, var(--primary) 2%, transparent);
+}
+
+[data-background-effect="portfolio-halo"]::after {
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 76% 28%,
+      color-mix(in srgb, var(--primary) var(--background-effect-tint), transparent),
+      transparent 61%
+    ),
+    radial-gradient(
+      ellipse at 18% -10%,
+      color-mix(in srgb, var(--primary) var(--background-effect-tint-soft), transparent),
+      transparent 53%
+    );
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+
+@container (width < 40rem) {
+  [data-background-effect="folded-light"]::before,
+  [data-background-effect="folded-light"]::after {
+    --fold-x: 66%;
+  }
+
+  [data-background-effect="folded-light"]::before {
+    --plane-at: calc(var(--fold) * 118.4) calc(var(--fold) * 264.6);
+  }
+
+  [data-background-effect="portfolio-halo"]::before {
+    --halo: 60cqw;
+    top: 15%;
+    left: 40%;
+    opacity: 0.6;
+  }
 }
 
 /* === Background images === */

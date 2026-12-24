@@ -10,20 +10,20 @@ import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mystudio/ui/
 import { SelectField, SelectItem } from "@mystudio/ui/select";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
 
-import { resolveBuilderTheme } from "../../pages";
-import { sectionName } from "../../pages/editor";
-import type { InsertTarget } from "../../pages/group-edits";
+import { portfolioStarter } from "../../catalog/templates/portfolio-starters";
 import {
   captureDestination,
   insertTemplateSections,
   reviewTemplateSections,
   templateSections,
-} from "../../pages/template-sections";
-import { portfolioStarter } from "../../portfolio/starters";
-import { pageForgeStarters, pageForgeTemplateKey } from "../../templates/templates";
-import { PageForgeSectionView } from "../preview/PageComposition";
+} from "../../catalog/templates/template-sections";
+import { pageForgeStarters, pageForgeTemplateKey } from "../../catalog/templates/templates";
+import { resolveBuilderTheme } from "../../document/pages";
+import { sectionName } from "../../document/pages/editor";
+import type { InsertTarget } from "../../document/pages/group-edits";
+import { PageForgeSectionView } from "../../renderer/PageComposition";
+import { scopeProps } from "../../renderer/theme";
 import { ThemeParents } from "../shared/DesignFields";
-import { scopeProps } from "../shared/theme";
 
 type Props = {
   page: Page;

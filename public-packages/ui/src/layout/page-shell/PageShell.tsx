@@ -1,8 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
-import { cn } from "../../styles/cn";
-import { Background } from "../background/Background";
 import type { BackgroundProps } from "../background/types";
+import { PageBackground } from "./PageBackground";
 
 export type PageShellProps = {
   /** Theme selectors such as `data-theme` and `data-accent`. Undefined values are left out. */
@@ -43,15 +42,7 @@ export function PageShell({
 }: PageShellProps) {
   const classes = [className, mode === "dark" && "dark"].filter(Boolean);
   const frame = { ...attributes, "data-mode": mode, lang, style };
-  const backdrop = background ? (
-    <Background
-      aria-hidden="true"
-      data-page-background=""
-      radius="none"
-      {...background}
-      className={cn("pointer-events-none fixed! inset-0 -z-10", background.className)}
-    />
-  ) : null;
+  const backdrop = background ? <PageBackground {...background} /> : null;
 
   if (embed) {
     const embedded = [...classes, bodyClassName, backdrop && "relative isolate"];

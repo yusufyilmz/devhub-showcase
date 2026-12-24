@@ -3,11 +3,12 @@
 import { useRouter } from "next/navigation";
 import { type ComponentProps, useState } from "react";
 
-import { type PortfolioActions, PortfolioActionsProvider } from "@internal/runtime/studio";
 import type { ProfileSnapshot } from "@internal/types";
 
 import { ProfileEditor } from "../editor/index";
 import { PreviewContent } from "../editor/PreviewContent";
+import { PortfolioActionsProvider } from "../PortfolioActionsProvider";
+import type { PortfolioActions } from "../portfolio-actions-context";
 import { TransferPortfolio } from "./transfer-portfolio";
 
 export function ManagedWorkspace({

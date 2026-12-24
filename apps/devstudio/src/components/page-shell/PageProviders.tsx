@@ -2,18 +2,23 @@
 
 import type { ReactNode } from "react";
 
-import { companionStorage } from "@internal/assistant/companion";
-import type { Locale } from "@internal/config/i18n";
+import { accountPreferenceSession, companionStorage } from "@internal/assistant/companion";
+import { getMessages, type Locale } from "@internal/config/i18n";
 import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
-import { accountPreferenceSession } from "@internal/runtime/storage";
-import { StudioRequestProvider } from "@internal/runtime/studio";
-import { ThemeProvider, type ThemeProviderOptions } from "@internal/runtime/theme/provider";
 import { CompanionLayoutContext, type CompanionLayoutStorage } from "@mystudio/ui/agent-companion";
-import { NotificationProvider, NotificationViewport, useNotification } from "@mystudio/ui/toast";
+import { AppearanceConfigProvider } from "@mystudio/ui/appearance";
+import { ThemeProvider, type ThemeProviderProps } from "@mystudio/ui/theme/provider";
+import { ToastProvider, ToastViewport, useNotification } from "@mystudio/ui/toast";
 
+import { themeStore } from "@/features/account/theme-store";
+
+import { StudioRequestProvider } from "./StudioRequestProvider";
 import type { PageShellOptions } from "./types";
 
-type PageProvidersOptions = ThemeProviderOptions & {
+type PageProvidersOptions = Pick<
+  ThemeProviderProps,
+  "accent" | "children" | "defaultMode" | "defaultTheme" | "portfolioTheme"
+> & {
   locale?: Locale;
   navigation?: ReactNode;
   request?: PageShellOptions["request"];
@@ -30,22 +35,27 @@ export function PageProviders({
   request,
 }: PageProvidersOptions) {
   const inheritedLocale = useLocale();
+  const activeLocale = locale ?? inheritedLocale;
   return (
-    <LocaleProvider locale={locale ?? inheritedLocale}>
+    <LocaleProvider locale={activeLocale}>
       <ThemeProvider
         accent={accent}
         defaultMode={defaultMode}
+        defaultPointerEffects
         defaultTheme={defaultTheme}
         portfolioTheme={portfolioTheme}
+        store={themeStore}
       >
         <CompanionLayoutContext.Provider value={layouts}>
-          <NotificationProvider>
-            <StudioRequestProvider request={request}>
-              {children}
-              {navigation}
-              <StudioNotifications />
-            </StudioRequestProvider>
-          </NotificationProvider>
+          <AppearanceConfigProvider labels={getMessages(activeLocale).appearance}>
+            <ToastProvider>
+              <StudioRequestProvider request={request}>
+                {children}
+                {navigation}
+                <StudioNotifications />
+              </StudioRequestProvider>
+            </ToastProvider>
+          </AppearanceConfigProvider>
         </CompanionLayoutContext.Provider>
       </ThemeProvider>
     </LocaleProvider>
@@ -60,5 +70,5 @@ const layouts: CompanionLayoutStorage = {
 
 function StudioNotifications() {
   const { notification, close } = useNotification();
-  return <NotificationViewport notification={notification} onDismiss={close} />;
+  return <ToastViewport notification={notification} onDismiss={close} />;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkFile, checkImport, selectViolations } from "./check.ts";
+import { checkFile, checkFolder, checkImport, selectViolations } from "./check.ts";
 import { suggestedName } from "./fix.ts";
 
 const source = "packages/ui/src/button/Button.tsx";
@@ -121,5 +121,29 @@ describe("companion basenames", () => {
   it("prefers an exact source over a similar one", () => {
     const both = new Set([component, "packages/ui/src/billing/account-overview.ts"]);
     expect(checkFile("packages/ui/src/billing/account-overview.test.ts", both, false)).toEqual([]);
+  });
+});
+
+describe("source folders", () => {
+  const allowed = { "packages/pages/src": ["editor", "renderer"] };
+
+  it("reports a folder that is not listed", () => {
+    expect(checkFolder("packages/pages/src/helpers/text.css", allowed)).toEqual([
+      {
+        file: "packages/pages/src/helpers/text.css",
+        message:
+          "Folder helpers is not allowed. Put this in one of these folders: editor, renderer. See docs/conventions.md",
+        rule: "source-folders",
+        severity: "error",
+      },
+    ]);
+  });
+  it.each([
+    "packages/pages/src/editor/shared/Page.tsx",
+    "packages/pages/src/__mocks__/image.ts",
+    "packages/pages/src/index.ts",
+    "packages/pages-other/src/helpers/text.ts",
+  ])("accepts %s", (file) => {
+    expect(checkFolder(file, allowed)).toEqual([]);
   });
 });

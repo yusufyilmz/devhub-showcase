@@ -9,7 +9,7 @@ import {
   pageLimits,
 } from "@internal/types/page";
 
-import { draftStorage } from "../../drafts";
+import { draftStorage } from "../../document/drafts";
 
 const lifetime = 24 * 60 * 60 * 1000;
 const maxLength = pageLimits.bytes * 3 + 1024;

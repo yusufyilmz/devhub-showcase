@@ -90,7 +90,7 @@ describe("checks for changed files", () => {
   }) => {
     const f = fixture();
     onTestFinished(f.cleanup);
-    f.write("public-packages/ui/CATALOG.md", "");
+    f.write("UI-CATALOG.md", "");
     f.write("src/new.ts", "");
     const { calls } = f.run([...lint, "--write"]);
     expect(calls).toContain("--write --linter-enabled=false ./src/new.ts");

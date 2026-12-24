@@ -2,10 +2,10 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { PortfolioActions } from "@internal/runtime/studio";
-import { PortfolioActionsProvider } from "@internal/runtime/studio";
 import { profile } from "@internal/types";
 
+import { PortfolioActionsProvider } from "../PortfolioActionsProvider";
+import type { PortfolioActions } from "../portfolio-actions-context";
 import { GoogleImportEditor } from "./GoogleImportEditor";
 
 const mocks = vi.hoisted(() => ({

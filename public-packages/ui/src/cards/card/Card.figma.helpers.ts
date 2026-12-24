@@ -38,6 +38,8 @@ export const cardTemplate = {
     });
     const effect = layer("Background effect", "effect", {
       aurora: "aurora",
+      eclipse: "eclipse",
+      "folded-light": "folded-light",
       grain: "grain",
       grid: "grid",
       "login-orbit": "login-orbit",

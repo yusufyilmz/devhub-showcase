@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { id } from "../../__mocks__/fixtures";
-import { instantiatePageForgeTemplate } from "../../templates/templates";
+import { instantiatePageForgeTemplate } from "../../catalog/templates/templates";
 import { ProposalPreview } from "./ProposalPreview";
 
 const meta = { component: ProposalPreview } satisfies Meta<typeof ProposalPreview>;

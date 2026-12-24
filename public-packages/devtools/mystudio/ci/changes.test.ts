@@ -60,7 +60,7 @@ describe("Studio deployment selection", () => {
     for (const [file, studio, mydevportfolio] of [
       ["apps/devportfolio/src/app/layout.tsx", false, true],
       ["apps/devstudio/src/app/layout.tsx", true, false],
-      ["packages/pageforge/src/portfolio/index.ts", true, true],
+      ["packages/pageforge/src/document/portfolio/index.ts", true, true],
       ["public-packages/ui/src/styles/foundation.css", true, true],
     ] as const) {
       expect(classifyChanges([file])).toEqual({ studio });

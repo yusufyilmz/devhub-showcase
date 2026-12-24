@@ -6,6 +6,7 @@ import { Button } from "../../actions/button";
 import { Dialog, DialogContent, DialogTrigger } from "../../overlays/dialog";
 import { Typography } from "../../typography/typography";
 import { AppearanceOptions, ControlledAppearanceOptions } from "./AppearanceOptions";
+import { useAppearanceText } from "./appearance-config-context";
 
 export type AppearanceDialogProps = {
   trigger: ReactElement;
@@ -30,6 +31,7 @@ export function AppearanceDialog({
   viewport = "wide",
   guide,
 }: AppearanceDialogProps) {
+  const text = useAppearanceText();
   // Full pickers own the search toolbar. Custom content and single sections have no toolbar.
   const hasToolbar =
     isValidElement<{ onReset?: () => void; section?: string }>(children) &&
@@ -44,12 +46,13 @@ export function AppearanceDialog({
           !hasToolbar &&
           onReset && (
             <Button onClick={onReset} size="sm" type="button" variant="outline">
-              Reset appearance
+              {text.reset}
             </Button>
           )
         }
         bodyClassName="min-h-0 overflow-y-auto overscroll-contain rounded-none bg-transparent p-0 pr-xs"
         className="max-h-[min(85dvh,48rem)] overflow-hidden [&>[data-slot=dialog-actions]]:shrink-0 [&>[data-slot=dialog-actions]]:justify-start"
+        closeLabel={text.close}
         description={description}
         size={viewport === "compact" ? "md" : "lg"}
         title={title}

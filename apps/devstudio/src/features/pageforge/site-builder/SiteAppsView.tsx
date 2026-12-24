@@ -1,24 +1,14 @@
-import { Button } from "@mystudio/ui/button";
+import { StudioPage } from "@mystudio/ui/studio";
 
 const appNames = ["Tasks", "Fitness", "Calendar", "Boards", "Assistant", "Jobs"];
 
 export function SiteAppsView({ back, siteTitle }: { back: string; siteTitle: string }) {
   return (
-    <main
-      className="mx-auto grid w-full max-w-5xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
+    <StudioPage
+      back={{ href: back, label: siteTitle }}
+      description="These apps aren’t available as pages for this site yet. Publishing a site leaves your private app data in its original workspace."
+      title="App pages"
     >
-      <div className="grid gap-xs">
-        <Button className="w-fit" href={back} variant="link">
-          {siteTitle}
-        </Button>
-        <h1 className="text-3xl font-semibold tracking-tight">App pages</h1>
-        <p className="text-muted-foreground">
-          These apps aren’t available as pages for this site yet. Publishing a site leaves your
-          private app data in its original workspace.
-        </p>
-      </div>
       <ul className="grid gap-sm sm:grid-cols-2 lg:grid-cols-3">
         {appNames.map((name) => (
           <li className="grid gap-xs rounded-xl border border-border bg-card p-lg" key={name}>
@@ -27,6 +17,6 @@ export function SiteAppsView({ back, siteTitle }: { back: string; siteTitle: str
           </li>
         ))}
       </ul>
-    </main>
+    </StudioPage>
   );
 }

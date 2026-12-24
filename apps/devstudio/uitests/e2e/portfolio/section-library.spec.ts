@@ -1,17 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-import { storage } from "@internal/runtime/storage";
 import { authorableSectionTypes } from "@internal/types";
+
+import { themeStorage } from "../../../src/features/account/theme-storage";
 
 test("homepage replaces the example without mounting the previous section", async ({
   page,
 }, info) => {
   const mode = info.project.name.startsWith("mobile") ? "dark" : "light";
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), {
-    key: storage.theme,
+    key: themeStorage.name,
     value: JSON.stringify({
       state: { activeMode: mode, themePreferences: {} },
-      version: storage.version,
+      version: themeStorage.version,
     }),
   });
   await page.goto("/");

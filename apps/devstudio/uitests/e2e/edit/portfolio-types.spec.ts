@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 
 import { urls } from "@internal/config/urls";
-import { storage } from "@internal/runtime/storage";
 import { getPortfolioCopy } from "@internal/types";
 
 import { openEditor, selectEditorOption, selectEditorSection } from "../support/editor";
@@ -53,7 +52,7 @@ test("a new owner chooses a layout, saves it and returns to the editor without l
     .poll(() =>
       page.evaluate(
         (key) => JSON.parse(localStorage.getItem(key) ?? "null")?.state?.user?.id,
-        `${storage.name}:user-config`,
+        "mystudio:user-config",
       ),
     )
     .toBe(userId);

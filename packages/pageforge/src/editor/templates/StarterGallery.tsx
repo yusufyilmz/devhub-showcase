@@ -21,7 +21,7 @@ import {
   type PageForgeStarter,
   pageForgeStarterCategories,
   pageForgeStarters,
-} from "../../templates/templates";
+} from "../../catalog/templates/templates";
 
 const art: Record<string, string> = {
   agency: "projects/art-pf-dashboard",

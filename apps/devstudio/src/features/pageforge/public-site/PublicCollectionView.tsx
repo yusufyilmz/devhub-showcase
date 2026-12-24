@@ -2,7 +2,7 @@ import {
   PageForgeCollectionDetail,
   PageForgeCollectionList,
   PageForgePageComposition,
-} from "@internal/pageforge/preview";
+} from "@internal/pageforge/renderer";
 import type { PageForgeCollectionProjection, PageForgeSettings } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 import { Label } from "@mystudio/ui/label";

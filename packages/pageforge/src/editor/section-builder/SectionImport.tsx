@@ -8,8 +8,8 @@ import { Button } from "@mystudio/ui/button";
 import { ArrowLeft, Plus } from "@mystudio/ui/icons";
 import { TextField } from "@mystudio/ui/text-field";
 
-import { sectionReferences } from "../../sections/identity";
-import { importSection } from "../../sections/import-section";
+import { sectionReferences } from "../../document/sections/identity";
+import { importSection } from "../../document/sections/import-section";
 
 const sampleShop = "https://your-shop.example/";
 const sampleEvent = "https://your-organizer.example/";

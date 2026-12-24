@@ -21,7 +21,7 @@ import { Label } from "@mystudio/ui/label";
 import { SelectField, SelectGroup, SelectItem, SelectLabel } from "@mystudio/ui/select";
 import { TextField } from "@mystudio/ui/text-field";
 
-import { pageForgeStarters, pageForgeTemplateKey } from "../../templates/templates";
+import { pageForgeStarters, pageForgeTemplateKey } from "../../catalog/templates/templates";
 import { SiteHandleField, SiteNameField } from "../shared/SiteFields";
 import { NavigationEditor } from "./NavigationEditor";
 import { SiteBuilder } from "./SiteBuilder";

@@ -2,8 +2,7 @@
 
 import { type RefObject, useEffect, useState } from "react";
 
-import { accountPreferenceSession } from "@internal/runtime/storage";
-
+import { accountPreferenceSession } from "./account-preference-session";
 import { companionStorage, type TipSettings } from "./companion-storage";
 import type { AgentFeature, AgentGuide } from "./types";
 

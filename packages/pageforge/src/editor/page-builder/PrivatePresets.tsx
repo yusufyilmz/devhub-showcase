@@ -15,8 +15,8 @@ import { SelectField, SelectItem } from "@mystudio/ui/select";
 import { Switch } from "@mystudio/ui/switch";
 import { TextField } from "@mystudio/ui/text-field";
 
-import { sectionFromBlock, sectionName } from "../../pages/editor";
-import { createSection } from "../../sections/documents";
+import { sectionFromBlock, sectionName } from "../../document/pages/editor";
+import { createSection } from "../../document/sections/documents";
 
 type Entry = {
   id: string;

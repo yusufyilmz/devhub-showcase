@@ -1,7 +1,7 @@
 import type { PageForgeSection } from "@internal/types";
 import { AssistantProposal } from "@mystudio/ui/assistant-proposal";
 
-import type { PageForgeAssistantProposal } from "../../pages/assistant-contract";
+import type { PageForgeAssistantProposal } from "../../document/pages/assistant-contract";
 
 function Copy({ section }: { section: PageForgeSection }) {
   return (

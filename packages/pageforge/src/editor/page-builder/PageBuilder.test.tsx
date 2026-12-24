@@ -5,22 +5,22 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { type PageForgePageDraft, pageForgePageDraftSchema } from "@internal/types/page";
 
 import { id, services } from "../../__mocks__/fixtures";
-import { draftStorage } from "../../drafts";
-import { insertPageSection, pageEditor, placementFor } from "../../pages/editor";
-import { createStartingLayout } from "../../pages/starting-layout";
+import { draftStorage } from "../../document/drafts";
+import { insertPageSection, pageEditor, placementFor } from "../../document/pages/editor";
+import { createStartingLayout } from "../../document/pages/starting-layout";
 import {
   acceptSectionProposal,
   createSection,
   reviewSectionProposal,
   type SectionHost,
   sectionCapabilities,
-} from "../../sections";
+} from "../../document/sections";
 import { PageBuilder, type PageBuilderProps } from "./PageBuilder";
 
 // Every edit redraws the builder. A short history reaches the undo limit without 100 redraws.
 const historyLimit = vi.hoisted(() => 3);
-vi.mock("../../sections/history", async (importOriginal) => {
-  const history = await importOriginal<typeof import("../../sections/history")>();
+vi.mock("../../document/sections/history", async (importOriginal) => {
+  const history = await importOriginal<typeof import("../../document/sections/history")>();
   return {
     ...history,
     createHistory: <T,>(present: T) => history.createHistory(present, historyLimit),

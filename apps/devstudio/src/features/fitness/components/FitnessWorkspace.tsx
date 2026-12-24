@@ -9,6 +9,7 @@ import { Button } from "@mystudio/ui/button";
 import { Label } from "@mystudio/ui/label";
 import { Notifications } from "@mystudio/ui/notifications";
 import { Reminders } from "@mystudio/ui/sections/planning";
+import { StudioPage } from "@mystudio/ui/studio";
 import { Switch } from "@mystudio/ui/switch";
 
 import { FitnessDay } from "./FitnessDay";
@@ -206,17 +207,9 @@ function AccountSchedule({
   }
 
   return (
-    <div className="mx-auto grid w-full min-w-0 max-w-4xl gap-lg px-md py-xl">
-      <header className="flex flex-wrap items-center justify-between gap-md">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">{text.title}</h1>
-          {day && (
-            <p className="mt-xs text-sm text-muted-foreground">
-              <time dateTime={day.date}>{day.date}</time> · {day.timezone}
-            </p>
-          )}
-        </div>
-        <div className="flex items-center gap-sm">
+    <StudioPage
+      actions={
+        <>
           {day && (
             <Notifications
               items={(!stale && latest?.revision === day.revision
@@ -233,8 +226,18 @@ function AccountSchedule({
           <Button href="/studio/calendar" size="sm" variant="outline">
             {text.calendar}
           </Button>
-        </div>
-      </header>
+        </>
+      }
+      description={
+        day && (
+          <>
+            <time dateTime={day.date}>{day.date}</time> · {day.timezone}
+          </>
+        )
+      }
+      title={text.title}
+      width="md"
+    >
       {loading && <p role="status">{text.loading}</p>}
       {notice && (
         <div className="flex flex-wrap items-center justify-between gap-sm">
@@ -280,6 +283,6 @@ function AccountSchedule({
           {children}
         </>
       )}
-    </div>
+    </StudioPage>
   );
 }

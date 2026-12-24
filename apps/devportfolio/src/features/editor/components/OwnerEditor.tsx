@@ -10,8 +10,7 @@ import {
   readProfileRevisionAction,
 } from "../../../app/[username]/edit/actions";
 import { CvDownloads } from "../../cv/components/CvDownloads";
-import { CvVersions } from "../../cv/components/CvVersions";
-import { OwnerCvLibrary } from "../../cv/components/OwnerCvLibrary";
+import { OwnerCvVersions } from "../../cv/components/OwnerCvVersions";
 import { ProfilePublication } from "../../publication/components/ProfilePublication";
 import { publicationActions } from "../../publication/services/actions";
 import type { DraftProps } from "../hooks/useDraft";
@@ -54,9 +53,7 @@ export function OwnerEditor(props: DraftProps & { publicOrigin: string; canSched
           <div className="grid min-w-0 gap-md">
             <CvSettingsEditor onChange={setDraft} profile={draft} />
             <CvDownloads dirty={dirty} lang={lang} snapshot={saved} />
-            <OwnerCvLibrary profileId={id}>
-              <CvVersions snapshot={saved} />
-            </OwnerCvLibrary>
+            <OwnerCvVersions profileId={id} snapshot={saved} />
           </div>
         ),
         publish: ({ saved, dirty, busy, recovery, publicationChanged }) => (

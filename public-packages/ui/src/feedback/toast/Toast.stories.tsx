@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor } from "storybook/test";
 
 import { VariantGallery } from "../../__mocks__/VariantGallery";
-import { NotificationViewport } from "./NotificationViewport";
 import { Toast } from "./Toast";
 import {
   LoadingComparison,
@@ -10,6 +9,7 @@ import {
   ToastLifecycleExample,
   ToastReviewExamples,
 } from "./ToastReview.fixtures";
+import { ToastViewport } from "./ToastViewport";
 
 const meta = {
   args: {
@@ -162,7 +162,7 @@ export const ControlledNotification: Story = {
     await expect(args.onClose).toHaveBeenCalledOnce();
   },
   render: ({ onClose }) => (
-    <NotificationViewport
+    <ToastViewport
       notification={{ message: "Changes saved", open: true, severity: "success" }}
       onDismiss={() => onClose?.()}
     />

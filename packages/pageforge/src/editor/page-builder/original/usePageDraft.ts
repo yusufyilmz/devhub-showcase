@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import type { PageForgeDraft } from "@internal/types";
 import { pageForgePageContentSchema, pageLimits } from "@internal/types";
 
-import { applyPageForgeEdits, type PageForgeEditRequest } from "../../../pages/page-edits";
+import { applyPageForgeEdits, type PageForgeEditRequest } from "../../../document/pages/page-edits";
 
 type Failure = { status: number; error: string };
 export type LoadDraftAction = () => Promise<PageForgeDraft | Failure>;

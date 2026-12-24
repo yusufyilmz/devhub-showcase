@@ -6,6 +6,7 @@ import { Background } from "@mystudio/ui/background";
 import { Button } from "@mystudio/ui/button";
 import { Media } from "@mystudio/ui/media";
 import { PageHeading } from "@mystudio/ui/page-heading";
+import { PageMain } from "@mystudio/ui/page-shell";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { Navigation } from "../../navigation/components/Navigation";
@@ -150,7 +151,7 @@ export function Home({ locale }: { locale: Locale }) {
   return (
     <>
       <Navigation locale={locale} />
-      <main>
+      <PageMain className="block p-0" width="full">
         <Background
           className="-mt-24 border-b border-border pt-24"
           effect="aurora"
@@ -190,7 +191,7 @@ export function Home({ locale }: { locale: Locale }) {
           </div>
         </Background>
         <Gallery locale={locale} />
-      </main>
+      </PageMain>
     </>
   );
 }

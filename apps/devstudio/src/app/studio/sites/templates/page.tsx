@@ -12,6 +12,7 @@ import {
 } from "@internal/pageforge/templates/ui";
 import { pageForgePageContentSchema } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import { requirePageForgeBuilder } from "../../../../features/pageforge/access/builder-access";
 import { sitesPath } from "../../../../features/pageforge/routes";
@@ -32,12 +33,12 @@ export default async function PageForgeTemplates({
   if (!starter) {
     const labels = getMessages(locale).studio.sites;
     return (
-      <main className="mx-auto grid max-w-xl gap-md px-md py-xl" id="admin-content" tabIndex={-1}>
+      <StudioPage width="sm">
         <p role="alert">{labels.missingTemplate}</p>
         <Button className="w-fit" href={`${sitesPath}/templates`}>
           {labels.browse}
         </Button>
-      </main>
+      </StudioPage>
     );
   }
   const { pages, label } = starter;

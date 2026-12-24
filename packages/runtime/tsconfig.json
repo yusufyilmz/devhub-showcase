@@ -1,8 +1,0 @@
-{
-  "compilerOptions": {
-    "types": ["node"]
-  },
-  "exclude": ["node_modules", "dist"],
-  "extends": "@mystudio/devtools/typescript/react-library.json",
-  "include": ["src/**/*.ts", "src/**/*.tsx"]
-}

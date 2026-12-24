@@ -25,6 +25,7 @@ function fixture() {
       },
       scripts: {
         agents: "example",
+        "check:conventions:errors": "example",
         "check:precommit": "example",
         "check:secrets": "example",
         "generate:catalogs": "example",
@@ -58,7 +59,7 @@ function fixture() {
     "turbo",
     `echo "$@"
 group="$2"
-set -- '//#check:staged:agents' '//#check:staged:catalogs' '//#check:staged:skills' '//#check:secrets'
+set -- '//#check:staged:agents' '//#check:staged:catalogs' '//#check:staged:conventions' '//#check:staged:skills' '//#check:secrets'
 if test "$group" = "//#check:tasks"; then
   set -- "$@" '//#check:staged:biome' '//#check:staged:markdown'
 fi
@@ -77,6 +78,7 @@ case "$1" in
   check:precommit) node "$ENTRY" --precommit ;;
   check:secrets) if git grep --cached -q FAKE_TOKEN; then exit 1; fi ;;
   check:catalogs) exit "$CATALOG_STATUS" ;;
+  check:conventions:errors) test ! -d "$3/packages/pages/src/helpers" ;;
 esac`,
   );
   bin(
@@ -140,6 +142,18 @@ describe("staged checks", () => {
       expect(f.git("write-tree")).toBe(before);
       expect(readFileSync(file, "utf8")).toBe(bad ? "valid" : "INVALID");
     }
+  });
+
+  it("checks source folders in the staged snapshot", ({ onTestFinished }) => {
+    const f = fixture();
+    onTestFinished(f.cleanup);
+    f.git("add", f.write("packages/pages/src/editor/page.ts", "valid"));
+    f.write("packages/pages/src/helpers/text.ts", "valid");
+    const unstaged = f.run(["conventions"]);
+    expect(unstaged.status, unstaged.output).toBe(0);
+    expect(unstaged.output).toContain("check:conventions:errors");
+    f.git("add", ".");
+    expect(f.run(["conventions"]).status).toBe(1);
   });
 
   it("keeps literal Markdown paths and verifies deleted generator inputs", ({ onTestFinished }) => {

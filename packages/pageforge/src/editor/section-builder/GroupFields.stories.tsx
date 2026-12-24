@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 
-import { searchLayouts } from "../../sections/search-layouts";
+import { searchLayouts } from "../../catalog/sections/search-layouts";
 import { GroupFields } from "./GroupFields";
 
 const group = searchLayouts([])[0]?.draft.document.content[0];

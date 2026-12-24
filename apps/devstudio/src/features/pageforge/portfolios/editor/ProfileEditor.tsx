@@ -33,8 +33,10 @@ import {
 
 import { studioEditorGuide } from "@internal/assistant/companion";
 import { StudioCompanion } from "@internal/assistant/companion/ui";
+import type { ProfileActionResult, ProfileSaveInput } from "@internal/assistant/studio/ui";
 import { urls } from "@internal/config/urls";
 import { draftStorage } from "@internal/pageforge/drafts";
+import type { CvLibraryActions } from "@internal/pageforge/portfolio/cv-versions";
 import {
   DraftPreviewPane,
   portfolioCompletion,
@@ -43,11 +45,6 @@ import {
   usePortfolioHistory,
 } from "@internal/pageforge/portfolio/editor";
 import { ResponsivePortfolioPreview } from "@internal/pageforge/portfolio/preview";
-import {
-  type ProfileActionResult,
-  type ProfileSaveInput,
-  usePortfolioActions,
-} from "@internal/runtime/studio";
 import type { ProfileSnapshot } from "@internal/types";
 import {
   createEmptyProfile,
@@ -72,6 +69,7 @@ import { StudioPageHeading } from "@mystudio/ui/studio";
 
 import { useUserStorageSync, useUserStore } from "@/features/account/user-store";
 
+import { usePortfolioActions } from "../portfolio-actions-context";
 import type { SetupPosition } from "./PortfolioSetup";
 
 // Keep the initial Profile editor lightweight; inactive tab bodies are separate chunks.
@@ -331,7 +329,10 @@ export function ProfileEditor({
   preview: Preview,
   reviews,
   user,
+  cvLibrary,
 }: {
+  /** The owner's CV version library. Managed portfolios have none. */
+  cvLibrary?: CvLibraryActions;
   initial: ProfileSnapshot;
   managedId?: string;
   downloadHref?: string;
@@ -644,6 +645,8 @@ export function ProfileEditor({
             <legend className="sr-only">{tab} editor</legend>
             <EditorBody
               assistantPrompt={assistantPrompt}
+              cvLibrary={cvLibrary}
+              loadKnowledge={profileActions.knowledge}
               managed={managed}
               managedId={managedId}
               onChange={setDraft}
@@ -770,7 +773,11 @@ function EditorBody({
   managedId,
   profile,
   onChange,
+  cvLibrary,
+  loadKnowledge,
 }: {
+  cvLibrary?: CvLibraryActions;
+  loadKnowledge: React.ComponentProps<typeof AiProfileEditor>["loadKnowledge"];
   assistantPrompt: string;
   onNavigate: (tab: string) => void;
   tab: (typeof tabs)[number];
@@ -803,12 +810,12 @@ function EditorBody({
       />
     );
   if (tab === "CV versions")
-    return managed ? (
+    return managed || !cvLibrary ? (
       <Card>
         CV versions belong to your own account workspace. Open your personal editor to manage them.
       </Card>
     ) : (
-      <PrivateCvVersions profile={profile} sourceRevision={snapshot.revision} />
+      <PrivateCvVersions library={cvLibrary} profile={profile} sourceRevision={snapshot.revision} />
     );
   if (tab === "AI assistant")
     return (
@@ -824,7 +831,8 @@ function EditorBody({
     );
   if (tab === "Import Google")
     return <GoogleImportEditor managed={managed} onChange={onChange} profile={profile} />;
-  if (tab === "AI profile") return <AiProfileEditor managedId={managedId} />;
+  if (tab === "AI profile")
+    return <AiProfileEditor loadKnowledge={loadKnowledge} managedId={managedId} />;
   const Editor = editors[tab];
   const section = contentSectionKinds[tab as keyof typeof contentSectionKinds];
   return (

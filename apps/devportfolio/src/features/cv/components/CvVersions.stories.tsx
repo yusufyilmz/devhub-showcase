@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
-import { type CvLibrary, CvLibraryProvider } from "@internal/runtime/studio";
+import type { CvLibraryActions } from "@internal/pageforge/portfolio/cv-versions";
 import { createCvVariant, createEmptyProfile } from "@internal/types";
 
 import { CvVersions } from "./CvVersions";
@@ -11,12 +11,12 @@ const profile = createEmptyProfile({
   user_metadata: { full_name: "Alex Demo" },
 });
 const snapshot = { id: "alex-demo", profile, revision: 3, updatedAt: "2026-01-01" };
-const library: CvLibrary = {
+const library: CvLibraryActions = {
   load: async () => ({ ok: true, revision: 0, variants: [] }),
   save: async (input) => ({ ...input, ok: true, revision: input.revision + 1 }),
 };
 const meta = {
-  args: { snapshot },
+  args: { library, snapshot },
   component: CvVersions,
 } satisfies Meta<typeof CvVersions>;
 export default meta;
@@ -32,13 +32,8 @@ export const CreateAndDownload: Story = {
       await canvas.findByRole("link", { name: "Download saved version" }),
     ).toHaveAttribute("href", expect.stringMatching(/^\/api\/cv-variants\/.+\/pdf$/));
   },
-  render: (args) => (
-    <CvLibraryProvider library={library}>
-      <CvVersions {...args} />
-    </CvLibraryProvider>
-  ),
 };
-const existing: CvLibrary = {
+const existing: CvLibraryActions = {
   ...library,
   load: async () => ({
     ok: true,
@@ -47,20 +42,12 @@ const existing: CvLibrary = {
   }),
 };
 export const Saved: Story = {
-  render: (args) => (
-    <CvLibraryProvider library={existing}>
-      <CvVersions {...args} />
-    </CvLibraryProvider>
-  ),
+  args: { library: existing },
 };
-const unavailable: CvLibrary = {
+const unavailable: CvLibraryActions = {
   ...library,
   load: async () => ({ error: "Storage unavailable", ok: false }),
 };
 export const LoadError: Story = {
-  render: (args) => (
-    <CvLibraryProvider library={unavailable}>
-      <CvVersions {...args} />
-    </CvLibraryProvider>
-  ),
+  args: { library: unavailable },
 };

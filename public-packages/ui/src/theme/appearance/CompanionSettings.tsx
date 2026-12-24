@@ -9,17 +9,18 @@ import {
   maxLauncherSize,
   minLauncherSize,
 } from "../../chat/agent-companion/sizing";
+import { useAppearanceText } from "./appearance-config-context";
 
-const defaults = {
-  hide: "Hide companion",
-  settings: "Companion",
-  show: "Show companion",
-};
-
-export type CompanionSettingsLabels = Partial<typeof defaults>;
+export type CompanionSettingsLabels = Partial<Record<"hide" | "settings" | "show", string>>;
 
 export function CompanionSettings({ labels }: { labels?: CompanionSettingsLabels }) {
-  const copy = { ...defaults, ...labels };
+  const text = useAppearanceText();
+  const copy = {
+    hide: text.hideCompanion,
+    settings: text.name("companion"),
+    show: text.showCompanion,
+    ...labels,
+  };
   const { layout, save } = useCompanionLayout("studio");
   const size = layout?.size ?? compactLauncherSize;
   function change(patch: { hidden?: boolean; size?: number }) {

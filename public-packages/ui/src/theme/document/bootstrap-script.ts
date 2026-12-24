@@ -1,5 +1,6 @@
 import { type AppearanceMode, appearanceOptions, interfaceThemePresets } from "../model/appearance";
 import { type ThemePreferences, themePreferenceAliases } from "../model/preferences";
+import { themeRecordScript } from "./theme-record";
 
 /** Account values that take priority over the ones saved in this browser. */
 export type ThemeOverrides = {
@@ -28,11 +29,7 @@ export function themeBootstrapScript({
 }: ThemeBootstrapOptions) {
   return `(() => {
     const root = document.documentElement;
-    let state;
-    try {
-      const record = JSON.parse(localStorage.getItem(${JSON.stringify(storageKey)}) || "null");
-      if (record?.version === ${version}) state = record.state;
-    } catch {}
+    ${themeRecordScript(storageKey, version)}
     const account = ${JSON.stringify(accountTheme ?? null)};
     let mode = account?.activeMode === undefined ? state?.activeMode : account.activeMode;
     if (!["light", "dark", "system"].includes(mode)) mode = ${JSON.stringify(fallbackMode)};

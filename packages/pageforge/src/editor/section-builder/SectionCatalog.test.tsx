@@ -4,9 +4,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { pageForgeSectionDraftSchema, pageForgeSectionLimits } from "@internal/types/page";
 
-import { createSection, sectionReferences } from "../../sections";
-import { readSection, serializeSection } from "../../sections/documents";
-import { ComposedSection } from "../preview/ComposedSection";
+import { createSection, sectionReferences } from "../../document/sections";
+import { readSection, serializeSection } from "../../document/sections/documents";
+import { ComposedSection } from "../../renderer/ComposedSection";
 import { SectionCatalog } from "./SectionCatalog";
 
 const asset = {

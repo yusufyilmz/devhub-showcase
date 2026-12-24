@@ -127,6 +127,27 @@ export function checkFile(
   return issues;
 }
 
+/** Keeps the top folders of a source root to the list in repo-cli.json. */
+export function checkFolder(
+  file: string,
+  sourceFolders: Readonly<Record<string, readonly string[]>>,
+): Violation[] {
+  for (const [root, allowed] of Object.entries(sourceFolders)) {
+    if (!file.startsWith(`${root}/`)) continue;
+    const [folder, ...rest] = file.slice(root.length + 1).split("/");
+    if (!folder || !rest.length || allowed.includes(folder) || support.test(`${folder}/`)) continue;
+    return [
+      {
+        file,
+        message: `Folder ${folder} is not allowed. Put this in one of these folders: ${allowed.join(", ")}. See docs/conventions.md`,
+        rule: "source-folders",
+        severity: "error",
+      },
+    ];
+  }
+  return [];
+}
+
 export function checkImport(file: string, specifier: string): Violation[] {
   if (isSupport(file) || !isSupport(specifier)) return [];
   return [

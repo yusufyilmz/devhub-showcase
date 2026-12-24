@@ -7,6 +7,7 @@ import { ReviewDraft } from "@internal/pageforge/site-builder";
 import { Button } from "@mystudio/ui/button";
 import { Input } from "@mystudio/ui/input";
 import { Label } from "@mystudio/ui/label";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import { sitesPath } from "@/features/pageforge/routes";
 import type { TransferReview } from "@/features/pageforge/site-builder/transfer-source";
@@ -43,17 +44,7 @@ export function SiteImportView({
     null,
   );
   return (
-    <main
-      className="mx-auto grid w-full max-w-4xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
-    >
-      <div>
-        <Button href={sitesPath} variant="link">
-          All sites
-        </Button>
-        <h1 className="text-3xl font-semibold">Import a site</h1>
-      </div>
+    <StudioPage back={{ href: sitesPath, label: "All sites" }} title="Import a site" width="md">
       {error && Object.hasOwn(errors, error) && (
         <p role="alert">{errors[error as keyof typeof errors]}</p>
       )}
@@ -109,6 +100,6 @@ export function SiteImportView({
           </form>
         </section>
       </div>
-    </main>
+    </StudioPage>
   );
 }

@@ -26,7 +26,6 @@
   },
   "dependencies": {
     "@internal/pageforge": "workspace:*",
-    "@internal/runtime": "workspace:*",
     "@internal/types": "workspace:*",
     "@mystudio/services": "workspace:*",
     "@mystudio/ui": "workspace:*",

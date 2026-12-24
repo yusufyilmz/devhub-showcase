@@ -1,6 +1,6 @@
 import { createPageForgeServicesComposition } from "@internal/types/page";
 
-import { importServicesComposition } from "../sections/documents";
+import { importServicesComposition } from "../document/sections/documents";
 
 export const id = (n: number) => `10000000-0000-4000-8000-${n.toString().padStart(12, "0")}`;
 export const text = (n: number) => ({ body: "Hello", id: id(n), kind: "text" as const });

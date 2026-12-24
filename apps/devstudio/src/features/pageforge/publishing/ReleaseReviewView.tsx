@@ -3,6 +3,7 @@ import { ReleaseForm } from "@internal/pageforge/site-builder";
 import type { PageForgeReview } from "@internal/types";
 import { Badge } from "@mystudio/ui/badge";
 import { Button } from "@mystudio/ui/button";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import { collectionsPath, pagePath, previewPath, publicSitePath, sitePath } from "../routes";
 import { draftPath } from "./draft-path";
@@ -198,20 +199,12 @@ export function ReleaseReviewView({
   const success = result === "publish" || result === "restore" || result === "withdraw";
   const current = review.active ? copy.live : review.history.length ? copy.withdrawn : copy.first;
   return (
-    <main
-      className="mx-auto grid w-full max-w-6xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
+    <StudioPage
+      back={{ href: sitePath(siteId), label: copy.site }}
+      description={current}
+      title={format(copy.heading, { site: review.settings.title })}
+      width="xl"
     >
-      <div>
-        <Button href={sitePath(siteId)} variant="link">
-          {copy.site}
-        </Button>
-        <h1 className="wrap-anywhere text-3xl font-semibold">
-          {format(copy.heading, { site: review.settings.title })}
-        </h1>
-        <p>{current}</p>
-      </div>
       {result && Object.hasOwn(copy.result, result) && (
         <p role={success ? "status" : "alert"}>{copy.result[result as keyof typeof copy.result]}</p>
       )}
@@ -274,6 +267,6 @@ export function ReleaseReviewView({
           </ul>
         </section>
       )}
-    </main>
+    </StudioPage>
   );
 }

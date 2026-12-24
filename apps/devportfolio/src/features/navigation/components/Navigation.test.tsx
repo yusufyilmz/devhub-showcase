@@ -2,19 +2,20 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { ThemeProvider, useThemeStore } from "@internal/runtime/theme/provider";
+import { ThemeProvider } from "@mystudio/ui/theme/provider";
 
+import { themeStore } from "../../theme/theme-store";
 import { Navigation } from "./Navigation";
 
 describe("Navigation", () => {
   afterEach(() => {
     cleanup();
-    useThemeStore.setState({ activeMode: null, themePreferences: {} });
+    themeStore.setState({ activeMode: null, themePreferences: {} });
   });
 
   it("applies the alternate theme via keyboard and keeps it for the next page", async () => {
     render(
-      <ThemeProvider accent="cyan" defaultMode="dark" defaultTheme="platform">
+      <ThemeProvider accent="cyan" defaultMode="dark" defaultTheme="platform" store={themeStore}>
         <Navigation locale="tr" />
       </ThemeProvider>,
     );

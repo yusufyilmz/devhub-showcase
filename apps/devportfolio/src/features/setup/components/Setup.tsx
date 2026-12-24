@@ -10,6 +10,8 @@ import { Card } from "@mystudio/ui/card";
 import { DraftRecovery } from "@mystudio/ui/draft-recovery";
 import { Input } from "@mystudio/ui/input";
 import { Label } from "@mystudio/ui/label";
+import { PageHeading } from "@mystudio/ui/page-heading";
+import { PageMain } from "@mystudio/ui/page-shell";
 
 import { type DraftProps, useDraft } from "../../editor/hooks/useDraft";
 import { readImport } from "../services/setup-draft";
@@ -241,8 +243,18 @@ export function Setup(props: DraftProps & { layout?: string }) {
     }
   }
 
+  const intro = {
+    heading: {
+      description: tr
+        ? "İlk taslağınızı kaydedin. Yayınlamadan önce web sitenizi ve CV’nizi ayrı ayrı inceleyebilirsiniz."
+        : "Save a private draft, then review your website and CV separately before publishing.",
+      level: 1,
+      title: tr ? "Portfolyonuzu oluşturun" : "Create your portfolio",
+    },
+    role: "app-page",
+  } as const;
   return (
-    <main className="mx-auto grid min-h-svh max-w-5xl content-center gap-lg px-md py-xl">
+    <PageMain className="min-h-svh content-center">
       <header className="flex flex-wrap items-center justify-between gap-sm">
         <strong>MyDevPortfolio</strong>
         <form action="/logout" method="post" onSubmit={signOut}>
@@ -251,16 +263,7 @@ export function Setup(props: DraftProps & { layout?: string }) {
           </Button>
         </form>
       </header>
-      <div className="grid gap-xs">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          {tr ? "Portfolyonuzu oluşturun" : "Create your portfolio"}
-        </h1>
-        <p className="text-muted-foreground">
-          {tr
-            ? "İlk taslağınızı kaydedin. Yayınlamadan önce web sitenizi ve CV’nizi ayrı ayrı inceleyebilirsiniz."
-            : "Save a private draft, then review your website and CV separately before publishing."}
-        </p>
-      </div>
+      <PageHeading {...intro} />
       {(recovery.candidate || recovery.stale || recovery.status === "failed") && (
         <DraftRecovery disabled={busy} recovery={recovery} />
       )}
@@ -323,6 +326,6 @@ export function Setup(props: DraftProps & { layout?: string }) {
           {tr ? "Gizli taslağı kaydet" : "Save private draft"}
         </Button>
       </form>
-    </main>
+    </PageMain>
   );
 }

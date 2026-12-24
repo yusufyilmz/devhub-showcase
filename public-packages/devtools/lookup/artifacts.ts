@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { withoutCatalogLookup } from "../catalog/guidance.ts";
+import { catalogOutputs } from "../catalog/outputs.ts";
 import { registerRows } from "../shared/register-rows.ts";
 import { repositoryRoot } from "../shared/repository.ts";
 import { SKILL_DISCOVERY_TARGETS } from "./artifact-paths.ts";
@@ -166,6 +167,7 @@ export class ArtifactReader {
         ? [
             "CATALOG.md",
             ...workspaceDirectories(this).map((dir) => path.posix.join(dir, "CATALOG.md")),
+            ...catalogOutputs(this.root).values(),
           ].filter((file) => this.read(file, true) !== undefined)
         : this.skillFiles();
     const rows = [...new Set(files)]
@@ -278,10 +280,21 @@ export class ArtifactReader {
     if (Object.keys(scalars).length) add("summary", scalars);
     return records;
   }
+  /** The package folder that a catalog describes. */
+  private catalogOwner(file: string): string {
+    const name = [...catalogOutputs(this.root)].find(([, output]) => output === file)?.[0];
+    const owner =
+      name &&
+      workspaceDirectories(this).find((dir) => {
+        const manifest = this.read(path.posix.join(dir, "package.json"), true);
+        return manifest && JSON.parse(manifest).name === name;
+      });
+    return owner || path.posix.dirname(file);
+  }
   private catalogRecords(file: string): LookupRecord[] {
     const content = this.read(file);
     const { body, nodes, metadata: frontmatter } = markdown(withoutCatalogLookup(content));
-    const manifestFile = `${path.posix.dirname(file)}/package.json`;
+    const manifestFile = `${this.catalogOwner(file)}/package.json`;
     const manifest = this.read(manifestFile, true);
     const metadata = manifest ? JSON.parse(manifest) : frontmatter;
     let heading = file;

@@ -7,6 +7,7 @@ import type { PageForgeDomainClaim } from "@internal/types";
 import { Badge } from "@mystudio/ui/badge";
 import { Button } from "@mystudio/ui/button";
 import { Globe } from "@mystudio/ui/icons";
+import { StudioPage } from "@mystudio/ui/studio";
 import { TextField } from "@mystudio/ui/text-field";
 
 import { releasePath, sitePath } from "../routes";
@@ -151,18 +152,12 @@ export function DomainView(props: Props) {
       key === result && (key !== "verified" || claim?.active) && (key !== "detached" || !claim),
   );
   return (
-    <main
-      className="mx-auto grid w-full max-w-6xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
+    <StudioPage
+      back={{ href: sitePath(siteId), label: labels.settings }}
+      description={labels.intro}
+      title={labels.title}
+      width="xl"
     >
-      <div className="grid gap-xs">
-        <Button className="w-fit" href={sitePath(siteId)} variant="link">
-          {labels.settings}
-        </Button>
-        <h1 className="text-3xl font-semibold">{labels.title}</h1>
-        <p className="text-muted-foreground">{labels.intro}</p>
-      </div>
       {message && (
         <p role={["verified", "pending", "detached"].includes(message) ? "status" : "alert"}>
           {labels[message]}
@@ -196,6 +191,6 @@ export function DomainView(props: Props) {
           )}
         </div>
       </div>
-    </main>
+    </StudioPage>
   );
 }

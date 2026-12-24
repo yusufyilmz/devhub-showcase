@@ -7,7 +7,11 @@ import {
   effectGroups,
 } from "../model/appearance";
 import { themePreferenceAliases } from "../model/preferences";
-import { appearanceLabel } from "./styles";
+import {
+  type AppearanceText,
+  appearanceText,
+  type HiddenSetting,
+} from "./appearance-config-context";
 
 export type AppearancePreference = Exclude<AppearanceKey, "accent" | "mode">;
 
@@ -63,14 +67,14 @@ export const appearanceSections = [
 export type AppearanceSection = (typeof appearanceSections)[number]["label"];
 export type AppearanceTile = (typeof appearanceSections)[number]["keys"][number];
 
-export function themePalette(mode: "light" | "dark") {
+export function themePalette(mode: "light" | "dark", text: AppearanceText = appearanceText()) {
   return [
-    { color: "var(--primary)", label: "Default", value: "" as const },
+    { color: "var(--primary)", label: text.defaultOption, value: "" as const },
     ...appearanceOptions.theme
       .filter((theme) => !Object.hasOwn(themePreferenceAliases.theme ?? {}, theme))
       .map((theme) => ({
         color: "var(--primary)",
-        label: appearanceLabel(theme),
+        label: text.name(theme, "theme"),
         mode,
         theme,
         value: theme,
@@ -88,20 +92,32 @@ export function matchesSetting(
   query: string,
   key: AppearanceTile | EffectVariable | "mode",
   group: string,
+  text: AppearanceText = appearanceText(),
 ) {
   if (!query) return true;
-  const terms = [group, key, appearanceLabel(key), ...appearanceOptions[key].map(appearanceLabel)]
+  const terms = [
+    group,
+    key,
+    text.name(key),
+    ...appearanceOptions[key].map((option) => text.name(option, key)),
+  ]
     .join(" ")
     .replaceAll("-", " ")
-    .toLowerCase();
+    .toLocaleLowerCase(text.locale);
   return query.split(/[-\s]+/).every((word) => terms.includes(word));
 }
 
-export function matchingEffects(query: string) {
+export function matchingEffects(
+  query: string,
+  text: AppearanceText = appearanceText(),
+  hidden: readonly HiddenSetting[] = [],
+) {
   return effectGroups
     .map(([group, keys]) => ({
       group,
-      keys: keys.filter((key) => matchesSetting(query, key, group)),
+      keys: keys.filter(
+        (key) => !hidden.includes(key) && matchesSetting(query, key, text.name(group), text),
+      ),
     }))
     .filter(({ keys }) => keys.length > 0);
 }

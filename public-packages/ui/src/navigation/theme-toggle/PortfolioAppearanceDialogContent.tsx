@@ -4,6 +4,7 @@ import "./theme-toggle.css";
 
 import { DialogContent } from "../../overlays/dialog";
 import { AppearanceOptions } from "../../theme/appearance/AppearanceOptions";
+import { useAppearanceText } from "../../theme/appearance/appearance-config-context";
 import type { CompanionSettingsLabels } from "../../theme/appearance/CompanionSettings";
 
 export function PortfolioAppearanceDialogContent({
@@ -11,12 +12,14 @@ export function PortfolioAppearanceDialogContent({
 }: {
   companionLabels?: CompanionSettingsLabels;
 }) {
+  const text = useAppearanceText();
   return (
     <DialogContent
       bodyClassName="min-h-0 overflow-y-auto rounded-none bg-none p-0"
       className="portfolio-appearance-dialog"
-      description="Choose your colors, typography and space. Sign in to sync your preferences across devices."
-      title="Make yourself at home"
+      closeLabel={text.close}
+      description={text.dialogDescription}
+      title={text.dialogTitle}
     >
       <AppearanceOptions companionLabels={companionLabels} />
     </DialogContent>

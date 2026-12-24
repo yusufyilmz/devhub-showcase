@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { pageEditor } from "../../pages";
-import { instantiatePageForgeTemplate } from "../../templates/templates";
-import { createPageForgeTransfer, readPageForgeTransfer } from "../../transfer/transfer";
+import { instantiatePageForgeTemplate } from "../../catalog/templates/templates";
+import { pageEditor } from "../../document/pages";
+import { createPageForgeTransfer, readPageForgeTransfer } from "../../document/transfer/transfer";
 import { ReviewDraft } from "./ReviewDraft";
 
 const site = instantiatePageForgeTemplate({

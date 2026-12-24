@@ -4,7 +4,7 @@ import { useMessages } from "@internal/config/i18n/react";
 import type { PageForgePageDraft as Page, PageForgeAsset } from "@internal/types/page";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
 
-import { sectionName } from "../../pages/editor";
+import { sectionName } from "../../document/pages/editor";
 import { AssetField, Choice, StylePicker } from "../shared/DesignFields";
 import { DeviceVisibility } from "../shared/DeviceVisibility";
 import type { Update } from "./PagePanels";

@@ -11,10 +11,13 @@ import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
 import { TextField } from "@mystudio/ui/text-field";
 
-import type { PageLayoutAssistant, PageLayoutProposal } from "../../pages/assistant-contract";
-import { PageDocument } from "../preview/PageDocument";
-import { PreviewViewport } from "../preview/PreviewViewport";
-import { usePreviewControls } from "../preview/usePreviewControls";
+import type {
+  PageLayoutAssistant,
+  PageLayoutProposal,
+} from "../../document/pages/assistant-contract";
+import { PageDocument } from "../../renderer/PageDocument";
+import { PreviewViewport } from "../shared/PreviewViewport";
+import { usePreviewControls } from "../shared/usePreviewControls";
 import type { PageBuilderProps } from "./PageBuilder";
 
 type Props = Pick<

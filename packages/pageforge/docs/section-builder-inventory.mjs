@@ -260,9 +260,9 @@ const adapters = [...renderer.matchAll(/^ {2}"?([\w-]+)"?: (\w+),$/gm)].map(([, 
   key,
 }));
 ok(adapters.length && adapters.every((a) => a.file && existsSync(a.file)));
-const starters = read("packages/pageforge/src/sections/catalog.ts");
+const starters = read("packages/pageforge/src/catalog/sections/catalog.ts");
 const originalNames = [...starters.matchAll(/^ {2}"([^"]+)",$/gm)].map(([, label]) => label);
-const catalog = read("packages/pageforge/src/sections/catalog-recipes.ts");
+const catalog = read("packages/pageforge/src/catalog/sections/catalog-recipes.ts");
 const recipeList = catalog.match(/const recipes: Recipe\[\] = \[([\s\S]*?)\];/)[1];
 function entries(list, sourceFile) {
   const found = [...list.matchAll(/\{[^{}]*\bsource: "([^"]+)"[^{}]*\}/g)];
@@ -345,7 +345,7 @@ for (const [file, name] of [
   ["sample-content.ts", "sampleRecipes"],
 ]) {
   ok(recipeList.includes(`...${name}`), name);
-  const list = read(`packages/pageforge/src/sections/${file}`)
+  const list = read(`packages/pageforge/src/catalog/sections/${file}`)
     .split(`export const ${name} = [`)[1]
     .split("] as const")[0];
   for (const sample of entries(list, file)) {
@@ -401,9 +401,9 @@ const layoutFiles = {
   "time-layouts.ts": "timeLayouts",
 };
 const variations = Object.keys(layoutFiles).flatMap((file) =>
-  [...read(`packages/pageforge/src/sections/${file}`).matchAll(/\bpreset\(\s*"([^"]+)"/g)].map(
-    ([, name]) => name,
-  ),
+  [
+    ...read(`packages/pageforge/src/catalog/sections/${file}`).matchAll(/\bpreset\(\s*"([^"]+)"/g),
+  ].map(([, name]) => name),
 );
 for (const name of Object.values(layoutFiles)) ok(starters.includes(`${name}(`), name);
 deepStrictEqual(variations.toSorted(), Object.values(variationFamilies).flat().toSorted());

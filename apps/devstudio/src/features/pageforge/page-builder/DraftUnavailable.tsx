@@ -1,18 +1,14 @@
 import { getMessages, type Locale } from "@internal/config/i18n";
 import { Alert } from "@mystudio/ui/alert";
 import { Button } from "@mystudio/ui/button";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import { sitesPath } from "../routes";
 
 export function DraftUnavailable({ locale, retry }: { locale: Locale; retry: string }) {
   const copy = getMessages(locale).studio.draftRecovery;
   return (
-    <main
-      className="mx-auto grid w-full max-w-xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
-    >
-      <h1 className="text-2xl font-semibold text-foreground">{copy.title}</h1>
+    <StudioPage title={copy.title} width="sm">
       <Alert description={copy.description} title={copy.warning} />
       <div className="flex flex-wrap gap-sm">
         <Button href={retry}>{copy.retry}</Button>
@@ -20,6 +16,6 @@ export function DraftUnavailable({ locale, retry }: { locale: Locale; retry: str
           {copy.back}
         </Button>
       </div>
-    </main>
+    </StudioPage>
   );
 }

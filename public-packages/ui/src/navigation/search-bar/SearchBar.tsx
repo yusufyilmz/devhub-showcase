@@ -24,6 +24,8 @@ export type SearchBarProps = Omit<InputFieldProps, "onReset" | "textarea" | "typ
   "aria-label": string;
   /** Shows a clear button while the field has a value. */
   onClear?: () => void;
+  /** Accessible name of the clear button. */
+  clearLabel?: string;
   /** Styles the input without changing the enclosing search region. */
   inputClassName?: string;
 };
@@ -119,6 +121,7 @@ function SearchInput({
   layout,
   inputClassName,
   onClear,
+  clearLabel = "Clear search",
   value,
   ...props
 }: SearchBarProps & { framed: boolean }) {
@@ -145,7 +148,7 @@ function SearchInput({
       />
       {showClear ? (
         <Button
-          aria-label="Clear search"
+          aria-label={clearLabel}
           className="absolute end-1 text-muted-foreground"
           onClick={onClear}
           presentation="icon"

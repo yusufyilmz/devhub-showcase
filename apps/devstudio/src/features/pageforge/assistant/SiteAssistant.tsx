@@ -1,5 +1,6 @@
 import { getMessages, type Locale } from "@internal/config/i18n";
 import { Button } from "@mystudio/ui/button";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import {
   newPagePath,
@@ -29,20 +30,11 @@ export function SiteAssistant({
   const labels = getMessages(locale).studio.sites;
   const current = pages.find((page) => page.id === pageId);
   return (
-    <main
-      className="mx-auto grid w-full max-w-5xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
+    <StudioPage
+      back={{ href: sitePath(site.id), label: labels.back }}
+      title={`${labels.assistant} · ${site.title}`}
     >
-      <header className="grid gap-sm">
-        <Button className="w-fit" href={sitePath(site.id)} variant="link">
-          {labels.back}
-        </Button>
-        <h1 className="text-3xl font-semibold tracking-tight wrap-anywhere">
-          {labels.assistant} · {site.title}
-        </h1>
-        {!enabled && <p role="status">{labels.unavailable}</p>}
-      </header>
+      {!enabled && <p role="status">{labels.unavailable}</p>}
       {pages.length === 0 ? (
         <div className="grid gap-sm">
           <p>{labels.noPages}</p>
@@ -97,6 +89,6 @@ export function SiteAssistant({
           )}
         </div>
       )}
-    </main>
+    </StudioPage>
   );
 }

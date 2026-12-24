@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 
 import { listManagedPortfolios } from "@internal/lib/services/managed-portfolios";
 import { Button } from "@mystudio/ui/button";
-import { StudioPageHeading } from "@mystudio/ui/studio";
+import { StudioPage, StudioPageHeading } from "@mystudio/ui/studio";
 
 import { CreatePortfolioDialog } from "@/features/pageforge/portfolios/public/create/CreatePortfolioDialog";
 
@@ -17,10 +17,7 @@ export default async function PortfolioManager({
   const page = Number.isSafeInteger(raw) && raw >= 0 ? Math.min(raw, 100000) : 0;
   const result = await listManagedPortfolios(page).catch(() => notFound());
   return (
-    <main
-      className="studio [max-width:1160px] [padding:var(--studio-top,_36px)_40px_var(--studio-bottom,_80px)] [margin:auto] max-[767px]:[padding:var(--studio-top,_20px)_18px_var(--studio-bottom,_50px)] [&.studio-editor]:[max-width:none] [padding:0_32px_96px_0] max-[767px]:[&.studio-editor]:[padding:20px_16px_104px] [--studio-bottom:0px] grid gap-8 [--studio-heading-gap:0px]"
-      id="admin-content"
-    >
+    <StudioPage width="xl">
       <StudioPageHeading
         actions={
           <Button href="/studio" variant="subtle">
@@ -68,6 +65,6 @@ export default async function PortfolioManager({
           </>
         )}
       </section>
-    </main>
+    </StudioPage>
   );
 }

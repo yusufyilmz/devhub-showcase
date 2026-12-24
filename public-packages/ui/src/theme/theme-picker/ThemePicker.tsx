@@ -6,6 +6,7 @@ import { RotateCcw } from "lucide-react";
 
 import { ChoiceTiles } from "../../editors/ChoiceTiles";
 import { Typography } from "../../typography/typography";
+import { useAppearanceText } from "../appearance/appearance-config-context";
 import { portfolioPreviewStyle } from "../appearance/styles";
 import { type PortfolioTheme, portfolioThemes } from "../model/portfolio-themes";
 
@@ -27,11 +28,12 @@ export function ThemePicker({
   allowInherited = false,
 }: ThemePickerProps) {
   const id = useId();
+  const text = useAppearanceText();
   const options: { id: string; name: string }[] = portfolioThemes.map(({ id, name }) => ({
     id: String(id),
-    name,
+    name: text.name(String(id), "portfolio-theme", name),
   }));
-  if (allowInherited) options.unshift({ id: inherited, name: "Page default" });
+  if (allowInherited) options.unshift({ id: inherited, name: text.pageDefault });
   return (
     <fieldset
       className="grid min-w-0 gap-sm rounded-xl border border-border bg-card p-md text-card-foreground shadow-sm"

@@ -28,22 +28,22 @@ import {
 } from "@mystudio/ui/icons";
 import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
 
-import type { PageLayoutAssistant } from "../../pages/assistant-contract";
-import { pageEditor as model } from "../../pages/editor";
+import type { PageLayoutAssistant } from "../../document/pages/assistant-contract";
+import { pageEditor as model } from "../../document/pages/editor";
 import {
   type GroupEdit,
   insertionSides,
   sectionLocation,
   type InsertTarget as Target,
-} from "../../pages/group-edits";
-import type { DraftHistory } from "../../sections/history";
-import type { CanvasTools } from "../preview/canvas-layout";
-import { PageDocument } from "../preview/PageDocument";
-import { PreviewViewport } from "../preview/PreviewViewport";
-import { usePreviewControls } from "../preview/usePreviewControls";
+} from "../../document/pages/group-edits";
+import type { DraftHistory } from "../../document/sections/history";
+import type { CanvasTools } from "../../renderer/canvas-layout";
+import { PageDocument } from "../../renderer/PageDocument";
 import { type BlockTarget, SectionBuilder, type SectionPanel } from "../section-builder";
 import type { SectionAssistant } from "../section-builder/SectionProposalReview";
 import { ThemeParents } from "../shared/DesignFields";
+import { PreviewViewport } from "../shared/PreviewViewport";
+import { usePreviewControls } from "../shared/usePreviewControls";
 import { CanvasActions, ResizeHandle } from "./CanvasControls";
 import { PageLayoutReview } from "./PageLayoutReview";
 import { PagePanels, type Panel, type Update } from "./PagePanels";

@@ -975,7 +975,7 @@ const expansion = [
   },
 ] as const;
 
-// PageForge tests cover every starter in packages/pageforge/src/templates.
+// PageForge tests cover every starter in packages/pageforge/src/catalog/templates.
 // The browser journey uses one pilot and one expansion starter.
 for (const starter of [...pilots.slice(0, 1), ...expansion.slice(0, 1)]) {
   test(`owner applies and publishes the ${starter.key} starter`, async ({

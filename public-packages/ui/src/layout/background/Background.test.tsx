@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { fakeScrollBox } from "../../effects/scroll/testing";
 import { Background, customGradientImage } from "./Background";
+import { backgroundEffects } from "./styles";
 
 function layer(container: HTMLElement, name: string) {
   return container.querySelector(`[data-layer="${name}"]`);
@@ -75,6 +76,17 @@ describe("Background", () => {
     rerender(<Background effect="platform">Content</Background>);
     expect(layer(container, "effect")?.getAttribute("data-background-effect")).toBe("platform");
     expect(layer(container, "effect")?.querySelector("svg")).toBeNull();
+  });
+
+  it("draws eclipse, folded light and the portfolio halo behind the content", () => {
+    for (const effect of ["eclipse", "folded-light", "portfolio-halo"] as const) {
+      const { container, unmount } = render(<Background effect={effect}>Content</Background>);
+      const artwork = layer(container, "effect");
+      expect(artwork?.getAttribute("data-background-effect")).toBe(effect);
+      expect(artwork?.getAttribute("aria-hidden")).toBe("true");
+      expect(backgroundEffects).toContain(effect);
+      unmount();
+    }
   });
 
   it("adds the animation class only to its own artwork layer", () => {

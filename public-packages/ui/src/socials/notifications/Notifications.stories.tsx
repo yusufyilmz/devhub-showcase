@@ -128,3 +128,25 @@ export const AllVariants: Story = {
     />
   ),
 };
+
+export const TurkishLinksOffline: Story = {
+  args: {
+    copy: {
+      heading: "Bildirimler",
+      seeAll: "Tüm bildirimleri gör",
+      triggerLabel: "Bildirimler",
+      unreadCount: "{count} okunmamış",
+      unreadItem: "Okunmamış",
+    },
+    defaultOpen: true,
+    items: items.map((item) => ({ ...item, href: `#${item.id}` })),
+    notice: "Çevrimdışısınız.",
+    seeAllHref: "#all",
+  },
+  play: async () => {
+    await waitFor(() =>
+      expect(screen.getByRole("link", { name: "Tüm bildirimleri gör" })).toBeVisible(),
+    );
+    await expect(screen.getByRole("status")).toHaveTextContent("Çevrimdışısınız.");
+  },
+};

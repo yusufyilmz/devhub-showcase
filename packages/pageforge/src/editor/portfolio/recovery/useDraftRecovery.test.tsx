@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { profile } from "@internal/types";
 
-import { draftStorage } from "../../../drafts";
+import { draftStorage } from "../../../document/drafts";
 import type { RecoveryOptions } from "./types";
 import { useDraftRecovery } from "./useDraftRecovery";
 

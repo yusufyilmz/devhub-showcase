@@ -1,6 +1,8 @@
 import { Command, Option } from "commander";
 
+import { catalogOutputs } from "../catalog/outputs.ts";
 import { baseOption, changedPaths, regularFiles } from "../pr/affected.ts";
+import { repoRoot } from "../shared/repository.ts";
 import { runScript, runTool } from "../shared/run.ts";
 
 type LintOptions = {
@@ -48,7 +50,10 @@ function lintAffected({ base, write }: LintOptions, args: string[]) {
     return 1;
   }
   // Generators own the catalogs.
-  const files = regularFiles(paths).filter((path) => !write || !path.endsWith("/CATALOG.md"));
+  const outputs = new Set(catalogOutputs(repoRoot).values());
+  const files = regularFiles(paths).filter(
+    (path) => !write || !(path.endsWith("/CATALOG.md") || outputs.has(path)),
+  );
   const flags = ["--files-ignore-unknown=true", "--no-errors-on-unmatched"];
   if (write) flags.push("--write", "--linter-enabled=false");
   for (let i = 0; i < files.length; i += 100) {

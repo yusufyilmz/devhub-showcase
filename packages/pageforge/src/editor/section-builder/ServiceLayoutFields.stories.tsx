@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within } from "storybook/test";
 
-import { createSectionCatalog } from "../../sections/catalog";
+import { createSectionCatalog } from "../../catalog/sections/catalog";
 import { ServiceDetailsField, ServiceLayoutFields } from "./ServiceLayoutFields";
 
 function serviceGroup() {

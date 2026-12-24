@@ -20,6 +20,8 @@ export interface DesignSettings {
 }
 
 interface RepositorySettings {
+  /** Package name to the Markdown file for its catalog, relative to the project root. */
+  catalogOutputs?: Record<string, string>;
   catalogRenderer?: string;
   checkConfigDirectory?: string;
   checks?: Record<string, string>;
@@ -51,6 +53,8 @@ interface RepositorySettings {
     verify?: string;
   };
   skills?: SkillSettings;
+  /** Allowed top folders for each source root, such as packages/example/src. */
+  sourceFolders?: Record<string, string[]>;
   staged?: {
     skipAgents?: string[];
     skipCatalogs?: string[];

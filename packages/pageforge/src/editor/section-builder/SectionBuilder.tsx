@@ -15,10 +15,10 @@ import { ChevronRight, FileText, Trash2 } from "@mystudio/ui/icons";
 import { MoveButtons } from "@mystudio/ui/sortable-list";
 import { TextField } from "@mystudio/ui/text-field";
 
-import { sectionName } from "../../pages/editor";
-import { type BlockTarget, insertBlock, locate } from "../../sections/block-layout";
-import { applySectionCommands } from "../../sections/commands";
-import { sectionReferences } from "../../sections/identity";
+import { sectionName } from "../../document/pages/editor";
+import { type BlockTarget, insertBlock, locate } from "../../document/sections/block-layout";
+import { applySectionCommands } from "../../document/sections/commands";
+import { sectionReferences } from "../../document/sections/identity";
 import { BuilderDock } from "../shared/BuilderDock";
 import {
   appearanceTools,

@@ -1,3 +1,4 @@
+import { PageMain } from "../../layout/page-shell/PageMain";
 import { SkipLink } from "../../navigation/skip-link";
 import { cn } from "../../styles/cn";
 import { PlatformFooter } from "./PlatformFooter";
@@ -6,6 +7,7 @@ import type { PlatformLayoutProps } from "./types";
 
 /** Product pages own their content. The document providers live in PageShell. */
 export function PlatformLayout({
+  background,
   children,
   className,
   contentId = "platform-content",
@@ -22,9 +24,14 @@ export function PlatformLayout({
     <div className={cn("flex min-h-svh flex-col text-foreground", className)} data-page="platform">
       <SkipLink href={`#${contentId}`}>{header.labels?.skip ?? "Skip to content"}</SkipLink>
       <PlatformHeader {...header} homeHref={homeHref} />
-      <main className={cn("flex-1", mainClassName)} id={contentId} tabIndex={-1}>
+      <PageMain
+        background={background}
+        className={cn("block flex-1 p-0", mainClassName)}
+        id={contentId}
+        width="full"
+      >
         {children}
-      </main>
+      </PageMain>
       {showFooter && (
         <PlatformFooter
           createHref={createHref}

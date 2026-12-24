@@ -22,7 +22,7 @@ import { SectionPreviewSurface } from "@mystudio/ui/section-catalog";
 import { CustomPortfolioSection } from "@mystudio/ui/sections";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
 
-import { importPageForge, parseSectionFile } from "../../../portfolio/index";
+import { importPageForge, parseSectionFile } from "../../../document/portfolio/index";
 import { useSectionLibrary } from "../host";
 import { sectionTemplatesEditorStyles } from "./styles";
 import type { SectionTemplatesEditorOptions } from "./types";

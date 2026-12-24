@@ -5,6 +5,7 @@ import { Button } from "@mystudio/ui/button";
 import { Label } from "@mystudio/ui/label";
 import { Progress } from "@mystudio/ui/progress";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import { pagePath, publicSitePath, releasePath, sitePath } from "../routes";
 
@@ -131,23 +132,17 @@ export function SiteLanguages({
     );
   }
   return (
-    <main
-      className="mx-auto grid w-full max-w-6xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
-    >
-      <Button className="w-fit" href={sitePath(siteId)} variant="link">
-        {settings.title}
-      </Button>
-      <div className="flex flex-wrap items-center justify-between gap-md">
-        <div>
-          <h1 className="text-3xl font-semibold">{labels.title}</h1>
-          <p className="text-muted-foreground">{labels.manual}</p>
-        </div>
+    <StudioPage
+      actions={
         <Button href={releasePath(siteId)} variant="outline">
           {labels.review}
         </Button>
-      </div>
+      }
+      back={{ href: sitePath(siteId), label: settings.title }}
+      description={labels.manual}
+      title={labels.title}
+      width="xl"
+    >
       {saved && <p role="status">{labels.saved}</p>}
       {error && <p role="alert">{labels.error}</p>}
       {sources.length > 0 && (
@@ -247,6 +242,6 @@ export function SiteLanguages({
           <p>{labels.empty}</p>
         )}
       </div>
-    </main>
+    </StudioPage>
   );
 }

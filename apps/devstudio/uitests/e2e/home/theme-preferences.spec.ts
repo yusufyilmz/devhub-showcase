@@ -1,12 +1,12 @@
 import { expect, type Locator, test } from "@playwright/test";
 
-import { storage } from "@internal/runtime/storage";
-import { themeStorage } from "@internal/runtime/theme";
 import {
   appearanceOptions,
   effectOptions,
   themePreferenceAliases,
 } from "@mystudio/ui/theme/appearance";
+
+import { themeStorage } from "../../../src/features/account/theme-storage";
 
 test("keeps saved guest appearance across reloads and tabs", async ({ page }) => {
   await page.addInitScript(
@@ -20,7 +20,7 @@ test("keeps saved guest appearance across reloads and tabs", async ({ page }) =>
         }),
       );
     },
-    { name: themeStorage.name, version: storage.version },
+    { name: themeStorage.name, version: themeStorage.version },
   );
   const root = page.locator("html");
   await page.goto("/");

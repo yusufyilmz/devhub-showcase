@@ -6,7 +6,7 @@ import {
 } from "@internal/types";
 import type { SectionProps } from "@mystudio/ui/sections";
 
-import { type StoryContent, sectionContent } from "../../../sections/section-content";
+import { type StoryContent, sectionContent } from "../../../catalog/sections/section-content";
 
 export type SectionExample = Pick<SectionProps, "anchors" | "language" | "preview"> & {
   section: CustomSection;

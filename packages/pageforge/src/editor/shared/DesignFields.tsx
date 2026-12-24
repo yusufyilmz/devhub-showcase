@@ -15,9 +15,9 @@ import {
   type ContainerParents,
   type ThemeContext,
   themeInheritance,
-} from "../../pages/theme-inheritance";
-import { useSystemPageForgeTheme } from "../preview/PageForgeTheme";
-import { presetValues, resetThemeSetting } from "./theme";
+} from "../../document/pages/theme-inheritance";
+import { useSystemPageForgeTheme } from "../../renderer/PageForgeTheme";
+import { presetValues, resetThemeSetting } from "../../renderer/theme";
 
 export const ThemeParents = createContext<ThemeContext | null>(null);
 

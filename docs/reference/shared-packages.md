@@ -59,12 +59,24 @@ The [Studio billing page](../../apps/devstudio/src/features/billing/components/B
 
 Use the [UI package guide](../../public-packages/ui/README.md) for installation, the account menu, sign-in, localized labels, reusable page controls and state. The [styling guide](../../public-packages/ui/docs/styling.md) covers Tailwind, optional styles and nested themes. UI can be installed independently of the authentication package.
 
+## Theme in another app
+
+`@mystudio/ui/theme/provider` owns the theme provider, the theme store and applying the theme. The host passes:
+
+- a storage key and version to `createThemeStore`;
+- the default mode, theme and pointer effects, and `resetMode`, to `ThemeProvider`;
+- the same key and version to `themeBootstrapScript` from `@mystudio/ui/theme/document`;
+- account values and a `save` callback to `useThemeAccount` or `store.connectAccount`. `save` gets the changed keys and the full settings, and must reject when the save fails;
+- translated text and hidden settings to `AppearanceConfigProvider` from `@mystudio/ui/appearance`.
+
+`ui` makes no network calls and has no workspace dependencies.
+
 ## MyStudio integration
 
 | Responsibility | Where to change it |
 | --- | --- |
 | Credential endpoints, legal links and translations | [Login route](../../apps/devstudio/src/app/(platform)/login/page.tsx) and [layout labels](../../apps/devstudio/src/i18n/layout-labels.ts) |
-| Saved preferences and notifications | [Runtime theme provider](../../packages/runtime/src/theme/ThemeProvider.tsx) and [page providers](../../apps/devstudio/src/components/page-shell/PageProviders.tsx) |
+| Saved preferences, account sync and notifications | [Theme store](../../apps/devstudio/src/features/account/theme-store.ts), [account sync](../../apps/devstudio/src/features/account/components/AccountPreferences.tsx) and [page providers](../../apps/devstudio/src/components/page-shell/PageProviders.tsx) |
 | App CSS and source scanning | [Studio global stylesheet](../../apps/devstudio/src/styles/globals.css) loads the foundation, browser and document defaults, and PageForge portfolio styles. |
 | Page and section editing | [PageForge](../../packages/pageforge/README.md#section-builder-reference) owns builders, portfolio layout and PDF settings. |
 

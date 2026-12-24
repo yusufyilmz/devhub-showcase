@@ -1,12 +1,12 @@
 import type { Locale } from "@internal/config/i18n";
-import { storage } from "@internal/runtime/storage";
 import type { ProfileSnapshot } from "@internal/types";
 
+import { themeStorage } from "@/features/account/theme-storage";
 import { getExampleForPath } from "@/features/platform/examples/data";
 import { getRouteAppearance, isStudioPath } from "@/features/site/utils/site-paths";
 
 function profileStorageKey(id: string | undefined) {
-  return id && id !== "main" ? `${storage.theme}:${id}` : storage.theme;
+  return id && id !== "main" ? `${themeStorage.name}:${id}` : themeStorage.name;
 }
 export function getPagePresentation(
   path: string,
@@ -26,9 +26,9 @@ export function getPagePresentation(
     defaultTheme: "light" as const,
   };
   const storageKey = example
-    ? `${storage.theme}:example-theme:${example.slug}`
+    ? `${themeStorage.name}:example-theme:${example.slug}`
     : platform || !snapshot
-      ? storage.theme
+      ? themeStorage.name
       : profileStorageKey(snapshot.id);
   return {
     appearance,

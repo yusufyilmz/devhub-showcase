@@ -30,13 +30,13 @@ import { MoveButtons } from "@mystudio/ui/sortable-list";
 import { Switch } from "@mystudio/ui/switch";
 import { TextField } from "@mystudio/ui/text-field";
 
-import { pageEditor as model, sectionName } from "../../pages/editor";
+import { pageEditor as model, sectionName } from "../../document/pages/editor";
 import {
   type GroupEdit,
   insertionSides,
   type InsertTarget as Target,
-} from "../../pages/group-edits";
-import type { DraftHistory } from "../../sections/history";
+} from "../../document/pages/group-edits";
+import type { DraftHistory } from "../../document/sections/history";
 import { SectionCatalog } from "../section-builder/SectionCatalog";
 import {
   type SectionAssistant,

@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Check, Moon, Palette, ScrollText, Sun } from "lucide-react";
 
 import { getMessages, type Locale } from "@internal/config/i18n";
-import { useThemeStore } from "@internal/runtime/theme/provider";
 import { Brand } from "@mystudio/ui/brand";
 import { Button } from "@mystudio/ui/button";
 import {
@@ -16,6 +15,8 @@ import {
 } from "@mystudio/ui/dropdown-menu";
 import { Header } from "@mystudio/ui/header";
 import { LanguageSelector } from "@mystudio/ui/language-selector";
+
+import { themeStore } from "../../theme/theme-store";
 
 const languages = [
   { code: "EN", label: "English", value: "en" },
@@ -28,9 +29,8 @@ const themes = [
 ] as const;
 
 function selectTheme({ theme, mode }: (typeof themes)[number]) {
-  const store = useThemeStore.getState();
-  store.setActiveMode(mode);
-  store.setThemePreferences({ theme });
+  const { themePreferences } = themeStore.getState();
+  themeStore.setState({ activeMode: mode, themePreferences: { ...themePreferences, theme } });
   for (const [key, value] of Object.entries({ mode, theme })) {
     // biome-ignore lint/suspicious/noDocumentCookie: fixed guest preferences must be available to the next server render.
     document.cookie = `mvp-${key}=${value}; Path=/; Max-Age=31536000; SameSite=Lax`;

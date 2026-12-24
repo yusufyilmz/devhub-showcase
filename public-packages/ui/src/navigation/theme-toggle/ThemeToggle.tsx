@@ -8,6 +8,7 @@ import { Moon, Palette, Sun, SwatchBook } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Dialog, DialogTrigger } from "../../overlays/dialog";
+import { useAppearanceText } from "../../theme/appearance/appearance-config-context";
 import type { CompanionSettingsLabels } from "../../theme/appearance/CompanionSettings";
 import { PortfolioAppearanceDialogContent } from "./PortfolioAppearanceDialogContent";
 import { ThemeContext, useThemeControls } from "./theme-context";
@@ -17,11 +18,10 @@ export type ThemeToggleOptions = {
   labels?: { light: string; dark: string };
 };
 
-export function ThemeToggle({
-  companionLabels,
-  labels = { dark: "Switch to dark theme", light: "Switch to light theme" },
-}: ThemeToggleOptions) {
+export function ThemeToggle({ companionLabels, labels: hostLabels }: ThemeToggleOptions) {
   const controls = useThemeControls();
+  const text = useAppearanceText();
+  const labels = hostLabels ?? { dark: text.darkTheme, light: text.lightTheme };
   const { mode, toggle } = controls;
   const [expanded, setExpanded] = useState(false);
   const [open, setOpen] = useState(false);
@@ -33,7 +33,7 @@ export function ThemeToggle({
           <Button
             aria-controls={actionsId}
             aria-expanded={expanded}
-            aria-label="Appearance controls"
+            aria-label={text.appearanceControls}
             className="theme-toggle pr-0.5"
             onClick={() => setExpanded((value) => !value)}
             presentation="icon"
@@ -54,7 +54,7 @@ export function ThemeToggle({
             </Button>
             <DialogTrigger asChild>
               <Button
-                aria-label="Theme settings"
+                aria-label={text.themeSettings}
                 className="theme-toggle"
                 presentation="icon"
                 type="button"

@@ -44,7 +44,7 @@ Checked on 24 December 2026. The frame lists of all 13 pages were read and the m
 | Topic | Figma | Effect on this plan |
 | --- | --- | --- |
 | [Create a site](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=676-19837) | Describe it, start blank or pick a design. Then [Make it yours](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=676-19840) sets name, look and pages | Build this instead of a new three-design flow |
-| [Template library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=679-6152) | 24 illustrated designs, such as Olive & Ember | The code has 23 starters. None of the 17 Figma template names searched for exists in the code |
+| [Template library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=679-6152) | 24 illustrated designs, such as Olive & Ember | The code has 23 starters. The restaurant starter already uses the Olive & Ember name. Fieldnotes and Late Ferry appear only as section examples. The other names checked are not used as starters. Compare each design with its starter before building a new one |
 | [Site themes](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=4435-47238) | Four looks, light and dark | Already in the code, in review as PFG-166 |
 | [AI changes](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=676-19854) | Now and Suggested side by side | Reuse for Ask AI |
 | Three AI versions, full-page progress, visual review | Not found | Needs design before Steps 5 and 6 |
@@ -204,6 +204,8 @@ A new page would cost about $1.40, before retries. Ten a month would use most of
 **Accept when:** A new owner completes the journey on the deployed site and a visitor sees only the published version.
 
 ### Step 1: Clickable prototype
+
+**Skipped on 24 December 2026.** Figma already holds the design, so the real editor is built in small pieces instead. Start with the [simple editor handoff](2026-12-24-simple-editor-handoff.md), which also covers Step 2. The five-person test moves to after sections can be edited on the page.
 
 **Card:** PFG-168.
 

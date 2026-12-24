@@ -12,7 +12,7 @@ import {
   groupNeighbor,
   isSearchCollection,
   type locate,
-} from "../../sections/block-layout";
+} from "../../document/sections/block-layout";
 import { Choice } from "../shared/DesignFields";
 import { DeviceVisibility } from "../shared/DeviceVisibility";
 import { type Dispatch, SwitchField } from "./ContentControls";

@@ -5,7 +5,7 @@ import { expect, fireEvent, fn } from "storybook/test";
 
 import type { PageForgeSectionDraft } from "@internal/types/page";
 
-import { timeLayouts } from "../../sections/time-layouts";
+import { timeLayouts } from "../../catalog/sections/time-layouts";
 import { SectionBuilder } from "./SectionBuilder";
 
 function sample(kind: string) {

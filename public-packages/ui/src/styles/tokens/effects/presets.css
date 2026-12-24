@@ -36,7 +36,8 @@
   --background-effect-wash-duration: 1.35s;
 }
 
-[data-background-effect="aurora"] {
+[data-background-effect="aurora"],
+[data-background-effect="portfolio-halo"] {
   --background-effect-tint: 20%;
   --background-effect-tint-soft: 10%;
   --background-effect-detail: 23%;

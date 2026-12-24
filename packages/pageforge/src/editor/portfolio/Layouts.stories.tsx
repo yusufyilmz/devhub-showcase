@@ -3,7 +3,7 @@ import { expect } from "storybook/test";
 
 import { createEmptyProfile } from "@internal/types";
 
-import { getPortfolioResources } from "../../portfolio";
+import { getPortfolioResources } from "../../document/portfolio";
 import { EngineerPage } from "./EngineerPage";
 import { PortfolioLayout } from "./PortfolioLayout";
 

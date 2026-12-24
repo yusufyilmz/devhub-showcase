@@ -8,7 +8,6 @@ const config = {
     "@internal/config",
     "@internal/lib",
     "@internal/pageforge",
-    "@internal/runtime",
     "@internal/types",
     "@mystudio/services",
     "@mystudio/ui",

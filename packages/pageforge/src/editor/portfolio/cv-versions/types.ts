@@ -21,3 +21,13 @@ export type CvJobReviewProps = {
   disabled: boolean;
   requestInterviewPrep?: RequestInterviewPrep;
 };
+
+export type CvLibraryResult =
+  | { ok: true; revision: number; variants: CvVariant[] }
+  | { ok: false; error: string };
+
+/** Server-backed CV version operations an app passes to its CV versions screen. */
+export type CvLibraryActions = {
+  load: () => Promise<CvLibraryResult>;
+  save: (input: { revision: number; variants: CvVariant[] }) => Promise<CvLibraryResult>;
+};

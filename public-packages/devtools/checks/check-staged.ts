@@ -4,7 +4,7 @@ import { basename, join, matchesGlob } from "node:path";
 
 import { Command, Option } from "commander";
 
-import { guards, manifest, stagedPaths, withIndex } from "../pr/staged.ts";
+import { guards, hasScript, manifest, stagedPaths, withIndex } from "../pr/staged.ts";
 import { configFile } from "../shared/configs.ts";
 import { repoRoot } from "../shared/repository.ts";
 import { runScript } from "../shared/run.ts";
@@ -57,6 +57,13 @@ function lint(directory: string, files: string[], markdown: boolean) {
 
 function check(directory: string, paths: string[], task: string) {
   if (task === "skills") return checkStagedSkills(directory, paths);
+  if (task === "conventions") {
+    const needed = paths.some((file) => file.includes("/src/") || file === "repo-cli.json");
+    const script = "check:conventions:errors";
+    if (needed && hasScript(directory, script) && runScript(script, ["--root", directory]))
+      throw new Error(`${script} failed.`);
+    return;
+  }
   if (task === "catalogs" || task === "agents") {
     if (guards(directory, paths)[task] && runScript(`check:${task}`, ["--root", directory])) {
       throw new Error(`check:${task} failed.`);
@@ -92,7 +99,7 @@ function main(task: string | undefined, options: Options) {
 try {
   new Command("check")
     .description("Check the staged Git snapshot using the check group in turbo.json")
-    .argument("[task]", "Only check biome, markdown, skills, catalogs or agents")
+    .argument("[task]", "Only check biome, markdown, skills, catalogs, conventions or agents")
     .addOption(
       new Option("--staged-root <directory>", "Use an existing Git snapshot for one task").env(
         "STAGED_CHECK_ROOT",

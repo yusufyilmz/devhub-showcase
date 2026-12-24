@@ -6,13 +6,13 @@ import { describe, expect, it } from "vitest";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { createSectionCatalog } from "@internal/pageforge/catalog";
 import { createStartingLayout } from "@internal/pageforge/pages";
-import { PageDocument } from "@internal/pageforge/preview";
+import { PageDocument } from "@internal/pageforge/renderer";
 import {
   acceptSectionProposal,
   applySectionCommands,
   createHistory,
-  createSectionCatalog,
   createSectionPreset,
   readSection,
   recordChange,

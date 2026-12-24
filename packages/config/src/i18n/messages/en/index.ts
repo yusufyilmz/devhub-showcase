@@ -1,3 +1,4 @@
+import { type AppearanceMessages, appearanceEn } from "./appearance";
 import { type CalendarMessages, calendarEn } from "./calendar";
 import { type ChatMessages, chatEn } from "./chat";
 import { type FitnessMessages, fitnessEn } from "./fitness";
@@ -9,6 +10,7 @@ import { type SectionsMessages, sectionsEn } from "./sections";
 import { type StudioMessages, studioEn } from "./studio";
 
 export const en = {
+  appearance: appearanceEn,
   calendar: calendarEn,
   chat: chatEn,
   fitness: fitnessEn,
@@ -21,6 +23,7 @@ export const en = {
 };
 
 export type Messages = {
+  appearance: AppearanceMessages;
   calendar: CalendarMessages;
   chat: ChatMessages;
   fitness: FitnessMessages;

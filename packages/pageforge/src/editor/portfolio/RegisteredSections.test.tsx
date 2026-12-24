@@ -15,8 +15,8 @@ import {
   sectionTemplateFileSchema,
 } from "@internal/types";
 
-import { importPageForge, parseSectionFile } from "../../portfolio/import-sections";
-import { getPortfolioResources } from "../../portfolio/resources";
+import { importPageForge, parseSectionFile } from "../../document/portfolio/import-sections";
+import { getPortfolioResources } from "../../document/portfolio/resources";
 import { ConfiguredSection } from "./ConfiguredSection";
 import { EngineerPage } from "./EngineerPage";
 import { PortfolioLayout } from "./PortfolioLayout";

@@ -10,7 +10,7 @@ vi.mock("@/features/pageforge/page-builder/read-builder-page", () => ({
   readPageForgePreview: mocks.read,
 }));
 vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
-vi.mock("@internal/pageforge/preview", () => ({
+vi.mock("@internal/pageforge/renderer", () => ({
   PageDocument: ({ hrefForPage }: { hrefForPage: (id: string) => string | undefined }) => (
     <div>
       <a href={hrefForPage("menu")}>Menu</a>

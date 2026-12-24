@@ -33,7 +33,6 @@
     "@internal/config": "workspace:*",
     "@internal/lib": "workspace:*",
     "@internal/pageforge": "workspace:*",
-    "@internal/runtime": "workspace:*",
     "@internal/trello": "workspace:*",
     "@internal/types": "workspace:*",
     "@internal/utils": "workspace:*",

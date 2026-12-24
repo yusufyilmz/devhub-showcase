@@ -6,8 +6,8 @@ import type { PageForgePageContent } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
 
-import { PageForgePageComposition } from "../preview/PageComposition";
-import { usePreviewControls } from "../preview/usePreviewControls";
+import { PageForgePageComposition } from "../../renderer/PageComposition";
+import { usePreviewControls } from "../shared/usePreviewControls";
 
 type PreviewPage = { content: PageForgePageContent; id: string; key: string };
 

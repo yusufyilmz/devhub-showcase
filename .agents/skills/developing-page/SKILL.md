@@ -1,0 +1,41 @@
+---
+name: developing-page
+description: "Use when adding a page or route screen, restructuring one, setting a page width, heading or background, or replacing hand-written main and header markup, in Studio, product pages, public sites or another app that uses @mystudio/ui."
+---
+
+# Develop a page
+
+Every page uses the shared page components. Only a layout, a renderer or a full-screen tool writes its own `<main>`.
+
+## Choose the workflow
+
+| Page | Example | Workflow |
+| --- | --- | --- |
+| Signed-in workspace | `/studio/billing` | [Studio page](workflows/studio-page.md) |
+| Product, legal or sign-in | `/`, `/privacy` | [Platform page](workflows/platform-page.md) |
+| A customer's portfolio or site | `/[username]` | [Site page](workflows/site-page.md) |
+| Any other app, such as MyDevPortfolio or Mezatonline | Setup screen | [Generic page](workflows/generic-page.md) |
+
+## Who renders what
+
+| Part | Component | Used in |
+| --- | --- | --- |
+| `html`, `body`, theme script, providers | `PageShell` | The root layout, once |
+| Header, footer, skip link | `StudioLayout`, `PlatformLayout` or the app's own layout | Route layouts |
+| `main`, width, spacing | `StudioPage` or `PageMain` | Each page, unless its layout already renders `main` |
+| `h1`, description, back link, actions | `StudioPage` props or `PageHeading` | Each page |
+| Page background | The `background` prop | `StudioPage`, `PlatformLayout`, `PageMain` or `PageShell` |
+
+## Rules for every page
+
+1. One `main` and one `h1`. The skip link's target must match the `main` id.
+2. Never put `PageShell`, a site header or a footer inside a page.
+3. Pick a named width: `sm` forms, `md` reading, `lg` default, `xl` lists and tables, `2xl` boards and calendars, `full` for full-width sections. Do not write `max-w-*` on the page.
+4. Set a background through the `background` prop, not with fixed or absolute layers. Keep working screens plain unless asked. Check text in light and dark.
+5. Keep `<header>` for a card, dialog or section that has its own heading below `h1`. It is correct HTML, so do not replace it with `PageHeading`.
+6. The route file loads data and checks access. The screen receives data, links, actions and translated text as props.
+7. Leave full-screen tools alone, such as Page Builder, Site Builder, the template gallery and chat. They need exactly one `main` with an id and `tabIndex={-1}`.
+
+## Finish
+
+Add or update the screen's story, then follow the [verification gates](../../../AGENTS.md#verification-gates). Check desktop and mobile widths, keyboard focus after "Skip to content" and any changed background in both modes.

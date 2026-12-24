@@ -46,6 +46,8 @@ const gradient = layer("Gradient")?.getEnum("gradient", {
 
 const effect = layer("Effect")?.getEnum("effect", {
   aurora: "aurora",
+  eclipse: "eclipse",
+  "folded-light": "folded-light",
   grain: "grain",
   grid: "grid",
   "login-orbit": "login-orbit",

@@ -40,7 +40,7 @@ Use `@mystudio/ui/portfolio/controls` for text and multiline inputs. Load `@inte
 | Manage pages, site defaults and settings | `@internal/pageforge/site-builder` | [Site Editor](src/editor/site-builder/SiteEditor.tsx) |
 | Edit a page, open the section catalog and resize columns | `@internal/pageforge/page-builder` | [Page Builder](src/editor/page-builder/PageBuilder.tsx) |
 | Edit a section or a block | `@internal/pageforge/section-builder` | [Section Builder](src/editor/section-builder/SectionBuilder.tsx) |
-| Preview original and grouped documents | `@internal/pageforge/preview` | [Page document](src/editor/preview/PageDocument.tsx) |
+| Render original and grouped documents | `@internal/pageforge/renderer` | [Page document](src/renderer/PageDocument.tsx) |
 | Edit existing original drafts | `@internal/pageforge/page-builder` | [Original editor](src/editor/page-builder/original/OriginalPageBuilder.tsx) |
 | Choose and apply a starter | `@internal/pageforge/templates/ui` | [Template gallery](src/editor/templates/StarterGallery.tsx) |
 

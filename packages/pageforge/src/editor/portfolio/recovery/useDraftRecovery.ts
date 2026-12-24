@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { RecoveryStatus } from "@mystudio/ui/draft-recovery";
 
-import { draftStorage } from "../../../drafts";
+import { draftStorage } from "../../../document/drafts";
 import { readRecovery } from "./storage";
 import type { RecoveryOptions, RecoveryRecord } from "./types";
 

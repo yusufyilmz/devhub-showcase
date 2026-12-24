@@ -6,18 +6,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { ProfileActionResult, ProfileSaveInput } from "@internal/assistant/studio/ui";
+import type { CvLibraryActions } from "@internal/pageforge/portfolio/cv-versions";
 import type { SectionLibrary } from "@internal/pageforge/portfolio/host";
 import {
   EducationEditor,
   SectionSettingsEditor,
 } from "@internal/pageforge/portfolio/section-editors";
 import { ConfiguredSection, RegisteredSections } from "@internal/pageforge/portfolio/ui";
-import type {
-  CvLibrary,
-  PortfolioActions,
-  ProfileActionResult,
-  ProfileSaveInput,
-} from "@internal/runtime/studio";
 import {
   getPortfolioSections,
   type PortfolioProfile,
@@ -27,6 +23,8 @@ import {
 } from "@internal/types";
 
 import { StudioProfileEditor as ProfileEditor } from "@/features/pageforge/portfolios/editor/StudioProfileEditor";
+
+import type { PortfolioActions } from "../src/features/pageforge/portfolios/portfolio-actions-context";
 
 type SavedSnapshot = Extract<ProfileActionResult, { ok: true }>["snapshot"];
 
@@ -57,7 +55,7 @@ const sectionLibrary: SectionLibrary = {
   save: async ({ revision, templates }) => ({ ok: true, revision: revision + 1, templates }),
 };
 
-const cvLibrary: CvLibrary = {
+const cvLibrary: CvLibraryActions = {
   load: async () => ({ ok: true, revision: 0, variants: [] }),
   save: async ({ revision, variants }) => ({ ok: true, revision: revision + 1, variants }),
 };

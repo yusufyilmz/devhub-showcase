@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
 import { ReviewState } from "@internal/types/portfolio";
-import { NotificationProvider } from "@mystudio/ui/toast";
+import { ToastProvider } from "@mystudio/ui/toast";
 
 import { ReviewSection } from "./ReviewSection";
 import type { ReviewSectionProps } from "./types";
@@ -39,9 +39,9 @@ const meta = {
   component: ReviewSection,
   decorators: [
     (Story) => (
-      <NotificationProvider>
+      <ToastProvider>
         <Story />
-      </NotificationProvider>
+      </ToastProvider>
     ),
   ],
   globals: { brand: "default", mode: "dark", theme: "platform" },

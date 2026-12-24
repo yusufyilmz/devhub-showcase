@@ -20,6 +20,8 @@ export type DocumentTheme = {
   accent?: string;
   /** The page's own icon color. */
   iconColor?: string;
+  /** `false` blocks pointer effects until the viewer allows them. */
+  pointerEffects?: boolean;
   /** The page's theme. `null` removes it; `undefined` keeps what the page has. */
   theme?: string | null;
 };
@@ -140,11 +142,12 @@ function applyPreferences(root: HTMLElement, saved: ThemePreferences, restore: A
  */
 export function applyDocumentTheme(
   root: HTMLElement,
-  { accent, iconColor, mode, preferences, theme }: DocumentTheme,
+  { accent, iconColor, mode, pointerEffects, preferences, theme }: DocumentTheme,
   restore: AppearanceRestore,
 ) {
   if (accent !== undefined) restore.accent = accent;
   if (iconColor !== undefined) restore["icon-color"] = iconColor;
+  if (pointerEffects === false) restore["effect-allow-pointer-effects"] = "0";
   if (mode) {
     root.dataset.mode = mode;
     root.classList.toggle("dark", mode === "dark");

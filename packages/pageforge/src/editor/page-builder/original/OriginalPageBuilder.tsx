@@ -14,12 +14,13 @@ import { Button } from "@mystudio/ui/button";
 import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
 import { MoveButtons } from "@mystudio/ui/sortable-list";
+import { StudioPage } from "@mystudio/ui/studio";
 import { Switch } from "@mystudio/ui/switch";
 
-import { pageForgeSectionPresets as starters } from "../../../templates/templates";
-import { PageForgePageComposition } from "../../preview/PageComposition";
-import { PreviewViewport } from "../../preview/PreviewViewport";
-import { usePreviewControls } from "../../preview/usePreviewControls";
+import { pageForgeSectionPresets as starters } from "../../../catalog/templates/templates";
+import { PageForgePageComposition } from "../../../renderer/PageComposition";
+import { PreviewViewport } from "../../shared/PreviewViewport";
+import { usePreviewControls } from "../../shared/usePreviewControls";
 import { useDraftGuard } from "../useDraftGuard";
 import type { ApproveImageAction, GalleryActions } from "./GalleryImagesEditor";
 import { PageForgeLayoutPicker } from "./LayoutPicker";
@@ -125,21 +126,9 @@ export function OriginalPageBuilder({
   }
 
   return (
-    <main
-      className="mx-auto grid w-full max-w-7xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
-    >
-      <div className="flex flex-wrap items-start justify-between gap-sm">
-        <div>
-          <Button href={links.site} variant="link">
-            Site settings
-          </Button>
-          <h1 className="text-3xl font-semibold tracking-tight">
-            Edit {editor.draft.document.title}
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-sm">
+    <StudioPage
+      actions={
+        <>
           {designAvailable && !editor.hasEdits && !dirty && !locked && (
             <Button href={links.design} variant="outline">
               Page design
@@ -164,8 +153,12 @@ export function OriginalPageBuilder({
           >
             {editor.retry ? "Retry save" : dirty ? "Save applied changes" : "Save page"}
           </Button>
-        </div>
-      </div>
+        </>
+      }
+      back={{ href: links.site, label: "Site settings" }}
+      title={`Edit ${editor.draft.document.title}`}
+      width="2xl"
+    >
       <p className="text-sm" role="status">
         Revision {editor.draft.revision}
         {editor.message && ` · ${editor.message}`}
@@ -326,7 +319,7 @@ export function OriginalPageBuilder({
           settings={settings}
         />
       </div>
-    </main>
+    </StudioPage>
   );
 }
 

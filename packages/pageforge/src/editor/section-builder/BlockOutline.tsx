@@ -16,7 +16,7 @@ import { SelectField, SelectItem } from "@mystudio/ui/select";
 import { Switch } from "@mystudio/ui/switch";
 import { TextField } from "@mystudio/ui/text-field";
 
-import { canNest, locate } from "../../sections/block-layout";
+import { canNest, locate } from "../../document/sections/block-layout";
 import { VisualPicker } from "../shared/DesignFields";
 import type { Dispatch } from "./ContentControls";
 import { AddBlockButtons } from "./GroupFields";

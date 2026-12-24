@@ -41,7 +41,7 @@ For another feature, substitute its heading, such as `onboarding`, `job-hunter` 
 
 | Task | Start here |
 | --- | --- |
-| Install UI or customize a control | [UI guide](../public-packages/ui/README.md) · [Styles and themes](../public-packages/ui/docs/styling.md) · [Component index](../public-packages/ui/CATALOG.md#component-index) |
+| Install UI or customize a control | [UI guide](../public-packages/ui/README.md) · [Styles and themes](../public-packages/ui/docs/styling.md) · [Component index](../UI-CATALOG.md#component-index) |
 | Design a screen or check an effect | [Design rules](../DESIGN.md) · [Figma library](../DESIGN.md#figma-library) · [Storybook and Code Connect](../public-packages/ui/docs/storybook.md) |
 | Arrange a page | [Move sections and combine columns](../packages/pageforge/README.md#arrange-sections-in-page-builder) · [Full-width hero](../packages/pageforge/README.md#build-a-full-width-hero) · [Desktop and phone checks](testing/manual-testing.md#pageforge-grouped-layout) |
 | Change a section | [PageForge guide](../packages/pageforge/README.md#section-builder-reference) · [Section contract](../packages/pageforge/docs/section-contract.md) · [Family inventory](../packages/pageforge/docs/section-builder-inventory.md) |

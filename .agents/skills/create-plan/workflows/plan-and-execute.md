@@ -9,14 +9,35 @@
 5. For new or changed features, include the [manual guide](../../manual-feature-guide/SKILL.md).
 6. If a task depends on something unavailable, such as a provider account, write the fallback and how it will be verified later.
 
+### Record findings
+
+Write for a capable engineer who has never seen this repository and has only the plan. If you had to open a file, run a search or read a guide to learn something the work depends on, put the answer in **Codebase findings**.
+
+- Record facts, not pointers. "See `save.ts` for validation" makes the executor read it again. "`savePage(input: SavePageInput)` at `save.ts:42` rejects a stale `revision` with `ConflictError`" does not.
+- Quote the lines that matter exactly. Do not paste whole files or write out function bodies that the signature and test already determine.
+- Include negative results, such as "no other importers", with the search used. They cost the most to rediscover.
+- Separate what you observed from what you infer. Never fill a gap with a guess.
+- Leave out secrets, private data and environment values.
+- Finish with `shasum` for every file in the findings, so the executor can tell which facts still hold.
+
+Before handing over, read each task as the executor. If it would need a search or a file outside the findings, add the missing fact. Check that names and signatures match across steps, and remove lines such as "handle edge cases" that decide nothing.
+
 ## Execute
 
 1. Check `git status --short` and preserve unrelated work. If the plan has no task IDs, add them in place without changing states or evidence.
-2. Take the first unblocked open task. For behavior changes, see the test fail, make the smallest change and see it pass.
-3. Tick the task with the check, environment and observed result. Record local, CI, preview and live provider evidence separately when required. If a required check cannot run, write **Not run** or **Blocked** with the reason and leave the box open.
-4. If scope changes, edit the task text. Keep completed IDs so earlier references still work.
-5. For work done by another agent, inspect its evidence before ticking the task.
-6. Report what is done, what is blocked and the next task. Include the plan update with the code when a commit is requested.
+2. Read the whole plan once, then list the files that changed since it was written:
+
+   ```sh
+   grep -E '^[0-9a-f]{40}  ' <plan-path> | shasum -c --quiet
+   ```
+
+   No output means the recorded files are unchanged. New files are not covered, so rerun a recorded caller search before moving, renaming or removing an export. For a file reported as `FAILED`, re-read the affected lines and correct the findings, unless a completed task explains the change.
+3. Work from the findings. Do not repeat the planner's searches or open unchanged files for background. Open a file when you are about to edit it, and then only the lines you need. If a fact is missing or wrong, look up that fact and add it to the findings for the next reader.
+4. Take the first unblocked open task. For behavior changes, see the test fail, make the smallest change and see it pass.
+5. Tick the task with the check, environment and observed result. Record local, CI, preview and live provider evidence separately when required. If a required check cannot run, write **Not run** or **Blocked** with the reason and leave the box open.
+6. If scope changes, edit the task text. Keep completed IDs so earlier references still work.
+7. After finishing a task, refresh the checksums of the files it changed and correct any findings it made untrue. For work done by another agent, inspect its evidence before ticking the task.
+8. Report what is done, what is blocked and the next task. Include the plan update with the code when a commit is requested.
 
 ## Decide whether it is done
 

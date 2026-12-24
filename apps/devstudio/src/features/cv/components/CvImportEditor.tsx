@@ -10,7 +10,6 @@ import {
   cvImportGroups,
   cvReviewNotes,
 } from "@internal/lib/services/cv-import";
-import { type CvImportExtractActionResult, usePortfolioActions } from "@internal/runtime/studio";
 import type { PortfolioProfile } from "@internal/types";
 import { cvExtractionSchema } from "@internal/types/cv";
 import { Button } from "@mystudio/ui/button";
@@ -20,6 +19,10 @@ import { Eyebrow } from "@mystudio/ui/eyebrow";
 import { Input as LibraryInput } from "@mystudio/ui/input";
 import { Label as LibraryLabel } from "@mystudio/ui/label";
 
+import {
+  type CvImportExtractActionResult,
+  usePortfolioActions,
+} from "../../pageforge/portfolios/portfolio-actions-context";
 import { CvImportReview } from "./CvImportReview";
 
 export function CvImportEditor({

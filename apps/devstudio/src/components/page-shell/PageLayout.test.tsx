@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { storage } from "@internal/runtime/storage";
+import { themeStorage } from "@/features/account/theme-storage";
 
 import { PageLayout } from "./PageLayout";
 
@@ -65,7 +65,7 @@ describe("PageLayout", () => {
         getItem: () =>
           JSON.stringify({
             state: { activeMode: "light", themePreferences: { brand: "aqua", spacing: "compact" } },
-            version: storage.version,
+            version: themeStorage.version,
           }),
       },
     });

@@ -2,7 +2,7 @@
 
 import "./appearance-options.css";
 
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useContext, useRef, useState } from "react";
 
 import {
   Blend,
@@ -28,6 +28,7 @@ import { ColorPicker } from "../color-picker";
 import {
   type AppearanceMode,
   type AppearanceValue,
+  effectGroups,
   interfaceThemePresets,
   isAppearanceValue,
   themeOptions,
@@ -37,6 +38,12 @@ import { cleanThemePreferences } from "../model/preferences";
 import { PalettePicker, paletteOptions } from "../palette-picker";
 import { ThemePicker } from "../theme-picker";
 import { useThemeScopeValue } from "../theme-scope/context";
+import {
+  AppearanceConfigContext,
+  type AppearanceText,
+  type HiddenSetting,
+  useAppearanceText,
+} from "./appearance-config-context";
 import { CompanionSettings, type CompanionSettingsLabels } from "./CompanionSettings";
 import { EffectOverrides } from "./EffectOverrides";
 import {
@@ -50,7 +57,7 @@ import {
   themePalette,
   updateAppearance,
 } from "./options";
-import { appearanceLabel, appearanceSample } from "./styles";
+import { appearanceSample } from "./styles";
 
 export type { AppearanceMode } from "../model/appearance";
 export type { AppearancePreference } from "./options";
@@ -107,6 +114,8 @@ export type ControlledAppearanceOptionsProps = {
   ) => void;
   /** Hide advanced effect controls in the full picker. */
   includeOtherPreferences?: boolean;
+  /** Settings left out of the panel and of search. */
+  hidden?: readonly HiddenSetting[];
   /** Render one category or a host's ordered subset of supported fields without navigation. */
   section?: AppearanceSection | readonly ("mode" | AppearanceTile)[];
   /** Label for the automatic mode when the host inherits its enclosing scope. */
@@ -140,12 +149,16 @@ function PreferenceField({
   preference: AppearanceTile;
   selectedValue?: string;
 }) {
+  const text = useAppearanceText();
+  const label = text.name(preference);
+  const paletteNames = <T extends string>(options: { color: string; value: T }[]) =>
+    options.map((option) => ({ ...option, label: text.name(option.value, preference) }));
   if (preference === "theme") {
     return (
       <PalettePicker
-        label={appearanceLabel(preference)}
+        label={label}
         onChange={(value) => onValueChange("theme", value || undefined)}
-        options={themePalette(mode)}
+        options={themePalette(mode, text)}
         value={isAppearanceValue("theme", selectedValue) ? selectedValue : ""}
         variant="theme"
       />
@@ -156,7 +169,7 @@ function PreferenceField({
       <ThemePicker
         allowInherited
         onValueChange={(value) => onValueChange(preference, value)}
-        title={builder ? "Portfolio themes" : appearanceLabel(preference)}
+        title={builder ? text.portfolioThemes : label}
         value={isAppearanceValue(preference, selectedValue) ? selectedValue : undefined}
       />
     );
@@ -164,11 +177,11 @@ function PreferenceField({
   if (builder && preference === "brand") {
     return (
       <PalettePicker
-        label={appearanceLabel(preference)}
+        label={label}
         onChange={(value) => onValueChange("brand", value || undefined)}
         options={[
-          { color: "var(--primary)", label: "Default", value: "" as const },
-          ...paletteOptions(themeOptions.brand),
+          { color: "var(--primary)", label: text.defaultOption, value: "" as const },
+          ...paletteNames(paletteOptions(themeOptions.brand)),
         ]}
         value={isAppearanceValue("brand", selectedValue) ? selectedValue : ""}
       />
@@ -187,11 +200,11 @@ function PreferenceField({
   }
   return (
     <fieldset className="appearance-group">
-      <legend>{appearanceLabel(preference)}</legend>
+      <legend>{label}</legend>
       <div className="appearance-options" data-options={preference}>
         {(["", ...choices(preference)] as const).map((value) => (
           <Button
-            aria-label={`${appearanceLabel(preference)}: ${appearanceLabel(value || "Page default")}`}
+            aria-label={`${label}: ${value ? text.name(value, preference) : text.pageDefault}`}
             aria-pressed={(selectedValue ?? "") === value}
             className="appearance-choice"
             key={value}
@@ -216,7 +229,9 @@ function PreferenceField({
               {!value && <RotateCcw className="size-4" />}
               {preference === "icon-color" && value && <Star className="size-4" />}
             </span>
-            <span className="appearance-label">{value ? appearanceLabel(value) : "Default"}</span>
+            <span className="appearance-label">
+              {value ? text.name(value, preference) : text.defaultOption}
+            </span>
           </Button>
         ))}
       </div>
@@ -231,11 +246,20 @@ const builderFields: Partial<Record<Category, readonly AppearanceTile[]>> = {
   Theme: ["portfolio-theme", "theme", "gradient"],
 };
 
-function categoryName(label: Category | "Layout", builder: boolean) {
-  return builder && label === "Size" ? "Spacing" : label;
+function categoryName(label: Category | "Layout", builder: boolean, text: AppearanceText) {
+  return text.name(builder && label === "Size" ? "Spacing" : label);
 }
 
 function categoryFields(
+  label: Category,
+  builder: boolean,
+  standalone: boolean,
+  hidden: readonly HiddenSetting[],
+): readonly AppearanceTile[] {
+  return allCategoryFields(label, builder, standalone).filter((key) => !hidden.includes(key));
+}
+
+function allCategoryFields(
   label: Category,
   builder: boolean,
   standalone: boolean,
@@ -251,13 +275,47 @@ function categoryFields(
     : source.keys.filter((key) => themeFields.includes(key) === (label === "Theme"));
 }
 
+function hasVisibleSettings(label: Category, builder: boolean, hidden: readonly HiddenSetting[]) {
+  if (label === "Theme" && !hidden.includes("mode")) return true;
+  if (label === "Effects")
+    return effectGroups.some(([, keys]) => keys.some((k) => !hidden.includes(k)));
+  return categoryFields(label, builder, false, hidden).length > 0;
+}
+
+function modeMatches(
+  only: AppearanceSection | undefined,
+  query: string,
+  text: AppearanceText,
+  hidden: readonly HiddenSetting[],
+) {
+  if (hidden.includes("mode")) return false;
+  return only ? only === "Color" : matchesSetting(query, "mode", text.colorMode, text);
+}
+
+function fieldLabel(key: AppearanceTile | "mode", builder: boolean, text: AppearanceText) {
+  if (key === "mode") return text.colorMode;
+  return builder && key === "portfolio-theme" ? text.portfolioThemes : text.name(key);
+}
+
+function resolvePreviewMode(
+  mode: AppearanceMode | undefined,
+  inherited: "light" | "dark" | undefined,
+  rootMode: string | null | undefined,
+): "light" | "dark" {
+  if (mode && mode !== "system") return mode;
+  return inherited ?? (rootMode === "dark" ? "dark" : "light");
+}
+
 function appearanceTabs(
   active: Category | "Layout",
   includeEffects: boolean,
   layoutControls: ReactNode,
   selected = active,
+  hasSettings: (label: Category) => boolean = () => true,
 ) {
-  const available = categories.filter(([label]) => label !== "Effects" || includeEffects);
+  const available = categories.filter(
+    ([label]) => (label !== "Effects" || includeEffects) && hasSettings(label),
+  );
   const tabs = layoutControls ? [...available, ["Layout", Columns2] as const] : available;
   const current = tabs.some(([label]) => label === selected) ? selected : "Theme";
   return { current, tabs };
@@ -278,7 +336,7 @@ function appearanceDefaults(
 export function ControlledAppearanceOptions({
   renderField,
   inheritedValues,
-  categoryLabel = "Appearance categories",
+  categoryLabel: categoryLabelProp,
   activeCategory,
   onCategoryChange,
   layoutControls,
@@ -289,42 +347,38 @@ export function ControlledAppearanceOptions({
   onReset,
   onValueChange,
   section: only,
-  systemModeLabel = "system",
+  systemModeLabel: systemModeLabelProp,
+  hidden = [],
   inheritedMode,
   values,
 }: ControlledAppearanceOptionsProps) {
   const [active, setActive] = useState<Category | "Layout">("Theme");
   const orbitContainer = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
-  const query = only ? "" : search.trim().toLowerCase();
+  const text = useAppearanceText();
+  const categoryLabel = categoryLabelProp ?? text.categories;
+  const modeName = (value: string) => text.name(value, "mode", value);
+  const systemModeLabel = systemModeLabelProp ?? modeName("system");
+  const query = only ? "" : search.trim().toLocaleLowerCase(text.locale);
   const scope = useThemeScopeValue();
   const rootMode = useRootAttribute("data-mode");
-  const previewMode =
-    mode && mode !== "system"
-      ? mode
-      : (inheritedMode ?? scope?.mode ?? (rootMode === "dark" ? "dark" : "light"));
+  const previewMode = resolvePreviewMode(mode, inheritedMode ?? scope?.mode, rootMode);
   const builder = navigation === "builder";
   const preset = { ...inheritedValues, ...appearanceDefaults(values, builder) };
   function field(key: AppearanceTile | "mode") {
     const control = choice(key);
     if (!renderField) return control;
-    const label =
-      key === "mode"
-        ? "Color mode"
-        : builder && key === "portfolio-theme"
-          ? "Portfolio themes"
-          : appearanceLabel(key);
-    return renderField(key, label, control);
+    return renderField(key, fieldLabel(key, builder, text), control);
   }
   function choice(key: AppearanceTile | "mode") {
     if (key === "mode")
       return (
         <fieldset className="appearance-group" key={key}>
-          <legend>Color mode</legend>
+          <legend>{text.colorMode}</legend>
           <div className="appearance-options">
             {themeOptions.mode.map((value) => (
               <Button
-                aria-label={`Mode: ${value === "system" ? systemModeLabel : value}`}
+                aria-label={`${text.mode}: ${value === "system" ? systemModeLabel : modeName(value)}`}
                 aria-pressed={(mode ?? "system") === value}
                 className="appearance-choice"
                 key={value}
@@ -342,7 +396,7 @@ export function ControlledAppearanceOptions({
                   <i />
                   <i />
                 </span>
-                <span>{value === "system" ? systemModeLabel : value}</span>
+                <span>{value === "system" ? systemModeLabel : modeName(value)}</span>
               </Button>
             ))}
           </div>
@@ -362,7 +416,9 @@ export function ControlledAppearanceOptions({
   if (typeof only === "object")
     return (
       <div className="appearance-visual-options">
-        <div className="appearance-section">{only.map(field)}</div>
+        <div className="appearance-section">
+          {only.filter((key) => !hidden.includes(key)).map(field)}
+        </div>
       </div>
     );
   const { tabs, current } = appearanceTabs(
@@ -370,19 +426,20 @@ export function ControlledAppearanceOptions({
     includeOtherPreferences,
     layoutControls,
     activeCategory,
+    (label) => hasVisibleSettings(label, builder, hidden),
   );
   const tabbed = navigation === "tabs" || builder;
   const showLayout = tabbed && !only && !query && current === "Layout";
   const showProcess = !only && !tabbed;
-  const showMode = only ? only === "Color" : matchesSetting(query, "mode", "Color mode");
-  const effects = matchingEffects(query);
+  const showMode = modeMatches(only, query, text, hidden);
+  const effects = matchingEffects(query, text, hidden);
   const steps = categories.flatMap(([label, Icon]) => {
     if (only && label !== only) return [];
     if (!only && label === "Effects" && !includeOtherPreferences) return [];
     if (!only && !showProcess && !query && label !== current) return [];
-    const title = categoryName(label, builder);
-    const keys = categoryFields(label, builder, !!only).filter((key) =>
-      matchesSetting(query, key, title),
+    const title = categoryName(label, builder, text);
+    const keys = categoryFields(label, builder, !!only, hidden).filter((key) =>
+      matchesSetting(query, key, title, text),
     );
     const hasMode = (only ? label === "Color" : label === "Theme") && showMode;
     if (!keys.length && !hasMode && !(label === "Effects" && effects.length)) return [];
@@ -417,18 +474,19 @@ export function ControlledAppearanceOptions({
         <div className="appearance-tools">
           <div className="flex min-w-0 items-center gap-s">
             <SearchBar
-              aria-label="Search appearance"
+              aria-label={text.search}
+              clearLabel={text.clearSearch}
               inputClassName="rounded-md bg-transparent shadow-sm"
               onChange={(event) => setSearch(event.currentTarget.value)}
               onClear={() => setSearch("")}
-              placeholder="Search settings…"
+              placeholder={text.searchPlaceholder}
               value={search}
             />
             {onReset && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
-                    aria-label="Reset appearance"
+                    aria-label={text.reset}
                     onClick={onReset}
                     presentation="icon"
                     type="button"
@@ -437,7 +495,7 @@ export function ControlledAppearanceOptions({
                     <RotateCcw aria-hidden />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>Reset appearance</TooltipContent>
+                <TooltipContent>{text.reset}</TooltipContent>
               </Tooltip>
             )}
           </div>
@@ -461,7 +519,7 @@ export function ControlledAppearanceOptions({
                     variant="unstyled"
                   >
                     <Icon aria-hidden="true" size={15} />
-                    {categoryName(label, builder)}
+                    {categoryName(label, builder, text)}
                   </Button>
                 );
               })}
@@ -473,14 +531,16 @@ export function ControlledAppearanceOptions({
         ? layoutControls
         : !steps.length && (
             <p className="text-sm text-muted-foreground" role="status">
-              No settings found. Try “shadow” or “corners”.
+              {text.empty}
             </p>
           )}
       {showProcess && navigation === "orbit" && steps.length > 0 ? (
         <div className="appearance-orbit" key={query} ref={orbitContainer}>
           <ScrollProcess
             container={orbitContainer}
-            getStepLabel={(index, count) => `Category ${index} of ${count}`}
+            getStepLabel={(index, count) =>
+              text.categoryStep.replace("{index}", `${index}`).replace("{count}", `${count}`)
+            }
             label={categoryLabel}
             pinnedQuery="(min-width: 30rem) and (min-height: 30rem)"
             steps={steps}
@@ -520,9 +580,11 @@ export function AppearanceOptions({
   onReset?: () => void;
 } = {}) {
   const settings = useAppearanceSettings();
+  const { hidden } = useContext(AppearanceConfigContext);
   return (
     <ControlledAppearanceOptions
       {...settings}
+      hidden={hidden}
       includeOtherPreferences={includeOtherPreferences}
       onModeChange={onModeChange ?? settings.onModeChange}
       onReset={onReset ?? settings.onReset}

@@ -331,12 +331,23 @@ These commands run through Turbo. Hosts with matching tasks can use `pnpm exec d
 
 Append `--list` to any of these commands to preview its tasks. `pnpm check:health` remains an alias. For a full local static and type check, run `pnpm check:project`.
 
+### Convention checks
+
+`pnpm exec devtools check-conventions` reports all naming and source-organization findings. `--path public-packages/ui` or `--changed` limits the scope. `--rule <name>` filters by rule.
+
+- `--errors` (alias `--error`), `--warnings` (alias `--warning`) and `--info` show one severity. Omit them to show all three.
+- `--fix --dry-run` previews the supported filename fixes and `--fix` applies them. Review the diff and rerun the check. Other findings stay manual.
+- Only errors fail by default. `--strict` also fails on warnings. Informational suggestions never fail or trigger fixes.
+- `--rule barrel-imports` reviews relative deep imports. These findings are advisory.
+
 ### Add or remove a check
 
 1. Add a flag to an existing category or create `checks/check-<name>.ts` with Commander. The [executable](cli.ts) discovers `check-<name>.ts` files automatically. Add its one-line summary to [help.ts](shared/help.ts). Keep tests beside the command. Put reusable defaults in [checks/configs/](checks/configs/) and resolve them with `configFile()` from [shared/configs.ts](shared/configs.ts), as the [imports command](checks/check-imports.ts) does. Read project data from the host root.
 2. Add a script such as `"check:unused:files": "devtools check-unused --files"` in the host [package.json](../../package.json). The [dispatcher](checks/cli.ts) discovers these commands. Keep root scripts for options or variants that should appear as distinct tasks.
 3. Register `//#check:<name>` under `tasks` in [turbo.json](../../turbo.json). Set `cache` to `false` for live checks. Add the task ID to the appropriate `dependsOn` list. Remove it from that list to stop running it in the group. For both verification modes, add parallel checks to `//#verify:checks` so they finish before TypeScript.
 4. Preview the group and run the standalone command. A health check can use [runHealthCheck](health/result.ts) to return details. One parent writes the report. Never include raw logs or secrets.
+
+Set `sourceFolders` in [repo-cli.json](../../repo-cli.json) to list the top folders allowed in a source root, such as `packages/example/src`. `check-conventions` reports a file in any other folder. Files directly in the root and test support folders such as `__mocks__` are allowed.
 
 For staged guards, `staged.skipCatalogs` and `staged.skipAgents` in [repo-cli.json](../../repo-cli.json) list paths known to have no effect on each generator. Unknown paths, deletions and both sides of renames participate in selection. For maintenance, set `health.sources` and `health.accessibility` to select scan directories.
 

@@ -5,6 +5,7 @@ import { Button } from "@mystudio/ui/button";
 import { Input } from "@mystudio/ui/input";
 import { Label } from "@mystudio/ui/label";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import { collectionsPath, releasePath, sitePath } from "../routes";
 
@@ -120,23 +121,17 @@ export function CollectionsView(props: Props) {
   const labels = getMessages(locale).studio.collections;
   const message = results.find((key) => key === result);
   return (
-    <main
-      className="mx-auto grid w-full max-w-6xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
+    <StudioPage
+      actions={
+        <Button href={releasePath(siteId)} variant="outline">
+          {labels.release}
+        </Button>
+      }
+      back={{ href: sitePath(siteId), label: labels.site }}
+      description={labels.help}
+      title={collection?.title ?? labels.title}
+      width="xl"
     >
-      <div className="grid gap-sm">
-        <div className="flex flex-wrap gap-sm">
-          <Button href={sitePath(siteId)} variant="link">
-            {labels.site}
-          </Button>
-          <Button href={releasePath(siteId)} variant="outline">
-            {labels.release}
-          </Button>
-        </div>
-        <h1 className="text-3xl font-semibold">{collection?.title ?? labels.title}</h1>
-        <p className="text-muted-foreground">{labels.help}</p>
-      </div>
       {message && <p role={message === "saved" ? "status" : "alert"}>{labels[message]}</p>}
       <nav aria-label={labels.title} className="flex flex-wrap gap-sm">
         <Button
@@ -215,6 +210,6 @@ export function CollectionsView(props: Props) {
           </div>
         )}
       </div>
-    </main>
+    </StudioPage>
   );
 }

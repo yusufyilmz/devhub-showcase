@@ -37,7 +37,12 @@
     "//#check:accessibility": { "cache": false },
     "//#check:agents": { "cache": false },
     "//#check:architecture:tasks": {
-      "dependsOn": ["//#check:boundaries", "//#check:imports", "//#check:circular"]
+      "dependsOn": [
+        "//#check:boundaries",
+        "//#check:conventions:errors",
+        "//#check:imports",
+        "//#check:circular"
+      ]
     },
     "//#check:assist": { "cache": false },
     "//#check:boundaries": { "cache": false },
@@ -47,6 +52,7 @@
     "//#check:ci:tasks": { "dependsOn": ["//#check:static", "//#check:security"] },
     "//#check:circular": { "cache": false },
     "//#check:complexity": { "cache": false },
+    "//#check:conventions:errors": { "cache": false },
     "//#check:coverage": { "cache": false },
     "//#check:css": { "cache": false, "dependsOn": ["//#check:source:scan"] },
     "//#check:depcheck": { "cache": false },
@@ -70,6 +76,7 @@
       "dependsOn": [
         "//#check:staged:skills",
         "//#check:staged:catalogs",
+        "//#check:staged:conventions",
         "//#check:staged:agents",
         "//#check:secrets"
       ]
@@ -94,6 +101,7 @@
     "//#check:staged:agents": { "cache": false },
     "//#check:staged:biome": { "cache": false },
     "//#check:staged:catalogs": { "cache": false },
+    "//#check:staged:conventions": { "cache": false },
     "//#check:staged:markdown": { "cache": false },
     "//#check:staged:skills": { "cache": false },
     "//#check:static": {

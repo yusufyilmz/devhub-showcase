@@ -7,14 +7,21 @@ import { Command } from "commander";
 
 import { createCliLogger, writeJson } from "../shared/logger/log.ts";
 import { repoRoot } from "../shared/repository.ts";
+import { readSettings } from "../shared/settings.ts";
 import { sourceFiles } from "../shared/source-files.ts";
 import { inspectBarrel } from "./conventions/barrels.ts";
-import { checkFile, checkImport, selectViolations, type Violation } from "./conventions/check.ts";
+import {
+  checkFile,
+  checkFolder,
+  checkImport,
+  selectViolations,
+  type Violation,
+} from "./conventions/check.ts";
 import { fixConventions } from "./conventions/fix.ts";
 import { moduleKind } from "./conventions/module-kind.ts";
 
-function inspect(file: string, files: ReadonlySet<string>): Violation[] {
-  const source = readFileSync(resolve(repoRoot, file), "utf8");
+function inspect(root: string, file: string, files: ReadonlySet<string>): Violation[] {
+  const source = readFileSync(resolve(root, file), "utf8");
   const ast = parse(source, {
     plugins: ["typescript", ...(/\.[jt]sx$/.test(file) ? ["jsx" as const] : [])],
     sourceType: "unambiguous",
@@ -52,7 +59,7 @@ function inspect(file: string, files: ReadonlySet<string>): Violation[] {
       file,
       { names, specifier: statement.source.value },
       files,
-      (path) => readFileSync(resolve(repoRoot, path), "utf8"),
+      (path) => readFileSync(resolve(root, path), "utf8"),
       (source, target) => {
         const exported = new Set<string>();
         const barrelAst = parse(source, { plugins: ["typescript"], sourceType: "module" });
@@ -98,6 +105,7 @@ function inspect(file: string, files: ReadonlySet<string>): Violation[] {
 
 new Command("check-conventions")
   .description("Report source naming, companion and test-support violations (read-only by default)")
+  .option("--root <directory>", "Project root", repoRoot)
   .option("--path <path>", "Repository-relative scope", ".")
   .option("--rule <rule>", "Filter by rule name (barrel-imports includes missing-barrel)")
   .option("--changed", "Only staged, unstaged and untracked changes")
@@ -110,6 +118,7 @@ new Command("check-conventions")
   .option("--dry-run", "Preview fixes without writing")
   .action(
     (options: {
+      root: string;
       path: string;
       rule?: string;
       changed?: boolean;
@@ -123,15 +132,17 @@ new Command("check-conventions")
     }) => {
       if ([options.errors, options.warnings, options.info].filter(Boolean).length > 1)
         throw new Error("Choose one severity filter, or omit filters to include all diagnostics.");
+      const root = resolve(options.root);
+      const sourceFolders = readSettings(root).sourceFolders ?? {};
       const log = createCliLogger({ category: "conventions", stream: process.stderr });
       const all = new Set(
-        sourceFiles(repoRoot, ["."], true).filter((file) => existsSync(resolve(repoRoot, file))),
+        sourceFiles(root, ["."], true).filter((file) => existsSync(resolve(root, file))),
       );
-      let selected = sourceFiles(repoRoot, [options.path], true).filter((file) => all.has(file));
+      let selected = sourceFiles(root, [options.path], true).filter((file) => all.has(file));
       if (options.changed) {
         const git = (args: string[]) =>
           execFileSync("git", [...args, "-z", "--", options.path], {
-            cwd: repoRoot,
+            cwd: root,
             encoding: "utf8",
           }).split("\0");
         const changed = new Set([
@@ -142,6 +153,7 @@ new Command("check-conventions")
       }
       const issues: Violation[] = [];
       for (const file of selected.sort()) {
+        issues.push(...checkFolder(file, sourceFolders));
         if (
           !file.includes("/src/") ||
           !/\.(?:tsx?|jsx?|mts|cts)$/.test(file) ||
@@ -149,7 +161,7 @@ new Command("check-conventions")
         )
           continue;
         try {
-          issues.push(...inspect(file, all));
+          issues.push(...inspect(root, file, all));
         } catch (error) {
           issues.push({ file, message: String(error), rule: "parse-error", severity: "error" });
         }
@@ -165,9 +177,9 @@ new Command("check-conventions")
       );
       if (options.fix || options.dryRun) {
         const count = fixConventions(
-          repoRoot,
+          root,
           filtered,
-          sourceFiles(repoRoot, ["."], true),
+          sourceFiles(root, ["."], true),
           !!options.dryRun,
         );
         log.info(

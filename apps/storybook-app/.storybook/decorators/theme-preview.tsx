@@ -1,6 +1,5 @@
 import { type ReactNode, useLayoutEffect, useMemo } from "react";
 
-import { StudioRequestProvider } from "@internal/runtime/studio";
 import { LucideProvider } from "@mystudio/ui/icons";
 import { appearanceOptions, interfaceThemePresets } from "@mystudio/ui/theme/appearance";
 
@@ -91,17 +90,13 @@ export function ThemePreview({
       {...attributes}
       style={{ "--companion-accent": accent } as React.CSSProperties}
     >
-      <StudioRequestProvider request={async () => Response.json({ ok: true })}>
-        <LucideProvider
-          nonScalingStroke={globals.iconScaling === "fixed"}
-          size={iconSizes.find((size) => `${size}px` === globals.iconSize) ?? 24}
-          strokeWidth={
-            iconStrokes.find((stroke) => stroke.value === globals.iconStroke)?.width ?? 2
-          }
-        >
-          {children}
-        </LucideProvider>
-      </StudioRequestProvider>
+      <LucideProvider
+        nonScalingStroke={globals.iconScaling === "fixed"}
+        size={iconSizes.find((size) => `${size}px` === globals.iconSize) ?? 24}
+        strokeWidth={iconStrokes.find((stroke) => stroke.value === globals.iconStroke)?.width ?? 2}
+      >
+        {children}
+      </LucideProvider>
     </div>
   );
 }

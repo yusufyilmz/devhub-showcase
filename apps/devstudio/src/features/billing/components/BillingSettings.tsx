@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import { BillingPanel } from "@mystudio/ui/billing";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import type { BillingAccountActions, BillingRequest } from "../types/types";
 import { BillingControls } from "./BillingControls";
@@ -25,10 +26,7 @@ export function BillingSettings({
   returned?: boolean;
 }) {
   return (
-    <main
-      className="mx-auto mt-10 mb-20 w-[min(960px,calc(100%_-_40px))] text-sm leading-[1.65] text-[var(--foreground)]"
-      id="admin-content"
-    >
+    <StudioPage className="text-sm leading-[1.65]">
       {heading}
       <BillingPanel>
         <p>Stripe test environment. Use test cards for checkout.</p>
@@ -54,6 +52,6 @@ export function BillingSettings({
           Back to your portfolio
         </a>
       </BillingPanel>
-    </main>
+    </StudioPage>
   );
 }

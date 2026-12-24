@@ -3,7 +3,7 @@ import styles from "../shared/builder-dock.module.css";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { ComposedSection } from "../preview/ComposedSection";
+import { ComposedSection } from "../../renderer/ComposedSection";
 import { SectionImport } from "./SectionImport";
 
 const meta = {

@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 
 import type { Locale } from "@internal/config/i18n";
-import type { StudioRequest } from "@internal/runtime/studio";
-import type { ThemeMode } from "@internal/runtime/theme";
 import type { PortfolioProfile, PortfolioTheme } from "@internal/types";
-import type { AppearanceValue } from "@mystudio/ui/theme/appearance";
+import type { AppearanceMode, AppearanceValue } from "@mystudio/ui/theme/appearance";
 import type { ThemeOverrides } from "@mystudio/ui/theme/document";
+
+import type { StudioRequest } from "./studio-request-context";
 
 type InterfaceTheme = AppearanceValue<"theme">;
 
@@ -16,7 +16,7 @@ export type PageShellOptions = {
   children: ReactNode;
   customDomain?: boolean;
   defaultTheme?: InterfaceTheme;
-  defaultMode?: ThemeMode;
+  defaultMode?: AppearanceMode;
   documentLanguage: string;
   /** Storybook and other hosts that already own `html` and `body`. */
   embed?: boolean;

@@ -16,7 +16,7 @@ Find validated environment settings, English and Turkish messages, app URLs, sit
 | [`@internal/config/copy`](src/copy/index.ts) | Feature descriptions for the Studio, portfolio and fitness companions. |
 | [`@internal/config/portfolios`](src/portfolio/index.ts) | `portfolioTemplates` and `applyPortfolioTemplate` for changing a profile’s presentation. |
 
-Use the [catalog](CATALOG.md) to look up symbols and [package.json](package.json) to check public entry points. Keep environment validation in [`@internal/config/env`](src/env/index.ts), storage keys in [`@internal/runtime/storage`](../runtime/src/storage/index.ts) and interface preferences in [`@mystudio/ui/theme/appearance`](../../public-packages/ui/src/theme/model/appearance.ts). Use [`@internal/types`](../types/README.md) for document contracts and `@internal/types/portfolio` for `getNameInitials`.
+Use the [catalog](CATALOG.md) to look up symbols and [package.json](package.json) to check public entry points. Keep environment validation in [`@internal/config/env`](src/env/index.ts), storage keys with the feature that owns them and interface preferences in [`@mystudio/ui/theme/appearance`](../../public-packages/ui/src/theme/model/appearance.ts). Use [`@internal/types`](../types/README.md) for document contracts and `@internal/types/portfolio` for `getNameInitials`.
 
 ## Changing a portfolio template
 

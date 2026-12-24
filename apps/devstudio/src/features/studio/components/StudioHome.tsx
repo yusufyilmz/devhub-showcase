@@ -1,5 +1,6 @@
 import { format, getMessages, type Locale } from "@internal/config/i18n";
 import { Button } from "@mystudio/ui/button";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import { newPagePath, sitePath, sitesPath } from "../../pageforge/routes";
 
@@ -18,33 +19,26 @@ export function StudioHome({
 }) {
   const labels = getMessages(locale).studio.home;
   return (
-    <main
-      className="mx-auto grid w-full max-w-5xl gap-lg px-md py-xl"
-      id="admin-content"
-      tabIndex={-1}
-    >
-      <header className="grid gap-sm">
-        <h1 className="text-3xl font-semibold tracking-tight">{labels.title}</h1>
-        <nav aria-label={labels.title} className="flex flex-wrap gap-sm">
-          {builderEnabled && <Button href={`${sitesPath}#create-site`}>{labels.createSite}</Button>}
-          {builderEnabled && (
-            <Button href={sitesPath} variant="outline">
-              {labels.allSites}
-            </Button>
-          )}
-          <Button href="/studio/account" variant="outline">
-            {labels.account}
+    <StudioPage title={labels.title}>
+      <nav aria-label={labels.title} className="flex flex-wrap gap-sm">
+        {builderEnabled && <Button href={`${sitesPath}#create-site`}>{labels.createSite}</Button>}
+        {builderEnabled && (
+          <Button href={sitesPath} variant="outline">
+            {labels.allSites}
           </Button>
-          <Button href="/studio/billing" variant="outline">
-            {labels.billing}
+        )}
+        <Button href="/studio/account" variant="outline">
+          {labels.account}
+        </Button>
+        <Button href="/studio/billing" variant="outline">
+          {labels.billing}
+        </Button>
+        {portfolioHref && (
+          <Button href={portfolioHref} variant="outline">
+            {labels.portfolio}
           </Button>
-          {portfolioHref && (
-            <Button href={portfolioHref} variant="outline">
-              {labels.portfolio}
-            </Button>
-          )}
-        </nav>
-      </header>
+        )}
+      </nav>
       {builderEnabled && (
         <section aria-labelledby="studio-sites" className="grid gap-sm">
           <h2 className="text-xl font-semibold" id="studio-sites">
@@ -82,6 +76,6 @@ export function StudioHome({
           )}
         </section>
       )}
-    </main>
+    </StudioPage>
   );
 }

@@ -6,7 +6,6 @@ Use this index to choose a package before adding code or importing a shared API.
 | --- | --- |
 | Build a reusable control or change theme tokens | [UI](../public-packages/ui/README.md) |
 | Compose a site from pages and sections | [PageForge](pageforge/README.md) |
-| Add browser state that no single feature owns | [Runtime](runtime/CATALOG.md) |
 | Handle sessions, permissions or subscriptions | [Auth](../public-packages/services/README.md#authentication), [billing logic](../public-packages/services/README.md#billing) and [billing UI](../public-packages/ui/src/displays/billing) |
 | Read or write application data | [Services and repositories](lib/CATALOG.md) |
 | Define schemas or public document types | [Shared contracts](types/README.md) |

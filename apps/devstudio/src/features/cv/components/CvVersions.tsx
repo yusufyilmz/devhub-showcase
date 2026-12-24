@@ -3,20 +3,20 @@ import { useCallback } from "react";
 
 import { useAssistantActions } from "@internal/assistant/studio/ui";
 import { urls } from "@internal/config/urls";
-import { CvVersionsEditor } from "@internal/pageforge/portfolio/cv-versions";
-import { useCvLibrary } from "@internal/runtime/studio";
+import { type CvLibraryActions, CvVersionsEditor } from "@internal/pageforge/portfolio/cv-versions";
 import type { CvVariant, PortfolioProfile } from "@internal/types";
 
 const downloadHref = (id: string) => `${urls.studio.cvVariants()}/${encodeURIComponent(id)}/pdf`;
 export function PrivateCvVersions({
   profile,
   sourceRevision,
+  library,
 }: {
   profile: PortfolioProfile;
   sourceRevision: number;
+  library: CvLibraryActions;
 }) {
   const assistant = useAssistantActions();
-  const library = useCvLibrary();
   const load = useCallback(async () => {
     const result = await library.load();
     if (!result.ok) throw new Error(result.error);

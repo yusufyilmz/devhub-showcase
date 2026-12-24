@@ -1,17 +1,19 @@
-import { storage } from "@internal/runtime/storage";
 import { sessionStorageBase, versionedStorage } from "@mystudio/services/storage";
+
+const storageKey = "mystudio:chat";
+const storageVersion = 2;
 
 type ChatScope = { id: string; revision: number };
 
 export type VisitorMessage = { id: string; role: "user" | "assistant"; text: string };
 
 const scopedKey = (kind: "portfolio" | "visitor", { id, revision }: ChatScope) =>
-  `${storage.chat}:${kind}:${encodeURIComponent(id)}:${revision}`;
-const pendingKey = `${storage.chat}:pending`;
+  `${storageKey}:${kind}:${encodeURIComponent(id)}:${revision}`;
+const pendingKey = `${storageKey}:pending`;
 
 export const chatStorage = {
   persistence: <T>(scope: ChatScope) =>
-    versionedStorage<T>(sessionStorageBase, scopedKey("portfolio", scope), storage.version),
+    versionedStorage<T>(sessionStorageBase, scopedKey("portfolio", scope), storageVersion),
   portfolioKey: (scope: ChatScope) => scopedKey("portfolio", scope),
   readVisitor(key: string): VisitorMessage[] {
     const messages = sessionStorageBase.readJSON(key);

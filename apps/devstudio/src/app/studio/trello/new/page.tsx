@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { requirePortfolioAdmin } from "@internal/lib/services/managed-portfolios";
 import { TrelloBoardCreateForm } from "@internal/trello/pages";
 import { Button } from "@mystudio/ui/button";
-import { StudioPageHeading } from "@mystudio/ui/studio";
+import { StudioPage, StudioPageHeading } from "@mystudio/ui/studio";
 import { Toast } from "@mystudio/ui/toast";
 
 import { trelloConfig } from "@/features/boards/services/get-config";
@@ -17,10 +17,7 @@ export default async function CreateTrelloBoardPage() {
   if (!admin) notFound();
 
   return (
-    <main
-      className="studio mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 sm:px-8"
-      id="admin-content"
-    >
+    <StudioPage width="xl">
       <StudioPageHeading
         description="The board will be created under the Trello account connected to this Studio."
         eyebrow="Trello boards"
@@ -44,6 +41,6 @@ export default async function CreateTrelloBoardPage() {
           type="info"
         />
       )}
-    </main>
+    </StudioPage>
   );
 }

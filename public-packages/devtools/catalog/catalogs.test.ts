@@ -318,4 +318,33 @@ describe("workspace catalog generation", () => {
     expect(check.stderr).toContain(root);
     expect(fs.existsSync(path.join(root, "packages/example/CATALOG.md"))).toBe(false);
   });
+  it("writes a configured package catalog elsewhere with rebased links", () => {
+    write(
+      "repo-cli.json",
+      JSON.stringify({ catalogOutputs: { "@shared/example": "UI-CATALOG.md" } }),
+    );
+    write(
+      "packages/example/catalog.guide.md",
+      "# Examples\n\n[Source](src/index.ts#L1), [docs](../../docs/a.md), [top](#examples) and [site](https://example.com/a).\n",
+    );
+    generateCatalogs({ root });
+    const output = read("UI-CATALOG.md");
+    expect(output).toContain("Edit packages/example/catalog.guide.md and regenerate.");
+    expect(output).toContain("[Source](packages/example/src/index.ts#L1)");
+    expect(output).toContain("[docs](docs/a.md)");
+    expect(output).toContain("[top](#examples)");
+    expect(output).toContain("[site](https://example.com/a)");
+    expect(output).toContain("[package.json](packages/example/package.json)");
+    expect(fs.existsSync(path.join(root, "packages/example/CATALOG.md"))).toBe(false);
+    expect(generateCatalogs({ check: true, root }).stale).toEqual([]);
+    const [match] = searchCatalog("Source", { root }).response.results;
+    expect(match).toMatchObject({ artifact: "UI-CATALOG.md", package: "@shared/example" });
+  });
+  it.each(["../UI-CATALOG.md", "/tmp/UI-CATALOG.md", "package.json"])(
+    "rejects the unsafe catalog output %s",
+    (output) => {
+      write("repo-cli.json", JSON.stringify({ catalogOutputs: { "@shared/example": output } }));
+      expect(() => generateCatalogs({ root })).toThrow(/Unsafe/);
+    },
+  );
 });

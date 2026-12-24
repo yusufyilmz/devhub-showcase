@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import NextLink from "next/link";
+import type { MouseEvent, ReactNode } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -36,7 +37,11 @@ export type ActivityItemProps = ActivityItemVariants & {
   /** Opt-in entrance for a newly received item. Existing history stays still. */
   isNew?: boolean;
   /** Makes the item a button. Leave it out for a static row. */
-  onClick?: () => void;
+  onClick?: (event?: MouseEvent) => void;
+  /** Makes the item a link. `onClick` still runs. */
+  href?: string;
+  /** Announced for unread items. */
+  unreadLabel?: string;
 };
 
 /**
@@ -52,6 +57,8 @@ export function ActivityItem({
   initials = "",
   isNew = false,
   onClick,
+  href,
+  unreadLabel = "Unread",
 }: ActivityItemProps) {
   const isUnread = state === "unread";
   const content = (
@@ -68,7 +75,7 @@ export function ActivityItem({
           data-slot="activity-item-marker"
         />
       ) : null}
-      {isUnread ? <span className="sr-only">Unread</span> : null}
+      {isUnread ? <span className="sr-only">{unreadLabel}</span> : null}
     </>
   );
 
@@ -79,13 +86,29 @@ export function ActivityItem({
     className,
   );
 
+  const interactive = cn(
+    base,
+    "motion-press outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+  );
+
+  if (href) {
+    return (
+      <NextLink
+        className={interactive}
+        data-slot="activity-item"
+        data-state={state}
+        href={href}
+        onClick={onClick}
+      >
+        {content}
+      </NextLink>
+    );
+  }
+
   if (onClick) {
     return (
       <Button
-        className={cn(
-          base,
-          "motion-press outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        )}
+        className={interactive}
         data-slot="activity-item"
         data-state={state}
         onClick={onClick}

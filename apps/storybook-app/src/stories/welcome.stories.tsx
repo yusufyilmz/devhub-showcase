@@ -64,7 +64,7 @@ export const Welcome: Story = {
           </p>
           <a
             className="underline underline-offset-4"
-            href={`${repository}/blob/main/public-packages/ui/CATALOG.md`}
+            href={`${repository}/blob/main/UI-CATALOG.md`}
           >
             Browse components
           </a>

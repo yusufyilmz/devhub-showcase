@@ -1,16 +1,19 @@
-import { accountPreferenceSession, storage } from "@internal/runtime/storage";
 import { localStorageBase, sessionStorageBase } from "@mystudio/services/storage";
+
+import { accountPreferenceSession } from "./account-preference-session";
+
+const storageKey = "mystudio:agent-companion";
 
 type Side = "left" | "right";
 export type TipSettings = { enabled: boolean; seen: string[]; last: number; day?: string };
 
 const agentKey = (agent: string, setting: string) =>
-  `${storage.agentCompanion}:${encodeURIComponent(agent)}:${setting}`;
+  `${storageKey}:${encodeURIComponent(agent)}:${setting}`;
 
 type Layout = { x: number; y: number; size?: number; hidden?: boolean };
 const accountAgent = (agent?: string) => agent === "studio" || agent === "portfolio";
 const tipPreference = (key: string) => {
-  const guide = key.slice(storage.agentCompanion.length + 1, -":feature-tips".length);
+  const guide = key.slice(storageKey.length + 1, -":feature-tips".length);
   const agent = decodeURIComponent(guide).split(":")[0];
   return accountAgent(agent) ? `tips:${agent}` : undefined;
 };
@@ -101,7 +104,7 @@ export const companionStorage = {
   tipCount(key: string) {
     return Number(sessionStorageBase.getItem(key)) || 0;
   },
-  tipsKey: (guide: string) => `${storage.agentCompanion}:${encodeURIComponent(guide)}:feature-tips`,
+  tipsKey: (guide: string) => `${storageKey}:${encodeURIComponent(guide)}:feature-tips`,
   writeActivity(scope: string, data: { read: string[]; until: number }) {
     const next = { ...data, updatedAt: Date.now() };
     localStorageBase.writeJSON(agentKey(scope, "activity"), next);

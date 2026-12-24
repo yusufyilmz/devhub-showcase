@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { withoutCatalogLookup } from "../catalog/guidance.ts";
+import { catalogOutputs } from "../catalog/outputs.ts";
 import { SKIP_DIR_NAMES } from "./artifact-paths.ts";
 import { propsOf } from "./props.ts";
 import type { LookupRecord, SymbolUsage } from "./types.ts";
@@ -41,13 +42,13 @@ function strongTokens(text: string): Set<string> {
   return new Set(emphasized.flatMap((match) => match[0].match(TOKEN) ?? []));
 }
 
-function indexFile(root: string, file: string): IndexedFile | undefined {
+function indexFile(root: string, file: string, outputs: Set<string>): IndexedFile | undefined {
   const source = SOURCE_FILE.test(file);
   if (!source && !DOC_FILE.test(file)) return;
   const absolute = path.join(root, file);
   if (fs.statSync(absolute).size > MAX_FILE_BYTES) return;
   let text = fs.readFileSync(absolute, "utf8");
-  if (path.basename(file) === "CATALOG.md") text = withoutCatalogLookup(text);
+  if (isCatalog(file, outputs)) text = withoutCatalogLookup(text);
   if (path.basename(file) === "catalog.guide.md")
     text = text.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "");
   return {
@@ -58,14 +59,19 @@ function indexFile(root: string, file: string): IndexedFile | undefined {
   };
 }
 
+const isCatalog = (file: string, outputs: Set<string>) =>
+  path.posix.basename(file) === "CATALOG.md" || outputs.has(file);
+
 /** One static pass over source and Markdown files. Nothing is imported or executed. */
 export class UsageIndex {
   readonly files: IndexedFile[] = [];
+  readonly outputs: Set<string>;
   readonly root: string;
   constructor(root: string) {
     this.root = root;
+    this.outputs = new Set(catalogOutputs(root).values());
     walk(root, "", (file) => {
-      const indexed = indexFile(root, file);
+      const indexed = indexFile(root, file, this.outputs);
       if (indexed) this.files.push(indexed);
     });
   }
@@ -92,9 +98,9 @@ function symbolName(record: LookupRecord): string | undefined {
 }
 
 type Bucket = "catalogs" | "docs" | "figma" | "skills" | "stories" | "tests" | "used";
-function bucket(file: string): Bucket {
+function bucket(file: string, outputs: Set<string>): Bucket {
   if (!SOURCE_FILE.test(file)) {
-    if (path.posix.basename(file) === "CATALOG.md") return "catalogs";
+    if (isCatalog(file, outputs)) return "catalogs";
     return SKILL_PATH.test(file) ? "skills" : "docs";
   }
   if (/\.stories\./.test(file)) return "stories";
@@ -118,7 +124,7 @@ function classify(index: UsageIndex, record: LookupRecord, name: string) {
   const weak = new Set<string>();
   for (const file of index.files) {
     if (file.path === record.artifact || !file.tokens.has(name)) continue;
-    const kind = bucket(file.path);
+    const kind = bucket(file.path, index.outputs);
     if (!SOURCE_FILE.test(file.path)) {
       found[kind].push(file.path);
       if (!file.strong.has(name)) weak.add(file.path);

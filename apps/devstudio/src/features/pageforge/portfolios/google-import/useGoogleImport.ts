@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { usePortfolioActions } from "@internal/runtime/studio";
 import type { GoogleProfileReview } from "@internal/types";
 import {
   type GoogleConsent,
@@ -10,6 +9,8 @@ import {
   loadGoogleConsent,
   requestGoogleProfileConsent,
 } from "@mystudio/services/auth/providers";
+
+import { usePortfolioActions } from "../portfolio-actions-context";
 
 export function useGoogleImport() {
   const { importProfile, setup } = usePortfolioActions().google;

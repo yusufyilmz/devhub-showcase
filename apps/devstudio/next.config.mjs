@@ -40,7 +40,6 @@ const nextConfig = {
     "@internal/lib",
     "@internal/pageforge",
     "@internal/assistant",
-    "@internal/runtime",
     "@internal/utils",
     "@internal/trello",
   ],

@@ -6,9 +6,9 @@ import { expect, fn, waitFor, within } from "storybook/test";
 import type { PageForgeSectionDraft } from "@internal/types/page";
 
 import { id, text } from "../../__mocks__/fixtures";
-import { readSection, serializeSection } from "../../sections/documents";
-import { searchLayouts } from "../../sections/search-layouts";
-import { ComposedSection } from "../preview/ComposedSection";
+import { searchLayouts } from "../../catalog/sections/search-layouts";
+import { readSection, serializeSection } from "../../document/sections/documents";
+import { ComposedSection } from "../../renderer/ComposedSection";
 import { SectionBuilder, type SectionPanel } from "./SectionBuilder";
 
 const draft: PageForgeSectionDraft = {

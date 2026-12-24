@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
 
-import { accountPreferenceSession } from "@internal/runtime/storage";
-
+import { accountPreferenceSession } from "./account-preference-session";
 import { companionStorage } from "./companion-storage";
 
 describe("companion activity preferences", () => {

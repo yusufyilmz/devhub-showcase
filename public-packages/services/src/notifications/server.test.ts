@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
 import {
+  classifyPushFailure,
   createPushSender,
   deliverQueuedNotifications,
   type PushDelivery,
+  parseVapidConfig,
   validatePushSubscription,
 } from "./server";
 
@@ -130,5 +132,50 @@ describe("push delivery boundaries", () => {
     ).rejects.toThrow("Notification queue persistence unavailable.");
     expect(finish).toHaveBeenCalledTimes(2);
     expect(send).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("classifyPushFailure", () => {
+  it.each([
+    [404, "expired"],
+    [410, "expired"],
+    [429, "retry"],
+    [500, "retry"],
+    [503, "retry"],
+    [400, "failed"],
+    [413, "failed"],
+  ])("classifies status %i as %s", (statusCode, outcome) => {
+    expect(classifyPushFailure({ statusCode })).toBe(outcome);
+  });
+
+  it("retries an error without a status", () => {
+    expect(classifyPushFailure(new Error("timeout"))).toBe("retry");
+    expect(classifyPushFailure(undefined)).toBe("retry");
+  });
+});
+
+describe("parseVapidConfig", () => {
+  const valid = {
+    privateKey: "b".repeat(43),
+    publicKey: "A".repeat(87),
+    subject: "mailto:ops@example.com",
+  };
+
+  it("returns trimmed settings the sender accepts", () => {
+    expect(parseVapidConfig({ ...valid, subject: ` ${valid.subject} ` })).toEqual(valid);
+    expect(parseVapidConfig({ ...valid, subject: "https://example.com" })).not.toBeNull();
+  });
+
+  it.each([
+    { subject: undefined },
+    { publicKey: " " },
+    { privateKey: undefined },
+    { subject: "ops@example.com" },
+    { publicKey: "A".repeat(86) },
+    { publicKey: `${"A".repeat(86)}=` },
+    { privateKey: "b".repeat(44) },
+    { privateKey: `${"b".repeat(42)}+` },
+  ])("returns null for %o", (change) => {
+    expect(parseVapidConfig({ ...valid, ...change })).toBeNull();
   });
 });

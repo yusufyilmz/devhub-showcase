@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { PageForgePageComposition } from "@internal/pageforge/preview";
+import { PageForgePageComposition } from "@internal/pageforge/renderer";
 import { SiteImages } from "@internal/pageforge/site-builder";
 import { pageForgeStarters } from "@internal/pageforge/templates";
 import { pageForgePageContentSchema } from "@internal/types";

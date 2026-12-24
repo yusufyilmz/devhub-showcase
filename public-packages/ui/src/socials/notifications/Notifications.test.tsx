@@ -68,4 +68,58 @@ describe("Notifications", () => {
     fireEvent.click(screen.getByRole("button", { name: /Your portfolio was published/ }));
     expect(onItemClick).toHaveBeenCalledWith("1");
   });
+
+  it("shows and announces the host's copy, including the unread text", () => {
+    const copy = {
+      errorTitle: "Bir sorun oluştu",
+      heading: "Bildirimler",
+      retry: "Tekrar dene",
+      triggerLabel: "Bildirimler",
+      unreadCount: "{count} okunmamış",
+      unreadItem: "Okunmamış",
+    };
+    const { rerender } = render(<Notifications copy={copy} defaultOpen items={items} />);
+    expect(screen.getByRole("button", { name: "Bildirimler, 1 okunmamış" })).toBeTruthy();
+    expect(screen.getByText("Okunmamış")).toBeTruthy();
+    expect(screen.queryByText("Unread")).toBeNull();
+    rerender(<Notifications copy={copy} defaultOpen onRetry={() => {}} state="error" />);
+    expect(screen.getByRole("alert").textContent).toContain("Bir sorun oluştu");
+    expect(screen.getByRole("button", { name: "Tekrar dene" })).toBeTruthy();
+  });
+
+  it("renders items and See all as links when given an address, keeping the callbacks", () => {
+    const onItemClick = vi.fn();
+    const onSeeAll = vi.fn();
+    render(
+      <Notifications
+        defaultOpen
+        items={[{ ...items[0], href: "/inbox/1" } as (typeof items)[number]]}
+        onItemClick={onItemClick}
+        onSeeAll={onSeeAll}
+        seeAllHref="/inbox"
+      />,
+    );
+    const item = screen.getByRole("link", { name: /Your portfolio was published/ });
+    const all = screen.getByRole("link", { name: "See all notifications" });
+    expect(item.getAttribute("href")).toBe("/inbox/1");
+    expect(all.getAttribute("href")).toBe("/inbox");
+    fireEvent.click(item);
+    expect(onItemClick).toHaveBeenCalledWith("1");
+  });
+
+  it("announces a notice politely only when the host supplies the area", () => {
+    const { rerender } = render(<Notifications defaultOpen items={items} />);
+    expect(screen.queryByRole("status")).toBeNull();
+    rerender(<Notifications defaultOpen items={items} notice={null} />);
+    expect(screen.getByRole("status").textContent).toBe("");
+    rerender(<Notifications defaultOpen items={items} notice="You are offline." />);
+    expect(screen.getByRole("status").textContent).toBe("You are offline.");
+  });
+
+  it("can show the unread number, capped at 99+", () => {
+    const { container } = render(
+      <Notifications items={items} unreadBadge="count" unreadCount={120} />,
+    );
+    expect(container.querySelector('[data-slot="activity-panel-unread"]')?.textContent).toBe("99+");
+  });
 });

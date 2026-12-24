@@ -20,6 +20,7 @@ import {
 } from "@mystudio/ui/event-calendar";
 import { Label } from "@mystudio/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@mystudio/ui/select";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import type { CalendarData, StudioTask } from "@/features/calendar/types/contracts";
 
@@ -269,18 +270,9 @@ export function CalendarWorkspace({
     .sort((a, b) => (a.time ?? "99:99").localeCompare(b.time ?? "99:99"));
 
   return (
-    <main
-      className="studio mx-auto grid w-full max-w-[90rem] gap-5 px-4 py-6 sm:gap-6 sm:px-8 sm:py-9"
-      id="admin-content"
-    >
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
-        <div className="grid gap-1.5">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">My Calendar</h1>
-          <p className="text-sm text-muted-foreground">
-            Plan your day with Studio tasks, Google events, and Google Tasks.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
+    <StudioPage
+      actions={
+        <>
           <Button href="/studio/fitness" size="sm" variant="outline">
             {inlineTasks.fitness}
           </Button>
@@ -288,9 +280,12 @@ export function CalendarWorkspace({
           <Button disabled={busy} onClick={() => openEditor()} ref={addButton} type="button">
             Add task
           </Button>
-        </div>
-      </header>
-
+        </>
+      }
+      description="Plan your day with Studio tasks, Google events, and Google Tasks."
+      title="My Calendar"
+      width="2xl"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Label htmlFor="calendar-source">Show</Label>
@@ -376,7 +371,7 @@ export function CalendarWorkspace({
           )}
         </div>
       </div>
-    </main>
+    </StudioPage>
   );
 }
 

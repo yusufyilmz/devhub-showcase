@@ -2,8 +2,11 @@
 
 import { useCallback } from "react";
 
-import { CvVersionsEditor } from "@internal/pageforge/portfolio/cv-versions";
-import { type CvLibraryResult, useCvLibrary } from "@internal/runtime/studio";
+import {
+  type CvLibraryActions,
+  type CvLibraryResult,
+  CvVersionsEditor,
+} from "@internal/pageforge/portfolio/cv-versions";
 import type { ProfileSnapshot } from "@internal/types";
 
 function unwrap(result: CvLibraryResult) {
@@ -11,8 +14,14 @@ function unwrap(result: CvLibraryResult) {
   return { revision: result.revision, variants: result.variants };
 }
 
-export function CvVersions({ snapshot }: { snapshot: ProfileSnapshot }) {
-  const library = useCvLibrary();
+export function CvVersions({
+  snapshot,
+  library,
+}: {
+  snapshot: ProfileSnapshot;
+  /** Keep it stable between renders. */
+  library: CvLibraryActions;
+}) {
   const load = useCallback(async () => unwrap(await library.load()), [library]);
   const save = useCallback(
     async (next: ReturnType<typeof unwrap>) => unwrap(await library.save(next)),

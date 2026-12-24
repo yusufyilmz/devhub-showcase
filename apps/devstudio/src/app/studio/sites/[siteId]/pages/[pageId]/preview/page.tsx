@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 
-import { PageDocument } from "@internal/pageforge/preview";
+import { PageDocument } from "@internal/pageforge/renderer";
 
 import { DraftUnavailable } from "@/features/pageforge/page-builder/DraftUnavailable";
 import { SavedPreviewBar } from "@/features/pageforge/page-builder/SavedPreviewBar";

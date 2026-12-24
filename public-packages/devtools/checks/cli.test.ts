@@ -100,6 +100,7 @@ describe("workspace verification scripts", () => {
       "check:secrets",
       "check:staged:agents",
       "check:staged:catalogs",
+      "check:staged:conventions",
       "check:staged:skills",
     ];
     if (script === "check") checks.push("check:staged:biome", "check:staged:markdown");
@@ -186,7 +187,7 @@ describe("workspace verification scripts", () => {
   });
 
   it("only schedules uncached staged tasks without the static graph", () => {
-    for (const name of ["biome", "markdown", "skills", "catalogs", "agents"]) {
+    for (const name of ["biome", "markdown", "skills", "catalogs", "conventions", "agents"]) {
       const task = `check:staged:${name}`;
       expect(scripts[task]).toBe(`${scripts.check} ${name}`);
       expect(turboConfig.tasks[`//#${task}`]).toEqual({ cache: false });

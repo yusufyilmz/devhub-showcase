@@ -12,9 +12,12 @@ import {
 
 export type NotificationItem = ActivityPanelItem;
 export type NotificationsState = ActivityPanelState;
-export type NotificationsProps = Omit<ActivityPanelProps, "copy" | "icon">;
+export type NotificationsProps = Omit<ActivityPanelProps, "copy" | "icon"> & {
+  /** Translated text. English is the default for anything left out. */
+  copy?: Partial<ActivityPanelCopy>;
+};
 
-const copy: ActivityPanelCopy = {
+const defaultCopy: ActivityPanelCopy = {
   emptyDescription: "You are all caught up. New activity will appear here.",
   emptyTitle: "No notifications yet",
   errorDescription: "We could not load your activity. Please try again.",
@@ -29,6 +32,6 @@ const copy: ActivityPanelCopy = {
  * A bell trigger and its panel of recent notifications. The unread dot and the
  * trigger's label both state the unread count.
  */
-export function Notifications(props: NotificationsProps) {
-  return <ActivityPanel {...props} copy={copy} icon={<Bell />} />;
+export function Notifications({ copy, ...props }: NotificationsProps) {
+  return <ActivityPanel {...props} copy={{ ...defaultCopy, ...copy }} icon={<Bell />} />;
 }

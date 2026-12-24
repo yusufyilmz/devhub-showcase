@@ -6,7 +6,7 @@ import { Button } from "@mystudio/ui/button";
 import { EyeOff, Plus, Trash2 } from "@mystudio/ui/icons";
 import { columns as tracks } from "@mystudio/ui/sections/preview";
 
-import type { Side } from "../../sections/block-layout";
+import type { Side } from "../../document/sections/block-layout";
 
 type Props = {
   kind: "section" | "block";

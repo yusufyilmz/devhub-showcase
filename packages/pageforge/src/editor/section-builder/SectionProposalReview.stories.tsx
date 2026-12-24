@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
-import { createSection } from "../../sections";
+import { createSection } from "../../document/sections";
 import { type SectionAssistant, SectionProposalReview } from "./SectionProposalReview";
 
 const suggestion = {

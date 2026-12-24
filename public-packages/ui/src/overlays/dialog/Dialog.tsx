@@ -44,6 +44,8 @@ export type DialogContentProps = VariantProps<typeof contentVariants> & {
   showDescription?: boolean;
   /** Show the close button. Defaults to true. */
   showCloseButton?: boolean;
+  /** Accessible name of the close button. */
+  closeLabel?: string;
   /** Action row rendered below the body. */
   actions?: ReactNode;
   children?: ReactNode;
@@ -61,6 +63,7 @@ export function DialogContent({
   title,
   description,
   showDescription = true,
+  closeLabel = "Close",
   showCloseButton = true,
   actions,
   bodyClassName,
@@ -71,6 +74,7 @@ export function DialogContent({
   return (
     <DialogPanel
       className={className}
+      closeLabel={closeLabel}
       onCloseAutoFocus={onCloseAutoFocus}
       showCloseButton={showCloseButton}
       size={size}
@@ -118,6 +122,8 @@ export type DialogPanelProps = VariantProps<typeof contentVariants> &
     | "aria-describedby"
   > & {
     showCloseButton?: boolean;
+    /** Accessible name of the close button. */
+    closeLabel?: string;
   };
 
 /** A custom modal layout. Supply DialogTitle and DialogDescription inside the panel. */
@@ -125,6 +131,7 @@ export function DialogPanel({
   children,
   className,
   size,
+  closeLabel = "Close",
   showCloseButton = true,
   ...props
 }: DialogPanelProps) {
@@ -144,7 +151,7 @@ export function DialogPanel({
       >
         {showCloseButton ? (
           <DialogPrimitive.Close
-            aria-label="Close"
+            aria-label={closeLabel}
             className={cn(modalCloseClass, "absolute top-(--spacing-md) right-(--spacing-md)")}
           >
             <X aria-hidden className="size-4" />

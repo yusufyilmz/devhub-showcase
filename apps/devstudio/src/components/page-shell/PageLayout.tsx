@@ -3,12 +3,12 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import { themeStorage } from "@internal/runtime/theme";
 import { MouseCircle } from "@mystudio/ui/mouse-circle";
 import { Navigator } from "@mystudio/ui/navigator";
 import { PageShell } from "@mystudio/ui/page-shell";
 import { themeBootstrapScript } from "@mystudio/ui/theme/document";
 
+import { themeStorage } from "../../features/account/theme-storage";
 import { getRouteAppearance } from "../../features/site/utils/site-paths";
 import { EmbeddedDocument } from "../embedded-document";
 import { PageProviders } from "./PageProviders";

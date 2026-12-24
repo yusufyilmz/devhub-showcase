@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 
 import { id, services } from "../../__mocks__/fixtures";
-import { draftStorage } from "../../drafts";
-import { createSection } from "../../sections";
+import { draftStorage } from "../../document/drafts";
+import { createSection } from "../../document/sections";
 import { PageBuilder, type PageBuilderProps } from "./PageBuilder";
 
 const pageId = "10000000-0000-4000-8000-000000000001";

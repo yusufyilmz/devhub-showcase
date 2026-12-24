@@ -44,7 +44,7 @@ describe("symbol usage", () => {
     write("apps/web/package.json", JSON.stringify({ name: "web" }));
     write("apps/web/src/page.tsx", "import { Badge } from '@mystudio/ui/badge';\nBadge();\n");
     write("apps/web/src/other.tsx", "import { Badge } from './local-badge';\nBadge();\n");
-    write("public-packages/ui/CATALOG.md", "# UI\n\n| Badge | Label | @mystudio/ui/badge |\n");
+    write("UI-CATALOG.md", "# UI\n\n| Badge | Label | @mystudio/ui/badge |\n");
     write("docs/guide.md", "# Guide\n\nUse `Badge` for status.\n");
     write(".agents/skills/ui/SKILL.md", "---\nname: ui\ndescription: ui\n---\nPrefer `Badge`.\n");
   });
@@ -70,10 +70,19 @@ describe("symbol usage", () => {
       files: ["apps/web/src/page.tsx"],
       owners: ["apps/web"],
     });
-    expect(usage?.catalogs).toEqual(["public-packages/ui/CATALOG.md"]);
+    expect(usage?.catalogs).toEqual(["UI-CATALOG.md"]);
     expect(usage?.docs).toContain("docs/guide.md");
     expect(usage?.skills).toEqual([".agents/skills/ui/SKILL.md"]);
     expect(usage?.hints).toEqual([]);
+  });
+
+  it("counts a configured catalog output as a catalog", () => {
+    write("repo-cli.json", JSON.stringify({ catalogOutputs: { "@mystudio/ui": "UI-CATALOG.md" } }));
+    write("UI-CATALOG.md", "# UI\n\n| `Badge` | Label | @mystudio/ui/badge |\n");
+    const { response } = findSymbol("Badge", { root });
+    const id = response.results[0]?.id ?? "";
+    const usage = getArtifactSection(id, { root }).response.results[0]?.usage;
+    expect(usage?.catalogs).toContain("UI-CATALOG.md");
   });
 
   it("flags docs that only mention a symbol in passing", () => {

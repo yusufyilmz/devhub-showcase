@@ -2,11 +2,11 @@ import type { Decorator } from "@storybook/react-vite";
 import { useGlobals } from "storybook/preview-api";
 
 import { ThemeContext } from "@mystudio/ui/theme/context";
-import { NotificationProvider, NotificationViewport, useNotification } from "@mystudio/ui/toast";
+import { ToastProvider, ToastViewport, useNotification } from "@mystudio/ui/toast";
 
 function Notifications() {
   const { notification, close } = useNotification();
-  return <NotificationViewport notification={notification} onDismiss={close} />;
+  return <ToastViewport notification={notification} onDismiss={close} />;
 }
 
 export const decorators: Decorator[] = [
@@ -14,7 +14,7 @@ export const decorators: Decorator[] = [
     const [globals, updateGlobals] = useGlobals();
     const mode = globals.mode === "dark" ? "dark" : "light";
     return (
-      <NotificationProvider>
+      <ToastProvider>
         <ThemeContext.Provider
           value={{
             mode,
@@ -24,7 +24,7 @@ export const decorators: Decorator[] = [
           <Story />
           <Notifications />
         </ThemeContext.Provider>
-      </NotificationProvider>
+      </ToastProvider>
     );
   },
 ];

@@ -3,8 +3,9 @@ import { useCallback, useMemo } from "react";
 
 import type { PublicationScheduleRecord } from "@internal/pageforge/portfolio/publication";
 import { PublicationControls } from "@internal/pageforge/portfolio/publication";
-import { usePortfolioActions } from "@internal/runtime/studio";
 import type { PortfolioProfile } from "@internal/types";
+
+import { usePortfolioActions } from "../portfolio-actions-context";
 
 export function ProfilePublication({
   id,

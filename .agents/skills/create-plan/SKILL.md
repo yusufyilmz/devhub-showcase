@@ -5,10 +5,10 @@ description: "Write, resume or check off implementation plans in .agents/plans. 
 
 # Plan and track implementation
 
-Plans outlive a session, so the next reader must be able to tell what is done and why from the file alone.
+Plans outlive a session, and another agent often executes them. The file alone must show what is done, why, and everything the planner learned about the code, so the executor does not repeat the research.
 
-- **New plan.** Read the affected source first, then fill the [template](references/plan-template.md) at `.agents/plans/YYYY-MM-DD-short-slug.md`. The [workflow](workflows/plan-and-execute.md#write) covers ordering and scope.
-- **Existing plan.** Check its claims against the current code before continuing. A ticked box from an older session is a claim, not proof. Follow [execution](workflows/plan-and-execute.md#execute) and keep existing IDs, states and evidence.
+- **New plan.** Read the affected source first, then fill the [template](references/plan-template.md) at `.agents/plans/YYYY-MM-DD-short-slug.md`. The [workflow](workflows/plan-and-execute.md#write) covers ordering and scope. Record [codebase findings](workflows/plan-and-execute.md#record-findings) as you read, not from memory at the end.
+- **Existing plan.** Run the plan's [freshness check](workflows/plan-and-execute.md#execute), trust the findings for unchanged files and re-read only what changed. For a plan without checksums, check its claims against the current code. A ticked box from an older session is a claim, not proof. Follow [execution](workflows/plan-and-execute.md#execute) and keep existing IDs, states and evidence.
 - **"Is this plan done?"** Compare each acceptance criterion with the code and tests, then report done, open and superseded items. Change the file only when asked.
 
 Keep one `## Execution checklist` with stable, unique IDs: `- [ ] **P1.1** Description`. Only the `## Completion evidence` table follows it.

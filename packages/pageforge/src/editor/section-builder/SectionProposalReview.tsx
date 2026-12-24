@@ -8,7 +8,7 @@ import { AssistantProposal } from "@mystudio/ui/assistant-proposal";
 import { Button } from "@mystudio/ui/button";
 import { TextField } from "@mystudio/ui/text-field";
 
-import { applySectionCommands } from "../../sections/commands";
+import { applySectionCommands } from "../../document/sections/commands";
 
 type Suggestion = {
   body: string;
