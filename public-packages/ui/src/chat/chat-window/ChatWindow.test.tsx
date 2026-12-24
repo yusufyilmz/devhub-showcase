@@ -18,6 +18,13 @@ const starters = [
 describe("ChatWindow", () => {
   afterEach(cleanup);
 
+  it("draws the orbit backdrop behind the chat", () => {
+    const composer = { onChange: vi.fn(), onSubmit: vi.fn(), value: "" };
+    const { container } = render(<ChatWindow composer={composer} title="Welcome" />);
+
+    expect(container.querySelector('[data-background-effect="milky-way"] svg')).toBeTruthy();
+  });
+
   it("uses the supplied heading level and lets the host fill the draft from a starter", () => {
     const composer = { onChange: vi.fn(), onSubmit: vi.fn(), value: "" };
     render(

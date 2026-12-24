@@ -45,6 +45,7 @@ export function MyStudioFooter({
         )
       }
       brand={<Brand href={homeHref} />}
+      className="border-t border-border/70 bg-card"
       credit={copy.credit ?? `© ${new Date().getFullYear()} MyStudio`}
       description={copy.description}
       groups={footerGroups}

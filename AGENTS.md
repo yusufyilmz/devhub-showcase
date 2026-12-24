@@ -60,7 +60,7 @@ Use the pins in `.nvmrc` and the root `packageManager`. Align workflow pins with
 
 Install dependencies with `pnpm install --frozen-lockfile`.
 
-For a first run, use `pnpm dev:setup` to create the app's local environment file and `pnpm dev:devstudio` to start the app. Setup never overwrites an existing file. For local sign-in, first run `pnpm supabase:setup` to start the database and apply local migrations, then use `pnpm dev:setup --supabase` instead. See [local setup](README.md#start-locally) for details and [browser tests](docs/testing.md#focused-runs) for fixtures.
+For a first run, use `pnpm dev:setup` to create the app's local environment file and `pnpm dev:studio` to start the app. Setup never overwrites an existing file. For local sign-in, first run `pnpm supabase:setup` to start the database and apply local migrations, then use `pnpm dev:setup --supabase` instead. See [local setup](README.md#start-locally) for details and [browser tests](docs/testing.md#focused-runs) for fixtures.
 
 <!-- mystudio:agents.md:end id=quick-start -->
 
@@ -76,7 +76,7 @@ For a first run, use `pnpm dev:setup` to create the app's local environment file
 - `pnpm check:health` — Run maintenance checks and save the report
 - `pnpm dev:both` — Start Studio and MyDevPortfolio together
 - `pnpm dev:devportfolio` — Start MyDevPortfolio on port 3002
-- `pnpm dev:devstudio` — Start MyStudio on port 3001
+- `pnpm dev:studio` — Start MyStudio on port 3001
 - `pnpm figma:diff` — For published Figma comparisons or syncs into code, use [design implementation](.agents/skills/design-implementation/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)
 - `pnpm generate:agents-md` — Regenerate this guide after changing its inputs
 - `pnpm generate:artifacts` — Regenerate package exports, catalogs and this guide

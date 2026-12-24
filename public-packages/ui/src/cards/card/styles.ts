@@ -30,7 +30,7 @@ export const cardInteractionVariants = cva("", {
   defaultVariants: { interaction: "static" },
   variants: {
     interaction: {
-      lift: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:shadow-lg [@media(hover:hover)_and_(pointer:fine)]:hover:border-primary/40 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-lg [@media(hover:none)]:[--effect-allow-motion:0]",
+      lift: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:shadow-lg [@media(hover:hover)_and_(pointer:fine)]:hover:border-primary/40 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-lg [@media(hover:none)]:[--effect-allow-motion:0]",
       static: "",
     },
   },

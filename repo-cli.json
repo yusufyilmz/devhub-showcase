@@ -9,7 +9,7 @@
       "check:health": "Run maintenance checks and save the report",
       "dev:both": "Start Studio and MyDevPortfolio together",
       "dev:devportfolio": "Start MyDevPortfolio on port 3002",
-      "dev:devstudio": "Start MyStudio on port 3001",
+      "dev:studio": "Start MyStudio on port 3001",
       "figma:diff": "For published Figma comparisons or syncs into code, use [design implementation](.agents/skills/design-implementation/SKILL.md) and the [release handoff](DESIGN.md#figma-ui-handoff)",
       "generate:agents-md": "Regenerate this guide after changing its inputs",
       "generate:artifacts": "Regenerate package exports, catalogs and this guide",

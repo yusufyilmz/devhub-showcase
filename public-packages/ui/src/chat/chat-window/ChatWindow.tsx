@@ -4,6 +4,7 @@ import "../chat-motion.css";
 
 import { type ReactNode, type Ref, useId, useRef } from "react";
 
+import { EffectLayer } from "../../layout/background/EffectLayers";
 import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { AssistantGlyph } from "../chat-assistant-glyph";
@@ -94,6 +95,21 @@ function ChatWindowIntro({
   );
 }
 
+/** Orbits, dots and a glow behind the chat, centred on the intro. */
+function ChatBackdrop({ dimmed }: { dimmed: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[radial-gradient(ellipse_670px_445px_at_50%_105px,color-mix(in_srgb,var(--primary)_16%,transparent),color-mix(in_srgb,var(--primary)_8%,transparent)_43%,transparent)] [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_96px),linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]",
+        dimmed && "opacity-55",
+      )}
+    >
+      <EffectLayer effect="milky-way" />
+    </div>
+  );
+}
+
 /** Composes a welcome or a conversation around the same controlled composer. */
 export function ChatWindow({
   title,
@@ -133,7 +149,7 @@ export function ChatWindow({
     <section
       aria-labelledby={started ? undefined : titleId}
       className={cn(
-        "@container mx-auto w-full max-w-[774px] min-w-0 rounded-2xl border border-border bg-background text-foreground shadow-lg",
+        "@container relative isolate mx-auto w-full min-w-0 text-foreground",
         fit && "flex h-full min-h-0 flex-col overflow-y-auto",
         className,
       )}
@@ -141,10 +157,11 @@ export function ChatWindow({
       data-slot="chat-window"
       data-started={started}
     >
+      <ChatBackdrop dimmed={started} />
       <div
         className={cn(
-          "flex min-w-0 flex-col px-4 pb-6 @min-[600px]:px-6",
-          started ? "gap-2 pt-2" : "gap-6 pt-6",
+          "mx-auto flex w-full max-w-[774px] min-w-0 flex-col px-4 pb-6 @min-[600px]:px-6",
+          started ? "gap-2 pt-2" : "gap-6 pt-[clamp(24px,7.5vh,72px)]",
           fit && "min-h-0 flex-1",
         )}
       >

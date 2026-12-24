@@ -150,7 +150,7 @@ For the public demo, run these two commands. For local sign-in, go straight to [
 
 ```sh
 pnpm dev:setup
-pnpm dev:devstudio
+pnpm dev:studio
 ```
 
 Open [the homepage](http://localhost:3001/) or [the sample portfolio](http://localhost:3001/portfolios/examples/maya-chen). In another terminal, run `pnpm storybook` for [local Storybook](http://localhost:6006/).
@@ -164,7 +164,7 @@ pnpm supabase:setup
 pnpm dev:setup --supabase
 ```
 
-Setup reads the local URL and public key. It does not create an account. Follow [local login without Google OAuth](docs/dev-studio/google-login.md#local-testing-without-google-oauth) to create a confirmed test user, or [configure Google sign-in](docs/dev-studio/google-login.md). Run `pnpm dev:devstudio` and open [Studio](http://localhost:3001/studio).
+Setup reads the local URL and public key. It does not create an account. Follow [local login without Google OAuth](docs/dev-studio/google-login.md#local-testing-without-google-oauth) to create a confirmed test user, or [configure Google sign-in](docs/dev-studio/google-login.md). Run `pnpm dev:studio` and open [Studio](http://localhost:3001/studio).
 
 | Task | Root command |
 | --- | --- |

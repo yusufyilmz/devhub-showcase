@@ -340,7 +340,7 @@ Environment configuration: [Application environment modules](#environment-module
 
 **Authentication, billing and assistant limits**
 
-Use the [shared prerequisites](#before-you-start) with disposable accounts, local Supabase, disposable counters, stubbed AI, Stripe and push delivery, and a published fictional portfolio. Run `pnpm dev:devstudio` locally. Use an isolated HTTPS preview for the cookie check. Never expose the local login shortcut through a tunnel.
+Use the [shared prerequisites](#before-you-start) with disposable accounts, local Supabase, disposable counters, stubbed AI, Stripe and push delivery, and a published fictional portfolio. Run `pnpm dev:studio` locally. Use an isolated HTTPS preview for the cookie check. Never expose the local login shortcut through a tunnel.
 
 Production and preview require Redis for request limits. Development and tests can use in-memory counters when both Redis settings are absent. On Vercel, the app uses a single validated `x-vercel-forwarded-for` address. Missing or invalid addresses and other hosts share a fallback bucket. People behind the same public address share client limits.
 
@@ -362,7 +362,7 @@ Production and preview require Redis for request limits. Development and tests c
 
 **Scope:** Trial screens behind `?editor=simple`. Without the parameter, `/studio/sites/new` and the template gallery stay as they are. Suggestions are a keyword match over the starter catalog; no AI or model call is made.
 
-**Prerequisites:** A signed-in fixture builder at `http://localhost:3001` (`pnpm dev:devstudio` with local Supabase) or the Storybook stories listed below. Use fictional names only.
+**Prerequisites:** A signed-in fixture builder at `http://localhost:3001` (`pnpm dev:studio` with local Supabase) or the Storybook stories listed below. Use fictional names only.
 
 **Manual result:** Run on 24 December 2026 by Claude Code at `1a94455f7` with uncommitted header and footer edits from another session, at 1440 px and 390 px in Playwright Chromium. Run first against the Playwright fixtures, then steps 1–8 again against local Supabase (all 67 migrations) with disposable accounts. The second run used a temporary production build on port 3002 with `PAGEFORGE_BUILDER=true`, signed in through the dev server on 3001. Outcomes matched. Hosted site and real phone: **Not run**.
 
@@ -392,7 +392,7 @@ None are fixed.
 8. **The step indicator is uneven on the gallery apply form.** “Private draft” sits outside it (step 8).
 9. **The companion covers form controls** on Make it yours at 390 px.
 10. **Console warning:** missing list `key` in `ThemeScope`, passed from `PageDocument`.
-11. **The prerequisites are incomplete.** With `pnpm dev:devstudio` and local Supabase, Create site returned 404 until `PAGEFORGE_BUILDER=true` was set.
+11. **The prerequisites are incomplete.** With `pnpm dev:studio` and local Supabase, Create site returned 404 until `PAGEFORGE_BUILDER=true` was set.
 
 ## agent-companion
 
@@ -584,7 +584,7 @@ Start Storybook with `pnpm storybook` on this PR branch. Use the fictional story
 
 **Scope/status:** Implemented in `@mystudio/ui`. Studio uses the theme provider and Turkish text.
 
-**Prerequisites** — Studio on port 3001 (`pnpm dev:devstudio`), a fresh signed-out browser with a mouse, a disposable account for the signed-in steps, and Storybook (`pnpm storybook`) for the notification bell.
+**Prerequisites** — Studio on port 3001 (`pnpm dev:studio`), a fresh signed-out browser with a mouse, a disposable account for the signed-in steps, and Storybook (`pnpm storybook`) for the notification bell.
 
 **Manual result:** Not run. Automated checks are separate evidence.
 
@@ -1771,6 +1771,7 @@ On 15 December 2026, the local Chromium fixture showed all seven shared sections
 | 20 | [Local homepage](http://localhost:3001/) | `/` | Reload at the top with motion enabled, then scroll to the library. Repeat with reduced motion. | The heading appears immediately. The picker loads near the library, keeps the chosen accent and supports keyboard search. | Not run |
 | 21 | [Local section library](http://localhost:3001/#section-library) | `/#section-library` | Open the direct link at phone width, then open and close the gallery. | The picker loads without another scroll and focus returns to the gallery button. | Not run |
 | 22 | [Orbit hero](http://localhost:6006/?path=/story/ui-blocks-hero-block--orbit), [feature block](http://localhost:6006/?path=/story/ui-blocks-feature-block--default), [showcase](http://localhost:6006/?path=/story/ui-blocks-showcase-block--default), [theme demo](http://localhost:6006/?path=/story/ui-blocks-theme-demo-block--default) and [library](http://localhost:6006/?path=/story/ui-blocks-library-block--default) | Storybook | Open each shared homepage block on its own, in light and dark and at phone width. | Each block is fully styled without homepage styles, and its controls respond. | Automated only: on 23 December 2026 homepage screenshots matched the previous version. Manual review not run. |
+| 23 | [Local homepage](http://localhost:3001/) and [assistant preview](http://localhost:3001/?chat=preview) | `/` and `/?chat=preview` | At the top, inspect behind the header. Look behind the assistant heading. Hover the theme demo panels and the section library ways to start. Scroll to the footer. | The hero glow runs behind the header. The assistant shows orbits, dots and a glow without a card border. Hovered panels get an accent border and tint. The footer has a top border and card color. | 24 December 2026, local Chromium: header, assistant and footer checked at 1440 and 375 px in dark, assistant in light; theme panel hover checked. Library hover: unit test only. |
 
 ### Related evidence and detail
 
@@ -2525,7 +2526,7 @@ The separate editor runs on port 3002. Studio keeps public URLs, managed portfol
 
 ### Prerequisites
 
-- Follow [Before you start](#before-you-start) and [MyDevPortfolio setup](../../apps/devportfolio/README.md#run-locally). Configure both apps against one disposable Supabase project. Run `pnpm dev:devportfolio` and `pnpm dev:devstudio` in separate terminals so you can stop just one process. Use the exact origins below.
+- Follow [Before you start](#before-you-start) and [MyDevPortfolio setup](../../apps/devportfolio/README.md#run-locally). Configure both apps against one disposable Supabase project. Run `pnpm dev:devportfolio` and `pnpm dev:studio` in separate terminals so you can stop just one process. Use the exact origins below.
 - Prepare a confirmed account without a profile, a returning owner of `alex-demo` with website and CV snapshots, previous handle `alex-old`, distinct email and phone, two saved revisions, a cover image and a private project. Also prepare an unrelated account, a test manager and an anonymous browser. Reserve `alex-new` for the first account. Only use fictional data.
 - Have a valid portfolio JSON file under 250,000 bytes and a malformed file. For site checks, publish a disposable `studio-demo` PageForge release with an About page and set Studio's `PAGEFORGE_BUILDER=true`. For optional password and scheduler checks, use [password access](#password-access) and [scheduled publication](#scheduled-publication) with local credentials only. Google needs a sandbox provider and an allowed [callback URL](http://127.0.0.1:3002/auth/callback).
 - Run the main journey on desktop and at 390 px with reduced motion. On mobile, use **Expand sidebar** for editor sections. Use the English controls below after checking Turkish. Record browser, role, commit and safe evidence for each run.

@@ -9,6 +9,26 @@ const stat = { caption: "PICK", label: "section types", note: "Mix them.", value
 describe("LibraryBlock", () => {
   afterEach(cleanup);
 
+  it("highlights a way to start on hover", () => {
+    const { container } = render(
+      <LibraryBlock
+        headingId="library"
+        stat={stat}
+        title="Sections"
+        workflows={[
+          {
+            action: <a href="/start">Start</a>,
+            description: "Bring your CV.",
+            eyebrow: "CV",
+            id: "cv",
+            title: "Import",
+          },
+        ]}
+      />,
+    );
+    expect(container.querySelector('[data-slot="card"][data-hover="lift"]')).toBeTruthy();
+  });
+
   it("names the region and lays out the library before the ways to start", () => {
     render(
       <LibraryBlock

@@ -86,6 +86,7 @@ describe("PlatformLayout", () => {
     expect(footer.querySelector('[data-slot="brand"]')?.getAttribute("href")).toBe("/tr");
     expect(footer.textContent).toContain(`© ${new Date().getFullYear()} MyStudio`);
     expect(footer.textContent).toContain("Kendi siteni kur.");
+    expect(footer.className).toContain("bg-card");
   });
 
   it("links back to the localized home and respects signed-in destinations", () => {

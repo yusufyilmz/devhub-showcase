@@ -53,7 +53,7 @@ export function HomePage({
     <PlatformLayout
       accountMenu={accountMenu}
       // Sections below the first are rendered only as they near the viewport.
-      className="[--footer-control-inset:clamp(0px,760px-50vw,9rem)] max-md:pb-20 [&>main]:overflow-clip [&>main>section:not(:first-child)]:[contain-intrinsic-size:auto_720px] [&>main>section:not(:first-child)]:[content-visibility:auto]"
+      className="[--footer-control-inset:clamp(0px,760px-50vw,9rem)] max-md:pb-20 [&>main]:overflow-x-clip [&>main>section:not(:first-child)]:[contain-intrinsic-size:auto_720px] [&>main>section:not(:first-child)]:[content-visibility:auto]"
       contentId="home-content"
       createHref={createHref}
       footerLanguage={<PageLanguage homePage locale={locale} saveLocaleAction={saveLocaleAction} />}

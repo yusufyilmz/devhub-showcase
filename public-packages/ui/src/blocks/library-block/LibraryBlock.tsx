@@ -11,6 +11,7 @@ function WorkflowCard({ action, description, eyebrow, note, title }: LibraryWork
   return (
     <Card
       className="flex flex-col items-start gap-[1rem] rounded-[14px] border border-border bg-card p-[30px] [&_li]:leading-[1.8] [&_p]:leading-[1.8]"
+      interaction="lift"
       layout="custom"
     >
       <span className={cn("text-[9px] tracking-[0.1em] text-muted-foreground", previewMonoClass)}>

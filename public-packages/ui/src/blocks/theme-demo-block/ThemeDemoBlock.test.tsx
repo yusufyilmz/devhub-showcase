@@ -8,6 +8,11 @@ import { ThemeDemoBlock } from "./ThemeDemoBlock";
 describe("ThemeDemoBlock", () => {
   afterEach(cleanup);
 
+  it("highlights both panels on hover", () => {
+    const { container } = render(<ThemeDemoBlock {...themeDemoProps} />);
+    expect(container.querySelectorAll('[data-slot="card"][data-hover="lift"]')).toHaveLength(2);
+  });
+
   it("repaints its own preview from the picker without an outer provider", () => {
     const { container } = render(<ThemeDemoBlock {...themeDemoProps} />);
     fireEvent.click(screen.getByRole("radio", { name: "magenta" }));

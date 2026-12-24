@@ -9,7 +9,7 @@ From the repository root, use the Node version in `.nvmrc` and the pinned pnpm v
 | Command | Result |
 | --- | --- |
 | `pnpm dev:devportfolio` | [MyDevPortfolio](http://127.0.0.1:3002/) with [Turkish](http://127.0.0.1:3002/tr) and three fictional examples |
-| `pnpm dev:devstudio` | [Studio](http://127.0.0.1:3001/) on its original port |
+| `pnpm dev:studio` | [Studio](http://127.0.0.1:3001/) on its original port |
 | `pnpm dev:both` | Both development servers |
 | `pnpm build:devportfolio` or `pnpm build:devstudio` | One production build in that workspace's `.next` directory |
 

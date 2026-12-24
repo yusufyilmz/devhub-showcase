@@ -25,6 +25,7 @@ Open another file only when needed: [how the simple editor works](../../docs/dev
 - **Decided by the owner:** ease of use first. Scroll pages come later. App screens are phase 2. The [simple Figma editor](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=676-19844) is the base, and the detailed one gets no new scope.
 - **Approach:** AI combines tested sections and returns typed changes. It never returns code, invents facts or publishes. The owner applies each change and can undo it.
 - **Open for the owner:** who comes first (recommended: people showing their work), and whether PageForge may use Claude for customer content. Opus 5.6 needs 30-day retention.
+- **Until then:** use OpenAI only. The owner chose on 24 December 2026 to run the paid model comparison (P4.5) last, after the Ask AI tasks.
 
 ## Order of work
 
@@ -45,11 +46,11 @@ Do these in order. Each row is one session unless it says otherwise.
 | P3.9 | Hide starters below that standard | `retired-starters.ts` | The gallery shows only good ones. Old sites still open |
 | P3.3 | Show large section previews in the site's theme | `SimpleSections.tsx` and its Add button | A preview is readable and matches the site |
 | P0.2 | Test create, edit, publish, update and withdraw on the deployed site. Needs approval | PFG-010, 117, 009, 081 | A visitor sees only the published version |
-| P4.5 | Compare models with real calls. Needs approval of the cost and of Claude | `packages/assistant/src/generation/comparison` | Quality, facts, cost and time are recorded |
 | P5.9 | Ask AI for a whole page | `page-assistant.ts` | One preview, one undo |
 | P5.10 | Ask AI for the theme | `catalog/templates/looks.ts` | Only the look changes |
 | P5.11 | Ask AI for a new site | `pageforge-recipe.ts`, `CreateSiteScreen.tsx` | The draft opens in the editor and lists missing facts |
 | P5.12–P5.15 | Rows, photo text, languages, publish check | Write findings first | Each changes only its target |
+| P4.5 | Compare models with real calls. Needs approval of the cost and of Claude | `packages/assistant/src/generation/comparison` | Quality, facts, cost and time are recorded |
 
 Steps 6 to 9 are in [later steps](2026-12-24-easy-builder-later.md#steps). Do not detail them before P5.11 is done.
 
