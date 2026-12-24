@@ -1,5 +1,12 @@
 # @mystudio/ui
 
+## 2.3.0
+
+### Minor Changes
+
+- ccc22b9: Add the `brandReplacesTheme` option to `ThemeProvider`, `applyDocumentTheme` and `themeBootstrapScript`: a chosen brand without a chosen theme removes `data-theme` and sets `data-brand`. It is off by default. `ThemeProvider` no longer requires `accent`.
+- ccc22b9: Add the `labels` prop to `ThemeModeSwitch` for translated group and mode names. The English names stay the default.
+
 ## 2.2.0
 
 ### Minor Changes

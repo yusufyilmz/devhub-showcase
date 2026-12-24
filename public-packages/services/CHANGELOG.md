@@ -1,5 +1,11 @@
 # @mystudio/services
 
+## 1.1.1
+
+### Patch Changes
+
+- ccc22b9: Include `CATALOG.md` in the package, so `devtools skills install using-mystudio-services` can add it to your app.
+
 ## 1.1.0
 
 ### Minor Changes
