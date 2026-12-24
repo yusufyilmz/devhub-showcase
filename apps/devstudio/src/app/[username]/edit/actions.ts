@@ -4,34 +4,27 @@ import { loadCvLibrary, saveCvLibrary } from "@internal/lib/services/cv-library"
 import { loadSectionLibrary, saveSectionLibrary } from "@internal/lib/services/section-library";
 import type { ReviewState } from "@internal/types";
 
-import { decidePortfolioReview } from "@/features/reviews/services/get-service";
-
-import { prepareInterview } from "../../../features/assistant/services/interview-prep";
-import {
-  assistantStatus,
-  proposeStudioEdit,
-} from "../../../features/assistant/services/studio-assistant";
-import { cvImportStatus, extractCvImport } from "../../../features/cv/services/cv-import";
+import { prepareInterview } from "@/features/assistant/services/interview-prep";
+import { assistantStatus, proposeStudioEdit } from "@/features/assistant/services/studio-assistant";
+import { cvImportStatus, extractCvImport } from "@/features/cv/services/cv-import";
 import {
   googleProfileSetup,
   importGoogleProfile,
-} from "../../../features/pageforge/portfolios/google-import/google-profile";
+} from "@/features/pageforge/portfolios/google-import/google-profile";
 import {
   listProfileHistory,
   readProfileRevision,
-} from "../../../features/pageforge/portfolios/profile-history";
-import {
-  readProfileKnowledge,
-  saveProfile,
-} from "../../../features/pageforge/portfolios/profile-save";
+} from "@/features/pageforge/portfolios/profile-history";
+import { readProfileKnowledge, saveProfile } from "@/features/pageforge/portfolios/profile-save";
 import {
   changePublication,
   publicationStatus,
-} from "../../../features/pageforge/portfolios/publishing/publication";
+} from "@/features/pageforge/portfolios/publishing/publication";
 import {
   changePublicationSchedule,
   loadPublicationSchedule,
-} from "../../../features/pageforge/portfolios/publishing/publication-schedule";
+} from "@/features/pageforge/portfolios/publishing/publication-schedule";
+import { decidePortfolioReview } from "@/features/reviews/services/get-service";
 
 export async function submitPortfolioReviewAction(
   id: string,

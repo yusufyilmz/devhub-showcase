@@ -11,8 +11,7 @@ import { StudioPage } from "@mystudio/ui/studio";
 import { Toast } from "@mystudio/ui/toast";
 
 import { trelloConfig } from "@/features/boards/services/get-config";
-
-import { getInterfaceLocale } from "../../../i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 export const metadata = { title: "Trello boards" };
 

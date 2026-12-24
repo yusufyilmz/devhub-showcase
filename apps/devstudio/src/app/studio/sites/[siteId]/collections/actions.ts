@@ -12,8 +12,8 @@ import {
   pageForgeSlugSchema,
 } from "@internal/types";
 
-import { requirePageForgeBuilder } from "../../../../../features/pageforge/access/builder-access";
-import { collectionsPath } from "../../../../../features/pageforge/routes";
+import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
+import { collectionsPath } from "@/features/pageforge/routes";
 
 const revision = z.coerce.number().int().min(0);
 const field = (form: FormData, name: string) => z.string().parse(form.get(name));

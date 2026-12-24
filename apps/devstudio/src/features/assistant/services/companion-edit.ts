@@ -11,9 +11,9 @@ import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
 import { pageForgeAuthoringSlugSchema, pageForgeSectionSchema } from "@internal/types";
 import type { Json } from "@internal/types/supabase";
 
+import { env } from "@/env/index";
 import { readAccountBillingSummary } from "@/features/billing/services/server";
 
-import { env } from "../../../env";
 import { validAccountPreference } from "../../account/services/account-preferences-data";
 import { requireWorkspace } from "../../auth/services/get-auth";
 import { archiveSummary, builderChange } from "./companion-design";

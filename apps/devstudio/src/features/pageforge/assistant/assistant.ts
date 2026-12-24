@@ -14,10 +14,10 @@ import { clonePageForgeDraft } from "@internal/pageforge/transfer";
 import { pageLimits } from "@internal/types";
 import { logger } from "@internal/utils/logger";
 
+import { env } from "@/env/index";
 import { runStudioOperation } from "@/features/assistant/services/studio-operation";
 import { premiumAiConfigured } from "@/features/billing/services/server";
 
-import { env } from "../../../env";
 import { requireWorkspace } from "../../auth/services/get-auth";
 import { pagePath, sitePath } from "../routes";
 import { readPageForgeProposal, sealPageForgeProposal } from "./assistant-ticket";

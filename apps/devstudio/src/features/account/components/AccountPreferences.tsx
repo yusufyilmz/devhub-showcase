@@ -6,12 +6,11 @@ import { accountPreferenceSession } from "@internal/assistant/companion";
 import type { ThemeOverrides } from "@mystudio/ui/theme/document";
 import { type ThemeAccountConnection, useThemeSync } from "@mystudio/ui/theme/provider";
 
+import { appConfig } from "@/config/index";
 import { readAccountPreferencesAction } from "@/features/account/services/account-preferences-action";
 import type { AccountPreferencesData } from "@/features/account/services/account-preferences-data";
 import { themeStore } from "@/features/account/theme-store";
 import { readAccountTheme } from "@/features/account/utils/account-theme";
-
-import { appConfig } from "../../../config";
 
 // PATCH /api/account-preferences accepts up to 48 keys, including resets.
 const preferenceBatchSize = 48;

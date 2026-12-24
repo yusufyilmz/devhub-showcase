@@ -1,8 +1,7 @@
 "use server";
 
 import { loadPageDraft, savePageDraft } from "@/features/pageforge/page-builder/page-draft";
-
-import { saveDesign } from "../../../../../../features/pageforge/page-builder/save-design";
+import { saveDesign } from "@/features/pageforge/page-builder/save-design";
 
 export async function loadPageDraftAction(siteId: string, pageId: string) {
   return loadPageDraft({ pageId, siteId });

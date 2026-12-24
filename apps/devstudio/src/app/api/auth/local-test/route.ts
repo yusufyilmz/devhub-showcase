@@ -2,8 +2,8 @@ import type { Database } from "@internal/types/supabase";
 import { localTestLoginRequestAllowed } from "@mystudio/services/auth/login";
 import { createClient as createServerClient } from "@mystudio/services/auth/server";
 
-import { env } from "../../../../env";
-import { requireWorkspace } from "../../../../features/auth/services/get-auth";
+import { env } from "@/env/index";
+import { requireWorkspace } from "@/features/auth/services/get-auth";
 
 /** This shortcut uses a real Supabase Auth session, never forged cookies. */
 export async function POST(request: Request) {

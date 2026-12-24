@@ -6,14 +6,13 @@ import { getPageForgeDomains } from "@internal/lib/services/pageforge-domains";
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 import { pageForgeIdSchema } from "@internal/types";
 
+import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import {
   customDomainsEnabled,
   normalizePageForgeHostname,
 } from "@/features/pageforge/publishing/domain-routing";
 import { verifyPageForgeDomain } from "@/features/pageforge/publishing/verify-domain";
-
-import { requirePageForgeBuilder } from "../../../../../features/pageforge/access/builder-access";
-import { sitePath } from "../../../../../features/pageforge/routes";
+import { sitePath } from "@/features/pageforge/routes";
 
 function status(error: unknown) {
   if (error instanceof PageForgePersistenceError) {

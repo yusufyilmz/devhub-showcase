@@ -6,10 +6,9 @@ import {
   refreshGoogleToken,
 } from "@internal/lib/services/calendar";
 
+import { appConfig } from "@/config/index";
 import { env } from "@/env";
 import { openGoogleSession } from "@/features/calendar/services/get-google-session";
-
-import { appConfig } from "../../../config";
 
 export const calendarPath = "/studio/calendar";
 const legacyCalendarCallback = "/admin/calendar/google/callback";

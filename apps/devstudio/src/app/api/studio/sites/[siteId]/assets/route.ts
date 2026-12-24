@@ -6,16 +6,16 @@ import { pageForgeIdSchema } from "@internal/types";
 import { logger } from "@internal/utils/logger";
 import { AuthAccessError, sameOrigin } from "@mystudio/services/auth";
 
-import { isPageForgeEnabled } from "../../../../../../features/pageforge/access/builder-access";
+import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
 import {
   makePageForgeRendition,
   pageForgeImageLimit,
-} from "../../../../../../features/pageforge/media/image-rendition";
+} from "@/features/pageforge/media/image-rendition";
 import {
   MotionUnavailableError,
   makePageForgeMotion,
-} from "../../../../../../features/pageforge/media/motion-rendition";
-import { sitePath } from "../../../../../../features/pageforge/routes";
+} from "@/features/pageforge/media/motion-rendition";
+import { sitePath } from "@/features/pageforge/routes";
 
 export async function POST(request: Request, { params }: { params: Promise<{ siteId: string }> }) {
   if (!isPageForgeEnabled()) return new Response(null, { status: 404 });

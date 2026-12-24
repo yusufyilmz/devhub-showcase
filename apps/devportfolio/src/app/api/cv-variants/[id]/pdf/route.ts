@@ -4,7 +4,7 @@ import { readCvVariant } from "@internal/lib/services/cv-library";
 import { ProfileAccessError } from "@internal/lib/services/profile";
 import { AuthAccessError } from "@mystudio/services/auth";
 
-import { requireWorkspace } from "../../../../../lib/auth";
+import { requireWorkspace } from "@/lib/auth";
 
 export const runtime = "nodejs";
 

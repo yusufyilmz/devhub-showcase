@@ -4,11 +4,10 @@ import type { Database } from "@internal/types/supabase";
 import { createAuthHandlers } from "@mystudio/services/auth/handlers";
 import { createClient as createServerClient } from "@mystudio/services/auth/server";
 
+import { appConfig } from "@/config/index";
 import { env } from "@/env";
 import { requireWorkspace } from "@/features/auth/services/get-auth";
 import { clientAddress } from "@/lib/client-address";
-
-import { appConfig } from "../../../config";
 
 export const authHandlers = createAuthHandlers({
   accessErrorCode: "not_owner",

@@ -3,11 +3,10 @@ import { notFound } from "next/navigation";
 import { pageForgeIdSchema } from "@internal/types";
 
 import { premiumAiConfigured } from "@/features/billing/services/server";
+import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import { SiteAssistant } from "@/features/pageforge/assistant/SiteAssistant";
-
-import { requirePageForgeBuilder } from "../../../../../features/pageforge/access/builder-access";
-import { siteAssistantPath } from "../../../../../features/pageforge/routes";
-import { getInterfaceLocale } from "../../../../../i18n/get-interface-locale";
+import { siteAssistantPath } from "@/features/pageforge/routes";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 type Drafts = Awaited<ReturnType<typeof requirePageForgeBuilder>>;
 

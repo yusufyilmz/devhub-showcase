@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { portfolioTemplates } from "@internal/config/portfolios";
 
-import { env } from "../../../../env";
+import { env } from "@/env/index";
 
 // The shared template picker links to Studio's complete public example library.
 export default async function TemplateExample({ params }: { params: Promise<{ slug: string }> }) {

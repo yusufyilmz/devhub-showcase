@@ -2,8 +2,8 @@ import { notFound, redirect } from "next/navigation";
 
 import { isPlaceholderUsername, usernameSchema } from "@internal/types";
 
-import { requireWorkspace } from "../../../lib/auth";
-import { ownerPath, withLayout } from "../../../utils/origins";
+import { requireWorkspace } from "@/lib/auth";
+import { ownerPath, withLayout } from "@/utils/origins";
 
 // The URL cannot select a draft. Always resolve the verified user first.
 export async function ownerDraft(username?: string, layout?: unknown) {

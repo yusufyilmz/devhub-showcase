@@ -1,11 +1,10 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, posix, resolve } from "node:path";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 import { parse } from "@babel/parser";
 import { Command } from "commander";
 
-import { inspectBarrel } from "../conventions/barrels.ts";
 import {
   checkFile,
   checkFolder,
@@ -14,13 +13,20 @@ import {
   type Violation,
 } from "../conventions/check.ts";
 import { fixConventions } from "../conventions/fix.ts";
+import { createImportChecker } from "../conventions/import-paths.ts";
 import { moduleKind } from "../conventions/module-kind.ts";
 import { createCliLogger, writeJson } from "../shared/logger/log.ts";
 import { repoRoot } from "../shared/repository.ts";
 import { readSettings } from "../shared/settings.ts";
 import { sourceFiles } from "../shared/source-files.ts";
 
-function inspect(root: string, file: string, files: ReadonlySet<string>): Violation[] {
+function inspect(
+  root: string,
+  file: string,
+  files: ReadonlySet<string>,
+  checkPath: ReturnType<typeof createImportChecker>,
+  edits: Map<Violation, { start: number; end: number; replacement: string }>,
+): Violation[] {
   const source = readFileSync(resolve(root, file), "utf8");
   const ast = parse(source, {
     plugins: ["typescript", ...(/\.[jt]sx$/.test(file) ? ["jsx" as const] : [])],
@@ -28,6 +34,7 @@ function inspect(root: string, file: string, files: ReadonlySet<string>): Violat
   });
   const kind = moduleKind(ast.program, file);
   const imports: string[] = [];
+  const pathIssues: Violation[] = [];
   function visit(value: unknown): void {
     if (!value || typeof value !== "object") return;
     if (Array.isArray(value)) {
@@ -40,52 +47,24 @@ function inspect(root: string, file: string, files: ReadonlySet<string>): Violat
         String(node.type),
       )
     ) {
-      const specifier = node.source as { value?: string } | undefined;
-      if (specifier?.value) imports.push(specifier.value);
+      const specifier = node.source as { value?: string; start?: number; end?: number } | undefined;
+      if (specifier?.value) {
+        imports.push(specifier.value);
+        for (const issue of checkPath(file, specifier.value)) {
+          pathIssues.push(issue);
+          if (issue.replacement && specifier.start != null && specifier.end != null)
+            edits.set(issue, {
+              end: specifier.end,
+              replacement: JSON.stringify(issue.replacement),
+              start: specifier.start,
+            });
+        }
+      }
     }
     for (const [key, child] of Object.entries(node)) if (key !== "loc") visit(child);
   }
   visit(ast.program);
   const barrelIssues: Violation[] = [];
-  for (const statement of ast.program.body) {
-    if (statement.type !== "ImportDeclaration") continue;
-    const names = statement.specifiers.flatMap((item) =>
-      item.type === "ImportSpecifier"
-        ? [item.imported.type === "Identifier" ? item.imported.name : item.imported.value]
-        : [],
-    );
-    if (names.length !== statement.specifiers.length) continue;
-    const result = inspectBarrel(
-      file,
-      { names, specifier: statement.source.value },
-      files,
-      (path) => readFileSync(resolve(root, path), "utf8"),
-      (source, target) => {
-        const exported = new Set<string>();
-        const barrelAst = parse(source, { plugins: ["typescript"], sourceType: "module" });
-        for (const item of barrelAst.program.body) {
-          if (item.type !== "ExportNamedDeclaration" || !item.source?.value.startsWith("."))
-            continue;
-          const path = posix.normalize(posix.join(dirname(target), item.source.value));
-          if (
-            path !== target &&
-            ![".ts", ".tsx", ".js", ".jsx"].some((ext) => path + ext === target)
-          )
-            continue;
-          for (const spec of item.specifiers)
-            if (spec.type === "ExportSpecifier") {
-              const name =
-                spec.exported.type === "Identifier" ? spec.exported.name : spec.exported.value;
-              const localName =
-                spec.local.type === "Identifier" ? spec.local.name : spec.local.value;
-              if (name === localName) exported.add(name);
-            }
-        }
-        return exported;
-      },
-    );
-    if (result) barrelIssues.push(result.issue);
-  }
   if (
     /\/index\.ts$/.test(file) &&
     ast.program.body.some((item) => item.type === "ExportAllDeclaration")
@@ -98,6 +77,7 @@ function inspect(root: string, file: string, files: ReadonlySet<string>): Violat
     });
   return [
     ...barrelIssues,
+    ...pathIssues,
     ...checkFile(file, files, kind === "component", kind === "hook"),
     ...imports.flatMap((specifier) => checkImport(file, specifier)),
   ];
@@ -107,14 +87,14 @@ new Command("check-conventions")
   .description("Report source naming, companion and test-support violations (read-only by default)")
   .option("--root <directory>", "Project root", repoRoot)
   .option("--path <path>", "Repository-relative scope", ".")
-  .option("--rule <rule>", "Filter by rule name (barrel-imports includes missing-barrel)")
+  .option("--rule <rule>", "Filter by rule name (import-paths includes both relative import rules)")
   .option("--changed", "Only staged, unstaged and untracked changes")
   .option("--json", "Emit JSON diagnostics")
   .option("--error, --errors", "Show and fix errors only")
   .option("--warning, --warnings", "Show and fix warnings only")
   .option("--info", "Show informational suggestions only")
   .option("--strict", "Fail on warnings as well as errors")
-  .option("--fix", "Apply conservative filename fixes")
+  .option("--fix", "Apply conservative filename and import fixes")
   .option("--dry-run", "Preview fixes without writing")
   .action(
     (options: {
@@ -152,6 +132,8 @@ new Command("check-conventions")
         selected = selected.filter((file) => changed.has(file));
       }
       const issues: Violation[] = [];
+      const checkPath = createImportChecker(root);
+      const edits = new Map<Violation, { start: number; end: number; replacement: string }>();
       for (const file of selected.sort()) {
         issues.push(...checkFolder(file, sourceFolders));
         if (
@@ -161,7 +143,7 @@ new Command("check-conventions")
         )
           continue;
         try {
-          issues.push(...inspect(root, file, all));
+          issues.push(...inspect(root, file, all, checkPath, edits));
         } catch (error) {
           issues.push({ file, message: String(error), rule: "parse-error", severity: "error" });
         }
@@ -171,11 +153,26 @@ new Command("check-conventions")
           (issue) =>
             !options.rule ||
             issue.rule === options.rule ||
-            (options.rule === "barrel-imports" && issue.rule === "missing-barrel"),
+            (options.rule === "import-paths" &&
+              ["relative-import", "deep-relative-import"].includes(issue.rule)),
         ),
         options.errors ? "error" : options.warnings ? "warning" : options.info ? "info" : undefined,
       );
       if (options.fix || options.dryRun) {
+        const importIssues = filtered.filter((issue) => edits.has(issue));
+        for (const file of new Set(importIssues.map((issue) => issue.file))) {
+          let source = readFileSync(resolve(root, file), "utf8");
+          for (const edit of importIssues
+            .filter((issue) => issue.file === file)
+            .map((issue) => edits.get(issue)!)
+            .sort((a, b) => b.start - a.start)) {
+            source = source.slice(0, edit.start) + edit.replacement + source.slice(edit.end);
+          }
+          if (!options.dryRun) writeFileSync(resolve(root, file), source);
+        }
+        log.info(
+          `${importIssues.length} import fix(es) ${options.dryRun ? "proposed" : "applied"}`,
+        );
         const count = fixConventions(
           root,
           filtered,

@@ -3,7 +3,8 @@ import { notFound, redirect } from "next/navigation";
 import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
 import { AuthAccessError } from "@mystudio/services/auth";
 
-import { env } from "../../../env";
+import { env } from "@/env/index";
+
 import { pageForgeCreationLogin, pageForgeCreationReturn } from "./creation-return";
 
 export function isPageForgeEnabled() {

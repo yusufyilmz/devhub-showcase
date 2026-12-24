@@ -5,7 +5,8 @@ import { useMemo } from "react";
 import type { CvLibraryActions } from "@internal/pageforge/portfolio/cv-versions";
 import type { ProfileSnapshot } from "@internal/types";
 
-import { loadCvLibraryAction, saveCvLibraryAction } from "../../../app/api/cv-variants/actions";
+import { loadCvLibraryAction, saveCvLibraryAction } from "@/app/api/cv-variants/actions";
+
 import { CvVersions } from "./CvVersions";
 
 /** One owned profile's CV versions, bound to the server actions. */

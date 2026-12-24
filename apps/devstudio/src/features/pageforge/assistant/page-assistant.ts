@@ -21,10 +21,10 @@ import {
   pageForgePageDraftSchema,
 } from "@internal/types/page";
 
+import { env } from "@/env/index";
 import { runStudioOperation } from "@/features/assistant/services/studio-operation";
 import { premiumAiConfigured } from "@/features/billing/services/server";
 
-import { env } from "../../../env";
 import { requireWorkspace } from "../../auth/services/get-auth";
 import { requirePageForgeBuilder } from "../access/builder-access";
 import { openAssistantTicket, sealAssistantTicket } from "./assistant-ticket";

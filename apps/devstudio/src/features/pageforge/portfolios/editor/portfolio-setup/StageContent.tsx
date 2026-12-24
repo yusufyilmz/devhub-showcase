@@ -8,7 +8,8 @@ import { type PortfolioProfile, type PortfolioType, portfolioTypes } from "@inte
 import { Button } from "@mystudio/ui/button";
 import { PortfolioTypePicker } from "@mystudio/ui/portfolio-controls";
 
-import { CvImportEditor } from "../../../../cv/components/CvImportEditor";
+import { CvImportEditor } from "@/features/cv/components/CvImportEditor";
+
 import { SetupProfile } from "./Profile";
 import { type SetupPosition, sections } from "./steps";
 

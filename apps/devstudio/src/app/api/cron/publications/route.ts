@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 
 import { executePortfolioSchedules } from "@internal/lib/services/publication-schedule";
 
-import { env } from "../../../../env";
+import { env } from "@/env/index";
 
 const headers = { "Cache-Control": "private, no-store" };
 export async function GET(request: Request) {

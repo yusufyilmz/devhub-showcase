@@ -5,9 +5,9 @@ import { urls } from "@internal/config";
 import type { PortfolioProfile } from "@internal/types";
 import { createPageMetadata, createStructuredData } from "@mystudio/ui/seo";
 
+import { appConfig } from "@/config/index";
 import { createProfileStructuredData } from "@/features/pageforge/portfolios/public/profile-structured-data";
 
-import { appConfig } from "../../../config";
 import { isPlatformPath } from "../utils/site-paths";
 
 export const platformSeo = {

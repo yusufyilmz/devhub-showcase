@@ -17,7 +17,7 @@ import {
   pageForgeSectionDraftSchema,
 } from "@internal/types/page";
 
-import { requirePageForgeBuilder } from "../../../../../../features/pageforge/access/builder-access";
+import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 
 type Drafts = Awaited<ReturnType<typeof requirePageForgeBuilder>>;
 const choice = z.object({

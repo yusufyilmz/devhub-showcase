@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 import { pageForgeIdSchema } from "@internal/types";
 
-import { requirePageForgeBuilder } from "../../../../../../../features/pageforge/access/builder-access";
-import { draftPath } from "../../../../../../../features/pageforge/publishing/draft-path";
-import { PageAudience } from "../../../../../../../features/pageforge/publishing/PageAudience";
-import { audiencePath, publicSitePath } from "../../../../../../../features/pageforge/routes";
-import { getInterfaceLocale } from "../../../../../../../i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
+import { draftPath } from "@/features/pageforge/publishing/draft-path";
+import { PageAudience } from "@/features/pageforge/publishing/PageAudience";
+import { audiencePath, publicSitePath } from "@/features/pageforge/routes";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+
 import { savePageAudience } from "./actions";
 
 export default async function PageAccess({

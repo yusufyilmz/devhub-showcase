@@ -9,7 +9,7 @@ import { allowCvImport } from "@internal/lib/services/rate-limits";
 import { requireConfirmedUser } from "@mystudio/services/auth";
 import { createClient as createServerClient } from "@mystudio/services/auth/server";
 
-import { env } from "../../../env";
+import { env } from "@/env/index";
 
 type CvFailure = { ok: false; error: string; status: number };
 

@@ -2,8 +2,7 @@ import { allowPricing } from "@internal/lib/services/rate-limits";
 import { publicPricing } from "@mystudio/services/billing/stripe";
 
 import { stripeLimits, stripeSettings } from "@/features/billing/services/settings";
-
-import { clientAddress } from "../../../../lib/client-address";
+import { clientAddress } from "@/lib/client-address";
 
 // This host has one configured public plan. Share a refresh across concurrent cache misses.
 let cached: { expires: number; plan: ReturnType<typeof publicPricing> } | undefined;

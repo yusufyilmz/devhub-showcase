@@ -5,14 +5,13 @@ import { redirect } from "next/navigation";
 
 import { googleAuthOrigin } from "@mystudio/services/auth/oauth";
 
+import { appConfig } from "@/config/index";
+import { env } from "@/env/index";
 import { authHandlers } from "@/features/auth/services/get-auth-handlers";
-
-import { appConfig } from "../../../config";
-import { env } from "../../../env";
 import {
   pageForgeCreationReturn,
   pageForgeReturnCookie,
-} from "../../../features/pageforge/access/creation-return";
+} from "@/features/pageforge/access/creation-return";
 
 const failure = appConfig.routes.loginGoogleFailed;
 

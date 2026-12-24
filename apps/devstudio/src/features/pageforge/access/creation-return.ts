@@ -1,6 +1,7 @@
 import { pageForgeIdSchema } from "@internal/types";
 
-import { appConfig } from "../../../config";
+import { appConfig } from "@/config/index";
+
 import { newPagePath, newSitePath } from "../routes";
 
 export const pageForgeReturnCookie = appConfig.cookies.pageForgeReturn.name;

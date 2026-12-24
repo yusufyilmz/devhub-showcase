@@ -4,7 +4,8 @@ import { requireUserProfileWorkspace } from "@internal/lib/services/profile";
 import { createEmptyProfile } from "@internal/types";
 import type { SupabaseDbClient } from "@internal/types/supabase";
 
-import { actionOriginAllowed, requireWorkspace } from "../../../lib/auth";
+import { actionOriginAllowed, requireWorkspace } from "@/lib/auth";
+
 import {
   changePublicationAction,
   changePublicationScheduleAction,

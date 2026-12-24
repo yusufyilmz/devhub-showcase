@@ -29,7 +29,8 @@ vi.mock("@/features/pageforge/media/image-rendition", () => ({
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
-import { MotionUnavailableError } from "../../../../../../features/pageforge/media/motion-rendition";
+import { MotionUnavailableError } from "@/features/pageforge/media/motion-rendition";
+
 import { POST } from "./route";
 
 const siteId = "10000000-0000-4000-8000-000000000001";

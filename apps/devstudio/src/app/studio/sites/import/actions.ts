@@ -6,15 +6,14 @@ import { PageForgePersistenceError } from "@internal/lib/services/pageforge-draf
 import { clonePageForgeDraft } from "@internal/pageforge/transfer";
 import { pageForgeIdSchema } from "@internal/types";
 
+import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
+import { sitePath, sitesPath } from "@/features/pageforge/routes";
 import { optionalSiteHandle } from "@/features/pageforge/site-builder/optional-site-handle";
 import {
   PageForgeSourceUnavailable,
   reviewPageForgeSource,
   type TransferReview,
 } from "@/features/pageforge/site-builder/transfer-source";
-
-import { requirePageForgeBuilder } from "../../../../features/pageforge/access/builder-access";
-import { sitePath, sitesPath } from "../../../../features/pageforge/routes";
 
 const importPath = `${sitesPath}/import`;
 

@@ -4,15 +4,15 @@ import { getPageForgeCollections } from "@internal/lib/services/pageforge-collec
 import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 import { pageForgeIdSchema } from "@internal/types";
 
+import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
 import {
   getPageForgeCustomOrigin,
   pageForgePublicUrl,
 } from "@/features/pageforge/publishing/domain-routing";
+import { collectionsPath } from "@/features/pageforge/routes";
+import { CollectionsView } from "@/features/pageforge/site-builder/CollectionsView";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
-import { requirePageForgeBuilder } from "../../../../../features/pageforge/access/builder-access";
-import { collectionsPath } from "../../../../../features/pageforge/routes";
-import { CollectionsView } from "../../../../../features/pageforge/site-builder/CollectionsView";
-import { getInterfaceLocale } from "../../../../../i18n/get-interface-locale";
 import { saveCollection, saveCollectionEntry } from "./actions";
 
 export default async function CollectionsPage({

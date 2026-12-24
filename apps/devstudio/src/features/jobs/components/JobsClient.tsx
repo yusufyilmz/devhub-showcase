@@ -4,11 +4,11 @@ import { useCallback, useRef, useState } from "react";
 
 import { JobsDashboard } from "@internal/pageforge/portfolio/jobs";
 
+import { appConfig } from "@/config/index";
 import type { submitJobCommand } from "@/features/jobs/services/job-command";
 import type { submitJobResearch } from "@/features/jobs/services/job-research";
 import { needsJobRequestSignal } from "@/features/jobs/services/request-signal";
 
-import { appConfig } from "../../../config";
 import { JobNotifications } from "./JobNotifications";
 
 type Data = React.ComponentProps<typeof JobsDashboard>["data"];

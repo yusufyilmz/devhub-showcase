@@ -5,10 +5,8 @@ import { useCallback } from "react";
 import { CvSettingsEditor } from "@internal/pageforge/portfolio/cv-settings";
 import { RevisionHistory } from "@internal/pageforge/portfolio/revision-history";
 
-import {
-  listProfileHistoryAction,
-  readProfileRevisionAction,
-} from "../../../app/[username]/edit/actions";
+import { listProfileHistoryAction, readProfileRevisionAction } from "@/app/[username]/edit/actions";
+
 import { CvDownloads } from "../../cv/components/CvDownloads";
 import { OwnerCvVersions } from "../../cv/components/OwnerCvVersions";
 import { ProfilePublication } from "../../publication/components/ProfilePublication";

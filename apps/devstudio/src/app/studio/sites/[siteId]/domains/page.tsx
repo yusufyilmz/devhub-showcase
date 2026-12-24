@@ -4,16 +4,16 @@ import { getPageForgeDomains } from "@internal/lib/services/pageforge-domains";
 import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 import { pageForgeIdSchema } from "@internal/types";
 
+import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
+import { DomainView } from "@/features/pageforge/publishing/DomainView";
 import {
   customDomainsEnabled,
   getPageForgeCustomOrigin,
   pageForgePublicUrl,
 } from "@/features/pageforge/publishing/domain-routing";
+import { sitePath } from "@/features/pageforge/routes";
+import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
-import { requirePageForgeBuilder } from "../../../../../features/pageforge/access/builder-access";
-import { DomainView } from "../../../../../features/pageforge/publishing/DomainView";
-import { sitePath } from "../../../../../features/pageforge/routes";
-import { getInterfaceLocale } from "../../../../../i18n/get-interface-locale";
 import { changeDomain } from "./actions";
 
 export default async function SiteDomainPage({

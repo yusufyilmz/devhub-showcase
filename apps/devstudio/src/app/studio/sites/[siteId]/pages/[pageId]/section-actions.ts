@@ -5,15 +5,11 @@ import { headers } from "next/headers";
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
 import { StudioAttemptLimit } from "@/features/assistant/services/studio-operation";
-
-import {
-  acceptPageLayout,
-  proposePageLayout,
-} from "../../../../../../features/pageforge/assistant/page-assistant";
+import { acceptPageLayout, proposePageLayout } from "@/features/pageforge/assistant/page-assistant";
 import {
   acceptSectionCopy,
   proposeSectionCopy,
-} from "../../../../../../features/pageforge/assistant/section-assistant";
+} from "@/features/pageforge/assistant/section-assistant";
 
 type Scope = Parameters<typeof proposeSectionCopy>[0];
 

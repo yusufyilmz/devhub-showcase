@@ -8,11 +8,11 @@ import { googleAuthOrigin } from "@mystudio/services/auth/oauth";
 import { SiteLoginScreen } from "@mystudio/ui/site-login";
 import { ThemeToggle } from "@mystudio/ui/theme-toggle";
 
+import { appConfig } from "@/config/index";
 import { env } from "@/env";
 import { pageForgeCreationReturn } from "@/features/pageforge/access/creation-return";
 import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
-import { appConfig } from "../../../config";
 import { signInWithGoogle } from "./actions";
 
 export const metadata: Metadata = {

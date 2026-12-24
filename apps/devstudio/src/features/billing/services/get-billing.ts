@@ -3,8 +3,9 @@ import { logger } from "@internal/utils/logger";
 import { createClient as createServerClient } from "@mystudio/services/auth/server";
 import { billingPost as billingPostCore } from "@mystudio/services/billing/handler";
 
-import { env } from "../../../env";
-import { clientAddress } from "../../../lib/client-address";
+import { env } from "@/env/index";
+import { clientAddress } from "@/lib/client-address";
+
 import { billingMessages } from "../constants/messages";
 
 const nextWarning = { BILLING_RATE_LIMIT: 0, STRIPE_RATE_LIMIT: 0 };

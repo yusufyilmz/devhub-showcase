@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 import { isLocale, localeCookieName } from "@internal/config/i18n";
 import { writeAccountPreferences } from "@internal/lib/services/account-preferences";
 
-import { appConfig } from "../../../config";
+import { appConfig } from "@/config/index";
 
 export type LocaleSaveState = { error?: "invalid" | "save" | "signin"; saved?: boolean };
 

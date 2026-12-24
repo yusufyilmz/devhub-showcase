@@ -1245,6 +1245,9 @@ importers:
       commander:
         specifier: 'catalog:'
         version: 15.1.0
+      get-tsconfig:
+        specifier: ^4.14.8
+        version: 4.14.8
       glob:
         specifier: 'catalog:'
         version: 15.0.8
@@ -1254,6 +1257,9 @@ importers:
       js-yaml:
         specifier: 'catalog:'
         version: 5.6.0
+      oxc-resolver:
+        specifier: ^11.25.0
+        version: 11.25.0
       remark-gfm:
         specifier: 'catalog:'
         version: 4.0.1(supports-color@10.2.2)
@@ -5419,6 +5425,9 @@ packages:
 
   get-tsconfig@4.14.7:
     resolution: {integrity: sha512-uT5DTS9DxGH3MRSl+tqgUAeHHOG9eiJQQS6U3fWoP3W2o3qeo8EZTGXVy97+/0RGZTykasxCr2coaVs/vGsujA==}
+
+  get-tsconfig@4.14.8:
+    resolution: {integrity: sha512-aqQA2jGYL4N1yJe7hVWK/XqClvOfnRf5xfUU/cvML3TSVv57LBHrpJmFjnH/6WjNYY8K94nwD51VdtpSmIAfLg==}
 
   get-tsconfig@5.0.0-beta.7:
     resolution: {integrity: sha512-GJFyXMzBJ0PsoY25fwFlo/M8emO5n0w5U6GO3bCFD/5mwuxxOwptAacGM4seBPEe3A7pATofYDbdjB/xNtXTFw==}
@@ -11135,6 +11144,10 @@ snapshots:
       is-stream: 4.0.1
 
   get-tsconfig@4.14.7:
+    dependencies:
+      resolve-pkg-maps: 1.0.0
+
+  get-tsconfig@4.14.8:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
