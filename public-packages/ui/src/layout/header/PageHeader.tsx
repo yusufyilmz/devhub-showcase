@@ -52,6 +52,7 @@ export function PageHeader({
             {groups.length > 0 && (
               <div className={search ? undefined : "xl:hidden"}>
                 <MobileMenu
+                  align="start"
                   closeLabel={closeLabel}
                   label={menuLabel}
                   onOpenChange={setOpen}

@@ -24,6 +24,10 @@ type PreviewDetails = {
 type MediaBaseProps = Omit<ComponentProps<"figure">, "children" | "ref" | "title"> & {
   /** Caption under the media. It turns the media into a figure; omit to hide it. */
   caption?: string;
+  /** A cover fills a caller-sized frame without the card surface. */
+  presentation?: "card" | "cover";
+  /** Fetch the preview image eagerly at high priority. */
+  priority?: boolean;
   /** Optional editorial copy below the media. The image description stays independent. */
   details?: PreviewDetails;
   loadLabel?: string;
@@ -89,6 +93,8 @@ function MediaContent({
   videoUrl,
   captionsUrl,
   sourceUrl,
+  presentation = "card",
+  priority = false,
   loadLabel = "Load YouTube video",
   unloadLabel = "Unload video",
   className,
@@ -99,15 +105,20 @@ function MediaContent({
   const work = getSocialWork(sourceUrl ?? "");
   const native = isNativeVideo(videoUrl) ? videoUrl : null;
   const socialWork = work && work.provider !== "youtube" ? work : null;
+  const cover = presentation === "cover";
   const Root = caption ? "figure" : "div";
 
   return (
     <Root
       className={cn(
-        cardVariants({ layout: "custom", type: "elevated" }),
-        "w-full gap-5 rounded-3xl border-[color:var(--media-stroke)] bg-card p-[calc(var(--spacing-md)-1px)] inset-shadow-none",
-        details && "pb-[calc(var(--spacing-lg)-1px)]",
-        "[[data-slot=collection-media]_&]:border-0 [[data-slot=collection-media]_&]:p-0 [[data-slot=collection-media]_&]:shadow-none",
+        cover
+          ? "relative overflow-hidden"
+          : cn(
+              cardVariants({ layout: "custom", type: "elevated" }),
+              "w-full gap-5 rounded-3xl border-[color:var(--media-stroke)] bg-card p-[calc(var(--spacing-md)-1px)] inset-shadow-none",
+              details && "pb-[calc(var(--spacing-lg)-1px)]",
+              "[[data-slot=collection-media]_&]:border-0 [[data-slot=collection-media]_&]:p-0 [[data-slot=collection-media]_&]:shadow-none",
+            ),
         className,
       )}
       data-slot="media"
@@ -131,7 +142,13 @@ function MediaContent({
         </video>
       )}
       {!native && !children && (
-        <CoverImage hasSource={Boolean(video || socialWork)} imageUrl={imageUrl} label={label} />
+        <CoverImage
+          cover={cover}
+          hasSource={Boolean(video || socialWork)}
+          imageUrl={imageUrl}
+          label={label}
+          priority={priority}
+        />
       )}
       {video && (
         <VideoPanel loadLabel={loadLabel} title={label} unloadLabel={unloadLabel} video={video} />
@@ -154,12 +171,16 @@ function MediaContent({
 }
 
 function CoverImage({
+  cover,
+  priority,
   imageUrl,
   label,
   hasSource,
 }: {
   imageUrl?: string;
   label: string;
+  cover: boolean;
+  priority: boolean;
   hasSource: boolean;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -168,15 +189,24 @@ function CoverImage({
     <>
       {image && !imageFailed && (
         <div
-          className="relative grid aspect-[3/2] max-h-[18.75rem] w-full place-items-center overflow-hidden rounded-2xl bg-muted after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-border/40 after:ring-inset [[data-slot=collection-media]_&]:size-full [[data-slot=collection-media]_&]:rounded-none"
+          className={
+            cover
+              ? "absolute inset-0"
+              : "relative grid aspect-[3/2] max-h-[18.75rem] w-full place-items-center overflow-hidden rounded-2xl bg-muted after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-border/40 after:ring-inset [[data-slot=collection-media]_&]:size-full [[data-slot=collection-media]_&]:rounded-none"
+          }
           data-slot="media-cover"
         >
           {/* biome-ignore lint/performance/noImgElement: the visitor's browser loads the caller's URL directly, never the app server. */}
           <img
             alt={label}
-            className="absolute inset-0 mx-auto h-full w-full max-w-[36.25rem] object-cover"
+            className={
+              cover
+                ? "absolute inset-0 size-full max-w-none object-cover"
+                : "absolute inset-0 mx-auto h-full w-full max-w-[36.25rem] object-cover"
+            }
+            fetchPriority={priority ? "high" : undefined}
             height={800}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
             onError={() => setImageFailed(true)}
             referrerPolicy="no-referrer"
             src={imageUrl}

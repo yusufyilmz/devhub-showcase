@@ -556,6 +556,8 @@ Platform controls use a distinct focus ring and popover surface in Dark. Input b
 
 Use `gradient="platform"` on `Background` for the radial glow and add `effect="milky-way"` when a surface needs the static dot field and orbit artwork. See the [Background implementation](public-packages/ui/src/layout/background/Background.tsx).
 
+For page lights use `Background` with `surface="transparent"` and `radius="none"`. Use `effect="halo"` for a soft glow, `fold` for two angled planes, `orbit` for three stationary rings or `orbit-beam` for the end-aligned beam with an optional decorative `orbitIcon`. Size the layer in the host. The beam follows the reading direction and hides the icon below the medium breakpoint.
+
 ## Typography
 
 ### 04 Typography, spacing, shapes and elevation

@@ -75,7 +75,9 @@ describe("PageHeader", () => {
     );
     expect(screen.getByRole("link", { name: "Saat" }).hasAttribute("data-router")).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Menüyü aç" }));
-    const menu = within(screen.getByRole("dialog", { name: "Ana gezinme" }));
+    const panel = screen.getByRole("dialog", { name: "Ana gezinme" });
+    expect(panel.getAttribute("data-align")).toBe("start");
+    const menu = within(panel);
     expect(menu.getByRole("button", { name: "Menüyü kapat" })).toBeTruthy();
     expect(menu.getByText("Kategoriler")).toBeTruthy();
     const link = within(menu.getByRole("navigation", { name: "Kategoriler" })).getByRole("link");

@@ -42,6 +42,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const StartAligned: Story = {
+  args: { align: "start" },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button"));
+    await waitFor(async () =>
+      expect(screen.getByRole("dialog")).toHaveAttribute("data-align", "start"),
+    );
+    await userEvent.keyboard("{Escape}");
+  },
+};
+
 export const Closed: Story = {};
 
 export const Open: Story = { args: { open: true } };

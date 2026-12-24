@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import { Brand } from "../../navigation/brand";
 import { SkipLink } from "../../navigation/skip-link";
 import { ThemeToggle, type ThemeToggleOptions } from "../../navigation/theme-toggle";
+import { PageFooter, type PageFooterPlatformProps } from "../footer";
 import { PageHeader } from "../header/PageHeader";
 import type { PageHeaderProps } from "../header/types";
-import { MyStudioFooter, type MyStudioFooterProps } from "../platform/MyStudioFooter";
 
 const defaultLabels = {
   closeMenu: "Close menu",
@@ -16,7 +16,7 @@ const defaultLabels = {
 };
 
 export type StudioLayoutProps = Pick<PageHeaderProps, "links" | "search"> &
-  Pick<MyStudioFooterProps, "footerGroups" | "footerLabels" | "homeHref"> & {
+  Pick<PageFooterPlatformProps, "footerGroups" | "footerLabels" | "homeHref"> & {
     children: ReactNode;
     companionLabels?: ThemeToggleOptions["companionLabels"];
     /** Studio screens provide their own main landmark with this id. */
@@ -68,11 +68,12 @@ export function StudioLayout({
       />
       {children}
       {showFooter && (
-        <MyStudioFooter
+        <PageFooter
           footerGroups={footerGroups}
           footerLabels={footerLabels}
           homeHref={homeHref}
           language={footerLanguage}
+          variant="platform"
         />
       )}
     </div>

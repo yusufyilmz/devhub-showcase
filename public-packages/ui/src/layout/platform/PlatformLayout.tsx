@@ -8,10 +8,10 @@ import { SkipLink } from "../../navigation/skip-link";
 import { ThemeToggle, type ThemeToggleOptions } from "../../navigation/theme-toggle";
 import { cn } from "../../styles/cn";
 import type { BackgroundProps } from "../background/types";
+import { PageFooter, type PageFooterPlatformProps } from "../footer";
 import { PageHeader } from "../header/PageHeader";
 import type { PageHeaderProps } from "../header/types";
 import { PageMain } from "../page-shell/PageMain";
-import { MyStudioFooter, type MyStudioFooterProps } from "./MyStudioFooter";
 
 const defaultLabels = {
   closeMenu: "Close menu",
@@ -25,7 +25,7 @@ const defaultLabels = {
 };
 
 export type PlatformLayoutProps = Pick<PageHeaderProps, "links"> &
-  Pick<MyStudioFooterProps, "createHref" | "footerGroups" | "footerLabels" | "homeHref"> & {
+  Pick<PageFooterPlatformProps, "createHref" | "footerGroups" | "footerLabels" | "homeHref"> & {
     accountMenu?: ReactNode;
     action?: { href: string; signedIn: boolean };
     /** Any `Background` settings, drawn across the window behind this page. */
@@ -109,12 +109,13 @@ export function PlatformLayout({
         {children}
       </PageMain>
       {showFooter && (
-        <MyStudioFooter
+        <PageFooter
           createHref={createHref}
           footerGroups={footerGroups}
           footerLabels={footerLabels}
           homeHref={homeHref}
           language={footerLanguage}
+          variant="platform"
         />
       )}
     </div>

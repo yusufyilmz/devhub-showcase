@@ -393,9 +393,11 @@ export const ExpressiveButtonDefault: ExpressiveButtonStory = {
 
 export const ExpressiveLink: ButtonStory = {
   args: {
+    appearance: "aurora",
     children: "Open preview",
     href: "#preview",
-    variant: "outline",
+    motion: "sweep",
+    variant: "default",
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

@@ -33,6 +33,7 @@ export function StudioPage({
               {back.label}
             </Button>
           )}
+          so pa
           {title && (
             <div className="flex flex-wrap items-center justify-between gap-md">
               <div className="grid min-w-0 gap-xs">

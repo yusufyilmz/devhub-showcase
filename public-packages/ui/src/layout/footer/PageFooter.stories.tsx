@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { exampleFooter, turkishLayout } from "../../__mocks__/layout";
 import { StoryGallery } from "../../__mocks__/StoryGallery";
@@ -42,9 +43,33 @@ export const Turkish: Story = {
   },
 };
 
+export const Platform: Story = {
+  args: {
+    brand: null,
+    copyright: undefined,
+    createHref: "/studio/sites/new",
+    description: undefined,
+    footerGroups: exampleFooter("/login"),
+    groups: undefined,
+    homeHref: "/",
+    variant: "platform",
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "mystudio." })).toHaveAttribute("href", "/");
+    await expect(canvas.getByRole("link", { name: "Create your website" })).toHaveAttribute(
+      "href",
+      "/studio/sites/new",
+    );
+    await expect(canvas.getByRole("contentinfo")).toHaveClass("bg-card");
+  },
+};
+
 export const AllVariants: Story = {
   parameters: { layout: "padded" },
   render: () => (
-    <StoryGallery stories={{ CustomSettings, Default, default: meta, Turkish, WithAction }} wide />
+    <StoryGallery
+      stories={{ CustomSettings, Default, default: meta, Platform, Turkish, WithAction }}
+      wide
+    />
   ),
 };

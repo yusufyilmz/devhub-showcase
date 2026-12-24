@@ -32,7 +32,7 @@ const guideOrder = [
   "apps-mystudio-views-pageforge-site-builder--section-editor",
 ];
 
-function guideRank(id: string) {
+function _guideRank(id: string) {
   const index = guideOrder.indexOf(id);
   return index < 0 ? guideOrder.length : index;
 }
@@ -57,7 +57,9 @@ const config: StorybookConfig = {
     { from: artworkDir, to: "/artwork" },
   ],
   stories: storyGlobs(scope),
-  storySorts: [(a, b) => guideRank(a.id) - guideRank(b.id)],
+  storySorts: [
+    (a, b) => (a.id === b.id ? 0 : a.id.localeCompare(b.id, undefined, { numeric: true })),
+  ],
   async viteFinal(config) {
     config.cacheDir =
       scope === "combined"

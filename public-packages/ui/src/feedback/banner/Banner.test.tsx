@@ -7,6 +7,14 @@ import { Banner } from "./Banner";
 describe("Banner", () => {
   afterEach(cleanup);
 
+  it("shows a warning without announcing it automatically", () => {
+    const { container } = render(<Banner tone="warning">Save a copy first.</Banner>);
+    const banner = container.querySelector('[data-slot="banner"]');
+    expect(banner?.getAttribute("data-tone")).toBe("warning");
+    expect(banner?.hasAttribute("role")).toBe(false);
+    expect(banner?.querySelector(".lucide-triangle-alert")).toBeTruthy();
+  });
+
   it("renders its message", () => {
     render(<Banner>Your workspace is private until you publish.</Banner>);
     expect(screen.getByText("Your workspace is private until you publish.")).toBeTruthy();

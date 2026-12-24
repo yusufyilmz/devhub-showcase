@@ -4,7 +4,7 @@ import "../chat-motion.css";
 
 import { type ReactNode, type Ref, useId, useRef } from "react";
 
-import { EffectLayer } from "../../layout/background/EffectLayers";
+import { EffectLayer } from "../../effects/background/EffectLayers";
 import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { AssistantGlyph } from "../chat-assistant-glyph";

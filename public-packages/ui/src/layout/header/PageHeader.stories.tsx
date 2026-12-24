@@ -33,6 +33,20 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+/** At phone widths the navigation panel leaves room for the screen edge. */
+export const PhoneNavigation: Story = {
+  args: { search: <SearchBar aria-label="Search" placeholder="Search" /> },
+  globals: { viewport: { value: "mobile2" } },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Open navigation" }));
+    const panel = await within(canvasElement.ownerDocument.body).findByRole("dialog");
+    await waitFor(async () => {
+      await expect(panel).toHaveAttribute("data-align", "start");
+      await expect(panel.getBoundingClientRect().left).toBeGreaterThanOrEqual(16);
+    });
+  },
+};
+
 /** A search field replaces the links, which stay in the menu at every width. */
 export const WithSearch: Story = {
   args: {

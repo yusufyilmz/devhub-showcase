@@ -1,7 +1,10 @@
-import "./background.css";
+import "../../effects/background/background.css";
 
 import type { CSSProperties } from "react";
 
+import { CursorSpotlight } from "../../effects/background/CursorSpotlight";
+import { EffectLayer, ImageLayer } from "../../effects/background/EffectLayers";
+import { ScrollMotion } from "../../effects/background/ScrollMotion";
 import { ScrollButton } from "../../effects/scroll-button";
 import { ScrollProgress } from "../../effects/scroll-progress";
 import { ScrollToTop } from "../../effects/scroll-to-top";
@@ -9,9 +12,6 @@ import { LightingLayer } from "../../effects/surface/LightingLayer";
 import { resolveSurface, surfaceAttributes } from "../../effects/surface/surface";
 import type { SurfaceMaterial } from "../../effects/surface/types";
 import { cn } from "../../styles/cn";
-import { CursorSpotlight } from "./CursorSpotlight";
-import { EffectLayer, ImageLayer } from "./EffectLayers";
-import { ScrollMotion } from "./ScrollMotion";
 import {
   animationArtwork,
   animationClass,
@@ -116,7 +116,7 @@ function FillLayer({
 
 type DecorativeLayersProps = Pick<
   BackgroundProps,
-  "animation" | "customGradient" | "dots" | "grid" | "image" | "lines" | "pattern"
+  "animation" | "customGradient" | "dots" | "grid" | "image" | "lines" | "orbitIcon" | "pattern"
 > & {
   atmosphere: Exclude<BackgroundProps["effect"], "none">;
   lighting: ReturnType<typeof resolveSurface>["lighting"];
@@ -132,11 +132,12 @@ function DecorativeLayers({
   image,
   lighting,
   lines,
+  orbitIcon,
   pattern,
 }: DecorativeLayersProps) {
   return (
     <>
-      {atmosphere ? <EffectLayer effect={atmosphere} /> : null}
+      {atmosphere ? <EffectLayer effect={atmosphere} orbitIcon={orbitIcon} /> : null}
       <LightingLayer data-layer="lighting" lighting={lighting} />
       {image ? <ImageLayer image={image} /> : null}
       {pattern ? (
@@ -222,6 +223,7 @@ export function Background({
   dots,
   grid,
   lines,
+  orbitIcon,
   mask,
   animation,
   radius = radiusDefault,
@@ -252,6 +254,7 @@ export function Background({
       image={image}
       lighting={effects.lighting}
       lines={lines}
+      orbitIcon={orbitIcon}
       pattern={pattern}
     />
   );

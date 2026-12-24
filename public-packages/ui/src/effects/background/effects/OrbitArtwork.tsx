@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-/** Decorative orbit artwork shared with the chat backdrop. */
+/** Decorative orbit artwork for the milky-way background effect. */
 export function OrbitArtwork({ className }: { className?: string }) {
   const id = useId();
   const outline = `${id}-outline`;

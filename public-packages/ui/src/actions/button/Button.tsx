@@ -21,30 +21,54 @@ export function Button(props: ButtonProps) {
   if (isNativeButton(props)) return <NativeButton {...props} />;
 
   const {
-    className,
-    size = "md",
-    variant = "primary",
-    startIcon,
-    endIcon,
+    appearance,
     children,
+    className,
+    endIcon,
+    linkAs: Link = "a",
+    motion,
+    size = "md",
+    startIcon,
+    variant = "primary",
     ...linkProps
   } = props;
+  const styled = variant !== "unstyled";
+  const layer = styled && decoratedVariants.has(variant) ? (appearance ?? "classic") : "classic";
+  const animation = styled ? (motion ?? "none") : "none";
+  const content = (
+    <>
+      {startIcon}
+      {children}
+      {endIcon}
+    </>
+  );
+
   return (
-    <a
+    <Link
       className={
-        variant === "unstyled"
-          ? className
-          : cn(buttonVariants({ size, variant }), "motion-press", className)
+        styled
+          ? cn(
+              buttonVariants({ appearance: layer, size, variant }),
+              "motion-press",
+              buttonVariants.motionClass[animation],
+              className,
+            )
+          : className
       }
+      data-appearance={appearance == null ? undefined : layer}
+      data-motion={motion === undefined ? undefined : animation}
       data-size={size}
       data-slot="button"
       data-variant={variant}
       {...linkProps}
     >
-      {startIcon}
-      {children}
-      {endIcon}
-    </a>
+      <ButtonLayers appearance={layer} effect="none" />
+      {layer === "classic" ? (
+        content
+      ) : (
+        <span className="relative z-10 inline-flex items-center gap-[inherit]">{content}</span>
+      )}
+    </Link>
   );
 }
 

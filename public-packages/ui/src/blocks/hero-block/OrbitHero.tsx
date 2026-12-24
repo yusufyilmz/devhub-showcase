@@ -1,7 +1,7 @@
 import "./orbit-hero.css";
 
+import { Orbit } from "../../effects/background/effects/Orbit";
 import { Background } from "../../layout/background";
-import { OrbitRings } from "../../layout/background/OrbitRings";
 import { Section } from "../../section/section";
 import { landingEyebrowClass } from "../../section/section-heading/styles";
 import { cn } from "../../styles/cn";
@@ -72,7 +72,7 @@ export function OrbitHero({
           )}
         </div>
         {visual ?? (
-          <OrbitRings className="relative mx-auto w-[calc(100%-0.5rem)] max-w-[400px] @min-[67rem]:max-w-[510px]" />
+          <Orbit className="relative mx-auto w-[calc(100%-0.5rem)] max-w-[400px] @min-[67rem]:max-w-[510px]" />
         )}
         {children}
       </Section>

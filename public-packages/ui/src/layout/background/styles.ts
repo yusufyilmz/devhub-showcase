@@ -74,6 +74,10 @@ export const backgroundEffects = [
   "folded-light",
   "portfolio-halo",
   "home-orbit",
+  "orbit",
+  "orbit-beam",
+  "fold",
+  "halo",
 ] as const;
 
 export const backgroundImages = [

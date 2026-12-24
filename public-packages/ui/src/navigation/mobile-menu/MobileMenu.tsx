@@ -12,6 +12,8 @@ import { cn } from "../../styles/cn";
 import { navigationMenuShadow } from "../menu-styles";
 
 export type MobileMenuProps = {
+  /** Edge of the trigger used to position the panel. */
+  align?: "start" | "center" | "end";
   open: boolean;
   onOpenChange: (open: boolean) => void;
   /** Accessible name of the trigger, such as "Open menu". */
@@ -32,6 +34,7 @@ export type MobileMenuProps = {
  * and focus returns to the trigger.
  */
 export function MobileMenu({
+  align = "end",
   open,
   onOpenChange,
   label,
@@ -49,13 +52,14 @@ export function MobileMenu({
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        align="end"
+        align={align}
         className={cn(
           "mobile-menu-presence relative flex max-h-[var(--radix-popover-content-available-height)] w-76 max-w-[calc(100vw-2*var(--spacing-md))] flex-col gap-md overflow-y-auto rounded-2xl border-0 bg-card p-md inset-ring inset-ring-border",
           navigationMenuShadow,
           "[&>p:first-child]:flex [&>p:first-child]:min-h-10 [&>p:first-child]:items-center [&>p:first-child]:pe-12 [&>p:first-child]:text-lg [&>p:first-child]:font-semibold",
           className,
         )}
+        collisionPadding={16}
         title={title}
       >
         <PopoverClose asChild>

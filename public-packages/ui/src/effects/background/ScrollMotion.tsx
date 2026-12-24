@@ -2,7 +2,7 @@
 
 import { useCallback, useRef } from "react";
 
-import { useScrollWatch } from "../../effects/scroll/useScrollWatch";
+import { useScrollWatch } from "../scroll/useScrollWatch";
 
 /**
  * Drives the scroll recipes of the element it is a child of: `data-reveal` waits for the element

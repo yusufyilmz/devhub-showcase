@@ -1,4 +1,5 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { UrlObject } from "node:url";
+import type { ComponentProps, ElementType, ReactNode } from "react";
 
 import type { ButtonVariants, IconButtonVariants } from "./styles";
 
@@ -38,9 +39,11 @@ export type IconButtonProps = ButtonContentProps &
 
 export type NativeButtonProps = (StandardButtonProps | IconButtonProps) & { href?: never };
 
-type ButtonLinkProps = ComponentProps<"a"> &
-  Pick<StandardButtonProps, "variant" | "size" | "startIcon" | "endIcon"> & {
-    href: string;
-  };
+type ButtonLinkProps = Omit<ComponentProps<"a">, "href"> &
+  Pick<
+    StandardButtonProps,
+    "variant" | "size" | "startIcon" | "endIcon" | "appearance" | "motion"
+  > &
+  ({ href: string; linkAs?: never } | { href: string | UrlObject; linkAs: ElementType });
 
 export type ButtonProps = NativeButtonProps | ButtonLinkProps;

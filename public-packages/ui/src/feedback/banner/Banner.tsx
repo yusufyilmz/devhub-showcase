@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { CircleAlert, CircleCheck, Info } from "lucide-react";
+import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 
 import { cn } from "../../styles/cn";
 
@@ -18,6 +18,8 @@ export const bannerVariants = cva(
         info: "border-status-info [&_[data-slot=banner-icon]]:bg-status-info/14 [&_[data-slot=banner-icon]]:text-status-info-icon dark:[&_[data-slot=banner-icon]]:text-status-info",
         success:
           "border-status-success [&_[data-slot=banner-icon]]:bg-status-success/14 [&_[data-slot=banner-icon]]:text-status-success-icon dark:[&_[data-slot=banner-icon]]:text-status-success",
+        warning:
+          "border-[color:var(--callout-border)] bg-[var(--feedback-warning-surface)] text-foreground [&_[data-slot=banner-icon]]:text-warning-text",
       },
     },
   },
@@ -36,6 +38,7 @@ const icons = {
   error: CircleAlert,
   info: Info,
   success: CircleCheck,
+  warning: TriangleAlert,
 } as const;
 
 /** A persistent, page-level message. The tone icon is decorative; the message states the meaning. */

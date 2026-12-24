@@ -20,6 +20,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const PriorityCover: Story = {
+  args: { className: "aspect-video", presentation: "cover", priority: true },
+  play: async ({ canvas }) => {
+    const image = canvas.getByRole("img");
+    await expect(image).toHaveAttribute("loading", "eager");
+    await expect(image).toHaveAttribute("fetchpriority", "high");
+  },
+};
+
 export const Cover: Story = {
   play: async ({ canvas }) => {
     const image = canvas.getByRole("img");

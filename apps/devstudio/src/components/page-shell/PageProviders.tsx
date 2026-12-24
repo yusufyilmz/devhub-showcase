@@ -12,7 +12,7 @@ import { ToastProvider, ToastViewport, useNotification } from "@mystudio/ui/toas
 
 import { themeStore } from "@/features/account/theme-store";
 
-import { StudioRequestProvider } from "./StudioRequestProvider";
+import { RequestProvider } from "./RequestProvider";
 import type { PageShellOptions } from "./types";
 
 type PageProvidersOptions = Pick<
@@ -49,11 +49,11 @@ export function PageProviders({
         <CompanionLayoutContext.Provider value={layouts}>
           <AppearanceConfigProvider labels={getMessages(activeLocale).appearance}>
             <ToastProvider>
-              <StudioRequestProvider request={request}>
+              <RequestProvider request={request}>
                 {children}
                 {navigation}
                 <StudioNotifications />
-              </StudioRequestProvider>
+              </RequestProvider>
             </ToastProvider>
           </AppearanceConfigProvider>
         </CompanionLayoutContext.Provider>

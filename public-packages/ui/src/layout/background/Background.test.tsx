@@ -99,6 +99,27 @@ describe("Background", () => {
     expect(backgroundEffects).toContain("home-orbit");
   });
 
+  it.each(["aurora", "mesh", "orbs", "orbit", "orbit-beam", "fold", "halo"] as const)(
+    "keeps %s behind the content and out of the accessibility tree",
+    (effect) => {
+      const { container } = render(<Background effect={effect}>Page title</Background>);
+      const artwork = layer(container, "effect");
+      expect(backgroundEffects).toContain(effect);
+      expect(artwork?.getAttribute("data-background-effect")).toBe(effect);
+      expect(artwork?.getAttribute("aria-hidden")).toBe("true");
+      expect(artwork?.classList.contains("pointer-events-none")).toBe(true);
+      expect(screen.getByText("Page title").closest("[aria-hidden]")).toBeNull();
+    },
+  );
+
+  it("keeps the orbit icon decorative and only shows it with the beam", () => {
+    const icon = <span>Star</span>;
+    const { container, rerender } = render(<Background effect="orbit-beam" orbitIcon={icon} />);
+    expect(screen.getByText("Star").closest("[aria-hidden]")).toBe(layer(container, "effect"));
+    rerender(<Background effect="orbit" orbitIcon={icon} />);
+    expect(screen.queryByText("Star")).toBeNull();
+  });
+
   it("adds the animation class only to its own artwork layer", () => {
     const { container } = render(<Background animation="pulse">Content</Background>);
     expect(container.firstElementChild?.hasAttribute("data-animation")).toBe(false);

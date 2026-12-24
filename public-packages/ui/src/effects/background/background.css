@@ -1,5 +1,10 @@
-/* Background artwork classes for the Background component. The data-background-effect and
+/* Background effect layer classes for the Background component. The data-background-effect and
  * data-background-image recipes live in theme effects/backgrounds.css. */
+
+/* Fit the orbit to the smaller dimension without stretching its rings. */
+[data-background-effect="orbit"] {
+  container-type: size;
+}
 
 /* Match the half-pixel edges of the stroked vectors. Custom sizes keep hard edges. */
 .background-dots {

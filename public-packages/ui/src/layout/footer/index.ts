@@ -1,5 +1,9 @@
 export { Footer, FooterPlatform } from "./Footer";
-export { PageFooter, type PageFooterProps } from "./PageFooter";
+export {
+  PageFooter,
+  type PageFooterPlatformProps,
+  type PageFooterProps,
+} from "./PageFooter";
 export type {
   FooterLabels,
   FooterLink,

@@ -4,9 +4,9 @@ import "./background.css";
 
 import { type CSSProperties, useEffect, useRef } from "react";
 
+import { layerBase, maskGrid, maskWindow } from "../../layout/background/styles";
 import { useMotionPreference } from "../../motion/useMotionPreference";
 import { cn } from "../../styles/cn";
-import { layerBase, maskGrid, maskWindow } from "./styles";
 
 /**
  * Mask that follows the mouse across its Background. Touch, reduced motion and

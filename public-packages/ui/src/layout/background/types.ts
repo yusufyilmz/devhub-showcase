@@ -91,6 +91,8 @@ export type BackgroundProps = Omit<ComponentProps<"div">, "children"> &
   BackgroundGradientChoice &
   SurfaceEffectProps & {
     children?: ReactNode;
+    /** Decorative icon at the centre of orbit-beam. Hidden on narrow screens. */
+    orbitIcon?: ReactNode;
     /** Solid fill and matching text colour. Default: `default`. */
     surface?: BackgroundSurface;
     pattern?: BackgroundPattern;

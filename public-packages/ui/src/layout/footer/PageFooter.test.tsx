@@ -32,6 +32,30 @@ describe("PageFooter", () => {
     expect(screen.getByRole("contentinfo").textContent).not.toContain("©");
   });
 
+  it("provides MyStudio defaults for platform layouts", () => {
+    render(
+      <PageFooter
+        createHref="/studio/sites/new"
+        footerGroups={[{ links: [{ href: "/plans", label: "Plans" }], title: "Studio" }]}
+        homeHref="/tr"
+        variant="platform"
+      />,
+    );
+    const footer = screen.getByRole("contentinfo");
+
+    expect(footer.querySelector('[data-slot="brand"]')?.getAttribute("href")).toBe("/tr");
+    expect(screen.getByRole("link", { name: "Create your website" }).getAttribute("href")).toBe(
+      "/studio/sites/new",
+    );
+    expect(screen.getByRole("navigation", { name: "Footer navigation" })).toBeTruthy();
+    expect(within(footer).getByRole("link", { name: "Plans" })).toBeTruthy();
+    expect(footer.textContent).toContain(
+      "Build something that feels like you, and manage it all in one place.",
+    );
+    expect(footer.textContent).toContain(`© ${new Date().getFullYear()} MyStudio`);
+    expect(footer.className).toContain("bg-card");
+  });
+
   it("offers translated theme modes beside the language control", () => {
     render(
       <PageFooter

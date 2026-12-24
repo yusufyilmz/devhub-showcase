@@ -8,6 +8,15 @@ import { MobileMenu } from "./MobileMenu";
 describe("MobileMenu", () => {
   afterEach(cleanup);
 
+  it.each([undefined, "start", "center"] as const)("aligns the open panel with %s", (align) => {
+    render(
+      <MobileMenu align={align} label="Open" onOpenChange={vi.fn()} open>
+        Browse
+      </MobileMenu>,
+    );
+    expect(screen.getByRole("dialog").getAttribute("data-align")).toBe(align ?? "end");
+  });
+
   it("asks to open from its trigger and shows the menu when open", () => {
     const onOpenChange = vi.fn();
     const { rerender } = render(

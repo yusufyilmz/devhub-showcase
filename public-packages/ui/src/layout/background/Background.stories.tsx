@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Sparkles } from "lucide-react";
 import { expect, waitFor } from "storybook/test";
 
 import { figmaDesign } from "../../__mocks__/figma-design";
@@ -338,6 +339,31 @@ export const HomeOrbit: Story = {
 };
 
 export const HomeOrbitLight: Story = { ...HomeOrbit, globals: light };
+
+export const Orbit: Story = {
+  args: { className: "aspect-square w-full max-w-[31.25rem]", effect: "orbit" },
+  play: async ({ canvasElement }) => {
+    const orbit = canvasElement.querySelector('[data-background-effect="orbit"]');
+    if (!orbit) throw new Error("Missing orbit");
+    await expect(orbit.querySelectorAll(".border")).toHaveLength(3);
+    await expect(orbit.querySelectorAll(".size-3")).toHaveLength(3);
+    const rings = orbit.firstElementChild?.getBoundingClientRect();
+    await expect(rings?.width).toBeGreaterThan(0);
+    await expect(rings?.width).toEqual(rings?.height);
+  },
+};
+
+export const OrbitBeam: Story = {
+  args: { className: "relative min-h-[32rem] w-full max-w-5xl", effect: "orbit-beam" },
+};
+
+export const OrbitBeamWithIcon: Story = {
+  ...OrbitBeam,
+  args: { ...OrbitBeam.args, orbitIcon: <Sparkles /> },
+};
+
+export const Fold: Story = { args: { effect: "fold" } };
+export const Halo: Story = { args: { ...Orbit.args, effect: "halo" } };
 
 export const Gradients: Story = { render: () => galleries.gradients };
 

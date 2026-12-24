@@ -8,6 +8,28 @@ import { Media } from "./Media";
 describe("Media", () => {
   afterEach(cleanup);
 
+  it("fills a frameless cover and preserves the unavailable message", () => {
+    const { container } = render(
+      <Media imageUrl="/photo.jpg" presentation="cover" priority title="Clock" />,
+    );
+    expect(container.firstElementChild?.className).toBe("relative overflow-hidden");
+    const image = screen.getByRole("img");
+    expect(image.getAttribute("loading")).toBe("eager");
+    expect(image.getAttribute("fetchpriority")).toBe("high");
+    expect(image.className).toContain("max-w-none");
+    expect(image.parentElement?.className).not.toMatch(/rounded|ring|aspect-/);
+    fireEvent.error(image);
+    expect(screen.getByRole("status").textContent).toContain("Clock");
+  });
+
+  it("keeps non-priority cards lazy", () => {
+    render(<Media imageUrl="/photo.jpg" title="Clock" />);
+    const image = screen.getByRole("img");
+    expect(image.getAttribute("loading")).toBe("lazy");
+    expect(image.hasAttribute("fetchpriority")).toBe(false);
+    expect(image.className).toContain("max-w-[36.25rem]");
+  });
+
   it("uses the elevated preview surface without repeating image alt text", () => {
     const { container } = render(
       <Media imageUrl="/examples/orbit-brand.svg" title="Orbit artwork" />,

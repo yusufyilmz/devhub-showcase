@@ -5,6 +5,7 @@ import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { BellOff } from "lucide-react";
 
 import { Button } from "../../actions/button";
+import { EffectLayer } from "../../effects/background/EffectLayers";
 import { LightingLayer } from "../../effects/surface/LightingLayer";
 import {
   effectCompositionNames,
@@ -14,7 +15,6 @@ import {
 import type { EffectComposition } from "../../effects/surface/types";
 import { Badge } from "../../feedback/badge";
 import { Toast } from "../../feedback/toast";
-import { EffectLayer } from "../../layout/background/EffectLayers";
 import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { AgentAvatar, type AgentAvatarAgent } from "../agent-avatar";

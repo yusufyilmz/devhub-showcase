@@ -7,7 +7,7 @@ import { Banner } from "./Banner";
 const meta = {
   args: { children: "Your workspace is private until you publish.", tone: "default" },
   argTypes: {
-    tone: { control: "select", options: ["default", "info", "success", "error"] },
+    tone: { control: "select", options: ["default", "info", "success", "warning", "error"] },
   },
   component: Banner,
   parameters: { layout: "padded" },
@@ -19,6 +19,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const Warning: Story = {
+  args: { children: "Your preview expires in five minutes.", tone: "warning" },
+  play: async ({ canvasElement }) => {
+    const warning = canvasElement.querySelector('[data-tone="warning"]');
+    await expect(warning).toBeVisible();
+    await expect(warning).not.toHaveAttribute("role");
+  },
+};
 
 export const Tones: Story = {
   play: async ({ canvas }) => {
@@ -72,6 +81,9 @@ export const AllVariants: Story = {
         ],
         [
           "Error",
+          <Banner key="Warning" tone="warning">
+            Your preview expires in five minutes.
+          </Banner>,
           <Banner key="Error" tone="error">
             Publishing failed. Try again.
           </Banner>,

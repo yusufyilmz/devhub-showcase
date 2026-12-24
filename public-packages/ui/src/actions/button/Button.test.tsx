@@ -3,9 +3,35 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Button } from "./Button";
+import { buttonVariants } from "./styles";
 
 describe("Button", () => {
   afterEach(cleanup);
+
+  it("keeps a plain anchor free of layers and motion attributes", () => {
+    render(<Button href="/home">Home</Button>);
+    const link = screen.getByRole("link");
+    expect(link.innerHTML).toBe("Home");
+    expect(link.hasAttribute("data-motion")).toBe(false);
+    expect(link.hasAttribute("data-appearance")).toBe(false);
+  });
+
+  it("gives a decorated router link its original destination and button layers", () => {
+    const href = { pathname: "/home", query: { page: 2 } };
+    const RouterLink = vi.fn(({ href: destination, ...props }: { href: typeof href }) => (
+      <a href={destination.pathname} {...props} />
+    ));
+    render(
+      <Button appearance="aurora" href={href} linkAs={RouterLink} motion="sweep" variant="default">
+        Home
+      </Button>,
+    );
+    expect(RouterLink.mock.calls[0]?.[0].href).toBe(href);
+    const link = screen.getByRole("link");
+    expect(link.querySelector('span[aria-hidden="true"]')).toBeTruthy();
+    expect(link.className).toContain(buttonVariants.motionClass.sweep);
+    expect(link.textContent).toBe("Home");
+  });
 
   it("renders a native button with type=button by default", () => {
     render(<Button>Save</Button>);
