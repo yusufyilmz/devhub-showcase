@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
   readBuilderRecord: vi.fn(),
   saveBuilderRecord: vi.fn(),
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => mocks,
 }));
 vi.mock("@internal/lib/services/pageforge-releases", () => ({

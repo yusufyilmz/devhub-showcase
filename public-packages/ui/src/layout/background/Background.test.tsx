@@ -89,13 +89,13 @@ describe("Background", () => {
     }
   });
 
-  it("draws the orbit rings and their four dots inside the home-orbit effect", () => {
+  it("draws the home-orbit light without orbit rings", () => {
     const { container } = render(<Background effect="home-orbit">Content</Background>);
-    const orbit = layer(container, "effect")?.querySelector(".hero-orbit");
+    const artwork = layer(container, "effect");
 
-    expect(orbit?.querySelectorAll(".hero-orbit-ring")).toHaveLength(3);
-    expect(orbit?.querySelectorAll(".hero-orbit-ring-outer > span")).toHaveLength(4);
-    expect(orbit?.getAttribute("aria-hidden")).toBe("true");
+    expect(artwork?.getAttribute("data-background-effect")).toBe("home-orbit");
+    expect(artwork?.getAttribute("aria-hidden")).toBe("true");
+    expect(artwork?.querySelector(".hero-orbit")).toBeNull();
     expect(backgroundEffects).toContain("home-orbit");
   });
 

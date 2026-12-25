@@ -9,10 +9,10 @@ import {
   customPageForgeResource,
   isHostedPageForgeHost,
   readPageForgeCustomHost,
-} from "@/features/pageforge/publishing/domain-routing";
+} from "@/lib/pageforge/publishing/domain-routing";
 
 import { env } from "./env";
-import { publicSitePath } from "./features/pageforge/routes";
+import { publicSitePath } from "./lib/pageforge/routes";
 
 async function customHost(request: NextRequest, hostname: string) {
   const domain = await readPageForgeCustomHost(hostname);

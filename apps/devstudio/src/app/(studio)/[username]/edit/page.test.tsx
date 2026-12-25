@@ -5,12 +5,12 @@ const mocks = vi.hoisted(() => ({
   snapshot: vi.fn(),
   workspace: vi.fn(),
 }));
-vi.mock("@/features/auth/services/get-auth", () => ({
+vi.mock("@/lib/auth/get-auth", () => ({
   readWorkspaceSnapshot: mocks.snapshot,
   requireWorkspace: mocks.workspace,
 }));
 
-vi.mock("@/features/reviews/services/get-service", () => ({
+vi.mock("@/lib/reviews/get-service", () => ({
   loadPendingPortfolioReviews: mocks.loadPending,
 }));
 

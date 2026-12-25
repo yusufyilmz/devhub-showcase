@@ -7,21 +7,32 @@ const mock = vi.hoisted(() => ({
   layout: vi.fn(),
   provision: vi.fn(),
 }));
-vi.mock("next/headers", () => ({
-  cookies: async () => ({ delete: vi.fn(), get: mock.layout }),
-}));
-vi.mock("@supabase/ssr", () => ({ createServerClient: () => ({ auth: mock.auth }) }));
-vi.mock("@internal/lib/services/profile", () => ({
+vi.mock(
+  import("next/headers"),
+  () =>
+    ({
+      cookies: async () => ({ delete: vi.fn(), get: mock.layout }),
+    }) as any,
+);
+vi.mock(
+  import("@supabase/ssr"),
+  () => ({ createServerClient: () => ({ auth: mock.auth }) }) as any,
+);
+vi.mock(import("@internal/lib/services/profile"), () => ({
   ProfileAccessError: class extends Error {},
   requireUserProfileWorkspace: mock.provision,
 }));
-vi.mock("../../../env", () => ({
-  env: {
-    MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
-    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
-    NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
-  },
-}));
+vi.mock(
+  import("@/env"),
+  () =>
+    ({
+      env: {
+        MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
+        NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
+      },
+    }) as any,
+);
 
 const callback = "https://author.example.test/auth/callback";
 

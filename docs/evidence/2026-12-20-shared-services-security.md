@@ -8,7 +8,7 @@ The scan ran on `main` at `560d29026f928fe85e31479db2b660af6c89ee5c` with uncomm
 
 | ID | Severity | Change | Key files |
 | --- | --- | --- | --- |
-| F1 | Medium | Interview prep reserves the owner's Pro allowance before using the shared budget. A rejected attempt releases the reservation. | [Interview prep](../../apps/devstudio/src/features/assistant/services/interview-prep.ts), [Studio operation](../../apps/devstudio/src/features/assistant/services/studio-operation.ts) |
+| F1 | Medium | Interview prep reserves the owner's Pro allowance before using the shared budget. A rejected attempt releases the reservation. | [Interview prep](../../apps/devstudio/src/lib/assistant/interview-prep.ts), [Studio operation](../../apps/devstudio/src/lib/assistant/studio-operation.ts) |
 | F2 | Medium | Visitor chat applies client limits across conversations before charging shared quotas. | [Visitor limits](../../packages/lib/src/services/rate-limiter/portfolio-chat-limit.ts), [client address](../../apps/devstudio/src/lib/client-address.ts) |
 | F3 | Medium | Password sign-in checks client and account limits before contacting the provider. | [Auth handler](../../public-packages/services/src/auth/create-auth-handler.ts), [request limits](../../packages/lib/src/services/rate-limiter/request-limits.ts) |
 | F4 | Medium | The default Studio development server listens only on loopback to restrict access to local test login. | [Studio scripts](../../apps/devstudio/package.json) |
@@ -19,7 +19,7 @@ The scan ran on `main` at `560d29026f928fe85e31479db2b660af6c89ee5c` with uncomm
 | F9 | Low | Sign-in enforces the request size limit while reading the body. | [Auth handler](../../public-packages/services/src/auth/create-auth-handler.ts), [body reader](../../public-packages/services/src/http/read-body.ts) |
 | F10 | Low | Web Push validates the endpoint path for each supported provider before delivery. | [Notification server](../../public-packages/services/src/notifications/server.ts) |
 | F11 | Low | The Stripe webhook enforces the size limit while reading the raw body for signature verification. | [Webhook route](../../apps/devstudio/src/app/api/billing/webhook/route.ts), [body reader](../../public-packages/services/src/http/read-body.ts) |
-| F12 | Low | Checkout and portal requests have client and account limits. Portal creation also uses the account lock. | [Billing adapter](../../apps/devstudio/src/features/billing/services/get-billing.ts), [gateway](../../public-packages/services/src/billing/gateway.ts) |
+| F12 | Low | Checkout and portal requests have client and account limits. Portal creation also uses the account lock. | [Billing adapter](../../apps/devstudio/src/lib/billing/get-billing.ts), [gateway](../../public-packages/services/src/billing/gateway.ts) |
 | F13 | Low | Studio assistant requests have a daily account cap. Job assistant requests use a separate budget. | [Assistant limits](../../packages/lib/src/services/rate-limiter/studio-assistant-limit.ts) |
 | F14 | Low | CV imports have a daily account cap tied to the configured total budget. | [CV import limits](../../packages/lib/src/services/rate-limiter/cv-import-limit.ts) |
 

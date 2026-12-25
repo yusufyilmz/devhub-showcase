@@ -11,13 +11,13 @@ State lives with the feature that owns it. Trace the consuming screen to that ow
 | Hero upload and section library contexts | `@internal/pageforge/portfolio/host` |
 | Notifications | `@mystudio/ui/toast` |
 | Safe browser storage and versioned persistence | `@mystudio/services/storage` |
-| Signed-in user display cache | `apps/devstudio/src/features/account/user-store.ts`, built by `@mystudio/services/user` |
+| Signed-in user display cache | `apps/devstudio/src/stores/user-store.ts`, built by `@mystudio/services/user` |
 | Applying a theme to the page and the bootstrap script | `@mystudio/ui/theme/document` |
 | Mobile breakpoint (`useIsMobile`) | `@mystudio/ui/is-mobile` |
 | Theme provider, theme store and account sync | `@mystudio/ui/theme/provider` |
-| Theme storage key | Each app: Studio `src/features/account`, MyDevPortfolio `src/features/theme` |
+| Theme storage key | Each app: Studio `src/stores`, MyDevPortfolio `src/stores/theme` |
 | Panel text and hidden settings | `AppearanceConfigProvider` from `@mystudio/ui/appearance` |
-| Studio publication actions | `apps/devstudio/src/features/pageforge/portfolios/portfolio-actions-context.ts` |
+| Studio publication actions | `apps/devstudio/src/providers/portfolios/portfolio-actions-context.ts` |
 | Studio request details | `apps/devstudio/src/components/page-shell/studio-request-context.ts` |
 
 Put generic state that other projects need in a public package. Keep app-only state in the app. The `isMobile` helper in `@internal/utils` checks the browser user agent and cannot track resizing. For chat, distinguish message state from [Assistant](assistant.md) model replies.

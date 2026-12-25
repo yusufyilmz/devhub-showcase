@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
 
-import { getHomeAction } from "@/features/platform/home/get-home-links";
+import { getHomeAction } from "@/lib/platform/home/get-home-links";
 
+import { StudioHome } from "../../components/studio/StudioHome";
+import { getInterfaceLocale } from "../../lib/i18n/get-interface-locale";
 import {
   isPageForgeEnabled,
   requirePageForgeBuilder,
-} from "../../features/pageforge/access/builder-access";
-import { StudioHome } from "../../features/studio/components/StudioHome";
-import { getInterfaceLocale } from "../../i18n/get-interface-locale";
+} from "../../lib/pageforge/access/builder-access";
 
 export default async function AdminPage() {
   const action = await getHomeAction();

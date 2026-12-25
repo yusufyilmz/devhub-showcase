@@ -1,9 +1,9 @@
 import { CreatePageForm } from "@internal/pageforge/site-builder";
 import { CreateSiteScreen } from "@internal/pageforge/templates/ui";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import { newSitePath, sitesPath } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
+import { newSitePath, sitesPath } from "@/lib/pageforge/routes";
 
 import { createPageFromTitle } from "../actions";
 

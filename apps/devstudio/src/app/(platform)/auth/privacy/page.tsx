@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 import { getMessages } from "@internal/config/i18n";
 
-import { LegalPage } from "@/features/platform/legal/LegalPage";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { LegalPage } from "@/components/platform/legal/LegalPage";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { privacy } = getMessages(await getInterfaceLocale("/auth/privacy")).legal;

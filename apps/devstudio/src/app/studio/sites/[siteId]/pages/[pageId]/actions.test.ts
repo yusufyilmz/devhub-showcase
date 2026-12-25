@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   save: vi.fn(),
 }));
 
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   isPageForgeEnabled: mocks.enabled,
 }));
 

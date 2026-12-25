@@ -4,9 +4,9 @@ import { pageForgeAssistantTarget } from "@internal/pageforge/pages/assistant";
 import { pageForgeIdSchema } from "@internal/types";
 import { sameOrigin } from "@mystudio/services/auth";
 
-import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
-import { generatePageForgeProposal } from "@/features/pageforge/assistant/assistant";
-import { pageForgeAssistantFailure } from "@/features/pageforge/assistant/assistant-error";
+import { isPageForgeEnabled } from "@/lib/pageforge/access/builder-access";
+import { generatePageForgeProposal } from "@/lib/pageforge/assistant/assistant";
+import { pageForgeAssistantFailure } from "@/lib/pageforge/assistant/assistant-error";
 
 export const maxDuration = 60;
 const headers = { "Cache-Control": "private, no-store" };

@@ -11,11 +11,11 @@ const mocks = vi.hoisted(() => ({
   readPreview: vi.fn(),
   readSite: vi.fn(),
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => mocks,
 }));
-vi.mock("@/features/billing/services/server", () => ({ premiumAiConfigured: mocks.enabled }));
-vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
+vi.mock("@/lib/billing/server", () => ({ premiumAiConfigured: mocks.enabled }));
+vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 const siteId = "10000000-0000-4000-8000-000000000001";
 const pageId = "10000000-0000-4000-8000-000000000002";
 const placementId = "10000000-0000-4000-8000-000000000003";

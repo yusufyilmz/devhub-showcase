@@ -2,8 +2,8 @@ import { urls } from "@internal/config";
 import { getNameInitials } from "@internal/types/portfolio";
 import { createShareImage } from "@mystudio/ui/seo";
 
-import { getUsernameProfile } from "@/features/pageforge/portfolios/public/get-profile";
-import { brandColor } from "@/features/pageforge/portfolios/public/portfolio-branding";
+import { getUsernameProfile } from "@/lib/pageforge/portfolios/public/get-profile";
+import { brandColor } from "@/lib/pageforge/portfolios/public/portfolio-branding";
 
 export const dynamic = "force-dynamic";
 

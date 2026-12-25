@@ -1,15 +1,15 @@
 import { PageFooter } from "@mystudio/ui/footer";
 
-import { studioFieldClass } from "@/components/studio-shell";
-import { saveAccountLocaleAction } from "@/features/account/services/save-account-locale";
-import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
-import { newSitePath } from "@/features/pageforge/routes";
-import { getHomeAction } from "@/features/platform/home/get-home-links";
-import { localizeAction } from "@/features/platform/home/localize-action";
-import type { PageChrome } from "@/features/site/utils/page-chrome";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
-import { platformLayoutLabels, studioLayoutLabels } from "@/i18n/layout-labels";
-import { PageLanguage } from "@/i18n/PageLanguage";
+import { saveAccountLocaleAction } from "@/actions/account/save-account-locale";
+import { localizeAction } from "@/actions/home/localize-action";
+import { PageLanguage } from "@/components/page-language/PageLanguage";
+import { studioFieldClass } from "@/components/studio";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { platformLayoutLabels, studioLayoutLabels } from "@/lib/i18n/labels";
+import { isPageForgeEnabled } from "@/lib/pageforge/access/builder-access";
+import { newSitePath } from "@/lib/pageforge/routes";
+import { getHomeAction } from "@/lib/platform/home/get-home-links";
+import type { PageChrome } from "@/lib/site/page-chrome";
 
 /** Loads what the footer of this URL needs. Editors have none. */
 export async function SiteFooter({ chrome }: { chrome: PageChrome }) {

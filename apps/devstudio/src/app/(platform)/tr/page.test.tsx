@@ -4,14 +4,14 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ action: vi.fn(), example: vi.fn(), session: vi.fn() }));
-vi.mock("@/features/platform/home/get-home-links", () => ({
+vi.mock("@/lib/platform/home/get-home-links", () => ({
   getHomeAction: mocks.action,
   getHomeExample: mocks.example,
   getHomeSession: mocks.session,
 }));
 
-vi.mock("@/features/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
-vi.mock("@/features/jobs/services/get-config", () => ({ jobAlertConfig: () => null }));
+vi.mock("@/lib/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
+vi.mock("@/lib/jobs/get-config", () => ({ jobAlertConfig: () => null }));
 
 import Page from "./page";
 
@@ -35,7 +35,7 @@ describe("Turkish HomePage", () => {
 
   it("renders the homepage copy in Turkish", async () => {
     render(await Page());
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Kendine");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Tek stüdyo.");
     for (const link of screen.getAllByRole("link", { name: /^(Sayfa oluştur|Web siteni oluştur)/ }))
       expect(link.getAttribute("href")).toBe("/studio/sites/new");
     expect(screen.getByRole("heading", { name: /Farklı fikirler/ })).toBeTruthy();

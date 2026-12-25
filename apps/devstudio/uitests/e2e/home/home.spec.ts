@@ -57,7 +57,7 @@ test("the homepage shows six studio feature cards with expandable details", asyn
 test("homepage introduces PageForge and starts page creation", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("MyDevStudio | A home for your work");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Make a space");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("One studio.");
   await expect(page.getByRole("link", { name: "Explore examples" })).toHaveAttribute(
     "href",
     "#examples",

@@ -1,12 +1,12 @@
 import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 
-import { premiumAiConfigured } from "@/features/billing/services/server";
-import { DesignBuilder } from "@/features/pageforge/page-builder/DesignBuilder";
-import { DraftUnavailable } from "@/features/pageforge/page-builder/DraftUnavailable";
-import { PageBuilder } from "@/features/pageforge/page-builder/PageBuilder";
-import { readPageForgeBuilderPage } from "@/features/pageforge/page-builder/read-builder-page";
-import { pagePath } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { DesignBuilder } from "@/components/pageforge/page-builder/DesignBuilder";
+import { DraftUnavailable } from "@/components/pageforge/page-builder/DraftUnavailable";
+import { PageBuilder } from "@/components/pageforge/page-builder/PageBuilder";
+import { premiumAiConfigured } from "@/lib/billing/server";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { readPageForgeBuilderPage } from "@/lib/pageforge/page-builder/read-builder-page";
+import { pagePath } from "@/lib/pageforge/routes";
 
 import { setEditorImageApproval } from "../../../actions";
 import { loadPageDraftAction, saveDesignAction, savePageDraftAction } from "./actions";

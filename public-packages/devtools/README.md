@@ -355,7 +355,7 @@ These commands run through Turbo. Hosts with matching tasks can use `pnpm exec d
 | --- | --- | --- |
 | `pnpm check` | `//#check:tasks` | Run the pre-commit checks plus Biome and Markdownlint on the staged snapshot without writing fixes. |
 | `pnpm check:precommit` | `//#check:precommit:tasks` | Check affected skills, catalogs, agent instructions and staged secrets in parallel. The commit hook runs this group after `pnpm lint:staged` applies fixes. |
-| `pnpm verify` | `//#verify:tasks` | Run static checks, the vulnerability audit and the staged secret scan, then `typecheck:affected` and `test:affected`. |
+| `pnpm verify` | `//#verify:tasks` | Run static checks, the vulnerability audit, the staged secret scan, `typecheck:affected` and `verify:tests` together. `verify:tests` runs every unit test except the devtools suite; run that with `pnpm test:cli`. |
 | `pnpm exec devtools check verify --full` | `//#verify:full:tasks` then `//#check:quality:tasks` | For hosts that define both groups. This repository does not; CI runs the full typechecks, tests and builds. |
 | `pnpm check:health` | `//#health:tasks` | Run maintenance checks and write `reports/health/latest.md` and `latest.json`. Findings are advisory. Incomplete results fail the command. |
 | `pnpm exec devtools check health --audit` | `//#check:quality:tasks` | Run the full audit including package lint. |
@@ -427,6 +427,17 @@ Both commands report a missing results file so CI can still produce a summary af
 Run `pnpm storybook:tools rewrite-titles --dry-run` to preview changes. The command derives titles from file paths and updates only the top-level story title or MDX metadata. It skips generated output and leaves nested props alone.
 
 Storybook supports `workspaceDirs`, path `prefixes` (longest match first), exact `titles` and filenames to `exclude`.
+
+## Mock paths
+
+Vitest ignores `vi.mock("path")` when nothing lives at that path, so a moved module leaves its test running against the real code. `devtools testing transform-mocks` rewrites such calls to `vi.mock(import("path"))`, which the typecheck rejects once the path is gone.
+
+```bash
+pnpm exec devtools testing transform-mocks            # preview
+pnpm exec devtools testing transform-mocks --write    # apply
+```
+
+It scans `packages/` and `apps/` at the repository root, or the folder you run it from. Pass paths to narrow it and `--skip <text>` to leave some specifiers as they are. Run the typecheck after writing: TypeScript then also checks each mock factory against the real module.
 
 ## Markdown links
 

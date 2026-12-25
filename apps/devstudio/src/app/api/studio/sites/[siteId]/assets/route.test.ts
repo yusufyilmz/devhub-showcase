@@ -10,7 +10,7 @@ vi.mock("@mystudio/services/auth", () => ({
   AuthAccessError: class extends Error {},
   sameOrigin: (request: Request) => request.headers.get("origin") === "https://studio.test",
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
+vi.mock("@/lib/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
 vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => ({
     review: mocks.review,
@@ -18,18 +18,18 @@ vi.mock("@internal/lib/services/pageforge-releases", () => ({
     uploadMotion: mocks.motion,
   }),
 }));
-vi.mock("@/features/pageforge/media/motion-rendition", () => ({
+vi.mock("@/lib/pageforge/media/motion-rendition", () => ({
   MotionUnavailableError: class extends Error {},
   makePageForgeMotion: mocks.prepare,
 }));
-vi.mock("@/features/pageforge/media/image-rendition", () => ({
+vi.mock("@/lib/pageforge/media/image-rendition", () => ({
   makePageForgeRendition: async () => "encoded",
   pageForgeImageLimit: 2_000_000,
 }));
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
-import { MotionUnavailableError } from "@/features/pageforge/media/motion-rendition";
+import { MotionUnavailableError } from "@/lib/pageforge/media/motion-rendition";
 
 import { POST } from "./route";
 

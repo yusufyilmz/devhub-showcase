@@ -4,9 +4,9 @@ import { z } from "zod";
 
 import { pageForgeHandleSchema } from "@internal/types";
 
-import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
-import { applyPageForgeProposal } from "@/features/pageforge/assistant/assistant";
-import { pageForgeAssistantFailure } from "@/features/pageforge/assistant/assistant-error";
+import { isPageForgeEnabled } from "@/lib/pageforge/access/builder-access";
+import { applyPageForgeProposal } from "@/lib/pageforge/assistant/assistant";
+import { pageForgeAssistantFailure } from "@/lib/pageforge/assistant/assistant-error";
 
 const proposalInput = z.strictObject({
   handle: pageForgeHandleSchema.optional(),

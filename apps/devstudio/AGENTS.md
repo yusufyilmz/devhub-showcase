@@ -69,9 +69,9 @@ Use the repository [skill map](../../AGENTS.md#skill-map) to choose a skill for 
 
 ### Placement
 
-- Keep Next.js entry points and route-bound Server Actions in `apps/devstudio/src/app`. Pass fetched data, navigation and actions into screens. Group screens, server bindings and tests by domain under `src/features/<domain>`. Use `src/components` for page shells and menus, `src/i18n` for locale helpers, `src/styles` for global CSS and fonts, and `src/lib` across app features. Cache server-confirmed display fields with `useUserStorageSync` from Studio’s `src/features/account/user-store.ts`.
-- Keep app-specific plans, storage and actions in Studio’s `src/features/billing`. `@internal/lib` owns Studio quota policies. Use `@internal/lib/services/calendar` with Studio calendar service bindings.
-- Keep homepage sections, preview data and styles in `apps/devstudio/src/features/platform/home`.
+- Keep Next.js entry points and route-bound Server Actions in `apps/devstudio/src/app`. Pass fetched data, navigation and actions into screens. Group screens by domain under `src/components`, server bindings under `src/lib`, shared server actions under `src/actions`, and colocate tests. Use `src/components` for page shells and menus, `src/i18n` for locale helpers, `src/styles` for global CSS and fonts, and `src/lib` across app features. Cache server-confirmed display fields with `useUserStorageSync` from Studio’s `src/stores/account/user-store.ts`.
+- Keep app-specific plans, storage and actions in Studio’s `src/lib/billing`. `@internal/lib` owns Studio quota policies. Use `@internal/lib/services/calendar` with Studio calendar service bindings.
+- Keep homepage sections, preview data and styles in `apps/devstudio/src/components/platform/home`.
 - Check `isPlaceholderUsername()` before linking public profiles with a default `cv-<uuid>` username. Match homepage and README claims to the [feature inventory](../../docs/features.md), including setup requirements. Keep both `packages/config/src/i18n/messages/{en,tr}/home.ts` FAQs aligned with visible feature cards.
 - Compare light, dark and one alternate theme with the [live site](https://mydevstudio.vercel.app/) when changing Studio visuals.
 

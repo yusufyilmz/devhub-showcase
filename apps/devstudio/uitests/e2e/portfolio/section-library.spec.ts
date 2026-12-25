@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { authorableSectionTypes } from "@internal/types";
 
-import { themeStorage } from "../../../src/features/account/theme-storage";
+import { themeStorage } from "../../../src/lib/account/theme-storage";
 
 test("homepage replaces the example without mounting the previous section", async ({
   page,

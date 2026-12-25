@@ -4,14 +4,14 @@ import { getPageForgeCollections } from "@internal/lib/services/pageforge-collec
 import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 import { pageForgeIdSchema } from "@internal/types";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
+import { CollectionsView } from "@/components/pageforge/site-builder/CollectionsView";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
 import {
   getPageForgeCustomOrigin,
   pageForgePublicUrl,
-} from "@/features/pageforge/publishing/domain-routing";
-import { collectionsPath } from "@/features/pageforge/routes";
-import { CollectionsView } from "@/features/pageforge/site-builder/CollectionsView";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+} from "@/lib/pageforge/publishing/domain-routing";
+import { collectionsPath } from "@/lib/pageforge/routes";
 
 import { saveCollection, saveCollectionEntry } from "./actions";
 

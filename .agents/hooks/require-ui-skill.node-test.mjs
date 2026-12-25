@@ -116,6 +116,10 @@ describe("require-ui-skill", () => {
       "a base folder in python",
       `python3 - <<'EOF'\nD='public-packages/ui/src/'\np=D+'button/Button.tsx'\ns=open(p).read()\nopen(p,'w').write(s)\nEOF`,
     ],
+    [
+      "a component and a doc in python",
+      `python3 - <<'EOF'\np='${button}'\nd='docs/a.md'\nfor f in (p, d):\n    s=open(f).read()\n    open(f,'w').write(s)\nEOF`,
+    ],
   ]) {
     test(`blocks a shell edit with ${name}`, () => {
       const call = session();
@@ -156,6 +160,20 @@ describe("require-ui-skill", () => {
     ]) {
       assert.equal(call(...args), "", JSON.stringify(args));
     }
+  });
+
+  test("leaves a script that rewrites links in docs alone", () => {
+    const script = [
+      'A = "apps/devstudio/src/"',
+      'pairs = [(A + "components/layout/Old.tsx", A + "providers/page/New.tsx")]',
+      'doc = "docs/a.md"',
+      "text = open(doc).read()",
+      "for old, new in pairs:",
+      "    text = text.replace(old, new)",
+      'open(doc, "w").write(text)',
+    ].join("\n");
+    const command = `python3 - <<'EOF'\n${script}\nEOF`;
+    assert.equal(session()(...bash(command)), "");
   });
 
   test("a subagent opens the skill for itself", () => {

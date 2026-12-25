@@ -1,7 +1,7 @@
 import { editCvPath, isPlaceholderUsername, portfolioTypes, usernameSchema } from "@internal/types";
 
-import { appConfig } from "../config";
-import { env } from "../env";
+import { appConfig } from "@/config";
+import { env } from "@/env";
 
 function publicHandle(username?: string) {
   const parsed = usernameSchema.safeParse(username);

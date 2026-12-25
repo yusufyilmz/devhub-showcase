@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 
 import { cvPath } from "@internal/types";
 
-import { getPublicProfile } from "@/features/pageforge/portfolios/public/get-profile";
+import { getPublicProfile } from "@/lib/pageforge/portfolios/public/get-profile";
 
 export default async function PublicCvRedirectPage({
   params,

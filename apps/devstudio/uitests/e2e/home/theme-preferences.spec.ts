@@ -6,7 +6,7 @@ import {
   themePreferenceAliases,
 } from "@mystudio/ui/theme/appearance";
 
-import { themeStorage } from "../../../src/features/account/theme-storage";
+import { themeStorage } from "../../../src/lib/account/theme-storage";
 
 test("keeps saved guest appearance across reloads and tabs", async ({ page }) => {
   await page.addInitScript(

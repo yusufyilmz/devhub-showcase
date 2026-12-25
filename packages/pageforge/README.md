@@ -194,8 +194,8 @@ Start in **PageForge** for the editing experience, **Studio** for the website an
 
 | What you want to do | Start here |
 | --- | --- |
-| Open an editor or connect a save button | [Studio routes and actions](../../apps/devstudio/src/app/studio/sites) → [Studio views](../../apps/devstudio/src/features/pageforge) → [PageForge editors](src/editor) |
-| Handle sign-in, feature flags or URL generation | [Studio services](../../apps/devstudio/src/features/pageforge) |
+| Open an editor or connect a save button | [Studio routes and actions](../../apps/devstudio/src/app/studio/sites) → [Studio views](../../apps/devstudio/src/components/pageforge) → [PageForge editors](src/editor) |
+| Handle sign-in, feature flags or URL generation | [Studio services](../../apps/devstudio/src/lib/pageforge) |
 | Change who can load a draft or how it gets stored | [Lib services](../lib/src/services/pageforge) → [Private repositories](../lib/src/repositories/pageforge) → [Database migrations](../../apps/devstudio/supabase/migrations) |
 | Upload a draft image, export a site or [request a proposal](../../apps/devstudio/src/app/api/studio/sites/assistant/route.ts) | [Owner API](../../apps/devstudio/src/app/api/studio/sites) |
 | Recover or clear a browser draft | [Draft storage](src/document/drafts), exported from `@internal/pageforge/drafts` |
@@ -236,17 +236,17 @@ The [portfolio editor](src/editor/portfolio/editor.ts) combines profile fields, 
 
 | What stays in Studio | Where it lives |
 | --- | --- |
-| Public routes, visitor chat access and the renderer for saved registered sections | [Portfolio views](../../apps/devstudio/src/features/pageforge/portfolios/public) and [chat access](../../apps/devstudio/src/features/assistant/visitor-chat). [Assistant](../assistant/README.md) owns the chat screens. |
-| Profile access, branding, metadata and resource loading | [Portfolio services](../../apps/devstudio/src/features/pageforge/portfolios/public) |
-| Profile editor integration, authorization, saves and revision checks | [Profile edit route](../../apps/devstudio/src/app/(studio)/[username]/edit) and [profile services](../../apps/devstudio/src/features/pageforge/portfolios) |
+| Public routes, visitor chat access and the renderer for saved registered sections | [Portfolio views](../../apps/devstudio/src/components/pageforge/portfolios/public) and [chat access](../../apps/devstudio/src/lib/assistant/visitor-chat). [Assistant](../assistant/README.md) owns the chat screens. |
+| Profile access, branding, metadata and resource loading | [Portfolio services](../../apps/devstudio/src/lib/pageforge/portfolios/public) |
+| Profile editor integration, authorization, saves and revision checks | [Profile edit route](../../apps/devstudio/src/app/(studio)/[username]/edit) and [profile services](../../apps/devstudio/src/lib/pageforge/portfolios) |
 | Managed portfolios, example pages and CV download routes | [Studio portfolios](../../apps/devstudio/src/app/studio/portfolios) and [public portfolios](../../apps/devstudio/src/app/(platform)/portfolios) |
 
 ### Follow a design save
 
-1. [Page Builder](src/editor/page-builder/PageBuilder.tsx) calls the save callback supplied by Studio. The [Studio view](../../apps/devstudio/src/features/pageforge/page-builder/DesignBuilder.tsx) supplies the links for this site and page.
-2. The [Server Action](../../apps/devstudio/src/app/studio/sites/%5BsiteId%5D/pages/%5BpageId%5D/actions.ts) delegates to [save-design.ts](../../apps/devstudio/src/features/pageforge/page-builder/save-design.ts), which calls [`requirePageForgeBuilder`](../../apps/devstudio/src/features/pageforge/access/builder-access.ts) and checks the submitted design against available pages and images.
+1. [Page Builder](src/editor/page-builder/PageBuilder.tsx) calls the save callback supplied by Studio. The [Studio view](../../apps/devstudio/src/components/pageforge/page-builder/DesignBuilder.tsx) supplies the links for this site and page.
+2. The [Server Action](../../apps/devstudio/src/app/studio/sites/%5BsiteId%5D/pages/%5BpageId%5D/actions.ts) delegates to [save-design.ts](../../apps/devstudio/src/lib/pageforge/page-builder/save-design.ts), which calls [`requirePageForgeBuilder`](../../apps/devstudio/src/lib/pageforge/access/builder-access.ts) and checks the submitted design against available pages and images.
 3. The [draft service](../lib/src/services/pageforge/drafts.ts) opens the confirmed owner's draft workspace. Its [repository](../lib/src/repositories/pageforge/drafts.ts) passes the base page revision and expected design revision to `pageforge_save_builder_record`.
-4. Saving updates a private draft. [Visitor pages](../../apps/devstudio/src/features/pageforge/public-site) keep reading the [published release](../../apps/devstudio/src/features/pageforge/public-site/public-release.ts) until the owner publishes again.
+4. Saving updates a private draft. [Visitor pages](../../apps/devstudio/src/components/pageforge/public-site) keep reading the [published release](../../apps/devstudio/src/lib/pageforge/public-site/public-release.ts) until the owner publishes again.
 
 ## Editing flow
 
@@ -297,5 +297,5 @@ Follow the [page](../../docs/testing/manual-testing.md#pageforge-page-builder), 
 
 ```sh
 pnpm exec vitest run --project @internal/pageforge --project @internal/types packages/pageforge/src packages/types/src/page/pageforge
-pnpm exec vitest run --project mystudio apps/devstudio/supabase/tests/pageforge-builder.test.ts apps/devstudio/src/features/pageforge
+pnpm exec vitest run --project mystudio apps/devstudio/supabase/tests/pageforge-builder.test.ts apps/devstudio/src/components/pageforge apps/devstudio/src/lib/pageforge
 ```

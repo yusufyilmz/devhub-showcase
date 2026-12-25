@@ -58,7 +58,13 @@ if [ "$2" = "$FAIL" ]; then exit 7; fi
       {
         cwd: join(f.root, "bin"),
         encoding: "utf8",
-        env: { DIRTY: dirty, FAIL: fail, NODE_ENV: "test", PATH: join(f.root, "bin") },
+        env: {
+          DIRTY: dirty,
+          FAIL: fail,
+          NODE_COMPILE_CACHE: process.env.NODE_COMPILE_CACHE,
+          NODE_ENV: "test",
+          PATH: join(f.root, "bin"),
+        },
         input,
       },
     );

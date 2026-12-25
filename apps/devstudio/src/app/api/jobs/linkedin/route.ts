@@ -5,7 +5,7 @@ import { z } from "zod";
 import { enqueueLinkedInAlert } from "@internal/lib/services/job-inbox";
 import { extractLinkedInAlert } from "@internal/lib/services/jobs";
 
-import { jobAlertConfig, jobStorageSettings } from "@/features/jobs/services/get-config";
+import { jobAlertConfig, jobStorageSettings } from "@/lib/jobs/get-config";
 
 const envelope = z.object({
   html: z.string().max(200_000).default(""),

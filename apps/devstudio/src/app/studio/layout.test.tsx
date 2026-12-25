@@ -9,11 +9,11 @@ const mocks = vi.hoisted(() => ({ path: "/studio", signedIn: true }));
 vi.mock("next/headers", () => ({
   headers: async () => new Headers({ "x-profile-path": mocks.path }),
 }));
-vi.mock("@/features/platform/home/get-home-links", () => ({
+vi.mock("@/lib/platform/home/get-home-links", () => ({
   getHomeAction: async () => ({ href: "/studio", label: "Open", signedIn: mocks.signedIn }),
 }));
-vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
-vi.mock("@/features/assistant/components/StudioRouteCompanion", () => ({
+vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
+vi.mock("@/components/assistant/StudioRouteCompanion", () => ({
   StudioRouteCompanion: () => <aside>Companion</aside>,
 }));
 

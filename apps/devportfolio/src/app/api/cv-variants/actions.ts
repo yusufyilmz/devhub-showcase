@@ -6,7 +6,7 @@ import {
   saveCvLibrary,
 } from "@internal/lib/services/cv-library";
 
-import { workspace } from "@/lib/profile-actions";
+import { workspace } from "@/actions/profile/actions";
 
 const unavailable = {
   error: "Reopen the editor to access your private CV versions.",

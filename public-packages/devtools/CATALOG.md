@@ -78,6 +78,7 @@ Run `pnpm exec devtools --help` to list the installed checks. See [check categor
 | `devtools setup` | Prepare the Studio workspace | `devtools setup --help` |
 | `devtools skills` | Install, create, validate and link repository skills | `devtools skills --help` |
 | `devtools storybook` | Manage Storybook titles | `devtools storybook --help` |
+| `devtools testing` | Convert mocks to import paths | `devtools testing --help` |
 | `devtools verify:changeset` | Check that changesets cover each changed public package | `devtools verify:changeset --help` |
 
 <!-- END:catalog-commands -->

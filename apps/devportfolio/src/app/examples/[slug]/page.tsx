@@ -4,10 +4,10 @@ import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 
 import { Button } from "@mystudio/ui/button";
 
-import { previewWebsite } from "@/features/editor/components/preview";
-import { ExampleAppearance } from "@/features/home/components/ExampleAppearance";
-import { homeCopy } from "@/features/home/constants/copy";
-import { getExample } from "@/features/home/constants/examples";
+import { previewWebsite } from "@/components/editor/preview";
+import { ExampleAppearance } from "@/components/home/ExampleAppearance";
+import { homeCopy } from "@/config/home/copy";
+import { getExample } from "@/config/home/examples";
 import { getLocale } from "@/utils/locale";
 
 export default async function ExamplePage({ params }: { params: Promise<{ slug: string }> }) {

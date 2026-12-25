@@ -28,6 +28,9 @@
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-thai": "catalog:",
+    "@fontsource/bricolage-grotesque": "catalog:",
+    "@fontsource/fraunces": "catalog:",
+    "@fontsource/instrument-serif": "catalog:",
     "@fontsource/sarabun": "catalog:",
     "@internal/assistant": "workspace:*",
     "@internal/config": "workspace:*",

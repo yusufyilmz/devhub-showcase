@@ -13,7 +13,11 @@ export default defineConfig({
     "!dist/**",
     "!node_modules/**",
     "!mystudio/**",
-    "!testing/**",
+    // The CLI runs testing/cli. Test configs and helpers are for this repository only.
+    "!testing/*.config.ts",
+    "!testing/{setup,shared}.ts",
+    "!testing/support/**",
+    "!testing/mocks/next-*.ts",
     "!agents/skills/fixture.ts",
   ],
   format: ["esm"],

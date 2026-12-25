@@ -4,12 +4,12 @@ import { notFound, redirect } from "next/navigation";
 import { PageBanner } from "@mystudio/ui/page-banner";
 import { StudioPage } from "@mystudio/ui/studio";
 
-import { handleSubmitReviewAction } from "@/app/actions";
-import { ReviewSection } from "@/features/pageforge/portfolios/review-section";
+import { handleSubmitReviewAction } from "@/actions/chat/actions";
+import { ReviewSection } from "@/components/pageforge/portfolios/review-section";
 import {
   getModeratedPortfolioUsername,
   loadPendingPortfolioReviews,
-} from "@/features/reviews/services/get-service";
+} from "@/lib/reviews/get-service";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },

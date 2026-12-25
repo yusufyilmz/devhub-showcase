@@ -201,7 +201,7 @@ export const homeEn = {
     createPortfolio: "Create your portfolio",
     createWebsite: "Create your website",
     description:
-      "A portfolio, a restaurant, a blog, a shop. Create a website with character, shape it your way, and publish when you’re ready.",
+      "Keep your CV up to date, create a page for your work or your shop, and ask your assistant for help along the way. Publish when you’re ready.",
     exploreExamples: "Explore examples",
     eyebrow: "YOUR IDEAS, YOUR CORNER OF THE WEB",
     noCode: "Start with a title",
@@ -235,11 +235,11 @@ export const homeEn = {
         },
       },
     },
+    phraseLabels: { pause: "Pause headline", play: "Play headline" },
+    phrases: ["Your CV.", "Your Page.", "Your Assistant."],
     privateUntilPublish: "Private until you publish",
     seePortfolio: "See a real portfolio",
-    titleLine1: "Make a space",
-    titleLine2: "that feels",
-    titleLine3: "like you.",
+    title: "One studio.",
   },
   homeLanding: {
     nav: {

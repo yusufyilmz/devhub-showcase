@@ -314,8 +314,8 @@ Check the [catalog](.agents/skills/using-mystudio-ui/references/CATALOG.md#compo
 
 | Surface | User goal | Design owner |
 | --- | --- | --- |
-| Platform | Understand MyStudio, explore examples or sign in | [Platform features](apps/devstudio/src/features/platform) supply product content, navigation and calls to action. |
-| Studio | Manage sites, tools and account settings | [Studio](apps/devstudio/src/features/studio) keeps navigation stable and makes the active workspace, selection and save status clear. |
+| Platform | Understand MyStudio, explore examples or sign in | [Platform components](apps/devstudio/src/components/platform) supply product content, navigation and calls to action. |
+| Studio | Manage sites, tools and account settings | [Studio](apps/devstudio/src/components/studio) keeps navigation stable and makes the active workspace, selection and save status clear. |
 | Site | Read or interact with a creator’s page | [PageForge](packages/pageforge/README.md) renders the creator’s content, layout and theme. Visibility and access depend on the site. |
 
 ### AI lookup guide
@@ -585,7 +585,7 @@ The type scale is multiplied by `--text-scale` (default 1): 12, 14, 15, 16, 18, 
 
 In `@mystudio/ui`, `layout="responsive"` picks the Figma mobile, desktop or wide size from the width of the heading's own column. The `theme-accent` second line, and the PageHeading `cinematic` and `standard-accent` accent lines, fade from the text colour into the theme colour; `landing` uses a solid mix of the two.
 
-Marketing pages use `Section layout="landing"` (1200px by default, set `--landing-width` to change it), `SectionHeading variant="landing"` (`clamp(34px, 4vw, 51px)`, 36px on phones) and `Button size="landing"` (48px minimum height). These have no Figma masters yet.
+Marketing pages use `Section layout="landing"` (1200px by default, set `--landing-width` to change it; 5rem bottom padding, replaceable through `className`), `SectionHeading variant="landing"` (`clamp(34px, 4vw, 51px)`, 36px on phones) and `Button size="landing"` (48px minimum height). These have no Figma masters yet.
 
 The shared Figma masters are [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=117-332) and [Button](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=118-1103). Button labels use Geist with linked `Code/Button/Medium` or `Code/Button/SemiBold` styles and `font/sans` + `text/sm` bindings. Portfolio display font overrides remain separate.
 
@@ -1079,7 +1079,7 @@ The [Engineer portfolio](packages/pageforge/src/editor/portfolio/EngineerPage.ts
 
 #### Homepage and reusable controls
 
-The [homepage](apps/devstudio/src/features/platform/home/HomePage.tsx) introduces the product, shows websites and Studio, then lets visitors try a theme and browse the library before the FAQ and final action. Preview changes stay inside the preview. The app supplies localized copy, examples, routes and sign-in state.
+The [homepage](apps/devstudio/src/components/platform/home/HomePage.tsx) introduces the product, shows websites and Studio, then lets visitors try a theme and browse the library before the FAQ and final action. Preview changes stay inside the preview. The app supplies localized copy, examples, routes and sign-in state.
 
 | Need | Reuse | Keep with the consumer |
 | --- | --- | --- |
@@ -1178,7 +1178,7 @@ For authentication, billing, AI and saved tasks, **visual polish must not change
 #### Component ownership and reuse
 
 1. Keep reusable controls and section primitives in [UI](public-packages/ui/README.md). UI has no workspace dependencies. Pass labels, routes, state and callbacks through its public API.
-2. Keep builders, templates and published portfolio rendering in [PageForge](packages/pageforge/README.md). Put MyStudio screen composition and server bindings in [app features](apps/devstudio/src/features).
+2. Keep builders, templates and published portfolio rendering in [PageForge](packages/pageforge/README.md). Put MyStudio screen composition and server bindings in the app's [components](apps/devstudio/src/components) and [server bindings](apps/devstudio/src/lib).
 3. Cover reusable controls with [Storybook interactions](public-packages/ui/docs/storybook.md) using fictional data. Include a realistic composition and test the same behavior in the host.
 
 ### 12 Figma governance and visual acceptance
@@ -1441,7 +1441,7 @@ Use these names for Figma pages and compositions. Existing URLs stay the same.
 - [ ] **Studio header and footer.** Compose [PageHeader](http://localhost:6006/?path=/story/ui-layout-header-page-header--default) with workspace links, account tools, examples, help and theme mode. Include [PageFooter](http://localhost:6006/?path=/story/ui-layout-footer-page-footer--default) and an editor composition with the footer hidden.
 - [ ] **[Footer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=713-5815).** Preserve the newer styling. Compare [all variants](http://localhost:6006/?path=/story/ui-layout-footer--all-variants), [saved portfolio](http://localhost:6006/?path=/story/ui-layout-footer--saved-portfolio) and [mobile](http://localhost:6006/?path=/story/ui-layout-footer--mobile). Cover owner or product identity, description, grouped links or custom navigation, Explore and contact links, optional action and platform invitation, credit or copyright, language and theme settings. Check missing optional content and stacked mobile rows.
 
-Studio's [root AppLayout](apps/devstudio/src/components/page-shell/AppLayout.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/apply/scope/ThemeScope.tsx) scopes appearance. The [UI theme store](public-packages/ui/src/theme/provider/theme-store.ts) holds saved preferences under the key each app supplies. Keep shared components independent of page ownership.
+Studio's [root AppLayout](apps/devstudio/src/components/layout/AppLayout.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/apply/scope/ThemeScope.tsx) scopes appearance. The [UI theme store](public-packages/ui/src/theme/provider/theme-store.ts) holds saved preferences under the key each app supplies. Keep shared components independent of page ownership.
 
 ### Appearance and pickers
 
@@ -1453,9 +1453,9 @@ Studio's [root AppLayout](apps/devstudio/src/components/page-shell/AppLayout.tsx
 
 ### EditorToolbar save states
 
-- [ ] Update the [toolbar master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1336-24180) against [reviewed save states](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--reviewed-save-states). Top left holds the document name and a small status icon. Top right holds Add page, Save and Preview in that order. Use plus, save and eye icons. Remove the earlier text pill and divider.
-- [ ] Center the [page buttons](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--page-navigation) in a second row. Only the current page gets the tint and underline. Show switching pages, adding a page, [no page row](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--without-pages) and a [long translated name](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--narrow-translated-title).
-- [ ] Match the [save lifecycle](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--save-lifecycle). Use one spinner beside the name. Keep full labels available on hover and in screen-reader announcements. Save also disables when no handler is supplied.
+- [ ] Update the [toolbar master](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1336-24180) against [reviewed save states](http://localhost:6006/?path=/story/ui-editors-editor-toolbar--reviewed-save-states). Top left holds the document name and a small status icon. Top right holds Add page, Save and Preview in that order. Use plus, save and eye icons. Remove the earlier text pill and divider.
+- [ ] Center the [page buttons](http://localhost:6006/?path=/story/ui-editors-editor-toolbar--page-navigation) in a second row. Only the current page gets the tint and underline. Show switching pages, adding a page, [no page row](http://localhost:6006/?path=/story/ui-editors-editor-toolbar--without-pages) and a [long translated name](http://localhost:6006/?path=/story/ui-editors-editor-toolbar--narrow-translated-title).
+- [ ] Match the [save lifecycle](http://localhost:6006/?path=/story/ui-editors-editor-toolbar--save-lifecycle). Use one spinner beside the name. Keep full labels available on hover and in screen-reader announcements. Save also disables when no handler is supplied.
 
 | State             | Icon beside the name                     | Save action               |
 | ----------------- | ---------------------------------------- | ------------------------- |

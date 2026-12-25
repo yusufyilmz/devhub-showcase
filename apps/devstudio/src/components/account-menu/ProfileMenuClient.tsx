@@ -20,9 +20,8 @@ import {
 } from "@mystudio/ui/icons";
 import { ProfileMenu as ProfileMenuView } from "@mystudio/ui/profile-menu";
 
-import { useUserStore } from "@/features/account/user-store";
-
-import { useStudioRequest } from "../page-shell/studio-request-context";
+import { useStudioRequest } from "@/providers/requests/request-context";
+import { useUserStore } from "@/stores/user-store";
 
 export function ProfileMenuClient({
   canAccessTrello,

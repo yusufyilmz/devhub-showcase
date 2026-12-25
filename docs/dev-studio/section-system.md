@@ -101,7 +101,7 @@ Templates are versioned JSON and are saved separately to an account-private libr
 
 ## Component reuse and stories
 
-[MyStudio homepage sections](../../apps/devstudio/src/features/platform/home/sections) own the page layout, styles, localized content, sample sites and preview theme. The homepage and the PageForge section settings editor both use `@mystudio/ui/library-picker`. The app supplies searchable example names, descriptions and thumbnails, and PageForge renders the selected layout. The editor supplies its settings panel and uses the picker without search.
+[MyStudio homepage sections](../../apps/devstudio/src/components/platform/home/sections) own the page layout, styles, localized content, sample sites and preview theme. The homepage and the PageForge section settings editor both use `@mystudio/ui/library-picker`. The app supplies searchable example names, descriptions and thumbnails, and PageForge renders the selected layout. The editor supplies its settings panel and uses the picker without search.
 
 `@mystudio/ui/faq-list` renders the supplied questions and answers. `@mystudio/ui/theme-choices` displays theme tiles or accent swatches and reports selections to the caller. The homepage applies those choices to both previews without saving them. The published section schema and registry are unchanged.
 

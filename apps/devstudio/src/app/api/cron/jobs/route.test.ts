@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   worker: vi.fn(),
 }));
 vi.mock("../../../../env", () => ({ env: { CRON_SECRET: mocks.secret } }));
-vi.mock("@/features/jobs/services/get-discovery-worker", () => ({
+vi.mock("@/lib/jobs/get-discovery-worker", () => ({
   getJobDiscoveryWorker: mocks.worker.mockImplementation(() => ({
     runJobDiscovery: mocks.scan,
     sendJobAlerts: mocks.push,

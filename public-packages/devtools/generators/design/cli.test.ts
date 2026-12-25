@@ -5,6 +5,8 @@ import { dirname, join } from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { runCli } from "../../testing/support/run-cli.ts";
+
 const cli = join(import.meta.dirname, "cli.ts");
 let project: string;
 const file = (name: string) => join(project, name);
@@ -13,7 +15,9 @@ function write(name: string, contents: string) {
   writeFileSync(file(name), contents);
 }
 const read = () => readFileSync(file("DESIGN.md"), "utf8");
-const run = (...args: string[]) =>
+const run = (...args: string[]) => runCli(cli, ["--root", project, ...args]);
+/** A real process, to cover the entry file itself. */
+const spawn = (...args: string[]) =>
   spawnSync(process.execPath, [cli, "--root", project, ...args], { encoding: "utf8" });
 
 const css = `:root { --spacing: 0.25rem; --spacing-md: 1rem; --radius-md: calc(0.375rem * 2); --radius-full: 9999px; --ink: rgb(11 17 27); }
@@ -50,8 +54,8 @@ describe("DESIGN.md values", () => {
   });
   afterEach(() => rmSync(project, { force: true, recursive: true }));
 
-  it("fills marked header blocks with computed values for each theme", () => {
-    const result = run();
+  it("fills marked header blocks with computed values for each theme", async () => {
+    const result = await run();
     expect(result.status, result.stderr).toBe(0);
     const text = read();
     expect(text).toContain(`colors:
@@ -68,19 +72,19 @@ describe("DESIGN.md values", () => {
     expect(text.endsWith("---\n\n# Market design\n\nOwn words stay.\n")).toBe(true);
   });
 
-  it("reports drift without writing, and keeps hand-written entries beside a block", () => {
-    expect(run("--check").status).toBe(1);
-    expect(run("--dry-run").stdout).toContain("background-dark");
+  it("reports drift without writing, and keeps hand-written entries beside a block", async () => {
+    expect((await run("--check")).status).toBe(1);
+    expect((await run("--dry-run")).stdout).toContain("background-dark");
     expect(read()).toBe(guide);
-    run();
+    await run();
     write("DESIGN.md", read().replace("colors:\n", 'colors:\n  own: "#123456"\n'));
-    expect(run("--check").status).toBe(0);
+    expect((await run("--check")).status).toBe(0);
     write("DESIGN.md", read().replace('background: "#ffffff"', 'background: "#000000"'));
-    expect(run("--check").status).toBe(1);
-    expect(run().status).toBe(0);
+    expect((await run("--check")).status).toBe(1);
+    expect((await run()).status).toBe(0);
     expect(read()).toContain('own: "#123456"');
     write("styles/app.css", css.replace("#ffffff", "#fafafa"));
-    expect(run("--check").status).toBe(1);
+    expect((await run("--check")).status).toBe(1);
   });
 
   it("reads several stylesheets and themes written against the root element", () => {
@@ -95,7 +99,7 @@ describe("DESIGN.md values", () => {
         portfolio: { mode: "light", "portfolio-theme": "studio" },
       },
     });
-    const result = run();
+    const result = spawn();
     expect(result.status, result.stderr).toBe(0);
     expect(read()).toContain('background-portfolio: "#090f1a"');
     expect(read()).toContain('background: "#ffffff"');
@@ -131,10 +135,10 @@ describe("DESIGN.md values", () => {
       "no end marker",
     ],
     ["missing settings", () => write("repo-cli.json", "{}"), "design"],
-  ])("stops without writing on %s", (_name, arrange, message) => {
+  ])("stops without writing on %s", async (_name, arrange, message) => {
     arrange();
     const before = read();
-    const result = run();
+    const result = await run();
     expect(result.status).toBe(2);
     expect(result.stderr).toContain(message);
     expect(read()).toBe(before);

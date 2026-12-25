@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
-import { handleSendMessageAction } from "@/app/actions";
+import { handleSendMessageAction } from "@/actions/chat/actions";
 import PortfolioPage, {
   generatePortfolioMetadata,
-} from "@/features/pageforge/portfolios/public/published/PortfolioPage";
+} from "@/components/pageforge/portfolios/public/published/PortfolioPage";
 import PublicSitePage, {
   generatePublicSiteMetadata,
   hasPublicSite,
   type PublicSiteProps,
-} from "@/features/pageforge/public-site/PublicSitePage";
+} from "@/components/pageforge/public-site/PublicSitePage";
 
 // /{handle} is the published homepage (a PageForge site, or else the portfolio).
 // /{handle}/{path} is a published PageForge page or collection.

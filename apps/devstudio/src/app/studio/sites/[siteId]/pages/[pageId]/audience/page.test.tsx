@@ -5,13 +5,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import PageAccess from "./page";
 
 const { review } = vi.hoisted(() => ({ review: vi.fn() }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => ({}),
 }));
 vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => ({ review }),
 }));
-vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
+vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("not found");

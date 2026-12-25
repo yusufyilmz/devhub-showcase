@@ -4,11 +4,11 @@ import { urls } from "@internal/config";
 import { getMessages } from "@internal/config/i18n";
 import { PublicPageUnavailable } from "@mystudio/ui/public-page-unavailable";
 
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
 import {
   customDomainsEnabled,
   isHostedPageForgeHost,
-} from "@/features/pageforge/publishing/domain-routing";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+} from "@/lib/pageforge/publishing/domain-routing";
 
 export default async function NotFound() {
   const request = await headers();

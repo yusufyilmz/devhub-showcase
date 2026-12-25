@@ -1,11 +1,11 @@
 # Platform page
 
-For product pages such as the homepage, pricing, legal and sign-in. The root layout already draws the frame; the [chrome rule](../../../../apps/devstudio/src/features/site/utils/page-chrome.ts) picks each URL's header and footer.
+For product pages such as the homepage, pricing, legal and sign-in. The root layout already draws the frame; the [chrome rule](../../../../apps/devstudio/src/lib/site/page-chrome.ts) picks each URL's header and footer.
 
 1. Read [product direction](../../repo-product-direction/SKILL.md). Match claims to the [feature inventory](../../../../docs/features.md).
-2. Add the route under `apps/devstudio/src/app/(platform)` and the screen under `apps/devstudio/src/features/platform/<page>`. Keep the English and Turkish routes on one shared screen.
+2. Add the route under `apps/devstudio/src/app/(platform)` and the screen under `apps/devstudio/src/components/platform/<page>`. Keep the English and Turkish routes on one shared screen.
 3. A new URL gets no header or footer until `getPageChrome` returns one for it. Add the case there with its test.
-4. Compose the page from shared sections and blocks. Follow the [legal page](../../../../apps/devstudio/src/features/platform/legal/LegalPage.tsx):
+4. Compose the page from shared sections and blocks. Follow the [legal page](../../../../apps/devstudio/src/components/platform/legal/LegalPage.tsx):
 
 ```tsx
 import { Section } from "@mystudio/ui/section";

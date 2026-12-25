@@ -2,11 +2,11 @@ import { notFound } from "next/navigation";
 
 import { pageForgeIdSchema } from "@internal/types";
 
-import { premiumAiConfigured } from "@/features/billing/services/server";
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import { SiteAssistant } from "@/features/pageforge/assistant/SiteAssistant";
-import { siteAssistantPath } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { SiteAssistant } from "@/components/pageforge/assistant/SiteAssistant";
+import { premiumAiConfigured } from "@/lib/billing/server";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
+import { siteAssistantPath } from "@/lib/pageforge/routes";
 
 type Drafts = Awaited<ReturnType<typeof requirePageForgeBuilder>>;
 

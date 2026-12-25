@@ -69,7 +69,7 @@ export function TypedPhrases({
         <span>
           <span data-typed="">{text}</span>
           {!still && (
-            <span className="ms-0.5 inline-block h-[1em] w-px translate-y-[0.15em] bg-current" />
+            <span className="ms-0.5 inline-block h-[1em] w-px translate-y-[0.15em] bg-[var(--typed-caret,currentColor)]" />
           )}
         </span>
       </span>

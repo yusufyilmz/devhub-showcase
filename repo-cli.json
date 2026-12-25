@@ -22,9 +22,11 @@
       "supabase:start:full": "Include Supabase Studio",
       "test": "Run unit tests, optionally filtered by path",
       "test:affected": "Test what changed since origin/main",
+      "test:cli": "Run the devtools tests, which verify leaves out",
+      "test:fast": "Run unit tests except the devtools package",
       "test:unit": "Run the unit projects in one Vitest invocation",
       "typecheck": "Check root and workspace types",
-      "verify": "Run repository and security checks, then affected typechecks and tests"
+      "verify": "Run repository and security checks, affected typechecks and `test:fast`"
     },
     "roots": ["apps/devstudio", "apps/devportfolio"],
     "workspaceGuides": false
@@ -35,7 +37,9 @@
   },
   "catalogRenderer": "public-packages/devtools/mystudio/catalog/ui-registry.ts",
   "checkConfigDirectory": ".config",
-  "checks": { "secrets": "check:secrets:worktree" },
+  "checks": {
+    "secrets": "check:secrets:worktree"
+  },
   "design": {
     "colors": [
       "background",
@@ -98,8 +102,13 @@
     "publishedProfiles": "@internal/lib/services/published-profile",
     "themeOptions": "@mystudio/ui/theme/appearance"
   },
-  "i18n": { "files": ["packages/config/src/i18n/messages.test.ts"], "project": "@internal/config" },
-  "pr": { "verify": "verify" },
+  "i18n": {
+    "files": ["packages/config/src/i18n/messages.test.ts"],
+    "project": "@internal/config"
+  },
+  "pr": {
+    "verify": "verify"
+  },
   "skills": {
     "optionalAliases": [".cursor/skills"],
     "requiredAliases": [".claude/skills", ".codex/skills"],
@@ -109,6 +118,38 @@
     }
   },
   "sourceFolders": {
+    "apps/devportfolio/src": [
+      "actions",
+      "app",
+      "components",
+      "config",
+      "env",
+      "fonts",
+      "hooks",
+      "lib",
+      "providers",
+      "schemas",
+      "stores",
+      "styles",
+      "types",
+      "utils"
+    ],
+    "apps/devstudio/src": [
+      "actions",
+      "app",
+      "components",
+      "config",
+      "env",
+      "fonts",
+      "hooks",
+      "lib",
+      "providers",
+      "schemas",
+      "stores",
+      "styles",
+      "types",
+      "utils"
+    ],
     "packages/assistant/src": [
       "chat",
       "companion",
@@ -218,7 +259,9 @@
       "PageForge/Trials/Page Forge": "PageForge/Trials/Builders"
     }
   },
-  "supabase": { "typesFile": "packages/types/src/supabase/database.generated.ts" },
+  "supabase": {
+    "typesFile": "packages/types/src/supabase/database.generated.ts"
+  },
   "uiModels": {
     "files": {
       "displays/media/social-work.ts": "packages/types/src/section/social-work.ts",
@@ -227,7 +270,9 @@
       "utils/initials.ts": "packages/types/src/portfolio/branding.ts",
       "utils/safe-link.ts": "packages/utils/src/helpers/safe-link.ts"
     },
-    "imports": { "@mystudio/ui/theme/appearance": "./index" }
+    "imports": {
+      "@mystudio/ui/theme/appearance": "./index"
+    }
   },
   "uiPackage": "@mystudio/ui",
   "uiSource": "public-packages/ui/src"

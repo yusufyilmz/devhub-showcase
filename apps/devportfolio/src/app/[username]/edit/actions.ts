@@ -7,7 +7,7 @@ import {
   loadPublication,
   loadSchedule,
   saveDraft,
-} from "@/lib/profile-actions";
+} from "@/actions/profile/actions";
 
 export async function saveProfileAction(input: unknown) {
   return saveDraft(input);

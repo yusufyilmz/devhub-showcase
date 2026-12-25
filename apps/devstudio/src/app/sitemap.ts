@@ -4,9 +4,9 @@ import { urls } from "@internal/config";
 import { listPageForgePublicPaths } from "@internal/lib/services/pageforge-releases";
 import { listPublishedPortfolioLinks } from "@internal/lib/services/published-profile";
 
-import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
-import { publicSitePath } from "@/features/pageforge/routes";
-import { homeLanguageUrls } from "@/features/site/services/get-site";
+import { isPageForgeEnabled } from "@/lib/pageforge/access/builder-access";
+import { publicSitePath } from "@/lib/pageforge/routes";
+import { homeLanguageUrls } from "@/lib/site/get-site";
 
 // No build-time database snapshot or stale entries after unpublishing.
 export const dynamic = "force-dynamic";

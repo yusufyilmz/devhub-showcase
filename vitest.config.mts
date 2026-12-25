@@ -10,6 +10,10 @@ export default defineConfig({
   envDir: false,
   test: {
     coverage: { provider: "v8", reporter: ["text", "json-summary"] },
+    // With `--changed`, only a config change reruns everything. Vitest's default also lists every
+    // package.json, so one manifest edit ran the whole repository. `verify` covers dependency
+    // changes through Turbo.
+    forceRerunTriggers: ["**/{vitest,vite}.config.*"],
     name: "root",
     // maxWorkers,
     pool: "vmThreads",

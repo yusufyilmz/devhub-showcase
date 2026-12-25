@@ -1,0 +1,23 @@
+import { assessJobMatches } from "@internal/assistant";
+import { createJobDiscoveryWorker } from "@internal/lib/services/job-worker";
+
+import {
+  adzunaCacheEnabled,
+  adzunaCacheTtl,
+  jobProviders,
+  jobStorageSettings,
+  jobsPushConfig,
+  providerDailyLimit,
+} from "@/lib/jobs/get-config";
+
+export function getJobDiscoveryWorker() {
+  return createJobDiscoveryWorker({
+    assessJobMatches,
+    cacheEnabled: adzunaCacheEnabled,
+    cacheTtl: adzunaCacheTtl,
+    jobProviders,
+    jobsPushConfig,
+    providerDailyLimit,
+    storage: jobStorageSettings(),
+  });
+}

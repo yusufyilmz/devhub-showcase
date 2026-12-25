@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 import type { PortfolioTheme } from "@internal/types";
 
-import type { PageAppearance } from "../page-shell/types";
+import type { PageAppearance } from "../layout/types";
 
 /** Apply document-level theme attributes for hosts that already own `html`, and restore them on unmount. */
 export function useEmbeddedDocumentTheme({

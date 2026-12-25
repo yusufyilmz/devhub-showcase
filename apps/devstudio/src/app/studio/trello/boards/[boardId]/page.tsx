@@ -5,7 +5,7 @@ import { Button } from "@mystudio/ui/button";
 import { StudioPage } from "@mystudio/ui/studio";
 import { Toast } from "@mystudio/ui/toast";
 
-import { openBoard } from "@/features/boards/services/get-board-access";
+import { openBoard } from "@/lib/boards/get-board-access";
 
 import { readComments, updateBoard } from "./actions";
 

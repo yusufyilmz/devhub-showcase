@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "../../styles/cn";
 import { HeroSurface } from "../hero-surface";
+import { HeroHeading } from "./HeroHeading";
 import { OrbitHero } from "./OrbitHero";
 import type { HeroBlockProps } from "./types";
 
@@ -15,7 +16,9 @@ export function HeroBlock(props: HeroBlockProps) {
 function FramedHero({
   title,
   headingId,
-  headingLevel = "h2",
+  headingLevel,
+  phrases,
+  phraseLabels,
   eyebrow,
   description,
   actions,
@@ -43,6 +46,8 @@ function FramedHero({
       headingLevel={headingLevel}
       imageCover={imageCover}
       notes={notes}
+      phraseLabels={phraseLabels}
+      phrases={phrases}
       title={title}
     />
   );
@@ -135,13 +140,23 @@ function HeroCopy({
   description,
   eyebrow,
   headingId,
-  headingLevel: Heading = "h2",
+  headingLevel,
   imageCover,
   notes,
+  phraseLabels,
+  phrases,
   title,
 }: Pick<
   HeroBlockProps,
-  "actions" | "description" | "eyebrow" | "headingId" | "headingLevel" | "notes" | "title"
+  | "actions"
+  | "description"
+  | "eyebrow"
+  | "headingId"
+  | "headingLevel"
+  | "notes"
+  | "phraseLabels"
+  | "phrases"
+  | "title"
 > & {
   cinematic: boolean;
   imageCover: boolean;
@@ -158,32 +173,34 @@ function HeroCopy({
           {eyebrow}
         </p>
       )}
-      <Heading
+      <HeroHeading
+        // Over media the typed line keeps the title's color, so it stays readable.
+        accentClassName={cinematic || imageCover ? "" : undefined}
+        actions={actions}
+        actionsClassName={cn("flex flex-wrap items-center gap-s", cinematic && "justify-center")}
         className={
           cinematic
             ? "m-0 max-w-[18rem] wrap-anywhere text-4xl font-semibold leading-[1.1] tracking-tight @min-[48rem]:max-w-[25ch] @min-[48rem]:text-6xl @min-[48rem]:leading-[1.06] @min-[64rem]:text-[5.5rem] @min-[64rem]:leading-none"
             : "m-0 max-w-[20ch] text-balance wrap-anywhere text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl"
         }
+        headingLevel={headingLevel}
         id={headingId}
+        phraseLabels={phraseLabels}
+        phrases={phrases}
+        title={title}
       >
-        {title}
-      </Heading>
-      {description && (
-        <p
-          className={cn(
-            "m-0 max-w-[55ch] wrap-anywhere leading-relaxed",
-            cinematic && "max-w-3xl @min-[48rem]:text-lg",
-            cinematic || imageCover ? "text-white/90" : "text-muted-foreground",
-          )}
-        >
-          {description}
-        </p>
-      )}
-      {actions && (
-        <div className={cn("flex flex-wrap items-center gap-s", cinematic && "justify-center")}>
-          {actions}
-        </div>
-      )}
+        {description && (
+          <p
+            className={cn(
+              "m-0 max-w-[55ch] wrap-anywhere leading-relaxed",
+              cinematic && "max-w-3xl @min-[48rem]:text-lg",
+              cinematic || imageCover ? "text-white/90" : "text-muted-foreground",
+            )}
+          >
+            {description}
+          </p>
+        )}
+      </HeroHeading>
       {notes && (
         <div
           className={cn(

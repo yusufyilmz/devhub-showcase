@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { isLocale } from "@internal/config/i18n";
 
 import { appConfig } from "./config";
-import { updateSession } from "./lib/session";
+import { updateSession } from "./lib/auth/session";
 
 export async function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;

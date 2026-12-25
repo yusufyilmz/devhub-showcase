@@ -59,6 +59,17 @@ export const Cinematic: Story = {
   },
 };
 
+const phrases = ["Portfolios", "Product pages", "Design systems"];
+
+/** The second line types itself. The control beside the actions stops it. */
+export const TypedHeadline: Story = {
+  args: { phrases, title: "Design for", visual },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Pause headline" }));
+    await expect(canvas.getByRole("button", { name: "Play headline" })).toBeVisible();
+  },
+};
+
 export const AllVariants: Story = {
   render: () => (
     <StoryGallery
@@ -71,6 +82,7 @@ export const AllVariants: Story = {
         CoverWithoutImage,
         Default,
         default: meta,
+        TypedHeadline,
       }}
       wide
     />
@@ -94,5 +106,10 @@ export const Orbit: Story = {
     headingLevel: "h1",
     layout: "hero-orbit",
   },
+  parameters: { layout: "fullscreen" },
+};
+
+export const OrbitTypedHeadline: Story = {
+  args: { ...Orbit.args, phrases, title: "Design for" },
   parameters: { layout: "fullscreen" },
 };

@@ -1,0 +1,142 @@
+// @vitest-environment jsdom
+
+import { act, cleanup, render, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { accountPreferenceSession, companionStorage } from "@internal/assistant/companion";
+import { effectOptions } from "@mystudio/ui/theme/appearance";
+
+import { readAccountPreferencesAction } from "@/actions/account/account-preferences-action";
+import { AccountPreferences } from "@/components/account/AccountPreferences";
+import { themeStore } from "@/stores/theme-store";
+
+import type { AccountPreferencesData } from "../../lib/account/account-preferences-data";
+
+const accountId = "11111111-1111-4111-8111-111111111111";
+const saved = {
+  accountId,
+  preferences: { "layout:studio": { x: 1, y: 0 }, mode: "dark", "theme:font": "serif" },
+};
+
+vi.mock("@/actions/account/account-preferences-action", () => ({
+  readAccountPreferencesAction: vi.fn(async () => saved),
+}));
+
+describe("Studio account preference sync", () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+    themeStore.setState({ activeMode: null, themePreferences: {} });
+    localStorage.clear();
+  });
+
+  it("applies server-rendered values immediately", async () => {
+    render(<AccountPreferences initial={saved} />);
+    expect(themeStore.getState().activeMode).toBe("dark");
+    expect(themeStore.getState().themePreferences).toEqual({ font: "serif" });
+    expect(companionStorage.readLayout("studio")).toMatchObject({ x: 1, y: 0 });
+  });
+
+  it("saves a full reset of effects and appearance within the request limit", async () => {
+    const preferences = {
+      ...saved.preferences,
+      ...Object.fromEntries(
+        Object.entries(effectOptions).map(([key, choices]) => [`theme:${key}`, choices[0]]),
+      ),
+      "theme:effect-intensity": "expressive",
+      "theme:spacing": "compact",
+    };
+    const requests: Record<string, unknown>[] = [];
+    vi.stubGlobal("fetch", async (_url: string, options: RequestInit) => {
+      const body = JSON.parse(String(options.body));
+      requests.push(body.preferences);
+      return Response.json({ saved: true });
+    });
+    render(<AccountPreferences initial={{ accountId, preferences }} />);
+    await act(async () => themeStore.setState({ themePreferences: {} }));
+    expect(requests.every((patch) => Object.keys(patch).length <= 48)).toBe(true);
+    const resets = Object.keys(preferences).filter((key) => key.startsWith("theme:"));
+    expect(Object.assign({}, ...requests)).toEqual(
+      Object.fromEntries(resets.map((key) => [key, null])),
+    );
+  });
+
+  it.each(["activity", "theme"])(
+    "retries %s separately from other pending preferences",
+    async (first) => {
+      const activity = {
+        read: Array.from({ length: 100 }, (_, i) => String(i).padStart(64, "0")),
+        until: 0,
+        updatedAt: Date.now(),
+      };
+      const requests: Record<string, unknown>[] = [];
+      vi.stubGlobal("fetch", async (_url: string, options: RequestInit) => {
+        requests.push(JSON.parse(String(options.body)).preferences);
+        return new Response(null, { status: requests.length === 1 ? 503 : 200 });
+      });
+
+      const view = render(<AccountPreferences initial={{ accountId, preferences: {} }} />);
+      await act(async () => {
+        if (first === "activity") accountPreferenceSession.update("activity:studio", activity);
+        themeStore.setState({ activeMode: "light" });
+        if (first === "theme") accountPreferenceSession.update("activity:studio", activity);
+      });
+      expect(view.getByRole("status")).toBeTruthy();
+      await act(async () => {
+        window.dispatchEvent(new Event("focus"));
+      });
+      expect(view.queryByRole("status")).toBeNull();
+      expect(requests.slice(1)).toEqual(
+        expect.arrayContaining([{ "activity:studio": activity }, { mode: "light" }]),
+      );
+    },
+  );
+
+  it("keeps a theme change when an older refresh finishes after the save", async () => {
+    const refresh = Promise.withResolvers<AccountPreferencesData>();
+    vi.mocked(readAccountPreferencesAction).mockReturnValueOnce(refresh.promise);
+    const patch = vi.fn(async () => Response.json({ saved: true }));
+    vi.stubGlobal("fetch", patch);
+
+    render(<AccountPreferences initial={saved} />);
+    await act(async () => themeStore.setState({ activeMode: "light" }));
+    expect(patch).toHaveBeenCalledOnce();
+
+    await act(async () => refresh.resolve(saved));
+    expect(themeStore.getState().activeMode).toBe("light");
+  });
+
+  it("honors an account reset even when the browser has an older preference", () => {
+    themeStore.setState({
+      activeMode: "light",
+      themePreferences: { brand: "aqua", font: "serif" },
+    });
+    render(
+      <AccountPreferences
+        initial={{ accountId, preferences: { mode: null, "theme:brand": null } }}
+      />,
+    );
+    expect(themeStore.getState().activeMode).toBeNull();
+    expect(themeStore.getState().themePreferences).toEqual({ font: "serif" });
+  });
+
+  it("loads account values and saves only the fields changed by the user", async () => {
+    const patch = vi.fn();
+    vi.stubGlobal("fetch", async (_url: string, options: RequestInit) => {
+      patch(JSON.parse(String(options.body)));
+      return Response.json({ saved: true });
+    });
+    render(<AccountPreferences />);
+    await waitFor(() => expect(themeStore.getState().activeMode).toBe("dark"));
+    expect(themeStore.getState().themePreferences).toEqual({ font: "serif" });
+    expect(companionStorage.readLayout("studio")).toMatchObject({ x: 1, y: 0 });
+    themeStore.setState({ activeMode: "light" });
+    companionStorage.writeLayout("studio", { size: 100, x: 0.5, y: 0 });
+    await waitFor(() => expect(patch).toHaveBeenCalledTimes(2));
+    expect(patch).toHaveBeenNthCalledWith(1, { accountId, preferences: { mode: "light" } });
+    expect(patch).toHaveBeenNthCalledWith(2, {
+      accountId,
+      preferences: { "layout:studio": { size: 100, x: 0.5, y: 0 } },
+    });
+  });
+});

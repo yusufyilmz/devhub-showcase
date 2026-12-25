@@ -9,15 +9,15 @@ const mocks = vi.hoisted(() => ({
   example: vi.fn(),
   session: vi.fn(),
 }));
-vi.mock("@/features/platform/home/get-home-links", () => ({
+vi.mock("@/lib/platform/home/get-home-links", () => ({
   getHomeAction: mocks.action,
   getHomeExample: mocks.example,
   getHomeSession: mocks.session,
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   isPageForgeEnabled: mocks.enabled,
 }));
-vi.mock("@/features/jobs/services/get-config", () => ({ jobAlertConfig: () => null }));
+vi.mock("@/lib/jobs/get-config", () => ({ jobAlertConfig: () => null }));
 
 import Page from "./page";
 
@@ -52,7 +52,7 @@ describe("HomePage", () => {
 
   it("shows the V12 sections in order and links to the website creation route", async () => {
     const { container } = render(await Page());
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Make a space");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("One studio.");
     const ids = [...container.querySelectorAll("section[id]")].map(({ id }) => id);
     const order = ["examples", "features", "themes", "section-library", "questions"];
     expect(ids.filter((id) => order.includes(id))).toEqual(order);

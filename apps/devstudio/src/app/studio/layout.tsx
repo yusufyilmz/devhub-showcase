@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 
-import { studioFieldClass } from "@/components/studio-shell";
-import { StudioRouteCompanion } from "@/features/assistant/components/StudioRouteCompanion";
-import { getHomeAction } from "@/features/platform/home/get-home-links";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { StudioRouteCompanion } from "@/components/assistant/StudioRouteCompanion";
+import { studioFieldClass } from "@/components/studio";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getHomeAction } from "@/lib/platform/home/get-home-links";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },

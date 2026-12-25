@@ -16,9 +16,9 @@ import { pageForgePageContentSchema } from "@internal/types";
 import { Button } from "@mystudio/ui/button";
 import { StudioPage } from "@mystudio/ui/studio";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import { sitesPath } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
+import { sitesPath } from "@/lib/pageforge/routes";
 
 import { applyStarter } from "../actions";
 

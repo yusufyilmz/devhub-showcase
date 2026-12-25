@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@internal/lib/services/managed-portfolios", () => ({
   managedPortfolioWorkspace: mocks.managed,
 }));
-vi.mock("@/features/cv/services/get-response", () => ({ cvResponse: mocks.cv }));
+vi.mock("@/lib/cv/get-response", () => ({ cvResponse: mocks.cv }));
 
 import { GET } from "./route";
 

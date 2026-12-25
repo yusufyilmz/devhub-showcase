@@ -1,4 +1,4 @@
-import "../styles/globals.css";
+import "@/styles/globals.css";
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -8,9 +8,9 @@ import type { ReactNode } from "react";
 import { getMessages } from "@internal/config/i18n";
 import { PageLayout } from "@mystudio/ui/page-shell";
 
-import { appConfig } from "../config";
-import { PageProviders } from "../providers/PageProviders";
-import { getLocale } from "../utils/locale";
+import { appConfig } from "@/config";
+import { PageProviders } from "@/providers/PageProviders";
+import { getLocale } from "@/utils/locale";
 
 const sans = localFont({
   src: "../fonts/GeistVF.woff",

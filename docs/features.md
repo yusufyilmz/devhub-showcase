@@ -153,7 +153,7 @@ With PageForge enabled (`PAGEFORGE_BUILDER`), **Create a page** opens `/studio/s
 
 The theme preview (Portfolio/CV tabs, eight themes, accents) and the section explorer share one demo theme and accent; the explorer renders registered sections with their supported layouts. These are local demos and never save changes.
 
-Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/devstudio/src/features/platform/examples/data.ts` and assets in `apps/devstudio/public/examples`.
+Examples live at `/portfolios/examples/{slug}` (`/p/...` redirects there), with matching `/cv.pdf` downloads. They work without database records, identify themselves as fictional and use noindex/nofollow. Keep their identities fictional and contact addresses under example.com. Edit gallery data in `apps/devstudio/src/lib/platform/examples/data.ts` and assets in `apps/devstudio/public/examples`.
 
 Homepage routes and metadata live under `apps/devstudio/src/app`. Update the [English](../packages/config/src/i18n/messages/en/home.ts) and [Turkish](../packages/config/src/i18n/messages/tr/home.ts) homepage catalogs together when changing visible feature cards, calls to action, or FAQ copy.
 

@@ -8,10 +8,10 @@ import { localTestLoginEnabled } from "@mystudio/services/auth/login";
 import { googleAuthOrigin } from "@mystudio/services/auth/oauth";
 import { SiteLoginScreen } from "@mystudio/ui/site-login";
 
-import { appConfig } from "@/config/index";
+import { appConfig } from "@/config/app";
 import { env } from "@/env";
-import { pageForgeCreationReturn } from "@/features/pageforge/access/creation-return";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { pageForgeCreationReturn } from "@/lib/pageforge/access/creation-return";
 
 import { signInWithGoogle } from "./actions";
 

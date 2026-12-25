@@ -3,9 +3,9 @@ import { redirect } from "next/navigation";
 import { requireConfirmedUser } from "@mystudio/services/auth";
 import { createClient } from "@mystudio/services/auth/server";
 
+import { FitnessPush } from "@/components/fitness/FitnessPush";
+import { FitnessWorkspace } from "@/components/fitness/FitnessWorkspace";
 import { env } from "@/env";
-import { FitnessPush } from "@/features/fitness/components/FitnessPush";
-import { FitnessWorkspace } from "@/features/fitness/components/FitnessWorkspace";
 
 export const metadata = { title: "Fitness" };
 

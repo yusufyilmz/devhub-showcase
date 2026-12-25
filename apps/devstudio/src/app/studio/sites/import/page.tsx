@@ -1,6 +1,6 @@
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import { SiteImportView } from "@/features/pageforge/site-builder/SiteImportView";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { SiteImportView } from "@/components/pageforge/site-builder/SiteImportView";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
 
 import { applySiteImport, reviewSiteImport } from "./actions";
 

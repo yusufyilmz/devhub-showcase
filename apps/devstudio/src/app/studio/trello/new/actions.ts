@@ -10,7 +10,7 @@ import {
 } from "@internal/trello/board-creation";
 import { TrelloService } from "@internal/trello/service";
 
-import { trelloConfig } from "@/features/boards/services/get-config";
+import { trelloConfig } from "@/lib/boards/get-config";
 
 export async function createTrelloBoard(
   _previous: BoardCreationState,

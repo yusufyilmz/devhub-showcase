@@ -27,7 +27,7 @@ See [placement examples](conventions.md#examples) for imports and [enforced boun
 
 ## Service and persistence boundary
 
-Studio and its internal packages call domain operations through `@internal/lib/services/*`, such as `@internal/lib/services/profile` and `@internal/lib/services/fitness`. App adapters bind the request, session, and app configuration. Domain services validate inputs and own the operation. Implementations and tests are grouped by domain within `packages/lib/src/services` and `packages/lib/src/repositories`. Services use private implementations in `db/` and `repositories/`. The host supplies validated settings to `@mystudio/services` for auth, billing, Redis and notifications. Studio supplies the session client for billing reads, service credentials for usage and webhook writes, and the Stripe return path. The [Studio billing feature](../apps/devstudio/src/features/billing) owns plan rules, assignment and database queries. It supplies labels, usage values and callbacks to `@mystudio/ui/billing`.
+Studio and its internal packages call domain operations through `@internal/lib/services/*`, such as `@internal/lib/services/profile` and `@internal/lib/services/fitness`. App adapters bind the request, session, and app configuration. Domain services validate inputs and own the operation. Implementations and tests are grouped by domain within `packages/lib/src/services` and `packages/lib/src/repositories`. Services use private implementations in `db/` and `repositories/`. The host supplies validated settings to `@mystudio/services` for auth, billing, Redis and notifications. Studio supplies the session client for billing reads, service credentials for usage and webhook writes, and the Stripe return path. The [Studio billing feature](../apps/devstudio/src/components/billing) owns plan rules, assignment and database queries. It supplies labels, usage values and callbacks to `@mystudio/ui/billing`.
 
 A service entry point can expose the types, schemas, and domain errors needed by its callers. Define shared contracts in `@internal/types` and re-export the relevant ones through the service when useful. [The lib export map](../packages/lib/package.json) lists supported imports, and [the services catalog](../packages/lib/CATALOG.md) lists the available operations.
 
@@ -77,7 +77,7 @@ flowchart TD
   Assistant --> Types
 ```
 
-PDF generation in `packages/assistant` uses profile and section contracts from `packages/types`. Studio's portfolio metadata and branding live in `apps/devstudio/src/features/pageforge/portfolios/public` and use reusable SEO helpers from `public-packages/ui`.
+PDF generation in `packages/assistant` uses profile and section contracts from `packages/types`. Studio's portfolio metadata and branding live in `apps/devstudio/src/lib/pageforge/portfolios/public` and use reusable SEO helpers from `public-packages/ui`.
 
 ### Services and authorization packages
 
@@ -88,7 +88,7 @@ flowchart TD
   Assistant --> Services
   Services --> Shared["public-packages/services"]
   App --> Shared
-  App --> Billing["features/billing"]
+  App --> Billing["lib/billing"]
   Billing --> Shared
   Billing --> UI["public-packages/ui/billing"]
   Assistant --> Config["packages/config"]

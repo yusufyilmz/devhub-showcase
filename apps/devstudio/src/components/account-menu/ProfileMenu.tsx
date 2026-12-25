@@ -1,8 +1,8 @@
 import type { PageAction } from "@internal/types";
 
-import { trelloConfig } from "@/features/boards/services/get-config";
-import { jobAlertConfig } from "@/features/jobs/services/get-config";
-import { getHomeSession } from "@/features/platform/home/get-home-links";
+import { trelloConfig } from "@/lib/boards/get-config";
+import { jobAlertConfig } from "@/lib/jobs/get-config";
+import { getHomeSession } from "@/lib/platform/home/get-home-links";
 
 import { ProfileMenuClient } from "./ProfileMenuClient";
 

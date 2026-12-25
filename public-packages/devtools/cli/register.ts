@@ -114,6 +114,7 @@ export function registerCommands(program: Command) {
   register("lookup", "Search repository symbols and guides");
   register("skills", "Install, create, validate and link repository skills", "agents/skills/cli");
   register("storybook", "Manage Storybook titles", "storybook/cli");
+  register("testing", "Convert mocks to import paths", "testing/cli", process.cwd());
 
   program.commandsGroup("Git workflows");
   group(

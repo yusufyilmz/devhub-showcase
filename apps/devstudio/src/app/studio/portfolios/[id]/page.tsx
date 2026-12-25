@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 
 import { managedPortfolioWorkspace } from "@internal/lib/services/managed-portfolios";
 
-import { ManagedWorkspace } from "@/features/pageforge/portfolios/managed-portfolios/ManagedWorkspace";
+import { ManagedWorkspace } from "@/components/pageforge/portfolios/managed-portfolios/ManagedWorkspace";
 
 import {
   changeManagedPublicationAction,

@@ -4,7 +4,7 @@ import { GET } from "./route";
 
 const secret = vi.hoisted(() => "fixture-studio-scheduler-credential-32");
 vi.mock("@/env", () => ({ env: { CRON_SECRET: secret } }));
-vi.mock("@/features/fitness/services/owner", () => ({ fitnessOwner: vi.fn() }));
+vi.mock("@/lib/fitness/owner", () => ({ fitnessOwner: vi.fn() }));
 vi.mock("@mystudio/services/auth", () => ({ sameOrigin: vi.fn() }));
 describe("Studio reminder dispatch", () => {
   it("rejects missing and wrong credentials and never accepts a URL secret", async () => {

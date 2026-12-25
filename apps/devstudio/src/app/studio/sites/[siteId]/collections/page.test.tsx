@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import CollectionsPage from "./page";
 
 const mocks = vi.hoisted(() => ({ list: vi.fn(), review: vi.fn(), site: vi.fn() }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => ({ listPages: async () => [], readSite: mocks.site }),
 }));
 vi.mock("@internal/lib/services/pageforge-collections", () => ({
@@ -12,11 +12,11 @@ vi.mock("@internal/lib/services/pageforge-collections", () => ({
 vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => ({ review: mocks.review }),
 }));
-vi.mock("@/features/pageforge/publishing/domain-routing", () => ({
+vi.mock("@/lib/pageforge/publishing/domain-routing", () => ({
   getPageForgeCustomOrigin: async () => "https://example.com",
   pageForgePublicUrl: (_handle: string, path: string, origin: string) => `${origin}/${path}`,
 }));
-vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
+vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("not found");

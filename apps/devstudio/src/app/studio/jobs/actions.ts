@@ -1,9 +1,9 @@
 "use server";
 
-import { requireWorkspace } from "@/features/auth/services/get-auth";
-import { loadJobs } from "@/features/jobs/services/get-workspace";
-import { jobCommandFailure, submitJobCommand } from "@/features/jobs/services/job-command";
-import { submitJobResearch } from "@/features/jobs/services/job-research";
+import { requireWorkspace } from "@/lib/auth/get-auth";
+import { loadJobs } from "@/lib/jobs/get-workspace";
+import { jobCommandFailure, submitJobCommand } from "@/lib/jobs/job-command";
+import { submitJobResearch } from "@/lib/jobs/job-research";
 
 export async function changeJobAction(command: string) {
   return submitJobCommand(async () => command);

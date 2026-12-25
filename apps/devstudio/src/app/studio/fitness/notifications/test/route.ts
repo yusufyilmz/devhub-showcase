@@ -1,3 +1,3 @@
-import { fitnessNotifications } from "@/features/fitness/services/push-server";
+import { fitnessNotifications } from "@/lib/fitness/push-server";
 
 export const POST = fitnessNotifications.testNotification;

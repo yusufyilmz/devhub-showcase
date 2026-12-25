@@ -1,5 +1,5 @@
 import { SiteFooter } from "@/components/site-footer";
-import { getPageChrome } from "@/features/site/utils/page-chrome";
+import { getPageChrome } from "@/lib/site/page-chrome";
 
 export default async function HomeFooterSlot({
   searchParams,

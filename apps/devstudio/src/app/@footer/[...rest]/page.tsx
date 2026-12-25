@@ -1,5 +1,5 @@
 import { SiteFooter } from "@/components/site-footer";
-import { getPageChrome } from "@/features/site/utils/page-chrome";
+import { getPageChrome } from "@/lib/site/page-chrome";
 
 // The catch-all matches every other URL, so client navigation never keeps a stale footer.
 export default async function FooterSlot({

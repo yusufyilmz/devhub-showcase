@@ -10,7 +10,7 @@ For portfolios and sites that customers create. Their pages come from saved docu
    | A section or block | [repo-sections](../../repo-sections/SKILL.md) |
    | Portfolio page frame | [UI portfolio layouts](../../../../public-packages/ui/src/layout/portfolio/pages) |
    | PageForge page frame | [PageForge renderer](../../../../packages/pageforge/src/renderer) |
-   | Loading, access and metadata | [Public site](../../../../apps/devstudio/src/features/pageforge/public-site) and [public portfolio](../../../../apps/devstudio/src/features/pageforge/portfolios/public) |
+   | Loading, access and metadata | [Public site](../../../../apps/devstudio/src/components/pageforge/public-site) and [public portfolio](../../../../apps/devstudio/src/lib/pageforge/portfolios/public) |
    | A fixed route under `/[username]`, such as a visitor app page | `apps/devstudio/src/app/[username]/<path>`, with `PageMain` and `PageHeading` |
 
 3. Layouts, renderers and sections render no `main`; the root layout has it.

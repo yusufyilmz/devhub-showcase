@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { LocaleProvider } from "@internal/config/i18n/react";
 import { PageProviders as SharedPageProviders } from "@mystudio/ui/page-shell";
 
-import { themeStore } from "../features/theme/theme-store";
+import { themeStore } from "@/stores/theme/theme-store";
 
 type Props = {
   children: ReactNode;

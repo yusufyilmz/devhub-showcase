@@ -5,6 +5,7 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { runCli } from "../testing/support/run-cli.ts";
 import {
   findSymbol,
   getArtifactSection,
@@ -202,17 +203,14 @@ describe("native repository lookup and CLI", () => {
     fs.symlinkSync("/etc/hosts", path.join(root, "public-packages/ui/src/button.ts"));
     expect(findSymbol("Button", { root }).response.error?.code).toBe("unsafe_path");
   });
-  it("uses one command for matching sources, ids and bounded pages", () => {
+  it("uses one command for matching sources, ids and bounded pages", async () => {
     write("docs/buttons.md", "## Button\nButton examples");
     write("DESIGN.md", "## Button\nButton dimensions");
     write(".agents/skills/button/SKILL.md", "# Button guide");
     write("docs/designs/components.json", '[{"name":"Button"}]');
-    const run = (...args: string[]) =>
-      spawnSync(process.execPath, [cli, ...args], {
-        cwd: path.join(root, "public-packages/ui"),
-        encoding: "utf8",
-      });
-    const result = run("Button", "--max-tokens", "3000");
+    const cwd = path.join(root, "public-packages/ui");
+    const run = (...args: string[]) => runCli(cli, args, { cwd });
+    const result = await run("Button", "--max-tokens", "3000");
     expect(result.status, result.stderr).toBe(0);
     const response = JSON.parse(result.stdout);
     expect(response.sources).toMatchObject({
@@ -226,14 +224,16 @@ describe("native repository lookup and CLI", () => {
     });
     expect(countLookupTokens(result.stdout)).toBe(response.accounting.tokens);
     const id = response.results[0].id;
-    const full = JSON.parse(run(id).stdout);
+    const full = JSON.parse((await run(id)).stdout);
     expect(full.results[0].id).toBe(id);
-    const page = JSON.parse(run("Button", "--limit", "1").stdout);
+    const page = JSON.parse((await run("Button", "--limit", "1")).stdout);
     expect(page.hasMore).toBe(true);
-    expect(JSON.parse(run("Button", "--cursor", page.cursor).stdout).results[0].id).not.toBe(id);
-    expect(run("catalog", "Button").status).toBe(1);
+    expect(
+      JSON.parse((await run("Button", "--cursor", page.cursor)).stdout).results[0].id,
+    ).not.toBe(id);
+    expect((await run("catalog", "Button")).status).toBe(1);
   });
-  it("works with a different namespace, nested workspace paths and no optional design artifacts", () => {
+  it("works with a different namespace, nested workspace paths and no optional design artifacts", async () => {
     write("pnpm-workspace.yaml", "packages:\n  - modules/*/*\n");
     write(
       "modules/base/widgets/package.json",
@@ -242,9 +242,7 @@ describe("native repository lookup and CLI", () => {
     write("modules/base/widgets/index.ts", "export const Button=1;");
     write("modules/base/widgets/CATALOG.md", "## Button\nA widget");
     fs.unlinkSync(path.join(root, "DESIGN.md"));
-    const result = spawnSync(process.execPath, [cli, "Button", "--root", root], {
-      encoding: "utf8",
-    });
+    const result = await runCli(cli, ["Button", "--root", root]);
     expect(result.status, result.stderr).toBe(0);
     const response = JSON.parse(result.stdout);
     expect(response.sources).toMatchObject({ catalog: 1, design: 0, symbol: 1 });
@@ -287,12 +285,11 @@ describe("native repository lookup and CLI", () => {
     expect(pretty.stdout).toBe(`${JSON.stringify(JSON.parse(run().stdout), null, 2)}\n`);
     expect(pretty.stderr).toContain("jq not found");
   });
-  it("uses documented CLI exit codes for syntax errors, no match and tiny budgets", () => {
-    const run = (...args: string[]) =>
-      spawnSync(process.execPath, [cli, ...args, "--root", root], { encoding: "utf8" });
-    expect(run("absent").status).toBe(3);
-    expect(run("storage", "--max-tokens", "1").status).toBe(4);
-    expect(run("storage", "--limit", "0").status).toBe(2);
-    expect(run("storage", "--format", "xml").status).toBe(1);
+  it("uses documented CLI exit codes for syntax errors, no match and tiny budgets", async () => {
+    const run = (...args: string[]) => runCli(cli, [...args, "--root", root]);
+    expect((await run("absent")).status).toBe(3);
+    expect((await run("storage", "--max-tokens", "1")).status).toBe(4);
+    expect((await run("storage", "--limit", "0")).status).toBe(2);
+    expect((await run("storage", "--format", "xml")).status).toBe(1);
   });
 });

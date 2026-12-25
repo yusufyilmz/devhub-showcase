@@ -15,11 +15,11 @@ describe("Card", () => {
     ["subtle", "shadow-md"],
     ["elevated", "shadow-lg"],
     ["glass", "shadow-lg"],
-    ["ghost", undefined],
+    ["ghost", "shadow-none"],
   ] as const)("uses the resting shadow for %s", (type, shadow) => {
     render(<Card type={type} />);
     const classes = Array.from(screen.getByRole("article").classList);
-    expect(classes.filter((name) => name.startsWith("shadow-"))).toEqual(shadow ? [shadow] : []);
+    expect(classes.filter((name) => name.startsWith("shadow-"))).toEqual([shadow]);
   });
 
   it("allows the appearance or consumer to remove the default shadow", () => {
