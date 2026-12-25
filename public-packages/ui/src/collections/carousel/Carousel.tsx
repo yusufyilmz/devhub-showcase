@@ -12,11 +12,13 @@ import {
   useState,
 } from "react";
 
+import AutoScroll from "embla-carousel-auto-scroll";
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { ProgressSegment } from "../../feedback/progress/Progress";
+import { useRootAttribute } from "../../hooks/useRootAttribute";
 import { useMotionPreference } from "../../motion/useMotionPreference";
 import { cn } from "../../styles/cn";
 
@@ -27,14 +29,19 @@ type CarouselPlugin = UseCarouselParameters[1];
 
 /** Time between slides when `autoplay` is just `true`. */
 export const defaultAutoplayInterval = 5000;
+/** How far a gliding carousel moves in each frame, in pixels. */
+const glideSpeed = 0.8;
 
 export type CarouselProps = ComponentProps<"div"> & {
   /**
    * Slides on its own: `true` waits 5 seconds between slides, a number sets the wait in
    * milliseconds. It pauses on hover and keyboard focus, loops back to the first slide, and
    * stays still when the theme or device asks for reduced motion.
+   *
+   * `"glide"` scrolls without stopping, in a loop, like a marquee. It needs enough slides to loop,
+   * and also stays still when continuous effects are turned off.
    */
-  autoplay?: boolean | number;
+  autoplay?: boolean | number | "glide";
   opts?: CarouselOptions;
   orientation?: "horizontal" | "vertical";
   plugins?: CarouselPlugin;
@@ -44,7 +51,7 @@ export type CarouselProps = ComponentProps<"div"> & {
 type CarouselContextValue = {
   api: CarouselApi;
   /** Whether the carousel can slide on its own, and whether the user has paused it. */
-  autoplay: { enabled: boolean; paused: boolean; toggle: () => void };
+  autoplay: { enabled: boolean; paused: boolean; playing: boolean; toggle: () => void };
   canScrollNext: boolean;
   canScrollPrev: boolean;
   carouselRef: UseEmblaCarouselType[0];
@@ -82,11 +89,26 @@ export function Carousel({
   onMouseLeave,
   ...props
 }: CarouselProps) {
-  const [carouselRef, api] = useEmblaCarousel(
-    { ...opts, axis: orientation === "horizontal" ? "x" : "y" },
-    plugins,
+  const glide = autoplay === "glide";
+  // The effect below starts and stops the glide, so the plugin does neither by itself.
+  const [glidePlugin] = useState(() =>
+    AutoScroll({
+      playOnInit: false,
+      speed: glideSpeed,
+      stopOnFocusIn: false,
+      stopOnInteraction: false,
+      stopOnMouseEnter: false,
+    }),
   );
-  const { transitions } = useMotionPreference();
+  const [carouselRef, api] = useEmblaCarousel(
+    { ...opts, axis: orientation === "horizontal" ? "x" : "y", ...(glide && { loop: true }) },
+    glide ? [...(plugins ?? []), glidePlugin] : plugins,
+  );
+  const { decorative, transitions } = useMotionPreference();
+  const effectsAllowed = useRootAttribute("data-effect-allow-motion") !== "0";
+  const loopsAllowed = useRootAttribute("data-effect-allow-continuous") !== "0";
+  // Embla turns looping off when the slides cannot fill the view twice.
+  const [loops, setLoops] = useState(false);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -94,8 +116,11 @@ export function Carousel({
   const [userPaused, setUserPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const interval = autoplay === true ? defaultAutoplayInterval : autoplay || 0;
-  const enabled = interval > 0 && transitions;
+  const interval =
+    autoplay === true ? defaultAutoplayInterval : typeof autoplay === "number" ? autoplay : 0;
+  const enabled = glide
+    ? loops && transitions && decorative && effectsAllowed && loopsAllowed
+    : interval > 0 && transitions;
   const playing = enabled && !userPaused && !hovered && !focused;
 
   const syncState = useCallback((emblaApi: CarouselApi) => {
@@ -104,28 +129,57 @@ export function Carousel({
     setCanScrollNext(emblaApi.canScrollNext());
     setSelectedIndex(emblaApi.selectedScrollSnap());
     setSlideCount(emblaApi.scrollSnapList().length);
+    setLoops(emblaApi.internalEngine().options.loop);
   }, []);
 
+  /** A glide overrides a scroll, so it rests while the slides move. */
+  const rest = useCallback(() => api?.plugins().autoScroll?.reset(), [api]);
+
   const scrollPrev = useCallback(() => {
+    rest();
     api?.scrollPrev(!transitions);
-  }, [api, transitions]);
+  }, [api, rest, transitions]);
 
   const scrollNext = useCallback(() => {
+    rest();
     api?.scrollNext(!transitions);
-  }, [api, transitions]);
+  }, [api, rest, transitions]);
 
-  const scrollTo = (index: number) => api?.scrollTo(index, !transitions);
+  const scrollTo = (index: number) => {
+    rest();
+    api?.scrollTo(index, !transitions);
+  };
 
   // One timer per slide, so choosing a slide by hand restarts the wait.
   // biome-ignore lint/correctness/useExhaustiveDependencies: selectedIndex restarts the timer.
   useEffect(() => {
-    if (!api || !playing) return;
+    if (!api || !playing || glide) return;
     const timer = setTimeout(() => {
       if (api.canScrollNext()) api.scrollNext();
       else api.scrollTo(0);
     }, interval);
     return () => clearTimeout(timer);
-  }, [api, interval, playing, selectedIndex]);
+  }, [api, glide, interval, playing, selectedIndex]);
+
+  useEffect(() => {
+    if (!api || !glide) return;
+    const apply = () => {
+      const scroller = api.plugins().autoScroll;
+      if (playing) scroller?.play();
+      else scroller?.stop();
+    };
+    // A drag restarts the glide by itself. Stop it once it has started.
+    const hold = () => {
+      if (!playing) queueMicrotask(() => api.plugins().autoScroll?.stop());
+    };
+    apply();
+    api.on("reInit", apply);
+    api.on("autoScroll:play", hold);
+    return () => {
+      api.off("reInit", apply);
+      api.off("autoScroll:play", hold);
+    };
+  }, [api, glide, playing]);
 
   useEffect(() => {
     if (api && setApi) setApi(api);
@@ -177,7 +231,12 @@ export function Carousel({
     <CarouselContext.Provider
       value={{
         api,
-        autoplay: { enabled, paused: userPaused, toggle: () => setUserPaused((paused) => !paused) },
+        autoplay: {
+          enabled,
+          paused: userPaused,
+          playing,
+          toggle: () => setUserPaused((paused) => !paused),
+        },
         canScrollNext,
         canScrollPrev,
         carouselRef,
@@ -312,7 +371,7 @@ export function CarouselNext({
 
 /** Shows "current / total" and one indicator per slide. */
 export function CarouselStatus({ className, ...props }: ComponentProps<"div">) {
-  const { api, scrollTo, selectedIndex, slideCount } = useCarousel();
+  const { api, autoplay, scrollTo, selectedIndex, slideCount } = useCarousel();
 
   return (
     <div
@@ -320,7 +379,12 @@ export function CarouselStatus({ className, ...props }: ComponentProps<"div">) {
       data-slot="carousel-status"
       {...props}
     >
-      <span className="order-last whitespace-nowrap text-sm text-muted-foreground" role="status">
+      {/* A position that changes by itself is not announced. */}
+      <span
+        aria-live={autoplay.playing ? "off" : undefined}
+        className="order-last whitespace-nowrap text-sm text-muted-foreground"
+        role="status"
+      >
         {slideCount > 0 ? `${selectedIndex + 1} / ${slideCount}` : "0 / 0"}
       </span>
       <div className="flex flex-wrap items-center gap-s">

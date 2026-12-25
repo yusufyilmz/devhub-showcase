@@ -55,7 +55,7 @@ export function ShowcaseCarousel({
 
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-[20px]">
-      <Carousel opts={{ align: "start" }} setApi={setApi}>
+      <Carousel autoplay="glide" opts={{ align: "start" }} setApi={setApi}>
         <CarouselContent>
           {items.map((item, index) => (
             <CarouselItem className="basis-[88%] md:basis-[72%]" key={item.id}>

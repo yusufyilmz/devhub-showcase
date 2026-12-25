@@ -25,7 +25,7 @@ const faqLayouts = {
 } as const;
 
 const landingClass =
-  "my-[110px] grid grid-cols-[1fr_1.15fr] gap-[70px] border-t border-border pt-[65px] max-[1001px]:gap-[40px] max-[761px]:my-[65px] max-[761px]:grid-cols-[1fr] max-[761px]:gap-[28px] max-[761px]:pt-[45px]";
+  "my-[110px] grid grid-cols-[1fr_1.15fr] gap-[70px] border-t border-border pt-[65px] pb-0 max-[1001px]:gap-[40px] max-[761px]:my-[65px] max-[761px]:grid-cols-[1fr] max-[761px]:gap-[28px] max-[761px]:pt-[45px]";
 
 export function FAQBlock(props: FAQBlockProps) {
   return props.variant === "landing" ? <LandingFAQ {...props} /> : <StandardFAQ {...props} />;

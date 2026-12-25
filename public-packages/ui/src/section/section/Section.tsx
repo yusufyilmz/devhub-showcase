@@ -25,7 +25,7 @@ const layoutClasses = {
   custom: "",
   // Set `--landing-width` on an ancestor to change the widest column.
   landing:
-    "mx-auto w-[min(var(--landing-width,1200px),calc(100%-80px))] max-[1001px]:w-[calc(100%-52px)] max-[761px]:w-[calc(100%-40px)] max-[381px]:w-[calc(100%-32px)]",
+    "mx-auto pb-[5rem] w-[min(var(--landing-width,1200px),calc(100%-80px))] max-[1001px]:w-[calc(100%-52px)] max-[761px]:w-[calc(100%-40px)] max-[381px]:w-[calc(100%-32px)]",
   reading: "mx-auto w-full max-w-[47.5rem] gap-xl px-xl py-(--spacing-2xl)",
 } satisfies Record<SectionLayout, string>;
 

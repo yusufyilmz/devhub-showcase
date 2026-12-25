@@ -85,4 +85,17 @@ describe("Section", () => {
     expect(section.dataset.layout).toBe("landing");
     expect(section.className).toContain("var(--landing-width,1200px)");
   });
+
+  it("gives a landing section bottom padding that a caller can replace", () => {
+    render(
+      <>
+        <Section aria-label="Default" layout="landing" />
+        <Section aria-label="Custom" className="py-[90px]" layout="landing" />
+      </>,
+    );
+    expect(screen.getByRole("region", { name: "Default" }).classList).toContain("pb-[5rem]");
+    const custom = screen.getByRole("region", { name: "Custom" }).classList;
+    expect(custom).toContain("py-[90px]");
+    expect(custom).not.toContain("pb-[5rem]");
+  });
 });

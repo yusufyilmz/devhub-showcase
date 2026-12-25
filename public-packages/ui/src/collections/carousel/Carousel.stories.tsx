@@ -67,6 +67,46 @@ function CarouselExample(args: CarouselProps) {
   );
 }
 
+const tile = (name: string) => (
+  // biome-ignore lint/performance/noImgElement: same-origin Storybook artwork
+  <img alt="" className="size-full object-cover" src={`/examples/${name}.svg`} />
+);
+
+const items = [
+  { content: tile("atlas-interface"), id: "atlas", title: "Atlas interface" },
+  { content: tile("orbit-brand"), id: "editorial", title: "Editorial direction" },
+  { content: tile("form-study"), id: "public-packages", title: "A shared design language" },
+  { content: tile("signal-cover"), id: "quiet", title: "A quieter workspace" },
+];
+
+/** Narrow slides, so that there are enough of them to loop. */
+function GlideExample(args: CarouselProps) {
+  return (
+    <div className="mx-auto max-w-[1200px]">
+      <Carousel {...args} autoplay="glide">
+        <CarouselContent>
+          {items.map((item) => (
+            <CarouselItem className="basis-2/5" key={item.id}>
+              <article className="flex flex-col gap-xs">
+                <div className="aspect-video overflow-hidden rounded-md">{item.content}</div>
+                <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
+              </article>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <div className="flex items-center justify-between gap-md">
+          <CarouselPrevious />
+          <CarouselStatus />
+          <div className="flex items-center gap-xs">
+            <CarouselAutoplayToggle />
+            <CarouselNext />
+          </div>
+        </div>
+      </Carousel>
+    </div>
+  );
+}
+
 const carouselStory = {
   args: { "aria-label": "Featured projects" },
   render: (args) => <CarouselExample {...args} />,
@@ -112,6 +152,33 @@ export const Autoplay: CarouselStory = {
   },
 };
 
+/** Scrolls without stopping, in a loop. The same hover, focus and toggle pauses apply. */
+export const Glide: CarouselStory = {
+  ...carouselStory,
+  play: async ({ canvas, userEvent }) => {
+    const region = canvas.getByRole("region", { name: "Featured projects" });
+    const slide = canvas.getAllByRole("group")[0] as HTMLElement;
+    const position = () => slide.getBoundingClientRect().left;
+    const pause = () => new Promise((resolve) => setTimeout(resolve, 200));
+
+    await waitFor(() => expect(region).toHaveAttribute("data-autoplay", "playing"));
+    const start = position();
+    // The glide starts a second after it is told to.
+    await waitFor(() => expect(Math.abs(position() - start)).toBeGreaterThan(20), {
+      timeout: 4000,
+    });
+
+    await userEvent.click(canvas.getByRole("button", { name: "Pause autoplay" }));
+    await expect(region).toHaveAttribute("data-autoplay", "paused");
+    await waitFor(async () => {
+      const stopped = position();
+      await pause();
+      await expect(position()).toBe(stopped);
+    });
+  },
+  render: (args) => <GlideExample {...args} />,
+};
+
 export const AllVariants: CarouselStory = {
   ...carouselStory,
   render: () => (
@@ -123,22 +190,11 @@ export const AllVariants: CarouselStory = {
           <CarouselExample aria-label="Vertical projects" key="vertical" orientation="vertical" />,
         ],
         ["Autoplay", <CarouselExample aria-label="Autoplay projects" autoplay key="autoplay" />],
+        ["Glide", <GlideExample aria-label="Gliding projects" key="glide" />],
       ]}
     />
   ),
 };
-
-const tile = (name: string) => (
-  // biome-ignore lint/performance/noImgElement: same-origin Storybook artwork
-  <img alt="" className="size-full object-cover" src={`/examples/${name}.svg`} />
-);
-
-const items = [
-  { content: tile("atlas-interface"), id: "atlas", title: "Atlas interface" },
-  { content: tile("orbit-brand"), id: "editorial", title: "Editorial direction" },
-  { content: tile("form-study"), id: "public-packages", title: "A shared design language" },
-  { content: tile("signal-cover"), id: "quiet", title: "A quieter workspace" },
-];
 
 const contentCarouselStory = {
   args: {
