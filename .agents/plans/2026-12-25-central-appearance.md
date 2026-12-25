@@ -19,11 +19,11 @@ Paths are under `public-packages/ui/src` unless they start with `apps/`. These a
 | `theme/variables/preferences.ts` | `cleanThemePreferences` maps retired names (`themePreferenceAliases`) and drops invalid values. No `"use client"` | provider, document, account saves |
 | `theme/variables/attributes.ts` | `appearanceAttributes(values)`: the one rule for `data-*` and style variables | `apply/scope`, Storybook decorator |
 | `theme/variables/update.ts` | `updateAppearance`, `changeAppearance` | provider, `useAppearance`, picker |
-| `theme/variables/portfolio-themes.ts` | Generated from `packages/types/src/portfolio/themes.ts` with `devtools figma sync-ui-models`; `repo-cli.json` names it | provider, `PortfolioThemePicker` |
+| `theme/variables/portfolio-themes.ts` | Generated from `packages/types/src/portfolio/themes.ts` with `devtools figma sync-ui-models`; `repo-cli.json` names it | provider, `ThemePicker` |
 | `theme/variables/labels.ts`, `sections.ts` | `appearanceLabel`, `appearanceSections` | `theme/appearance` |
 | `theme/variables/index.ts` | Public as `@mystudio/ui/theme/appearance` | apps and packages |
 | `theme/apply/page/apply-theme.ts`, `bootstrap-script.ts` | Write the document at runtime and before paint. The script cannot import; values are inlined with `JSON.stringify` | `ThemeProvider`, devstudio `PageLayout` |
-| `theme/apply/scope/` | `ThemeScope` and `themeScopeAttributes`: theme one part of a page | previews, `PageLayout` |
+| `theme/apply/scope/` | `ThemeScopeProvider` and `themeScopeAttributes`: theme one part of a page | previews, `PageLayout` |
 | `theme/provider/` | `ThemeProvider`, store, `useAppearance`; `labels/AppearanceConfigProvider` holds words and hidden settings | apps |
 | `theme/appearance/` | Pickers and editors; `pickers/` holds color, palette and portfolio theme pickers | apps, PageForge |
 | `theme/demo/` | `PreviewTheme`, `ThemeChoices`: shipped preview and chooser cards | marketing and review pages |
@@ -67,11 +67,11 @@ Paths are under `public-packages/ui/src` unless they start with `apps/`. These a
 
 ### Ruled out and unknown
 
-- One `AppearanceProvider` replacing `ThemeProvider`, `ThemeScope` and `AppearanceConfigProvider`: rewrites saving, account sync and the pre-paint script, and changes both apps.
+- One `AppearanceProvider` replacing `ThemeProvider`, `ThemeScopeProvider` and `AppearanceConfigProvider`: rewrites saving, account sync and the pre-paint script, and changes both apps.
 - Widening `setValues` to accept a function: breaks hosts that pass a plain `(values) => void`.
 - **Unknown:** the effect gap is read from code, not seen in Firefox or Safari. P2 tests the missing variables; a browser check is in Verification.
 - Removing only duplicated code, without moving folders: tried first, the user rejected it as no restructure.
-- Removing `ThemeScope` (a second context): kept, scoped previews and `PageLayout` need it. It sits in `apply/scope`.
+- Removing `ThemeScopeProvider` (a second context): kept, scoped previews and `PageLayout` need it. It sits in `apply/scope`.
 
 ### Checksums
 
@@ -86,9 +86,9 @@ df9c8bd2dd311ce4337636aeb40d865bdb32d4d1  public-packages/ui/src/theme/variables
 0a711f3d1cd98d0686899eda37ce36f66ec3a36a  public-packages/ui/src/theme/variables/options.ts
 5812d6538e4db77586c1d73b4a0448b1c8c9c120  public-packages/ui/src/theme/variables/preferences.ts
 390af43ed3d6464319edd160d346bbc4d5c04989  public-packages/ui/src/theme/variables/index.ts
-25b0007e0b69a2b58b439fa77f0b25490173c4ab  public-packages/ui/src/theme/provider/ThemeProvider.tsx
-d0d0f2ab680b1fd120167832d79fbf29fdf7b368  public-packages/ui/src/theme/provider/useAppearance.ts
-c71b996d0bae10ab7c68a23d43c92fe694b3c5cb  public-packages/ui/src/theme/provider/index.ts
+25b0007e0b69a2b58b439fa77f0b25490173c4ab  public-packages/ui/src/theme/providers/ThemeProvider.tsx
+d0d0f2ab680b1fd120167832d79fbf29fdf7b368  public-packages/ui/src/theme/providers/useAppearance.ts
+c71b996d0bae10ab7c68a23d43c92fe694b3c5cb  public-packages/ui/src/theme/providers/index.ts
 fc98341a9b7bc758de1f8dd9a5d25003073a87f4  public-packages/ui/src/theme/appearance/AppearanceOptions.tsx
 3c59501412096c0e7973fd4844f15d1ff157d906  public-packages/ui/src/theme/appearance/ControlledAppearanceOptions.tsx
 3a5aca62bafd77777687c68c4fc4179b89a44b7b  public-packages/ui/src/navigation/theme-toggle/theme-context.ts
@@ -102,7 +102,7 @@ fc98341a9b7bc758de1f8dd9a5d25003073a87f4  public-packages/ui/src/theme/appearanc
 ```text
 useAppearance() → ThemeContext → ThemeProvider → store → applyDocumentTheme ─┐
 themeBootstrapScript (before paint) ────────────────────────────────────────┼─ one rule in theme/variables
-ThemeScope / PageLayout → themeScopeAttributes ─────────────────────────────┘
+ThemeScopeProvider / PageLayout → themeScopeAttributes ─────────────────────────────┘
 ```
 
 `theme/variables` (named `theme/model` in Steps 1 to 5) owns the rule: which keys become attributes and which also need a style variable. Writers keep their own handling of mode, theme and brand, which differ on purpose (restore, `brandReplacesTheme`). Saving and account sync do not change. `setAppearanceVariables` merges; `reset` clears.
@@ -132,7 +132,7 @@ It skips `mode`, `theme` and `brand`, names `container` as `data-container-size`
 3. Move `preferenceStyles` and the loop from `theme-scope/attributes.ts` into the new file; `themeScopeAttributes` adds only mode, theme and brand. Export both names from `theme/model/index.ts`.
 4. Run `pnpm test public-packages/ui/src/theme public-packages/ui/src/layout/page-shell`. Expected: all pass.
 
-**Accept when:** the new test and the existing `ThemeScope` and `PageLayout` tests pass.
+**Accept when:** the new test and the existing `ThemeScopeProvider` and `PageLayout` tests pass.
 
 ### Step 2: The document gets the effect variables
 
@@ -232,7 +232,7 @@ theme/
 **Work done:**
 
 1. Moved the folders above. Public subpaths that stay keep their names; `exports.config.json` lists them by hand and `pnpm generate:exports` fills `package.json`.
-2. Renamed `ThemeCustomizer` to `AppearanceCustomizer` and `ThemePicker` to `PortfolioThemePicker`. Import paths and story ids stay.
+2. Renamed `ThemeCustomizer` to `AppearanceCustomizer` and `ThemePicker` to `ThemePicker`. Import paths and story ids stay.
 3. Removed `./appearance-dialog` and `./appearance-options` (import from `./appearance`) and `./portfolio-appearance`.
 4. Moved the portfolio editor controls to `packages/pageforge/src/editor/portfolio/appearance/` (`AppearanceControls`, `HeroControls`, `ThemePreview`) with a new `ThemePreview.stories.tsx`.
 5. Split `ControlledAppearanceOptions` into `PreferenceField`, `ModeField`, `AppearanceToolbar`, `AppearanceSteps`, `categories.ts`, `search.ts`; merged small type and index files into their owners.

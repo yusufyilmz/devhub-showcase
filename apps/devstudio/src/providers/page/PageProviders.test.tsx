@@ -6,10 +6,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { accountPreferenceSession, companionStorage } from "@internal/assistant/companion";
 import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
 import { AgentCompanion } from "@mystudio/ui/agent-companion";
-import { CompanionSettings } from "@mystudio/ui/appearance";
-import { Dialog } from "@mystudio/ui/dialog";
-import { useThemeControls } from "@mystudio/ui/theme/provider";
-import { PortfolioAppearanceDialogContent } from "@mystudio/ui/theme-toggle";
+import { AppearanceOptions, CompanionSettings } from "@mystudio/ui/appearance";
+import { Dialog, DialogContent } from "@mystudio/ui/dialog";
+import { useThemeControls } from "@mystudio/ui/theme/providers";
 import { useToast } from "@mystudio/ui/toast";
 
 import { themeStore } from "@/stores/theme-store";
@@ -88,7 +87,13 @@ describe("PageProviders", () => {
     render(
       <PageProviders accent="cyan" defaultMode="dark" defaultTheme="platform">
         <Dialog defaultOpen>
-          <PortfolioAppearanceDialogContent />
+          <DialogContent
+            bodyClassName="min-h-0 overflow-y-auto rounded-none bg-none p-0"
+            className="portfolio-appearance-dialog"
+            title={"Portfolio appearance"}
+          >
+            <AppearanceOptions />
+          </DialogContent>
         </Dialog>
       </PageProviders>,
     );

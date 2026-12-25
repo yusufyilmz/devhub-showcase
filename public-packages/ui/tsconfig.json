@@ -16,6 +16,9 @@
     "noUncheckedSideEffectImports": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
+    "paths": {
+      "@/ui/*": ["./src/*"]
+    },
     "resolveJsonModule": true,
     "resolvePackageJsonImports": true,
     "skipLibCheck": true,

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { accountPreferenceSession } from "@internal/assistant/companion";
 import type { ThemeOverrides } from "@mystudio/ui/theme/document";
-import { type ThemeAccountConnection, useThemeSync } from "@mystudio/ui/theme/provider";
+import { type ThemeAccountConnection, useThemeSync } from "@mystudio/ui/theme/providers";
 
 import { readAccountPreferencesAction } from "@/actions/account/account-preferences-action";
 import { appConfig } from "@/config/app";

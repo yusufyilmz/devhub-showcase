@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { PreviewThemeFrame } from "./PreviewTheme";
+import { ThemePreviewFrame } from "./PreviewTheme";
 
 const meta = {
   args: {
@@ -13,11 +13,11 @@ const meta = {
     ),
     theme: "studio",
   },
-  component: PreviewThemeFrame,
+  component: ThemePreviewFrame,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
   title: "UI/Theme/Demo/Preview Theme",
-} satisfies Meta<typeof PreviewThemeFrame>;
+} satisfies Meta<typeof ThemePreviewFrame>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -29,8 +29,8 @@ export const Flat: Story = { args: { accent: "orange", flat: true, theme: "paper
 export const Variants: Story = {
   render: (args) => (
     <div className="grid gap-xl">
-      <PreviewThemeFrame {...args} />
-      <PreviewThemeFrame {...args} accent="orange" flat theme="paper" />
+      <ThemePreviewFrame {...args} />
+      <ThemePreviewFrame {...args} accent="orange" flat theme="paper" />
     </div>
   ),
 };

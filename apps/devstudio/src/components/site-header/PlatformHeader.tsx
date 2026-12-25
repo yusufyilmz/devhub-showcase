@@ -6,7 +6,7 @@ import type { Locale } from "@internal/config/i18n";
 import { Brand } from "@mystudio/ui/brand";
 import { Button } from "@mystudio/ui/button";
 import { PageHeader } from "@mystudio/ui/header";
-import { ThemeToggle } from "@mystudio/ui/theme-toggle";
+import { ThemeSettingsToggle } from "@mystudio/ui/theme/controls";
 
 import { platformLayoutLabels } from "../../lib/i18n/labels";
 
@@ -60,7 +60,7 @@ export function PlatformHeader({
       settings={
         <>
           {language && <div className="hidden md:block">{language}</div>}
-          <ThemeToggle
+          <ThemeSettingsToggle
             companionLabels={companionLabels}
             labels={{ dark: labels.switchToDark, light: labels.switchToLight }}
           />

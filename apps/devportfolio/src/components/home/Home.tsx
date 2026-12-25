@@ -6,7 +6,7 @@ import { Background } from "@mystudio/ui/background";
 import { Button } from "@mystudio/ui/button";
 import { Media } from "@mystudio/ui/media";
 import { PageMain } from "@mystudio/ui/page-shell";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { homeCopy } from "@/config/home/copy";
 import { examples } from "@/config/home/examples";
@@ -26,7 +26,7 @@ function FeaturedPortfolio({ locale }: { locale: Locale }) {
       >
         <span className="absolute top-0 left-1/2 size-3 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_16px_var(--primary)]" />
       </div>
-      <ThemeScope
+      <ThemeScopeProvider
         brand="violet"
         className="mx-3 overflow-hidden rounded-2xl border border-border shadow-xl sm:mx-8"
         mode="light"
@@ -70,7 +70,7 @@ function FeaturedPortfolio({ locale }: { locale: Locale }) {
             </span>
           </div>
         </a>
-      </ThemeScope>
+      </ThemeScopeProvider>
       <div className="relative -mt-2 flex justify-end sm:-mt-11">
         <Button
           className="h-auto gap-3 rounded-xl border border-border bg-card px-4 py-3 text-card-foreground shadow-lg hover:bg-muted"
@@ -112,7 +112,7 @@ function Gallery({ locale }: { locale: Locale }) {
             key={href}
             lang="en"
           >
-            <ThemeScope
+            <ThemeScopeProvider
               className="overflow-hidden rounded-2xl border border-border p-4 shadow-sm transition-shadow group-hover:shadow-md motion-reduce:transition-none"
               mode={profile.appearance?.defaultTheme === "light" ? "light" : "dark"}
               theme={theme}
@@ -128,7 +128,7 @@ function Gallery({ locale }: { locale: Locale }) {
                 imageUrl={profile.projects[0]?.coverImage ?? undefined}
                 title={profile.projects[0]?.name ?? profile.name}
               />
-            </ThemeScope>
+            </ThemeScopeProvider>
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="text-lg font-semibold group-hover:underline">{profile.name}</h3>

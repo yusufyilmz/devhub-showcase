@@ -5,7 +5,7 @@ import { getMessages, type Locale } from "@internal/config/i18n";
 import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
 import type { CompanionLayoutStorage } from "@mystudio/ui/agent-companion";
 import { PageProviders as SharedPageProviders } from "@mystudio/ui/page-shell";
-import type { ThemeProviderProps } from "@mystudio/ui/theme/provider";
+import type { ThemeProviderProps } from "@mystudio/ui/theme/providers";
 
 import { themeStore } from "@/stores/theme-store";
 

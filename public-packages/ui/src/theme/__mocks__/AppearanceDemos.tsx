@@ -6,13 +6,13 @@ import { ArrowUpRight, Eye } from "lucide-react";
 import { Button } from "../../actions/button";
 import { CardGroup } from "../../cards/card/CardGroup";
 import { LayoutPicker } from "../../editors/layout-picker";
-import { AppearanceCustomizer } from "../appearance/AppearanceCustomizer";
+import { AppearanceCustomizer } from "../appearance/appearance-customizer/AppearanceCustomizer";
 import {
   ControlledAppearanceOptions,
   type ControlledAppearanceOptionsProps,
-} from "../appearance/ControlledAppearanceOptions";
-import { ThemeScope } from "../apply/scope";
-import { useAppearance } from "../provider/useAppearance";
+} from "../appearance/appearance-options/ControlledAppearanceOptions";
+import { useAppearance } from "../providers/theme-provider/useAppearance";
+import { ThemeScopeProvider } from "../providers/theme-scope";
 import { type AppearancePatch, type AppearanceValues, interfaceThemePresets } from "../variables";
 import { getPortfolioThemeAppearance } from "../variables/portfolio-themes";
 
@@ -65,7 +65,7 @@ export function EditorPreview({
         onReset={reset}
         onValueChange={(key, value) => setAppearanceVariables({ [key]: value } as AppearancePatch)}
         preview={
-          <ThemeScope
+          <ThemeScopeProvider
             appearance={appearance}
             brand={values.brand}
             className={
@@ -121,7 +121,7 @@ export function EditorPreview({
                 Explore projects <ArrowUpRight className="text-inherit" size={16} />
               </span>
             </article>
-          </ThemeScope>
+          </ThemeScopeProvider>
         }
         previewHeader={
           orbit && (
@@ -148,7 +148,7 @@ export function EffectsPreview() {
   const [replay, setReplay] = useState(0);
   return (
     <div className="mx-auto grid max-w-xl gap-lg p-md">
-      <ThemeScope
+      <ThemeScopeProvider
         appearance={values}
         aria-label="Effect preview"
         className="grid gap-md rounded-lg p-lg"
@@ -188,7 +188,7 @@ export function EffectsPreview() {
             </div>
           ))}
         </CardGroup>
-      </ThemeScope>
+      </ThemeScopeProvider>
       <ControlledAppearanceOptions
         onModeChange={() => undefined}
         onValueChange={(key, value) => setValues((current) => ({ ...current, [key]: value }))}

@@ -6,7 +6,7 @@ import { expect, screen, waitFor } from "storybook/test";
 
 import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { MenuItems } from "../navigation-menu";
 import { MobileMenu, type MobileMenuProps } from "./MobileMenu";
 
@@ -61,13 +61,13 @@ export const DarkStatic: Story = {
   args: { open: true },
   decorators: [
     (Story) => (
-      <ThemeScope
+      <ThemeScopeProvider
         appearance={{ transition: "none" }}
         className="w-full max-w-[375px] p-md"
         mode="dark"
       >
         <Story />
-      </ThemeScope>
+      </ThemeScopeProvider>
     ),
   ],
 };
@@ -121,14 +121,14 @@ export const AllVariants: Story = {
         ],
         [
           "Dark menu",
-          <ThemeScope
+          <ThemeScopeProvider
             appearance={{ transition: "none" }}
             className="rounded-lg bg-background p-md"
             key="dark-menu"
             mode="dark"
           >
             <MobileMenuExample {...args} label="Open dark portfolio menu" />
-          </ThemeScope>,
+          </ThemeScopeProvider>,
         ],
       ]}
     />

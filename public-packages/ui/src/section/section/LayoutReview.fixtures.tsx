@@ -38,8 +38,8 @@ import { useMotionPreference } from "../../motion/useMotionPreference";
 import { Brand } from "../../navigation/brand";
 import { LanguageSelector } from "../../navigation/language-selector";
 import { QuickLinkItem, QuickLinks } from "../../navigation/quick-links";
-import { ThemeScope } from "../../theme/apply/scope";
-import { type ThemeMode, ThemeModeSwitch } from "../../theme/theme-toggle";
+import { type ThemeMode, ThemeModeSwitch } from "../../theme/controls";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { Typography } from "../../typography/typography";
 import { CollectionGrid } from "../collection-grid";
 import { SectionBackground } from "../section-background";
@@ -261,7 +261,7 @@ function PagePreview({ initialAppearance }: { initialAppearance: PreviewAppearan
         onAppearanceChange={changeTheme}
         onDeviceChange={setDevice}
       />
-      <ThemeScope
+      <ThemeScopeProvider
         className={`grid min-w-0 gap-md ${phone ? "max-w-[375px]" : "w-full"}`}
         mode={appearance}
       >
@@ -339,7 +339,7 @@ function PagePreview({ initialAppearance }: { initialAppearance: PreviewAppearan
           }
           viewport={phone ? "mobile" : "desktop"}
         />
-      </ThemeScope>
+      </ThemeScopeProvider>
     </section>
   );
 }
@@ -354,7 +354,7 @@ export function ResponsiveLayoutReview() {
         {(["wide", "compact"] as const).map((layout) => {
           const compact = layout === "compact";
           return (
-            <ThemeScope
+            <ThemeScopeProvider
               appearance={compact ? { animation: "none", transition: "none" } : undefined}
               className={`grid min-w-0 gap-lg rounded-2xl border border-border ${compact ? "max-w-[407px] p-md" : "max-w-[808px] p-lg"}`}
               key={layout}
@@ -404,7 +404,7 @@ export function ResponsiveLayoutReview() {
                 </div>
               </div>
               <PagePreview initialAppearance={compact ? "dark" : "light"} />
-            </ThemeScope>
+            </ThemeScopeProvider>
           );
         })}
       </div>
@@ -443,7 +443,7 @@ export function LayoutSurfacePatterns() {
       </Typography>
       <div className="flex flex-wrap items-start gap-md">
         {patterns.map(({ label, mode, ...colors }) => (
-          <ThemeScope
+          <ThemeScopeProvider
             {...colors}
             className="grid w-full max-w-72 gap-md rounded-lg border border-border p-md"
             key={label}
@@ -489,7 +489,7 @@ export function LayoutSurfacePatterns() {
               <ListItem>Review your changes</ListItem>
               <ListItem>Publish when ready</ListItem>
             </List>
-          </ThemeScope>
+          </ThemeScopeProvider>
         ))}
       </div>
     </main>

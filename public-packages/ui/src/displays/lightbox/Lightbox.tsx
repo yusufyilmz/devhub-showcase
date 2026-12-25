@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { Button, buttonVariants } from "../../actions/button";
 import { useReturnFocus } from "../../overlays/useReturnFocus";
 import { cn } from "../../styles/cn";
-import { useThemeScope } from "../../theme/apply/scope/context";
+import { useThemeScope } from "../../theme/providers/theme-scope/theme-scope-context";
 
 export type LightboxItem = {
   id: string;

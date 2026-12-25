@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { useMotionPreference } from "../../motion/useMotionPreference";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { ContentText } from "../../typography/content-text";
 import { Eyebrow } from "../../typography/eyebrow";
 import { PageHeading } from "../../typography/page-heading";
@@ -57,7 +57,7 @@ export function TypographyAppearances() {
       </Typography>
       <div className="grid gap-lg min-[2576px]:grid-cols-2">
         {(["light", "dark"] as const).map((mode) => (
-          <ThemeScope
+          <ThemeScopeProvider
             className="grid min-w-0 gap-lg rounded-2xl border p-lg"
             key={mode}
             mode={mode}
@@ -138,7 +138,7 @@ export function TypographyAppearances() {
                 />
               </div>
             </section>
-          </ThemeScope>
+          </ThemeScopeProvider>
         ))}
       </div>
     </main>

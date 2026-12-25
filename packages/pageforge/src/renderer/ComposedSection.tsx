@@ -28,7 +28,7 @@ import {
   semanticCopy,
   visibilityClasses,
 } from "@mystudio/ui/sections/preview";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { resolveBoundText } from "../document/pages";
 import { isSearchCollection } from "../document/sections/block-layout";
@@ -119,7 +119,7 @@ function card(node: CardNode, host: Host, collection: Collection, headingLevel: 
           title: interactive(collection) && collection !== "index" ? undefined : title,
         };
   return (
-    <ThemeScope {...scopeProps(theme)}>
+    <ThemeScopeProvider {...scopeProps(theme)}>
       <SurfaceCard
         actions={actions(node.actions, host, undefined, title)}
         description={copy.description}
@@ -138,7 +138,7 @@ function card(node: CardNode, host: Host, collection: Collection, headingLevel: 
         ) : null}
         {node.kind === "service" && node.item.url && <a href={node.item.url}>{node.item.title}</a>}
       </SurfaceCard>
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 function sectionLocale(host: Host) {
@@ -313,7 +313,7 @@ function decoration(background: Body["background"]) {
   );
 }
 
-// ThemeScope normally paints a matching backdrop when the palette changes.
+// ThemeScopeProvider normally paints a matching backdrop when the palette changes.
 // Transparent sections instead need the text colors of the surface underneath.
 const transparentSurface = {
   "--foreground": "inherit",
@@ -472,7 +472,7 @@ export function ComposedSection({
   }
   const body = renderSectionBody<ReactNode>(content, {
     block: (node, parent) => (
-      <ThemeScope
+      <ThemeScopeProvider
         {...scopeProps(node.theme)}
         className={visibilityClasses(host.device, node.visibility)}
         data-block={tools ? node.id : undefined}
@@ -483,7 +483,7 @@ export function ComposedSection({
       >
         {leaf(node, host, parent?.collection, header?.level === 1 ? 2 : 3)}
         {tools?.block(node)}
-      </ThemeScope>
+      </ThemeScopeProvider>
     ),
     device: host.device,
     group: (node, children, visible) => {
@@ -506,16 +506,16 @@ export function ComposedSection({
       );
       const visibility = visibilityClasses(host.device, node.visibility);
       return node.theme || visibility ? (
-        <ThemeScope className={visibility} key={node.id} {...scopeProps(node.theme)}>
+        <ThemeScopeProvider className={visibility} key={node.id} {...scopeProps(node.theme)}>
           {group}
-        </ThemeScope>
+        </ThemeScopeProvider>
       ) : (
         group
       );
     },
   });
   return (
-    <ThemeScope
+    <ThemeScopeProvider
       {...scopeProps(theme)}
       style={transparent ? transparentSurface : filledSurface(background)}
     >
@@ -552,6 +552,6 @@ export function ComposedSection({
           />
         )}
       </Section>
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }

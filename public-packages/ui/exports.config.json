@@ -18,7 +18,6 @@
     "./cn": "./src/styles/cn.ts",
     "./code-block": "./src/displays/code/CodeBlock.tsx",
     "./collapsible": "./src/collections/disclosure-item/Collapsible.tsx",
-    "./color-picker": "./src/theme/pickers/ColorPicker.tsx",
     "./comment-composer": "./src/socials/comment/index.ts",
     "./comment-item": "./src/socials/comment/index.ts",
     "./comment-reactions": "./src/socials/comment/index.ts",
@@ -106,15 +105,15 @@
     },
     "./stat-counter": "./src/effects/text/StatCounter.tsx",
     "./team-switcher": "./src/navigation/sidebar/TeamSwitcher.tsx",
-    "./theme-choices": "./src/theme/preview/ThemeChoices.tsx",
-    "./theme-customizer": "./src/theme/appearance/AppearanceCustomizer.tsx",
-    "./theme-picker": "./src/theme/pickers/PortfolioThemePicker.tsx",
+    "./theme-choices": "./src/theme/pickers/theme-choices/ThemeChoices.tsx",
+    "./theme-customizer": "./src/theme/appearance/appearance-customizer/AppearanceCustomizer.tsx",
     "./theme-preview-block": "./src/theme/preview/ThemePreviewBlock.tsx",
-    "./theme-scope": "./src/theme/apply/scope/index.ts",
     "./theme/appearance": "./src/theme/variables/index.ts",
-    "./theme/context": "./src/theme/provider/theme-context.ts",
+    "./theme/context": "./src/theme/providers/theme-provider/theme-context.ts",
+    "./theme/controls": "./src/theme/controls/index.ts",
     "./theme/document": "./src/theme/apply/page/index.ts",
-    "./theme/provider": "./src/theme/provider/index.ts",
+    "./theme/pickers": "./src/theme/pickers/index.ts",
+    "./theme/providers": "./src/theme/providers/index.ts",
     "./timeline-item": "./src/collections/timeline/TimelineItem.tsx",
     "./tokens.css": {
       "default": "./src/styles/tokens/index.css",
@@ -158,7 +157,6 @@
     "socials/comment",
     "socials/message",
     "theme/preview",
-    "theme/provider",
     "theme/variables"
   ]
 }

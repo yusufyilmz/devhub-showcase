@@ -9,7 +9,7 @@ import { CatalogPicker } from "@mystudio/ui/catalog-picker";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
 import { Search } from "@mystudio/ui/icons";
 import type { AppearanceValues } from "@mystudio/ui/theme/appearance";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { previewTheme } from "./appearance";
 import { ComponentLayout } from "./ComponentCustomizer";
@@ -88,7 +88,7 @@ function Catalog<T extends Entry>({
       filterLabel={action ? "Search library" : "Find a section"}
       onQueryChange={setQuery}
       preview={
-        <ThemeScope
+        <ThemeScopeProvider
           {...previewTheme(theme)}
           aria-label={`${name} example`}
           className={styles.preview}
@@ -97,7 +97,7 @@ function Catalog<T extends Entry>({
           tabIndex={0}
         >
           <Example item={current} />
-        </ThemeScope>
+        </ThemeScopeProvider>
       }
       previewHeader={
         <div className={styles.header}>
@@ -155,9 +155,9 @@ function Catalog<T extends Entry>({
               </span>
             </Button>
             <div aria-hidden="true" className={styles.thumbnail} inert>
-              <ThemeScope {...previewTheme(theme)}>
+              <ThemeScopeProvider {...previewTheme(theme)}>
                 <Example item={entry} />
-              </ThemeScope>
+              </ThemeScopeProvider>
             </div>
           </div>
         );

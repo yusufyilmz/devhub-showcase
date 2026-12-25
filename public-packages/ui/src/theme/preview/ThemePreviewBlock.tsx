@@ -3,8 +3,8 @@ import { PortfolioPreview } from "../../displays/portfolio-preview";
 import { Section } from "../../section/section";
 import { SectionHeading } from "../../section/section-heading";
 import { cn } from "../../styles/cn";
-import { ThemeDemoPicker } from "../pickers/ThemeDemoPicker";
 import { PreviewThemeBoundary } from "./PreviewTheme";
+import { ThemeDemoPicker } from "./theme-demo-picker/ThemeDemoPicker";
 import type { ThemePreviewBlockProps } from "./types";
 
 const panel = "h-full p-[24px]";

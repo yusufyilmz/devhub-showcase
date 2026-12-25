@@ -4,7 +4,7 @@ import { expect } from "storybook/test";
 
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { AppearanceOptions } from "../../theme/appearance";
-import { createThemeStore } from "../../theme/provider";
+import { createThemeStore } from "../../theme/providers";
 import { PageProviders } from "./PageProviders";
 
 // A separate key keeps the preview's own theme untouched.

@@ -10,7 +10,7 @@ import { Button } from "@mystudio/ui/button";
 import { ChatContextBadge } from "@mystudio/ui/chat-context-badge";
 import { ChatWindow } from "@mystudio/ui/chat-window";
 import { Header } from "@mystudio/ui/header";
-import { ThemeToggle } from "@mystudio/ui/theme-toggle";
+import { ThemeSettingsToggle } from "@mystudio/ui/theme/controls";
 
 import { Conversation, ConversationError } from "./Conversation";
 import { chatWindowCopy } from "./copy";
@@ -136,7 +136,7 @@ export function ChatScreen({
           }
           settings={
             <>
-              <ThemeToggle companionLabels={help} />
+              <ThemeSettingsToggle companionLabels={help} />
               {accountMenu}
             </>
           }

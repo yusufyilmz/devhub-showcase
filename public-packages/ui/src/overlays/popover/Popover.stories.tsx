@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { Popover, PopoverContent, PopoverTrigger } from "./Popover";
 
 const meta = {
@@ -133,16 +133,16 @@ export const Appearance: Story = {
   render: () => (
     <div className="flex flex-wrap gap-md">
       {appearanceCases.map(({ shadow, spacing }) => (
-        <ThemeScope appearance={{ shadow, spacing }} key={shadow}>
+        <ThemeScopeProvider appearance={{ shadow, spacing }} key={shadow}>
           <Popover>
             <PopoverTrigger asChild>
               <Button variant="outline">{`${spacing}, ${shadow} shadow`}</Button>
             </PopoverTrigger>
             <PopoverContent description="Choose how content appears." title="Reading view" />
           </Popover>
-        </ThemeScope>
+        </ThemeScopeProvider>
       ))}
-      <ThemeScope appearance={{ spacing: "spacious" }}>
+      <ThemeScopeProvider appearance={{ spacing: "spacious" }}>
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="outline">Override inline spacing</Button>
@@ -153,7 +153,7 @@ export const Appearance: Story = {
             title="Reading view"
           />
         </Popover>
-      </ThemeScope>
+      </ThemeScopeProvider>
     </div>
   ),
 };

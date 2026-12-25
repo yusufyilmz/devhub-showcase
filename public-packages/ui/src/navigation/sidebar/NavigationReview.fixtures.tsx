@@ -31,8 +31,8 @@ import { Header } from "../../layout/header";
 import { useMotionPreference } from "../../motion/useMotionPreference";
 import { DropdownMenuItem, DropdownMenuSeparator } from "../../overlays/dropdown-menu";
 import { MenuItem } from "../../overlays/menu-item";
-import { ThemeScope, type ThemeScopeMode } from "../../theme/apply/scope";
-import { ThemeModeSwitch } from "../../theme/theme-toggle";
+import { ThemeModeSwitch } from "../../theme/controls";
+import { type ThemeScopeMode, ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { Typography } from "../../typography/typography";
 import { Brand, Wordmark } from "../brand";
 import { LanguageSelector } from "../language-selector";
@@ -322,7 +322,7 @@ export function NavigationResponsiveSurfaces() {
       </Typography>
       <div className="grid gap-lg sm:grid-cols-2">
         {(["light", "dark"] as const).map((mode) => (
-          <ThemeScope
+          <ThemeScopeProvider
             appearance={mode === "dark" ? { transition: "none" } : undefined}
             className="grid max-w-lg min-w-0 content-start gap-md rounded-xl border border-border p-md"
             key={mode}
@@ -350,7 +350,7 @@ export function NavigationResponsiveSurfaces() {
                 My portfolio
               </MenuItem>
             </div>
-          </ThemeScope>
+          </ThemeScopeProvider>
         ))}
       </div>
     </main>
@@ -361,7 +361,11 @@ export function NavigationDarkReview() {
   const [mode, setMode] = useState<ThemeScopeMode>("dark");
 
   return (
-    <ThemeScope className="rounded-xl border border-border p-md" mode={mode} theme="platform">
+    <ThemeScopeProvider
+      className="rounded-xl border border-border p-md"
+      mode={mode}
+      theme="platform"
+    >
       <SkipLink href="#navigation-review-content" />
       <main className="grid gap-lg" id="navigation-review-content" tabIndex={-1}>
         <Typography as="h1" className="text-2xl font-semibold" variant="inherit">
@@ -438,6 +442,6 @@ export function NavigationDarkReview() {
           <ReviewSidebar collapsed />
         </div>
       </main>
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }

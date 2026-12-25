@@ -1,11 +1,11 @@
+export { ThemeChoices, type ThemeChoicesProps } from "../pickers/theme-choices/ThemeChoices";
 export {
   PreviewThemeBoundary,
-  PreviewThemeFrame,
-  type PreviewThemeFrameProps,
-  PreviewThemeProvider,
-  SharedPreviewThemeFrame,
-  usePreviewTheme,
+  SharedThemePreviewFrame,
+  ThemePreviewFrame,
+  type ThemePreviewFrameProps,
+  ThemePreviewProvider,
+  useThemePreview,
 } from "./PreviewTheme";
-export { ThemeChoices, type ThemeChoicesProps } from "./ThemeChoices";
 export { ThemePreviewBlock } from "./ThemePreviewBlock";
 export type { ThemePreviewBlockProps } from "./types";

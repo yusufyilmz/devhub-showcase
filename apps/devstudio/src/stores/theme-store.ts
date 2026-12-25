@@ -1,6 +1,6 @@
 "use client";
 
-import { createThemeStore } from "@mystudio/ui/theme/provider";
+import { createThemeStore } from "@mystudio/ui/theme/providers";
 
 import { themeStorage } from "../lib/account/theme-storage";
 

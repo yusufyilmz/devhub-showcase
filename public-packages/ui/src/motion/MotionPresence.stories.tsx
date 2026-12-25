@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { StoryGallery } from "../__mocks__/StoryGallery";
-import { ThemeScope } from "../theme/apply/scope";
+import { ThemeScopeProvider } from "../theme/providers/theme-scope";
 import { MotionPresence, type MotionPresenceProps } from "./MotionPresence";
 import { useMotionPreference } from "./useMotionPreference";
 
@@ -137,11 +137,14 @@ export const PresenceExit: Story = { render: () => <Presence /> };
 /** The "None" preferences. The device's reduced-motion setting has the same result. */
 export const PreferenceNone: Story = {
   render: () => (
-    <ThemeScope appearance={{ animation: "none", transition: "none" }} className="grid gap-lg">
+    <ThemeScopeProvider
+      appearance={{ animation: "none", transition: "none" }}
+      className="grid gap-lg"
+    >
       <Entrances />
       <Decorative />
       <Presence />
-    </ThemeScope>
+    </ThemeScopeProvider>
   ),
 };
 

@@ -20,7 +20,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@mystudio/ui/popover";
 import { PreviewFrame } from "@mystudio/ui/preview-frame";
 import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
 import { Sidebar } from "@mystudio/ui/sidebar";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 import { Toolbar } from "@mystudio/ui/toolbar";
 
 import { Choices } from "./Choices";
@@ -269,7 +269,7 @@ function PagePanel({ panel, sidebars, side, ...tools }: PagePanelProps) {
 function FocusedSection({ study, item, reset }: { study: Study; item: Item; reset: () => void }) {
   if (!study.session) return null;
   return (
-    <ThemeScope mode="dark" theme="platform">
+    <ThemeScopeProvider mode="dark" theme="platform">
       <SectionPlayground
         editor
         local={
@@ -296,7 +296,7 @@ function FocusedSection({ study, item, reset }: { study: Study; item: Item; rese
         }}
         simple
       />
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 
@@ -356,7 +356,7 @@ export function PageBuilderStudy({
   if (study.session && item)
     return <FocusedSection item={item} reset={panel.reset} study={study} />;
   return (
-    <ThemeScope mode="dark" theme="platform">
+    <ThemeScopeProvider mode="dark" theme="platform">
       <main
         className={`${shared.builder} ${css.builder}`}
         data-dock={panel.dockPosition}
@@ -410,6 +410,6 @@ export function PageBuilderStudy({
           </>
         )}
       </main>
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }

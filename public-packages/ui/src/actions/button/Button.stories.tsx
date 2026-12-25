@@ -4,7 +4,7 @@ import { expect, fn, userEvent, within } from "storybook/test";
 
 import { figmaDesign } from "../../__mocks__/figma-design";
 import { GroupedVariantGallery, VariantGallery } from "../../__mocks__/VariantGallery";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { Button } from "./Button";
 import type { ButtonAppearance, ButtonEffect, ButtonMotion } from "./index";
 
@@ -568,20 +568,20 @@ export const ExpressiveButtonAppearancesAndEffects: ExpressiveButtonStory = {
   parameters: { layout: "padded" },
   render: () => (
     <div className="grid gap-4">
-      <ThemeScope
+      <ThemeScopeProvider
         className="grid gap-3 rounded-lg border border-border bg-background p-4"
         mode="light"
       >
         <h3 className="text-sm font-semibold">Light mode</h3>
         <AppearanceBoard />
-      </ThemeScope>
-      <ThemeScope
+      </ThemeScopeProvider>
+      <ThemeScopeProvider
         className="grid gap-3 rounded-lg border border-border bg-background p-4"
         mode="dark"
       >
         <h3 className="text-sm font-semibold">Dark mode</h3>
         <AppearanceBoard />
-      </ThemeScope>
+      </ThemeScopeProvider>
     </div>
   ),
 };

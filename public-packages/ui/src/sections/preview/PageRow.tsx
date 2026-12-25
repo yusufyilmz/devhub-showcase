@@ -10,7 +10,7 @@ import {
 } from "react";
 
 import { cn } from "../../styles/cn";
-import { ThemeScope, type ThemeScopeProps } from "../../theme/apply/scope";
+import { type ThemeScopeProps, ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { shellWidth } from "../composition/CompositionFrame";
 import { previewSpacing, splitStyle } from "./layout";
 import { MotionBackground } from "./MotionBackground";
@@ -159,7 +159,7 @@ export function PageRow(props: PageRowProps) {
       )}
       data-flush-row={flush ? "" : undefined}
     >
-      <ThemeScope
+      <ThemeScopeProvider
         {...scope}
         className={
           motion
@@ -189,7 +189,7 @@ export function PageRow(props: PageRowProps) {
         ) : (
           content
         )}
-      </ThemeScope>
+      </ThemeScopeProvider>
     </div>
   );
 }

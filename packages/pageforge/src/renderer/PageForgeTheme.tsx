@@ -3,7 +3,7 @@
 import { type ComponentPropsWithoutRef, useSyncExternalStore } from "react";
 
 import { type PageForgeSettings, pageForgeSectionThemeSchema } from "@internal/types/page";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { scopeProps } from "./theme";
 
@@ -55,5 +55,5 @@ export function PageForgeTheme({
   const live = thumbnailTheme(useSyncExternalStore(observeThumbnail, readThumbnail, () => null));
   const choice = live?.mode ?? theme;
   const mode = choice === "system" ? system : choice;
-  return <ThemeScope {...props} {...scopeProps(live ?? appearance)} isolated mode={mode} />;
+  return <ThemeScopeProvider {...props} {...scopeProps(live ?? appearance)} isolated mode={mode} />;
 }

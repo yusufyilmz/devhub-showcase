@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
 import { StoryGallery } from "../../__mocks__/StoryGallery";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import type { AgentAvatarActivity } from "../agent-avatar";
 import { AgentNotice } from "../agent-notice";
 import { AgentCompanion } from "./AgentCompanion";
@@ -229,7 +229,7 @@ export const Themes: Story = {
           ["light", "cyan", "Cyan"],
         ] as const
       ).map(([mode, brand, label]) => (
-        <ThemeScope
+        <ThemeScopeProvider
           brand={brand}
           className="grid min-h-[320px] w-[320px] content-between justify-items-end rounded-lg border border-border bg-background p-4"
           key={label}
@@ -237,7 +237,7 @@ export const Themes: Story = {
         >
           <span className="justify-self-start text-xs text-muted-foreground">{label}</span>
           <AgentCompanion {...args} notice={tip} />
-        </ThemeScope>
+        </ThemeScopeProvider>
       ))}
     </div>
   ),

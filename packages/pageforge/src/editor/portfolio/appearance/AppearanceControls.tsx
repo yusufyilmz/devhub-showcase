@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { ColorMode } from "@internal/types/portfolio/themes";
 import { Button } from "@mystudio/ui/button";
 import { Card } from "@mystudio/ui/card";
-import { PalettePicker, PortfolioThemePicker } from "@mystudio/ui/pickers";
+import { PalettePicker, ThemePicker } from "@mystudio/ui/pickers";
 import { SectionHeading } from "@mystudio/ui/section-heading";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
 
@@ -33,7 +33,7 @@ export function AppearanceControls({
         title="Appearance"
       />
       <Card className="grid min-w-0 gap-md p-md md:p-lg" interaction="static" layout="custom">
-        <PortfolioThemePicker
+        <ThemePicker
           onValueChange={(theme) => {
             if (theme) update({ theme });
           }}

@@ -23,18 +23,18 @@ Studio runs the boot script from [AppLayout](../../../../apps/devstudio/src/comp
 
 | Subject | Source |
 | --- | --- |
-| Boot script and document theme | [bootstrap-script](../../../../public-packages/ui/src/theme/apply/page/bootstrap-script.ts), [apply-theme](../../../../public-packages/ui/src/theme/apply/page/apply-theme.ts), [ThemeProvider](../../../../public-packages/ui/src/theme/provider/ThemeProvider.tsx) |
+| Boot script and document theme | [bootstrap-script](../../../../public-packages/ui/src/theme/apply/page/bootstrap-script.ts), [apply-theme](../../../../public-packages/ui/src/theme/apply/page/apply-theme.ts), [ThemeProvider](../../../../public-packages/ui/src/theme/providers/theme-provider/ThemeProvider.tsx) |
 | Choices and validation | [options](../../../../public-packages/ui/src/theme/variables/options.ts), [preferences](../../../../public-packages/ui/src/theme/variables/preferences.ts). After adding a choice, [sync the packaged model](../../../../docs/reference/shared-packages.md#synchronize-persisted-choices). |
-| Scopes and portals | [ThemeScope](../../../../public-packages/ui/src/theme/apply/scope/ThemeScope.tsx), [useThemeScope](../../../../public-packages/ui/src/theme/apply/scope/context.ts), forwarding in [DropdownMenu](../../../../public-packages/ui/src/overlays/dropdown-menu/DropdownMenu.tsx), the isolated example in [its stories](../../../../public-packages/ui/src/theme/apply/scope/ThemeScope.stories.tsx) |
+| Scopes and portals | [ThemeScopeProvider](../../../../public-packages/ui/src/theme/controls/theme-settings-toggle/ThemeSettingsToggle.tsx), [useThemeScope](../../../../public-packages/ui/src/theme/providers/theme-scope/ThemeScopeProvider.tsx), forwarding in [DropdownMenu](../../../../public-packages/ui/src/overlays/dropdown-menu/DropdownMenu.tsx), the isolated example in [its stories](../../../../public-packages/ui/src/theme/providers/theme-scope/ThemeScopeProvider.stories.tsx) |
 
 ## Verify
 
-Extend [scope tests](../../../../public-packages/ui/src/theme/apply/scope/ThemeScope.test.tsx) for inheritance, portals and unaffected siblings.
+Extend [scope tests](../../../../public-packages/ui/src/theme/providers/theme-scope/ThemeScopeProvider.test.tsx) for inheritance, portals and unaffected siblings.
 
 ```sh
-pnpm test public-packages/ui/src/theme/apply/scope/ThemeScope.test.tsx
-pnpm test:storybook public-packages/ui/src/theme/apply/scope/ThemeScope.stories.tsx
-pnpm test public-packages/ui/src/theme/apply/page public-packages/ui/src/theme/provider/ThemeProvider.test.tsx
+pnpm test public-packages/ui/src/theme/apply/scope/ThemeScopeProvider.test.tsx
+pnpm test:storybook public-packages/ui/src/theme/apply/scope/ThemeScopeProvider.stories.tsx
+pnpm test public-packages/ui/src/theme/apply/page public-packages/ui/src/theme/providers/ThemeProvider.test.tsx
 ```
 
 For a visible change run the [rendered review](../../repo-ui/references/rendered-review.md).

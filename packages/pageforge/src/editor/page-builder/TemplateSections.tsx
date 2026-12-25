@@ -8,7 +8,7 @@ import { Button } from "@mystudio/ui/button";
 import { Checkbox } from "@mystudio/ui/checkbox";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { portfolioStarter } from "../../catalog/templates/portfolio-starters";
 import {
@@ -193,7 +193,7 @@ function TemplateReview({
         )}
         {!selected.length && <p className="text-muted-foreground">{t.empty}</p>}
         <div className="max-h-[55dvh] min-w-0 overflow-auto rounded-lg">
-          <ThemeScope
+          <ThemeScopeProvider
             {...scopeProps(theme)}
             className="grid min-w-0 bg-background text-foreground"
             inert
@@ -208,7 +208,7 @@ function TemplateReview({
                 section={section.document}
               />
             ))}
-          </ThemeScope>
+          </ThemeScopeProvider>
         </div>
       </div>
     </DialogContent>

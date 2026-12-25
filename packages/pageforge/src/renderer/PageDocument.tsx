@@ -15,7 +15,7 @@ import {
   previewSpacing as spacing,
   visibilityClasses,
 } from "@mystudio/ui/sections/preview";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { type PageRenderers, renderPage, resolveBuilderTheme } from "../document/pages";
 import { backgroundMedia } from "./background-media";
@@ -126,7 +126,7 @@ function renderDocument({
     const { sectionId, presentation } = placement;
     const visibility = visibilityClasses(device, placement.visibility);
     return (
-      <ThemeScope
+      <ThemeScopeProvider
         {...scopeProps(presentation.theme)}
         className={
           presentation.variant === "composition"
@@ -153,7 +153,7 @@ function renderDocument({
         )}
         {tools?.section?.(sectionId)}
         {body}
-      </ThemeScope>
+      </ThemeScopeProvider>
     );
   }
   return renderPage<ReactElement>(
@@ -209,7 +209,7 @@ function renderDocument({
           host.settings.language,
         );
         const body = (
-          <ThemeScope
+          <ThemeScopeProvider
             {...scopeProps(resolveBuilderTheme(siteTheme, document.theme))}
             className="relative isolate grid min-w-0 gap-xl bg-background text-foreground"
           >
@@ -229,7 +229,7 @@ function renderDocument({
                 />
               ))}
             {groups}
-          </ThemeScope>
+          </ThemeScopeProvider>
         );
         if (rowsOnly)
           return (
@@ -271,14 +271,14 @@ function renderDocument({
           />,
         ),
       slot: (slot, items) => (
-        <ThemeScope
+        <ThemeScopeProvider
           {...scopeProps(slot.theme)}
           className="grid min-w-0 content-start gap-(--track-gap) [[data-flush-row]_&]:has-[>:only-child]:content-stretch"
           data-selected-slot={tools?.selected === slot.id || undefined}
           key={slot.id}
         >
           {items}
-        </ThemeScope>
+        </ThemeScopeProvider>
       ),
     },
     { device, resources: { assets, pages: Object.keys(host.navigationLabels) } },

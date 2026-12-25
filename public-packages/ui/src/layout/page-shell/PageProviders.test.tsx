@@ -6,8 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useCompanionLayout } from "../../chat/agent-companion/layout-storage";
 import { Mail } from "../../icons";
-import { AppearanceConfigContext } from "../../theme/provider/labels/appearance-config-context";
-import { createThemeStore } from "../../theme/provider/theme-store";
+import { AppearanceConfigContext } from "../../theme/providers/labels/appearance-config-context";
+import { createThemeStore } from "../../theme/providers/theme-provider/theme-store";
 import { PageProviders, type PageProvidersProps } from "./PageProviders";
 
 const store = createThemeStore({ storageKey: "page-providers:test", version: 1 });

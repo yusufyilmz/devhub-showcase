@@ -11,7 +11,7 @@ import { LanguageSelector } from "../../navigation/language-selector";
 import { UserMenuTrigger } from "../../navigation/profile-menu";
 import { SearchBar } from "../../navigation/search-bar";
 import { SkipLink } from "../../navigation/skip-link/SkipLink";
-import { ThemeToggle } from "../../theme/theme-toggle";
+import { ThemeSettingsToggle } from "../../theme/controls";
 import { appearanceOptions } from "../../theme/variables";
 import { PageFooter } from "../footer";
 import { PageHeader } from "../header/PageHeader";
@@ -86,7 +86,7 @@ function platformHeader({
       settings={
         <>
           <div className="hidden md:block">{language(locale === "tr" ? "tr" : "en", true)}</div>
-          <ThemeToggle />
+          <ThemeSettingsToggle />
         </>
       }
     />
@@ -107,7 +107,7 @@ const studioHeader = (search?: React.ReactNode) => (
     menuLabel="Studio navigation"
     navigationLabel="Studio navigation"
     search={search}
-    settings={<ThemeToggle />}
+    settings={<ThemeSettingsToggle />}
   />
 );
 

@@ -2,7 +2,7 @@ import { getMessages } from "@internal/config/i18n";
 import { getPortfolioCopy, type PortfolioProfile } from "@internal/types";
 import { FooterPlatform } from "@mystudio/ui/footer";
 
-import { PortfolioThemeToggle } from "./PortfolioThemeToggle";
+import { PortfolioThemeSettingsToggle } from "./PortfolioThemeToggle";
 
 /** The profile and viewer can use different languages. The host owns both and the Studio routes. */
 export function getPortfolioChrome({ portfolioLanguage }: PortfolioProfile) {
@@ -10,7 +10,9 @@ export function getPortfolioChrome({ portfolioLanguage }: PortfolioProfile) {
   const { homeFooter } = getMessages(portfolioLanguage === "tr" ? "tr" : "en").home;
   return {
     actions: (
-      <PortfolioThemeToggle labels={{ dark: labels.switchDark, light: labels.switchLight }} />
+      <PortfolioThemeSettingsToggle
+        labels={{ dark: labels.switchDark, light: labels.switchLight }}
+      />
     ),
     labels,
     platform: (

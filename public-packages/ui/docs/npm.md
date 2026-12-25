@@ -16,13 +16,13 @@ Import each component from its own subpath, as listed in the installed `package.
 
 ```tsx
 import { Button } from "@mystudio/ui/button";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 export function Example() {
   return (
-    <ThemeScope mode="dark" brand="emerald">
+    <ThemeScopeProvider mode="dark" brand="emerald">
       <Button type="button">Continue</Button>
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 ```

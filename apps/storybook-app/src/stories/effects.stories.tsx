@@ -18,7 +18,7 @@ import {
   type EffectIntensity as Intensity,
   effectIntensities as intensities,
 } from "@mystudio/ui/theme/appearance";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 /** Global theme recipes from public-packages/ui/src/styles/tokens/effects/index.css. */
 const materials = [
@@ -748,9 +748,9 @@ export const Default: Story = {
 
 export const Dark: Story = {
   render: (args) => (
-    <ThemeScope className="rounded-xl bg-background p-lg text-foreground" mode="dark">
+    <ThemeScopeProvider className="rounded-xl bg-background p-lg text-foreground" mode="dark">
       <EffectsShowcase {...args} />
-    </ThemeScope>
+    </ThemeScopeProvider>
   ),
 };
 
@@ -816,8 +816,8 @@ export const MotionOff: Story = {
     }
   },
   render: (args) => (
-    <ThemeScope appearance={{ animation: "none", transition: "none" }}>
+    <ThemeScopeProvider appearance={{ animation: "none", transition: "none" }}>
       <EffectsShowcase {...args} />
-    </ThemeScope>
+    </ThemeScopeProvider>
   ),
 };

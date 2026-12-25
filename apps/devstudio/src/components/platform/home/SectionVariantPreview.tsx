@@ -12,7 +12,7 @@ import {
   type CustomSection,
   getSectionRenderers,
 } from "@internal/types";
-import { SharedPreviewThemeFrame } from "@mystudio/ui/preview-theme";
+import { SharedThemePreviewFrame } from "@mystudio/ui/preview-theme";
 import { ToggleGroup, ToggleGroupItem } from "@mystudio/ui/toggle-group";
 
 function rendererLabel(id: string) {
@@ -53,14 +53,14 @@ export function SectionVariantPreview({
           ))}
         </ToggleGroup>
       )}
-      <SharedPreviewThemeFrame className="p-md" flat>
+      <SharedThemePreviewFrame className="p-md" flat>
         <LiveSectionPreview
           embedded
           exampleId={exampleId}
           renderer={renderers.length ? (renderer as CustomSection["renderer"]) : undefined}
           section={section}
         />
-      </SharedPreviewThemeFrame>
+      </SharedThemePreviewFrame>
     </div>
   );
 }

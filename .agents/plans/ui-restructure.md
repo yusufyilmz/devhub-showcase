@@ -604,16 +604,16 @@ The main issue isn't the number of folders. It's that several components have re
 | `CompanionSettings`                | Manages assistant companion layout             | Move to chat                     |
 | `ColorPicker`                      | Manages brand and companion color preferences  | Keep in theme, consider renaming |
 | `PalettePicker`                    | Palette selection and custom color controls    | Keep in theme pickers            |
-| `PortfolioThemePicker`             | Selects portfolio themes using choice tiles    | Keep in theme pickers            |
+| `ThemePicker`                      | Selects portfolio themes using choice tiles    | Keep in theme pickers            |
 | `ThemeDemoPicker`                  | Controls portfolio theme previews              | Move to theme preview            |
 | `ThemePreviewBlock`                | Composes a card, section and portfolio preview | Review moving to portfolio       |
 | `PreviewTheme`                     | Preview context, provider and scoped frames    | Reorganize within preview        |
 | `ThemeChoices`                     | Theme selection using toggle controls          | Keep in theme pickers            |
-| `ThemeScope`                       | Applies scoped theme attributes                | Keep in theme infrastructure     |
+| `ThemeScopeProvider`               | Applies scoped theme attributes                | Keep in theme infrastructure     |
 | `ThemeProvider`                    | Manages theme state and preferences            | Keep in theme                    |
 | `AppearanceConfigProvider`         | Provides appearance configuration and labels   | Keep in theme                    |
 | `ThemeModeSwitch`                  | Light, dark and system mode selection          | Keep in theme controls           |
-| `ThemeToggle`                      | Theme controls and appearance dialog trigger   | Keep in theme controls           |
+| `ThemeSettingsToggle`              | Theme controls and appearance dialog trigger   | Keep in theme controls           |
 | `PortfolioAppearanceDialogContent` | Appearance dialog composition                  | Move to appearance               |
 
 ### **Particularly important findings**
@@ -711,7 +711,7 @@ theme/
 │   └── index.ts
 │
 ├── scope/
-│   ├── ThemeScope.tsx
+│   ├── ThemeScopeProvider.tsx
 │   ├── attributes.ts
 │   ├── context.ts
 │   ├── types.ts

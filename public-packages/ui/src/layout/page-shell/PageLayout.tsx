@@ -12,13 +12,13 @@ import type { SurfaceEffectProps } from "../../effects/surface/types";
 import { ToastViewport } from "../../feedback/toast";
 import { SkipLink } from "../../navigation/skip-link/SkipLink";
 import { cn } from "../../styles/cn";
-import { themeScopeAttributes } from "../../theme/apply/scope/attributes";
-import { ThemeScope } from "../../theme/apply/scope/ThemeScope";
+import { themeScopeAttributes } from "../../theme/providers/theme-scope/attributes";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope/ThemeScopeProvider";
 import type {
   ThemeScopeAppearance,
   ThemeScopeBrand,
   ThemeScopeProps,
-} from "../../theme/apply/scope/types";
+} from "../../theme/providers/theme-scope/types";
 import { cleanThemePreferences, interfaceThemePresets } from "../../theme/variables";
 import type { BackgroundProps } from "../background/types";
 import { PageBackground } from "./PageBackground";
@@ -162,7 +162,7 @@ export function PageLayout({
 
   if (embed) {
     return (
-      <ThemeScope
+      <ThemeScopeProvider
         {...attributes}
         appearance={appearance}
         brand={brand}
@@ -173,7 +173,7 @@ export function PageLayout({
         theme={theme}
       >
         {page}
-      </ThemeScope>
+      </ThemeScopeProvider>
     );
   }
 

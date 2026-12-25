@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createSectionExample } from "@internal/pageforge/portfolio/section-catalog";
 import { getSectionRenderers } from "@internal/types";
 import { LibraryPicker } from "@mystudio/ui/library-picker";
-import { PreviewThemeProvider } from "@mystudio/ui/preview-theme";
+import { ThemePreviewProvider } from "@mystudio/ui/preview-theme";
 
 import { SectionVariantPreview } from "./SectionVariantPreview";
 
@@ -14,9 +14,9 @@ describe("SectionVariantPreview", () => {
 
   it("offers the supported layouts and keeps the content when switching", () => {
     render(
-      <PreviewThemeProvider>
+      <ThemePreviewProvider>
         <SectionVariantPreview exampleId="timeline" label="Section layout" />
-      </PreviewThemeProvider>,
+      </ThemePreviewProvider>,
     );
 
     const layouts = within(screen.getByRole("radiogroup", { name: "Section layout" }));
@@ -43,14 +43,14 @@ describe("SectionVariantPreview", () => {
       title: id,
     }));
     render(
-      <PreviewThemeProvider>
+      <ThemePreviewProvider>
         <LibraryPicker
           emptyMessage="No matches"
           filterLabel="Search"
           items={items}
           resultsLabel="Examples"
         />
-      </PreviewThemeProvider>,
+      </ThemePreviewProvider>,
     );
     expect(screen.getByRole("radio", { checked: true, name: "Cards" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "gallery-grid" }));
@@ -60,9 +60,9 @@ describe("SectionVariantPreview", () => {
 
   it("wears the shared demo theme", () => {
     render(
-      <PreviewThemeProvider>
+      <ThemePreviewProvider>
         <SectionVariantPreview exampleId="faq" label="Section layout" />
-      </PreviewThemeProvider>,
+      </ThemePreviewProvider>,
     );
     const frame = document.querySelector("[data-portfolio-theme]");
     expect(frame?.getAttribute("data-portfolio-theme")).toBe("studio");

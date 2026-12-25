@@ -102,7 +102,7 @@ Use a [scoped Figma lookup](../../public-packages/devtools/mystudio/design-libra
 
 When Figma edits are authorized, use `setBoundVariableForPaint` for eligible paints. Read back opacity, visibility and blend mode in Light and Dark. Preserve artwork, images, translucent overlays and nearly transparent blur layers. Keep the original paint if a binding changes alpha. Investigate `scaleFactor ≠ 1` against the real size variant and its consumers before changing any scale.
 
-Use the [shared appearance lists and types](../../public-packages/ui/src/theme/variables/options.ts) and [Appearance controls](../../public-packages/ui/src/theme/appearance/index.ts). Check `appearanceOptions`, `AppearanceValue` and `AppearanceValues` for supported saved values. Test nested [ThemeScope](../conventions.md#scoped-themes) and portalled content with `useThemeScope()`. Verify siblings, the document root and saved preferences stay unchanged during a local preview.
+Use the [shared appearance lists and types](../../public-packages/ui/src/theme/variables/options.ts) and [Appearance controls](../../public-packages/ui/src/theme/appearance/index.ts). Check `appearanceOptions`, `AppearanceValue` and `AppearanceValues` for supported saved values. Test nested [ThemeScopeProvider](../conventions.md#scoped-themes) and portalled content with `useThemeScope()`. Verify siblings, the document root and saved preferences stay unchanged during a local preview.
 
 ### Effects and motion inputs
 

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
 import { GroupedVariantGallery } from "../../__mocks__/VariantGallery";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { SectionHeading } from "./SectionHeading";
 import { TypographyAppearances, TypographyEntrances } from "./TypographyReview.fixtures";
 
@@ -304,9 +304,9 @@ export const TextEntrancesReducedMotion: Story = {
     for (const title of titles) await expect(title).toBeVisible();
   },
   render: () => (
-    <ThemeScope appearance={{ transition: "none" }}>
+    <ThemeScopeProvider appearance={{ transition: "none" }}>
       <TypographyEntrances />
-    </ThemeScope>
+    </ThemeScopeProvider>
   ),
 };
 

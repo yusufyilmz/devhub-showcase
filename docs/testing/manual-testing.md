@@ -403,7 +403,7 @@ The simple editor now saves the first design when it creates the site, so these 
 7. **Sample previews look unfinished.** They show a “Home” heading, and Photo Gallery shows “Add an approved photo”.
 8. **The step indicator is uneven on the gallery apply form.** “Private draft” sits outside it (step 8).
 9. **The companion covers form controls** on Make it yours at 390 px.
-10. **Console warning:** missing list `key` in `ThemeScope`, passed from `PageDocument`.
+10. **Console warning:** missing list `key` in `ThemeScopeProvider`, passed from `PageDocument`.
 11. **The prerequisites are incomplete.** With `pnpm dev:studio` and local Supabase, Create site returned 404 until `PAGEFORGE_BUILDER=true` was set.
 
 ## agent-companion

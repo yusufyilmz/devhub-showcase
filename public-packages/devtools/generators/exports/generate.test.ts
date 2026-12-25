@@ -56,6 +56,17 @@ describe("generate exports", () => {
     expect(manifest().version).toBe("1.0.0");
   });
 
+  it("exports explicitly selected deep folders without exposing private siblings", (context) => {
+    const { manifest, root } = workspace(context, { publicFolders: ["theme/controls/mode"] }, [
+      "theme/controls/mode/index.ts",
+      "theme/controls/private/index.ts",
+    ]);
+    generateExports({ root });
+    expect(manifest().exports).toEqual({
+      "./theme/controls/mode": "./src/theme/controls/mode/index.ts",
+    });
+  });
+
   it("adds listed exports, leaves out skipped folders and maps styles and declarations", (context) => {
     const { manifest, root } = workspace(
       context,

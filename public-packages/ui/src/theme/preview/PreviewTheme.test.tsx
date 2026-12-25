@@ -2,10 +2,10 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { PreviewThemeProvider, SharedPreviewThemeFrame, usePreviewTheme } from "./PreviewTheme";
+import { SharedThemePreviewFrame, ThemePreviewProvider, useThemePreview } from "./PreviewTheme";
 
 function Picker() {
-  const { setTheme } = usePreviewTheme();
+  const { setTheme } = useThemePreview();
   return (
     <button onClick={() => setTheme("paper")} type="button">
       Paper
@@ -18,11 +18,11 @@ describe("PreviewTheme", () => {
 
   it("shares one demo theme between the picker and every frame", () => {
     render(
-      <PreviewThemeProvider>
+      <ThemePreviewProvider>
         <Picker />
-        <SharedPreviewThemeFrame>First</SharedPreviewThemeFrame>
-        <SharedPreviewThemeFrame flat>Second</SharedPreviewThemeFrame>
-      </PreviewThemeProvider>,
+        <SharedThemePreviewFrame>First</SharedThemePreviewFrame>
+        <SharedThemePreviewFrame flat>Second</SharedThemePreviewFrame>
+      </ThemePreviewProvider>,
     );
     fireEvent.click(screen.getByRole("button", { name: "Paper" }));
     for (const text of ["First", "Second"]) {

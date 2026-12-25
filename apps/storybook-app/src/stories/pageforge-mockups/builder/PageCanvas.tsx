@@ -21,7 +21,7 @@ import {
   Plus,
   PrintArtwork,
 } from "@mystudio/ui/icons";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { previewTheme, readAppearance, spaceFor } from "./appearance";
 import { CanvasActions } from "./CanvasActions";
@@ -167,20 +167,20 @@ function PlacementContent({ study, item, open }: Pick<Props, "study" | "open"> &
           if (!placementId) return null;
           if (placementId === structure.primary) {
             return (
-              <ThemeScope {...previewTheme(readAppearance(item.section, item.appearance))}>
+              <ThemeScopeProvider {...previewTheme(readAppearance(item.section, item.appearance))}>
                 {main}
-              </ThemeScope>
+              </ThemeScopeProvider>
             );
           }
           const section = structure.sections[placementId];
           const theme = readAppearance(section, structure.appearances?.[placementId]);
           return (
-            <ThemeScope {...previewTheme(theme)} className={shared.sample}>
+            <ThemeScopeProvider {...previewTheme(theme)} className={shared.sample}>
               <SectionPreview
                 picking={study.picking(item.id, open, placementId)}
                 section={section}
               />
-            </ThemeScope>
+            </ThemeScopeProvider>
           );
         }}
       />
@@ -192,7 +192,7 @@ function Placement({ study, open, insertAt, item, slot }: Props & { item: Item; 
   const { preview, drag } = study;
   const theme = readAppearance(item.section, item.appearance);
   return (
-    <ThemeScope
+    <ThemeScopeProvider
       {...previewTheme(item.structure ? undefined : theme)}
       className={css.placement}
       data-custom={!item.structure && !!(theme.mode || theme.theme)}
@@ -250,7 +250,7 @@ function Placement({ study, open, insertAt, item, slot }: Props & { item: Item; 
           <GripVertical />
         </Button>
       )}
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 
@@ -492,7 +492,11 @@ export function PageCanvas(props: Props) {
         ref={frame}
         style={style}
       >
-        <ThemeScope {...previewTheme(page.theme)} className={css.site} mode={study.appearance}>
+        <ThemeScopeProvider
+          {...previewTheme(page.theme)}
+          className={css.site}
+          mode={study.appearance}
+        >
           <PhotoContext.Provider value={page.photos}>
             <SiteHeader study={study} />
             {page.groups.map((group) => (
@@ -523,7 +527,7 @@ export function PageCanvas(props: Props) {
               </div>
             )}
           </PhotoContext.Provider>
-        </ThemeScope>
+        </ThemeScopeProvider>
       </div>
     </div>
   );

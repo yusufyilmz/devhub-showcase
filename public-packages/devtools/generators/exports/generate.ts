@@ -13,6 +13,8 @@ interface ExportsConfig {
   exports?: Exports;
   /** Top folders whose name stays in the import path, such as `./sections/career`. */
   nested?: string[];
+  /** Explicit deeper public folders, exported by their full source-relative path. */
+  publicFolders?: string[];
   /** Publish `types` beside `default` for each module. */
   publishTypes?: boolean;
   /** Folders without an automatic name: private ones, or ones named in `exports`. */
@@ -26,7 +28,14 @@ interface Manifest {
 }
 
 const configFile = "exports.config.json";
-const settings = new Set(["$comment", "exports", "nested", "publishTypes", "skip"]);
+const settings = new Set([
+  "$comment",
+  "exports",
+  "nested",
+  "publicFolders",
+  "publishTypes",
+  "skip",
+]);
 
 function readConfig(directory: string): ExportsConfig {
   const config: ExportsConfig = JSON.parse(readFileSync(join(directory, configFile), "utf8"));
@@ -37,12 +46,21 @@ function readConfig(directory: string): ExportsConfig {
 
 /** Public name to source target, from `src/<name>/index.ts` and `src/<group>/<name>/index.ts`. */
 function sourceExports(directory: string, config: ExportsConfig): Exports {
-  const { exports: listed = {}, nested = [], skip = [] } = config;
+  const { exports: listed = {}, nested = [], publicFolders = [], skip = [] } = config;
   const files = globSync(["src/*/index.{ts,tsx}", "src/*/*/index.{ts,tsx}"], { cwd: directory })
     .map((file) => file.replaceAll("\\", "/"))
     .filter((file) => !file.includes("/__"))
     .sort();
   const folderOf = (file: string) => file.slice("src/".length, file.lastIndexOf("/"));
+  for (const folder of publicFolders) {
+    if (!/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)+$/.test(folder))
+      throw new Error(`Invalid public folder: ${folder}`);
+    const candidates = ["ts", "tsx"].map((ext) => `src/${folder}/index.${ext}`);
+    const matches = candidates.filter((file) => existsSync(join(directory, file)));
+    if (matches.length !== 1) throw new Error(`Expected one index for public folder: ${folder}`);
+    const file = matches[0];
+    if (file && !files.includes(file)) files.push(file);
+  }
   const folders = new Set(files.map(folderOf));
   const stale = skip.filter((folder) => !folders.has(folder));
   if (stale.length)
@@ -58,7 +76,7 @@ function sourceExports(directory: string, config: ExportsConfig): Exports {
     const folder = folderOf(file);
     if (skip.includes(folder)) continue;
     const [group = "", child] = folder.split("/");
-    const name = `./${child && !nested.includes(group) ? child : folder}`;
+    const name = `./${child && !nested.includes(group) && !publicFolders.includes(folder) ? child : folder}`;
     const taken = result.get(name);
     if (taken !== undefined)
       throw new Error(

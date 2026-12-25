@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { ThemeToggle } from "@mystudio/ui/theme-toggle";
+import { ThemeSettingsToggle } from "@mystudio/ui/theme/controls";
 
 import { ExampleAppearance } from "./ExampleAppearance";
 
 const meta = {
-  args: { children: <ThemeToggle /> },
+  args: { children: <ThemeSettingsToggle /> },
   component: ExampleAppearance,
 } satisfies Meta<typeof ExampleAppearance>;
 export default meta;

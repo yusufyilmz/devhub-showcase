@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { StoryGallery } from "../../__mocks__/StoryGallery";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { PreviewFrame } from "./PreviewFrame";
 
 const meta = {
@@ -35,9 +35,9 @@ export const PhoneLive: Story = {
   args: { device: "phone", mode: "live" },
   decorators: [
     (Story) => (
-      <ThemeScope className="bg-background p-sm text-foreground" mode="dark">
+      <ThemeScopeProvider className="bg-background p-sm text-foreground" mode="dark">
         <Story />
-      </ThemeScope>
+      </ThemeScopeProvider>
     ),
   ],
 };

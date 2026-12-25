@@ -18,7 +18,7 @@ import { Section } from "@mystudio/ui/section";
 import { SectionBackground } from "@mystudio/ui/section-background";
 import { SectionContent } from "@mystudio/ui/section-content";
 import { SectionHeader } from "@mystudio/ui/section-header";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 const legacyServices = {
   body: "A focused set of services for teams building useful digital products.",
@@ -199,9 +199,9 @@ export const InheritedTheme: Story = {
 
 export const IndependentDarkPreview: Story = {
   render: () => (
-    <ThemeScope brand="sand" mode="dark">
+    <ThemeScopeProvider brand="sand" mode="dark">
       <ServicesPreview composition={services} />
-    </ThemeScope>
+    </ThemeScopeProvider>
   ),
 };
 

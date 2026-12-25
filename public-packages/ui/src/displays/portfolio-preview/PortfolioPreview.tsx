@@ -2,7 +2,7 @@
 
 import "./portfolio-preview.css";
 
-import { usePreviewTheme } from "../../theme/preview/PreviewTheme";
+import { useThemePreview } from "../../theme/preview/PreviewTheme";
 import { previewChromeClass, previewDotsClass } from "../../theme/preview/preview-styles";
 import { SitePreview } from "../site-preview";
 import { DemoControls } from "./DemoControls";
@@ -31,7 +31,7 @@ export function PortfolioPreview({
   themeOverride,
   anchorId = "preview",
 }: PortfolioPreviewProps) {
-  const { accent, setAccent, setTheme, theme: localTheme } = usePreviewTheme();
+  const { accent, setAccent, setTheme, theme: localTheme } = useThemePreview();
   const theme = themeOverride ?? localTheme;
   return (
     <div className="themed-surface" data-portfolio-theme={theme}>

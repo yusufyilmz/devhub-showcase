@@ -5,7 +5,7 @@ import { expect, within } from "storybook/test";
 
 import { Button } from "@mystudio/ui/button";
 import { SectionHeading } from "@mystudio/ui/section-heading";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 const meta = {
   parameters: { a11y: { test: "error" }, layout: "fullscreen" },
@@ -45,7 +45,7 @@ export const MixedComposition: Story = {
     <main className="mx-auto grid max-w-5xl min-w-0 gap-md">
       <h1 className="text-2xl font-semibold">Section headings and actions</h1>
       <div className="grid gap-md md:grid-cols-2">
-        <ThemeScope
+        <ThemeScopeProvider
           appearance={{ spacing: "comfortable" }}
           aria-label="Heading only"
           brand="sand"
@@ -55,8 +55,8 @@ export const MixedComposition: Story = {
         >
           <p className="text-sm text-muted-foreground">Heading only · Sand light</p>
           <SectionHeading {...sample} id="plain-work" />
-        </ThemeScope>
-        <ThemeScope
+        </ThemeScopeProvider>
+        <ThemeScopeProvider
           appearance={{ spacing: "comfortable" }}
           aria-label="Heading with actions"
           brand="sand"
@@ -70,9 +70,9 @@ export const MixedComposition: Story = {
             actions={<Button variant="outline">View projects</Button>}
             id="actions-work"
           />
-        </ThemeScope>
+        </ThemeScopeProvider>
       </div>
-      <ThemeScope
+      <ThemeScopeProvider
         appearance={{ spacing: "spacious" }}
         aria-label="Independent theme"
         className="grid min-w-0 gap-md rounded-lg border p-md"
@@ -82,7 +82,7 @@ export const MixedComposition: Story = {
       >
         <p className="text-sm text-muted-foreground">Platform dark · spacious</p>
         <SectionHeading {...sample} id="alternate-work" layout="responsive" />
-      </ThemeScope>
+      </ThemeScopeProvider>
     </main>
   ),
 };

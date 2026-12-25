@@ -32,7 +32,7 @@ Find the matching row, then follow its workflow. Finish with [the checks](#verif
 | Wrong on first paint | The root layout and `themeBootstrapScript` from `@mystudio/ui/theme/document` | Initial HTML, saved version and account overrides before React mounts | [Change a theme preference](workflows/change-theme-preference.md) |
 | Wrong after mount or reset | The app's providers and `ThemeProvider` from `@mystudio/ui/theme/provider` | Route defaults and the app's single visitor store | [Change a theme preference](workflows/change-theme-preference.md) |
 | A brand hides the page preset, or a new theme choice | `appearanceOptions` from `@mystudio/ui/theme/appearance` | Boot script and provider use the same options | [Change a theme preference](workflows/change-theme-preference.md) |
-| Only a preview or menu is wrong | `ThemeScope` and `useThemeScope` from `@mystudio/ui/theme-scope` | Local attributes and the actual portal surface | [Scope a preview](workflows/scope-preview.md) |
+| Only a preview or menu is wrong | `ThemeScopeProvider` and `useThemeScope` from `@mystudio/ui/theme-scope` | Local attributes and the actual portal surface | [Scope a preview](workflows/scope-preview.md) |
 
 ## Choose the right export
 

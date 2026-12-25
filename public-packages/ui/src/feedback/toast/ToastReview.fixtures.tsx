@@ -4,7 +4,7 @@ import { FolderOpen } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { MotionPresence } from "../../motion";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { Typography } from "../../typography/typography";
 import { Badge } from "../badge";
 import { Banner } from "../banner";
@@ -133,7 +133,7 @@ export function SelectionAndDismissal() {
   return (
     <div className="grid max-w-6xl gap-sm sm:grid-cols-2 xl:grid-cols-4">
       {themes.map(({ label, mode, ...theme }) => (
-        <ThemeScope
+        <ThemeScopeProvider
           className="grid content-start gap-s rounded-xl bg-muted p-sm text-foreground"
           key={label}
           mode={mode}
@@ -160,7 +160,7 @@ export function SelectionAndDismissal() {
             Destructive status
           </Typography>
           <Badge variant="destructive">Publish failed</Badge>
-        </ThemeScope>
+        </ThemeScopeProvider>
       ))}
     </div>
   );
@@ -171,7 +171,7 @@ function LoadingPanel({ reduceMotion = false }: { reduceMotion?: boolean }) {
   const [research, setResearch] = useState(false);
   const [tag, setTag] = useState(true);
   return (
-    <ThemeScope
+    <ThemeScopeProvider
       appearance={reduceMotion ? { animation: "none", transition: "none" } : undefined}
       className="grid content-start gap-md rounded-xl bg-muted p-md text-foreground"
       mode={reduceMotion ? "dark" : "light"}
@@ -228,7 +228,7 @@ function LoadingPanel({ reduceMotion = false }: { reduceMotion?: boolean }) {
         icon={<FolderOpen />}
         title="No projects yet"
       />
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 

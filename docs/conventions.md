@@ -244,7 +244,7 @@ Load `@mystudio/ui/foundation.css` once per document. Studio loads [its global s
 
 #### Scoped themes
 
-`ThemeScope` from `@mystudio/ui/theme-scope` themes one region and never writes the document root.
+`ThemeScopeProvider` from `@mystudio/ui/theme-scope` themes one region and never writes the document root.
 
 | Prop | Left out | Set |
 | --- | --- | --- |

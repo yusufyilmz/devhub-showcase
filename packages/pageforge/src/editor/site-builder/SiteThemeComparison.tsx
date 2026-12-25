@@ -8,7 +8,7 @@ import { Button } from "@mystudio/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@mystudio/ui/dialog";
 import { Check } from "@mystudio/ui/icons";
 import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { resetThemeSetting } from "../../renderer/theme";
 import { usePreviewControls } from "../shared/usePreviewControls";
@@ -141,7 +141,7 @@ function ThemeReview({
               type="button"
               variant="outline"
             >
-              <ThemeScope
+              <ThemeScopeProvider
                 aria-hidden
                 className="grid size-9 place-items-center rounded-lg border border-border text-lg"
                 isolated
@@ -151,7 +151,7 @@ function ThemeReview({
                 <span className="font-(family-name:--site-display-family) [font-style:var(--site-display-style)] [font-weight:var(--site-display-weight)]">
                   Aa
                 </span>
-              </ThemeScope>
+              </ThemeScopeProvider>
               {label}
               {choice === id && (
                 <Check aria-hidden className="absolute top-xs right-xs text-primary" />
@@ -159,7 +159,7 @@ function ThemeReview({
             </Button>
           ))}
         </fieldset>
-        <ThemeScope
+        <ThemeScopeProvider
           aria-label={text.sample}
           className="@container mx-auto w-full min-w-0 rounded-lg p-md data-[device=phone]:max-w-[22rem]"
           data-device={device}
@@ -205,7 +205,7 @@ function ThemeReview({
             <span>{text.material}</span>
             <span>30 × 42 cm</span>
           </div>
-        </ThemeScope>
+        </ThemeScopeProvider>
       </div>
       {failure && <p role="alert">{text[failure]}</p>}
     </DialogContent>

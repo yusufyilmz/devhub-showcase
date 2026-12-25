@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { expect } from "storybook/test";
 
 import { Button } from "../../actions/button";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { CTABlock, type CTABlockProps } from "./CTABlock";
 
 const actions = (
@@ -97,12 +97,12 @@ function Board({ mode, ...args }: CTABlockProps & { mode: string }) {
 export const AllVariants: Story = {
   render: (args) => (
     <div className="grid gap-xl">
-      <ThemeScope className="rounded-xl bg-background p-md" mode="light">
+      <ThemeScopeProvider className="rounded-xl bg-background p-md" mode="light">
         <Board {...args} mode="Light" />
-      </ThemeScope>
-      <ThemeScope className="rounded-xl bg-background p-md" mode="dark">
+      </ThemeScopeProvider>
+      <ThemeScopeProvider className="rounded-xl bg-background p-md" mode="dark">
         <Board {...args} mode="Dark" />
-      </ThemeScope>
+      </ThemeScopeProvider>
     </div>
   ),
 };

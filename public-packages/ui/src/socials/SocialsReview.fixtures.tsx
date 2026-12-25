@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { Button } from "../actions/button";
-import { ThemeScope } from "../theme/apply/scope";
+import { ThemeScopeProvider } from "../theme/providers/theme-scope";
 import { Typography } from "../typography/typography";
 import { ActivityItem, ActivityItemLoading } from "./activity";
 import {
@@ -255,7 +255,7 @@ function ReviewThread({ mode }: { mode: "Light" | "Dark" }) {
 function ThemePanel({ reduced = false }: { reduced?: boolean }) {
   const [sequence, setSequence] = useState(0);
   return (
-    <ThemeScope
+    <ThemeScopeProvider
       appearance={reduced ? { animation: "none", transition: "none" } : undefined}
       className="grid min-w-0 grid-cols-1 content-start gap-md rounded-xl border border-border bg-background p-md text-foreground"
       mode={reduced ? "dark" : "light"}
@@ -272,7 +272,7 @@ function ThemePanel({ reduced = false }: { reduced?: boolean }) {
       <ActivityItem {...activity} isNew={sequence > 0} key={sequence} />
       <ActivityItemLoading className="max-w-[328px]" />
       <ReviewThread mode={reduced ? "Dark" : "Light"} />
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 

@@ -5,7 +5,7 @@ import { expect } from "storybook/test";
 
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { type EditorSaveStatus, EditorToolbar, editorSaveStatuses } from "./EditorToolbar";
 
 const noop = () => {};
@@ -108,7 +108,7 @@ export const ReviewedSaveStates: Story = {
   render: (args) => (
     <div className="flex flex-wrap gap-lg">
       {(["light", "dark"] as const).map((mode) => (
-        <ThemeScope
+        <ThemeScopeProvider
           className="grid w-full max-w-[440px] gap-md rounded-lg border p-s sm:p-4"
           key={mode}
           mode={mode}
@@ -123,7 +123,7 @@ export const ReviewedSaveStates: Story = {
               status={status}
             />
           ))}
-        </ThemeScope>
+        </ThemeScopeProvider>
       ))}
     </div>
   ),

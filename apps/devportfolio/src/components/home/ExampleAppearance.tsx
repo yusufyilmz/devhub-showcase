@@ -4,8 +4,7 @@ import { type ReactNode, useState } from "react";
 
 import type { PortfolioProfile } from "@internal/types";
 import type { AppearanceMode, AppearanceValues } from "@mystudio/ui/theme/appearance";
-import { ThemeContext } from "@mystudio/ui/theme/provider";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeContext, ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 // Trying another theme in a fictional portfolio must not change the visitor's app preferences.
 export function ExampleAppearance({
@@ -32,7 +31,7 @@ export function ExampleAppearance({
         toggle: () => setMode(mode === "light" ? "dark" : "light"),
       }}
     >
-      <ThemeScope
+      <ThemeScopeProvider
         appearance={{ ...values, "portfolio-theme": theme }}
         brand={values.brand ?? appearance?.accent}
         data-preview-accent={appearance?.accent ?? "cyan"}
@@ -41,7 +40,7 @@ export function ExampleAppearance({
         theme={values.theme ?? theme}
       >
         {children}
-      </ThemeScope>
+      </ThemeScopeProvider>
     </ThemeContext.Provider>
   );
 }

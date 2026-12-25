@@ -9,7 +9,7 @@ import {
   maxLauncherSize,
   minLauncherSize,
 } from "../../chat/agent-companion/sizing";
-import { useAppearanceText } from "../provider/labels/appearance-config-context";
+import { useAppearanceText } from "../providers/labels/appearance-config-context";
 
 export type CompanionSettingsLabels = Partial<Record<"hide" | "settings" | "show", string>>;
 

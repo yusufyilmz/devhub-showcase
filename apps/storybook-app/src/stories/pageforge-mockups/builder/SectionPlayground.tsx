@@ -37,7 +37,7 @@ import {
   Undo2,
 } from "@mystudio/ui/icons";
 import { Input } from "@mystudio/ui/input";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { previewTheme, readAppearance } from "./appearance";
 import { CanvasActions, edges } from "./CanvasActions";
@@ -112,7 +112,7 @@ function CanvasCell({ cell, context }: { cell: PageForgeLayoutCell; context: Can
   }, [count, editing, section?.id]);
   return (
     <div className={styles.frame} data-selected={editing && cell.id === selected}>
-      <ThemeScope {...previewTheme(theme)} className={styles.scroll}>
+      <ThemeScopeProvider {...previewTheme(theme)} className={styles.scroll}>
         <div className={styles.content} ref={content}>
           {section && (
             <div className={styles.sample} data-picking={!!picking} inert={editing && !picking}>
@@ -135,7 +135,7 @@ function CanvasCell({ cell, context }: { cell: PageForgeLayoutCell; context: Can
             </button>
           )}
         </div>
-      </ThemeScope>
+      </ThemeScopeProvider>
       {editing && cell.id === selected && context.actions}
     </div>
   );
@@ -555,7 +555,7 @@ function SectionPaper({
 }) {
   const { editing } = context;
   return (
-    <ThemeScope
+    <ThemeScopeProvider
       {...previewTheme(sheet.theme)}
       className={styles.paper}
       data-phone={editing && phone}
@@ -578,7 +578,7 @@ function SectionPaper({
           showHidden={context.showHidden}
         />
       </PhotoContext.Provider>
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 

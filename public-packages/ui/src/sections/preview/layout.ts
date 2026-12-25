@@ -76,7 +76,7 @@ export function previewGroupLayout(group: Group, count: number) {
 }
 
 // An explicit choice stays fixed when the page density changes. A missing
-// choice follows the nearest ThemeScope, including a row-specific density.
+// choice follows the nearest ThemeScopeProvider, including a row-specific density.
 export const previewSpacing = {
   none: "0",
   normal: "calc(6 * var(--spacing))",

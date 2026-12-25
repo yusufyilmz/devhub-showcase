@@ -22,23 +22,23 @@ Components import their own custom styles. Keep their CSS imports in the consumi
 
 Set `data-theme` and `data-mode` on the document root for global defaults. For example, `<html data-theme="platform" data-mode="light">` selects the light platform palette. Resolve a system preference to light or dark in the app. Add `data-brand` for a color override.
 
-Use `ThemeScope` from `@mystudio/ui/theme-scope` when a preview needs a different appearance. It writes attributes on its own element. Omitted values inherit from the surrounding scope. A child scope can change density without changing the document or a neighboring preview.
+Use `ThemeScopeProvider` from `@mystudio/ui/theme-scope` when a preview needs a different appearance. It writes attributes on its own element. Omitted values inherit from the surrounding scope. A child scope can change density without changing the document or a neighboring preview.
 
 ```tsx
 import type { ReactNode } from "react";
 
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 export function PaperPreview({ children }: { children: ReactNode }) {
   return (
-    <ThemeScope theme="paper" mode="light" appearance={{ spacing: "compact" }}>
+    <ThemeScopeProvider theme="paper" mode="light" appearance={{ spacing: "compact" }}>
       <div className="grid gap-md rounded-lg bg-card p-md text-card-foreground">{children}</div>
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 ```
 
-For available choices, see the [scope props](../src/theme/apply/scope/types.ts) and [appearance options](../src/theme/variables/options.ts). Use semantic pairs such as `bg-primary text-primary-foreground`. Use `text-destructive-text` for readable validation messages and `text-destructive` for accents.
+For available choices, see the [scope props](../src/theme/providers/theme-scope/types.ts) and [appearance options](../src/theme/variables/options.ts). Use semantic pairs such as `bg-primary text-primary-foreground`. Use `text-destructive-text` for readable validation messages and `text-destructive` for accents.
 
 ## Check a host integration
 

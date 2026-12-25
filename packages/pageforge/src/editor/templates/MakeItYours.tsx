@@ -9,7 +9,7 @@ import { RadioButton, RadioGroup } from "@mystudio/ui/radio-group";
 import { StudioPage } from "@mystudio/ui/studio";
 import { Switch } from "@mystudio/ui/switch";
 import { TextField } from "@mystudio/ui/text-field";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 import { WizardStepper } from "@mystudio/ui/wizard-stepper";
 
 import {
@@ -211,8 +211,8 @@ export function MakeItYours({
 /** A dot in the look's own colour: its primary token is read inside a scope set to that brand. */
 function LookSwatch({ brand }: { brand: PageForgeLookBrand }) {
   return (
-    <ThemeScope brand={brand} className="inline-flex" mode="light">
+    <ThemeScopeProvider brand={brand} className="inline-flex" mode="light">
       <span aria-hidden="true" className="block size-4 rounded-full bg-primary" />
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }

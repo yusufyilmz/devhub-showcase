@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { PortfolioPreview } from "@mystudio/ui/portfolio-preview";
-import { PreviewThemeProvider, SharedPreviewThemeFrame } from "@mystudio/ui/preview-theme";
+import { SharedThemePreviewFrame, ThemePreviewProvider } from "@mystudio/ui/preview-theme";
 
 import { homePortfolioPreview } from "@/lib/platform/home/sections/portfolio-demo";
 
@@ -87,15 +87,15 @@ export const ThemeAndLibrary: Story = {
     await expect(canvasElement.querySelectorAll('[data-preview-accent="magenta"]')).toHaveLength(2);
   },
   render: () => (
-    <PreviewThemeProvider>
+    <ThemePreviewProvider>
       <HomeThemeSection />
       <HomeLibrarySection action={action} count={1}>
-        <SharedPreviewThemeFrame className="p-xl">
+        <SharedThemePreviewFrame className="p-xl">
           <h3>Selected work</h3>
           <p className="text-primary">Design and development</p>
-        </SharedPreviewThemeFrame>
+        </SharedThemePreviewFrame>
       </HomeLibrarySection>
-    </PreviewThemeProvider>
+    </ThemePreviewProvider>
   ),
 };
 

@@ -26,7 +26,7 @@ import { SectionContent } from "@mystudio/ui/section-content";
 import { SectionFooter } from "@mystudio/ui/section-footer";
 import { SectionHeader } from "@mystudio/ui/section-header";
 import { ContentTabs } from "@mystudio/ui/tabs";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { artwork } from "./fixtures";
 import { EditableImage } from "./ImageEditor";
@@ -120,14 +120,14 @@ function CardPreview({ node, picking }: { node: CardNode; picking?: Picking }) {
   );
   if (!theme) return card;
   return (
-    <ThemeScope
+    <ThemeScopeProvider
       appearance={{ font: theme.font }}
       brand={theme.brand}
       className={styles.cardTheme}
       mode={theme.mode === "system" ? undefined : theme.mode}
     >
       {card}
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 

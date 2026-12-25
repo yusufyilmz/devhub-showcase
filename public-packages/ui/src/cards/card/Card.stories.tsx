@@ -9,7 +9,7 @@ import {
   surfaceMaterials,
 } from "../../effects/surface";
 import { Background } from "../../layout/background";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { MetricCard } from "../metric-card/MetricCard";
 import { RevealCard } from "../reveal-card/RevealCard";
 import { Card } from "./Card";
@@ -290,7 +290,7 @@ export const NarrowThemes: CardStory = {
   render: (args) => (
     <div className="flex flex-wrap gap-md">
       {(["light", "dark"] as const).map((mode) => (
-        <ThemeScope
+        <ThemeScopeProvider
           className="grid w-full max-w-85 gap-md rounded-lg border p-md"
           key={mode}
           mode={mode}
@@ -321,7 +321,7 @@ export const NarrowThemes: CardStory = {
             details="The outcome and project decisions."
             heading="Case study"
           />
-        </ThemeScope>
+        </ThemeScopeProvider>
       ))}
     </div>
   ),

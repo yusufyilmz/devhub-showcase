@@ -1,5 +1,5 @@
 import { getMessages, type Locale } from "@internal/config/i18n";
-import { PreviewThemeProvider } from "@mystudio/ui/preview-theme";
+import { ThemePreviewProvider } from "@mystudio/ui/preview-theme";
 import { ThemePreviewBlock } from "@mystudio/ui/theme-preview-block";
 
 import { homeCopy } from "@/config/home/copy";
@@ -9,7 +9,7 @@ export function ThemePreview({ locale }: { locale: Locale }) {
   const { themes } = getMessages(locale).home.homeLanding;
   const { demo } = homeCopy[locale];
   return (
-    <PreviewThemeProvider>
+    <ThemePreviewProvider>
       <ThemePreviewBlock
         accent={themes.accent}
         description={themes.description}
@@ -26,6 +26,6 @@ export function ThemePreview({ locale }: { locale: Locale }) {
         preview={{ ...demo, caption: themes.previewLabel }}
         title={themes.title}
       />
-    </PreviewThemeProvider>
+    </ThemePreviewProvider>
   );
 }

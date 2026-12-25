@@ -10,9 +10,12 @@ import {
   type CompanionLayoutStorage,
 } from "../../chat/agent-companion/layout-storage";
 import { ToastProvider } from "../../feedback/toast/ToastProvider";
-import { AppearanceConfigProvider } from "../../theme/provider/labels/AppearanceConfigProvider";
-import type { AppearanceLabels } from "../../theme/provider/labels/appearance-config-context";
-import { ThemeProvider, type ThemeProviderProps } from "../../theme/provider/ThemeProvider";
+import { AppearanceConfigProvider } from "../../theme/providers/labels/AppearanceConfigProvider";
+import type { AppearanceLabels } from "../../theme/providers/labels/appearance-config-context";
+import {
+  ThemeProvider,
+  type ThemeProviderProps,
+} from "../../theme/providers/theme-provider/ThemeProvider";
 
 export type PageProvidersProps = ThemeProviderProps & {
   /** Translated words for the appearance controls. English when omitted. */

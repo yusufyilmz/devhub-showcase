@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
 import { Button } from "@mystudio/ui/button";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 import { foundations, GuidePage, guideParameters, StoryLink } from "../guide";
 import { repository } from "../links";
@@ -141,12 +141,12 @@ export const Geometry: Story = {
             <div className="grid gap-s rounded-lg border p-sm" key={border}>
               <dt className="text-sm capitalize">{border}</dt>
               <dd>
-                <ThemeScope appearance={{ border }}>
+                <ThemeScopeProvider appearance={{ border }}>
                   <div
                     className="rounded-md border-solid border-primary bg-secondary p-md"
                     style={{ borderWidth: "var(--border-width)" }}
                   />
-                </ThemeScope>
+                </ThemeScopeProvider>
               </dd>
             </div>
           ))}
@@ -171,7 +171,7 @@ export const VisualEffects: Story = {
         ))}
       </ul>
       <div className="grid gap-md sm:grid-cols-2">
-        <ThemeScope
+        <ThemeScopeProvider
           appearance={{ gradient: "subtle" }}
           className="grid gap-sm rounded-lg border p-md"
         >
@@ -181,8 +181,8 @@ export const VisualEffects: Story = {
             style={{ background: "var(--gradient)" }}
           />
           <code className="text-xs">Subtle gradient</code>
-        </ThemeScope>
-        <ThemeScope
+        </ThemeScopeProvider>
+        <ThemeScopeProvider
           appearance={{ gradient: "vivid" }}
           className="grid gap-sm rounded-lg border p-md"
         >
@@ -192,18 +192,21 @@ export const VisualEffects: Story = {
             style={{ background: "var(--gradient)" }}
           />
           <code className="text-xs">Vivid gradient</code>
-        </ThemeScope>
+        </ThemeScopeProvider>
       </div>
       <div className="grid gap-md sm:grid-cols-2">
-        <ThemeScope appearance={{ blur: "medium" }} className="grid gap-sm rounded-lg border p-md">
+        <ThemeScopeProvider
+          appearance={{ blur: "medium" }}
+          className="grid gap-sm rounded-lg border p-md"
+        >
           <div aria-hidden="true" className="grid h-14 grid-cols-2 overflow-hidden rounded-md">
             <div className="bg-primary" />
             <div className="bg-secondary" />
             <div className="col-span-2 -mt-7 bg-background/30 backdrop-blur-(--blur-level)" />
           </div>
           <code className="text-xs">--blur-level · medium</code>
-        </ThemeScope>
-        <ThemeScope
+        </ThemeScopeProvider>
+        <ThemeScopeProvider
           appearance={{ opacity: "medium" }}
           className="grid gap-sm rounded-lg border p-md"
         >
@@ -212,7 +215,7 @@ export const VisualEffects: Story = {
             <div className="bg-primary" style={{ opacity: "var(--opacity-level)" }} />
           </div>
           <code className="text-xs">--opacity-level · medium</code>
-        </ThemeScope>
+        </ThemeScopeProvider>
       </div>
     </GuidePage>
   ),
@@ -266,7 +269,7 @@ export const Themes: Story = {
       title="Themes"
     >
       <div className="grid gap-md sm:grid-cols-2">
-        <ThemeScope
+        <ThemeScopeProvider
           appearance={{ spacing: "compact" }}
           brand="sand"
           className="grid gap-md rounded-lg border p-md"
@@ -274,8 +277,8 @@ export const Themes: Story = {
         >
           <h2 className="text-lg font-semibold">Sand · light · compact</h2>
           <ColorSwatches tokens={["primary", "secondary", "background", "foreground"]} />
-        </ThemeScope>
-        <ThemeScope
+        </ThemeScopeProvider>
+        <ThemeScopeProvider
           appearance={{ spacing: "spacious" }}
           brand="aqua"
           className="grid gap-md rounded-lg border p-md"
@@ -283,7 +286,7 @@ export const Themes: Story = {
         >
           <h2 className="text-lg font-semibold">Aqua · dark · spacious</h2>
           <ColorSwatches tokens={["primary", "secondary", "background", "foreground"]} />
-        </ThemeScope>
+        </ThemeScopeProvider>
       </div>
       <StoryLink id="storybook-themes--playground">Open the theme playground</StoryLink>
     </GuidePage>

@@ -5,7 +5,7 @@ import { expect, waitFor } from "storybook/test";
 
 import { VariantGallery } from "../__mocks__/VariantGallery";
 import { Button } from "../actions/button";
-import { ThemeScope } from "../theme/apply/scope";
+import { ThemeScopeProvider } from "../theme/providers/theme-scope";
 import { type AppearanceValue, appearanceOptions } from "../theme/variables";
 import {
   LoginOrbitArtwork,
@@ -169,7 +169,7 @@ export const ThemeDefaults: Story = {
   render: () => (
     <div className="grid gap-md sm:grid-cols-2">
       {(["light", "dark"] as const).map((mode) => (
-        <ThemeScope
+        <ThemeScopeProvider
           className="grid gap-sm rounded-lg border bg-card p-md text-card-foreground"
           key={mode}
           mode={mode}
@@ -186,7 +186,7 @@ export const ThemeDefaults: Story = {
               </Button>
             </div>
           ))}
-        </ThemeScope>
+        </ThemeScopeProvider>
       ))}
     </div>
   ),

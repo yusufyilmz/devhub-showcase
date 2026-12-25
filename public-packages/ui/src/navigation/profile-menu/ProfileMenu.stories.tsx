@@ -4,7 +4,7 @@ import { expect, fn, within } from "storybook/test";
 
 import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { MenuItem } from "../../overlays/menu-item";
-import { ThemeScope } from "../../theme/apply/scope";
+import { ThemeScopeProvider } from "../../theme/providers/theme-scope";
 import { ProfileMenu } from "./ProfileMenu";
 import { ProfileMenuBackdrop } from "./ProfileMenuBackdrop";
 import { ProfileMenuGroup } from "./ProfileMenuGroup";
@@ -210,12 +210,12 @@ export const ProfileMenuBackdropDefault: ProfileMenuBackdropStory = {
 
 function BackdropExample({ mode }: { mode: "light" | "dark" }) {
   return (
-    <ThemeScope
+    <ThemeScopeProvider
       className="relative h-60 w-full max-w-80 overflow-hidden rounded-2xl border border-border bg-card"
       mode={mode}
     >
       <ProfileMenuBackdrop />
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 

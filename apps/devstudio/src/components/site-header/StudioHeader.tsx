@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { Locale } from "@internal/config/i18n";
 import { Brand } from "@mystudio/ui/brand";
 import { PageHeader } from "@mystudio/ui/header";
-import { ThemeToggle } from "@mystudio/ui/theme-toggle";
+import { ThemeSettingsToggle } from "@mystudio/ui/theme/controls";
 
 import { studioLayoutLabels } from "../../lib/i18n/labels";
 import { studioFieldClass } from "../studio";
@@ -32,7 +32,7 @@ export function StudioHeader({ links, locale, tools }: StudioHeaderProps) {
         menuLabel={copy.labels.navigation}
         navigationLabel={copy.labels.navigation}
         settings={
-          <ThemeToggle
+          <ThemeSettingsToggle
             companionLabels={copy.companionLabels}
             labels={{ dark: copy.labels.switchToDark, light: copy.labels.switchToLight }}
           />

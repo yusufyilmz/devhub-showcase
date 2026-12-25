@@ -1,7 +1,7 @@
 import "./site-mockup.css";
 
 import { cn } from "../../styles/cn";
-import { PreviewThemeFrame } from "../../theme/preview";
+import { ThemePreviewFrame } from "../../theme/preview";
 import { previewChromeClass, previewDotsClass } from "../../theme/preview/preview-styles";
 import { SiteBody } from "./SiteBody";
 import { displayFont, sizes } from "./styles";
@@ -10,7 +10,7 @@ import type { SiteMockupProps } from "./types";
 /** A miniature sample website: browser chrome, site navigation and kind-specific content. */
 export function SiteMockup({ site, size = "card", className }: SiteMockupProps) {
   return (
-    <PreviewThemeFrame
+    <ThemePreviewFrame
       accent={site.accent}
       aria-hidden="true"
       className={cn(
@@ -47,6 +47,6 @@ export function SiteMockup({ site, size = "card", className }: SiteMockupProps) 
         </div>
         <SiteBody site={site} size={size} />
       </div>
-    </PreviewThemeFrame>
+    </ThemePreviewFrame>
   );
 }

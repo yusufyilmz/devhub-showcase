@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { ThemeProvider } from "@mystudio/ui/theme/provider";
+import { ThemeProvider } from "@mystudio/ui/theme/providers";
 
 import { themeStore } from "@/stores/theme/theme-store";
 

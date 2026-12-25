@@ -1,14 +1,14 @@
-export { AppearanceConfigProvider } from "../provider/labels/AppearanceConfigProvider";
+export { AppearanceConfigProvider } from "../providers/labels/AppearanceConfigProvider";
 export {
   type AppearanceConfig,
   type AppearanceLabels,
   defaultAppearanceLabels,
   type HiddenSetting,
-} from "../provider/labels/appearance-config-context";
-export { AppearanceDialog, type AppearanceDialogProps } from "./AppearanceDialog";
-export { AppearanceOptions } from "./AppearanceOptions";
-export { CompanionSettings, type CompanionSettingsLabels } from "./CompanionSettings";
+} from "../providers/labels/appearance-config-context";
+export { AppearanceDialog, type AppearanceDialogProps } from "./appearance-dialog/AppearanceDialog";
+export { AppearanceOptions } from "./appearance-options/AppearanceOptions";
 export {
   ControlledAppearanceOptions,
   type ControlledAppearanceOptionsProps,
-} from "./ControlledAppearanceOptions";
+} from "./appearance-options/ControlledAppearanceOptions";
+export { CompanionSettings, type CompanionSettingsLabels } from "./CompanionSettings";

@@ -25,13 +25,13 @@ Supply your own image and video URLs. Studio and Storybook load their media from
 
 ```tsx
 import { Button } from "@mystudio/ui/button";
-import { ThemeScope } from "@mystudio/ui/theme-scope";
+import { ThemeScopeProvider } from "@mystudio/ui/theme/providers";
 
 export function BidPreview() {
   return (
-    <ThemeScope mode="dark" brand="emerald" appearance={{ spacing: "comfortable" }}>
+    <ThemeScopeProvider mode="dark" brand="emerald" appearance={{ spacing: "comfortable" }}>
       <Button type="button">Place bid</Button>
-    </ThemeScope>
+    </ThemeScopeProvider>
   );
 }
 ```
@@ -109,7 +109,7 @@ The session endpoint receives a JSON POST with the email and password. Only supp
 
 ## State and notifications
 
-Use `ThemeContext` from `@mystudio/ui/theme/context` to connect mode and preference controls to a store. Without a provider, the controls keep local state. Use `ThemeScope` to apply those choices to a preview.
+Use `ThemeContext` from `@mystudio/ui/theme/context` to connect mode and preference controls to a store. Without a provider, the controls keep local state. Use `ThemeScopeProvider` to apply those choices to a preview.
 
 To theme the page itself, use `@mystudio/ui/theme/document`. Render `themeBootstrapScript({ storageKey, version, fallbackMode, accountTheme })` first in the body, escaping `<`, so saved choices apply before paint. It reads `{ state: { activeMode, themePreferences }, version }` from local storage. On each change, call `applyDocumentTheme(document.documentElement, theme, restore)` with one `restore` object from `readAppearanceRestore`, so removing a choice brings back what the page had. Omit `mode` when another library manages light and dark. `useIsMobile` from `@mystudio/ui/is-mobile` tracks the 768 pixel breakpoint.
 
@@ -123,7 +123,7 @@ For a floating companion, `CompanionLayoutContext` from `@mystudio/ui/agent-comp
 | --- | --- |
 | [`variables/`](src/theme/variables/index.ts) | Setting names, values, types, presets and labels. No React |
 | [`apply/`](src/theme/apply) | Puts the settings on an element |
-| [`provider/`](src/theme/provider/index.ts) | Holds the visitor's choice |
+| [`provider/`](src/theme/providers/index.ts) | Holds the visitor's choice |
 | [`appearance/`](src/theme/appearance/index.ts) | The controls a visitor uses |
 | [`demo/`](src/theme/preview) | Demo frames and theme samples that ship with blocks |
 | `__mocks__/` | Story and test helpers. Left out of the published package |
@@ -147,11 +147,11 @@ For a floating companion, `CompanionLayoutContext` from `@mystudio/ui/agent-comp
 | Folder | Job |
 | --- | --- |
 | [`page/`](src/theme/apply/page/index.ts) | The whole page: before first paint and after each change. Owns the saved record |
-| [`scope/`](src/theme/apply/scope/index.ts) | One section, with `ThemeScope`. Menus and popovers read its context to keep the theme |
+| [`scope/`](src/theme/providers/theme-scope/index.ts) | One section, with `ThemeScopeProvider`. Menus and popovers read its context to keep the theme |
 
 ## `provider/`
 
-`ThemeProvider`, the store and `useAppearance`. [`labels/`](src/theme/provider/labels) holds the translated text and hidden settings of the controls.
+`ThemeProvider`, the store and `useAppearance`. [`labels/`](src/theme/providers/labels) holds the translated text and hidden settings of the controls.
 
 ## `appearance/`
 

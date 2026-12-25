@@ -5,7 +5,7 @@ import { renderToString } from "react-dom/server";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ThemeScope } from "../theme/apply/scope";
+import { ThemeScopeProvider } from "../theme/providers/theme-scope";
 import { MotionPresence } from "./MotionPresence";
 import { useMotionPreference } from "./useMotionPreference";
 
@@ -64,18 +64,18 @@ describe("MotionPresence", () => {
     const view = render(<Preference />);
     expect(readPreference()).toEqual({ decorative: true, transitions: false });
     view.rerender(
-      <ThemeScope appearance={{ transition: "smooth" }}>
+      <ThemeScopeProvider appearance={{ transition: "smooth" }}>
         <Preference />
-      </ThemeScope>,
+      </ThemeScopeProvider>,
     );
     expect(readPreference()).toEqual({ decorative: true, transitions: false });
   });
 
   it("allows a scope to disable decoration independently of transitions", () => {
     render(
-      <ThemeScope appearance={{ animation: "none", transition: "smooth" }}>
+      <ThemeScopeProvider appearance={{ animation: "none", transition: "smooth" }}>
         <Preference />
-      </ThemeScope>,
+      </ThemeScopeProvider>,
     );
     expect(readPreference()).toEqual({ decorative: false, transitions: true });
   });

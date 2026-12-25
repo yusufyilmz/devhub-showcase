@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { urls } from "@internal/config";
 import type { Locale } from "@internal/config/i18n";
 import type { PageAction } from "@internal/types";
-import { PreviewThemeProvider } from "@mystudio/ui/preview-theme";
+import { ThemePreviewProvider } from "@mystudio/ui/preview-theme";
 
 import { HomeCTASection } from "./sections/HomeCTASection";
 import { HomeFAQSection } from "./sections/HomeFAQSection";
@@ -67,10 +67,10 @@ export function HomePage({
         }}
         locale={locale}
       />
-      <PreviewThemeProvider>
+      <ThemePreviewProvider>
         <HomeThemeSection locale={locale} />
         <HomeLibrarySection action={action} locale={locale} />
-      </PreviewThemeProvider>
+      </ThemePreviewProvider>
       <HomeFAQSection locale={locale} />
       <HomeCTASection action={action} createHref={createHref} locale={locale} />
     </div>

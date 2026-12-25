@@ -6,7 +6,7 @@ import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "../../styles/cn";
-import { useThemeScope } from "../../theme/apply/scope/context";
+import { useThemeScope } from "../../theme/providers/theme-scope/theme-scope-context";
 
 /** Preview a person or item on hover or focus without leaving the page. */
 export const HoverCard = HoverCardPrimitive.Root;
