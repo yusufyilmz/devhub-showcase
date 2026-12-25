@@ -157,6 +157,10 @@ test("published authored pages own optional app paths and retain aliases without
     expect(html.match(/<html[^>]*>/)?.[0]).not.toContain('data-theme="platform"');
     expect((await request.get(`/${handle}/missing-app`)).status()).toBe(404);
   }
+  // A published site keeps one `main` and gets no MyStudio header.
+  await page.goto(`/${handle}/jobs`);
+  await expect(page.locator("main")).toHaveCount(1);
+  await expect(page.getByRole("banner")).toHaveCount(0);
   const collection = (slug: string, successful: boolean) =>
     rpc(
       "pageforge_write_collection",

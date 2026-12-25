@@ -3,7 +3,7 @@ import { expect, test } from "../support/fixture-owners";
 test("Platform navigation, footer language and theme work across sizes", async ({ page }) => {
   await page.goto("/");
   const banner = page.getByRole("banner");
-  await expect(page.getByRole("main")).toHaveId("home-content");
+  await expect(page.getByRole("main")).toHaveId("page-content");
   await expect(banner.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/login");
   const menu = banner.getByRole("button", { name: "Open navigation" });
   if (await menu.isVisible()) await menu.click();
@@ -21,7 +21,7 @@ test("Platform navigation, footer language and theme work across sizes", async (
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
   await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
   await footer.locator('a[href="/auth/privacy"]').click();
-  await expect(page.getByRole("main")).toHaveId("legal-content");
+  await expect(page.getByRole("main")).toHaveId("page-content");
   await expect(banner.locator('a[data-slot="brand"]')).toHaveAttribute("href", "/tr");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
@@ -36,7 +36,7 @@ test("Studio shows workspace controls and keeps the editor free of the footer", 
   await expect(banner).toHaveAttribute("data-context", "studio");
   await expect(banner.getByRole("button", { name: "Profile menu" })).toBeVisible();
   await expect(page.getByRole("contentinfo").locator('a[href="/studio"]')).toBeVisible();
-  await expect(page.getByRole("main")).toHaveId("admin-content");
+  await expect(page.getByRole("main")).toHaveId("page-content");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto(`/${username}/edit`);
   await expect(banner).toHaveAttribute("data-context", "studio");

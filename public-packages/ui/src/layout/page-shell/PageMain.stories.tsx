@@ -18,14 +18,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  play: async ({ canvas }) => {
-    const main = canvas.getByRole("main");
-    main.focus();
-    await expect(main).toHaveFocus();
+  play: async ({ canvas, canvasElement }) => {
+    const column = canvasElement.querySelector<HTMLElement>("#content")!;
+    column.focus();
+    await expect(column).toHaveFocus();
+    await expect(canvas.queryByRole("main")).toBeNull();
   },
 };
 
-/** One `main` per page, so each width is its own story. */
+/** Each width is its own story. */
 export const Form: Story = { args: { width: "sm" } };
 export const Workspace: Story = { args: { width: "xl" } };
 export const Board: Story = { args: { width: "2xl" } };
@@ -40,10 +41,12 @@ export const WithBackground: Story = {
       </div>
     ),
   ],
-  play: async ({ canvas, canvasElement }) => {
+  play: async ({ canvasElement }) => {
     const layer = canvasElement.querySelector("[data-page-background]");
     await expect(layer).toHaveAttribute("aria-hidden", "true");
-    await expect(canvas.getByRole("main")).not.toContainElement(layer as HTMLElement);
+    await expect(canvasElement.querySelector("#content")).not.toContainElement(
+      layer as HTMLElement,
+    );
   },
 };
 

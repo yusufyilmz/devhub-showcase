@@ -21,11 +21,11 @@ conventions: |-
 
   | Category | Directory | Page, layout and navigation | Purpose |
   | --- | --- | --- | --- |
-  | Platform Pages | `platform` | `PlatformPage`, `PlatformLayout`, `PlatformNavigation` | Product pages, pricing, examples, templates, docs, legal and authentication. Some require sign-in. |
-  | Studio Pages | `studio` | `StudioPage`, `StudioLayout`, `StudioNavigation` | Signed-in site management, builders, Calendar, Assistant and account settings, including `/[username]/edit`. |
+  | Platform Pages | `platform` | `PlatformPage`, `PlatformHeader`, `PlatformNavigation` | Product pages, pricing, examples, templates, docs, legal and authentication. Some require sign-in. |
+  | Studio Pages | `studio` | `StudioPage`, `StudioHeader`, `StudioNavigation` | Signed-in site management, builders, Calendar, Assistant and account settings, including `/[username]/edit`. |
   | Site Pages | `site` | `SitePage`, `SiteLayout`, `SiteNavigation` | User-created portfolios, shops, blogs and CVs. Sites may be public, private, password-protected or unpublished. |
 
-  Keep App and Workspace within Studio. Use one root `PageShell` for providers and compose each domain's header, navigation and footer in its layout. Studio screens render `StudioPage` from `@mystudio/ui/studio` instead of their own `<main>`; pass `background` there or to `PlatformLayout` for a page background. Keep shared components independent of these domains. Never call `notFound()` in `apps/devstudio/src/app/layout.tsx`. Return `null` from the layout lookup and let the route page call it. Next 16 tags this error as `NEXT_HTTP_ERROR_FALLBACK;404`.
+  Keep App and Workspace within Studio. The root layout renders `AppLayout`, which adds the providers and the shared `PageLayout` with the page's one `<main>`; pages never write another. The `@header` and `@footer` slots pick each URL's header and footer with `getPageChrome`, so add a new header or footer there. Studio screens render `StudioPage` from `@mystudio/ui/studio`; pass `background` there or to `PageMain` for a page background. Keep shared components independent of these domains. Never call `notFound()` in `apps/devstudio/src/app/layout.tsx`. Return `null` from the layout lookup and let the route page call it. Next 16 tags this error as `NEXT_HTTP_ERROR_FALLBACK;404`.
 
   ### Environment and Database
 

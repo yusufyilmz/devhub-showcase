@@ -38,6 +38,7 @@ describe("SiteLoginScreen", () => {
         .closest("form")
         ?.getAttribute("action"),
     ).toBe("/accounts/google");
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "test@example.com" } });
     fireEvent.submit(screen.getByLabelText("Password").closest("form")!);
     await screen.findByRole("alert");
     expect(fetcher).toHaveBeenCalledWith(
@@ -47,6 +48,12 @@ describe("SiteLoginScreen", () => {
     fireEvent.click(screen.getByRole("button", { name: /local test user/i }));
     await screen.findByRole("alert");
     expect(fetcher).toHaveBeenLastCalledWith("/dev/login", { method: "POST" });
+  });
+
+  it("marks the Google button with the Google icon", () => {
+    render(<SiteLoginScreen googleAction="/accounts/google" routes={routes} />);
+    const google = screen.getByRole("button", { name: "Continue with Google" });
+    expect(google.querySelector("svg")).not.toBeNull();
   });
 
   it("renders shared login chrome and site copy for Mystudio", () => {

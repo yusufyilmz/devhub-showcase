@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-import { cn } from "@mystudio/ui/cn";
+import { cn } from "../styles/cn";
 
 const sizes = { 16: "size-4", 20: "size-5", 24: "size-6" } as const;
 

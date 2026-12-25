@@ -47,7 +47,7 @@ export function TemplateLivePreview({
   if (!page) return null;
 
   return (
-    <main className="w-full" id="admin-content" tabIndex={-1}>
+    <div className="w-full" id="admin-content" tabIndex={-1}>
       <header className="flex flex-col items-center justify-between gap-xs border-border border-b bg-card px-sm py-xs lg:flex-row lg:flex-wrap lg:gap-md lg:px-lg">
         <div className="flex flex-wrap items-center justify-center gap-xs">
           <Button href={backHref} size="sm" variant="ghost">
@@ -111,6 +111,6 @@ export function TemplateLivePreview({
           }}
         />
       </section>
-    </main>
+    </div>
   );
 }

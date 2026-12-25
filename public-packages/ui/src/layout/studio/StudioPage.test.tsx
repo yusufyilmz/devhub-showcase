@@ -2,26 +2,23 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { StudioLayout, StudioPage } from "./index";
+import { StudioPage } from "./StudioPage";
 
 describe("StudioPage", () => {
   afterEach(cleanup);
 
-  it("gives the Studio skip link one main landmark and one title", () => {
+  it("shows one title with its back link, description and actions, and no main of its own", () => {
     render(
-      <StudioLayout>
-        <StudioPage
-          actions={<button type="button">New board</button>}
-          back={{ href: "/studio", label: "Studio" }}
-          description="Manage your boards."
-          title="Boards"
-        >
-          Body
-        </StudioPage>
-      </StudioLayout>,
+      <StudioPage
+        actions={<button type="button">New board</button>}
+        back={{ href: "/studio", label: "Studio" }}
+        description="Manage your boards."
+        title="Boards"
+      >
+        Body
+      </StudioPage>,
     );
-    const skip = document.querySelector('[data-slot="skip-link"]')?.getAttribute("href");
-    expect(skip).toBe(`#${screen.getByRole("main").id}`);
+    expect(screen.queryByRole("main")).toBeNull();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("link", { name: "Studio" }).getAttribute("href")).toBe("/studio");
     expect(screen.getByText("Manage your boards.")).toBeTruthy();

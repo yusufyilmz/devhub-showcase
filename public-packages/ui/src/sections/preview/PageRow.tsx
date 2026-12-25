@@ -65,7 +65,7 @@ function PinnedColumn({ children }: { children: ReactNode }) {
     const node = rail.current;
     if (!node) return;
     const viewport = node.closest<HTMLElement>("[data-preview-viewport]");
-    const header = node.closest("main, section[tabindex='-1']")?.previousElementSibling;
+    const header = node.closest("[data-page-header] + [tabindex='-1']")?.previousElementSibling;
     function measure() {
       if (!node) return;
       const available = viewport?.clientHeight ?? window.innerHeight;

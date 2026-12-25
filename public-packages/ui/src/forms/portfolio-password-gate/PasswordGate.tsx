@@ -14,7 +14,7 @@ export function PasswordGate({ unlock }: PasswordGateProps) {
   const [error, setError] = useState("");
   return (
     <Card asChild className={passwordGateStyles.root} interaction="static">
-      <main id="admin-content">
+      <div id="admin-content">
         <h1 className={passwordGateStyles.title}>This portfolio is protected</h1>
         <p className={passwordGateStyles.text}>
           Enter the password shared by its owner to view the portfolio and CV. Access lasts one
@@ -54,7 +54,7 @@ export function PasswordGate({ unlock }: PasswordGateProps) {
             {busy ? "Unlocking…" : "Unlock portfolio"}
           </Button>
         </form>
-      </main>
+      </div>
     </Card>
   );
 }

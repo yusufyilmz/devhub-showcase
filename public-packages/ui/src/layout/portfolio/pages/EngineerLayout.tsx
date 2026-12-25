@@ -46,10 +46,11 @@ export function EngineerLayout({
         links={links}
       />
       {ownerLink}
-      <main
+      <div
         className="portfolio-main [width:100%] [overflow:clip] [&[data-featured]_.section-heading_h2]:[font-weight:650]"
         data-featured={featured || undefined}
         id="main-content"
+        tabIndex={-1}
       >
         <HeroSurface
           labels={{ pause: labels.pauseBackground, play: labels.playBackground }}
@@ -58,7 +59,7 @@ export function EngineerLayout({
           {summary}
         </HeroSurface>
         <div className="portfolio-inner">{children}</div>
-      </main>
+      </div>
       {scrollSectionIds?.length ? <ScrollButton sectionIds={scrollSectionIds} /> : null}
       {chat}
       <PortfolioFooter

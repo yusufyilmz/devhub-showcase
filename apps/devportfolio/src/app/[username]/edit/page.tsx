@@ -13,13 +13,16 @@ export default async function EditPage({ params }: { params: Promise<{ username:
   const draft = await ownerDraft(username);
   const publicOrigin = new URL(publicLinks(username).profile).origin;
   return (
-    <OwnerEditor
-      key={draft.initial.id}
-      {...draft}
-      canSchedule={env.STUDIO_PUBLICATION_SCHEDULER_ENABLED}
-      lang={await getLocale()}
-      publicOrigin={publicOrigin}
-      saveAction={saveProfileAction}
-    />
+    // The editor previews a published portfolio, whose skip link must not replace the app's.
+    <div data-keep-skip-link>
+      <OwnerEditor
+        key={draft.initial.id}
+        {...draft}
+        canSchedule={env.STUDIO_PUBLICATION_SCHEDULER_ENABLED}
+        lang={await getLocale()}
+        publicOrigin={publicOrigin}
+        saveAction={saveProfileAction}
+      />
+    </div>
   );
 }

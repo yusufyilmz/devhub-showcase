@@ -116,12 +116,15 @@ export const Narrow: Story = {
       </div>
     ),
   ],
-  play: async ({ canvas }) => {
-    const main = canvas.getByRole("main");
-    await expect(main).toHaveTextContent(
+  play: async ({ canvas, canvasElement }) => {
+    const skip = canvas.getByRole("link", { name: "Skip to content" });
+    const content = canvasElement.querySelector<HTMLElement>(
+      `[id="${skip.getAttribute("href")!.slice(1)}"]`,
+    )!;
+    await expect(content).toHaveTextContent(
       "PaperAndFormIndependentPrintStudioSmallEditionCatalogueSpring",
     );
-    await expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
+    await expect(content.scrollWidth).toBeLessThanOrEqual(content.clientWidth);
   },
 };
 export const Empty: Story = {

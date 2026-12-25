@@ -8,6 +8,8 @@ export const loginEn = {
     failure: "Could not sign in.",
     google: "Continue with Google",
     hidePassword: "Hide password",
+    invalidEmail: "Enter a valid email address.",
+    invalidEmailHint: "For example, you@example.com.",
     localFailure: "Local login failed.",
     localLogin: "Continue as local test user",
     localNotice: "Development only · Uses your local Supabase test account",

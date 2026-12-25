@@ -3,8 +3,7 @@
 import type { ReactNode } from "react";
 
 import { LocaleProvider } from "@internal/config/i18n/react";
-import { ThemeProvider } from "@mystudio/ui/theme/provider";
-import { ToastProvider } from "@mystudio/ui/toast";
+import { PageProviders as SharedPageProviders } from "@mystudio/ui/page-shell";
 
 import { themeStore } from "../features/theme/theme-store";
 
@@ -18,9 +17,9 @@ type Props = {
 export function PageProviders({ children, locale, mode, theme }: Props) {
   return (
     <LocaleProvider locale={locale}>
-      <ThemeProvider accent="cyan" defaultMode={mode} defaultTheme={theme} store={themeStore}>
-        <ToastProvider>{children}</ToastProvider>
-      </ThemeProvider>
+      <SharedPageProviders accent="cyan" defaultMode={mode} defaultTheme={theme} store={themeStore}>
+        {children}
+      </SharedPageProviders>
     </LocaleProvider>
   );
 }

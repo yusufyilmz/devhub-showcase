@@ -5,16 +5,25 @@ import "./auth-login.css";
 import { type ReactNode, useState } from "react";
 import { useFormStatus } from "react-dom";
 
-import { ArrowUpRight, Eye, EyeOff, FileText, LockKeyhole } from "lucide-react";
+import { ArrowUpRight, Eye, EyeOff, FileText, LockKeyhole, LogIn } from "lucide-react";
 
 import { Button } from "../../actions/button";
+import { Card } from "../../cards/card";
+import { Alert } from "../../feedback/alert";
+import { DecorativeIcon } from "../../icons/DecorativeIcon";
 import { GoogleIcon } from "../../icons/GoogleIcon";
 import { Background } from "../../layout/background";
 import { Separator } from "../../layout/separator";
 import { cn } from "../../styles/cn";
+import { Eyebrow } from "../../typography/eyebrow";
 import { Input } from "../input";
 import { Label } from "../label";
+import { LoginEditorialLights, LoginGrain, LoginMesh } from "./LoginLights";
 import { loginLabels } from "./labels";
+
+// The browser accepts "name@host", which no account here can have.
+const emailShape = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailErrorId = "login-email-error";
 
 function LoginVisualPreview() {
   return (
@@ -55,14 +64,76 @@ function GoogleSignInButton({
   const { pending } = useFormStatus();
   return (
     <Button
-      className="min-h-[46px] w-full border-muted-foreground"
+      appearance="glass"
+      className="min-h-10 w-full"
       disabled={busy || pending}
+      motion="lift"
       type="submit"
       variant="outline"
     >
       {showIcon && <GoogleIcon />}
       {label}
     </Button>
+  );
+}
+
+/** The sign-in card beside the app's own headline and illustration. */
+function BrandedLogin({
+  animateVisual,
+  brand,
+  brandActions,
+  copy,
+  footnote,
+  panel,
+  showBrandRow,
+}: {
+  animateVisual: boolean;
+  brand: string;
+  brandActions?: ReactNode;
+  copy: typeof loginLabels;
+  footnote: ReactNode;
+  panel: ReactNode;
+  showBrandRow: boolean;
+}) {
+  return (
+    <div className="login-page mx-auto my-[clamp(1rem,3vh,2rem)] w-[calc(100%-2rem)] max-w-xl text-foreground min-[900px]:max-w-5xl">
+      <LoginGrain />
+      {showBrandRow && (
+        <div className="login-brand mb-lg flex flex-wrap items-center justify-between gap-sm">
+          <span className="login-brand-name flex min-w-0 items-center gap-xs text-sm font-semibold tracking-tight">
+            <span className="login-brand-mark grid size-8 shrink-0 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+              <ArrowUpRight aria-hidden="true" size={18} />
+            </span>
+            {brand}
+          </span>
+          {brandActions}
+        </div>
+      )}
+      <div className="login-layout grid gap-xl min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] min-[900px]:items-center min-[900px]:gap-2xl">
+        <div className="relative isolate min-w-0">
+          <LoginMesh />
+          {panel}
+        </div>
+        <aside
+          aria-label={copy.access}
+          className="login-visual relative isolate hidden min-w-0 content-start gap-lg min-[761px]:grid min-[900px]:order-first"
+        >
+          <LoginEditorialLights />
+          <div className="grid gap-md">
+            <LockKeyhole aria-hidden="true" className="size-8 text-primary" />
+            <Eyebrow className="text-xs tracking-[0.08em]">{brand}</Eyebrow>
+            <p className="max-w-md font-heading text-[clamp(2.5rem,4.5vw,3.5rem)] leading-[1.15] tracking-[-0.025em] wrap-anywhere">
+              {copy.visualTitle}
+            </p>
+            <p className="max-w-prose text-base leading-relaxed text-muted-foreground">
+              {copy.visualDescription}
+            </p>
+          </div>
+          {animateVisual && <LoginVisualPreview />}
+        </aside>
+      </div>
+      {footnote}
+    </div>
   );
 }
 
@@ -81,6 +152,7 @@ export function LoginPanel({
   contentId = "auth-content",
   brand,
   brandActions,
+  showBrandRow = true,
   backgroundMotion,
   localTestEndpoint,
   animateVisual = false,
@@ -102,6 +174,8 @@ export function LoginPanel({
   contentId?: string;
   brand?: string;
   brandActions?: ReactNode;
+  /** Turn off when the host already shows its brand in a page header. */
+  showBrandRow?: boolean;
   /** Optional Orbs artwork behind the form, static or with a decorative float. */
   backgroundMotion?: "static" | "float";
   localTestEndpoint?: string;
@@ -115,14 +189,20 @@ export function LoginPanel({
   const error = submitError ?? initialError;
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [emailIssue, setEmailIssue] = useState(false);
+  const [rejected, setRejected] = useState(false);
+  const emailError = `${contentId}-${emailErrorId}`;
   const panel = (
-    <main
+    <Card
+      borderEffect="beam"
       className={cn(
-        "auth-login grid w-full min-w-0 content-start gap-md p-6 text-card-foreground md:p-xl",
+        "auth-login grid w-full min-w-0 content-start gap-md rounded-2xl p-lg text-card-foreground shadow-sm",
         backgroundMotion && "relative isolate overflow-hidden",
-        !brand && "mx-auto my-lg max-w-md rounded-lg border border-border/75 bg-card shadow-sm",
+        !brand && "mx-auto my-lg max-w-md",
       )}
       id={contentId}
+      layout="custom"
+      material="frosted"
     >
       {backgroundMotion && (
         <Background
@@ -135,8 +215,8 @@ export function LoginPanel({
         />
       )}
       <div className={showHeading ? "grid gap-xs" : "sr-only"}>
-        <p className="text-xs font-semibold tracking-wider text-muted-foreground">{eyebrow}</p>
-        <h1 className="text-3xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-4xl">
+        <Eyebrow className="text-xs tracking-[0.08em]">{eyebrow}</Eyebrow>
+        <h1 className="font-heading text-[clamp(1.75rem,2.5vw,2rem)] leading-[1.15] tracking-[-0.025em] wrap-anywhere">
           {title}
         </h1>
         <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">{description}</p>
@@ -163,13 +243,19 @@ export function LoginPanel({
       )}
       <form
         action={sessionEndpoint}
+        aria-busy={busy}
         className="grid gap-sm"
         method="post"
         onSubmit={async (event) => {
           event.preventDefault();
-          showError("");
-          setBusy(true);
           const fields = new FormData(event.currentTarget);
+          if (!emailShape.test(String(fields.get("email")))) {
+            setEmailIssue(true);
+            return;
+          }
+          showError("");
+          setRejected(false);
+          setBusy(true);
           try {
             const response = await fetch(sessionEndpoint, {
               body: JSON.stringify({
@@ -179,33 +265,53 @@ export function LoginPanel({
               headers: { "Content-Type": "application/json" },
               method: "POST",
             });
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error);
-            window.location.assign(successPath);
-          } catch (reason) {
-            showError(reason instanceof Error ? reason.message : copy.failure);
-          } finally {
-            setBusy(false);
+            if (response.ok) {
+              // Stay busy while the next page loads, so the form cannot be sent twice.
+              window.location.assign(successPath);
+              return;
+            }
+            const result = await response.json().catch(() => null);
+            showError(result?.error || copy.failure);
+            setRejected(true);
+          } catch {
+            showError(copy.failure);
           }
+          setBusy(false);
         }}
       >
-        <Label className="grid gap-xs">
-          {copy.email}
-          <Input
-            autoComplete="username"
-            className="text-base sm:text-sm"
-            name="email"
-            placeholder={copy.emailPlaceholder}
-            required
-            type="email"
-          />
-        </Label>
+        <div className="grid gap-xs">
+          <Label className="grid gap-xs text-sm font-medium">
+            {copy.email}
+            <Input
+              aria-describedby={emailIssue ? emailError : undefined}
+              aria-invalid={emailIssue || rejected || undefined}
+              autoComplete="username"
+              className="h-10 text-base sm:text-sm"
+              name="email"
+              onChange={() => setEmailIssue(false)}
+              onInvalid={(event) => {
+                event.preventDefault();
+                setEmailIssue(true);
+              }}
+              placeholder={copy.emailPlaceholder}
+              required
+              type="email"
+            />
+          </Label>
+          {emailIssue && (
+            <p className="text-sm text-destructive-text" id={emailError} role="alert">
+              <span className="font-medium">{copy.invalidEmail}</span>{" "}
+              <span className="text-muted-foreground">{copy.invalidEmailHint}</span>
+            </p>
+          )}
+        </div>
         <div className="auth-password relative">
-          <Label className="grid gap-xs">
+          <Label className="grid gap-xs text-sm font-medium">
             {copy.password}
             <Input
+              aria-invalid={rejected || undefined}
               autoComplete="current-password"
-              className="pe-10 text-base sm:text-sm"
+              className="h-10 pe-12 text-base sm:text-sm"
               name="password"
               placeholder="••••••••"
               required
@@ -221,38 +327,46 @@ export function LoginPanel({
             type="button"
             variant="ghost"
           >
-            {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+            <DecorativeIcon icon={showPassword ? EyeOff : Eye} />
           </Button>
         </div>
-        <Button className="min-h-[46px] w-full" disabled={busy} type="submit">
+        <Button
+          appearance="aurora"
+          className="min-h-10 w-full"
+          disabled={busy}
+          motion="sweep"
+          type="submit"
+        >
+          <DecorativeIcon className="rtl:-scale-x-100" icon={LogIn} />
           {busy ? copy.signingIn : submitLabel}
         </Button>
-        {error && (
-          <p
-            className="rounded-lg border border-border bg-card px-4 py-3 text-sm text-destructive-text"
-            role="alert"
-          >
-            {error}
-          </p>
-        )}
+        <div aria-live="polite" className="empty:hidden">
+          {error ? <Alert title={error} variant="destructive" /> : null}
+        </div>
       </form>
       {localTestEndpoint && (
         <div className="local-test-login grid gap-xs">
           <Button
-            className="min-h-11 w-full"
+            appearance="glass"
+            className="min-h-10 w-full"
             disabled={busy}
+            motion="lift"
             onClick={async () => {
               showError("");
+              setRejected(false);
               setBusy(true);
               try {
                 const response = await fetch(localTestEndpoint, { method: "POST" });
-                const result = await response.json();
-                if (!response.ok) throw new Error(result.error);
-                window.location.assign(successPath);
-              } catch (reason) {
-                showError(reason instanceof Error ? reason.message : copy.localFailure);
-                setBusy(false);
+                if (response.ok) {
+                  window.location.assign(successPath);
+                  return;
+                }
+                const result = await response.json().catch(() => null);
+                showError(result?.error || copy.localFailure);
+              } catch {
+                showError(copy.localFailure);
               }
+              setBusy(false);
             }}
             type="button"
             variant="outline"
@@ -262,50 +376,32 @@ export function LoginPanel({
           <p className="text-xs text-muted-foreground">{copy.localNotice}</p>
         </div>
       )}
-      {notice}
       <Button className="w-fit" href={backHref} variant="text">
         {backLabel}
       </Button>
-    </main>
+    </Card>
   );
 
+  const footnote = notice && <div className="mx-auto mt-md max-w-2xl text-center">{notice}</div>;
+
   if (!brand) {
-    return panel;
+    return (
+      <>
+        {panel}
+        {footnote}
+      </>
+    );
   }
 
   return (
-    <div className="login-page mx-auto my-[clamp(1rem,6vh,4rem)] w-[calc(100%-2rem)] max-w-md text-foreground min-[761px]:max-w-5xl">
-      <div className="login-brand mb-sm flex flex-wrap items-center justify-between gap-sm">
-        <span className="login-brand-name flex min-w-0 items-center gap-xs text-sm font-semibold tracking-tight">
-          <span className="login-brand-mark grid size-8 shrink-0 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-            <ArrowUpRight aria-hidden="true" size={18} />
-          </span>
-          {brand}
-        </span>
-        {brandActions}
-      </div>
-      <div className="login-layout grid overflow-hidden rounded-xl border border-border/75 bg-card shadow-sm min-[761px]:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
-        {panel}
-        <aside
-          aria-label={copy.access}
-          className={cn(
-            "login-visual hidden min-w-0 items-end border-s border-border/75 bg-linear-to-br from-muted/60 to-primary/10 p-xl min-[761px]:grid",
-            animateVisual && "grid-rows-[minmax(10rem,1fr)_auto] gap-lg",
-          )}
-        >
-          {animateVisual && <LoginVisualPreview />}
-          <div className="relative grid gap-md">
-            <LockKeyhole aria-hidden="true" className="size-8 text-primary" />
-            <p className="text-sm font-semibold tracking-wide text-primary">{brand}</p>
-            <p className="max-w-xs text-3xl leading-tight font-semibold tracking-tight">
-              {copy.visualTitle}
-            </p>
-            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {copy.visualDescription}
-            </p>
-          </div>
-        </aside>
-      </div>
-    </div>
+    <BrandedLogin
+      animateVisual={animateVisual}
+      brand={brand}
+      brandActions={brandActions}
+      copy={copy}
+      footnote={footnote}
+      panel={panel}
+      showBrandRow={showBrandRow}
+    />
   );
 }

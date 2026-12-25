@@ -29,6 +29,17 @@ describe("Studio route companion", () => {
     }
   });
 
+  it("floats outside the page's main, so its notices are not page content", () => {
+    pathname.mockReturnValue("/studio");
+    render(
+      <main>
+        <StudioRouteCompanion locale="en" />
+      </main>,
+    );
+    expect(screen.getByRole("main").textContent).toBe("");
+    expect(screen.getByText("/studio")).toBeDefined();
+  });
+
   it.each(["/studio/chat", "/studio/sites/olive/pages/home/preview", "/studio/olive/edit"])(
     "keeps the shared launcher out of %s",
     (path) => {

@@ -1,11 +1,8 @@
 import type { Locale } from "@internal/config/i18n";
 import { getMessages } from "@internal/config/i18n";
 import { Card } from "@mystudio/ui/card";
-import { PlatformLayout } from "@mystudio/ui/platform-layout";
 import { Section } from "@mystudio/ui/section";
 import { SectionHeading } from "@mystudio/ui/section-heading";
-
-import { platformLayoutLabels } from "@/i18n/layout-labels";
 
 export function LegalPage({
   policy,
@@ -17,11 +14,7 @@ export function LegalPage({
   const legal = getMessages(locale).legal;
   const document = legal[policy];
   return (
-    <PlatformLayout
-      contentId="legal-content"
-      {...platformLayoutLabels(locale)}
-      mainClassName="px-md py-xl sm:py-2xl"
-    >
+    <div className="px-md py-xl sm:py-2xl">
       <Section
         aria-labelledby="legal-heading"
         className="px-0 py-0"
@@ -65,6 +58,6 @@ export function LegalPage({
           </Card>
         </div>
       </Section>
-    </PlatformLayout>
+    </div>
   );
 }

@@ -107,7 +107,7 @@ export function ChatScreen({
     if (node) node.scrollTo?.({ behavior: "instant", top: node.scrollHeight });
   }, [messages]);
   return (
-    <main className="h-dvh p-2 text-foreground sm:p-4" id="admin-content">
+    <div className="h-dvh p-2 text-foreground sm:p-4" id="admin-content">
       <section
         aria-label={visitor ? "Portfolio assistant conversation" : "Studio assistant conversation"}
         className="mx-auto flex h-full max-w-6xl flex-col gap-3 sm:gap-6"
@@ -199,6 +199,6 @@ export function ChatScreen({
           </ChatWindow>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -29,6 +29,7 @@ export function SiteLoginScreen({
   initialError,
   errorCode,
   brandActions,
+  showBrandRow,
   authFailed = false,
   googleAction,
 }: {
@@ -40,6 +41,7 @@ export function SiteLoginScreen({
   initialError?: string;
   errorCode?: string;
   brandActions?: ReactNode;
+  showBrandRow?: boolean;
   authFailed?: boolean;
   googleAction?: string | ((formData: FormData) => Promise<void>);
 }) {
@@ -89,7 +91,7 @@ export function SiteLoginScreen({
         </div>
       }
       sessionEndpoint={routes.sessionEndpoint}
-      showProviderIcon={false}
+      showBrandRow={showBrandRow}
       submitLabel={siteText.submitLabel}
       successPath={routes.successPath}
       title={<LoginTitle emphasis="second" lines={siteText.titleLines} />}

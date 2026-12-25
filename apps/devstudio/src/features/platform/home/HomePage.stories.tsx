@@ -34,8 +34,5 @@ export const Visitor: Story = {
 export const PageForgeUnavailable: Story = { args: { createHref: undefined } };
 export const Turkish: Story = { args: { locale: "tr" } };
 export const SignedIn: Story = {
-  args: {
-    action: { href: "/studio", label: "Open your studio", signedIn: true },
-    saveLocaleAction: async () => ({ saved: true }),
-  },
+  args: { action: { href: "/studio", label: "Open your studio", signedIn: true } },
 };

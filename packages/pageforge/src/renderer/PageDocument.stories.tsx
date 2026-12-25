@@ -139,15 +139,18 @@ function visitPage(
 
 export const FullWidthHero: StoryObj<typeof meta> = {
   args: { content: visitPage("light", "standard", "compact") },
-  play: async ({ canvas }) => {
-    const main = canvas.getByRole("main");
+  play: async ({ canvas, canvasElement }) => {
+    const skip = canvas.getByRole("link", { name: "Skip to content" });
+    const frame = canvasElement.querySelector<HTMLElement>(
+      `[id="${skip.getAttribute("href")!.slice(1)}"]`,
+    )!;
     const title = canvas.getByRole("heading", { level: 1 });
     const row = title.closest<HTMLElement>('[data-page-width="bleed"]');
     const section = title.closest<HTMLElement>("section");
     if (!row || !section) throw new Error("Missing full-width hero");
     await expect(title).toHaveTextContent("Lunch in the olive grove");
-    await expect(row.getBoundingClientRect().left).toBe(main.getBoundingClientRect().left);
-    await expect(row.getBoundingClientRect().right).toBe(main.getBoundingClientRect().right);
+    await expect(row.getBoundingClientRect().left).toBe(frame.getBoundingClientRect().left);
+    await expect(row.getBoundingClientRect().right).toBe(frame.getBoundingClientRect().right);
     await expect(section.offsetWidth).toBeLessThanOrEqual(760);
     await expect(getComputedStyle(title).color).toBe(getComputedStyle(row).color);
     await expect(canvas.getByRole("link", { name: /Reserve a place/ })).toBeVisible();

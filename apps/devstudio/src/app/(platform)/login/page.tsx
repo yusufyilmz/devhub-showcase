@@ -6,7 +6,6 @@ import { supabaseConfigured } from "@mystudio/services/auth/config";
 import { localTestLoginEnabled } from "@mystudio/services/auth/login";
 import { googleAuthOrigin } from "@mystudio/services/auth/oauth";
 import { SiteLoginScreen } from "@mystudio/ui/site-login";
-import { ThemeToggle } from "@mystudio/ui/theme-toggle";
 
 import { appConfig } from "@/config/index";
 import { env } from "@/env";
@@ -25,8 +24,7 @@ export default async function LoginPage({
   searchParams: Promise<{ error?: string; next?: string }>;
 }) {
   const { error, next } = await searchParams;
-  const { login, legal, chat, home } = getMessages(await getInterfaceLocale("/login"));
-  const { hide, show, settings } = chat.companion;
+  const { login, legal } = getMessages(await getInterfaceLocale("/login"));
   const googleEnabled =
     supabaseConfigured(env) &&
     (!env.GOOGLE_AUTH_ORIGIN || !!googleAuthOrigin(env.GOOGLE_AUTH_ORIGIN));
@@ -34,12 +32,6 @@ export default async function LoginPage({
   return (
     <SiteLoginScreen
       authFailed={error === "failed"}
-      brandActions={
-        <ThemeToggle
-          companionLabels={{ hide, settings, show }}
-          labels={{ dark: home.homeHeader.switchToDark, light: home.homeHeader.switchToLight }}
-        />
-      }
       contentId="admin-content"
       errorCode={error}
       googleAction={
@@ -63,6 +55,8 @@ export default async function LoginPage({
         successPath: "/studio",
         termsHref: appConfig.routes.terms,
       }}
+      // The page header already carries the brand and the theme switch.
+      showBrandRow={false}
       siteText={login.siteLoginScreen.mystudio}
     />
   );

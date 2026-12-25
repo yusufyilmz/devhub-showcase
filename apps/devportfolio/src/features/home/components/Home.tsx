@@ -9,7 +9,6 @@ import { PageHeading } from "@mystudio/ui/page-heading";
 import { PageMain } from "@mystudio/ui/page-shell";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
 
-import { Navigation } from "../../navigation/components/Navigation";
 import { homeCopy } from "../constants/copy";
 import { examples } from "../constants/examples";
 
@@ -149,49 +148,46 @@ export function Home({ locale }: { locale: Locale }) {
     role: "cinematic",
   } as const;
   return (
-    <>
-      <Navigation locale={locale} />
-      <PageMain className="block p-0" width="full">
-        <Background
-          className="-mt-24 border-b border-border pt-24"
-          effect="aurora"
-          gradient="platform"
-          radius="none"
-        >
-          <div className="mx-auto grid max-w-[80rem] items-center gap-16 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:px-10 lg:py-32">
-            <div className="min-w-0">
-              <PageHeading
-                actions={
-                  <>
-                    <Button href={locale === "tr" ? "/start?lang=tr" : "/start"} size="lg">
-                      {shared.createPortfolio} <ArrowUpRight aria-hidden="true" />
-                    </Button>
-                    <Button className="px-0" href="#examples" variant="link">
-                      {shared.exploreExamples} <ArrowDown aria-hidden="true" />
-                    </Button>
-                  </>
-                }
-                className="[&_h1]:text-[clamp(2.6rem,6.1vw,5.5rem)] [&_h1]:tracking-[-0.06em]"
-                {...intro}
-              >
-                <p className="max-w-[44ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  {copy.description}
-                </p>
-              </PageHeading>
-              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground sm:text-sm">
-                {[shared.privateUntilPublish, copy.review].map((note) => (
-                  <span className="inline-flex items-center gap-1.5" key={note}>
-                    <Check aria-hidden="true" className="size-4 text-primary" />
-                    {note}
-                  </span>
-                ))}
-              </div>
+    <PageMain className="block p-0" width="full">
+      <Background
+        className="-mt-24 border-b border-border pt-24"
+        effect="aurora"
+        gradient="platform"
+        radius="none"
+      >
+        <div className="mx-auto grid max-w-[80rem] items-center gap-16 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:px-10 lg:py-32">
+          <div className="min-w-0">
+            <PageHeading
+              actions={
+                <>
+                  <Button href={locale === "tr" ? "/start?lang=tr" : "/start"} size="lg">
+                    {shared.createPortfolio} <ArrowUpRight aria-hidden="true" />
+                  </Button>
+                  <Button className="px-0" href="#examples" variant="link">
+                    {shared.exploreExamples} <ArrowDown aria-hidden="true" />
+                  </Button>
+                </>
+              }
+              className="[&_h1]:text-[clamp(2.6rem,6.1vw,5.5rem)] [&_h1]:tracking-[-0.06em]"
+              {...intro}
+            >
+              <p className="max-w-[44ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+                {copy.description}
+              </p>
+            </PageHeading>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground sm:text-sm">
+              {[shared.privateUntilPublish, copy.review].map((note) => (
+                <span className="inline-flex items-center gap-1.5" key={note}>
+                  <Check aria-hidden="true" className="size-4 text-primary" />
+                  {note}
+                </span>
+              ))}
             </div>
-            <FeaturedPortfolio locale={locale} />
           </div>
-        </Background>
-        <Gallery locale={locale} />
-      </PageMain>
-    </>
+          <FeaturedPortfolio locale={locale} />
+        </div>
+      </Background>
+      <Gallery locale={locale} />
+    </PageMain>
   );
 }

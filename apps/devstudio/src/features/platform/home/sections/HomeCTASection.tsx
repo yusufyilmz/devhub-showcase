@@ -8,7 +8,7 @@ import type { HomeActionProps } from "./types";
 export function HomeCTASection({ action, createHref, locale = "en" }: HomeActionProps) {
   const { homeCTASection, homeFooter } = getMessages(locale).home;
   return (
-    <Section className="mb-2xl" layout="landing">
+    <Section layout="landing">
       <CTABlock
         actions={
           <Button href={createHref ?? action.href} size="landing">

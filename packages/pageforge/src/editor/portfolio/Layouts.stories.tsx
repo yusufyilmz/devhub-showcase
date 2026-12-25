@@ -39,12 +39,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Designer: Story = {
   args: { profile: { ...sample, portfolioType: "designer" }, username: "alex-morgan" },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole("link", { name: /Download CV/ })).toHaveAttribute(
       "href",
       "/alex-morgan/cv.pdf",
     );
-    await expect(canvas.getByRole("main")).toHaveAttribute("id", "main-content");
+    await expect(canvasElement.querySelector("#main-content")).toHaveAttribute("tabindex", "-1");
   },
 };
 

@@ -7,6 +7,7 @@ import { cache } from "react";
 
 import { StudioCompanion } from "@internal/assistant/companion/ui";
 import { urls } from "@internal/config";
+import { getMessages } from "@internal/config/i18n";
 
 import { AccountPreferences } from "@/features/account/components/AccountPreferences";
 import { readAccountPreferences } from "@/features/account/services/account-preferences-data";
@@ -32,7 +33,7 @@ import {
 } from "@/features/site/services/get-site";
 import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
-import { PageLayout } from "../components/page-shell";
+import { AppLayout } from "../components/page-shell";
 
 const geistSans = localFont({
   src: "../fonts/GeistVF.woff",
@@ -88,7 +89,15 @@ function isCustomDomain(authority: string | null) {
   return Boolean(hostname && !isHostedPageForgeHost(hostname));
 }
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+  footer,
+  header,
+}: {
+  children: React.ReactNode;
+  footer: React.ReactNode;
+  header: React.ReactNode;
+}) {
   const requestHeaders = await headers();
   const path = requestHeaders.get("x-profile-path") ?? "/";
   const customDomain = isCustomDomain(requestHeaders.get("host"));
@@ -121,21 +130,24 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   );
 
   return (
-    <PageLayout
+    <AppLayout
       accountTheme={pageForge ? undefined : readAccountTheme(initialPreferences?.preferences)}
       appearance={appearance}
       bodyClassName={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      companion={showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
       customDomain={customDomain}
       defaultMode={defaultMode}
       defaultTheme={defaultTheme}
       documentLanguage={pageForge?.documentLanguage ?? documentLanguage}
+      footer={footer}
+      header={header}
       locale={interfaceLocale}
       portfolioTheme={portfolioTheme}
+      skipLabel={getMessages(interfaceLocale).home.homePage.skipToContent}
       structuredData={pageForge ? undefined : structuredData}
     >
       {!pageForge && <AccountPreferences initial={initialPreferences} />}
       {children}
-      {showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
-    </PageLayout>
+    </AppLayout>
   );
 }

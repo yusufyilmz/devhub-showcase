@@ -238,7 +238,7 @@ The [portfolio editor](src/editor/portfolio/editor.ts) combines profile fields, 
 | --- | --- |
 | Public routes, visitor chat access and the renderer for saved registered sections | [Portfolio views](../../apps/devstudio/src/features/pageforge/portfolios/public) and [chat access](../../apps/devstudio/src/features/assistant/visitor-chat). [Assistant](../assistant/README.md) owns the chat screens. |
 | Profile access, branding, metadata and resource loading | [Portfolio services](../../apps/devstudio/src/features/pageforge/portfolios/public) |
-| Profile editor integration, authorization, saves and revision checks | [Profile edit route](../../apps/devstudio/src/app/%5Busername%5D/edit) and [profile services](../../apps/devstudio/src/features/pageforge/portfolios) |
+| Profile editor integration, authorization, saves and revision checks | [Profile edit route](../../apps/devstudio/src/app/(studio)/[username]/edit) and [profile services](../../apps/devstudio/src/features/pageforge/portfolios) |
 | Managed portfolios, example pages and CV download routes | [Studio portfolios](../../apps/devstudio/src/app/studio/portfolios) and [public portfolios](../../apps/devstudio/src/app/(platform)/portfolios) |
 
 ### Follow a design save

@@ -8,3 +8,14 @@
 @source "../../../../packages/pageforge/src";
 @source "../../../../packages/assistant/src";
 @source "../../../../packages/trello/src";
+
+/* Studio screens sit on a faint tint of the primary colour, behind the header and footer too. */
+body:has([data-page="studio"]) {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--primary) 4%, transparent),
+      transparent 50%
+    ),
+    var(--background);
+}

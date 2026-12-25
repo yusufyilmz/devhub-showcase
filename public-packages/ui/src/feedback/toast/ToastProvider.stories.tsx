@@ -63,7 +63,8 @@ export const Default: Story = {
 /** The severities the provider can hand to the viewport. */
 export const Variants: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole("button", { name: "Dismiss" })).toHaveLength(4);
+    // Each provider shows its message from an effect, which can run after play starts.
+    await waitFor(() => expect(canvas.getAllByRole("button", { name: "Dismiss" })).toHaveLength(4));
   },
   render: () => (
     <VariantGallery

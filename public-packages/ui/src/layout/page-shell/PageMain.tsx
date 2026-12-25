@@ -13,14 +13,14 @@ const widths = {
   xl: "max-w-6xl",
 } as const;
 
-export type PageMainProps = ComponentProps<"main"> & {
+export type PageMainProps = ComponentProps<"div"> & {
   /** Any `Background` settings, drawn across the window behind this page. */
   background?: BackgroundProps;
   /** Content width, from forms (`sm`) to boards and calendars (`2xl`). */
   width?: keyof typeof widths;
 };
 
-/** The one main landmark of a page. Layouts own the header, footer and skip link. */
+/** A page's content column. `PageLayout` owns the `main`, header, footer and skip link. */
 export function PageMain({
   background,
   children,
@@ -31,7 +31,7 @@ export function PageMain({
   return (
     <>
       {background && <PageBackground {...background} />}
-      <main
+      <div
         className={cn(
           "mx-auto grid w-full grid-cols-1 gap-lg px-md py-xl",
           widths[width],
@@ -41,7 +41,7 @@ export function PageMain({
         {...props}
       >
         {children}
-      </main>
+      </div>
     </>
   );
 }

@@ -1,2 +1,2 @@
-export { PageLayout } from "./PageLayout";
+export { AppLayout } from "./AppLayout";
 export { PageProviders } from "./PageProviders";

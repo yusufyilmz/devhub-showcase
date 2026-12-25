@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { PageBanner } from "@mystudio/ui/page-banner";
-import { StudioLayout } from "@mystudio/ui/studio-layout";
 
 import type { BillingRequest } from "../types/types";
 import { BillingSettings } from "./BillingSettings";
@@ -54,13 +53,6 @@ const meta = {
     requestAction: request,
   },
   component: BillingSettings,
-  decorators: [
-    (Story) => (
-      <StudioLayout>
-        <Story />
-      </StudioLayout>
-    ),
-  ],
   parameters: { layout: "fullscreen", pageCanvas: true },
   title: "Storybook/Billing Page",
 } satisfies Meta<typeof BillingSettings>;

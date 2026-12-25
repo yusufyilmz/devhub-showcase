@@ -14,6 +14,7 @@ import { useToast } from "@mystudio/ui/toast";
 
 import { themeStore } from "@/features/account/theme-store";
 
+import { AppLayout } from "./AppLayout";
 import { PageProviders } from "./PageProviders";
 
 function LocaleLabel({ name }: { name: string }) {
@@ -62,31 +63,20 @@ describe("PageProviders", () => {
   it("uses the interface locale for all page content and inherits the host locale when omitted", () => {
     const { rerender } = render(
       <LocaleProvider locale="tr">
-        <PageProviders
-          accent="cyan"
-          defaultMode="light"
-          navigation={<LocaleLabel name="navigation-locale" />}
-        >
+        <PageProviders accent="cyan" defaultMode="light">
           <LocaleLabel name="content-locale" />
         </PageProviders>
       </LocaleProvider>,
     );
     expect(screen.getByTestId("content-locale").textContent).toBe("tr");
-    expect(screen.getByTestId("navigation-locale").textContent).toBe("tr");
     rerender(
       <LocaleProvider locale="tr">
-        <PageProviders
-          accent="cyan"
-          defaultMode="light"
-          locale="en"
-          navigation={<LocaleLabel name="navigation-locale" />}
-        >
+        <PageProviders accent="cyan" defaultMode="light" locale="en">
           <LocaleLabel name="content-locale" />
         </PageProviders>
       </LocaleProvider>,
     );
     expect(screen.getByTestId("content-locale").textContent).toBe("en");
-    expect(screen.getByTestId("navigation-locale").textContent).toBe("en");
   });
 
   it("resets the dialog to system mode and page defaults in one action", () => {
@@ -134,11 +124,11 @@ describe("PageProviders", () => {
     expect(root.dataset.spacing).toBeUndefined();
   });
 
-  it("shows the provider's notification as a toast and dismisses it", () => {
+  it("shows one toast for a notification in the app layout and dismisses it", () => {
     render(
-      <PageProviders accent="cyan" defaultMode="light">
+      <AppLayout appearance={{ accent: "cyan", defaultTheme: "light" }} documentLanguage="en" embed>
         <Trigger />
-      </PageProviders>,
+      </AppLayout>,
     );
     expect(screen.queryByRole("alert")).toBeNull();
     act(() => screen.getByText("save").click());

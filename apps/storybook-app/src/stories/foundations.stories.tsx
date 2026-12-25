@@ -40,7 +40,7 @@ export const Overview: Story = {
           Browse token source
         </a>
         {" · "}
-        <StoryLink id="ui-sections-core-section-heading--default">Typography specimens</StoryLink>
+        <StoryLink id="ui-section-section-heading--default">Typography specimens</StoryLink>
       </p>
     </GuidePage>
   ),

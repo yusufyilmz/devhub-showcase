@@ -39,7 +39,7 @@ export function CompositionFrame({
   children,
 }: CompositionFrameProps) {
   const mainId = useId();
-  const Content = embedded ? "section" : "main";
+  const Content = embedded ? "section" : "div";
   const PageHeading = embedded ? "h2" : "h1";
 
   return (
@@ -49,6 +49,7 @@ export function CompositionFrame({
           focusLink,
           "sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-background focus:p-sm",
         )}
+        data-slot="skip-link"
         href={`#${mainId}`}
       >
         Skip to content

@@ -27,9 +27,19 @@ export const WithError: Story = {
   args: { initialError: "The sign-in session expired. Please try again." },
 };
 export const Branded: Story = { args: { brand: "Mystudio", eyebrow: "YOUR PRIVATE WORKSPACE" } };
+export const WithoutBrandRow: Story = { args: { brand: "Mystudio", showBrandRow: false } };
 export const WithNotice: Story = {
   args: {
     notice: <p className="text-xs text-muted-foreground">Review the policies before continuing.</p>,
+  },
+};
+
+export const InvalidEmail: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByLabelText("Email"), "name@host");
+    await userEvent.type(canvas.getByLabelText("Password"), "synthetic");
+    await userEvent.click(canvas.getByRole("button", { name: "Sign in" }));
+    await expect(canvas.getByRole("alert")).toHaveTextContent("Enter a valid email address.");
   },
 };
 
@@ -80,6 +90,7 @@ export const AllVariants: Story = {
         LocalLogin,
         WithError,
         WithNotice,
+        WithoutBrandRow,
       }}
       wide
     />

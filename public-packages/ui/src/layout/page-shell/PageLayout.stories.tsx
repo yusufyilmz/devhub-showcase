@@ -10,6 +10,7 @@ import { Brand } from "../../navigation/brand";
 import { LanguageSelector } from "../../navigation/language-selector";
 import { UserMenuTrigger } from "../../navigation/profile-menu";
 import { SearchBar } from "../../navigation/search-bar";
+import { SkipLink } from "../../navigation/skip-link/SkipLink";
 import { ThemeToggle } from "../../navigation/theme-toggle";
 import { appearanceOptions } from "../../theme/variables";
 import { PageFooter } from "../footer";
@@ -270,4 +271,30 @@ export const AllVariants: StoryObj = {
       wide
     />
   ),
+};
+
+const ownSkipPage = (
+  <div>
+    <SkipLink href="#own-content">Skip to the portfolio</SkipLink>
+    <div id="own-content" tabIndex={-1}>
+      {heading("Published portfolio")}
+    </div>
+  </div>
+);
+
+/** A page that brings its own skip link, such as a published site, hides the layout's. */
+export const PageWithItsOwnSkipLink: Story = {
+  args: { children: ownSkipPage },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole("link", { name: "Skip to content" })).toBeNull();
+    await expect(canvas.getByRole("link", { name: "Skip to the portfolio" })).toBeInTheDocument();
+  },
+};
+
+/** A workspace that only previews such a page marks itself and keeps the layout's link. */
+export const WorkspaceWithAPreview: Story = {
+  args: { children: <div data-keep-skip-link>{ownSkipPage}</div> },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Skip to content" })).toBeInTheDocument();
+  },
 };

@@ -35,7 +35,7 @@ export function SiteBuilder({
   ...tools
 }: SiteBuilderProps) {
   return (
-    <main className={styles.site} id="admin-content" tabIndex={-1}>
+    <div className={styles.site} id="admin-content" tabIndex={-1}>
       <SiteTools {...tools} pages={pages}>
         <div data-shell="">
           <header>
@@ -81,7 +81,7 @@ export function SiteBuilder({
           </section>
         </div>
       </SiteTools>
-    </main>
+    </div>
   );
 }
 

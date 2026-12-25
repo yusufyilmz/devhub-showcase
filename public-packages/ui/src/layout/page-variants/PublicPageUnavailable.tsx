@@ -29,7 +29,7 @@ export function PublicPageUnavailable({
   const copy = { ...defaults, ...labels };
 
   return (
-    <main
+    <section
       aria-labelledby="page-unavailable-title"
       className="relative isolate grid min-h-dvh w-full place-items-center bg-background px-4 py-xl text-foreground"
       data-mode="dark"
@@ -77,6 +77,6 @@ export function PublicPageUnavailable({
           {copy.signIn}
         </Button>
       </Card>
-    </main>
+    </section>
   );
 }

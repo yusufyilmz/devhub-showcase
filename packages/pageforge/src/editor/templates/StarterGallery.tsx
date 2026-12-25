@@ -170,7 +170,7 @@ export function StarterGallery({
         .includes(search.trim().toLowerCase()),
   );
   return (
-    <main className={styles.gallery} id="admin-content" tabIndex={-1}>
+    <div className={styles.gallery} id="admin-content" tabIndex={-1}>
       <div data-shell="" id={current ? "apply-template" : undefined}>
         <SetupSteps configuring={!!current} href={base} />
         {current ? (
@@ -243,7 +243,7 @@ export function StarterGallery({
           All sites
         </Button>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -268,7 +268,7 @@ export function StartSite({
 }) {
   const base = `${sitesPath}/templates`;
   return (
-    <main className={styles.gallery} data-start="" id="admin-content" tabIndex={-1}>
+    <div className={styles.gallery} data-start="" id="admin-content" tabIndex={-1}>
       <div data-shell="">
         <header id="create-site">
           <div aria-hidden="true" data-art="">
@@ -318,6 +318,6 @@ export function StartSite({
         </div>
         <Choices base={base} starters={designs} />
       </div>
-    </main>
+    </div>
   );
 }

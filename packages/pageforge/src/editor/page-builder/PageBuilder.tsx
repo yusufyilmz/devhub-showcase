@@ -520,7 +520,7 @@ function PageSession({
     }
   }
   return (
-    <main
+    <div
       className={styles.studio}
       id="admin-content"
       onBlurCapture={() => {
@@ -717,7 +717,7 @@ function PageSession({
           </PreviewViewport>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
 

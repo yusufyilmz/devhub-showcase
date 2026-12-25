@@ -18,10 +18,6 @@ vi.mock("@/features/pageforge/access/builder-access", () => ({
   isPageForgeEnabled: mocks.enabled,
 }));
 vi.mock("@/features/jobs/services/get-config", () => ({ jobAlertConfig: () => null }));
-// The homepage DOM tests exercise the rendered server-component slot, not its async lookup.
-vi.mock("../../components/account-menu/ProfileMenu", () => ({
-  ProfileMenu: () => <button type="button">Profile menu</button>,
-}));
 
 import Page from "./page";
 
@@ -57,12 +53,12 @@ describe("HomePage", () => {
   it("shows the V12 sections in order and links to the website creation route", async () => {
     const { container } = render(await Page());
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Make a space");
-    const ids = [...container.querySelectorAll("main section[id]")].map(({ id }) => id);
+    const ids = [...container.querySelectorAll("section[id]")].map(({ id }) => id);
     const order = ["examples", "features", "themes", "section-library", "questions"];
     expect(ids.filter((id) => order.includes(id))).toEqual(order);
     expect(new Set(hrefs(createPageLabel))).toEqual(new Set(["/studio/sites/new"]));
-    expect(screen.getByRole("main").id).toBe("home-content");
-    expect(screen.queryByRole("button", { name: "Profile menu" })).toBeNull();
+    // The root layout owns the page frame.
+    expect(screen.queryByRole("main")).toBeNull();
   });
 
   it("links each miniature site to its sample or matching starter", async () => {
@@ -86,7 +82,6 @@ describe("HomePage", () => {
     mocks.session.mockResolvedValue({ action: owner, isPortfolioAdmin: null });
     render(await Page());
     expect(hrefs(/Open your studio/)).toContain("/alice/edit");
-    expect(screen.getByRole("button", { name: "Profile menu" })).toBeTruthy();
     expect(hrefs(createPageLabel)).toContain("/studio/sites/new");
   });
 

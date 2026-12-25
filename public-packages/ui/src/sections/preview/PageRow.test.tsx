@@ -14,9 +14,9 @@ describe("Pinned page columns", () => {
     const { container } = render(
       <div data-preview-viewport="">
         <header data-page-header="standard" style={{ position: "sticky", top: 4 }} />
-        <main>
+        <div tabIndex={-1}>
           <PageRow pinnedIndex={0} slots={[<p key="profile">Profile</p>, <p key="work">Work</p>]} />
-        </main>
+        </div>
       </div>,
     );
     const rail = screen.getByText("Profile").parentElement!;

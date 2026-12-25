@@ -134,11 +134,22 @@ export function PageLayout({
   const page = (
     <>
       {background || surface ? <PageBackground {...background} {...surface} /> : null}
-      <SkipLink href="#page-content">{skipLabel}</SkipLink>
+      {/* Steps aside when the page brings its own link, unless it only previews such a page. */}
+      <SkipLink
+        className="[&:has(~div_main_[data-slot=skip-link]):not(:has(~div_main_[data-keep-skip-link]))]:hidden"
+        href="#page-content"
+      >
+        {skipLabel}
+      </SkipLink>
       {scroll?.progress ? <ScrollProgress /> : null}
       <div className="flex min-h-svh flex-col">
         {header}
-        <main className="w-full flex-1" id="page-content" tabIndex={-1}>
+        {/* A full screen of content keeps the footer below the first view. */}
+        <main
+          className={cn("w-full flex-1", footer && "min-h-svh")}
+          id="page-content"
+          tabIndex={-1}
+        >
           {children}
         </main>
         {footer}

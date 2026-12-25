@@ -105,7 +105,7 @@ The session endpoint receives a JSON POST with the email and password. Only supp
 | `FAQList` from `@mystudio/ui/faq-list` | Questions and answers. Keep the page heading and links outside the list. |
 | `LibraryPicker` from `@mystudio/ui/library-picker` | Items with stable IDs, titles and previews, plus search and empty-state labels. Use `mode="editor"` for a list without search. |
 | `ThemeChoices` from `@mystudio/ui/theme-choices` | Options, value and `onValueChange`. Use `variant="swatch"` for colors. The app decides when to save. |
-| `PlatformLayout` and `StudioLayout` from their respective `@mystudio/ui/platform-layout` and `@mystudio/ui/studio-layout` entries | Home link, navigation, footer groups, labels and account actions. |
+| `PageProviders` and `PageLayout` from `@mystudio/ui/page-shell` | Theme store, `header`, `footer`, `companion`, effects and skip link words, once in the root layout. |
 
 ## State and notifications
 

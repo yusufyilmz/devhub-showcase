@@ -180,7 +180,6 @@
     "./palette-picker": "./src/theme/appearance/pickers/index.ts",
     "./paper": "./src/layout/paper/index.ts",
     "./paper-burst": "./src/effects/celebration/PaperBurst.tsx",
-    "./platform-layout": "./src/layout/platform/index.ts",
     "./platform-rgb.css": {
       "types": "./src/styles/foundation.css.d.ts",
       "default": "./src/styles/foundation/platform-rgb.css"
@@ -292,7 +291,6 @@
     "./status-indicator": "./src/feedback/status-indicator/index.ts",
     "./steps": "./src/collections/steps/index.ts",
     "./studio": "./src/layout/studio/index.ts",
-    "./studio-layout": "./src/layout/studio/StudioLayout.tsx",
     "./switch": "./src/forms/switch/index.ts",
     "./tabs": "./src/navigation/tabs/index.ts",
     "./tag": "./src/feedback/tag/index.ts",
@@ -565,7 +563,6 @@
       "./palette-picker": "./dist/theme/appearance/pickers/index.js",
       "./paper": "./dist/layout/paper/index.js",
       "./paper-burst": "./dist/effects/celebration/PaperBurst.js",
-      "./platform-layout": "./dist/layout/platform/index.js",
       "./platform-rgb.css": {
         "types": "./dist/styles/foundation.css.d.ts",
         "default": "./dist/styles/foundation/platform-rgb.css"
@@ -677,7 +674,6 @@
       "./status-indicator": "./dist/feedback/status-indicator/index.js",
       "./steps": "./dist/collections/steps/index.js",
       "./studio": "./dist/layout/studio/index.js",
-      "./studio-layout": "./dist/layout/studio/StudioLayout.js",
       "./switch": "./dist/forms/switch/index.js",
       "./tabs": "./dist/navigation/tabs/index.js",
       "./tag": "./dist/feedback/tag/index.js",

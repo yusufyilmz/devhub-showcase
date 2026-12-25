@@ -5,7 +5,7 @@ description: "Use when adding a page or route screen, restructuring one, setting
 
 # Develop a page
 
-Every page uses the shared page components. Only a layout, a renderer or a full-screen tool writes its own `<main>`.
+The root layout renders `PageLayout`, which draws the page's one `<main>`. Pages render their content alone.
 
 ## Name the job
 
@@ -22,21 +22,21 @@ Find a page component's import and story in the catalog of the `using-mystudio-u
 
 | Part | Component | Used in |
 | --- | --- | --- |
-| `html`, `body`, theme script, providers | `PageShell` | The root layout, once |
-| Header, footer, skip link | The app's own layout, `StudioLayout` or `PlatformLayout` | Route layouts |
-| `main`, width, spacing | `StudioPage` or `PageMain` | Each page, unless its layout already renders `main` |
+| `html`, `body`, theme script, providers, skip link, `main`, page effects | `PageProviders` and `PageLayout` | The root layout, once |
+| Header and footer | `PageLayout`'s `header` and `footer` props | The root layout; parallel route slots when they differ by URL |
+| Width and spacing | `StudioPage` or `PageMain` | Each page |
 | `h1`, description, back link, actions | `StudioPage` props or `PageHeading` | Each page |
-| Page background | The `background` prop | `StudioPage`, `PlatformLayout`, `PageMain` or `PageShell` |
+| Page background | The `background` prop | `StudioPage`, `PageMain` or `PageLayout` |
 
 ## Rules for every page
 
-1. One `main` and one `h1`. The skip link's target must match the `main` id.
-2. Never put `PageShell`, a site header or a footer inside a page.
+1. One `h1` per page. `PageLayout` owns the only `main`, so never write another.
+2. Never put `PageLayout`, a site header or a footer inside a page.
 3. Pick a named width: `sm` forms, `md` reading, `lg` default, `xl` lists and tables, `2xl` boards and calendars, `full` for full-width sections. Do not write `max-w-*` on the page.
 4. Set a background through the `background` prop, not with fixed or absolute layers. Keep working screens plain unless asked. Check text in light and dark.
 5. Keep `<header>` for a card, dialog or section that has its own heading below `h1`. It is correct HTML, so do not replace it with `PageHeading`.
 6. The route file loads data and checks access. The screen receives data, links, actions and translated text as props.
-7. Leave full-screen tools alone, such as an editor or chat. They need exactly one `main` with an id and `tabIndex={-1}`.
+7. Leave full-screen tools alone, such as an editor or chat. They render no `main` either.
 
 ## Finish
 

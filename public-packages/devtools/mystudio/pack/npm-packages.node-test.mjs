@@ -83,7 +83,7 @@ function checkArchive(t, dir, entries, pkg) {
   }
   run(dir, "tar", "-xzf", "package.tgz");
   for (const file of files) {
-    if (!/\.(?:c?js|tsx?|css)$/.test(file)) continue;
+    if (!/\.(?:[cm]?js|tsx?|css)$/.test(file)) continue;
     const source = readFileSync(join(dir, file), "utf8");
     const workspaceImport = /\b(?:from|import|require)\s*\(?\s*["']@(?:internal|shared|mystudio)\//;
     t.assert.ok(!workspaceImport.test(source), `Workspace import in ${file}`);
@@ -127,6 +127,9 @@ function checkImports(dir, imports, baseline = []) {
       dir,
       join(dir, "node_modules/.bin/tsc"),
       "--noEmit",
+      // Colour codes would hide "error TS" from the baseline comparison below.
+      "--pretty",
+      "false",
       "--strict",
       "--skipLibCheck",
       "false",
@@ -393,7 +396,7 @@ async function checkTools(t, dir, entries, pkg, workspace, folder) {
   for (const file of entries) {
     t.assert.match(
       file,
-      /^package\/(?:LICENSE|README\.md|package\.json|dist\/(?:.*\.(?:js|d\.ts)|(?:lint|compile\/typescript)\/[^/]+\.json|\.config\/[^/]+|(?:[\w-]+\/)+templates\/.*\.hbs|agents\/skills\/shared\/.*\.md))$/,
+      /^package\/(?:LICENSE|README\.md|package\.json|dist\/(?:.*\.(?:js|d\.ts)|(?:lint|compile\/typescript)\/[^/]+\.json|\.config\/[^/]+|(?:[\w-]+\/)+templates\/.*\.hbs|agents\/skills\/shared\/.*\.(?:md|mjs|yaml)))$/,
     );
   }
   t.assert.ok(!Object.hasOwn(pkg.dependencies, "tsx"));

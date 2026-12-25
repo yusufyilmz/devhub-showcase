@@ -5,7 +5,8 @@ import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 
-import { PageShell } from "@mystudio/ui/page-shell";
+import { getMessages } from "@internal/config/i18n";
+import { PageLayout } from "@mystudio/ui/page-shell";
 
 import { appConfig } from "../config";
 import { PageProviders } from "../providers/PageProviders";
@@ -27,7 +28,13 @@ export const metadata: Metadata = {
   title: { default: appConfig.brand.name, template: appConfig.brand.titleTemplate },
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children,
+  header,
+}: {
+  children: ReactNode;
+  header?: ReactNode;
+}) {
   const [locale, jar] = await Promise.all([getLocale(), cookies()]);
   const mode =
     jar.get(appConfig.cookies.mode.name)?.value === appConfig.theme.lightMode
@@ -39,19 +46,21 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       : appConfig.theme.defaultTheme;
 
   return (
-    <PageShell
-      attributes={{
-        "data-accent": "cyan",
-        "data-platform": "mydevstudio",
-        "data-theme": theme,
-      }}
-      bodyClassName={`${sans.variable} ${mono.variable} antialiased`}
-      lang={locale}
-      mode={mode === "dark" ? "dark" : "light"}
-    >
-      <PageProviders locale={locale} mode={mode} theme={theme}>
+    <PageProviders locale={locale} mode={mode} theme={theme}>
+      <PageLayout
+        attributes={{
+          "data-accent": "cyan",
+          "data-platform": "mydevstudio",
+          "data-theme": theme,
+        }}
+        bodyClassName={`${sans.variable} ${mono.variable} antialiased`}
+        header={header}
+        lang={locale}
+        mode={mode === "dark" ? "dark" : "light"}
+        skipLabel={getMessages(locale).home.homePage.skipToContent}
+      >
         {children}
-      </PageProviders>
-    </PageShell>
+      </PageLayout>
+    </PageProviders>
   );
 }

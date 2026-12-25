@@ -1,14 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
-
 import { accountPreferenceSession, companionStorage } from "@internal/assistant/companion";
 import { getMessages, type Locale } from "@internal/config/i18n";
 import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
-import { CompanionLayoutContext, type CompanionLayoutStorage } from "@mystudio/ui/agent-companion";
-import { AppearanceConfigProvider } from "@mystudio/ui/appearance";
-import { ThemeProvider, type ThemeProviderProps } from "@mystudio/ui/theme/provider";
-import { ToastProvider, ToastViewport } from "@mystudio/ui/toast";
+import type { CompanionLayoutStorage } from "@mystudio/ui/agent-companion";
+import { PageProviders as SharedPageProviders } from "@mystudio/ui/page-shell";
+import type { ThemeProviderProps } from "@mystudio/ui/theme/provider";
 
 import { themeStore } from "@/features/account/theme-store";
 
@@ -20,7 +17,6 @@ type PageProvidersOptions = Pick<
   "accent" | "children" | "defaultMode" | "defaultTheme" | "portfolioTheme"
 > & {
   locale?: Locale;
-  navigation?: ReactNode;
   request?: PageShellOptions["request"];
 };
 
@@ -30,7 +26,6 @@ export function PageProviders({
   defaultTheme,
   defaultMode,
   locale,
-  navigation,
   portfolioTheme,
   request,
 }: PageProvidersOptions) {
@@ -38,26 +33,18 @@ export function PageProviders({
   const activeLocale = locale ?? inheritedLocale;
   return (
     <LocaleProvider locale={activeLocale}>
-      <ThemeProvider
+      <SharedPageProviders
         accent={accent}
+        appearanceLabels={getMessages(activeLocale).appearance}
+        companionLayout={layouts}
         defaultMode={defaultMode}
         defaultPointerEffects
         defaultTheme={defaultTheme}
         portfolioTheme={portfolioTheme}
         store={themeStore}
       >
-        <CompanionLayoutContext.Provider value={layouts}>
-          <AppearanceConfigProvider labels={getMessages(activeLocale).appearance}>
-            <ToastProvider>
-              <RequestProvider request={request}>
-                {children}
-                {navigation}
-                <ToastViewport />
-              </RequestProvider>
-            </ToastProvider>
-          </AppearanceConfigProvider>
-        </CompanionLayoutContext.Provider>
-      </ThemeProvider>
+        <RequestProvider request={request}>{children}</RequestProvider>
+      </SharedPageProviders>
     </LocaleProvider>
   );
 }

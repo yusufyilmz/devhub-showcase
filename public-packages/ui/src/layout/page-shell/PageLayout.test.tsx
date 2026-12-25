@@ -85,6 +85,15 @@ describe("PageLayout", () => {
     expect(main.contains(screen.getByRole("contentinfo"))).toBe(false);
   });
 
+  it("keeps a footer below the first screen, and adds no scroll without one", () => {
+    mount({ footer: <footer>Bottom</footer> });
+    expect(screen.getByRole("main").classList.contains("min-h-svh")).toBe(true);
+    cleanup();
+
+    mount();
+    expect(screen.getByRole("main").classList.contains("min-h-svh")).toBe(false);
+  });
+
   it("shows a notification once, until the visitor dismisses it", () => {
     mount({ children: <SaveButton /> });
 

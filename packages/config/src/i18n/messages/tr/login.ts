@@ -10,6 +10,8 @@ export const loginTr: LoginMessages = {
     failure: "Giriş yapılamadı.",
     google: "Google ile devam et",
     hidePassword: "Şifreyi gizle",
+    invalidEmail: "Geçerli bir e-posta adresi gir.",
+    invalidEmailHint: "Örneğin ornek@example.com.",
     localFailure: "Yerel giriş başarısız oldu.",
     localLogin: "Yerel test kullanıcısı olarak devam et",
     localNotice: "Yalnızca geliştirme için · Yerel Supabase test hesabını kullanır",

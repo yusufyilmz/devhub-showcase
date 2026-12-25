@@ -44,9 +44,10 @@ export function PortfolioLayout({
         labels={text}
         links={links}
       />
-      <main
+      <div
         className="folio-main group-data-[portfolio-type=consultant]/folio:grid group-data-[portfolio-type=consultant]/folio:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] group-data-[portfolio-type=consultant]/folio:gap-[90px] group-data-[portfolio-type=consultant]/folio:pt-[70px] max-[900px]:group-data-[portfolio-type=consultant]/folio:grid-cols-1 max-[900px]:group-data-[portfolio-type=consultant]/folio:gap-0 max-[900px]:group-data-[portfolio-type=consultant]/folio:pt-0"
         id="main-content"
+        tabIndex={-1}
       >
         <HeroSurface
           labels={{ pause: text.pauseBackground, play: text.playBackground }}
@@ -102,7 +103,7 @@ export function PortfolioLayout({
             </div>
           </section>
         </div>
-      </main>
+      </div>
       <PortfolioFooter
         className="bg-transparent"
         contentClassName="w-full"

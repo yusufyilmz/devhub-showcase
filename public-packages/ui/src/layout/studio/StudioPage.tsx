@@ -13,7 +13,7 @@ export type StudioPageProps = Omit<PageMainProps, "title"> & {
   title?: ReactNode;
 };
 
-/** One Studio screen inside `StudioLayout`: the main landmark, heading and optional background. */
+/** One Studio screen: its content column, heading and optional background. */
 export function StudioPage({
   actions,
   back,

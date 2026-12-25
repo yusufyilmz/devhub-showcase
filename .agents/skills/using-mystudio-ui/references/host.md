@@ -17,7 +17,7 @@ Facts about this repository only. `devtools skills install` does not copy this f
 | Providers | [PageProviders](../../../../apps/devstudio/src/components/page-shell/PageProviders.tsx) | [PageProviders](../../../../apps/devportfolio/src/providers/PageProviders.tsx) |
 | Theme store | [theme-store](../../../../apps/devstudio/src/features/account/theme-store.ts) | [theme-store](../../../../apps/devportfolio/src/features/theme/theme-store.ts) |
 
-Studio runs the boot script from [PageLayout](../../../../apps/devstudio/src/components/page-shell/PageLayout.tsx). Keep its inline script escaping intact. Published themes belong to PageForge.
+Studio runs the boot script from [AppLayout](../../../../apps/devstudio/src/components/page-shell/AppLayout.tsx). Keep its inline script escaping intact. Published themes belong to PageForge.
 
 ## Library source
 

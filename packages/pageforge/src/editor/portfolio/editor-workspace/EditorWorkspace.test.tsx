@@ -64,7 +64,7 @@ describe("EditorWorkspace", () => {
 
   it("starts in preview and opens sidebar sections inside the workspace", () => {
     render(<Workspace />);
-    const workspace = screen.getByRole("main").querySelector(".editor-workspace-main");
+    const workspace = document.querySelector(".editor-workspace-main");
     expect(screen.getByRole("complementary", { name: "Draft preview" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Experience" }));
     const section = screen.getByRole("region", { name: "Edit Experience" });

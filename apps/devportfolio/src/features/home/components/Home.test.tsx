@@ -3,14 +3,23 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { Navigation } from "../../navigation/components/Navigation";
 import { getExample } from "../constants/examples";
 import { Home } from "./Home";
+
+/** The home page as its URL shows it: the header slot above the page. */
+const homePage = (locale: "en" | "tr") => (
+  <>
+    <Navigation locale={locale} />
+    <Home locale={locale} />
+  </>
+);
 
 describe("MyDevPortfolio homepage", () => {
   afterEach(cleanup);
 
   it("offers a private start, sign in, and usable portfolio and PDF examples before login", () => {
-    render(<Home locale="en" />);
+    render(homePage("en"));
     const link = (name: string) => screen.getByRole("link", { name }).getAttribute("href");
     expect(link("Create your portfolio")).toBe("/start");
     expect(link("Sign in")).toBe("/login");
@@ -27,7 +36,7 @@ describe("MyDevPortfolio homepage", () => {
   });
 
   it("keeps authored content intact and carries Turkish into sign-in", () => {
-    render(<Home locale="tr" />);
+    render(homePage("tr"));
     expect(screen.getByRole("link", { name: "Portfolyonu oluştur" }).getAttribute("href")).toBe(
       "/start?lang=tr",
     );

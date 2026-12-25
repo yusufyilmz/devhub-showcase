@@ -4,7 +4,6 @@ import { expect } from "storybook/test";
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
 import type { BackgroundProps } from "../background/types";
-import { StudioLayout } from "./StudioLayout";
 import { StudioPage } from "./StudioPage";
 
 const meta = {
@@ -13,15 +12,6 @@ const meta = {
     title: "Site boards",
   },
   component: StudioPage,
-  decorators: [
-    (Story) => (
-      <div className="translate-z-0">
-        <StudioLayout links={[{ href: "/studio", label: "Sites" }]} showFooter={false}>
-          <Story />
-        </StudioLayout>
-      </div>
-    ),
-  ],
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
   title: "UI/Layout/Studio/Studio Page",
@@ -35,9 +25,7 @@ const withBackground = (background: BackgroundProps): Story => ({
   play: async ({ canvas, canvasElement }) => {
     const layer = canvasElement.querySelector("[data-page-background]");
     await expect(layer).toBeVisible();
-    await expect(getComputedStyle(layer?.closest("[data-page=studio]") as Element).isolation).toBe(
-      "isolate",
-    );
+    await expect(layer).toHaveAttribute("aria-hidden", "true");
     await expect(canvas.getByRole("heading", { level: 1 })).toBeVisible();
   },
 });

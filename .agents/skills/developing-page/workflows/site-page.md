@@ -13,9 +13,9 @@ For portfolios and sites that customers create. Their pages come from saved docu
    | Loading, access and metadata | [Public site](../../../../apps/devstudio/src/features/pageforge/public-site) and [public portfolio](../../../../apps/devstudio/src/features/pageforge/portfolios/public) |
    | A fixed route under `/[username]`, such as a visitor app page | `apps/devstudio/src/app/[username]/<path>`, with `PageMain` and `PageHeading` |
 
-3. Keep one `main` in the layout or renderer. Sections never render `main`.
+3. Layouts, renderers and sections render no `main`; the root layout has it.
 
-- The site owner's saved theme and background win. Do not add a page background or `StudioLayout` here.
+- The site owner's saved theme and background win. Do not add a page background or MyStudio's header here.
 - Use theme tokens, never MyStudio brand colors.
 - Preview and published pages must use the same renderer.
 - Older saved documents must still open. Follow the [persistence rules](../../../../docs/conventions.md#domain-changes-and-persistence).

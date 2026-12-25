@@ -84,7 +84,7 @@ export function EditorWorkspace({
       data-view={view}
     >
       {!mobile && <EditorSidebar {...sidebar} onOpenChange={setSidebarOpen} open={sidebarOpen} />}
-      <main
+      <div
         className="editor-workspace-body relative flex min-w-0 flex-1 flex-col gap-md bg-background"
         data-slot="sidebar-inset"
       >
@@ -165,7 +165,7 @@ export function EditorWorkspace({
             </section>
           )}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

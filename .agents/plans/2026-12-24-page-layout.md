@@ -188,9 +188,9 @@ Rollback is per file; nothing is committed.
 
 - [x] **P1.1** Slots proven in build and browser (that code is now in the patch).
 - [x] **P2.1** `PageLayout` and `PageProviders` with tests and stories.
-- [ ] **P3.1** devstudio switched, inner mains removed.
-- [ ] **P4.1** devportfolio switched.
-- [ ] **P5.1** Old layouts removed, docs and changesets, `pnpm verify`.
+- [x] **P3.1** devstudio switched, inner mains removed.
+- [x] **P4.1** devportfolio switched.
+- [x] **P5.1** Old layouts removed, docs and changesets, `pnpm verify`.
 
 ## Completion evidence
 
@@ -198,3 +198,6 @@ Rollback is per file; nothing is committed.
 | ---- | ----------------- |
 | P1.1 | build exit 0; page-chrome.spec.ts 3 passed (desktop, port 3110) |
 | P2.1 | page-shell unit tests passed, stories 17/17, UI and devstudio tsc exit 0, biome no fixes |
+| P4.1 | devportfolio uses PageProviders and PageLayout with an @header slot; 106 unit tests, tsc, build:devportfolio and 8 Playwright tests passed; layout tests watched failing first |
+| P3.1 | devstudio on AppLayout with header and footer slots; unit tests, tsc, build passed; 24 Studio browser failures matched e9cb864e3 or passed on rerun; companion portaled out of main |
+| P5.1 | old layouts and exports removed, docs and changesets added; pnpm verify exit 0 (792 files, 4083 passed, 5 skipped) |

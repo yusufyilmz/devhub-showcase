@@ -33,14 +33,11 @@ describe("Turkish HomePage", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders the homepage copy in Turkish and links the switcher back to English", async () => {
+  it("renders the homepage copy in Turkish", async () => {
     render(await Page());
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Kendine");
     for (const link of screen.getAllByRole("link", { name: /^(Sayfa oluştur|Web siteni oluştur)/ }))
       expect(link.getAttribute("href")).toBe("/studio/sites/new");
     expect(screen.getByRole("heading", { name: /Farklı fikirler/ })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "İçeriğe geç" }).getAttribute("href")).toBe(
-      "#home-content",
-    );
   });
 });
