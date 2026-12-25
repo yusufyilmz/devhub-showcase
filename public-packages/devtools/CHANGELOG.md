@@ -1,5 +1,11 @@
 # @mystudio/devtools
 
+## 2.5.0
+
+### Minor Changes
+
+- 685b7a1: Restructure and formats
+
 ## 2.4.0
 
 ### Minor Changes

@@ -1,5 +1,11 @@
 # @mystudio/ui
 
+## 5.2.0
+
+### Minor Changes
+
+- 685b7a1: Restructure and formats
+
 ## 5.1.0
 
 ### Minor Changes

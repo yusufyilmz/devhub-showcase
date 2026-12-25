@@ -1,5 +1,11 @@
 # @mystudio/services
 
+## 1.2.0
+
+### Minor Changes
+
+- 685b7a1: Restructure and formats
+
 ## 1.1.1
 
 ### Patch Changes
