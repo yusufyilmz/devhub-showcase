@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
@@ -5,10 +7,10 @@ import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
 import { ToastProvider } from "./ToastProvider";
 import { ToastViewport } from "./ToastViewport";
-import { useNotification } from "./toast-context";
+import { type ToastType, useToast } from "./toast-context";
 
 function Actions() {
-  const { close, notification, showError, showInfo, showSuccess, showWarning } = useNotification();
+  const { showError, showInfo, showSuccess, showWarning } = useToast();
   return (
     <>
       <div className="flex flex-wrap justify-center gap-sm">
@@ -23,9 +25,18 @@ function Actions() {
           Publish
         </Button>
       </div>
-      <ToastViewport notification={notification} onDismiss={close} />
+      <ToastViewport />
     </>
   );
+}
+
+function Shown({ severity, message }: { severity: ToastType; message: string }) {
+  const { showError, showInfo, showSuccess, showWarning } = useToast();
+  const show = { error: showError, info: showInfo, success: showSuccess, warning: showWarning }[
+    severity
+  ];
+  useEffect(() => show(message), [show, message]);
+  return <ToastViewport className="static p-0" />;
 }
 
 const meta = {
@@ -51,6 +62,9 @@ export const Default: Story = {
 
 /** The severities the provider can hand to the viewport. */
 export const Variants: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole("button", { name: "Dismiss" })).toHaveLength(4);
+  },
   render: () => (
     <VariantGallery
       variants={(
@@ -62,12 +76,9 @@ export const Variants: Story = {
         ] as const
       ).map(([severity, message]) => [
         severity,
-        <ToastViewport
-          className="static p-0"
-          key={severity}
-          notification={{ message, open: true, severity }}
-          onDismiss={() => {}}
-        />,
+        <ToastProvider key={severity}>
+          <Shown message={message} severity={severity} />
+        </ToastProvider>,
       ])}
     />
   ),

@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import { PageBanner } from "@mystudio/ui/page-banner";
+
 import { exampleFooter, turkishLayout } from "../../__mocks__/layout";
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { UserMenuTrigger } from "../../navigation/profile-menu";
 import { SearchBar } from "../../navigation/search-bar";
-import { StudioLayout, StudioPageHeading } from "./index";
+import { StudioLayout } from "./index";
 
 const meta = {
   args: {
@@ -35,7 +37,7 @@ export const Editor: Story = {
   args: {
     children: (
       <main className="mx-auto max-w-[1200px] p-xl" id="admin-content">
-        <StudioPageHeading
+        <PageBanner
           description="Review draft changes before publishing."
           eyebrow="Portfolio editor"
           title="Edit your portfolio"

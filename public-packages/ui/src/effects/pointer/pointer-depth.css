@@ -1,0 +1,36 @@
+/* Light that follows the pointer across a PointerDepth layer. It only shows while followed. */
+[data-sheen] {
+  --sheen-at: calc(50% + var(--pointer-x, 0) * 50%) calc(50% + var(--pointer-y, 0) * 50%);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--recipe-duration) var(--effect-motion-easing);
+}
+
+[data-pointer-active] > [data-sheen] {
+  opacity: var(--effect-allow-pointer-effects);
+}
+
+[data-sheen="glare"] {
+  background-image: radial-gradient(
+    circle at var(--sheen-at),
+    color-mix(in oklab, var(--effect-glow-color) 22%, transparent),
+    transparent 60%
+  );
+}
+
+[data-sheen="foil"] {
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0%,
+    color-mix(in oklab, var(--effect-gradient-start) 36%, transparent) 9%,
+    color-mix(in oklab, var(--chart-5) 36%, transparent) 15%,
+    color-mix(in oklab, var(--chart-1) 36%, transparent) 21%,
+    transparent 30%
+  );
+  background-position: var(--sheen-at);
+  background-size: 200% 200%;
+  mask-image: radial-gradient(circle at var(--sheen-at), black, transparent 75%);
+}

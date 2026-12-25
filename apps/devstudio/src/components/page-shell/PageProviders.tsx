@@ -8,7 +8,7 @@ import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
 import { CompanionLayoutContext, type CompanionLayoutStorage } from "@mystudio/ui/agent-companion";
 import { AppearanceConfigProvider } from "@mystudio/ui/appearance";
 import { ThemeProvider, type ThemeProviderProps } from "@mystudio/ui/theme/provider";
-import { ToastProvider, ToastViewport, useNotification } from "@mystudio/ui/toast";
+import { ToastProvider, ToastViewport } from "@mystudio/ui/toast";
 
 import { themeStore } from "@/features/account/theme-store";
 
@@ -52,7 +52,7 @@ export function PageProviders({
               <RequestProvider request={request}>
                 {children}
                 {navigation}
-                <StudioNotifications />
+                <ToastViewport />
               </RequestProvider>
             </ToastProvider>
           </AppearanceConfigProvider>
@@ -67,8 +67,3 @@ const layouts: CompanionLayoutStorage = {
   subscribe: accountPreferenceSession.subscribe,
   writeLayout: companionStorage.writeLayout,
 };
-
-function StudioNotifications() {
-  const { notification, close } = useNotification();
-  return <ToastViewport notification={notification} onDismiss={close} />;
-}

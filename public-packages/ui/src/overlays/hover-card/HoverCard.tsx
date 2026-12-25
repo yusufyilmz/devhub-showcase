@@ -6,7 +6,7 @@ import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "../../styles/cn";
-import { useThemeScope } from "../../theme/theme-scope/context";
+import { useThemeScope } from "../../theme/apply/scope/context";
 
 export const HoverCard = HoverCardPrimitive.Root;
 export const HoverCardTrigger = HoverCardPrimitive.Trigger;

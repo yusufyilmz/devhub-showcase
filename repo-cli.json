@@ -223,11 +223,11 @@
     "files": {
       "displays/media/social-work.ts": "packages/types/src/section/social-work.ts",
       "portfolio/languages.ts": "packages/types/src/portfolio/languages.ts",
-      "theme/model/portfolio-themes.ts": "packages/types/src/portfolio/themes.ts",
+      "theme/variables/portfolio-themes.ts": "packages/types/src/portfolio/themes.ts",
       "utils/initials.ts": "packages/types/src/portfolio/branding.ts",
       "utils/safe-link.ts": "packages/utils/src/helpers/safe-link.ts"
     },
-    "imports": { "@mystudio/ui/theme/appearance": "./appearance" }
+    "imports": { "@mystudio/ui/theme/appearance": "./index" }
   },
   "uiPackage": "@mystudio/ui",
   "uiSource": "public-packages/ui/src"

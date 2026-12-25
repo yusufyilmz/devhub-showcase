@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { Button } from "../actions/button";
-import { ThemeScope } from "../theme/theme-scope";
+import { ThemeScope } from "../theme/apply/scope";
 import { Typography } from "../typography/typography";
 import { ActivityItem, ActivityItemLoading } from "./activity";
 import {

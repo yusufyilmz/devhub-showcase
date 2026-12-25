@@ -3,6 +3,8 @@ import { FolderOpen } from "lucide-react";
 
 import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
+import { DecorativeIcon, Inbox } from "../../icons";
+import { cn } from "../../styles/cn";
 import { EmptyState } from "./EmptyState";
 
 const meta = {
@@ -35,6 +37,17 @@ export const AllVariants: Story = {
   render: (args) => (
     <VariantGallery
       variants={[
+        [
+          "Default",
+          <EmptyState
+            className={cn(
+              "w-full items-center rounded-2xl border border-dashed bg-secondary/25 text-center",
+            )}
+            icon={<DecorativeIcon icon={Inbox} size={24} />}
+            key="Default"
+            {...args}
+          />,
+        ],
         ["Title only", <EmptyState key="Title only" title={args.title} />],
         ["Text only", <EmptyState {...args} key="Text only" />],
         ["With icon", <EmptyState {...args} icon={<FolderOpen />} key="With icon" />],

@@ -1,4 +1,4 @@
-/** Decorative drawings. They are not glyphs, so `./index` does not export them. */
+/** Decorative drawings, not glyphs. */
 
 /** A two-tone mountain ridge. Pass Tailwind fill classes for the ridge and the sky. */
 export function RidgeArtwork({ fill, sky }: { fill: string; sky: string }) {
@@ -38,6 +38,38 @@ export function LoginOrbitArtwork() {
         <ellipse cx="224" cy="180" opacity=".11" rx="204" ry="162" strokeWidth="13" />
         <ellipse cx="224" cy="180" opacity=".2" rx="172" ry="137" />
       </g>
+    </svg>
+  );
+}
+
+export function RosetteArtwork({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden className={className} fill="none" stroke="currentColor" viewBox="0 0 160 160">
+      {Array.from({ length: 24 }, (_, i) => i * 7.5).map((angle) => (
+        <ellipse cx="80" cy="80" key={angle} rx="76" ry="32" transform={`rotate(${angle} 80 80)`} />
+      ))}
+    </svg>
+  );
+}
+
+const printRotations = Array.from({ length: 54 }, (_, step) => (step * 180) / 54);
+
+export function PrintArtwork({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" className={className} viewBox="0 0 420 340">
+      {printRotations.map((angle) => (
+        <ellipse
+          cx={210 + 54 * Math.cos((angle * Math.PI) / 90)}
+          cy={170 + 26 * Math.sin((angle * Math.PI) / 90)}
+          fill="none"
+          key={angle}
+          rx="143"
+          ry="78"
+          stroke="currentColor"
+          strokeWidth="1.65"
+          transform={`rotate(${angle} 210 170)`}
+        />
+      ))}
     </svg>
   );
 }

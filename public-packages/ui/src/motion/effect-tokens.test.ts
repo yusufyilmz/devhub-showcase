@@ -3,7 +3,7 @@ import { dirname, resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { effectGroups, effectOptions } from "../theme/model/appearance";
+import { effectGroups, effectOptions } from "../theme/variables";
 
 const file = resolve(import.meta.dirname, "../styles/tokens/effects/index.css");
 
@@ -157,7 +157,7 @@ describe("shared effect tokens", async () => {
   });
 
   it("draws every recipe from shared effect tokens", async () => {
-    const background = resolve(import.meta.dirname, "../layout/background/background.css");
+    const background = resolve(import.meta.dirname, "../effects/background/background.css");
     const recipes = [
       [file, effects],
       [background, await readFile(background, "utf8")],

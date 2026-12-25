@@ -2,18 +2,14 @@
 
 import { type ReactNode, useMemo, useState } from "react";
 
-import {
-  NotificationContext,
-  type NotificationContextProps,
-  type NotificationType,
-} from "./toast-context";
+import { ToastContext, type ToastContextProps, type ToastType } from "./toast-context";
 
 /**
  * Holds the current notification and the show/close actions. It draws nothing:
  * place a viewport (for example `ToastViewport`) inside it.
  */
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [notification, setNotification] = useState<NotificationContextProps["notification"]>({
+  const [toast, setToast] = useState<ToastContextProps["toast"]>({
     message: "",
     open: false,
     severity: "success",
@@ -22,10 +18,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   // The actions must keep their identity across notification changes: request hooks list
   // them as effect dependencies, so a new callback per notification loops forever.
   const actions = useMemo(() => {
-    const show = (severity: NotificationType) => (message: string) =>
-      setNotification({ message, open: true, severity });
+    const show = (severity: ToastType) => (message: string) =>
+      setToast({ message, open: true, severity });
     return {
-      close: () => setNotification((prev) => ({ ...prev, open: false })),
+      close: () => setToast((prev) => ({ ...prev, open: false })),
       showError: show("error"),
       showInfo: show("info"),
       showSuccess: show("success"),
@@ -33,10 +29,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const value = useMemo<NotificationContextProps>(
-    () => ({ ...actions, notification }),
-    [actions, notification],
-  );
+  const value = useMemo<ToastContextProps>(() => ({ ...actions, toast: toast }), [actions, toast]);
 
-  return <NotificationContext.Provider value={value}>{children}</NotificationContext.Provider>;
+  return <ToastContext.Provider value={value}>{children}</ToastContext.Provider>;
 }

@@ -20,7 +20,7 @@ import {
   CollapsibleTrigger,
 } from "../../collections/disclosure-item";
 import { List, ListItem } from "../../collections/list";
-import { ScrollButton } from "../../effects/scroll-button";
+import { ScrollButton } from "../../effects/scroll";
 import { AspectRatio } from "../../layout/aspect-ratio";
 import { Background } from "../../layout/background";
 import { Footer } from "../../layout/footer";
@@ -39,7 +39,7 @@ import { Brand } from "../../navigation/brand";
 import { LanguageSelector } from "../../navigation/language-selector";
 import { QuickLinkItem, QuickLinks } from "../../navigation/quick-links";
 import { type ThemeMode, ThemeModeSwitch } from "../../navigation/theme-mode-switch";
-import { ThemeScope } from "../../theme/theme-scope";
+import { ThemeScope } from "../../theme/apply/scope";
 import { Typography } from "../../typography/typography";
 import { CollectionGrid } from "../collection-grid";
 import { SectionBackground } from "../section-background";

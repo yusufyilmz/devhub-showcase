@@ -1,4 +1,4 @@
-import type { PortfolioTheme } from "../../theme/model/portfolio-themes";
+import type { PortfolioTheme } from "../../theme/variables/portfolio-themes";
 
 export type PortfolioDemoProject = {
   image: string;

@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 import { useRootAttribute } from "../hooks/useRootAttribute";
-import { useThemeScopeValue } from "../theme/theme-scope/context";
+import { useThemeScopeValue } from "../theme/apply/scope/context";
 import { resolveMotion } from "./preference";
 
 const query = "(prefers-reduced-motion: reduce)";

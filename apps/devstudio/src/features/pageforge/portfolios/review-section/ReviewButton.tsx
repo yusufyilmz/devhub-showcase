@@ -5,12 +5,12 @@ import { useState } from "react";
 
 import { ReviewState } from "@internal/types/portfolio";
 import { Button } from "@mystudio/ui/button";
-import { useNotification } from "@mystudio/ui/toast";
+import { useToast } from "@mystudio/ui/toast";
 
 import type { ReviewButtonOptions } from "./types";
 
 export function ReviewButton({ handleReview, id, name, updatedAt }: ReviewButtonOptions) {
-  const { showInfo } = useNotification();
+  const { showInfo } = useToast();
   const router = useRouter();
   const [saving, setSaving] = useState<ReviewState>();
   const [error, setError] = useState("");

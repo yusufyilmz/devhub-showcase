@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { StudioPage, StudioPageHeading } from "@mystudio/ui/studio";
+import { PageBanner } from "@mystudio/ui/page-banner";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import { ReviewSection } from "@/features/pageforge/portfolios/review-section";
 import {
@@ -29,7 +30,7 @@ export default async function PortfolioReviewPage({
 
   return (
     <StudioPage width="xl">
-      <StudioPageHeading
+      <PageBanner
         description="Review referrals submitted for your portfolio."
         eyebrow="Portfolio moderation"
         title="Pending reviews"

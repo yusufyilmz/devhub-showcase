@@ -1,11 +1,11 @@
 import { Button } from "../../actions/button";
+import { previewMonoClass } from "../../theme/demo/preview-styles";
 import {
   type PortfolioAccentId,
   type PortfolioTheme,
   portfolioAccentIds,
   portfolioThemes,
-} from "../../theme/model/portfolio-themes";
-import { previewMonoClass } from "../../theme/preview-theme/styles";
+} from "../../theme/variables/portfolio-themes";
 
 const group = "m-0 flex min-w-0 flex-wrap gap-[6px] border-0 p-0";
 const swatchClass =

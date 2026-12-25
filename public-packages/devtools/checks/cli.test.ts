@@ -139,8 +139,10 @@ describe("workspace verification scripts", () => {
     expect(tasks["//#verify:tests"].dependsOn).toEqual(["//#verify:types"]);
     expect(tasks["//#verify:types"].dependsOn).toEqual(["//#verify:checks"]);
     expect(scripts["verify:types"]).toBe("pnpm typecheck:affected");
-    expect(scripts["verify:tests"]).toBe("pnpm test:affected");
-    expect(scripts["test:affected"]).toBe("vitest run --changed=origin/main --passWithNoTests");
+    expect(scripts["verify:tests"]).toBe("pnpm test:changed");
+    expect(scripts["test:affected"]).toBe(
+      "pnpm exec vitest run --changed=origin/main --passWithNoTests",
+    );
     expect(scripts["typecheck:affected"]).toBe("turbo run typecheck --affected --continue");
     expect(tasks["//#check:repository:tasks"].dependsOn).toEqual(
       expect.arrayContaining([

@@ -10,7 +10,7 @@ import {
 } from "react";
 
 import { cn } from "../../styles/cn";
-import { ThemeScope, type ThemeScopeProps } from "../../theme/theme-scope";
+import { ThemeScope, type ThemeScopeProps } from "../../theme/apply/scope";
 import { shellWidth } from "../composition/CompositionFrame";
 import { previewSpacing, splitStyle } from "./layout";
 import { MotionBackground } from "./MotionBackground";

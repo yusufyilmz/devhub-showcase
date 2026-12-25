@@ -16,5 +16,5 @@ const controls =
 export default {
   example: figma.code`<AppearanceDialog${renderProp("title", instance.getString("Title"))}${renderProp("description", instance.getString("Description"))}${renderProp("viewport", viewport)} trigger={trigger} onReset={resetAppearance}>${controls}</AppearanceDialog>`,
   id: "mystudio-appearance-dialog",
-  imports: ['import { AppearanceDialog } from "@mystudio/ui/appearance-dialog";'],
+  imports: ['import { AppearanceDialog } from "@mystudio/ui/appearance";'],
 };

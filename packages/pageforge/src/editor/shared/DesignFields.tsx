@@ -9,7 +9,7 @@ import { Button } from "@mystudio/ui/button";
 import { ChevronDown, Palette, RotateCcw } from "@mystudio/ui/icons";
 import { LayoutPicker } from "@mystudio/ui/layout-picker";
 import { SelectField, type SelectFieldProps, SelectItem } from "@mystudio/ui/select";
-import { ThemeCustomizer } from "@mystudio/ui/theme-customizer";
+import { AppearanceCustomizer } from "@mystudio/ui/theme-customizer";
 
 import {
   type ContainerParents,
@@ -203,7 +203,7 @@ export function StylePicker({
   const title = t.title.replace("{source}", t[scope]);
   const controls = (
     <div className={styles.theme}>
-      <ThemeCustomizer
+      <AppearanceCustomizer
         activeCategory={category === "Spacing" ? "Size" : category}
         description={
           {

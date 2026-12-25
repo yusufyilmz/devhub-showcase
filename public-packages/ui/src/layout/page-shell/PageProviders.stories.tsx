@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, waitFor } from "storybook/test";
+import { Mail } from "lucide-react";
+import { expect } from "storybook/test";
 
-import { Button } from "../../actions/button";
-import { useNotification } from "../../feedback/toast";
+import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { AppearanceOptions } from "../../theme/appearance";
 import { createThemeStore } from "../../theme/provider";
 import { PageProviders } from "./PageProviders";
@@ -10,17 +10,8 @@ import { PageProviders } from "./PageProviders";
 // A separate key keeps the preview's own theme untouched.
 const store = createThemeStore({ storageKey: "storybook:page-providers", version: 1 });
 
-function SaveButton() {
-  const { showSuccess } = useNotification();
-  return (
-    <Button onClick={() => showSuccess("Changes saved")} type="button" variant="outline">
-      Save
-    </Button>
-  );
-}
-
 const meta = {
-  args: { accent: "cyan", children: <SaveButton />, defaultMode: "light", store },
+  args: { accent: "cyan", children: "Page content", defaultMode: "light", store },
   component: PageProviders,
   parameters: { layout: "padded" },
   tags: ["autodocs"],
@@ -30,13 +21,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-
-export const Notification: Story = {
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Save" }));
-    await waitFor(() => expect(canvas.getByText("Changes saved")).toBeVisible());
-  },
-};
 
 export const TranslatedAppearance: Story = {
   args: {
@@ -50,4 +34,22 @@ export const TranslatedAppearance: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByPlaceholderText("Ayarlarda ara…")).toBeVisible();
   },
+};
+
+export const IconDefaults: Story = {
+  args: {
+    children: <Mail aria-label="Mail" role="img" />,
+    icons: { size: 40, strokeWidth: 1.5 },
+  },
+  play: async ({ canvas }) => {
+    const icon = canvas.getByRole("img", { name: "Mail" });
+    await expect(icon).toHaveAttribute("width", "40");
+    await expect(icon).toHaveAttribute("stroke-width", "1.5");
+  },
+};
+
+export const AllVariants: StoryObj = {
+  render: () => (
+    <StoryGallery stories={{ Default, default: meta, IconDefaults, TranslatedAppearance }} />
+  ),
 };

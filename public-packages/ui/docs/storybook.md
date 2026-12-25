@@ -60,7 +60,7 @@ For [SectionHeading](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudi
 
 ### Nested previews
 
-Figma can run the published child template when previewing a local parent. If the child still looks up a property such as `Label#118:0`, a standalone preview may pass while its parent fails. The [nested example helper](../src/utils/nested-example.figma.helpers.ts) retries this specific error for recognized children using the same renderer as the local standalone template. Keep that renderer in a sibling `.figma.helpers.ts` file. Preserve real instance overrides, nested imports and unknown swaps. The compatibility SectionCard uses the Card renderer directly because its published child can emit unquoted text without returning a property error.
+Figma can run the published child template when previewing a local parent. If the child still looks up a property such as `Label#118:0`, a standalone preview may pass while its parent fails. The [nested example helper](../src/__mocks__/nested-example.figma.helpers.ts) retries this specific error for recognized children using the same renderer as the local standalone template. Keep that renderer in a sibling `.figma.helpers.ts` file. Preserve real instance overrides, nested imports and unknown swaps. The compatibility SectionCard uses the Card renderer directly because its published child can emit unquoted text without returning a property error.
 
 Run `node --test public-packages/ui/tools/nested-code-connect.test.mjs` from the repository root. Check both the standalone child and its parent with `pnpm figma:preview`. Inspect the actual variant and any unresolved instances. A successful preview can still contain an icon placeholder. Typecheck the generated JSX with its returned imports before approval.
 

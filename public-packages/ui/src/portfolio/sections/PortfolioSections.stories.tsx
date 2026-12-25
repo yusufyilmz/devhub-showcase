@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { GroupedVariantGallery } from "../../__mocks__/VariantGallery";
+import { SocialIcon } from "../../icons/SocialIcon";
 import { AboutMeSection } from "./AboutMeSection";
 import { CategoryCard } from "./CategoryCard";
 import { ConfiguredSectionView } from "./ConfiguredSectionView";
@@ -19,7 +20,6 @@ import { ReferralSection } from "./ReferralSection";
 import { SkillCategoryItem } from "./SkillCategoryItem";
 import { SkillItem } from "./SkillItem";
 import { SkillSection } from "./SkillSection";
-import { SocialIcon } from "./SocialIcon";
 import { SocialLinks } from "./SocialLinks";
 import { SummarySection } from "./SummarySection";
 

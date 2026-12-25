@@ -138,7 +138,7 @@ describe("Button", () => {
     const button = screen.getByRole("button", { name: "Create project" });
     expect(button.getAttribute("data-slot")).toBe("button");
     expect(button.getAttribute("data-appearance")).toBe("glass");
-    expect(button.className).toContain("min-h-[46px]");
+    expect(button.className).toContain("h-8");
     expect(button.textContent).toBe("+Create project");
   });
 

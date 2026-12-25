@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { requirePortfolioAdmin } from "@internal/lib/services/managed-portfolios";
 import { TrelloBoardCreateForm } from "@internal/trello/pages";
 import { Button } from "@mystudio/ui/button";
-import { StudioPage, StudioPageHeading } from "@mystudio/ui/studio";
+import { PageBanner } from "@mystudio/ui/page-banner";
+import { StudioPage } from "@mystudio/ui/studio";
 import { Toast } from "@mystudio/ui/toast";
 
 import { trelloConfig } from "@/features/boards/services/get-config";
@@ -18,7 +19,7 @@ export default async function CreateTrelloBoardPage() {
 
   return (
     <StudioPage width="xl">
-      <StudioPageHeading
+      <PageBanner
         description="The board will be created under the Trello account connected to this Studio."
         eyebrow="Trello boards"
         title="Create a Trello board"

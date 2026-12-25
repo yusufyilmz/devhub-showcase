@@ -4,7 +4,7 @@ import { Card } from "../../cards/card";
 import { Section } from "../../section/section";
 import { SectionHeading } from "../../section/section-heading";
 import { cn } from "../../styles/cn";
-import { previewMonoClass } from "../../theme/preview-theme/styles";
+import { previewMonoClass } from "../../theme/demo/preview-styles";
 import type { LibraryBlockProps, LibraryWorkflow } from "./types";
 
 function WorkflowCard({ action, description, eyebrow, note, title }: LibraryWorkflow) {

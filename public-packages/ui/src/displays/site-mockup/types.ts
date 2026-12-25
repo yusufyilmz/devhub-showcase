@@ -1,4 +1,4 @@
-import type { PortfolioAccentId, PortfolioTheme } from "../../theme/model/portfolio-themes";
+import type { PortfolioAccentId, PortfolioTheme } from "../../theme/variables/portfolio-themes";
 
 export type SiteMockupKind = "blog" | "portfolio" | "restaurant" | "services" | "shop";
 

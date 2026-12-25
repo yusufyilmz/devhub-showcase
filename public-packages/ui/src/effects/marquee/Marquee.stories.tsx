@@ -7,9 +7,10 @@ import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { SegmentedControl } from "../../actions/segmented-control";
 import { Card } from "../../cards/card/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../forms/select";
+import { RosetteArtwork } from "../../icons/Artwork";
 import { backgroundGradients, backgroundSurfaces } from "../../layout/background/styles";
 import { Section } from "../../section/section";
-import { surfaceMaterials } from "../surface/surface";
+import { surfaceMaterials } from "../surface";
 import { Marquee } from "./Marquee";
 import type { MarqueeProps } from "./types";
 
@@ -75,24 +76,7 @@ const intro = (
           Brand identities and digital experiences, based in Lisbon.
         </p>
       </div>
-      <svg
-        aria-hidden
-        className="w-1/4 max-w-32 shrink-0 text-primary"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 160 160"
-      >
-        {Array.from({ length: 24 }, (_, i) => i * 7.5).map((angle) => (
-          <ellipse
-            cx="80"
-            cy="80"
-            key={angle}
-            rx="76"
-            ry="32"
-            transform={`rotate(${angle} 80 80)`}
-          />
-        ))}
-      </svg>
+      <RosetteArtwork className="w-1/4 max-w-32 shrink-0 text-primary" />
     </div>
   </Section>
 );

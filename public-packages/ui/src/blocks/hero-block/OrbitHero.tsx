@@ -1,6 +1,6 @@
 import "./orbit-hero.css";
 
-import { Orbit } from "../../effects/background/effects/Orbit";
+import { Orbit } from "../../effects/background";
 import { Background } from "../../layout/background";
 import { Section } from "../../section/section";
 import { landingEyebrowClass } from "../../section/section-heading/styles";

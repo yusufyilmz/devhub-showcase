@@ -10,7 +10,7 @@ import { CompanionSettings } from "@mystudio/ui/appearance";
 import { Dialog } from "@mystudio/ui/dialog";
 import { useThemeControls } from "@mystudio/ui/theme/context";
 import { PortfolioAppearanceDialogContent } from "@mystudio/ui/theme-toggle";
-import { useNotification } from "@mystudio/ui/toast";
+import { useToast } from "@mystudio/ui/toast";
 
 import { themeStore } from "@/features/account/theme-store";
 
@@ -30,7 +30,7 @@ function ModeToggle() {
 }
 
 function Trigger() {
-  const { showError } = useNotification();
+  const { showError } = useToast();
   return (
     <button onClick={() => showError("Could not save")} type="button">
       save

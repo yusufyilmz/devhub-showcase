@@ -1,6 +1,6 @@
 "use client";
 
-import { useThemeScope } from "../theme/theme-scope/context";
+import { useThemeScope } from "../theme/apply/scope/context";
 
 /**
  * Splits the theme scope for portal content. The scope's `dark` class is returned separately so

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
 import { VariantGallery } from "../../__mocks__/VariantGallery";
-import { JobInterviewPrep } from "../../jobs/JobInterviewPrep";
+import { JobInterviewPrep } from "../../socials/jobs/JobInterviewPrep";
 import { CvJobReview } from "./CvJobReview";
 import { CvSettingsEditor } from "./CvSettingsEditor";
 import { CvVersionFields } from "./CvVersionFields";

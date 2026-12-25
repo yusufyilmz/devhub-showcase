@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 
 import { listManagedPortfolios } from "@internal/lib/services/managed-portfolios";
 import { Button } from "@mystudio/ui/button";
-import { StudioPage, StudioPageHeading } from "@mystudio/ui/studio";
+import { PageBanner } from "@mystudio/ui/page-banner";
+import { StudioPage } from "@mystudio/ui/studio";
 
 import { CreatePortfolioDialog } from "@/features/pageforge/portfolios/public/create/CreatePortfolioDialog";
 
@@ -18,7 +19,7 @@ export default async function PortfolioManager({
   const result = await listManagedPortfolios(page).catch(() => notFound());
   return (
     <StudioPage width="xl">
-      <StudioPageHeading
+      <PageBanner
         actions={
           <Button href="/studio" variant="subtle">
             My portfolio

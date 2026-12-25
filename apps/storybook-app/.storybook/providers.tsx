@@ -2,12 +2,7 @@ import type { Decorator } from "@storybook/react-vite";
 import { useGlobals } from "storybook/preview-api";
 
 import { ThemeContext } from "@mystudio/ui/theme/context";
-import { ToastProvider, ToastViewport, useNotification } from "@mystudio/ui/toast";
-
-function Notifications() {
-  const { notification, close } = useNotification();
-  return <ToastViewport notification={notification} onDismiss={close} />;
-}
+import { ToastProvider, ToastViewport } from "@mystudio/ui/toast";
 
 export const decorators: Decorator[] = [
   (Story) => {
@@ -22,7 +17,7 @@ export const decorators: Decorator[] = [
           }}
         >
           <Story />
-          <Notifications />
+          <ToastViewport />
         </ThemeContext.Provider>
       </ToastProvider>
     );

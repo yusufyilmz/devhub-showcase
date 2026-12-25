@@ -7,6 +7,7 @@ import { Button } from "../../actions/button";
 import { useThemeControls } from "../../navigation/theme-toggle/theme-context";
 import { ThemeProvider } from "./ThemeProvider";
 import { createThemeStore, type ThemeAccount } from "./theme-store";
+import { useAppearance } from "./useAppearance";
 import { useThemeAccount } from "./useThemeStore";
 
 type Save = "succeeds" | "waits" | "fails";
@@ -57,6 +58,39 @@ function Demo({ save }: { save: Save }) {
   );
 }
 
+function SetterPanel() {
+  const { reset, setFont, setRadius, setTheme, values } = useAppearance();
+  return (
+    <div className="grid justify-items-start gap-sm">
+      <Button onClick={() => setTheme("ink")} type="button" variant="outline">
+        Ink theme
+      </Button>
+      <Button onClick={() => setFont("mono")} type="button" variant="outline">
+        Mono font
+      </Button>
+      <Button onClick={() => setRadius("pill")} type="button" variant="outline">
+        Pill corners
+      </Button>
+      <Button onClick={reset} type="button">
+        Reset appearance
+      </Button>
+      <p role="status">Chosen: {Object.values(values).join(", ") || "nothing"}</p>
+    </div>
+  );
+}
+
+function SetterDemo() {
+  const store = useMemo(
+    () => createThemeStore({ storageKey: "storybook:theme-provider:setters", version: 1 }),
+    [],
+  );
+  return (
+    <ThemeProvider accent="cyan" defaultMode="light" store={store}>
+      <SetterPanel />
+    </ThemeProvider>
+  );
+}
+
 const meta = {
   args: { save: "succeeds" },
   component: Demo,
@@ -85,6 +119,22 @@ export const SaveError: Story = {
     await expect(await canvas.findByText(messages.error)).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Try again" })).toBeVisible();
   },
+};
+
+export const Setters: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const root = document.documentElement;
+    const reset = canvas.getByRole("button", { name: "Reset appearance" });
+    await userEvent.click(reset);
+    await userEvent.click(canvas.getByRole("button", { name: "Mono font" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Pill corners" }));
+    await expect(root).toHaveAttribute("data-font", "mono");
+    await expect(root).toHaveAttribute("data-radius", "pill");
+    await expect(canvas.getByText("Chosen: mono, pill")).toBeVisible();
+    await userEvent.click(reset);
+    await expect(canvas.getByText("Chosen: nothing")).toBeVisible();
+  },
+  render: () => <SetterDemo />,
 };
 
 export const Variants: Story = {

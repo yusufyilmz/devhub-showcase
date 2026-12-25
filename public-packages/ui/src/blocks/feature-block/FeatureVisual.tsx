@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 import { cn } from "../../styles/cn";
-import { type PortfolioTheme, portfolioThemes } from "../../theme/model/portfolio-themes";
+import { type PortfolioTheme, portfolioThemes } from "../../theme/variables/portfolio-themes";
 import type { FeatureVisualProps } from "./types";
 
 const spacing = "mt-[18px] mb-[22px]";

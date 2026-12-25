@@ -6,17 +6,11 @@ import { describe, expect, it } from "vitest";
 import { compile } from "@tailwindcss/node";
 import { JSDOM } from "jsdom";
 
-import {
-  appearanceOptions,
-  interfaceThemePresets,
-  isAppearanceValue,
-  themeOptions,
-} from "../../theme/model/appearance";
+import { appearanceOptions, interfaceThemePresets, isAppearanceValue } from "../../theme/variables";
 
 describe("interface themes", () => {
-  it("appends the two shared themes without changing the legacy picker", () => {
-    expect(themeOptions.theme).toEqual(["platform", "studio"]);
-    expect(appearanceOptions.theme[0]).toBe("platform");
+  it("keeps the shared themes in picker order", () => {
+    expect(appearanceOptions.theme.slice(0, 2)).toEqual(["platform", "studio"]);
     expect(appearanceOptions.theme.slice(16, 18)).toEqual(["winter", "royal-indigo"]);
     expect(new Set(appearanceOptions.theme).size).toBe(appearanceOptions.theme.length);
     expect(isAppearanceValue("brand", "indigo")).toBe(true);

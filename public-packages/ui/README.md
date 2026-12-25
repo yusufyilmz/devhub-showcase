@@ -113,4 +113,55 @@ Use `ThemeContext` from `@mystudio/ui/theme/context` to connect mode and prefere
 
 To theme the page itself, use `@mystudio/ui/theme/document`. Render `themeBootstrapScript({ storageKey, version, fallbackMode, accountTheme })` first in the body, escaping `<`, so saved choices apply before paint. It reads `{ state: { activeMode, themePreferences }, version }` from local storage. On each change, call `applyDocumentTheme(document.documentElement, theme, restore)` with one `restore` object from `readAppearanceRestore`, so removing a choice brings back what the page had. Omit `mode` when another library manages light and dark. `useIsMobile` from `@mystudio/ui/is-mobile` tracks the 768 pixel breakpoint.
 
-For a floating companion, `CompanionLayoutContext` from `@mystudio/ui/agent-companion` accepts a layout reader, writer and subscription. For notifications, wrap the app in `ToastProvider`, call `useNotification` to show a message, and pass `notification` and `close` to `ToastViewport`, all from `@mystudio/ui/toast`. The app decides which events to show and which settings persist.
+For a floating companion, `CompanionLayoutContext` from `@mystudio/ui/agent-companion` accepts a layout reader, writer and subscription. For notifications, wrap the app in `ToastProvider`, call `useToast` to show a message, and pass `notification` and `close` to `ToastViewport`, all from `@mystudio/ui/toast`. The app decides which events to show and which settings persist.
+
+## Theme
+
+`variables/` says what can be set. The other folders use it, so add a setting, value or rule there.
+
+| Folder | Job |
+| --- | --- |
+| [`variables/`](src/theme/variables/index.ts) | Setting names, values, types, presets and labels. No React |
+| [`apply/`](src/theme/apply) | Puts the settings on an element |
+| [`provider/`](src/theme/provider/index.ts) | Holds the visitor's choice |
+| [`appearance/`](src/theme/appearance/index.ts) | The controls a visitor uses |
+| [`demo/`](src/theme/demo) | Demo frames and theme samples that ship with blocks |
+| `__mocks__/` | Story and test helpers. Left out of the published package |
+
+## `variables/`
+
+| File | What is in it |
+| --- | --- |
+| [`options.ts`](src/theme/variables/options.ts) | Every saved setting and its allowed values, grouped like the panel's tabs |
+| [`sections.ts`](src/theme/variables/sections.ts) | Which settings the panel shows under each heading |
+| [`effects.ts`](src/theme/variables/effects.ts) | Single effect overrides |
+| [`presets.ts`](src/theme/variables/presets.ts) | The value of each setting in each theme |
+| [`portfolio-themes.ts`](src/theme/variables/portfolio-themes.ts) | Portfolio themes (generated, do not edit) |
+| [`preferences.ts`](src/theme/variables/preferences.ts) | Cleaning saved choices and renaming retired values |
+| [`attributes.ts`](src/theme/variables/attributes.ts) | Which `data-*` attributes and CSS variables a setting becomes |
+| [`update.ts`](src/theme/variables/update.ts) | Changing one or many settings |
+| [`labels.ts`](src/theme/variables/labels.ts) | English names |
+
+## `apply/`
+
+| Folder | Job |
+| --- | --- |
+| [`page/`](src/theme/apply/page/index.ts) | The whole page: before first paint and after each change. Owns the saved record |
+| [`scope/`](src/theme/apply/scope/index.ts) | One section, with `ThemeScope`. Menus and popovers read its context to keep the theme |
+
+## `provider/`
+
+`ThemeProvider`, the store and `useAppearance`. [`labels/`](src/theme/provider/labels) holds the translated text and hidden settings of the controls.
+
+## `appearance/`
+
+| File | Job |
+| --- | --- |
+| `AppearanceOptions.tsx` | The panel bound to the saved preferences |
+| `ControlledAppearanceOptions.tsx` | The panel with values from the host |
+| `AppearanceToolbar.tsx`, `AppearanceSteps.tsx`, `categories.ts`, `search.ts` | Search, tabs and layout of the panel |
+| `PreferenceField.tsx`, `ModeField.tsx`, `EffectOverrides.tsx` | The control for one setting |
+| `AppearanceDialog.tsx`, `AppearanceCustomizer.tsx` | The panel in a dialog, or beside a preview |
+| [`pickers/`](src/theme/appearance/pickers/index.ts) | Palette, color and portfolio theme pickers |
+
+Portfolio editor controls live in PageForge, under `editor/portfolio/appearance`.

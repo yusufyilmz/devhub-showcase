@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { StudioPageHeading } from "@mystudio/ui/studio";
+import { PageBanner } from "@mystudio/ui/page-banner";
 import { StudioLayout } from "@mystudio/ui/studio-layout";
 
 import type { BillingRequest } from "../types/types";
@@ -40,7 +40,7 @@ const meta = {
   args: {
     assignAction: async () => ({ error: "Preview only", ok: false as const }),
     heading: (
-      <StudioPageHeading
+      <PageBanner
         description="Review your plan and usage."
         eyebrow="Account and billing"
         title="Subscription settings"

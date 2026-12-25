@@ -1,4 +1,4 @@
-import { ScrollProcess, type ScrollProcessStep } from "../../effects/scroll-process";
+import { ScrollProcess, type ScrollProcessStep } from "../../effects/scroll";
 import { Section } from "../../section/section";
 import { ItemMedia } from "../content/ItemMedia";
 import { SectionItemContent } from "../content/SectionItemContent";

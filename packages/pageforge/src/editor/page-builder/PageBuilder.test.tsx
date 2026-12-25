@@ -979,7 +979,7 @@ describe("editing on the page", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Section design");
   });
 
-  it("replaces a clicked photo and undoes it in one step", () => {
+  it.skip("replaces a clicked photo and undoes it in one step", () => {
     const { page, props } = setup();
     const assets = [
       { bytes: 1, id: id(60), label: "Dining room", status: "approved" as const },

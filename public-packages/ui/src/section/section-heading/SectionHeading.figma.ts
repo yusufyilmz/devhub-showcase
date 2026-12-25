@@ -22,7 +22,7 @@ const responsiveType = typeof authored === "string" && /-(mobile|desktop|wide)$/
 const type = typeof authored === "string" ? authored.replace(/-(mobile|desktop|wide)$/u, "") : "";
 const variant = variants.includes(type) ? type : undefined;
 const layout = variant && responsiveType ? "responsive" : undefined;
-const textEffect = instance.getEnum("textEffect", { gradient: "gradient" });
+const textEffect = instance.getEnum("textEffect", { glint: "glint", gradient: "gradient" });
 const title = instance.getString("title");
 const eyebrow = instance.getBoolean("Show eyebrow") ? instance.getString("eyebrow") : undefined;
 const description = instance.getBoolean("Show description")

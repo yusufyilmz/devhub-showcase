@@ -11,7 +11,7 @@ import {
   surfaceBorderEffects,
   surfaceLightings,
   surfaceMaterials,
-} from "../../effects/surface/surface";
+} from "../../effects/surface";
 import { Background } from "./Background";
 import {
   backgroundAnimations,

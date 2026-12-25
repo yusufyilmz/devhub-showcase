@@ -1,7 +1,7 @@
 import { Button } from "../../actions/button";
+import { SocialIcon } from "../../icons/SocialIcon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../overlays/tooltip";
 import { getPortfolioCopy } from "../languages";
-import { SocialIcon } from "./SocialIcon";
 import { socialLinksStyles } from "./social-styles";
 import type { SocialLinksOptions } from "./social-types";
 

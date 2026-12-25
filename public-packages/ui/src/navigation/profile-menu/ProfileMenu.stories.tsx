@@ -4,7 +4,7 @@ import { expect, fn, within } from "storybook/test";
 
 import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { MenuItem } from "../../overlays/menu-item";
-import { ThemeScope } from "../../theme/theme-scope";
+import { ThemeScope } from "../../theme/apply/scope";
 import { ProfileMenu } from "./ProfileMenu";
 import { ProfileMenuBackdrop } from "./ProfileMenuBackdrop";
 import { ProfileMenuGroup } from "./ProfileMenuGroup";

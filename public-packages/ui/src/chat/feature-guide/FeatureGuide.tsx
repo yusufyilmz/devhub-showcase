@@ -5,14 +5,14 @@ import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { BellOff } from "lucide-react";
 
 import { Button } from "../../actions/button";
-import { EffectLayer } from "../../effects/background/EffectLayers";
-import { LightingLayer } from "../../effects/surface/LightingLayer";
+import { EffectLayer } from "../../effects/background";
+import type { EffectComposition } from "../../effects/surface";
 import {
   effectCompositionNames,
+  LightingLayer,
   resolveSurface,
   surfaceAttributes,
-} from "../../effects/surface/surface";
-import type { EffectComposition } from "../../effects/surface/types";
+} from "../../effects/surface";
 import { Badge } from "../../feedback/badge";
 import { Toast } from "../../feedback/toast";
 import { cn } from "../../styles/cn";

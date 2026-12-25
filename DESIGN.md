@@ -183,7 +183,8 @@ components:
     height: 32px
     padding: 0 10px
   button-secondary:
-    textColor: "{colors.foreground}"
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.secondary-foreground}"
     typography: "{typography.button}"
     rounded: "{rounded.lg}"
     height: 32px
@@ -264,8 +265,8 @@ components:
     textColor: "{colors.background-portfolio}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.lg}"
-    height: 46px
-    padding: 12px 24px
+    height: 32px
+    padding: 0 12px
   platform-page:
     backgroundColor: "{colors.background-platform}"
     textColor: "{colors.foreground-platform}"
@@ -345,7 +346,7 @@ Check screens and templates on the [live Figma pages](#figma-library). Use the [
 | --- | --- |
 | What should it look like? | The approved master and its [design review record](public-packages/ui/docs/figma/ui-migration-register.csv). |
 | How does it behave? | The component, tests and [Storybook](http://localhost:6006/) interactions in the active theme. |
-| Which values can change? | The [semantic tokens](public-packages/ui/src/styles/tokens/index.css), [appearance options](public-packages/ui/src/theme/model/appearance.ts) and [theme presets](public-packages/ui/src/theme/model/appearance-presets.ts). |
+| Which values can change? | The [semantic tokens](public-packages/ui/src/styles/tokens/index.css), [appearance options](public-packages/ui/src/theme/variables/options.ts) and [theme presets](public-packages/ui/src/theme/variables/presets.ts). |
 | Where does saved content belong? | The [PageForge section contract](packages/pageforge/docs/section-contract.md) and [app integration guide](docs/reference/shared-packages.md#mystudio-integration). |
 
 ### 02 Stylesheet architecture and mandatory styling policy
@@ -367,7 +368,7 @@ MyStudio’s [global stylesheet](apps/devstudio/src/styles/globals.css) scans ap
 | Change | File |
 | --- | --- |
 | New brand or mode token | [Color primitives](public-packages/ui/src/styles/tokens/color/primitives.css) and [modes](public-packages/ui/src/styles/tokens/color/modes.css) |
-| Shared interface theme | [Theme choices](public-packages/ui/src/theme/model/appearance.ts), [presets](public-packages/ui/src/theme/model/appearance-presets.ts) and [interface palettes](public-packages/ui/src/styles/tokens/color/interface.css) |
+| Shared interface theme | [Theme choices](public-packages/ui/src/theme/variables/options.ts), [presets](public-packages/ui/src/theme/variables/presets.ts) and [interface palettes](public-packages/ui/src/styles/tokens/color/interface.css) |
 | Appearance | [Shadows](public-packages/ui/src/styles/tokens/appearance/shadow.css), [radius](public-packages/ui/src/styles/tokens/appearance/radius.css), [borders](public-packages/ui/src/styles/tokens/appearance/border.css), [surfaces](public-packages/ui/src/styles/tokens/appearance/surface.css), [fonts](public-packages/ui/src/styles/tokens/appearance/font.css) and [timing](public-packages/ui/src/styles/tokens/appearance/timing.css) |
 | Sizing | [Spacing](public-packages/ui/src/styles/tokens/sizing/spacing.css), [utilities](public-packages/ui/src/styles/tokens/sizing/spacing-utilities.css) and [containers](public-packages/ui/src/styles/tokens/sizing/containers.css) |
 | Opt-in effects | [Intensity](public-packages/ui/src/styles/tokens/effects/intensity.css), [presets](public-packages/ui/src/styles/tokens/effects/presets.css) and [recipes](public-packages/ui/src/styles/tokens/effects/index.css) |
@@ -388,19 +389,19 @@ Use `shadow-sm` as the minimum resting shadow for cards, dialogs, menu surfaces,
 
 #### Color pickers
 
-Use [ColorPicker](public-packages/ui/src/theme/color-picker/ColorPicker.tsx) from `@mystudio/ui/color-picker` for the brand or companion swatches shown in Appearance. Default clears the override. Brand swatches follow the preview mode. Use [PalettePicker](public-packages/ui/src/theme/palette-picker/PalettePicker.tsx) from `@mystudio/ui/palette-picker` for preview tiles with a type sample and accent dot. The theme variant also previews the preset’s corners and shadow. Use the chip or swatch variant for compact choices.
+Use [ColorPicker](public-packages/ui/src/theme/appearance/pickers/ColorPicker.tsx) from `@mystudio/ui/color-picker` for the brand or companion swatches shown in Appearance. Default clears the override. Brand swatches follow the preview mode. Use [PalettePicker](public-packages/ui/src/theme/appearance/pickers/PalettePicker.tsx) from `@mystudio/ui/palette-picker` for preview tiles with a type sample and accent dot. The theme variant also previews the preset’s corners and shadow. Use the chip or swatch variant for compact choices.
 
 #### Theming pipeline
 
-Use `ThemeScope` from `@mystudio/ui/theme-scope` to preview a [theme preset](public-packages/ui/src/theme/model/appearance-presets.ts). For example, `<ThemeScope theme="paper" mode="light">` applies the Paper design to one subtree. Use a brand override to change the accent while keeping the layout. Check overlays rendered outside the scope separately.
+Use `ThemeScope` from `@mystudio/ui/theme-scope` to preview a [theme preset](public-packages/ui/src/theme/variables/presets.ts). For example, `<ThemeScope theme="paper" mode="light">` applies the Paper design to one subtree. Use a brand override to change the accent while keeping the layout. Check overlays rendered outside the scope separately.
 
-UI includes its own [appearance choices](public-packages/ui/src/theme/model/appearance.ts) and [preference normalization](public-packages/ui/src/theme/model/preferences.ts). The host supplies persistence through `ThemeContext` from `@mystudio/ui/theme/context`. [Theme application](public-packages/ui/src/theme/document/index.ts) restores preferences before paint and writes them to the page. Each app creates a store with `createThemeStore` and passes it to the [theme provider](public-packages/ui/src/theme/provider/ThemeProvider.tsx) from `@mystudio/ui/theme/provider`.
+UI includes its own [appearance choices](public-packages/ui/src/theme/variables/options.ts) and [preference normalization](public-packages/ui/src/theme/variables/preferences.ts). The host supplies persistence through `ThemeContext` from `@mystudio/ui/theme/context`. [Theme application](public-packages/ui/src/theme/apply/page/index.ts) restores preferences before paint and writes them to the page. Each app creates a store with `createThemeStore` and passes it to the [theme provider](public-packages/ui/src/theme/provider/ThemeProvider.tsx) from `@mystudio/ui/theme/provider`.
 
 For a persisted choice, [synchronize the packaged model](docs/reference/shared-packages.md#synchronize-persisted-choices). Use `appearanceOptions[key]` for the allowed list and `AppearanceValue<typeof key>` for its type. The list includes intensity and [46 effect overrides](#effects-and-motion-variables).
 
 | Setting | Attribute | Accepted values | Runtime target |
 | --- | --- | --- | --- |
-| `theme` | `data-theme` | [`appearanceOptions.theme`](public-packages/ui/src/theme/model/appearance.ts) | The attribute selects the [Platform or Studio palette](public-packages/ui/src/styles/tokens/color/themes.css) or a [named interface palette](public-packages/ui/src/styles/tokens/color/interface.css). ThemeScope and the personal editor apply the pack's other settings. |
+| `theme` | `data-theme` | [`appearanceOptions.theme`](public-packages/ui/src/theme/variables/options.ts) | The attribute selects the [Platform or Studio palette](public-packages/ui/src/styles/tokens/color/themes.css) or a [named interface palette](public-packages/ui/src/styles/tokens/color/interface.css). ThemeScope and the personal editor apply the pack's other settings. |
 | `mode` | `data-mode` | `light`, `dark` | The mode store resolves the `system` preference before paint. |
 | `accent` | `data-accent` | `cyan`, `violet`, `emerald` | Platform accent selection for older settings. |
 | `brand` | `data-brand` | `white`, `sand`, `gray`, `slate`, `red`, `orange`, `yellow`, `moss`, `green`, `emerald`, `aqua`, `cyan`, `blue`, `indigo`, `violet`, `magenta`, `pink`, `burgundy`, `graphite`, `copper`, `aurora` | An optional brand sets primary and focus colors on named themes. Published pages use `data-accent`. |
@@ -426,11 +427,11 @@ For a persisted choice, [synchronize the packaged model](docs/reference/shared-p
 | `perspective` | `data-perspective` | `flat`, `normal`, `dramatic` | `--perspective` |
 | `effect-intensity` | `data-effect-intensity` | `none`, `subtle`, `balanced`, `expressive` | [Effect presets](#effects-and-motion-variables). Balanced is the default. |
 
-Use the theme, mode and brand props on [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx). Use its `appearance` prop for local overrides such as spacing, intensity or glow. The dialog forwards the scope to its portal. Font size and line height use root selectors. The companion and portfolio preferences also need the document provider to apply their variables.
+Use the theme, mode and brand props on [ThemeScope](public-packages/ui/src/theme/apply/scope/ThemeScope.tsx). Use its `appearance` prop for local overrides such as spacing, intensity or glow. The dialog forwards the scope to its portal. Font size and line height use root selectors. The companion and portfolio preferences also need the document provider to apply their variables.
 
 Use `--blur-level` and `--opacity-level` for new components. The [appearance rules](public-packages/ui/src/styles/tokens/appearance/surface.css) define the blur steps (0, 4, 12, 16, 24, 40 and 64px) and the unitless opacity steps (0, 0.25, 0.5 and 0.75). Preserve the distinct legacy `--blur` and `--opacity` values for existing consumers.
 
-[Preference normalization](public-packages/ui/src/theme/model/preferences.ts) keeps older settings usable. Animation maps `base` to `smooth`. Animation and transition map `elastic` to `bouncy`. Border maps `moderate` to `base`. Radius maps `none`, `moderate` and `circle` to `square`, `base` and `pill` respectively. Shadow maps `subtle` to `soft` and `deep` to `strong`. Spacing maps `cozy`, `extra`, `relaxed` and `wide` to `spacious`.
+[Preference normalization](public-packages/ui/src/theme/variables/preferences.ts) keeps older settings usable. Animation maps `base` to `smooth`. Animation and transition map `elastic` to `bouncy`. Border maps `moderate` to `base`. Radius maps `none`, `moderate` and `circle` to `square`, `base` and `pill` respectively. Shadow maps `subtle` to `soft` and `deep` to `strong`. Spacing maps `cozy`, `extra`, `relaxed` and `wide` to `spacious`.
 
 The serif choice (`data-font="serif"`) is Georgia: `--font-serif: Georgia, "Times New Roman", serif` in `tokens/appearance/font.css`. Figma's `font-family` Serif mode shows Source Serif 4 as a stand-in because Georgia is not installed in Figma.
 
@@ -440,7 +441,7 @@ The [RGB defaults](public-packages/ui/src/styles/foundation/platform-rgb.css) su
 
 In [Foundations](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=3144-3723), select **Theme → More**, then choose **Winter** or **Royal Indigo** under **Theme / More**. Set **Mode** independently. Leave **Brand** at **Default** to inspect the theme’s primary, its foreground and the focus ring. A brand override must leave the theme’s surfaces intact.
 
-Use `winter` and `royal-indigo` with [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) or the [shared appearance options](public-packages/ui/src/theme/model/appearance.ts). Both use Platform’s non-color defaults. The legacy picker still offers Platform and Studio. Keep the Indigo brand, legacy accent and portfolio themes independent. In the personal appearance dialog, the single reset beside Search restores Page default and follows the device’s color mode.
+Use `winter` and `royal-indigo` with [ThemeScope](public-packages/ui/src/theme/apply/scope/ThemeScope.tsx) or the [shared appearance options](public-packages/ui/src/theme/variables/options.ts). Both use Platform’s non-color defaults. Keep the Indigo brand, legacy accent and portfolio themes independent. In the personal appearance dialog, the single reset beside Search restores Page default and follows the device’s color mode.
 
 [extended palettes](public-packages/ui/src/styles/tokens/color/interface-roles.css) as supplied. Keep Footer on the page palette. Royal Indigo Light footer text on the dedicated dark footer surface measures only 1.08:1.
 
@@ -674,7 +675,7 @@ Give the visible surface one elevation treatment. Leave ordinary layout wrappers
 | Fields and pickers | Input and its multiline variant use `md`. Standalone Textarea, select triggers, OTP digits and date dropdowns have the shared control minimum. Unstyled fields inside ChatInput leave elevation to the frame. |
 | Search and filters | Check the field, filter frame and chips separately. Keep focus rings visible. |
 | Agent and assistant | AgentAvatar uses `md` while thinking or writing and `sm` otherwise. AgentCompanion’s notice owns `md`. Check the small AssistantFeedbackItem control in context. |
-| Editor | LookPicker uses `md`, PreviewFrame `lg` and ThemeCustomizer `sm`. SortableList raises the dragged row from its `sm` panel to `lg` until drop or cancellation. Check slider and switch thumbs and resize handles separately. |
+| Editor | LookPicker uses `md`, PreviewFrame `lg` and AppearanceCustomizer `sm`. SortableList raises the dragged row from its `sm` panel to `lg` until drop or cancellation. Check slider and switch thumbs and resize handles separately. |
 | Calendar | [DatePicker](public-packages/ui/src/forms/calendar/DatePicker.tsx) uses `lg` and the [schedule](public-packages/ui/src/planning/event-calendar/EventCalendar.tsx) uses `md`. The reviewed Figma treatment used `sm`. |
 | Cards and collections | Standalone cards use `md`. Elevated, glass, lifted and direct Masonry cards use `lg`. Check keyboard focus, fine-pointer hover and clipping. FolderStack uses `md` on tabs, `lg` on its active sheet and `sm` on reset. |
 | Media | Standalone Media, VideoPlayer and a valid IFramePreview use `lg`. CodeBlock and the LocationMap viewport use `sm`. Lightbox uses a borderless `xl` panel. |
@@ -716,7 +717,7 @@ Ambient artwork reads `--motion-decor` and functional motion reads `--motion-sca
 | Attribute | Values | Sets |
 | --- | --- | --- |
 | `data-transition` | none, base, smooth, bouncy | `--transition-duration`, `--transition-ease`, `--motion-scale` |
-| `data-animation` | none, smooth, bouncy (after [normalization](public-packages/ui/src/theme/model/preferences.ts)) | `--anim-speed`, `--anim-ease`, `--motion-decor` |
+| `data-animation` | none, smooth, bouncy (after [normalization](public-packages/ui/src/theme/variables/preferences.ts)) | `--anim-speed`, `--anim-ease`, `--motion-decor` |
 | `data-ease` | standard, emphasized | `--ease-in-out` |
 | `data-perspective` | flat (300px), normal (800px), dramatic (1200px) | `--perspective` |
 
@@ -733,7 +734,7 @@ Check the [effect presets and recipes](public-packages/ui/src/styles/tokens/effe
 | Headings | `textEffect="gradient"` on `SectionHeading` and `PageHeading` |
 | Scrolling | `Background` props `reveal`, `parallax`, `scrollProgress`, `scrollToTop`, `scrollButton` |
 | Between sections | Place [Marquee](http://localhost:6006/?path=/story/ui-effects-marquee--default) from `@mystudio/ui/marquee` between two section frames. Use `plain` for inherited styling, `tinted` for a subtle break or `ribbon` for a brand band. Choose `direction`, `duration` in seconds and `fadeEdges`. Keep the pause control and use children without IDs because the loop repeats them. |
-| A saved preference | [Lists](public-packages/ui/src/theme/model/appearance.ts), editor in `@mystudio/ui/appearance` |
+| A saved preference | [Lists](public-packages/ui/src/theme/variables/options.ts), editor in `@mystudio/ui/appearance` |
 
 | Recipe attribute | Values |
 | --- | --- |
@@ -885,9 +886,9 @@ Use `@mystudio/ui/segmented-control` when one choice must remain selected. Arrow
 
 `public-packages/ui/src/actions/button`
 
-Use `Button` from `@mystudio/ui/button`. The default is `variant="primary" size="md"`, a 46px primary action. Primary and subtle use the larger sizes. Use `variant="default"` for a 32px filled control, or choose `secondary`, `outline`, `ghost`, `text`, `destructive` or `link`. Set `appearance`, `effect` and `motion` directly on Button. Classic appearance and no decorative motion or effect are the defaults.
+Use `Button` from `@mystudio/ui/button`. The default is `variant="primary" size="md"`, a 32px primary action. Every variant shares the same heights, so buttons line up side by side. Choose `secondary`, `subtle`, `outline`, `ghost`, `text`, `destructive` or `link` for quieter actions. Set `appearance`, `effect` and `motion` directly on Button. Classic appearance and no decorative motion or effect are the defaults.
 
-Compact sizes include `xs` (24px), `sm` (28px), `md` (32px), `lg` (36px) and `xl` (40px). The square icon sizes are `icon-xs` (24px), `icon-sm` (28px), `icon` (32px) and `icon-lg` (36px). See [button styles](public-packages/ui/src/actions/button/styles.ts) for hover, focus and disabled states.
+Sizes are `xs` (24px), `sm` (28px), `md` (32px), `lg` (36px) and `xl` (40px). The square icon sizes are `icon-xs` (24px), `icon-sm` (28px), `icon` (32px) and `icon-lg` (36px). See [button styles](public-packages/ui/src/actions/button/styles.ts) for hover, focus and disabled states.
 
 #### Link
 
@@ -1324,7 +1325,7 @@ Use a [scoped Figma lookup](public-packages/devtools/mystudio/design-library/des
 
 Preserve paint opacity, visibility, blend mode and masks. After using `setBoundVariableForPaint`, read the resolved paint in both modes. Keep the original paint if its alpha changes. Check instance scaling against the intended size before editing it. Read computed RGB with alpha at one, then compare alpha separately to avoid rounding errors.
 
-Use the [UI appearance model](public-packages/ui/src/theme/model/appearance.ts), [controls](public-packages/ui/src/theme/appearance/index.ts) and [scope stories](public-packages/ui/src/theme/theme-scope/ThemeScope.stories.tsx) to check nested previews. For portalled content, read `useThemeScope()`. Verify the document, sibling previews and saved preferences stay unchanged. Compare a default, inherited value, local override and reset.
+Use the [UI appearance model](public-packages/ui/src/theme/variables/options.ts), [controls](public-packages/ui/src/theme/appearance/index.ts) and [scope stories](public-packages/ui/src/theme/apply/scope/ThemeScope.stories.tsx) to check nested previews. For portalled content, read `useThemeScope()`. Verify the document, sibling previews and saved preferences stay unchanged. Compare a default, inherited value, local override and reset.
 
 ### Tokens and effects in code
 
@@ -1440,7 +1441,7 @@ Use these names for Figma pages and compositions. Existing URLs stay the same.
 - [ ] **StudioLayout.** Compose [PageHeader](http://localhost:6006/?path=/story/ui-layout-page-header--with-search) with workspace links, optional search and tools, examples, help and theme mode. Include [PageFooter](http://localhost:6006/?path=/story/ui-layout-page-footer--default) and an editor composition with the footer hidden.
 - [ ] **[Footer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=713-5815).** Preserve the newer styling. Compare [all variants](http://localhost:6006/?path=/story/ui-layout-footer--all-variants), [saved portfolio](http://localhost:6006/?path=/story/ui-layout-footer--saved-portfolio) and [mobile](http://localhost:6006/?path=/story/ui-layout-footer--mobile). Cover owner or product identity, description, grouped links or custom navigation, Explore and contact links, optional action and platform invitation, credit or copyright, language and theme settings. Check missing optional content and stacked mobile rows.
 
-The [root PageLayout](apps/devstudio/src/components/page-shell/PageLayout.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/theme-scope/ThemeScope.tsx) scopes appearance. The [UI theme store](public-packages/ui/src/theme/provider/theme-store.ts) holds saved preferences under the key each app supplies. Keep shared components independent of page ownership.
+The [root PageLayout](apps/devstudio/src/components/page-shell/PageLayout.tsx) handles document setup and providers once. [ThemeScope](public-packages/ui/src/theme/apply/scope/ThemeScope.tsx) scopes appearance. The [UI theme store](public-packages/ui/src/theme/provider/theme-store.ts) holds saved preferences under the key each app supplies. Keep shared components independent of page ownership.
 
 ### Appearance and pickers
 
@@ -1448,7 +1449,7 @@ The [root PageLayout](apps/devstudio/src/components/page-shell/PageLayout.tsx) h
 - [ ] **Theme → [AppearanceDialog](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1535-7142) and [AppearanceOptions](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1535-6421).** Compare [wide light](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-dialog--wide-light), [compact dark](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-dialog--compact-dark) and [options](http://localhost:6006/?path=/story/ui-editors-appearance-appearance-options--playground). Keep the smaller-radius search field and Reset appearance button together above the settings. Stretch the icon steps down the wide sidebar. Show Theme, Color, Font, Size, Surface, Motion and Effects. Check the current step, filtered results and live preview. The large dialog width changed from `max-w-2xl` to `max-w-3xl`.
 - [ ] **Theme → [PalettePicker](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1336-6430).** Match the [interface theme grid](http://localhost:6006/?path=/story/ui-editors-palette-picker--interface-theme) inside Appearance. Include Default with a reset symbol, an Aa sample, paired colors, a label, preset-specific type and corner treatment, and a tinted selected tile with a brand outline. Keep the Light, Dark and System cards separate from theme presets.
 - [ ] **Theme → ColorPicker.** Use the shared [brand](http://localhost:6006/?path=/story/ui-theme-color-picker--brand) and [companion](http://localhost:6006/?path=/story/ui-theme-color-picker--companion) choices, including inherited Default. Compare [keyboard focus](http://localhost:6006/?path=/story/ui-theme-color-picker--keyboard) with selection. ColorPicker supplies theme-aware choices to PalettePicker.
-- [ ] **Theme → [ThemePicker](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1336-6590) and [ThemeCustomizer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1336-11567).** Group these with the other theme controls. Check [theme options](http://localhost:6006/?path=/story/ui-theme-theme-picker--theme-options), [independent scopes](http://localhost:6006/?path=/story/ui-theme-theme-customizer--independent-scopes) and [compact layout](http://localhost:6006/?path=/story/ui-theme-theme-customizer--compact). The code moved out of Editors.
+- [ ] **Theme → [PortfolioThemePicker](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1336-6590) and [AppearanceCustomizer](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1336-11567).** Group these with the other theme controls. Check [theme options](http://localhost:6006/?path=/story/ui-theme-theme-picker--theme-options), [independent scopes](http://localhost:6006/?path=/story/ui-theme-theme-customizer--independent-scopes) and [compact layout](http://localhost:6006/?path=/story/ui-theme-theme-customizer--compact). The code moved out of Editors.
 
 ### EditorToolbar save states
 

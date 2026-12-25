@@ -4,9 +4,9 @@
 
 import figma from "figma";
 
+import { nestedExample } from "../../__mocks__/nested-example.figma.helpers";
 import { buttonTemplate } from "../../actions/button/Button.figma.helpers";
 import { legacyButtonTemplate } from "../../actions/button/ButtonLegacy.figma.helpers";
-import { nestedExample } from "../../utils/nested-example.figma.helpers";
 
 const instance = figma.selectedInstance;
 const role = instance.getEnum("Heading", {
@@ -19,7 +19,7 @@ const role = instance.getEnum("Heading", {
   "Standard accent": "standard-accent",
 });
 const { renderProp } = figma.helpers.react;
-const textEffect = instance.getEnum("textEffect", { gradient: "gradient" });
+const textEffect = instance.getEnum("textEffect", { glint: "glint", gradient: "gradient" });
 const breadcrumb = instance.getBoolean("Show breadcrumb")
   ? instance.getString("Breadcrumb")
   : undefined;

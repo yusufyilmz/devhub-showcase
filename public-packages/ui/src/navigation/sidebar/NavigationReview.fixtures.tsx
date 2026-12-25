@@ -31,7 +31,7 @@ import { Header } from "../../layout/header";
 import { useMotionPreference } from "../../motion/useMotionPreference";
 import { DropdownMenuItem, DropdownMenuSeparator } from "../../overlays/dropdown-menu";
 import { MenuItem } from "../../overlays/menu-item";
-import { ThemeScope, type ThemeScopeMode } from "../../theme/theme-scope";
+import { ThemeScope, type ThemeScopeMode } from "../../theme/apply/scope";
 import { Typography } from "../../typography/typography";
 import { Brand, Wordmark } from "../brand";
 import { LanguageSelector } from "../language-selector";

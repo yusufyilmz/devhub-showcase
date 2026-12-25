@@ -5,6 +5,7 @@ import { type FC, useState } from "react";
 import { Button } from "@mystudio/ui/button";
 import { Dialog, DialogContent } from "@mystudio/ui/dialog";
 import { Flex } from "@mystudio/ui/flex";
+import { LayoutGrid } from "@mystudio/ui/icons";
 import { Input } from "@mystudio/ui/input";
 import { Spinner } from "@mystudio/ui/spinner";
 import { Textarea } from "@mystudio/ui/textarea";
@@ -139,20 +140,12 @@ export const TrelloBoardsGrid: FC<TrelloBoardsGridProps> = ({
             radius="md"
             style={{ minHeight: 300 }}
           >
-            <svg
+            <LayoutGrid
               aria-hidden="true"
-              fill="none"
-              height="48"
-              stroke="var(--neutral-on-background-weak)"
-              strokeWidth="1.5"
-              viewBox="0 0 24 24"
-              width="48"
-            >
-              <rect height="7" width="7" x="3" y="3" />
-              <rect height="7" width="7" x="14" y="3" />
-              <rect height="7" width="7" x="14" y="14" />
-              <rect height="7" width="7" x="3" y="14" />
-            </svg>
+              color="var(--neutral-on-background-weak)"
+              size={48}
+              strokeWidth={1.5}
+            />
 
             <Typography as="h3" style={{ textAlign: "center" }} variant="h5">
               No boards found

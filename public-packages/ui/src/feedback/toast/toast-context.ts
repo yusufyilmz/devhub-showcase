@@ -2,27 +2,27 @@
 
 import { createContext, useContext } from "react";
 
-export interface NotificationContextProps {
+export interface ToastContextProps {
   close: () => void;
-  notification: {
-    message: string;
-    open: boolean;
-    severity: NotificationType;
-  };
   showError: (message: string) => void;
   showInfo: (message: string) => void;
   showSuccess: (message: string) => void;
   showWarning: (message: string) => void;
+  toast: {
+    message: string;
+    open: boolean;
+    severity: ToastType;
+  };
 }
 
-export type NotificationType = "success" | "error" | "warning" | "info";
+export type ToastType = "success" | "error" | "warning" | "info";
 
-export const NotificationContext = createContext<NotificationContextProps | undefined>(undefined);
+export const ToastContext = createContext<ToastContextProps | undefined>(undefined);
 
-export const useNotification = (): NotificationContextProps => {
-  const context = useContext(NotificationContext);
+export const useToast = (): ToastContextProps => {
+  const context = useContext(ToastContext);
   if (!context) {
-    throw new Error("useNotification must be used within a ToastProvider");
+    throw new Error("useToast must be used within a ToastProvider");
   }
   return context;
 };

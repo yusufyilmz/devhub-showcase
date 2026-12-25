@@ -7,4 +7,5 @@ export {
   type ThemeStoreOptions,
   type ThemeSyncStatus,
 } from "./theme-store";
+export { type AppearanceChange, useAppearance } from "./useAppearance";
 export { useThemeAccount, useThemeSettings, useThemeSync } from "./useThemeStore";

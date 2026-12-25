@@ -8,8 +8,8 @@ import { Moon, Palette, Sun, SwatchBook } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { Dialog, DialogTrigger } from "../../overlays/dialog";
-import { useAppearanceText } from "../../theme/appearance/appearance-config-context";
 import type { CompanionSettingsLabels } from "../../theme/appearance/CompanionSettings";
+import { useAppearanceText } from "../../theme/provider/labels/appearance-config-context";
 import { PortfolioAppearanceDialogContent } from "./PortfolioAppearanceDialogContent";
 import { ThemeContext, useThemeControls } from "./theme-context";
 

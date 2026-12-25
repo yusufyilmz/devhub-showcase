@@ -9,9 +9,9 @@ import {
   applyRoutePortfolioTheme,
   readAppearanceRestore,
   resolveAppearanceMode,
-} from "../document/apply-theme";
-import type { AppearanceMode, AppearanceValue } from "../model/appearance";
-import { cleanThemePreferences } from "../model/preferences";
+} from "../apply/page/apply-theme";
+import type { AppearanceMode, AppearanceValue } from "../variables";
+import { cleanThemePreferences } from "../variables";
 import type { ThemeStore } from "./theme-store";
 import { useThemeSettings } from "./useThemeStore";
 
@@ -105,6 +105,10 @@ export function ThemeProvider({
           reset: () => store.setState({ activeMode: resetMode, themePreferences: {} }),
           setMode: (next) => store.setState({ activeMode: next }),
           setValues: (values) => store.setState({ themePreferences: values }),
+          updateValues: (change) =>
+            store.setState({
+              themePreferences: change(cleanThemePreferences(store.getState().themePreferences)),
+            }),
           values: cleanThemePreferences(themePreferences),
         },
         toggle,

@@ -4,21 +4,16 @@ import type { ComponentProps } from "react";
 
 import { cn } from "../../styles/cn";
 import { Toast } from "./Toast";
+import { useToast } from "./toast-context";
 
 const types = { error: "danger", info: "info", success: "success", warning: "warning" } as const;
 
-export type ToastViewportProps = Omit<ComponentProps<"div">, "children"> & {
-  notification: { open: boolean; message: string; severity: keyof typeof types };
-  onDismiss: () => void;
-};
+export type ToastViewportProps = Omit<ComponentProps<"div">, "children">;
 
 /** Display a host-managed notification and delegate dismissal to the host. */
-export function ToastViewport({
-  className,
-  notification,
-  onDismiss,
-  ...props
-}: ToastViewportProps) {
+export function ToastViewport({ className, ...props }: ToastViewportProps) {
+  const { toast: notification, close } = useToast();
+
   return (
     <div
       className={cn(
@@ -31,7 +26,9 @@ export function ToastViewport({
       {notification.open && (
         <Toast
           className="motion-reveal max-w-md"
-          onClose={onDismiss}
+          onClose={() => {
+            close();
+          }}
           presentation="toast"
           showClose
           title={notification.message}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { pageForgeBuilderRecordSchema } from "./builder";
+import { pageForgeSectionThemeSchema } from "./section-presentation";
 
 const id = "10000000-0000-4000-8000-000000000001";
 const tag = { key: "case-study", source: "custom", version: 2 };
@@ -200,5 +201,13 @@ describe("PageForge builder records", () => {
     expect(
       pageForgeBuilderRecordSchema.safeParse({ kind: "page", page, schemaVersion: 2 }).success,
     ).toBe(false);
+  });
+});
+
+describe("section theme from a saved page", () => {
+  it("still reads retired setting names", () => {
+    const saved = { animation: "elastic", radius: "circle" };
+    expect(pageForgeSectionThemeSchema.parse(saved)).toEqual(saved);
+    expect(pageForgeSectionThemeSchema.safeParse({ radius: "huge" }).success).toBe(false);
   });
 });

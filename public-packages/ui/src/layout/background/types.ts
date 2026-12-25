@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import type { SurfaceEffectProps } from "../../effects/surface/types";
+import type { SurfaceEffectProps } from "../../effects/surface";
 import type {
   backgroundAnimations,
   backgroundBlurs,

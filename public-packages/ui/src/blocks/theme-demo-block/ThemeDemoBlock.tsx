@@ -3,7 +3,7 @@ import { PortfolioDemo } from "../../displays/portfolio-demo";
 import { Section } from "../../section/section";
 import { SectionHeading } from "../../section/section-heading";
 import { cn } from "../../styles/cn";
-import { PreviewThemeBoundary } from "../../theme/preview-theme";
+import { PreviewThemeBoundary } from "../../theme/demo";
 import { ThemeDemoPicker } from "./ThemeDemoPicker";
 import type { ThemeDemoBlockProps } from "./types";
 

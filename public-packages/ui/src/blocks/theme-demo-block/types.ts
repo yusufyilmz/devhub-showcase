@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
 import type { PortfolioDemoProps } from "../../displays/portfolio-demo";
-import type { PortfolioAccentId } from "../../theme/model/portfolio-themes";
+import type { PortfolioAccentId } from "../../theme/variables/portfolio-themes";
 
 export type ThemeDemoBlockProps = Omit<ComponentProps<"section">, "title"> & {
   title: ReactNode;

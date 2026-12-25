@@ -3,7 +3,7 @@ export type {
   SurfaceBorderEffect,
   SurfaceLighting,
   SurfaceMaterial,
-} from "../../effects/surface/types";
+} from "../../effects/surface";
 export {
   CardGroup,
   type CardGroupItem,

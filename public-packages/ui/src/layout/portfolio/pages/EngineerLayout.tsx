@@ -1,7 +1,7 @@
 import "./engineer-page.css";
 
 import { HeroSurface } from "../../../blocks/hero-surface";
-import { ScrollButton } from "../../../effects/scroll-button";
+import { ScrollButton } from "../../../effects/scroll";
 import { Wordmark } from "../../../navigation/brand";
 import { getNameInitials } from "../../../utils/initials";
 import { PortfolioFooter, PortfolioHeader } from "../chrome";

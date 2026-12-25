@@ -33,7 +33,8 @@ export function Button(props: ButtonProps) {
     ...linkProps
   } = props;
   const styled = variant !== "unstyled";
-  const layer = styled && decoratedVariants.has(variant) ? (appearance ?? "classic") : "classic";
+  const layer =
+    styled && decoratedVariants.has(variant ?? "") ? (appearance ?? "classic") : "classic";
   const animation = styled ? (motion ?? "none") : "none";
   const content = (
     <>

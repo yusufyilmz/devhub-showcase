@@ -24,6 +24,7 @@ describe("Storybook theme isolation", () => {
     expect(root.dataset.shadow).toBe("strong");
     expect(root.dataset.mode).toBe("dark");
     expect(root.classList.contains("dark")).toBe(true);
+    expect(root.style.getPropertyValue("--companion-accent")).toBe("var(--clr-cyan-600)");
     view.rerender(<ThemePreview globals={{ brand: "white", mode: "light" }}>Preview</ThemePreview>);
     expect(root.dataset.brand).toBe("white");
     expect(root.dataset.iconColor).toBe("inherit");
@@ -35,6 +36,7 @@ describe("Storybook theme isolation", () => {
     expect(root.dataset.shadow).toBeUndefined();
     expect(root.dataset.mode).toBe("light");
     expect(root.hasAttribute("data-spacing")).toBe(false);
+    expect(root.style.getPropertyValue("--companion-accent")).toBe("");
     delete root.dataset.brand;
     delete root.dataset.mode;
   });

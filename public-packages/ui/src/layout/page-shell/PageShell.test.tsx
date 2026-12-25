@@ -115,4 +115,14 @@ describe("PageShell", () => {
 
     expect(html.match(/^<div[^>]*>/)?.[0]).toContain('class="relative isolate"');
   });
+
+  it("leaves the colour mode to the host page when embedded without one", () => {
+    const html = renderToStaticMarkup(
+      <PageShell embed lang="en">
+        Content
+      </PageShell>,
+    );
+
+    expect(html).not.toContain("data-mode");
+  });
 });

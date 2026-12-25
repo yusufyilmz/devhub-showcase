@@ -1,6 +1,6 @@
 import figma from "figma";
 
-import { nestedExample } from "../../utils/nested-example.figma.helpers";
+import { nestedExample } from "../../__mocks__/nested-example.figma.helpers";
 import { buttonTemplate } from "../button/Button.figma.helpers";
 import { legacyButtonTemplate } from "../button/ButtonLegacy.figma.helpers";
 

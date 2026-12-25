@@ -3,10 +3,10 @@ import { act, cleanup, render, renderHook, screen } from "@testing-library/react
 import { afterEach, describe, expect, it } from "vitest";
 
 import { ToastProvider } from "./ToastProvider";
-import { useNotification } from "./toast-context";
+import { useToast } from "./toast-context";
 
 function Probe() {
-  const { close, notification, showWarning } = useNotification();
+  const { close, toast: notification, showWarning } = useToast();
   return (
     <>
       <output>
@@ -39,10 +39,10 @@ describe("ToastProvider", () => {
   });
 
   it("keeps the actions stable while the notification changes", () => {
-    const { result } = renderHook(useNotification, { wrapper: ToastProvider });
+    const { result } = renderHook(useToast, { wrapper: ToastProvider });
     const { close, showError, showInfo, showSuccess, showWarning } = result.current;
     act(() => showError("Request failed"));
-    expect(result.current.notification.open).toBe(true);
+    expect(result.current.toast.open).toBe(true);
     expect(result.current).toMatchObject({ close, showError, showInfo, showSuccess, showWarning });
   });
 });

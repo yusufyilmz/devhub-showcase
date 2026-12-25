@@ -4,7 +4,7 @@ import { expect, fn, userEvent, within } from "storybook/test";
 
 import { figmaDesign } from "../../__mocks__/figma-design";
 import { GroupedVariantGallery, VariantGallery } from "../../__mocks__/VariantGallery";
-import { ThemeScope } from "../../theme/theme-scope";
+import { ThemeScope } from "../../theme/apply/scope";
 import { Button } from "./Button";
 import type { ButtonAppearance, ButtonEffect, ButtonMotion } from "./index";
 
@@ -14,11 +14,13 @@ const compactIconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const;
 
 const compactVariants = [
   "default",
+  "primary",
   "secondary",
   "outline",
   "ghost",
   "destructive",
   "link",
+  "subtle",
 ] as const;
 
 const buttonStory = {
@@ -535,7 +537,7 @@ function AppearanceBoard() {
             <span className="text-sm font-medium capitalize">{appearance}</span>
             <Button
               appearance={appearance}
-              className="min-h-[46px] w-full font-medium"
+              className="w-full font-medium"
               endIcon={<ArrowUpRight aria-hidden="true" />}
               variant={
                 appearance === "glass" || appearance === "luminous" ? "secondary" : "primary"
@@ -589,10 +591,10 @@ export const ExpressiveButtonGlassAndLuminousOnBackdrop: ExpressiveButtonStory =
   parameters: { layout: "padded" },
   render: () => (
     <div className="grid w-fit max-w-full gap-3 rounded-lg bg-[repeating-linear-gradient(115deg,var(--card)_0_20px,color-mix(in_srgb,var(--primary)_22%,var(--card))_20px_40px)] p-6 sm:grid-cols-2">
-      <Button appearance="glass" className="min-h-[46px]" variant="secondary">
+      <Button appearance="glass" variant="secondary">
         Glass
       </Button>
-      <Button appearance="luminous" className="min-h-[46px]" variant="secondary">
+      <Button appearance="luminous" variant="secondary">
         Luminous
       </Button>
     </div>

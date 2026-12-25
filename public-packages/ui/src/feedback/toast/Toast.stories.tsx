@@ -1,8 +1,11 @@
+import { useEffect } from "react";
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor } from "storybook/test";
 
 import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Toast } from "./Toast";
+import { ToastProvider } from "./ToastProvider";
 import {
   LoadingComparison,
   SelectionAndDismissal,
@@ -10,6 +13,13 @@ import {
   ToastReviewExamples,
 } from "./ToastReview.fixtures";
 import { ToastViewport } from "./ToastViewport";
+import { useToast } from "./toast-context";
+
+function SavedNotification() {
+  const { showSuccess } = useToast();
+  useEffect(() => showSuccess("Changes saved"), [showSuccess]);
+  return <ToastViewport />;
+}
 
 const meta = {
   args: {
@@ -156,15 +166,13 @@ export const AllVariants: Story = {
 };
 
 export const ControlledNotification: Story = {
-  args: { onClose: fn() },
-  play: async ({ args, canvas, userEvent }) => {
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Dismiss" }));
-    await expect(args.onClose).toHaveBeenCalledOnce();
+    await waitFor(() => expect(canvas.queryByRole("status")).toBeNull());
   },
-  render: ({ onClose }) => (
-    <ToastViewport
-      notification={{ message: "Changes saved", open: true, severity: "success" }}
-      onDismiss={() => onClose?.()}
-    />
+  render: () => (
+    <ToastProvider>
+      <SavedNotification />
+    </ToastProvider>
   ),
 };

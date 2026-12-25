@@ -2,15 +2,11 @@ import "../../effects/background/background.css";
 
 import type { CSSProperties } from "react";
 
-import { CursorSpotlight } from "../../effects/background/CursorSpotlight";
-import { EffectLayer, ImageLayer } from "../../effects/background/EffectLayers";
-import { ScrollMotion } from "../../effects/background/ScrollMotion";
-import { ScrollButton } from "../../effects/scroll-button";
-import { ScrollProgress } from "../../effects/scroll-progress";
-import { ScrollToTop } from "../../effects/scroll-to-top";
-import { LightingLayer } from "../../effects/surface/LightingLayer";
-import { resolveSurface, surfaceAttributes } from "../../effects/surface/surface";
-import type { SurfaceMaterial } from "../../effects/surface/types";
+import { EffectLayer, ImageLayer } from "../../effects/background";
+import { CursorSpotlight } from "../../effects/pointer";
+import { ScrollButton, ScrollMotion, ScrollProgress, ScrollToTop } from "../../effects/scroll";
+import type { SurfaceMaterial } from "../../effects/surface";
+import { LightingLayer, resolveSurface, surfaceAttributes } from "../../effects/surface";
 import { cn } from "../../styles/cn";
 import {
   animationArtwork,

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Mail } from "lucide-react";
 import { expect } from "storybook/test";
 
 import { Link } from "./Link";
@@ -25,6 +26,14 @@ export const Default: Story = {
       <Link {...args} /> to edit your published profile.
     </p>
   ),
+};
+
+export const WithIcon: Story = {
+  args: { children: "Email support", href: "mailto:hello@example.com", icon: Mail },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "Email support" });
+    await expect(link.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  },
 };
 
 export const External: Story = {

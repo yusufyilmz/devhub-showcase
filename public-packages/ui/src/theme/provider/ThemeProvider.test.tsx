@@ -147,8 +147,9 @@ describe("ThemeProvider", () => {
 
     choose({ "portfolio-theme": "graphite" });
     expect(root().dataset.portfolioTheme).toBe("graphite");
+    // A value that is not in the lists is ignored, so the route's theme stays.
     choose({ "portfolio-theme": "unknown-theme" });
-    expect(root().getAttribute("data-portfolio-theme")).toBe("unknown-theme");
+    expect(root().dataset.portfolioTheme).toBe("paper");
     choose({});
     expect(root().dataset.portfolioTheme).toBe("paper");
 

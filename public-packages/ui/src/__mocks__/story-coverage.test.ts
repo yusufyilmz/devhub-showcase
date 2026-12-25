@@ -6,8 +6,13 @@ import { describe, expect, it } from "vitest";
 const src = path.resolve(import.meta.dirname, "..");
 const variantsStory =
   /^export (?:const|function) (?:\w*AllVariants|Variants|VariantMatrix|VariantStates|Gallery)\b/m;
-// Rendered by a server to an image, never on a page.
-const notShown = new Set(["seo/share-image.tsx"]);
+// Nothing a story could show: an image the server renders, and scripts that only search engines read.
+const notShown = new Set([
+  "seo/ArticleSchema.tsx",
+  "seo/JsonLd.tsx",
+  "seo/SiteSchema.tsx",
+  "seo/share-image.tsx",
+]);
 
 const files = globSync("**/*.{ts,tsx}", { cwd: src }).filter((file) => !file.includes(".test."));
 const stories = files.filter((file) => file.endsWith(".stories.tsx"));

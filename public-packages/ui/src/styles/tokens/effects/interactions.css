@@ -4,10 +4,10 @@
  *   data-pointer="magnetic | tilt" follows --pointer-x / --pointer-y (-1..1, set from script);
  *                                put data-tilt-stage on the parent for depth
  *   data-reveal                  rises in; set data-seen="false" until it scrolls into view.
- *                                --stagger-index delays each item
+ *                                --stagger-index delays each item. ="sweep" wipes in from the left
  *   data-parallax                moves by --scroll-top (px, set from script)
  *   data-scroll-progress         scales to --scroll-progress (0..1)
- *   data-text-effect="gradient | word-in"   data-marquee (data-paused="true" holds it)
+ *   data-text-effect="gradient | glint | word-in"   data-marquee (data-paused="true" holds it)
  *   data-transition-effect="crossfade | morph"
  *   data-motion="glow"           primary halo on hover and focus
  */
@@ -62,6 +62,18 @@
   translate: 0 var(--recipe-distance);
 }
 
+/* Runs as an animation, so the mask that would clip shadows is gone once it ends. */
+[data-reveal="sweep"] {
+  transition: none;
+  animation: effect-sweep var(--recipe-duration) var(--effect-motion-easing) var(--recipe-delay)
+    backwards;
+}
+
+[data-reveal="sweep"][data-seen="false"] {
+  translate: none;
+  animation: none;
+}
+
 [data-parallax] {
   translate: 0
     calc(
@@ -100,6 +112,24 @@
     infinite;
 }
 
+/* A highlight that crosses the text now and then, over the text's own colour. */
+[data-text-effect="glint"] {
+  /* As wide as the words, so the highlight does not spend the sweep on empty space. */
+  width: fit-content;
+  max-width: 100%;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(
+    100deg,
+    currentColor 42%,
+    color-mix(in oklab, var(--effect-gradient-start) 65%, var(--background)) 50%,
+    currentColor 58%
+  );
+  background-clip: text;
+  background-size: 250% 100%;
+  animation: effect-text-glint calc(var(--text-gradient-duration) * var(--recipe-loop)) ease-in-out
+    infinite;
+}
+
 [data-marquee] {
   animation: effect-marquee calc(var(--marquee-duration) * var(--recipe-loop)) linear infinite;
 }
@@ -122,13 +152,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is([data-text-effect="gradient"], [data-marquee]) {
+  :is([data-text-effect="gradient"], [data-text-effect="glint"], [data-marquee]) {
     animation: none;
   }
 }
 
-:is([data-transition="none"], [data-animation="none"]) [data-text-effect="gradient"],
-[data-animation="none"] [data-marquee] {
+:is([data-transition="none"], [data-animation="none"])
+  :is([data-text-effect="gradient"], [data-text-effect="glint"]),
+[data-animation="none"] :is([data-marquee], [data-reveal="sweep"]) {
   animation: none;
 }
 
@@ -142,6 +173,37 @@
 @keyframes effect-text-gradient {
   to {
     background-position: 200% 0;
+  }
+}
+
+/* The sweep crosses, then rests off the text for the rest of the loop. */
+@keyframes effect-text-glint {
+  from {
+    background-position: 100% 0;
+  }
+
+  45%,
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes effect-sweep {
+  from {
+    opacity: 0;
+    filter: blur(calc(var(--recipe-distance) / 3));
+    mask-image: linear-gradient(90deg, black 40%, transparent 60%);
+    mask-repeat: no-repeat;
+    mask-position: 100% 0;
+    mask-size: 250% 100%;
+  }
+
+  to {
+    filter: blur(0);
+    mask-image: linear-gradient(90deg, black 40%, transparent 60%);
+    mask-repeat: no-repeat;
+    mask-position: 0 0;
+    mask-size: 250% 100%;
   }
 }
 

@@ -4,7 +4,7 @@ import { FolderOpen } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { MotionPresence } from "../../motion";
-import { ThemeScope } from "../../theme/theme-scope";
+import { ThemeScope } from "../../theme/apply/scope";
 import { Typography } from "../../typography/typography";
 import { Badge } from "../badge";
 import { Banner } from "../banner";

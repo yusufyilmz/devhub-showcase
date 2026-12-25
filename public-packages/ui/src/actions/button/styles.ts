@@ -28,15 +28,8 @@ const motionClass = {
     "after:pointer-events-none after:absolute after:inset-0 after:-translate-x-full after:bg-[linear-gradient(100deg,transparent_30%,color-mix(in_srgb,var(--primary-foreground)_30%,transparent)_50%,transparent_70%)] after:transition-transform after:duration-[calc(var(--transition-smooth)*var(--motion-scale,1))] after:ease-(--easing-standard) after:opacity-(--motion-scale) after:content-[''] hover:after:translate-x-full motion-reduce:after:hidden",
 } as const;
 
-/* Primary and subtle are the large Studio calls to action; the other types use compact sizes. */
-const studioSize = {
-  lg: "min-h-[52px] gap-3 px-8 text-sm",
-  md: "min-h-[46px] gap-3 px-6 text-sm",
-  sm: "min-h-10 gap-3 px-4 text-sm",
-  xl: "min-h-[60px] gap-3 px-8 text-sm",
-} as const;
-
-const compactSize = {
+/* Every variant shares these heights, so buttons line up side by side. */
+const sizeClass = {
   lg: "h-9 gap-1 px-3 text-sm",
   md: "h-8 gap-1 px-3 text-sm",
   sm: "h-7 gap-1 px-2.5 text-[13px]",
@@ -49,9 +42,9 @@ const landingSize =
 const landingLinkSize =
   "h-8 gap-[12px] border-b-border px-3 py-[9px] text-[12px] leading-[calc(1.25/0.875)] no-underline hover:no-underline [&:hover]:text-primary";
 
-/* Studio types keep their colour at 60% when disabled; compact types turn muted. */
-const studioDisabled = "font-semibold disabled:opacity-60";
-const compactDisabled =
+/* Primary and subtle keep their colour at 60% when disabled; the others turn muted. */
+const strongDisabled = "font-semibold disabled:opacity-60";
+const mutedDisabled =
   "font-medium disabled:border-transparent disabled:bg-muted disabled:text-muted-foreground";
 
 export const buttonVariants = Object.assign(
@@ -76,17 +69,13 @@ export const buttonVariants = Object.assign(
           appearance: ["glass", "luminous"],
           className: "border-transparent hover:border-transparent",
         },
-        ...(["sm", "md", "lg", "xl"] as const).flatMap((size) => [
-          ...(["primary", "subtle"] as const).map((variant) => ({
-            className: studioSize[size],
-            size,
-            variant,
-          })),
-          ...(
-            ["default", "outline", "secondary", "ghost", "text", "link", "destructive"] as const
-          ).map((variant) => ({ className: compactSize[size], size, variant })),
-        ]),
-        // Large marketing-page call to action. Listed last, so it wins over the type classes.
+        {
+          // These layers need to see through the button to what is behind it.
+          appearance: ["glass", "luminous"],
+          className: "bg-transparent text-foreground hover:bg-foreground/5",
+          variant: "secondary",
+        },
+        // Large marketing-page call to action. Listed last, so it wins over the variant classes.
         {
           className: landingSize,
           size: "landing",
@@ -106,28 +95,28 @@ export const buttonVariants = Object.assign(
           signature: "",
         },
         size: {
-          default: compactSize.md,
+          default: sizeClass.md,
           icon: "size-8",
           "icon-lg": "size-9",
           "icon-sm": "size-7 rounded-md",
           "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
           landing: "",
-          lg: "",
-          md: "",
-          sm: "",
-          xl: "",
+          lg: sizeClass.lg,
+          md: sizeClass.md,
+          sm: sizeClass.sm,
+          xl: sizeClass.xl,
           xs: "h-6 gap-1 rounded-md px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
         },
         variant: {
-          default: `border-primary bg-primary text-primary-foreground hover:bg-primary/90 ${compactDisabled}`,
-          destructive: `border-[color:var(--button-danger-fill,var(--destructive))] bg-[color:var(--button-danger-fill,var(--destructive))] text-[color:var(--button-danger-text,var(--destructive-foreground))] hover:bg-[color:var(--button-danger-fill,var(--destructive))]/90 ${compactDisabled}`,
-          ghost: `text-muted-foreground hover:bg-muted hover:text-foreground ${compactDisabled}`,
-          link: `text-foreground underline-offset-4 hover:underline ${compactDisabled}`,
-          outline: `border-border/75 bg-background text-foreground hover:bg-muted ${compactDisabled}`,
-          primary: `border-primary bg-primary text-primary-foreground hover:bg-primary/90 ${studioDisabled}`,
-          secondary: `border-border/75 bg-transparent text-foreground hover:bg-foreground/5 ${compactDisabled}`,
-          subtle: `border-border/75 bg-card text-foreground hover:border-border hover:bg-muted ${studioDisabled}`,
-          text: `text-muted-foreground hover:bg-foreground/5 hover:text-foreground ${compactDisabled}`,
+          default: `border-primary bg-primary text-primary-foreground hover:bg-primary/90 ${mutedDisabled}`,
+          destructive: `border-[color:var(--button-danger-fill,var(--destructive))] bg-[color:var(--button-danger-fill,var(--destructive))] text-[color:var(--button-danger-text,var(--destructive-foreground))] hover:bg-[color:var(--button-danger-fill,var(--destructive))]/90 ${mutedDisabled}`,
+          ghost: `text-muted-foreground hover:bg-muted hover:text-foreground ${mutedDisabled}`,
+          link: `text-foreground underline-offset-4 hover:underline ${mutedDisabled}`,
+          outline: `border-border/75 bg-background text-foreground hover:bg-muted ${mutedDisabled}`,
+          primary: `border-primary bg-primary text-primary-foreground hover:bg-primary/90 ${strongDisabled}`,
+          secondary: `bg-secondary text-secondary-foreground hover:bg-secondary/80 ${mutedDisabled}`,
+          subtle: `border-border/75 bg-card text-foreground hover:border-border hover:bg-muted ${strongDisabled}`,
+          text: `text-muted-foreground hover:bg-foreground/5 hover:text-foreground ${mutedDisabled}`,
           unstyled: "",
         },
       },

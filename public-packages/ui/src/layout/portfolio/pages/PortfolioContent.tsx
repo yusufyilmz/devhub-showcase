@@ -1,4 +1,5 @@
 import { Card } from "../../../cards/card";
+import { Media } from "../../../displays/media";
 import { layoutStyles } from "./styles";
 import type {
   PortfolioEducationListProps,
@@ -32,18 +33,13 @@ export function PortfolioWork({
           <Card asChild interaction="lift" key={project.id} layout="plain">
             <article className="folio-project">
               {visual && (
-                <div className="folio-cover mb-6 grid aspect-[4/3] place-items-center overflow-hidden [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)] border border-border bg-[linear-gradient(135deg,color-mix(in_srgb,var(--primary)_10%,transparent),var(--card))] [&_img]:size-full [&_img]:object-cover [&_span]:font-[300_clamp(60px,12vw,180px)_var(--font-geist-mono),monospace] [&_span]:text-[color-mix(in_srgb,var(--primary)_25%,transparent)]">
+                <div className="folio-cover mb-6 grid aspect-[4/3] place-items-center overflow-hidden [--pattern-ink:color-mix(in_srgb,currentColor_12%,transparent)] border border-border bg-[linear-gradient(135deg,color-mix(in_srgb,var(--primary)_10%,transparent),var(--card))] [&_span]:font-[300_clamp(60px,12vw,180px)_var(--font-geist-mono),monospace] [&_span]:text-[color-mix(in_srgb,var(--primary)_25%,transparent)]">
                   {project.coverImage ? (
-                    // Public user supplied images are loaded directly by the visitor;
-                    // the app server never fetches arbitrary remote image URLs.
-                    // biome-ignore lint/performance/noImgElement: user supplied URL; the browser loads it directly, never the app server.
-                    <img
-                      alt={project.name}
-                      height={600}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      src={project.coverImage}
-                      width={800}
+                    <Media
+                      className="size-full"
+                      imageUrl={project.coverImage}
+                      presentation="cover"
+                      title={project.name}
                     />
                   ) : (
                     <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

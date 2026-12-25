@@ -16,6 +16,9 @@ describe("account appearance preferences", () => {
     ).toBe(false);
   });
   it("accepts listed effects and resets, refusing unknown keys or arbitrary values", () => {
+    expect(validAccountPreference("theme:radius", "circle")).toBe(true);
+    expect(validAccountPreference("theme:animation", "elastic")).toBe(true);
+    expect(validAccountPreference("theme:radius", "huge")).toBe(false);
     expect(validAccountPreference("theme:effect-glow-blur", "8px")).toBe(true);
     expect(validAccountPreference("theme:effect-glow-blur", null)).toBe(true);
     expect(validAccountPreference("theme:effect-glow-blur", "8%")).toBe(false);

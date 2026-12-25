@@ -165,12 +165,21 @@
   --recipe-pointer: calc(var(--effect-allow-pointer-effects) * var(--effect-distance-multiplier));
 }
 
-:is([data-border-effect="beam"], [data-text-effect="gradient"], [data-marquee]) {
+:is(
+  [data-border-effect="beam"],
+  [data-text-effect="gradient"],
+  [data-text-effect="glint"],
+  [data-marquee]
+) {
   --recipe-loop: calc(var(--effect-duration-multiplier) * var(--effect-allow-continuous));
 }
 
 [data-text-effect="gradient"] {
   --text-gradient-duration: 4s;
+}
+
+[data-text-effect="glint"] {
+  --text-gradient-duration: 5s;
 }
 
 [data-marquee] {

@@ -2,13 +2,13 @@ import "./about-me-section.css";
 
 import { Button as StudioButton } from "../../actions/button";
 import { Avatar } from "../../feedback/avatar";
+import { SocialIcon } from "../../icons/SocialIcon";
 import { PortfolioSection as Section } from "../../section/portfolio-section";
 import { Typography } from "../../typography/typography";
 import { getNameInitials } from "../../utils/initials";
 import { getPortfolioCopy } from "../languages";
 import { aboutMeSectionStyles } from "./about-styles";
 import type { AboutMeSectionOptions } from "./about-types";
-import { SocialIcon } from "./SocialIcon";
 import { SocialLinks } from "./SocialLinks";
 
 const id = "about-me";

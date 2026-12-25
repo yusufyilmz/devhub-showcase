@@ -2,8 +2,8 @@
 
 import { useId } from "react";
 
-import { effectCompositionNames } from "../../effects/surface/surface";
-import type { EffectComposition } from "../../effects/surface/types";
+import type { EffectComposition } from "../../effects/surface";
+import { effectCompositionNames } from "../../effects/surface";
 import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import { ChatStarter, type ChatStarterIcon } from "../chat-starter";

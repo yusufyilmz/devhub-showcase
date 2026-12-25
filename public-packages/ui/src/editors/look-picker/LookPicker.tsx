@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "../../styles/cn";
-import { PalettePicker, type PalettePickerProps } from "../../theme/palette-picker";
+import { PalettePicker, type PalettePickerProps } from "../../theme/appearance/pickers";
 
 const looks = [
   { color: "var(--clr-copper-14)", label: "Warm", value: "warm" },

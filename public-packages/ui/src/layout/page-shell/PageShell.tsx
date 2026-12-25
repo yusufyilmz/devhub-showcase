@@ -21,6 +21,7 @@ export type PageShellProps = {
   /** Render a scoped `div` for Storybook and other hosts that already own `html` and `body`. */
   embed?: boolean;
   lang: string;
+  /** Defaults to light for a document. An embedded frame without it follows the host page. */
   mode?: "light" | "dark";
   structuredData?: unknown;
   style?: CSSProperties & Record<`--${string}`, string>;
@@ -36,7 +37,7 @@ export function PageShell({
   className,
   embed = false,
   lang,
-  mode = "light",
+  mode,
   structuredData,
   style,
 }: PageShellProps) {
@@ -55,7 +56,12 @@ export function PageShell({
   }
 
   return (
-    <html {...frame} className={classes.join(" ") || undefined} suppressHydrationWarning>
+    <html
+      {...frame}
+      className={classes.join(" ") || undefined}
+      data-mode={mode ?? "light"}
+      suppressHydrationWarning
+    >
       <body className={bodyClassName}>
         {bootScript ? <script>{bootScript}</script> : null}
         {structuredData ? (

@@ -38,7 +38,7 @@ export function PaperPreview({ children }: { children: ReactNode }) {
 }
 ```
 
-For available choices, see the [scope props](../src/theme/theme-scope/types.ts) and [appearance options](../src/theme/model/appearance.ts). Use semantic pairs such as `bg-primary text-primary-foreground`. Use `text-destructive-text` for readable validation messages and `text-destructive` for accents.
+For available choices, see the [scope props](../src/theme/apply/scope/types.ts) and [appearance options](../src/theme/variables/options.ts). Use semantic pairs such as `bg-primary text-primary-foreground`. Use `text-destructive-text` for readable validation messages and `text-destructive` for accents.
 
 ## Check a host integration
 

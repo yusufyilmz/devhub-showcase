@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState } from "react";
 
-import type { AppearanceMode, AppearanceValues } from "../../theme/model/appearance";
+import type { AppearanceMode, AppearanceValues } from "../../theme/variables";
 
 export type ResolvedTheme = "light" | "dark";
 
@@ -11,6 +11,8 @@ export interface ThemePreferences {
   reset: () => void;
   setMode: (mode: AppearanceMode) => void;
   setValues: (values: AppearanceValues) => void;
+  /** Changes the latest saved choices. A host without it gets `setValues`. */
+  updateValues?: (change: (current: AppearanceValues) => AppearanceValues) => void;
   values: AppearanceValues;
 }
 
@@ -36,6 +38,7 @@ export function useThemeControls() {
       },
       setMode,
       setValues,
+      updateValues: setValues,
       values,
     },
     toggle: host?.toggle ?? (() => setMode(mode === "light" ? "dark" : "light")),

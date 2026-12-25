@@ -23,18 +23,18 @@ Studio runs the boot script from [PageLayout](../../../../apps/devstudio/src/com
 
 | Subject | Source |
 | --- | --- |
-| Boot script and document theme | [bootstrap-script](../../../../public-packages/ui/src/theme/document/bootstrap-script.ts), [apply-theme](../../../../public-packages/ui/src/theme/document/apply-theme.ts), [ThemeProvider](../../../../public-packages/ui/src/theme/provider/ThemeProvider.tsx) |
-| Choices and validation | [appearance](../../../../public-packages/ui/src/theme/model/appearance.ts), [preferences](../../../../public-packages/ui/src/theme/model/preferences.ts). After adding a choice, [sync the packaged model](../../../../docs/reference/shared-packages.md#synchronize-persisted-choices). |
-| Scopes and portals | [ThemeScope](../../../../public-packages/ui/src/theme/theme-scope/ThemeScope.tsx), [useThemeScope](../../../../public-packages/ui/src/theme/theme-scope/context.ts), forwarding in [DropdownMenu](../../../../public-packages/ui/src/overlays/dropdown-menu/DropdownMenu.tsx), the isolated example in [its stories](../../../../public-packages/ui/src/theme/theme-scope/ThemeScope.stories.tsx) |
+| Boot script and document theme | [bootstrap-script](../../../../public-packages/ui/src/theme/apply/page/bootstrap-script.ts), [apply-theme](../../../../public-packages/ui/src/theme/apply/page/apply-theme.ts), [ThemeProvider](../../../../public-packages/ui/src/theme/provider/ThemeProvider.tsx) |
+| Choices and validation | [options](../../../../public-packages/ui/src/theme/variables/options.ts), [preferences](../../../../public-packages/ui/src/theme/variables/preferences.ts). After adding a choice, [sync the packaged model](../../../../docs/reference/shared-packages.md#synchronize-persisted-choices). |
+| Scopes and portals | [ThemeScope](../../../../public-packages/ui/src/theme/apply/scope/ThemeScope.tsx), [useThemeScope](../../../../public-packages/ui/src/theme/apply/scope/context.ts), forwarding in [DropdownMenu](../../../../public-packages/ui/src/overlays/dropdown-menu/DropdownMenu.tsx), the isolated example in [its stories](../../../../public-packages/ui/src/theme/apply/scope/ThemeScope.stories.tsx) |
 
 ## Verify
 
-Extend [scope tests](../../../../public-packages/ui/src/theme/theme-scope/ThemeScope.test.tsx) for inheritance, portals and unaffected siblings.
+Extend [scope tests](../../../../public-packages/ui/src/theme/apply/scope/ThemeScope.test.tsx) for inheritance, portals and unaffected siblings.
 
 ```sh
-pnpm test public-packages/ui/src/theme/theme-scope/ThemeScope.test.tsx
-pnpm test:storybook public-packages/ui/src/theme/theme-scope/ThemeScope.stories.tsx
-pnpm test public-packages/ui/src/theme/document public-packages/ui/src/theme/provider/ThemeProvider.test.tsx
+pnpm test public-packages/ui/src/theme/apply/scope/ThemeScope.test.tsx
+pnpm test:storybook public-packages/ui/src/theme/apply/scope/ThemeScope.stories.tsx
+pnpm test public-packages/ui/src/theme/apply/page public-packages/ui/src/theme/provider/ThemeProvider.test.tsx
 ```
 
 For a visible change run the [rendered review](../../repo-ui/references/rendered-review.md).

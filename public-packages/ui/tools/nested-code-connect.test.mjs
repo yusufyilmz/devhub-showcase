@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { nestedExample } from "../src/utils/nested-example.figma.helpers.ts";
+import { nestedExample } from "../src/__mocks__/nested-example.figma.helpers.ts";
 
 const missing = {
   errorObject: { type: "PROPERTY_NOT_FOUND" },

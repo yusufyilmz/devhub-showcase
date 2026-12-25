@@ -1,12 +1,22 @@
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, type ReactNode, useState } from "react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 
 import { VariantGallery } from "../__mocks__/VariantGallery";
 import { Button } from "../actions/button";
-import { type AppearanceValue, themeOptions } from "../theme/model/appearance";
-import { ThemeScope } from "../theme/theme-scope";
+import { ThemeScope } from "../theme/apply/scope";
+import { type AppearanceValue, appearanceOptions } from "../theme/variables";
+import {
+  LoginOrbitArtwork,
+  PrintArtwork,
+  RangeArtwork,
+  RidgeArtwork,
+  RosetteArtwork,
+} from "./Artwork";
+import { BrandMark } from "./BrandMark";
+import { DecorativeIcon } from "./DecorativeIcon";
+import { GoogleIcon } from "./GoogleIcon";
 import {
   ArrowRight,
   Check,
@@ -22,6 +32,9 @@ import {
   TriangleAlert,
   useLucideContext,
 } from "./index";
+import { initialsIconSvg } from "./initials-icon-svg";
+import { OrbitArtwork } from "./OrbitArtwork";
+import { SocialIcon } from "./SocialIcon";
 
 const sizes = [16, 20, 24, 32];
 
@@ -48,6 +61,7 @@ const meta = {
 } satisfies Meta<typeof Sizes>;
 
 export default meta;
+
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
@@ -106,7 +120,7 @@ export const ProviderSettings: StoryObj<IconSettings> = {
     absoluteStrokeWidth: { control: "boolean", description: "Legacy stroke sizing" },
     className: { control: "text" },
     color: { control: "color", description: "Use currentColor to follow the icon color setting." },
-    iconColor: { control: "select", options: ["toolbar", ...themeOptions["icon-color"]] },
+    iconColor: { control: "select", options: ["toolbar", ...appearanceOptions["icon-color"]] },
     nonScalingStroke: {
       control: "select",
       name: "Stroke scaling",
@@ -137,7 +151,7 @@ const roleColors = {
 export const ThemeDefaults: Story = {
   play: async ({ canvasElement }) => {
     const rows = canvasElement.querySelectorAll("[data-mode] > [data-icon-color]");
-    await expect(rows).toHaveLength(2 * themeOptions["icon-color"].length);
+    await expect(rows).toHaveLength(2 * appearanceOptions["icon-color"].length);
     for (const row of rows) {
       const [icon, label, status, action] = Array.from(row.children);
       const arrow = action?.querySelector("svg");
@@ -160,7 +174,7 @@ export const ThemeDefaults: Story = {
           key={mode}
           mode={mode}
         >
-          {themeOptions["icon-color"].map((role) => (
+          {appearanceOptions["icon-color"].map((role) => (
             <div className="flex items-center gap-sm" data-icon-color={role} key={role}>
               <Mail />
               <span className={roleColors[role]}>{role}</span>
@@ -308,4 +322,47 @@ export const AllVariants: Story = {
       ]}
     />
   ),
+};
+
+const initialsSrc = `data:image/svg+xml,${encodeURIComponent(
+  initialsIconSvg({ color: "#22d3ee", initials: "ME", title: "Mira Ellis" }),
+)}`;
+
+/** Every icon and drawing this package draws itself, without the lucide glyphs. */
+export const AllCustomIcons: Story = {
+  parameters: { layout: "padded" },
+  render: () => {
+    const items: Record<string, ReactNode> = {
+      BrandMark: <BrandMark className="size-8" />,
+      DecorativeIcon: <DecorativeIcon icon={Mail} size={24} />,
+      GitHubIcon: <GitHubIcon />,
+      GoogleIcon: <GoogleIcon />,
+      // biome-ignore lint/performance/noImgElement: previews an SVG data URL; the package has no next/image.
+      initialsIconSvg: <img alt="" className="size-16" src={initialsSrc} />,
+      LinkedInIcon: <LinkedInIcon />,
+      LoginOrbitArtwork: <LoginOrbitArtwork />,
+      OrbitArtwork: <OrbitArtwork />,
+      PrintArtwork: <PrintArtwork className="w-48" />,
+      RangeArtwork: <RangeArtwork />,
+      RidgeArtwork: <RidgeArtwork fill="fill-primary" sky="fill-muted" />,
+      RosetteArtwork: <RosetteArtwork className="size-32" />,
+      "SocialIcon email": <SocialIcon kind="email" />,
+      "SocialIcon github": <SocialIcon kind="github" />,
+      "SocialIcon linkedin": <SocialIcon kind="linkedin" />,
+      "SocialIcon pdf": <SocialIcon kind="pdf" />,
+      "SocialIcon phone": <SocialIcon kind="phone" />,
+    };
+    return (
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-md text-primary">
+        {Object.entries(items).map(([name, art]) => (
+          <li className="grid content-between gap-sm rounded-lg border bg-card p-md" key={name}>
+            <div className="grid h-40 place-items-center overflow-hidden [&>svg]:max-h-full [&>svg]:max-w-full">
+              {art}
+            </div>
+            <span className="text-center text-xs text-muted-foreground">{name}</span>
+          </li>
+        ))}
+      </ul>
+    );
+  },
 };

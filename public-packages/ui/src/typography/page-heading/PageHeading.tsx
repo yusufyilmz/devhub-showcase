@@ -71,7 +71,12 @@ export function PageHeading({
             {heading.title}
             {heading.accent && (
               <span
-                className={cn("block", pageHeadingAccentStyles[role], painted && textEffectClass)}
+                className={cn(
+                  "block",
+                  pageHeadingAccentStyles[role],
+                  painted && textEffectClass,
+                  centered && "mx-auto",
+                )}
                 {...painted}
               >
                 {heading.accent}

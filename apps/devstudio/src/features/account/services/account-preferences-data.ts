@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { isLocale } from "@internal/config/i18n";
 import { readAccountPreferenceRows } from "@internal/lib/services/account-preferences";
-import { isAppearanceKey, isAppearanceValue } from "@mystudio/ui/theme/appearance";
+import { cleanThemePreferences, isAppearanceKey } from "@mystudio/ui/theme/appearance";
 
 export type AccountPreferencesData = { accountId: string; preferences: Record<string, unknown> };
 
@@ -31,7 +31,11 @@ export function validAccountPreference(key: string, value: unknown) {
   if (key === "tips:studio" || key === "tips:portfolio") return typeof value === "boolean";
   if (!key.startsWith("theme:")) return false;
   const name = key.slice(6);
-  return isAppearanceKey(name) && (value === null || isAppearanceValue(name, value));
+  // Cleaning keeps retired names too, so older saved rows are not dropped.
+  return (
+    isAppearanceKey(name) &&
+    (value === null || cleanThemePreferences({ [name]: value })[name] !== undefined)
+  );
 }
 
 /** Saved preferences for the signed-in account, or null for guests. Only valid entries are returned. */

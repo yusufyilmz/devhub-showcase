@@ -5,14 +5,13 @@ import { expect, screen, waitFor } from "storybook/test";
 
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
-import { type AppearanceValues, appearanceOptions } from "../model/appearance";
-import { ThemeScope } from "../theme-scope";
+import { ThemeScope } from "../apply/scope";
+import { type AppearanceValues, appearanceOptions, updateAppearance } from "../variables";
 import { AppearanceDialog, type AppearanceDialogProps } from "./AppearanceDialog";
 import {
   ControlledAppearanceOptions,
   type ControlledAppearanceOptionsProps,
-} from "./AppearanceOptions";
-import { updateAppearance } from "./options";
+} from "./ControlledAppearanceOptions";
 
 const meta = {
   args: {

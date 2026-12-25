@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Button } from "../../actions/button";
 import { useMotionPreference } from "../../motion/useMotionPreference";
-import { ThemeScope } from "../../theme/theme-scope";
+import { ThemeScope } from "../../theme/apply/scope";
 import { ContentText } from "../../typography/content-text";
 import { Eyebrow } from "../../typography/eyebrow";
 import { PageHeading } from "../../typography/page-heading";

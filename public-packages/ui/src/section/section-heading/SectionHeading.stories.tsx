@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
 import { GroupedVariantGallery } from "../../__mocks__/VariantGallery";
-import { ThemeScope } from "../../theme/theme-scope";
+import { ThemeScope } from "../../theme/apply/scope";
 import { SectionHeading } from "./SectionHeading";
 import { TypographyAppearances, TypographyEntrances } from "./TypographyReview.fixtures";
 
@@ -332,6 +332,14 @@ export const GradientText: Story = {
   },
 };
 
+/** Figma `textEffect`: a highlight crosses the heading colour, then rests. */
+export const GlintText: Story = {
+  args: { accent: "that move", textEffect: "glint", title: "Ideas" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("that move")).toHaveAttribute("data-text-effect", "glint");
+  },
+};
+
 export const AllVariants: Story = {
   render: (args) => (
     <GroupedVariantGallery
@@ -404,6 +412,16 @@ export const AllVariants: Story = {
                 {...GradientText.args}
                 id="gradient-text"
                 key="gradient-text"
+                level={3}
+              />,
+            ],
+            [
+              "Glint text",
+              <SectionHeading
+                {...args}
+                {...GlintText.args}
+                id="glint-text"
+                key="glint-text"
                 level={3}
               />,
             ],

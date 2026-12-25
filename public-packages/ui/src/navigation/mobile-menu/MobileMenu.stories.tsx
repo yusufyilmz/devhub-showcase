@@ -6,7 +6,7 @@ import { expect, screen, waitFor } from "storybook/test";
 
 import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Button } from "../../actions/button";
-import { ThemeScope } from "../../theme/theme-scope";
+import { ThemeScope } from "../../theme/apply/scope";
 import { MenuItems } from "../navigation-menu";
 import { MobileMenu, type MobileMenuProps } from "./MobileMenu";
 

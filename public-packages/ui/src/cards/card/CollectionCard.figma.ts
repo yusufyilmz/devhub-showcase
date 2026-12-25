@@ -4,10 +4,10 @@
 
 import figma from "figma";
 
+import { nestedExample } from "../../__mocks__/nested-example.figma.helpers";
 import { actionGroupTemplate } from "../../actions/action-group/ActionGroup.figma.helpers";
 import { mediaTemplate } from "../../displays/media/Media.figma.helpers";
 import { badgeTemplate } from "../../feedback/badge/Badge.figma.helpers";
-import { nestedExample } from "../../utils/nested-example.figma.helpers";
 
 const instance = figma.selectedInstance;
 

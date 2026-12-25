@@ -6,6 +6,8 @@ import type { NextRouter } from "next/router";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { User } from "lucide-react";
+
 import { Link } from "./index";
 
 describe("Link", () => {
@@ -59,6 +61,17 @@ describe("Link", () => {
     fireEvent.click(link);
     expect(intercepted).toBe(false);
     expect(push).not.toHaveBeenCalled();
+  });
+
+  it("shows a decorative icon before the label without changing the accessible name", () => {
+    render(
+      <Link href="/account" icon={User}>
+        Account
+      </Link>,
+    );
+    const icon = screen.getByRole("link", { name: "Account" }).firstElementChild;
+    expect(icon?.tagName).toBe("svg");
+    expect(icon?.getAttribute("aria-hidden")).toBe("true");
   });
 
   it("preserves native download and link attributes", () => {

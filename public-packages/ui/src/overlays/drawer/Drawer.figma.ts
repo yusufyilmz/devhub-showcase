@@ -4,9 +4,9 @@
 
 import figma from "figma";
 
+import { nestedExample } from "../../__mocks__/nested-example.figma.helpers";
 import { buttonTemplate } from "../../actions/button/Button.figma.helpers";
 import { legacyButtonTemplate } from "../../actions/button/ButtonLegacy.figma.helpers";
-import { nestedExample } from "../../utils/nested-example.figma.helpers";
 
 const instance = figma.selectedInstance;
 const { renderProp } = figma.helpers.react;

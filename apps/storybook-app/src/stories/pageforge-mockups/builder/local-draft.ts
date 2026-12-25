@@ -6,7 +6,7 @@ import {
 } from "@internal/types/page";
 import { localStorageBase } from "@mystudio/services/storage";
 import type { PreviewAppearance } from "@mystudio/ui/preview-toolbar";
-import { isAppearanceKey, isAppearanceValue } from "@mystudio/ui/theme/appearance";
+import { type AppearanceKey, cleanThemePreferences } from "@mystudio/ui/theme/appearance";
 
 import { allocate, type Sheet, slots } from "./fixtures";
 import { type Group, type Item, library, locate, type Page } from "./page-model";
@@ -47,7 +47,8 @@ function appearance(value: unknown) {
   return (
     object(value) &&
     Object.entries(value).every(
-      ([key, choice]) => isAppearanceKey(key) && isAppearanceValue(key, choice),
+      ([key, choice]) =>
+        cleanThemePreferences({ [key]: choice })[key as AppearanceKey] !== undefined,
     )
   );
 }

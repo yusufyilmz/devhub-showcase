@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { getMessages } from "@internal/config/i18n";
-import { appearanceOptions, defaultAppearanceLabels, effectGroups } from "@mystudio/ui/appearance";
+import { defaultAppearanceLabels } from "@mystudio/ui/appearance";
+import { appearanceOptions, effectGroups } from "@mystudio/ui/theme/appearance";
 
 const { names: english, locale: _locale, ...copy } = getMessages("en").appearance;
 const turkish: Record<string, string> = getMessages("tr").appearance.names;

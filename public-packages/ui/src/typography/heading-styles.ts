@@ -5,9 +5,12 @@
 export const gradientAccentClass =
   "-mb-[0.12em] bg-linear-to-r/srgb from-foreground from-2% to-primary to-46% bg-clip-text pb-[0.12em] text-transparent";
 
-export type HeadingTextEffect = "none" | "gradient";
+export type HeadingTextEffect = "glint" | "gradient" | "none";
 
-/** The panning theme gradient (data-text-effect in effects/interactions.css); reduced motion holds it. */
+/**
+ * `gradient` pans the theme gradient; `glint` sends a highlight across the heading colour
+ * (data-text-effect in effects/interactions.css). Reduced motion holds both.
+ */
 export function headingTextEffect(effect: HeadingTextEffect) {
   if (effect === "none") return undefined;
   return { "data-effect-allow-continuous": "1", "data-text-effect": effect } as const;

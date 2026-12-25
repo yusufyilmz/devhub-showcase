@@ -1,8 +1,9 @@
+import { Media } from "../../displays/media";
 import { Section } from "../../section/section";
 import { SectionCollection } from "../../section/section-collection";
 import type { SectionItem } from "../../section/types";
 import { formatPortfolioPeriod, getPortfolioCopy } from "../languages";
-import { configuredSectionInlineStyle1, configuredSectionStyles } from "./configured-styles";
+import { configuredSectionStyles } from "./configured-styles";
 import type { ConfiguredContent, ConfiguredSectionViewProps } from "./configured-types";
 import { educationPlaceholders } from "./education-placeholders";
 import { Languages } from "./Languages";
@@ -35,15 +36,11 @@ function sectionItems(
         content: (
           <>
             {item.coverImage && (
-              // biome-ignore lint/performance/noImgElement: user supplied URL; the browser loads it directly, never the app server.
-              <img
-                alt={item.name}
-                height={600}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                src={item.coverImage}
-                style={configuredSectionInlineStyle1}
-                width={800}
+              <Media
+                className="aspect-[4/3] w-full max-w-[800px]"
+                imageUrl={item.coverImage}
+                presentation="cover"
+                title={item.name}
               />
             )}
             <p>{item.company}</p>

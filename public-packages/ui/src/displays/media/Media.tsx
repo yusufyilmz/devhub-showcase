@@ -2,6 +2,7 @@
 
 import "./media.css";
 
+import Image from "next/image";
 import { type ComponentProps, type ReactNode, useState } from "react";
 
 import { ArrowRight, ArrowUpRight, ImageOff, Link2, Play } from "lucide-react";
@@ -187,7 +188,7 @@ function CoverImage({
   const image = isMediaUrl(imageUrl);
   return (
     <>
-      {image && !imageFailed && (
+      {image && imageUrl && !imageFailed && (
         <div
           className={
             cover
@@ -196,8 +197,8 @@ function CoverImage({
           }
           data-slot="media-cover"
         >
-          {/* biome-ignore lint/performance/noImgElement: the visitor's browser loads the caller's URL directly, never the app server. */}
-          <img
+          {/* Unoptimized: the visitor's browser loads the caller's URL directly, never the app server. */}
+          <Image
             alt={label}
             className={
               cover
@@ -210,6 +211,7 @@ function CoverImage({
             onError={() => setImageFailed(true)}
             referrerPolicy="no-referrer"
             src={imageUrl}
+            unoptimized
             width={1200}
           />
         </div>

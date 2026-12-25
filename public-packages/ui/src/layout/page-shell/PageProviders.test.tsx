@@ -1,25 +1,16 @@
 // @vitest-environment jsdom
 import { type ReactNode, useContext } from "react";
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useCompanionLayout } from "../../chat/agent-companion/layout-storage";
-import { useNotification } from "../../feedback/toast/toast-context";
-import { AppearanceConfigContext } from "../../theme/appearance/appearance-config-context";
+import { Mail } from "../../icons";
+import { AppearanceConfigContext } from "../../theme/provider/labels/appearance-config-context";
 import { createThemeStore } from "../../theme/provider/theme-store";
 import { PageProviders, type PageProvidersProps } from "./PageProviders";
 
 const store = createThemeStore({ storageKey: "page-providers:test", version: 1 });
-
-function SaveButton() {
-  const { showSuccess } = useNotification();
-  return (
-    <button onClick={() => showSuccess("Changes saved")} type="button">
-      Save
-    </button>
-  );
-}
 
 function SearchLabel() {
   return <p>{useContext(AppearanceConfigContext).labels?.search}</p>;
@@ -54,18 +45,8 @@ describe("PageProviders", () => {
     vi.unstubAllGlobals();
   });
 
-  it("shows a notification raised on the page until the visitor dismisses it", () => {
-    mount(<SaveButton />);
-
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
-    expect(screen.getByText("Changes saved")).toBeTruthy();
-
-    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
-    expect(screen.queryByText("Changes saved")).toBeNull();
-  });
-
   it("applies the page's theme to the document", () => {
-    mount(<SaveButton />, { accent: "violet", defaultTheme: "paper" });
+    mount("Page", { accent: "violet", defaultTheme: "paper" });
 
     expect(document.documentElement.dataset.theme).toBe("paper");
     expect(document.documentElement.dataset.accent).toBe("violet");
@@ -75,6 +56,22 @@ describe("PageProviders", () => {
     mount(<SearchLabel />, { appearanceLabels: { search: "Görünümde ara" } });
 
     expect(screen.getByText("Görünümde ara")).toBeTruthy();
+  });
+
+  it("draws icons with the host's defaults, which an icon can still override", () => {
+    const { container } = mount(
+      <>
+        <Mail />
+        <Mail size={16} />
+      </>,
+      { icons: { nonScalingStroke: true, size: 32, strokeWidth: 1.5 } },
+    );
+
+    const [normal, sized] = container.querySelectorAll("svg");
+    expect(normal?.getAttribute("width")).toBe("32");
+    expect(normal?.getAttribute("stroke-width")).toBe("1.5");
+    expect(normal?.firstElementChild?.getAttribute("vector-effect")).toBe("non-scaling-stroke");
+    expect(sized?.getAttribute("width")).toBe("16");
   });
 
   it("places the companion where the host's storage remembers it", () => {

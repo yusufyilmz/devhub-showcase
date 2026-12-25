@@ -2,7 +2,7 @@ import { useCallback, useEffect } from "react";
 
 import { shallow } from "zustand/shallow";
 
-import { useNotification } from "@mystudio/ui/toast";
+import { useToast } from "@mystudio/ui/toast";
 
 import type { BoardService } from "../services/board-service";
 import { trelloActions, trelloSelectors, useTrelloStore } from "../stores/trello-store";
@@ -54,7 +54,7 @@ export const useTrelloBoards = (
     onError,
   } = options;
 
-  const { showSuccess, showError } = useNotification();
+  const { showSuccess, showError } = useToast();
 
   // Use consolidated selectors with shallow comparison
   const { boards, loading, error } = useTrelloStore(

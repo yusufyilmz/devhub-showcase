@@ -210,3 +210,11 @@ export const GradientText: Story = {
     await expect(canvas.getByRole("heading")).toHaveAttribute("data-text-effect", "gradient");
   },
 };
+
+/** Figma `textEffect`: a highlight crosses the heading colour, then rests. */
+export const GlintText: Story = {
+  args: { heading, textEffect: "glint" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("heading")).toHaveAttribute("data-text-effect", "glint");
+  },
+};

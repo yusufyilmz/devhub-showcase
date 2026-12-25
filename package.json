@@ -151,11 +151,11 @@
     "supabase:typegen": "devtools generate types",
     "sync-ui-models": "devtools figma sync-ui-models",
     "test": "vitest run --passWithNoTests",
-    "test:affected": "vitest run --changed=origin/main --passWithNoTests",
+    "test:affected": "pnpm exec vitest run --changed=origin/main --passWithNoTests",
     "test:agent-authoring": "node --test .agents/hooks/require-ui-skill.node-test.mjs .agents/skills/create-plan/scripts/mark-task.test.mjs .agents/skills/create-subagent/scripts/scaffold-agent.test.mjs public-packages/devtools/checks/check-skills.node-test.mjs",
     "test:all": "pnpm test:unit && pnpm test:storybook",
     "test:apps": "turbo run test --filter='./apps/*' --concurrency=2",
-    "test:changed": "pnpm exec vitest run test --changed=main",
+    "test:changed": "pnpm exec vitest run --changed --passWithNoTests",
     "test:cli": "pnpm --filter @mystudio/devtools test",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "pnpm test:e2e:devstudio",
@@ -174,7 +174,7 @@
     "update:dependencies": "pnpm up --recursive",
     "verify": "devtools check verify",
     "verify:changeset": "devtools verify:changeset",
-    "verify:tests": "pnpm test:affected",
+    "verify:tests": "pnpm test:changed",
     "verify:types": "pnpm typecheck:affected"
   },
   "lint-staged": {

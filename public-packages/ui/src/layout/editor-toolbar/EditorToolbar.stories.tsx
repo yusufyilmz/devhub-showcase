@@ -5,7 +5,7 @@ import { expect } from "storybook/test";
 
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
-import { ThemeScope } from "../../theme/theme-scope";
+import { ThemeScope } from "../../theme/apply/scope";
 import { type EditorSaveStatus, EditorToolbar, editorSaveStatuses } from "./EditorToolbar";
 
 const noop = () => {};

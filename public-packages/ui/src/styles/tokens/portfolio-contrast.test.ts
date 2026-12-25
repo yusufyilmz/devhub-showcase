@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { portfolioAccentIds, portfolioThemes } from "../../theme/model/portfolio-themes";
+import { portfolioAccentIds, portfolioThemes } from "../../theme/variables/portfolio-themes";
 
 const roles = ["bg", "border", "muted", "soft", "surface", "text"] as const;
 const shapes = ["--portfolio-radius", "--portfolio-display", "--portfolio-heading-weight"];

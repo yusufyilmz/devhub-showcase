@@ -1,6 +1,6 @@
-import type { ThemeOverrides } from "../document/bootstrap-script";
-import { readThemeRecord, type ThemeSettings, writeThemeRecord } from "../document/theme-record";
-import { cleanThemePreferences } from "../model/preferences";
+import type { ThemeOverrides } from "../apply/page/bootstrap-script";
+import { readThemeRecord, type ThemeSettings, writeThemeRecord } from "../apply/page/theme-record";
+import { cleanThemePreferences } from "../variables";
 
 export type ThemeStoreOptions = {
   /** The local storage key for this app's saved theme. */

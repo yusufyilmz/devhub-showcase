@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { withTemplate } from "../src/utils/nested-example.figma.helpers.ts";
+import { withTemplate } from "../src/__mocks__/nested-example.figma.helpers.ts";
 import { renderLayers, slotLayers } from "../src/utils/slot.figma.helpers.ts";
 
 function slot(children, connectedInstances = []) {

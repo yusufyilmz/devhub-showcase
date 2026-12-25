@@ -4,8 +4,8 @@ import "./theme-toggle.css";
 
 import { DialogContent } from "../../overlays/dialog";
 import { AppearanceOptions } from "../../theme/appearance/AppearanceOptions";
-import { useAppearanceText } from "../../theme/appearance/appearance-config-context";
 import type { CompanionSettingsLabels } from "../../theme/appearance/CompanionSettings";
+import { useAppearanceText } from "../../theme/provider/labels/appearance-config-context";
 
 export function PortfolioAppearanceDialogContent({
   companionLabels,

@@ -2,9 +2,8 @@
 
 import type { CSSProperties } from "react";
 
-import { type PortfolioAccentId, portfolioThemes } from "../../theme/model/portfolio-themes";
-import { usePreviewTheme } from "../../theme/preview-theme";
-import { ThemeChoices } from "../../theme/theme-choices";
+import { ThemeChoices, usePreviewTheme } from "../../theme/demo";
+import { type PortfolioAccentId, portfolioThemes } from "../../theme/variables/portfolio-themes";
 import type { ThemeDemoBlockProps } from "./types";
 
 const demoAccents: readonly PortfolioAccentId[] = [

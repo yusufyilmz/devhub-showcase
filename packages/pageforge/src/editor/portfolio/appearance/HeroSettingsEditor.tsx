@@ -3,10 +3,10 @@
 import { useState } from "react";
 
 import { getPortfolioCopy, type PortfolioProfile } from "@internal/types";
-import { HeroSettingsEditor as HeroControls } from "@mystudio/ui/portfolio-appearance";
 
 import { heroImageLimits, isAllowedHeroImage, useHeroImageUpload } from "../host";
 import type { PortfolioEditorProps } from "../types";
+import { HeroControls } from "./HeroControls";
 
 export function HeroSettingsEditor({ profile, onChange }: PortfolioEditorProps) {
   const [uploading, setUploading] = useState(false);

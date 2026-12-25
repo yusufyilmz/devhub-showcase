@@ -7,9 +7,9 @@ import {
   effectCompositionNames,
   surfaceBorderEffects,
   surfaceMaterials,
-} from "../../effects/surface/surface";
+} from "../../effects/surface";
 import { Background } from "../../layout/background";
-import { ThemeScope } from "../../theme/theme-scope";
+import { ThemeScope } from "../../theme/apply/scope";
 import { MetricCard } from "../metric-card/MetricCard";
 import { RevealCard } from "../reveal-card/RevealCard";
 import { Card } from "./Card";

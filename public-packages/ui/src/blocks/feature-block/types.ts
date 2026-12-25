@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import type { PortfolioTheme } from "../../theme/model/portfolio-themes";
+import type { PortfolioTheme } from "../../theme/variables/portfolio-themes";
 
 /** A decorative cue that hints at what a feature does. */
 export type FeatureVisualProps =

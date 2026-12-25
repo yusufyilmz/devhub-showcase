@@ -11,10 +11,9 @@ import {
 } from "lucide-react";
 
 import { Button } from "../../actions/button";
-import { EffectLayer } from "../../effects/background/EffectLayers";
-import { LightingLayer } from "../../effects/surface/LightingLayer";
-import { resolveSurface, surfaceAttributes } from "../../effects/surface/surface";
-import type { EffectComposition } from "../../effects/surface/types";
+import { EffectLayer } from "../../effects/background";
+import type { EffectComposition } from "../../effects/surface";
+import { LightingLayer, resolveSurface, surfaceAttributes } from "../../effects/surface";
 import { cn } from "../../styles/cn";
 
 export type ChatStarterIcon = "pen" | "lines" | "layout";

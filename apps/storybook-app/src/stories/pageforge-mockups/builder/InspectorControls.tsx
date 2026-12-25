@@ -3,10 +3,9 @@ import styles from "./inspector.module.css";
 import type { ReactNode } from "react";
 
 import type { PageForgeSectionTheme } from "@internal/types/page";
-import { updateAppearance } from "@mystudio/ui/appearance";
 import { LayoutPicker } from "@mystudio/ui/layout-picker";
-import type { AppearanceValues } from "@mystudio/ui/theme/appearance";
-import { ThemeCustomizer } from "@mystudio/ui/theme-customizer";
+import { type AppearanceValues, updateAppearance } from "@mystudio/ui/theme/appearance";
+import { AppearanceCustomizer } from "@mystudio/ui/theme-customizer";
 
 type CardTheme = Pick<PageForgeSectionTheme, "brand" | "font" | "mode">;
 
@@ -21,7 +20,7 @@ export function CardThemeControls({
 }) {
   return (
     <div className={styles.theme}>
-      <ThemeCustomizer
+      <AppearanceCustomizer
         description="Only this card changes. Defaults follow the section."
         mode={theme?.mode}
         onModeChange={(mode) => (mode === "system" ? reset("mode") : apply({ mode }))}
@@ -57,7 +56,7 @@ export function ThemeControls({
 }) {
   return (
     <div className={styles.theme}>
-      <ThemeCustomizer
+      <AppearanceCustomizer
         description={
           scope === "page"
             ? "Applies to sections that follow this page."

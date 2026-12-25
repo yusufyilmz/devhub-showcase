@@ -79,22 +79,63 @@ describe("Button appearance and motion", () => {
     expect(screen.getByRole("status")).toBeTruthy();
   });
 
-  it("uses the large Studio sizes for primary and subtle, like the Figma master", () => {
+  it.each(["sm", "md", "lg", "xl"] as const)(
+    "gives every variant the same %s dimensions, so they line up side by side",
+    (size) => {
+      const variants = [
+        "primary",
+        "default",
+        "secondary",
+        "outline",
+        "ghost",
+        "destructive",
+        "subtle",
+        "text",
+        "link",
+      ] as const;
+      render(
+        <div>
+          {variants.map((variant) => (
+            <Button key={variant} size={size} variant={variant}>
+              {variant}
+            </Button>
+          ))}
+        </div>,
+      );
+      const dimensions = variants.map((variant) =>
+        screen
+          .getByRole("button", { name: variant })
+          .className.split(" ")
+          .filter((name) => /^(h|min-h|px|gap|text)-(\d|\[\d)/.test(name))
+          .sort()
+          .join(" "),
+      );
+      expect(dimensions[0]).toContain("h-");
+      expect(new Set(dimensions).size).toBe(1);
+    },
+  );
+
+  it("fills secondary so it differs from outline, but keeps glass and luminous see-through", () => {
     render(
       <>
-        <Button>Primary</Button>
-        <Button variant="subtle">Subtle</Button>
+        <Button variant="secondary">Secondary</Button>
         <Button variant="outline">Outline</Button>
+        <Button appearance="glass" variant="secondary">
+          Glass
+        </Button>
+        <Button appearance="luminous" variant="secondary">
+          Luminous
+        </Button>
       </>,
     );
-    const primary = screen.getByRole("button", { name: "Primary" });
-    expect(primary.className).toContain("min-h-[46px]");
-    expect(primary.className).toContain("font-semibold");
-    expect(screen.getByRole("button", { name: "Subtle" }).className).toContain("bg-card");
-    expect(screen.getByRole("button", { name: "Subtle" }).className).toContain("border-border/75");
-    const outline = screen.getByRole("button", { name: "Outline" });
-    expect(outline.className).toContain("h-8");
-    expect(outline.className).not.toContain("min-h-[46px]");
+    const classes = (name: string) => screen.getByRole("button", { name }).className.split(" ");
+    expect(classes("Secondary")).toContain("bg-secondary");
+    expect(classes("Secondary")).toContain("text-secondary-foreground");
+    expect(classes("Outline")).not.toContain("bg-secondary");
+    for (const name of ["Glass", "Luminous"]) {
+      expect(classes(name)).toContain("bg-transparent");
+      expect(classes(name)).not.toContain("bg-secondary");
+    }
   });
 
   it("keeps primary colour at reduced opacity when disabled or loading, but greys out other types", () => {

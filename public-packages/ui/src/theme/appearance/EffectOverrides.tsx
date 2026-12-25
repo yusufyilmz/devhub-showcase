@@ -11,11 +11,34 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../../collections/accordion";
-import { type EffectVariable, effectOptions, isAppearanceValue } from "../model/appearance";
-import type { ControlledAppearanceOptionsProps } from "./AppearanceOptions";
-import { useAppearanceText } from "./appearance-config-context";
-import { matchingEffects } from "./options";
-import { appearanceLabel, effectRecipe } from "./styles";
+import { useAppearanceText } from "../provider/labels/appearance-config-context";
+import {
+  appearanceLabel,
+  type EffectVariable,
+  effectOptions,
+  isAppearanceValue,
+} from "../variables";
+import type { ControlledAppearanceOptionsProps } from "./ControlledAppearanceOptions";
+import { matchingEffects } from "./search";
+
+type EffectRecipe = Record<`data-${string}`, string>;
+
+/** The shared recipe attribute each effect override previews, so the chip reads the real theme values. */
+export function effectRecipe(key: string): EffectRecipe | undefined {
+  if (key.startsWith("effect-glow-")) return { "data-elevation": "glow" };
+  if (key.startsWith("effect-ambient-shadow-")) return { "data-elevation": "ambient" };
+  if (key === "effect-frosted-opacity" || key === "effect-frosted-blur")
+    return { "data-material": "frosted" };
+  if (key === "effect-translucent-opacity") return { "data-material": "translucent" };
+  if (key.startsWith("effect-glass-")) return { "data-material": "glass" };
+  if (key.startsWith("effect-gradient-")) return { "data-fill": "gradient" };
+  if (key === "effect-border-width") return { "data-border-effect": "gradient" };
+  if (key.startsWith("effect-beam-")) return { "data-border-effect": "beam" };
+  if (key === "effect-shine-opacity") return { "data-border-effect": "shine" };
+  if (key === "effect-pattern-size") return { "data-background-effect": "grid" };
+  if (key.startsWith("effect-mask-")) return { "data-mask": "feathered" };
+  return undefined;
+}
 
 function choiceLabel(key: EffectVariable, value: string) {
   if (key.startsWith("effect-allow-")) return value === "1" ? "On" : "Off";

@@ -15,7 +15,7 @@ import { Button } from "@mystudio/ui/button";
 import { cn } from "@mystudio/ui/cn";
 import { Dialog, DialogContent } from "@mystudio/ui/dialog";
 import { Flex } from "@mystudio/ui/flex";
-import { useNotification } from "@mystudio/ui/toast";
+import { useToast } from "@mystudio/ui/toast";
 import { Typography } from "@mystudio/ui/typography";
 
 interface TrelloErrorBoundaryState {
@@ -192,7 +192,7 @@ export const TrelloErrorBoundary: FC<TrelloErrorBoundaryProps> = ({
   fallback,
   onError,
 }) => {
-  const { showError } = useNotification();
+  const { showError } = useToast();
   const [errorState, setErrorState] = useState<{ error?: Error; errorInfo?: ErrorInfo } | null>(
     null,
   );

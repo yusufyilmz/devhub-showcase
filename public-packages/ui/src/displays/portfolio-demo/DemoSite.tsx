@@ -3,7 +3,7 @@ import "./portfolio-demo.css";
 import Image from "next/image";
 
 import { Button } from "../../actions/button";
-import { previewMonoClass } from "../../theme/preview-theme/styles";
+import { previewMonoClass } from "../../theme/demo/preview-styles";
 import type { PortfolioDemoProject } from "./types";
 
 /** The sample portfolio behind the first tab. */

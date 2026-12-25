@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 
 import { requireConfirmedUser } from "@mystudio/services/auth";
 import { createClient as createServerClient } from "@mystudio/services/auth/server";
-import { StudioPageHeading } from "@mystudio/ui/studio";
+import { PageBanner } from "@mystudio/ui/page-banner";
 
 import { env } from "@/env";
 import { BillingSettings } from "@/features/billing/components/BillingSettings";
@@ -25,7 +25,7 @@ export default async function BillingPage({
     <BillingSettings
       assignAction={assignBillingProfileAction}
       heading={
-        <StudioPageHeading
+        <PageBanner
           description="Review your plan and usage. Pro adds optional visitor chat and private editing proposals."
           eyebrow="Account and billing"
           title="Subscription settings"

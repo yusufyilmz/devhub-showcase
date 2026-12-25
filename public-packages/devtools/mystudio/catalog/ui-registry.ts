@@ -34,7 +34,9 @@ export default function renderUiCatalogMarkers(template: string, value: unknown,
       String(authorableSectionTypes.length),
     );
   }
-  const { themeOptions } = hostModule<{ themeOptions: Record<string, string[]> }>("themeOptions");
+  const { appearanceOptions } = hostModule<{ appearanceOptions: Record<string, string[]> }>(
+    "themeOptions",
+  );
   const { portfolioAccentIds, portfolioThemes } = hostModule<{
     portfolioAccentIds: string[];
     portfolioThemes: { id: string }[];
@@ -43,7 +45,7 @@ export default function renderUiCatalogMarkers(template: string, value: unknown,
     ["section IDs", Object.keys(registry.sections).sort(), [...authorableSectionTypes].sort()],
     ["theme IDs", registry.themes.presets.map(({ id }) => id), portfolioThemes.map(({ id }) => id)],
     ["portfolio accents", registry.themes.portfolioAccents, portfolioAccentIds],
-    ["theme attributes", registry.themes.attributes, themeOptions],
+    ["theme attributes", registry.themes.attributes, appearanceOptions],
   ];
   for (const [label, actual, expected] of checks) {
     if (!isDeepStrictEqual(actual, expected)) {

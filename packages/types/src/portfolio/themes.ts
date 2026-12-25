@@ -106,7 +106,7 @@ const themeAppearance = {
     border: "thick",
     font: "serif",
     "line-height": "tight",
-    radius: "none",
+    radius: "square",
     shadow: "none",
     spacing: "compact",
     tracking: "wide",

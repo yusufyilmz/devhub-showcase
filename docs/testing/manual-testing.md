@@ -28,6 +28,7 @@
 - [UI icons](#ui-icons)
 - [UI scroll process](#ui-scroll-process)
 - [UI navigator](#ui-navigator)
+- [Pointer depth, scroll unveil, counter, typed phrases, paper burst and glint headings](#ui-motion-effects)
 - [UI scroll effects](#ui-scroll-effects)
 - [Scheduling and planning](#ui-planning)
 - [Scheduling, Board scrolling, selection, focus after moves, creation and comments, week selection and public events](#ui-planning-interaction-and-theme-review)
@@ -635,6 +636,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 | 9 | [Home](http://localhost:3100/) | `/` | Open Theme settings. Choose Studio, Pink under Brand palette, Gloom under Portfolio preset, Spacious spacing and Pill corners. Reload, switch modes and reset appearance. | The spacing and corners survive a reload. Spacing stays selected after the mode switch. Reset restores the default cyan accent and clears Gloom. | Passed locally in desktop and mobile Chromium. |
 | 10 | [Maya Chen’s portfolio](http://localhost:3100/portfolios/examples/maya-chen) | `/portfolios/examples/maya-chen` | Open Appearance controls and Theme settings. In Light and then Dark, select each color under Brand palette. | Each swatch matches the accent it applies. The selected color is checked and the Paper template stays active. | Passed locally in desktop and mobile Chromium. |
 | 11 | [Home](http://localhost:3100/) | `/` | In Light and then Dark, choose each portfolio theme in the homepage theme section, choose several accents, then reload. Check the sample previews and their swatches. | Each preview and swatch shows its own theme colors, corner size and title font. The page keeps the chosen theme after reload without a color flash. | Not run |
+| 12 | [Setters](http://localhost:6006/?path=/story/ui-theme-provider-theme-provider--setters) | `/?path=/story/ui-theme-provider-theme-provider--setters` | Choose Ink theme, Mono font and Pill corners one at a time, reload, then choose Reset appearance. | Each choice adds to the earlier ones and changes the page at once. All three survive the reload. Reset lists nothing chosen. | Not run |
 
 ### Document shell
 
@@ -1822,7 +1824,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `mystudio.ve
 
 ### Related evidence and detail
 
-- [@internal/config/i18n tests](../../packages/config/src/i18n/locales.test.ts) cover precedence and invalid fallback; [format tests](../../packages/config/src/i18n/format.test.ts) cover placeholders, plurals and currency; [catalog test](../../packages/config/src/i18n/messages.test.ts) checks that English and Turkish keys and placeholders match.
+- [@internal/config/i18n tests](../../packages/config/src/i18n/locales.test.ts) cover precedence and invalid fallback; [format tests](../../packages/config/src/i18n/format.test.ts) cover placeholders, plurals and currency; [catalog test](../../packages/config/src/i18n/messages/index.test.ts) checks that English and Turkish keys and placeholders match.
 - [Homepage tests](../../apps/devstudio/src/app/(platform)/tr/page.test.tsx) render `/tr` in Turkish.
 
 Return to the [manual testing index](#index).
@@ -5420,6 +5422,25 @@ Return to the [manual testing index](#index).
 | 2 | [Colour roles](http://localhost:6006/?path=/story/ui-icons--colour-roles) | Compare primary, outline, ghost, disabled and status rows. | Icons follow the surrounding text colour; status colour is on the icon only. | Not run |
 | 3 | [Icon-only actions](http://localhost:6006/?path=/story/ui-icons--icon-only-actions) | Tab through the buttons with a screen reader. | Each enabled button announces its name; the icon is not read. | Not run |
 | 4 | [Motion](http://localhost:6006/?path=/story/ui-icons--motion) | Open Details and switch the theme icon, then repeat with reduced motion on. | The chevron turns and the spinner rotates. With reduced motion both stop animating and "Saving" stays visible. | Not run |
+
+Return to the [manual testing index](#index).
+
+---
+
+## ui-motion-effects
+
+**Pointer depth, scroll unveil, counter, typed phrases, paper burst and glint headings**
+
+Start the local Storybook app with `pnpm storybook`. No sign-in or data is needed. Run each row with a mouse, in light and dark.
+
+| Step | Open | Route | Action | Expected result | Actual result |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Pointer depth](http://127.0.0.1:6006/?path=/story/ui-effects-pointer-depth--foil) | `/?path=/story/ui-effects-pointer-depth--foil` | Move a mouse over the card, then off it. Repeat on **Magnetic** and **Glare**, and with reduced motion on. | The card tilts toward the pointer, or is pulled toward it, and settles back. Foil bands or the glow follow the pointer. With reduced motion or touch it stays still. | Not run |
+| 2 | [Unveil](http://127.0.0.1:6006/?path=/story/ui-effects-unveil--in-a-scrolling-box) | `/?path=/story/ui-effects-unveil--in-a-scrolling-box` | Scroll the box. Reload **Staggered**, then repeat with reduced motion. | Items wipe in from the left out of a blur, one after another, and card shadows are not clipped afterwards. With reduced motion every item is simply there. | Not run |
+| 3 | [Glint heading](http://127.0.0.1:6006/?path=/story/ui-typography-page-heading--glint-text) | `/?path=/story/ui-typography-page-heading--glint-text` | Watch the heading for ten seconds in light and dark, then with reduced motion. | A highlight crosses the heading colour, rests and repeats. Descenders are not cut. With reduced motion the heading is plain. | Not run |
+| 4 | [Stat counter](http://127.0.0.1:6006/?path=/story/ui-effects-stat-counter--all-variants) | `/?path=/story/ui-effects-stat-counter--all-variants` | Reload the page. | Figures count up and settle on 12,500+, €4,820.50, 4.8 / 5 and 3 open. Nothing beside them moves. | Not run |
+| 5 | [Typed phrases](http://127.0.0.1:6006/?path=/story/ui-effects-typed-phrases--looping) | `/?path=/story/ui-effects-typed-phrases--looping` | Wait through two phrases, select **Pause**, then **Play**. | Phrases erase and type in turn without the line changing size. Pause holds the text. | Not run |
+| 6 | [Paper burst](http://127.0.0.1:6006/?path=/story/ui-effects-paper-burst--default) | `/?path=/story/ui-effects-paper-burst--default` | Select **Publish** twice, then repeat with reduced motion. | Confetti in theme colours bursts from the centre and clears within three seconds. **Published.** is shown. With reduced motion there is no confetti. | Not run |
 
 Return to the [manual testing index](#index).
 

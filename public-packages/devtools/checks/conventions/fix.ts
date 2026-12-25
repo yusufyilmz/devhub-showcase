@@ -106,9 +106,10 @@ export function rewriteReferences(
   }
   visit(ast.program);
   if (blocked) return undefined;
+  let result = source;
   for (const edit of edits.sort((a, b) => b.start - a.start))
-    source = source.slice(0, edit.start) + edit.value + source.slice(edit.end);
-  return source;
+    result = result.slice(0, edit.start) + edit.value + result.slice(edit.end);
+  return result;
 }
 
 export function fixConventions(
@@ -119,6 +120,8 @@ export function fixConventions(
 ): number {
   const log = createCliLogger({ category: "conventions", stream: process.stderr });
   let count = 0;
+  // Renames made here change the paths that later renames must scan.
+  let tracked = files;
   const candidates = new Map<string, string>();
   for (const issue of issues) {
     const name = suggestedName(issue);
@@ -140,7 +143,7 @@ export function fixConventions(
       )
         throw new Error("destination exists");
       if (!entries.includes(basename(oldPath))) throw new Error("source missing");
-      for (const file of files) {
+      for (const file of tracked) {
         if (!/\.(?:[cm]?[jt]sx?|jsonc?|ya?ml|css|md|mdx)$/.test(file)) continue;
         let path: string;
         try {
@@ -181,7 +184,7 @@ export function fixConventions(
           for (const [path, content] of originals) writeFileSync(path, content);
           throw error;
         }
-        files = files.map((file) => (file === from ? to : file));
+        tracked = tracked.map((file) => (file === from ? to : file));
       }
       log.info(
         `${dryRun ? "WOULD RENAME" : "RENAMED"} ${from} -> ${to} (${edits.size} reference file(s))`,

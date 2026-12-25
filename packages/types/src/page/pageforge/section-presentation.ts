@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { appearanceOptions } from "@mystudio/ui/theme/appearance";
+import { appearanceOptions, themePreferenceAliases } from "@mystudio/ui/theme/appearance";
 
 export const pageForgeDeviceVisibilitySchema = z.strictObject({
   desktop: z.boolean().optional(),
@@ -15,7 +15,11 @@ type Options = Omit<typeof appearanceOptions, "accent">;
 const fields = Object.fromEntries<z.ZodEnum>(
   Object.entries(appearanceOptions)
     .filter(([key]) => key !== "accent")
-    .map(([key, choices]) => [key, z.enum(choices)]),
+    // Saved pages may still hold a retired name. Rendering maps it to the current one.
+    .map(([key, choices]) => [
+      key,
+      z.enum([...choices, ...Object.keys(themePreferenceAliases[key] ?? {})]),
+    ]),
 ) as { [K in keyof Options]: z.ZodEnum<{ [V in Options[K][number]]: V }> };
 export const pageForgeSectionThemeSchema = z.strictObject(fields).partial();
 export type PageForgeSectionTheme = z.output<typeof pageForgeSectionThemeSchema>;
@@ -46,6 +50,10 @@ const surface = {
     "folded-light",
     "portfolio-halo",
     "home-orbit",
+    "orbit",
+    "orbit-beam",
+    "fold",
+    "halo",
   ]),
   lighting: z.enum(["none", "ambient", "directional", "accent", "edge"]),
   material: z.enum([

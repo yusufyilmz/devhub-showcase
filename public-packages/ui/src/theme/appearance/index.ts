@@ -1,23 +1,14 @@
-export {
-  type AppearanceKey,
-  type AppearanceValue,
-  type AppearanceValues,
-  appearanceOptions,
-  type EffectIntensity,
-  type EffectPreference,
-  type EffectVariable,
-  effectGroups,
-  effectIntensities,
-  effectOptions,
-} from "../model/appearance";
-export { AppearanceConfigProvider } from "./AppearanceConfigProvider";
-export { AppearanceDialog, type AppearanceDialogProps } from "./AppearanceDialog";
-export * from "./AppearanceOptions";
+export { AppearanceConfigProvider } from "../provider/labels/AppearanceConfigProvider";
 export {
   type AppearanceConfig,
   type AppearanceLabels,
   defaultAppearanceLabels,
   type HiddenSetting,
-} from "./appearance-config-context";
+} from "../provider/labels/appearance-config-context";
+export { AppearanceDialog, type AppearanceDialogProps } from "./AppearanceDialog";
+export { AppearanceOptions } from "./AppearanceOptions";
 export { CompanionSettings, type CompanionSettingsLabels } from "./CompanionSettings";
-export * from "./options";
+export {
+  ControlledAppearanceOptions,
+  type ControlledAppearanceOptionsProps,
+} from "./ControlledAppearanceOptions";

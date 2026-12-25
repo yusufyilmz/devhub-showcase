@@ -102,7 +102,7 @@ Use a [scoped Figma lookup](../../public-packages/devtools/mystudio/design-libra
 
 When Figma edits are authorized, use `setBoundVariableForPaint` for eligible paints. Read back opacity, visibility and blend mode in Light and Dark. Preserve artwork, images, translucent overlays and nearly transparent blur layers. Keep the original paint if a binding changes alpha. Investigate `scaleFactor ≠ 1` against the real size variant and its consumers before changing any scale.
 
-Use the [shared appearance lists and types](../../public-packages/ui/src/theme/model/appearance.ts) and [Appearance controls](../../public-packages/ui/src/theme/appearance/index.ts). Check `appearanceOptions`, `AppearanceValue` and `AppearanceValues` for supported saved values. Test nested [ThemeScope](../conventions.md#scoped-themes) and portalled content with `useThemeScope()`. Verify siblings, the document root and saved preferences stay unchanged during a local preview.
+Use the [shared appearance lists and types](../../public-packages/ui/src/theme/variables/options.ts) and [Appearance controls](../../public-packages/ui/src/theme/appearance/index.ts). Check `appearanceOptions`, `AppearanceValue` and `AppearanceValues` for supported saved values. Test nested [ThemeScope](../conventions.md#scoped-themes) and portalled content with `useThemeScope()`. Verify siblings, the document root and saved preferences stay unchanged during a local preview.
 
 ### Effects and motion inputs
 
@@ -168,7 +168,7 @@ Keep layout wrappers, backgrounds, full-bleed artwork, editorial text and inline
 | AgentAvatar, AssistantFeedbackItem and AgentCompanion | Avatar `md` when thinking or writing and `sm` otherwise. Feedback item `xs`. The companion notice owns `md`. |
 | LookPicker and PreviewFrame | Picker `md`, frame `lg` |
 | SortableList | Panel `sm`, dragged row `lg` until drop or cancellation |
-| ThemeCustomizer | Outer panel `sm`, appearance categories `xs` |
+| AppearanceCustomizer | Outer panel `sm`, appearance categories `xs` |
 | Slider thumb, switch thumb, resize handle | `sm` (resize handle `xs`) |
 | [DatePicker](../../public-packages/ui/src/forms/calendar/DatePicker.tsx) | Picker `lg`, [schedule](../../public-packages/ui/src/planning/event-calendar/EventCalendar.tsx) `md` by request. Figma uses `sm`. The inner dropdown controls keep `xs`. |
 | Standalone cards, including metric, project and all surfaced catalogue states | `md` |

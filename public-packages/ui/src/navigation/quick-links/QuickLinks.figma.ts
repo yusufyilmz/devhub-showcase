@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { withTemplate } from "../../utils/nested-example.figma.helpers";
+import { withTemplate } from "../../__mocks__/nested-example.figma.helpers";
 import { renderLayers, slotLayers } from "../../utils/slot.figma.helpers";
 import { quickLinkTemplate } from "./QuickLinkItem.figma.helpers";
 

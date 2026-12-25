@@ -2,8 +2,8 @@
 
 import "./portfolio-demo.css";
 
-import { usePreviewTheme } from "../../theme/preview-theme";
-import { previewChromeClass, previewDotsClass } from "../../theme/preview-theme/styles";
+import { usePreviewTheme } from "../../theme/demo";
+import { previewChromeClass, previewDotsClass } from "../../theme/demo/preview-styles";
 import { SitePreview } from "../site-preview";
 import { DemoControls } from "./DemoControls";
 import { DemoCv } from "./DemoCv";

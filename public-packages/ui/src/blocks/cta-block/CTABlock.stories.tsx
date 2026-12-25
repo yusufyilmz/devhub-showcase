@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { expect } from "storybook/test";
 
 import { Button } from "../../actions/button";
-import { ThemeScope } from "../../theme/theme-scope";
+import { ThemeScope } from "../../theme/apply/scope";
 import { CTABlock, type CTABlockProps } from "./CTABlock";
 
 const actions = (

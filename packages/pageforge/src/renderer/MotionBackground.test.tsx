@@ -21,7 +21,7 @@ describe("Motion backgrounds in the saved section renderer", () => {
       const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
       const draft = motionLayouts([]).find((entry) => entry.kind === name)?.draft;
       if (!draft) throw new Error("Missing hero");
-      const changed = (animation: "none" | "base") => (
+      const changed = (animation: "none" | "smooth") => (
         <ComposedSection
           assetUrl={() => ""}
           hrefForPage={() => undefined}
@@ -29,7 +29,7 @@ describe("Motion backgrounds in the saved section renderer", () => {
           width="contained"
         />
       );
-      const { container, getByRole, queryByRole, rerender } = render(changed("base"));
+      const { container, getByRole, queryByRole, rerender } = render(changed("smooth"));
       fireEvent.click(getByRole("button", { name: "Play background" }));
       const selector = 'video, img[src$=".gif"]';
       const active = container.querySelector(selector);
@@ -44,7 +44,7 @@ describe("Motion backgrounds in the saved section renderer", () => {
       expect(container.querySelector(selector)).toBeNull();
       if (name === "Video hero") expect(pause).toHaveBeenCalled();
       expect(container.querySelector('[data-slot="motion-poster"]')).toBeTruthy();
-      rerender(changed("base"));
+      rerender(changed("smooth"));
       expect(container.querySelector(selector)).toBeNull();
       expect(getByRole("button", { name: "Play background" })).toBeDefined();
     },

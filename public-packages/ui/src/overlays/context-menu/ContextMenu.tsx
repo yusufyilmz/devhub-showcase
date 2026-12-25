@@ -6,7 +6,7 @@ import { Check, ChevronRight } from "lucide-react";
 import { ContextMenu as ContextMenuPrimitive } from "radix-ui";
 
 import { cn } from "../../styles/cn";
-import { useThemeScope } from "../../theme/theme-scope/context";
+import { useThemeScope } from "../../theme/apply/scope/context";
 import {
   menuItemClass as itemClass,
   menuDestructiveItemClass,

@@ -2,6 +2,7 @@ import NextLink from "next/link";
 
 import { ArrowUpRight } from "lucide-react";
 
+import { DecorativeIcon } from "../../icons/DecorativeIcon";
 import { cn } from "../../styles/cn";
 import type { LinkProps, LinkVariant } from "./types";
 
@@ -20,6 +21,7 @@ export function Link({
   className,
   download,
   href,
+  icon,
   prefetch,
   rel,
   replace,
@@ -51,6 +53,12 @@ export function Link({
   };
   const content = (
     <>
+      {icon ? (
+        <DecorativeIcon
+          className="me-[0.35em] inline-block size-[1.1em] align-[-0.2em]"
+          icon={icon}
+        />
+      ) : null}
       {children}
       {external && showExternalIcon ? (
         <ArrowUpRight

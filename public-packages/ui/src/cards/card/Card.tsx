@@ -4,9 +4,8 @@ import type { CSSProperties, PointerEvent } from "react";
 
 import { Slot } from "radix-ui";
 
-import { EffectLayer } from "../../effects/background/EffectLayers";
-import { LightingLayer } from "../../effects/surface/LightingLayer";
-import { resolveSurface, surfaceAttributes } from "../../effects/surface/surface";
+import { EffectLayer } from "../../effects/background";
+import { LightingLayer, resolveSurface, surfaceAttributes } from "../../effects/surface";
 import { cn } from "../../styles/cn";
 import { Typography } from "../../typography/typography";
 import {

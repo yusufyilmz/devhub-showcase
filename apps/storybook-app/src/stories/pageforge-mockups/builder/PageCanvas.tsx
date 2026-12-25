@@ -13,7 +13,14 @@ import {
 import { blockFields, headingFields } from "@internal/pageforge/sections";
 import type { PageForgeSectionLayout } from "@internal/types/page";
 import { Button } from "@mystudio/ui/button";
-import { ArrowUpRight, Asterisk, GripVertical, Pencil, Plus } from "@mystudio/ui/icons";
+import {
+  ArrowUpRight,
+  Asterisk,
+  GripVertical,
+  Pencil,
+  Plus,
+  PrintArtwork,
+} from "@mystudio/ui/icons";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { previewTheme, readAppearance, spaceFor } from "./appearance";
@@ -48,28 +55,6 @@ const art = [
   "/examples/signal-cover.svg",
 ];
 
-const rotations = Array.from({ length: 54 }, (_, step) => (step * 180) / 54);
-
-function Print() {
-  return (
-    <svg aria-hidden="true" className={css.print} viewBox="0 0 420 340">
-      {rotations.map((angle) => (
-        <ellipse
-          cx={210 + 54 * Math.cos((angle * Math.PI) / 90)}
-          cy={170 + 26 * Math.sin((angle * Math.PI) / 90)}
-          fill="none"
-          key={angle}
-          rx="143"
-          ry="78"
-          stroke="currentColor"
-          strokeWidth="1.65"
-          transform={`rotate(${angle} 210 170)`}
-        />
-      ))}
-    </svg>
-  );
-}
-
 type ContentProps = { item: Item; picking?: Picking };
 
 function PortfolioHeading({ item, picking }: ContentProps) {
@@ -93,7 +78,7 @@ function PortfolioHeading({ item, picking }: ContentProps) {
           <h1>{title}</h1>
           {description}
         </div>
-        <Print />
+        <PrintArtwork className={css.print} />
       </div>
     );
   if (kind === "Profile")

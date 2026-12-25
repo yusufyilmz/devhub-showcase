@@ -7,7 +7,7 @@ import { shallow } from "zustand/shallow";
 import { logger } from "@internal/utils/client-logger";
 import { cn } from "@mystudio/ui/cn";
 import { Flex } from "@mystudio/ui/flex";
-import { useNotification } from "@mystudio/ui/toast";
+import { useToast } from "@mystudio/ui/toast";
 import { Typography } from "@mystudio/ui/typography";
 
 import {
@@ -55,7 +55,7 @@ function PageCenter({ children, className }: { children: ReactNode; className?: 
 export const TrelloBoardPage: FC<TrelloBoardPageSSRProps> = ({ initialData }) => {
   const [isInitialized, setIsInitialized] = useState(false);
   const [initError, setInitError] = useState<string | null>(null);
-  const { showSuccess, showError } = useNotification();
+  const { showSuccess, showError } = useToast();
 
   useEffect(() => {
     const initializeStore = async () => {

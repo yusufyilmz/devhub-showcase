@@ -4,8 +4,8 @@
 
 import figma from "figma";
 
+import { withTemplate } from "../../__mocks__/nested-example.figma.helpers";
 import { cardTemplate } from "../../cards/card/Card.figma.helpers";
-import { withTemplate } from "../../utils/nested-example.figma.helpers";
 import { renderLayers, slotLayers } from "../../utils/slot.figma.helpers";
 
 const instance = figma.selectedInstance;

@@ -3,13 +3,13 @@ import "./background.css";
 import type { ReactNode } from "react";
 
 import { LoginOrbitArtwork } from "../../icons";
+import { OrbitArtwork } from "../../icons/OrbitArtwork";
 import { layerBase } from "../../layout/background/styles";
 import type { BackgroundEffect, BackgroundImage } from "../../layout/background/types";
 import { cn } from "../../styles/cn";
-import { FoldEffect } from "./effects/FoldEffect";
-import { HaloEffect } from "./effects/HaloEffect";
-import { Orbit } from "./effects/Orbit";
-import { OrbitArtwork } from "./effects/OrbitArtwork";
+import { FoldEffect } from "./FoldEffect";
+import { HaloEffect } from "./HaloEffect";
+import { Orbit } from "./Orbit";
 
 /** Light and texture drawn by theme `effects/backgrounds.css`, keyed on `data-background-effect`. */
 export function EffectLayer({

@@ -1,4 +1,4 @@
-import { previewMonoClass } from "../../theme/preview-theme/styles";
+import { previewMonoClass } from "../../theme/demo/preview-styles";
 
 const heading =
   "mt-[18px] mb-[7px] border-b border-border pb-[4px] text-[9px] font-[650] text-primary";

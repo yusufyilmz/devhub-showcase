@@ -4,7 +4,7 @@
 
 import figma from "figma";
 
-import { nestedExample } from "../../utils/nested-example.figma.helpers";
+import { nestedExample } from "../../__mocks__/nested-example.figma.helpers";
 import { navbarItemTemplate } from "./NavigationMenuNavbarItem.figma.helpers";
 
 const instance = figma.selectedInstance;

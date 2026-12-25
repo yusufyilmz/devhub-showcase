@@ -26,6 +26,6 @@ export type PageHeadingProps = {
   actions?: ReactNode;
   children?: ReactNode;
   className?: string;
-  /** `gradient` pans the theme gradient across the accent line, or the whole title without one. */
+  /** `gradient` pans the theme gradient, `glint` sweeps a highlight: accent line, else the title. */
   textEffect?: HeadingTextEffect;
 };

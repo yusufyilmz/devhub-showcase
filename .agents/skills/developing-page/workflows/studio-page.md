@@ -27,7 +27,7 @@ export function BoardsView({ labels, links }: BoardsViewProps) {
 ```
 
 - Keep the default id. `StudioLayout` links its skip link to `admin-content`.
-- For the card-style heading, leave out `title` and render `StudioPageHeading` as the first child.
+- For the card-style heading, leave out `title` and render `PageBanner` from `@mystudio/ui/page-banner` as the first child.
 - Add English and Turkish text to the [message catalogs](../../../../docs/conventions.md#interface-text).
 - Error, empty and "not found" screens on the same route use `StudioPage` too.
 - Add the feature to the [manual testing guide](../../manual-feature-guide/SKILL.md).

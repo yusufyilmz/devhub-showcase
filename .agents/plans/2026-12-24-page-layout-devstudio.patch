@@ -1,0 +1,920 @@
+diff --git a/apps/devstudio/src/app/layout.tsx b/apps/devstudio/src/app/layout.tsx
+index b33db985f..4612fb525 100644
+--- a/apps/devstudio/src/app/layout.tsx
++++ b/apps/devstudio/src/app/layout.tsx
+@@ -88,7 +88,13 @@ function isCustomDomain(authority: string | null) {
+   return Boolean(hostname && !isHostedPageForgeHost(hostname));
+ }
+
+-export default async function RootLayout({ children }: { children: React.ReactNode }) {
++export default async function RootLayout({
++  children,
++  header,
++}: {
++  children: React.ReactNode;
++  header: React.ReactNode;
++}) {
+   const requestHeaders = await headers();
+   const path = requestHeaders.get("x-profile-path") ?? "/";
+   const customDomain = isCustomDomain(requestHeaders.get("host"));
+@@ -134,6 +140,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
+       structuredData={pageForge ? undefined : structuredData}
+     >
+       {!pageForge && <AccountPreferences initial={initialPreferences} />}
++      {header}
+       {children}
+       {showPublicCompanion && <StudioCompanion onLoginPage={path === "/login"} />}
+     </PageLayout>
+diff --git a/apps/devstudio/src/components/page-shell/PageProviders.tsx b/apps/devstudio/src/components/page-shell/PageProviders.tsx
+index 4d8563f36..2dae278ab 100644
+--- a/apps/devstudio/src/components/page-shell/PageProviders.tsx
++++ b/apps/devstudio/src/components/page-shell/PageProviders.tsx
+@@ -5,10 +5,9 @@ import type { ReactNode } from "react";
+ import { accountPreferenceSession, companionStorage } from "@internal/assistant/companion";
+ import { getMessages, type Locale } from "@internal/config/i18n";
+ import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
+-import { CompanionLayoutContext, type CompanionLayoutStorage } from "@mystudio/ui/agent-companion";
+-import { AppearanceConfigProvider } from "@mystudio/ui/appearance";
+-import { ThemeProvider, type ThemeProviderProps } from "@mystudio/ui/theme/provider";
+-import { ToastProvider, ToastViewport, useToast } from "@mystudio/ui/toast";
++import type { CompanionLayoutStorage } from "@mystudio/ui/agent-companion";
++import { PageProviders as SharedPageProviders } from "@mystudio/ui/page-shell";
++import type { ThemeProviderProps } from "@mystudio/ui/theme/provider";
+
+ import { themeStore } from "@/features/account/theme-store";
+
+@@ -38,26 +37,21 @@ export function PageProviders({
+   const activeLocale = locale ?? inheritedLocale;
+   return (
+     <LocaleProvider locale={activeLocale}>
+-      <ThemeProvider
++      <SharedPageProviders
+         accent={accent}
++        appearanceLabels={getMessages(activeLocale).appearance}
++        companionLayout={layouts}
+         defaultMode={defaultMode}
+         defaultPointerEffects
+         defaultTheme={defaultTheme}
+         portfolioTheme={portfolioTheme}
+         store={themeStore}
+       >
+-        <CompanionLayoutContext.Provider value={layouts}>
+-          <AppearanceConfigProvider labels={getMessages(activeLocale).appearance}>
+-            <ToastProvider>
+-              <RequestProvider request={request}>
+-                {children}
+-                {navigation}
+-                <StudioNotifications />
+-              </RequestProvider>
+-            </ToastProvider>
+-          </AppearanceConfigProvider>
+-        </CompanionLayoutContext.Provider>
+-      </ThemeProvider>
++        <RequestProvider request={request}>
++          {children}
++          {navigation}
++        </RequestProvider>
++      </SharedPageProviders>
+     </LocaleProvider>
+   );
+ }
+@@ -67,8 +61,3 @@ const layouts: CompanionLayoutStorage = {
+   subscribe: accountPreferenceSession.subscribe,
+   writeLayout: companionStorage.writeLayout,
+ };
+-
+-function StudioNotifications() {
+-  const { notification, close } = useToast();
+-  return <ToastViewport notification={notification} onDismiss={close} />;
+-}
+diff --git a/apps/devstudio/src/features/platform/home/HomePage.stories.tsx b/apps/devstudio/src/features/platform/home/HomePage.stories.tsx
+index 8a2f557ef..e24926bf7 100644
+--- a/apps/devstudio/src/features/platform/home/HomePage.stories.tsx
++++ b/apps/devstudio/src/features/platform/home/HomePage.stories.tsx
+@@ -34,8 +34,5 @@ export const Visitor: Story = {
+ export const PageForgeUnavailable: Story = { args: { createHref: undefined } };
+ export const Turkish: Story = { args: { locale: "tr" } };
+ export const SignedIn: Story = {
+-  args: {
+-    action: { href: "/studio", label: "Open your studio", signedIn: true },
+-    saveLocaleAction: async () => ({ saved: true }),
+-  },
++  args: { action: { href: "/studio", label: "Open your studio", signedIn: true } },
+ };
+diff --git a/apps/devstudio/src/features/platform/home/HomePage.tsx b/apps/devstudio/src/features/platform/home/HomePage.tsx
+index c9a059065..a9715c6f8 100644
+--- a/apps/devstudio/src/features/platform/home/HomePage.tsx
++++ b/apps/devstudio/src/features/platform/home/HomePage.tsx
+@@ -3,13 +3,8 @@ import type { ReactNode } from "react";
+ import { urls } from "@internal/config";
+ import type { Locale } from "@internal/config/i18n";
+ import type { PageAction } from "@internal/types";
+-import { PlatformLayout } from "@mystudio/ui/platform-layout";
+ import { PreviewThemeProvider } from "@mystudio/ui/preview-theme";
+
+-import type { LocaleSaveState } from "@/features/account/services/save-account-locale";
+-import { platformLayoutLabels } from "@/i18n/layout-labels";
+-import { PageLanguage } from "@/i18n/PageLanguage";
+-
+ import { HomeCTASection } from "./sections/HomeCTASection";
+ import { HomeFAQSection } from "./sections/HomeFAQSection";
+ import { HomeHeroSection } from "./sections/HomeHeroSection";
+@@ -33,35 +28,20 @@ function templateHref(starter?: string) {
+
+ /** The V12 homepage: every region reuses the established homepage compositions. */
+ export function HomePage({
+-  accountMenu,
+   action,
+   chatLauncher,
+   createHref,
+   locale = "en",
+-  saveLocaleAction,
+ }: {
+-  accountMenu?: ReactNode;
+   action: PageAction;
+   chatLauncher?: ReactNode;
+   /** PageForge creation route; omitted when PageForge is unavailable. */
+   createHref?: string;
+   locale?: Locale;
+-  saveLocaleAction?: (locale: Locale) => Promise<LocaleSaveState>;
+ }) {
+-  // Keep the footer controls clear of the floating assistant at its default dock.
+   return (
+-    <PlatformLayout
+-      accountMenu={accountMenu}
+-      // Sections below the first are rendered only as they near the viewport.
+-      className="[--footer-control-inset:clamp(0px,760px-50vw,9rem)] max-md:pb-20 [&>main]:overflow-x-clip [&>main>section:not(:first-child)]:[contain-intrinsic-size:auto_720px] [&>main>section:not(:first-child)]:[content-visibility:auto]"
+-      contentId="home-content"
+-      createHref={createHref}
+-      footerLanguage={<PageLanguage homePage locale={locale} saveLocaleAction={saveLocaleAction} />}
+-      headerLanguage={
+-        <PageLanguage compact homePage locale={locale} saveLocaleAction={saveLocaleAction} />
+-      }
+-      {...platformLayoutLabels(locale, action)}
+-    >
++    // Sections below the first are rendered only as they near the viewport.
++    <div className="overflow-x-clip [&>section:not(:first-child)]:[contain-intrinsic-size:auto_720px] [&>section:not(:first-child)]:[content-visibility:auto]">
+       <HomeHeroSection action={action} createHref={createHref} locale={locale} />
+       <HomeWebsitesSection
+         hrefs={{
+@@ -93,6 +73,6 @@ export function HomePage({
+       </PreviewThemeProvider>
+       <HomeFAQSection locale={locale} />
+       <HomeCTASection action={action} createHref={createHref} locale={locale} />
+-    </PlatformLayout>
++    </div>
+   );
+ }
+diff --git a/apps/devstudio/src/features/platform/home/home-route.tsx b/apps/devstudio/src/features/platform/home/home-route.tsx
+index 85843eda5..ca36386ec 100644
+--- a/apps/devstudio/src/features/platform/home/home-route.tsx
++++ b/apps/devstudio/src/features/platform/home/home-route.tsx
+@@ -1,14 +1,12 @@
+ import { HomeChatLauncher, PublicChat } from "@internal/assistant/chat/ui";
+ import { StudioCompanion } from "@internal/assistant/companion/ui";
+-import { getMessages, type Locale } from "@internal/config/i18n";
+-import type { PageAction } from "@internal/types";
++import type { Locale } from "@internal/config/i18n";
+
+-import { ProfileMenu } from "@/components/account-menu";
+-import { saveAccountLocaleAction } from "@/features/account/services/save-account-locale";
+ import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
+ import { newSitePath } from "@/features/pageforge/routes";
+ import { getHomeAction } from "@/features/platform/home/get-home-links";
+ import { HomePage } from "@/features/platform/home/HomePage";
++import { localizeAction } from "@/features/platform/home/localize-action";
+
+ /** The English homepage at `/` and the Turkish homepage at `/tr` share this route body. */
+ export async function renderHome(locale: Locale, preview = false) {
+@@ -19,12 +17,10 @@ export async function renderHome(locale: Locale, preview = false) {
+   return (
+     <>
+       <HomePage
+-        accountMenu={action.signedIn ? <ProfileMenu action={action} /> : null}
+         action={action}
+         chatLauncher={<HomeChatLauncher locale={locale} signedIn={action.signedIn} />}
+         createHref={createHref}
+         locale={locale}
+-        saveLocaleAction={action.signedIn ? saveAccountLocaleAction : undefined}
+       />
+       <StudioCompanion
+         locale={locale}
+@@ -34,12 +30,3 @@ export async function renderHome(locale: Locale, preview = false) {
+     </>
+   );
+ }
+-
+-/** Services return English labels; the homepage swaps in the catalog label for the locale. */
+-function localizeAction(action: PageAction, locale: Locale): PageAction {
+-  const { homeHeroSection } = getMessages(locale).home;
+-  return {
+-    ...action,
+-    label: action.signedIn ? homeHeroSection.openStudio : homeHeroSection.createWebsite,
+-  };
+-}
+diff --git a/apps/devstudio/src/features/platform/legal/LegalPage.tsx b/apps/devstudio/src/features/platform/legal/LegalPage.tsx
+index 8662b2b26..41133f3ca 100644
+--- a/apps/devstudio/src/features/platform/legal/LegalPage.tsx
++++ b/apps/devstudio/src/features/platform/legal/LegalPage.tsx
+@@ -1,12 +1,9 @@
+ import type { Locale } from "@internal/config/i18n";
+ import { getMessages } from "@internal/config/i18n";
+ import { Card } from "@mystudio/ui/card";
+-import { PlatformLayout } from "@mystudio/ui/platform-layout";
+ import { Section } from "@mystudio/ui/section";
+ import { SectionHeading } from "@mystudio/ui/section-heading";
+
+-import { platformLayoutLabels } from "@/i18n/layout-labels";
+-
+ export function LegalPage({
+   policy,
+   locale = "en",
+@@ -17,11 +14,7 @@ export function LegalPage({
+   const legal = getMessages(locale).legal;
+   const document = legal[policy];
+   return (
+-    <PlatformLayout
+-      contentId="legal-content"
+-      {...platformLayoutLabels(locale)}
+-      mainClassName="px-md py-xl sm:py-2xl"
+-    >
++    <div className="px-md py-xl sm:py-2xl">
+       <Section
+         aria-labelledby="legal-heading"
+         className="px-0 py-0"
+@@ -65,6 +58,6 @@ export function LegalPage({
+           </Card>
+         </div>
+       </Section>
+-    </PlatformLayout>
++    </div>
+   );
+ }
+diff --git a/apps/devstudio/uitests/e2e/home/page-layouts.spec.ts b/apps/devstudio/uitests/e2e/home/page-layouts.spec.ts
+index 92e13a98c..7c980b41e 100644
+--- a/apps/devstudio/uitests/e2e/home/page-layouts.spec.ts
++++ b/apps/devstudio/uitests/e2e/home/page-layouts.spec.ts
+@@ -3,7 +3,7 @@ import { expect, test } from "../support/fixture-owners";
+ test("Platform navigation, footer language and theme work across sizes", async ({ page }) => {
+   await page.goto("/");
+   const banner = page.getByRole("banner");
+-  await expect(page.getByRole("main")).toHaveId("home-content");
++  await expect(page.getByRole("main")).toHaveId("page-content");
+   await expect(banner.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/login");
+   const menu = banner.getByRole("button", { name: "Open navigation" });
+   if (await menu.isVisible()) await menu.click();
+@@ -21,7 +21,7 @@ test("Platform navigation, footer language and theme work across sizes", async (
+   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
+   await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
+   await footer.locator('a[href="/auth/privacy"]').click();
+-  await expect(page.getByRole("main")).toHaveId("legal-content");
++  await expect(page.getByRole("main")).toHaveId("page-content");
+   await expect(banner.locator('a[data-slot="brand"]')).toHaveAttribute("href", "/tr");
+   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+ });
+@@ -36,7 +36,7 @@ test("Studio shows workspace controls and keeps the editor free of the footer",
+   await expect(banner).toHaveAttribute("data-context", "studio");
+   await expect(banner.getByRole("button", { name: "Profile menu" })).toBeVisible();
+   await expect(page.getByRole("contentinfo").locator('a[href="/studio"]')).toBeVisible();
+-  await expect(page.getByRole("main")).toHaveId("admin-content");
++  await expect(page.getByRole("main")).toHaveId("page-content");
+   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+   await page.goto(`/${username}/edit`);
+   await expect(banner).toHaveAttribute("data-context", "studio");
+diff --git a/apps/devstudio/uitests/e2e/studio/pageforge/handle-paths.spec.ts b/apps/devstudio/uitests/e2e/studio/pageforge/handle-paths.spec.ts
+index f4fb021a0..6222b3cc4 100644
+--- a/apps/devstudio/uitests/e2e/studio/pageforge/handle-paths.spec.ts
++++ b/apps/devstudio/uitests/e2e/studio/pageforge/handle-paths.spec.ts
+@@ -157,6 +157,10 @@ test("published authored pages own optional app paths and retain aliases without
+     expect(html.match(/<html[^>]*>/)?.[0]).not.toContain('data-theme="platform"');
+     expect((await request.get(`/${handle}/missing-app`)).status()).toBe(404);
+   }
++  // A published site keeps one `main` and gets no MyStudio header.
++  await page.goto(`/${handle}/jobs`);
++  await expect(page.locator("main")).toHaveCount(1);
++  await expect(page.getByRole("banner")).toHaveCount(0);
+   const collection = (slug: string, successful: boolean) =>
+     rpc(
+       "pageforge_write_collection",
+diff --git a/apps/devstudio/src/app/@footer/[...rest]/page.tsx b/apps/devstudio/src/app/@footer/[...rest]/page.tsx
+new file mode 100644
+index 000000000..6e2c2f681
+--- /dev/null
++++ b/apps/devstudio/src/app/@footer/[...rest]/page.tsx
+@@ -0,0 +1,14 @@
++import { SiteFooter } from "@/components/site-footer";
++import { getPageChrome } from "@/features/site/utils/page-chrome";
++
++// The catch-all matches every other URL, so client navigation never keeps a stale footer.
++export default async function FooterSlot({
++  params,
++  searchParams,
++}: {
++  params: Promise<{ rest: string[] }>;
++  searchParams: Promise<{ chat?: string }>;
++}) {
++  const { rest } = await params;
++  return <SiteFooter chrome={getPageChrome(rest, await searchParams)} />;
++}
+diff --git a/apps/devstudio/src/app/@footer/default.tsx b/apps/devstudio/src/app/@footer/default.tsx
+new file mode 100644
+index 000000000..5d83c0132
+--- /dev/null
++++ b/apps/devstudio/src/app/@footer/default.tsx
+@@ -0,0 +1,3 @@
++export default function DefaultHeader() {
++  return null;
++}
+diff --git a/apps/devstudio/src/app/@footer/page.tsx b/apps/devstudio/src/app/@footer/page.tsx
+new file mode 100644
+index 000000000..1ace2b280
+--- /dev/null
++++ b/apps/devstudio/src/app/@footer/page.tsx
+@@ -0,0 +1,10 @@
++import { SiteFooter } from "@/components/site-footer";
++import { getPageChrome } from "@/features/site/utils/page-chrome";
++
++export default async function HomeFooterSlot({
++  searchParams,
++}: {
++  searchParams: Promise<{ chat?: string }>;
++}) {
++  return <SiteFooter chrome={getPageChrome([], await searchParams)} />;
++}
+diff --git a/apps/devstudio/src/app/@header/[...rest]/page.tsx b/apps/devstudio/src/app/@header/[...rest]/page.tsx
+new file mode 100644
+index 000000000..746ee7011
+--- /dev/null
++++ b/apps/devstudio/src/app/@header/[...rest]/page.tsx
+@@ -0,0 +1,14 @@
++import { SiteHeader } from "@/components/site-header";
++import { getPageChrome } from "@/features/site/utils/page-chrome";
++
++// The catch-all matches every other URL, so client navigation never keeps a stale header.
++export default async function HeaderSlot({
++  params,
++  searchParams,
++}: {
++  params: Promise<{ rest: string[] }>;
++  searchParams: Promise<{ chat?: string }>;
++}) {
++  const { rest } = await params;
++  return <SiteHeader chrome={getPageChrome(rest, await searchParams)} />;
++}
+diff --git a/apps/devstudio/src/app/@header/default.tsx b/apps/devstudio/src/app/@header/default.tsx
+new file mode 100644
+index 000000000..5d83c0132
+--- /dev/null
++++ b/apps/devstudio/src/app/@header/default.tsx
+@@ -0,0 +1,3 @@
++export default function DefaultHeader() {
++  return null;
++}
+diff --git a/apps/devstudio/src/app/@header/page.tsx b/apps/devstudio/src/app/@header/page.tsx
+new file mode 100644
+index 000000000..904045abb
+--- /dev/null
++++ b/apps/devstudio/src/app/@header/page.tsx
+@@ -0,0 +1,10 @@
++import { SiteHeader } from "@/components/site-header";
++import { getPageChrome } from "@/features/site/utils/page-chrome";
++
++export default async function HomeHeaderSlot({
++  searchParams,
++}: {
++  searchParams: Promise<{ chat?: string }>;
++}) {
++  return <SiteHeader chrome={getPageChrome([], await searchParams)} />;
++}
+diff --git a/apps/devstudio/src/components/site-footer/SiteFooter.tsx b/apps/devstudio/src/components/site-footer/SiteFooter.tsx
+new file mode 100644
+index 000000000..8299f840d
+--- /dev/null
++++ b/apps/devstudio/src/components/site-footer/SiteFooter.tsx
+@@ -0,0 +1,76 @@
++import { PageFooter } from "@mystudio/ui/footer";
++
++import { studioFieldClass } from "@/components/studio-shell";
++import { saveAccountLocaleAction } from "@/features/account/services/save-account-locale";
++import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
++import { newSitePath } from "@/features/pageforge/routes";
++import { getHomeAction } from "@/features/platform/home/get-home-links";
++import { localizeAction } from "@/features/platform/home/localize-action";
++import type { PageChrome } from "@/features/site/utils/page-chrome";
++import { getInterfaceLocale } from "@/i18n/get-interface-locale";
++import { platformLayoutLabels, studioLayoutLabels } from "@/i18n/layout-labels";
++import { PageLanguage } from "@/i18n/PageLanguage";
++
++/** Loads what the footer of this URL needs. Editors have none. */
++export async function SiteFooter({ chrome }: { chrome: PageChrome }) {
++  if (!chrome) return null;
++
++  if (chrome.kind === "legal") {
++    const { footerGroups, footerLabels, homeHref } = platformLayoutLabels(
++      await getInterfaceLocale(chrome.path),
++    );
++    return (
++      <PageFooter
++        footerGroups={footerGroups}
++        footerLabels={footerLabels}
++        homeHref={homeHref}
++        variant="platform"
++      />
++    );
++  }
++
++  if (chrome.kind === "home") {
++    const { locale } = chrome;
++    const action = localizeAction(await getHomeAction(), locale);
++    const { footerGroups, footerLabels, homeHref } = platformLayoutLabels(locale, action);
++    return (
++      // Keep the footer controls clear of the floating assistant at its default dock.
++      <div className="[--footer-control-inset:clamp(0px,760px-50vw,9rem)] max-md:pb-20">
++        <PageFooter
++          createHref={isPageForgeEnabled() ? newSitePath : undefined}
++          footerGroups={footerGroups}
++          footerLabels={footerLabels}
++          homeHref={homeHref}
++          language={
++            <PageLanguage
++              homePage
++              locale={locale}
++              saveLocaleAction={action.signedIn ? saveAccountLocaleAction : undefined}
++            />
++          }
++          variant="platform"
++        />
++      </div>
++    );
++  }
++
++  if (chrome.path.endsWith("/edit")) return null;
++  const action = await getHomeAction();
++  const locale = await getInterfaceLocale(chrome.path);
++  const { footerGroups, footerLabels, homeHref } = studioLayoutLabels(locale, []);
++  return (
++    <div className={`contents ${studioFieldClass}`}>
++      <PageFooter
++        footerGroups={footerGroups}
++        footerLabels={footerLabels}
++        homeHref={homeHref}
++        language={
++          action.signedIn && (
++            <PageLanguage locale={locale} saveLocaleAction={saveAccountLocaleAction} />
++          )
++        }
++        variant="platform"
++      />
++    </div>
++  );
++}
+diff --git a/apps/devstudio/src/components/site-footer/index.ts b/apps/devstudio/src/components/site-footer/index.ts
+new file mode 100644
+index 000000000..a0c8466dc
+--- /dev/null
++++ b/apps/devstudio/src/components/site-footer/index.ts
+@@ -0,0 +1 @@
++export { SiteFooter } from "./SiteFooter";
+diff --git a/apps/devstudio/src/components/site-header/PlatformHeader.tsx b/apps/devstudio/src/components/site-header/PlatformHeader.tsx
+new file mode 100644
+index 000000000..2fbf678f9
+--- /dev/null
++++ b/apps/devstudio/src/components/site-header/PlatformHeader.tsx
+@@ -0,0 +1,67 @@
++import type { ReactNode } from "react";
++
++import { ArrowUpRight } from "lucide-react";
++
++import type { Locale } from "@internal/config/i18n";
++import { Brand } from "@mystudio/ui/brand";
++import { Button } from "@mystudio/ui/button";
++import { PageHeader } from "@mystudio/ui/header";
++import { ThemeToggle } from "@mystudio/ui/theme-toggle";
++
++import { platformLayoutLabels } from "@/i18n/layout-labels";
++
++export type PlatformHeaderProps = {
++  accountMenu?: ReactNode;
++  /** The homepage's own action. Other product pages offer sign-in and link back to the homepage. */
++  homeAction?: { href: string; signedIn: boolean };
++  language?: ReactNode;
++  locale: Locale;
++};
++
++/** The header of MyStudio's product pages. */
++export function PlatformHeader({
++  accountMenu,
++  homeAction,
++  language,
++  locale,
++}: PlatformHeaderProps) {
++  const { action, companionLabels, homeHref, labels, links } = platformLayoutLabels(
++    locale,
++    homeAction,
++  );
++  return (
++    <PageHeader
++      actions={
++        <>
++          <Button
++            className={accountMenu ? "max-md:hidden" : undefined}
++            href={action.href}
++            size="lg"
++            variant="outline"
++          >
++            {action.signedIn ? labels.myStudio : labels.signIn}
++            <ArrowUpRight aria-hidden="true" size={14} />
++          </Button>
++          {accountMenu}
++        </>
++      }
++      brand={
++        <Brand aria-label="MyStudio" className="max-[560px]:[&>span]:hidden" href={homeHref} />
++      }
++      closeLabel={labels.closeMenu}
++      context="public"
++      links={links}
++      menuLabel={labels.menu}
++      navigationLabel={labels.navigation}
++      settings={
++        <>
++          {language && <div className="hidden md:block">{language}</div>}
++          <ThemeToggle
++            companionLabels={companionLabels}
++            labels={{ dark: labels.switchToDark, light: labels.switchToLight }}
++          />
++        </>
++      }
++    />
++  );
++}
+diff --git a/apps/devstudio/src/components/site-header/SiteHeader.tsx b/apps/devstudio/src/components/site-header/SiteHeader.tsx
+new file mode 100644
+index 000000000..63fc4aab4
+--- /dev/null
++++ b/apps/devstudio/src/components/site-header/SiteHeader.tsx
+@@ -0,0 +1,77 @@
++import { getMessages } from "@internal/config/i18n";
++import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
++import { pageForgeIdSchema } from "@internal/types";
++
++import { ProfileMenu } from "@/components/account-menu";
++import { InterfaceLanguageForm } from "@/features/account/components/InterfaceLanguageForm";
++import {
++  saveAccountLocaleAction,
++  saveStudioLocaleAction,
++} from "@/features/account/services/save-account-locale";
++import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
++import { sitePath, sitesPath } from "@/features/pageforge/routes";
++import { getHomeAction } from "@/features/platform/home/get-home-links";
++import { localizeAction } from "@/features/platform/home/localize-action";
++import type { PageChrome } from "@/features/site/utils/page-chrome";
++import { getInterfaceLocale } from "@/i18n/get-interface-locale";
++import { PageLanguage } from "@/i18n/PageLanguage";
++
++import { PlatformHeader } from "./PlatformHeader";
++import { StudioHeader } from "./StudioHeader";
++
++/** Loads what the header of this URL needs. */
++export async function SiteHeader({ chrome }: { chrome: PageChrome }) {
++  if (!chrome) return null;
++  if (chrome.kind === "legal")
++    return <PlatformHeader locale={await getInterfaceLocale(chrome.path)} />;
++
++  if (chrome.kind === "home") {
++    const { locale } = chrome;
++    const action = localizeAction(await getHomeAction(), locale);
++    return (
++      <PlatformHeader
++        accountMenu={action.signedIn ? <ProfileMenu action={action} /> : null}
++        homeAction={action}
++        language={
++          <PageLanguage
++            compact
++            homePage
++            locale={locale}
++            saveLocaleAction={action.signedIn ? saveAccountLocaleAction : undefined}
++          />
++        }
++        locale={locale}
++      />
++    );
++  }
++
++  const { path } = chrome;
++  const action = await getHomeAction();
++  const locale = await getInterfaceLocale(path);
++  const canBuild = action.signedIn && isPageForgeEnabled();
++  const id = pageForgeIdSchema.safeParse(path.split("/")[3]);
++  const activeSite =
++    canBuild && id.success && path.startsWith(`${sitesPath}/`)
++      ? await getPageForgeDrafts()
++          .then((drafts) => drafts.readSite(id.data))
++          .catch(() => null)
++      : null;
++  const links = canBuild
++    ? [{ href: sitesPath, label: getMessages(locale).studio.shell.sites }]
++    : [];
++  if (activeSite) links.push({ href: sitePath(activeSite.id), label: activeSite.settings.title });
++  return (
++    <StudioHeader
++      links={links}
++      locale={locale}
++      tools={
++        <>
++          {action.signedIn && (
++            <InterfaceLanguageForm action={saveStudioLocaleAction} compact locale={locale} />
++          )}
++          <ProfileMenu action={action} protectDraft={path.endsWith("/edit")} />
++        </>
++      }
++    />
++  );
++}
+diff --git a/apps/devstudio/src/components/site-header/StudioHeader.tsx b/apps/devstudio/src/components/site-header/StudioHeader.tsx
+new file mode 100644
+index 000000000..39ecc6f22
+--- /dev/null
++++ b/apps/devstudio/src/components/site-header/StudioHeader.tsx
+@@ -0,0 +1,44 @@
++import type { ReactNode } from "react";
++
++import type { Locale } from "@internal/config/i18n";
++import { Brand } from "@mystudio/ui/brand";
++import { PageHeader } from "@mystudio/ui/header";
++import { ThemeToggle } from "@mystudio/ui/theme-toggle";
++
++import { studioFieldClass } from "@/components/studio-shell";
++import { studioLayoutLabels } from "@/i18n/layout-labels";
++
++export type StudioHeaderProps = {
++  /** Links to the workspace pages this member may open, after "Workspace". */
++  links: { href: string; label: string }[];
++  locale: Locale;
++  /** Account and workspace controls at the end of the header. */
++  tools?: ReactNode;
++};
++
++/** The header of the signed-in workspace. */
++export function StudioHeader({ links, locale, tools }: StudioHeaderProps) {
++  const copy = studioLayoutLabels(locale, links);
++  return (
++    // `contents` keeps the header sticky against the page rather than this wrapper.
++    <div className={`contents ${studioFieldClass}`}>
++      <PageHeader
++        actions={tools}
++        brand={
++          <Brand aria-label="MyStudio" className="max-lg:[&>span]:hidden" href={copy.homeHref} />
++        }
++        closeLabel={copy.labels.closeMenu}
++        context="studio"
++        links={copy.links}
++        menuLabel={copy.labels.navigation}
++        navigationLabel={copy.labels.navigation}
++        settings={
++          <ThemeToggle
++            companionLabels={copy.companionLabels}
++            labels={{ dark: copy.labels.switchToDark, light: copy.labels.switchToLight }}
++          />
++        }
++      />
++    </div>
++  );
++}
+diff --git a/apps/devstudio/src/components/site-header/index.ts b/apps/devstudio/src/components/site-header/index.ts
+new file mode 100644
+index 000000000..6673ba5c8
+--- /dev/null
++++ b/apps/devstudio/src/components/site-header/index.ts
+@@ -0,0 +1,3 @@
++export { PlatformHeader, type PlatformHeaderProps } from "./PlatformHeader";
++export { SiteHeader } from "./SiteHeader";
++export { StudioHeader, type StudioHeaderProps } from "./StudioHeader";
+diff --git a/apps/devstudio/src/components/studio-shell/index.ts b/apps/devstudio/src/components/studio-shell/index.ts
+new file mode 100644
+index 000000000..ad97b4f41
+--- /dev/null
++++ b/apps/devstudio/src/components/studio-shell/index.ts
+@@ -0,0 +1 @@
++export { studioFieldClass } from "./styles";
+diff --git a/apps/devstudio/src/components/studio-shell/styles.ts b/apps/devstudio/src/components/studio-shell/styles.ts
+new file mode 100644
+index 000000000..afbbca227
+--- /dev/null
++++ b/apps/devstudio/src/components/studio-shell/styles.ts
+@@ -0,0 +1,3 @@
++/** Turns off portfolio fonts and corners, and styles the plain form fields of Studio screens. */
++export const studioFieldClass =
++  "admin-shell [&_input:not([type=checkbox])]:w-full [&_input:not([type=checkbox])]:min-w-0 [&_input:not([type=checkbox])]:rounded-lg [&_input:not([type=checkbox])]:border [&_input:not([type=checkbox])]:border-border [&_input:not([type=checkbox])]:bg-[color-mix(in_srgb,var(--background)_70%,transparent)] [&_input:not([type=checkbox])]:px-[13px] [&_input:not([type=checkbox])]:py-[11px] [&_input:not([type=checkbox])]:font-[13px/1.7_var(--font-geist-sans),sans-serif] [&_input:not([type=checkbox])]:text-foreground [&_input:not([type=checkbox])]:outline-offset-1 [&_textarea]:min-h-[118px] [&_textarea]:w-full [&_textarea]:min-w-0 [&_textarea]:resize-y [&_textarea]:rounded-lg [&_textarea]:border [&_textarea]:border-border [&_textarea]:bg-[color-mix(in_srgb,var(--background)_70%,transparent)] [&_textarea]:px-[13px] [&_textarea]:py-[11px] [&_textarea]:font-[13px/1.7_var(--font-geist-sans),sans-serif] [&_textarea]:text-foreground [&_textarea]:outline-offset-1 [&_select]:h-auto [&_select]:min-h-10 [&_select]:w-full [&_select]:min-w-0 [&_select]:rounded-lg [&_select]:border [&_select]:border-border [&_select]:bg-[color-mix(in_srgb,var(--background)_70%,transparent)] [&_select]:px-[13px] [&_select]:py-2 [&_select]:font-[13px/1.7_var(--font-geist-sans),sans-serif] [&_select]:text-foreground [&_select]:outline-offset-1 [&_select:has(+svg)]:pe-8 [&_input:focus]:border-primary [&_textarea:focus]:border-primary [&_select:focus]:border-primary";
+diff --git a/apps/devstudio/src/features/platform/home/localize-action.ts b/apps/devstudio/src/features/platform/home/localize-action.ts
+new file mode 100644
+index 000000000..650ceaa29
+--- /dev/null
++++ b/apps/devstudio/src/features/platform/home/localize-action.ts
+@@ -0,0 +1,11 @@
++import { getMessages, type Locale } from "@internal/config/i18n";
++import type { PageAction } from "@internal/types";
++
++/** Services return English labels; the homepage swaps in the catalog label for the locale. */
++export function localizeAction(action: PageAction, locale: Locale): PageAction {
++  const { homeHeroSection } = getMessages(locale).home;
++  return {
++    ...action,
++    label: action.signedIn ? homeHeroSection.openStudio : homeHeroSection.createWebsite,
++  };
++}
+diff --git a/apps/devstudio/src/features/site/utils/page-chrome.test.ts b/apps/devstudio/src/features/site/utils/page-chrome.test.ts
+new file mode 100644
+index 000000000..5a63c9b6d
+--- /dev/null
++++ b/apps/devstudio/src/features/site/utils/page-chrome.test.ts
+@@ -0,0 +1,51 @@
++import { describe, expect, it } from "vitest";
++
++import { getPageChrome } from "./page-chrome";
++
++const path = (url: string) => url.split("/").filter(Boolean);
++
++describe("getPageChrome", () => {
++  it("tells the home page from the legal pages", () => {
++    expect(getPageChrome(path("/"))).toEqual({ kind: "home", locale: "en" });
++    expect(getPageChrome(path("/tr"))).toEqual({ kind: "home", locale: "tr" });
++    for (const url of ["/auth/privacy", "/auth/terms"])
++      expect(getPageChrome(path(url))).toEqual({ kind: "legal", path: url });
++  });
++
++  it("shows nothing on the home chat preview", () => {
++    expect(getPageChrome(path("/"), { chat: "preview" })).toBeNull();
++  });
++
++  it("shows the Studio header on Studio screens and editors", () => {
++    for (const url of [
++      "/studio",
++      "/studio/sites/a/pages/b",
++      "/studio/sites/a/pages/b/edit",
++      "/john/edit",
++      "/john/review",
++    ])
++      expect(getPageChrome(path(url)), url).toEqual({ kind: "studio", path: url });
++  });
++
++  it("shows nothing on the Studio chat and page preview", () => {
++    expect(getPageChrome(path("/studio/chat"))).toBeNull();
++    expect(getPageChrome(path("/studio/sites/a/pages/b/preview"))).toBeNull();
++  });
++
++  it("shows nothing on published sites and every other page", () => {
++    for (const url of [
++      "/john",
++      "/john/about",
++      "/john/access",
++      "/john/chat",
++      "/john/studio",
++      "/john/blog/edit",
++      "/login",
++      "/portfolios/examples/engineer",
++      "/studio-engineer",
++      "/trx",
++      "/auth/other",
++    ])
++      expect(getPageChrome(path(url)), url).toBeNull();
++  });
++});
+diff --git a/apps/devstudio/src/features/site/utils/page-chrome.ts b/apps/devstudio/src/features/site/utils/page-chrome.ts
+new file mode 100644
+index 000000000..015c354c6
+--- /dev/null
++++ b/apps/devstudio/src/features/site/utils/page-chrome.ts
+@@ -0,0 +1,36 @@
++export type PageChrome =
++  | { kind: "home"; locale: "en" | "tr" }
++  | { kind: "legal"; path: string }
++  | { kind: "studio"; path: string }
++  | null;
++
++/**
++ * Which header and footer a URL gets. `segments` come after the proxy rewrite, so a custom domain
++ * reads as its hosted site.
++ */
++export function getPageChrome(
++  segments: readonly string[],
++  query: { chat?: string } = {},
++): PageChrome {
++  const [first, second] = segments;
++  const last = segments.at(-1);
++  const path = `/${segments.join("/")}`;
++
++  if (segments.length === 0)
++    return query.chat === "preview" ? null : { kind: "home", locale: "en" };
++  if (segments.length === 1 && first === "tr") return { kind: "home", locale: "tr" };
++  if (segments.length === 2 && first === "auth" && (second === "privacy" || second === "terms"))
++    return { kind: "legal", path };
++  if (first === "studio") {
++    const chat = segments.length === 2 && second === "chat";
++    const preview =
++      segments.length === 6 &&
++      second === "sites" &&
++      segments[3] === "pages" &&
++      last === "preview";
++    return chat || preview ? null : { kind: "studio", path };
++  }
++  if (segments.length === 2 && (second === "edit" || second === "review"))
++    return { kind: "studio", path };
++  return null;
++}
+diff --git a/apps/devstudio/uitests/e2e/home/page-chrome.spec.ts b/apps/devstudio/uitests/e2e/home/page-chrome.spec.ts
+new file mode 100644
+index 000000000..039dfc725
+--- /dev/null
++++ b/apps/devstudio/uitests/e2e/home/page-chrome.spec.ts
+@@ -0,0 +1,90 @@
++import { expect, type Page, test } from "@playwright/test";
++
++import { seedFixtureOwner, signInAs } from "../support/fixture-owners";
++
++type NextWindow = { next: { router: { push: (href: string) => void } } };
++
++// The home page uses plain anchors, so drive the app router the way a `<Link>` does.
++const push = (page: Page, url: string) =>
++  page.evaluate((href) => (window as unknown as NextWindow).next.router.push(href), url);
++
++/** Every URL has one `main`. A top-level header exists only where the app draws one. */
++async function expectFrame(page: Page, context: "public" | "studio" | null) {
++  await expect(page.locator("main")).toHaveCount(1);
++  await expect(page.locator("main")).toHaveId("page-content");
++  const banner = page.getByRole("banner");
++  if (context) await expect(banner).toHaveAttribute("data-context", context);
++  else await expect(banner).toHaveCount(0);
++}
++
++test("the header follows the URL across client navigation", async ({ page }) => {
++  await page.goto("/");
++  await expectFrame(page, "public");
++  // A full reload would drop this marker, so it proves the navigation stayed on the client.
++  await page.evaluate(() => Object.assign(window, { sameDocument: true }));
++
++  for (const [url, context] of [
++    ["/login", null],
++    ["/auth/privacy", "public"],
++    ["/portfolios/examples/maya-chen", null],
++    ["/tr", "public"],
++  ] as const) {
++    await push(page, url);
++    await expect(page).toHaveURL(url);
++    await expectFrame(page, context);
++  }
++
++  await page.goBack();
++  await expectFrame(page, null);
++  expect(await page.evaluate(() => "sameDocument" in window)).toBe(true);
++});
++
++test("each URL gets its own frame on a full load", async ({ page }) => {
++  for (const url of ["/tr", "/auth/privacy", "/auth/terms"]) {
++    await page.goto(url);
++    await expectFrame(page, "public");
++    await expect(page.getByRole("contentinfo")).toHaveCount(1);
++  }
++  for (const url of ["/login", "/portfolios/examples/maya-chen", "/?chat=preview"]) {
++    await page.goto(url);
++    await expectFrame(page, null);
++  }
++});
++
++test("the skip link speaks the page language and moves focus to the content", async ({ page }) => {
++  await page.goto("/tr");
++  const skip = page.getByRole("link", { name: "İçeriğe geç" });
++  await expect(skip).toHaveAttribute("href", "#page-content");
++  await page.keyboard.press("Tab");
++  await expect(skip).toBeFocused();
++  await page.keyboard.press("Enter");
++  await expect(page.locator("main")).toBeFocused();
++
++  // A published portfolio brings its own skip link, so the app's link steps aside.
++  await page.goto("/portfolios/examples/maya-chen");
++  await expect(page.locator('a[href="#page-content"]')).toBeHidden();
++  await page.keyboard.press("Tab");
++  await expect(page.locator("a:focus")).toHaveAttribute("data-slot", "skip-link");
++  await expect(page.locator("a:focus")).not.toHaveAttribute("href", "#page-content");
++});
++
++test("Studio URLs get the Studio header and route handlers still answer", async ({
++  context,
++  page,
++  request,
++}) => {
++  const owner = await seedFixtureOwner(request, "starter");
++  await signInAs(context, owner);
++
++  for (const url of ["/studio", "/studio/account", `/${owner.username}/edit`]) {
++    await page.goto(url);
++    await expect(page).toHaveURL(url);
++    await expectFrame(page, "studio");
++  }
++  for (const url of ["/studio/chat", `/${owner.username}`]) {
++    await page.goto(url);
++    await expectFrame(page, null);
++  }
++  for (const url of ["/robots.txt", "/sitemap.xml", "/portfolios/examples/maya-chen/cv.pdf"])
++    expect((await page.request.get(url)).status(), url).toBe(200);
++});

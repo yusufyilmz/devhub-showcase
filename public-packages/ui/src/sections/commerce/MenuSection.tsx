@@ -1,3 +1,4 @@
+import { Media } from "../../displays/media";
 import { Section } from "../../section/section";
 import { SectionHeading } from "../../section/section-heading";
 import { CollectionFrame } from "../CollectionFrame";
@@ -68,13 +69,11 @@ function MenuEditorial({ section, layout, categories = [], availability }: MenuS
         }
       >
         {feature && (
-          // biome-ignore lint/performance/noImgElement: Consumer media loads in the browser without a server proxy.
-          <img
-            alt={feature.title}
-            className="aspect-[4/3] w-full rounded-xl object-cover"
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            src={feature.imageUrl}
+          <Media
+            className="aspect-[4/3] w-full rounded-xl"
+            imageUrl={feature.imageUrl}
+            presentation="cover"
+            title={feature.title}
           />
         )}
         <div className="grid min-w-0 gap-md self-center">

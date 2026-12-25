@@ -1,7 +1,11 @@
 import { type ReactNode, useLayoutEffect, useMemo } from "react";
 
 import { LucideProvider } from "@mystudio/ui/icons";
-import { appearanceOptions, interfaceThemePresets } from "@mystudio/ui/theme/appearance";
+import {
+  appearanceAttributes,
+  appearanceOptions,
+  interfaceThemePresets,
+} from "@mystudio/ui/theme/appearance";
 
 import { iconSizes, iconStrokes } from "../settings";
 
@@ -17,28 +21,28 @@ function themeAttributes(globals: ThemeGlobals) {
       ? "spacious"
       : preset.spacing);
   const reduced = globals.motion === "reduced";
-  return {
-    ...Object.fromEntries(
-      Object.entries(preset).map(([key, value]) => [
-        `data-${key === "container" ? "container-size" : key}`,
-        value,
-      ]),
-    ),
-    "data-animation": reduced ? "none" : preset.animation,
-    "data-brand": appearanceOptions.brand.find((choice) => choice === globals.brand),
-    "data-companion": preset.companion,
-    "data-icon-color":
+  const { attributes, style } = appearanceAttributes({
+    ...preset,
+    animation: reduced ? "none" : preset.animation,
+    "icon-color":
       appearanceOptions["icon-color"].find((choice) => choice === globals.iconColor) ??
       preset["icon-color"],
-    "data-mode": globals.mode === "dark" ? "dark" : "light",
-    "data-motion": reduced ? "reduced" : "system",
-    "data-radius":
-      appearanceOptions.radius.find((choice) => choice === globals.radius) ?? preset.radius,
-    "data-shadow":
-      appearanceOptions.shadow.find((choice) => choice === globals.shadow) ?? preset.shadow,
-    "data-spacing": spacing,
-    "data-theme": theme,
-    "data-transition": reduced ? "none" : preset.transition,
+    radius: appearanceOptions.radius.find((choice) => choice === globals.radius) ?? preset.radius,
+    shadow: appearanceOptions.shadow.find((choice) => choice === globals.shadow) ?? preset.shadow,
+    spacing,
+    transition: reduced ? "none" : preset.transition,
+  });
+  const mode = globals.mode === "dark" ? "dark" : "light";
+  return {
+    attributes: {
+      ...attributes,
+      "data-brand": appearanceOptions.brand.find((choice) => choice === globals.brand),
+      "data-mode": mode,
+      "data-motion": reduced ? "reduced" : "system",
+      "data-theme": theme,
+    },
+    mode,
+    style,
   };
 }
 
@@ -54,14 +58,14 @@ export function ThemePreview({
   fullBleed?: boolean;
   themeDocument?: boolean;
 }) {
-  const attributes = useMemo(() => themeAttributes(globals), [globals]);
-  const { "data-mode": mode, "data-companion": companion } = attributes;
-  const accent = companion === "white" ? "var(--clr-white)" : `var(--clr-${companion}-600)`;
+  const { attributes, mode, style } = useMemo(() => themeAttributes(globals), [globals]);
   useLayoutEffect(() => {
     if (!themeDocument) return;
     const root = document.documentElement;
-    const previousAccent = root.style.getPropertyValue("--companion-accent");
-    root.style.setProperty("--companion-accent", accent);
+    const previousStyle = Object.keys(style).map(
+      (key) => [key, root.style.getPropertyValue(key)] as const,
+    );
+    for (const [key, value] of Object.entries(style)) root.style.setProperty(key, value);
     const previous = Object.fromEntries(
       Object.keys(attributes).map((key) => [key, root.getAttribute(key)]),
     );
@@ -72,14 +76,14 @@ export function ThemePreview({
     }
     root.classList.toggle("dark", mode === "dark");
     return () => {
-      root.style.setProperty("--companion-accent", previousAccent);
+      for (const [key, value] of previousStyle) root.style.setProperty(key, value);
       for (const [key, value] of Object.entries(previous)) {
         if (value === null) root.removeAttribute(key);
         else root.setAttribute(key, value);
       }
       root.classList.toggle("dark", dark);
     };
-  }, [attributes, mode, accent, themeDocument]);
+  }, [attributes, mode, style, themeDocument]);
   return (
     <div
       className={
@@ -88,7 +92,7 @@ export function ThemePreview({
           : "min-h-screen bg-background p-lg text-foreground"
       }
       {...attributes}
-      style={{ "--companion-accent": accent } as React.CSSProperties}
+      style={style as React.CSSProperties}
     >
       <LucideProvider
         nonScalingStroke={globals.iconScaling === "fixed"}

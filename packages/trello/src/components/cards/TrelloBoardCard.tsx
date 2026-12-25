@@ -7,6 +7,7 @@ import { Button } from "@mystudio/ui/button";
 import { Card } from "@mystudio/ui/card";
 import { Dialog, DialogContent } from "@mystudio/ui/dialog";
 import { Flex } from "@mystudio/ui/flex";
+import { SquarePen, Trash2 } from "@mystudio/ui/icons";
 import { Typography } from "@mystudio/ui/typography";
 
 import { TRELLO_LABEL_COLORS } from "../../constants";
@@ -91,18 +92,7 @@ export const TrelloBoardCard: FC<TrelloBoardCardProps> = ({
                 size="sm"
                 variant="ghost"
               >
-                <svg
-                  aria-hidden="true"
-                  fill="none"
-                  height="16"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                  width="16"
-                >
-                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                  <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-                </svg>
+                <SquarePen aria-hidden="true" size={16} />
               </Button>
               <Button
                 aria-label="Delete board"
@@ -111,18 +101,7 @@ export const TrelloBoardCard: FC<TrelloBoardCardProps> = ({
                 size="sm"
                 variant="ghost"
               >
-                <svg
-                  aria-hidden="true"
-                  fill="none"
-                  height="16"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                  width="16"
-                >
-                  <polyline points="3,6 5,6 21,6" />
-                  <path d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2" />
-                </svg>
+                <Trash2 aria-hidden="true" size={16} />
               </Button>
             </Flex>
           </Flex>

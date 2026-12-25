@@ -19,7 +19,7 @@
   "collections/folder-stack": ["motion", "shadow"],
   "collections/list": ["shadow"],
   "displays/cover": ["gradient"],
-  "effects/scroll-button": ["motion"],
+  "effects/scroll": ["motion"],
   "feedback/avatar": ["ring"],
   "feedback/badge": ["motion", "ring", "shadow"],
   "feedback/progress": ["gradient", "motion"],

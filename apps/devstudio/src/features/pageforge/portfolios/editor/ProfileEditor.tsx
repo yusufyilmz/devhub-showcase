@@ -64,8 +64,8 @@ import { EditorWorkspace } from "@mystudio/ui/editor-workspace";
 import { Input } from "@mystudio/ui/input";
 import { useIsMobile } from "@mystudio/ui/is-mobile";
 import { Label as LibraryLabel } from "@mystudio/ui/label";
+import { PageBanner } from "@mystudio/ui/page-banner";
 import { EditorGuidance } from "@mystudio/ui/portfolio-controls";
-import { StudioPageHeading } from "@mystudio/ui/studio";
 
 import { useUserStorageSync, useUserStore } from "@/features/account/user-store";
 
@@ -535,7 +535,7 @@ export function ProfileEditor({
             items: group.items.filter((item) => availableTabs.includes(item)),
           }))}
           heading={
-            <StudioPageHeading
+            <PageBanner
               actions={
                 <>
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -588,7 +588,7 @@ export function ProfileEditor({
                 <span>{dirty ? "You have unsaved changes" : "All changes saved"}</span>
                 <span className="border-l border-border pl-3.5">Revision {saved.revision}</span>
               </div>
-            </StudioPageHeading>
+            </PageBanner>
           }
           mobile={mobile}
           notice={workspaceNotice(recovery, busy, message)}
