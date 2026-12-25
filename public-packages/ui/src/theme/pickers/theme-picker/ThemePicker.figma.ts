@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O?node-id=1336-6590
-// source=public-packages/ui/src/theme/pickers/ThemePicker.tsx
+// source=public-packages/ui/src/theme/pickers/theme-picker/ThemePicker.tsx
 // component=ThemePicker
 
 import figma from "figma";
