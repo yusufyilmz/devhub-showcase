@@ -12,16 +12,16 @@ Read the [shared prerequisites](testing/manual-testing.md#before-you-start) and 
 
 Install with `pnpm install --frozen-lockfile`. Choose the command for the change.
 
-| Command                 | Scope                                                    |
-| ----------------------- | -------------------------------------------------------- |
-| `pnpm verify:changeset` | Check release notes for changed public packages          |
-| `pnpm check`            | Read-only checks on staged files before commit           |
-| `pnpm check:health`     | Maintenance report for configured checks                 |
-| `pnpm verify`           | Repository and security checks, affected types and tests |
-| `pnpm test`             | Cached workspace unit suites via Turbo                   |
-| `pnpm test:all`         | Unit projects, then Storybook browser tests              |
-| `pnpm test:coverage`    | V8 coverage of the configured source subset              |
-| `pnpm build`            | Production workspace build                               |
+| Command                 | Scope                                                |
+| ----------------------- | ---------------------------------------------------- |
+| `pnpm verify:changeset` | Check release notes for changed public packages      |
+| `pnpm check`            | Read-only checks on staged files before commit       |
+| `pnpm check:health`     | Maintenance report for configured checks             |
+| `pnpm verify`           | Repo and security checks, affected types, fast tests |
+| `pnpm test`             | Cached workspace unit suites via Turbo               |
+| `pnpm test:all`         | Unit projects, then Storybook browser tests          |
+| `pnpm test:coverage`    | V8 coverage of the configured source subset          |
+| `pnpm build`            | Production workspace build                           |
 
 Before committing, use `pnpm check`. Turbo runs applicable staged Biome and Markdown checks alongside Gitleaks and checks for affected skills, catalogs and agent instructions. Partial commits use the staged versions. An empty index diff prints `Nothing staged`. Use `pnpm verify` to check the whole working tree before staging.
 
@@ -29,7 +29,8 @@ The Git hook runs `pnpm precommit`. After `pnpm lint:staged` applies fixes, `pnp
 
 `pnpm verify` starts with the repository checks, the dependency audit and the staged secret scan in parallel. The repository checks cover lint, boundaries, skills, catalogs, `DESIGN.md` values and documentation. It runs the root TypeScript check before workspace typechecks.
 
-- `pnpm verify` runs `typecheck:affected` and `verify:tests` together. `verify:tests` is `turbo run test --affected`: it runs the whole suite of each affected workspace and reuses cached results for unchanged ones. A test that reads a file outside its workspace must list that file as a `test` input in the workspace's `turbo.json`, or Turbo reuses the old result.
+- `pnpm verify` runs `typecheck:affected` and `verify:tests` together. `verify:tests` is `pnpm test:fast`, which runs every unit test except the devtools suite. If you changed devtools or root config such as `turbo.json`, `.github` or the root `package.json`, also run `pnpm test:cli`.
+- `pnpm test:affected:workspaces` runs the whole suite of each affected workspace through Turbo and reuses cached results for unchanged ones. A test that reads a file outside its workspace must list that file as a `test` input in the workspace's `turbo.json`, or Turbo reuses the old result.
 - While working, run only what you touched. `pnpm test:fast` runs every unit test except the slow devtools CLI suite, which CI still covers. `pnpm test:changed` covers uncommitted changes and `pnpm test:affected` covers changes since `origin/main`; both pick the tests that import a changed file. `pnpm exec vitest related <file> --run` does the same for files you name. They miss tests that read a file from disk and dependency upgrades, and only a changed Vite or Vitest config reruns everything.
 - CI runs all typechecks, tests and builds on ready PRs. Use `test:apps`, `test:packages` or `test:public` for one group, and `pnpm test:watch` for watch mode in every package (`--filter` narrows it).
 

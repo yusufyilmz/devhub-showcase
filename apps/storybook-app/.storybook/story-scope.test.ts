@@ -9,17 +9,19 @@ const shell = "../../../apps/devstudio/src/components/page-shell/page-shell.stor
 const assistant = "../../../packages/assistant/src/chat/ui/PortfolioVisitorChat.stories.tsx";
 const welcome = "../src/stories/welcome.stories.tsx";
 const guide = "../src/stories/pageforge-guide.stories.tsx";
-const live = "../../../apps/devstudio/src/features/pageforge/site-builder/SitesView.stories.tsx";
+const live = "../../../apps/devstudio/src/components/pageforge/site-builder/SitesView.stories.tsx";
 const portfolio =
-  "../../../apps/devstudio/src/features/pageforge/portfolios/public/engineer/EngineerPage.stories.tsx";
-const home = "../../../apps/devstudio/src/features/platform/home/HomePage.stories.tsx";
+  "../../../apps/devstudio/src/components/pageforge/portfolios/public/engineer/EngineerPage.stories.tsx";
+const home = "../../../apps/devstudio/src/components/platform/home/HomePage.stories.tsx";
 const mixed = "../src/stories/migration-qa.stories.tsx";
 const sections = "../src/stories/section-library.stories.tsx";
 const effects = "../src/stories/effects.stories.tsx";
 const catalog = "../src/stories/pageforge-mockups/SectionCatalog.stories.tsx";
 const builder = "../src/stories/pageforge-mockups/PageForge.stories.tsx";
 const services = "../src/stories/pageforge-mockups/services-composition.stories.tsx";
-const studio = "../../../apps/devstudio/src/features/studio-home/StudioHome.stories.tsx";
+const studio = "../../../apps/devstudio/src/components/studio/StudioHome.stories.tsx";
+const devportfolio = "../../../apps/devportfolio/src/components/home/Home.stories.tsx";
+const otherPackage = "../../../packages/example/src/a/b/Widget.stories.tsx";
 const fixtures = [
   current,
   shell,
@@ -36,6 +38,7 @@ const fixtures = [
   builder,
   services,
   studio,
+  otherPackage,
 ];
 
 function selected(scope?: string) {
@@ -46,10 +49,8 @@ describe("Storybook discovery", () => {
   it("limits combined package discovery to workspace source directories", () => {
     const matches = (file: string) =>
       storyGlobs("combined").some((glob) => matchesGlob(file, glob));
-    expect(
-      matches("../../../apps/devportfolio/src/features/home/components/Home.stories.tsx"),
-    ).toBe(true);
-    expect(matches("../../../packages/example/src/a/b/Widget.stories.tsx")).toBe(true);
+    expect(matches(devportfolio)).toBe(true);
+    expect(matches(otherPackage)).toBe(true);
     expect(matches("../../../public-packages/ui/node_modules/example/src/Widget.stories.tsx")).toBe(
       false,
     );
@@ -71,6 +72,7 @@ describe("Storybook discovery", () => {
       catalog,
       builder,
       services,
+      studio,
     ]);
     expect(selected("current")).toEqual(selected());
     expect(selected("combined")).toEqual(fixtures);

@@ -561,10 +561,13 @@ describe("Page Builder section handoff", () => {
     const action = await screen.findByRole("link", { name: "Contact Alex" });
     const target = document.querySelector(action.getAttribute("href")!);
     expect(target?.textContent).toContain("Tell me what you are making");
+    // The open catalog previews a section with the same title, so look only at the page.
+    const canvas = within(screen.getByRole("region", { name: "Page canvas" }));
+    expect(canvas.getByText("Selected work")).toBeTruthy();
     expect(save).not.toHaveBeenCalled();
     click("Undo");
     expect(screen.queryByRole("link", { name: "Contact Alex" })).toBeNull();
-    expect(screen.queryByText("Selected work")).toBeNull();
+    expect(canvas.queryByText("Selected work")).toBeNull();
     expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
   });
 

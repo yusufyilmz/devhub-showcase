@@ -3,8 +3,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { readPublicProfileByUsername } from "@internal/lib/services/profile";
 import { createEmptyProfile, projectPublicProfile } from "@internal/types";
 
-import { ownerDraft } from "./editor/owner-draft";
-import { changePublication, loadPublication, saveDraft } from "./profile-actions";
+import { ownerDraft } from "@/lib/editor/owner-draft";
+
+import { changePublication, loadPublication, saveDraft } from "./actions";
 
 vi.mock(
   import("@/env"),
@@ -28,18 +29,22 @@ const session = {
   token_type: "bearer",
   user,
 };
-vi.mock(import("next/headers"), () => ({
-  cookies: async () => ({
-    getAll: () => [
-      {
-        name: cookieName,
-        value: `base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`,
-      },
-    ],
-  }),
-  headers: async () =>
-    new Headers({ host: "author.example.test", origin: "https://author.example.test" }),
-}));
+vi.mock(
+  import("next/headers"),
+  () =>
+    ({
+      cookies: async () => ({
+        getAll: () => [
+          {
+            name: cookieName,
+            value: `base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`,
+          },
+        ],
+      }),
+      headers: async () =>
+        new Headers({ host: "author.example.test", origin: "https://author.example.test" }),
+    }) as any,
+);
 
 // Exercise the real session, PostgREST client, profile services and public reader.
 // Only the provider transport is simulated. SQL, RLS and the worker need a local stack.

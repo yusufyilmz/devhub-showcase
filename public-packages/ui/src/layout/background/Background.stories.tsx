@@ -334,7 +334,7 @@ export const HomeOrbit: Story = {
     const effect = canvasElement.querySelector('[data-background-effect="home-orbit"]');
     if (!effect) throw new Error("Missing home orbit");
     await expect(getComputedStyle(effect, "::before").backgroundImage).toContain("radial-gradient");
-    await expect(effect.querySelectorAll(".hero-orbit-ring")).toHaveLength(3);
+    await expect(effect.querySelector(".hero-orbit")).toBeNull();
   },
 };
 

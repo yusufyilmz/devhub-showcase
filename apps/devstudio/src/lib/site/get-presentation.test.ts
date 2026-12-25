@@ -77,9 +77,7 @@ describe("Examples", () => {
       expect(item.profile.projects.every((project) => project.public)).toBe(true);
       for (const cover of Object.values(item.covers))
         expect(
-          existsSync(
-            fileURLToPath(new URL(`../../../../public/examples/${cover}`, import.meta.url)),
-          ),
+          existsSync(fileURLToPath(new URL(`../../../public/examples/${cover}`, import.meta.url))),
         ).toBe(true);
       expect(exampleViewProfile(item).cvUrl).toBe(`${examplePath(item.slug)}/cv.pdf`);
     }

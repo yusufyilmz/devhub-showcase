@@ -177,7 +177,7 @@
     "update:dependencies": "pnpm up --recursive",
     "verify": "devtools check verify",
     "verify:changeset": "devtools verify:changeset",
-    "verify:tests": "pnpm test:affected:workspaces",
+    "verify:tests": "pnpm test:fast",
     "verify:types": "pnpm typecheck:affected"
   },
   "lint-staged": {

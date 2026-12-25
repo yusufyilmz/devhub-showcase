@@ -165,7 +165,7 @@ describe("workspace verification scripts", () => {
     expect(inputs).toContain(`$TURBO_ROOT$/${file}`);
   });
 
-  it("verifies with the repository checks, affected types and affected tests", () => {
+  it("verifies with the repository checks, affected types and the tests outside devtools", () => {
     const { tasks } = turboConfig;
     expect(tasks["//#verify:tasks"].dependsOn).toEqual(
       expect.arrayContaining([
@@ -180,7 +180,8 @@ describe("workspace verification scripts", () => {
       ]),
     );
     expect(scripts["verify:types"]).toBe("pnpm typecheck:affected");
-    expect(scripts["verify:tests"]).toBe("pnpm test:affected:workspaces");
+    expect(scripts["verify:tests"]).toBe("pnpm test:fast");
+    expect(scripts["test:fast"]).toBe("vitest run --project '!@mystudio/devtools'");
     expect(scripts["test:affected:workspaces"]).toBe(
       "turbo run test --affected --continue --concurrency=2",
     );

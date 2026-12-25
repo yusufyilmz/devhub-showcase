@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 
 import { appConfig } from "@/config/index";
 import { env } from "@/env/index";
-import { authPost, layoutCookie } from "@/lib/auth-handlers";
+import { authPost, layoutCookie } from "@/lib/auth/auth-handlers";
 import { selectedLayout } from "@/utils/origins";
 
 export async function POST(request: Request) {

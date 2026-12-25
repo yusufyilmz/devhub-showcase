@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 
 import { env } from "@/env/index";
-import { authHandlers, invalidOrigin, layoutCookie } from "@/lib/auth-handlers";
+import { authHandlers, invalidOrigin, layoutCookie } from "@/lib/auth/auth-handlers";
 import { authorRequest } from "@/utils/origins";
 
 export async function GET(request: Request) {

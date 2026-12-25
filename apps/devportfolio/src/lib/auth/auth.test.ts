@@ -8,21 +8,29 @@ import type { Database } from "@internal/types/supabase";
 import { GET as callback } from "@/app/auth/callback/route";
 import StartPage from "@/app/start/page";
 
-import { readWorkspaceSnapshot } from "./auth";
+import { readWorkspaceSnapshot } from ".";
 import { sessionClient } from "./session";
 
 vi.mock(import("./session"), () => ({ sessionClient: vi.fn() }));
-vi.mock(import("@/env"), () => ({
-  env: {
-    MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
-    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
-    NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
-  },
-}));
-vi.mock(import("next/headers"), () => ({
-  cookies: async () => ({ get: () => undefined }),
-  headers: async () => new Headers({ host: "author.example.test" }),
-}));
+vi.mock(
+  import("@/env"),
+  () =>
+    ({
+      env: {
+        MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
+        NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
+      },
+    }) as any,
+);
+vi.mock(
+  import("next/headers"),
+  () =>
+    ({
+      cookies: async () => ({ get: () => undefined }),
+      headers: async () => new Headers({ host: "author.example.test" }),
+    }) as any,
+);
 vi.mock(import("next/navigation"), () => ({
   redirect(path: string) {
     throw new Error(`redirect ${path}`);

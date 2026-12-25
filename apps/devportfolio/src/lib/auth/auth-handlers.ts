@@ -8,7 +8,7 @@ import { appConfig } from "@/config";
 import { env } from "@/env";
 import { sameOrigin, withLayout } from "@/utils/origins";
 
-import { createClient } from "./auth";
+import { createClient } from ".";
 
 export const layoutCookie = appConfig.cookies.layout.name;
 
