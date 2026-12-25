@@ -7,7 +7,7 @@ import DefaultHeader from "./default";
 import HomeHeader from "./page";
 import TurkishHeader from "./tr/page";
 
-vi.mock("@/utils/locale", () => ({ getLocale: async () => "en" }));
+vi.mock(import("@/utils/locale"), () => ({ getLocale: async () => "en" }));
 
 describe("MyDevPortfolio header slot", () => {
   it("draws the navigation on the home pages only", async () => {

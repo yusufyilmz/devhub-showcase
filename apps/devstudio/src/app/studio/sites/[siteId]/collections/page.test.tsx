@@ -16,7 +16,7 @@ vi.mock("@/lib/pageforge/publishing/domain-routing", () => ({
   getPageForgeCustomOrigin: async () => "https://example.com",
   pageForgePublicUrl: (_handle: string, path: string, origin: string) => `${origin}/${path}`,
 }));
-vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
+vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("not found");

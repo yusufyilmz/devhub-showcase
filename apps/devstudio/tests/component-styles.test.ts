@@ -35,7 +35,7 @@ describe("MyDevStudio view styles", () => {
     `);
 
     expect(await findMissingStyles({ ...options, stdin })).toEqual([
-      "example-view.tsx uses .palette-tile without loading ../../public-packages/ui/src/theme/appearance/pickers/palette-picker.css",
+      "example-view.tsx uses .palette-tile without loading ../../public-packages/ui/src/theme/pickers/palette-picker.css",
     ]);
   });
 

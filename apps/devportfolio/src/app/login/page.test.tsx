@@ -6,14 +6,18 @@ import { getLocale } from "@/utils/locale";
 
 import LoginPage from "./page";
 
-vi.mock("@/utils/locale", () => ({ getLocale: vi.fn() }));
-vi.mock("@/env", () => ({
-  env: {
-    MYDEVSTUDIO_ORIGIN: "https://studio.example.test",
-    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
-    NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
-  },
-}));
+vi.mock(import("@/utils/locale"), () => ({ getLocale: vi.fn() }));
+vi.mock(
+  import("@/env"),
+  () =>
+    ({
+      env: {
+        MYDEVSTUDIO_ORIGIN: "https://studio.example.test",
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
+        NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
+      },
+    }) as any,
+);
 
 describe("portfolio login", () => {
   it.each([

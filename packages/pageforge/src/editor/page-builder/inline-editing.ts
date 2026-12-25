@@ -39,13 +39,15 @@ function sectionTargets(
   assetUrl: (id: string) => string,
 ): InlineTarget[] {
   const text = matcher(sectionTextFields(section), (item) => plain(item.field.value));
-  const image = matcher(sectionImageFields(section), (item) => assetUrl(item.assetId));
+  // next/image rewrites `src` to an absolute address, so compare both sides resolved.
+  const resolved = (src: string) => new URL(src, wrapper.baseURI).href;
+  const image = matcher(sectionImageFields(section), (item) => resolved(assetUrl(item.assetId)));
   const sectionId = section.id;
   return Array.from(wrapper.querySelectorAll<HTMLElement>("*")).flatMap(
     (element): InlineTarget[] => {
       if (element.closest(keepsClick)) return [];
       if (element.tagName === "IMG") {
-        const match = image(element, element.getAttribute("src") ?? "");
+        const match = image(element, resolved(element.getAttribute("src") ?? ""));
         return match ? [{ element, image: match, kind: "image", sectionId }] : [];
       }
       const shown = plain(element.textContent ?? "");

@@ -24,7 +24,7 @@ vi.mock("@mystudio/ui/page-shell", () => ({
     </div>
   ),
 }));
-vi.mock("./PageProviders", () => ({
+vi.mock("@/providers/page/PageProviders", () => ({
   PageProviders: ({
     children,
     defaultMode,

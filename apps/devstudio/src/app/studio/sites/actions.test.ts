@@ -28,7 +28,7 @@ vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: mocks.requireBuilder,
 }));
 
-vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
+vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 
 const appRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 const requestId = "10000000-0000-4000-8000-000000000003";

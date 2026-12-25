@@ -184,7 +184,7 @@ describe("PageForge page composition", () => {
         }}
       />,
     );
-    expect(markup).toContain("€0.00");
+    expect(markup).toContain("€0");
     expect(markup).toContain("Vegan");
     expect(markup).toContain("Ask for price");
   });

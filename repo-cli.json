@@ -22,6 +22,7 @@
       "supabase:start:full": "Include Supabase Studio",
       "test": "Run unit tests, optionally filtered by path",
       "test:affected": "Test what changed since origin/main",
+      "test:fast": "Run unit tests except the devtools package",
       "test:unit": "Run the unit projects in one Vitest invocation",
       "typecheck": "Check root and workspace types",
       "verify": "Run repository and security checks with affected typechecks and tests"

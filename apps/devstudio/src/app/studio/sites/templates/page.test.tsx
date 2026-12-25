@@ -7,7 +7,7 @@ import Page from "./page";
 vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => ({}),
 }));
-vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
+vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 vi.mock("../actions", () => ({ applyStarter: vi.fn() }));
 
 describe("Studio templates", () => {

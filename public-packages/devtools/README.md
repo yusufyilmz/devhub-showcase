@@ -428,6 +428,17 @@ Run `pnpm storybook:tools rewrite-titles --dry-run` to preview changes. The comm
 
 Storybook supports `workspaceDirs`, path `prefixes` (longest match first), exact `titles` and filenames to `exclude`.
 
+## Mock paths
+
+Vitest ignores `vi.mock("path")` when nothing lives at that path, so a moved module leaves its test running against the real code. `devtools testing transform-mocks` rewrites such calls to `vi.mock(import("path"))`, which the typecheck rejects once the path is gone.
+
+```bash
+pnpm exec devtools testing transform-mocks            # preview
+pnpm exec devtools testing transform-mocks --write    # apply
+```
+
+It scans `packages/` and `apps/` at the repository root, or the folder you run it from. Pass paths to narrow it and `--skip <text>` to leave some specifiers as they are. Run the typecheck after writing: TypeScript then also checks each mock factory against the real module.
+
 ## Markdown links
 
 The root `pnpm check:links` script checks local files, images, reference definitions and heading anchors in Markdown and MDX. It already passes `--no-external`. To include external URLs, run `pnpm exec devtools check links`. External failures identify the document, line, host and status. Query values, credentials and provider error details stay out of diagnostics.

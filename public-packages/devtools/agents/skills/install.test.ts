@@ -4,10 +4,11 @@ import { join, relative } from "node:path";
 import { describe, expect, it, onTestFinished } from "vitest";
 
 import { skillCatalogs } from "../../generators/catalog/installed.ts";
+import { runCli } from "../../testing/support/run-cli.ts";
 import { project } from "./fixture.ts";
 import { sharedSkills } from "./install.ts";
 
-const cli = "./cli.ts";
+const cli = join(import.meta.dirname, "cli.ts");
 const names = Object.keys(sharedSkills);
 const ui = ".agents/skills/using-mystudio-ui";
 
@@ -25,15 +26,16 @@ function app() {
   return {
     ...f,
     exists: (file: string) => fs.existsSync(join(f.root, file)),
-    install: (...args: string[]) => f.run(cli, "install", ...args),
+    install: (...args: string[]) => runCli(cli, ["install", ...args], { cwd: f.root }),
     read: (file: string) => fs.readFileSync(join(f.root, file), "utf8"),
+    validate: () => runCli(cli, ["validate"], { cwd: f.root }),
   };
 }
 
 describe("skills install", () => {
   it("installs the named skills without repository-only files", () => {
     const f = app();
-    expect(f.install(...names).status).toBe(0);
+    expect(f.run("./cli.ts", "install", ...names).status).toBe(0);
     for (const [name, files] of Object.entries(sharedSkills)) {
       const installed = fs
         .readdirSync(join(f.root, ".agents/skills", name), {
@@ -51,9 +53,9 @@ describe("skills install", () => {
     }
   });
 
-  it("keeps this repository out of the general skills", () => {
+  it("keeps this repository out of the general skills", async () => {
     const f = app();
-    f.install(...names);
+    await f.install(...names);
     for (const [name, files] of Object.entries(sharedSkills)) {
       if (name in skillCatalogs || name === "developing-page") continue;
       for (const file of files)
@@ -63,9 +65,9 @@ describe("skills install", () => {
     }
   });
 
-  it("also installs the skills a named skill links to", () => {
+  it("also installs the skills a named skill links to", async () => {
     const f = app();
-    const result = f.install("save-tokens");
+    const result = await f.install("save-tokens");
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("Also installing");
     expect(fs.readdirSync(join(f.root, ".agents/skills")).sort()).toEqual([
@@ -76,83 +78,83 @@ describe("skills install", () => {
     ]);
   });
 
-  it("validates each skill installed on its own", () => {
+  it("validates each skill installed on its own", async () => {
     for (const name of names) {
       const f = app();
       f.write("DESIGN.md", "# Design\n");
-      expect(f.install(name).status, name).toBe(0);
-      const result = f.run(cli, "validate");
+      expect((await f.install(name)).status, name).toBe(0);
+      const result = await f.validate();
       expect(result.stdout + result.stderr, name).toContain("0 errors, 0 warnings");
     }
   }, 120_000);
 
-  it("passes validation once the app has a design guide", () => {
+  it("passes validation once the app has a design guide", async () => {
     const f = app();
-    expect(f.install(...names).stdout).toContain("DESIGN.md");
-    expect(f.run(cli, "validate").status).toBe(1);
+    expect((await f.install(...names)).stdout).toContain("DESIGN.md");
+    expect((await f.validate()).status).toBe(1);
     f.write("DESIGN.md", "# Design\n");
-    const complete = f.run(cli, "validate");
+    const complete = await f.validate();
     expect(complete.stdout + complete.stderr).toContain("0 errors, 0 warnings");
     expect(complete.status).toBe(0);
-    expect(f.install(...names).stdout).not.toContain("DESIGN.md");
+    expect((await f.install(...names)).stdout).not.toContain("DESIGN.md");
   });
 
-  it("installs the skill but fails when the package has no catalog", () => {
+  it("installs the skill but fails when the package has no catalog", async () => {
     const f = app();
     fs.rmSync(join(f.root, "node_modules/@mystudio/services/CATALOG.md"));
-    const result = f.install("using-mystudio-services");
+    const result = await f.install("using-mystudio-services");
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("@mystudio/services@1.0.0 does not include a catalog");
     expect(f.exists(".agents/skills/using-mystudio-services/SKILL.md")).toBe(true);
   });
 
-  it("refreshes the catalog after a package update", () => {
+  it("refreshes the catalog after a package update", async () => {
     const f = app();
-    f.install("using-mystudio-ui");
+    await f.install("using-mystudio-ui");
     f.write("node_modules/@mystudio/ui/package.json", '{"version":"1.1.0"}');
-    expect(f.install("using-mystudio-ui").status).toBe(0);
+    expect((await f.install("using-mystudio-ui")).status).toBe(0);
     expect(f.read(`${ui}/references/CATALOG.md`)).toContain("@mystudio/ui@1.1.0");
   });
 
-  it("lists the available names and writes nothing without one", () => {
+  it("lists the available names and writes nothing without one", async () => {
     const f = app();
-    const result = f.install();
+    const result = await f.install();
     expect(result.status).toBe(1);
     for (const name of names) expect(result.stderr).toContain(name);
     expect(f.exists(".agents")).toBe(false);
   });
 
-  it("installs only the named skill and rejects an unknown one before writing", () => {
+  it("installs only the named skill and rejects an unknown one before writing", async () => {
     const f = app();
-    const unknown = f.install("using-mystudio-ui", "repo-sections");
+    const unknown = await f.install("using-mystudio-ui", "repo-sections");
     expect(unknown.status).toBe(1);
     expect(unknown.stderr).toContain("repo-sections");
     expect(f.exists(".agents")).toBe(false);
-    expect(f.install("using-mystudio-ui").status).toBe(0);
+    expect((await f.install("using-mystudio-ui")).status).toBe(0);
     expect(fs.readdirSync(join(f.root, ".agents/skills"))).toEqual(["using-mystudio-ui"]);
   });
 
-  it("writes nothing on a dry run", () => {
+  it("writes nothing on a dry run", async () => {
     const f = app();
-    const result = f.install("using-mystudio-ui", "--dry-run");
+    const result = await f.install("using-mystudio-ui", "--dry-run");
     expect(result.status).toBe(0);
     expect(result.stdout).toContain(`Would write ${ui}/SKILL.md`);
     expect(f.exists(".agents")).toBe(false);
   });
 
-  it("changes nothing when run again", () => {
+  it("changes nothing when run again", async () => {
     const f = app();
-    f.install(...names);
-    const result = f.install(...names);
+    await f.install(...names);
+    const result = await f.install(...names);
     expect(result.status).toBe(0);
     expect(result.stdout).not.toContain("Wrote");
   });
 
-  it("keeps an edited skill whole until forced, and never replaces the host file", () => {
+  it("keeps an edited skill whole until forced, and never replaces the host file", async () => {
     const f = app();
     f.write(`${ui}/SKILL.md`, "local edit\n");
     f.write(`${ui}/references/evaluation.md`, "local cases\n");
-    const kept = f.install(...names);
+    const kept = await f.install(...names);
     expect(kept.status).toBe(1);
     expect(kept.stdout + kept.stderr).toContain("--force");
     expect(f.read(`${ui}/SKILL.md`)).toBe("local edit\n");
@@ -161,7 +163,7 @@ describe("skills install", () => {
     expect(f.exists(".agents/skills/developing-page/SKILL.md")).toBe(true);
 
     f.write(`${ui}/references/host.md`, "# Our notes\n");
-    expect(f.install("using-mystudio-ui", "--force").status).toBe(0);
+    expect((await f.install("using-mystudio-ui", "--force")).status).toBe(0);
     expect(f.read(`${ui}/SKILL.md`)).toContain("name: using-mystudio-ui");
     expect(f.read(`${ui}/references/host.md`)).toBe("# Our notes\n");
     expect(f.read(`${ui}/references/evaluation.md`)).toBe("local cases\n");

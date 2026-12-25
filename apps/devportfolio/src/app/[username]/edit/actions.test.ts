@@ -16,11 +16,15 @@ import {
   saveProfileAction,
 } from "./actions";
 
-vi.mock("@/lib/auth", () => ({ actionOriginAllowed: vi.fn(), requireWorkspace: vi.fn() }));
-vi.mock("@/env", () => ({
-  env: { STUDIO_PUBLICATION_SCHEDULER_ENABLED: false },
-  portfolioAccessConfiguration: vi.fn(),
-}));
+vi.mock(import("@/lib/auth"), () => ({ actionOriginAllowed: vi.fn(), requireWorkspace: vi.fn() }));
+vi.mock(
+  import("@/env"),
+  () =>
+    ({
+      env: { STUDIO_PUBLICATION_SCHEDULER_ENABLED: false },
+      portfolioAccessConfiguration: vi.fn(),
+    }) as any,
+);
 
 const profile = createEmptyProfile({ email: "alex@example.test" });
 const draft = { id: "portfolio-1", profile, revision: 3, username: "alex-demo" };

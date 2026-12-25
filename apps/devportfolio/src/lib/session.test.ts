@@ -2,13 +2,17 @@ import { describe, expect, it, vi } from "vitest";
 
 import { sessionClient } from "./session";
 
-vi.mock("@/env", () => ({
-  env: {
-    MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
-    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
-    NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
-  },
-}));
+vi.mock(
+  import("@/env"),
+  () =>
+    ({
+      env: {
+        MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
+        NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
+      },
+    }) as any,
+);
 
 describe("author session cookies", () => {
   it("uses a separate host-only cookie for the provider handshake", async () => {

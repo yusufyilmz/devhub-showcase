@@ -12,7 +12,7 @@ vi.mock("next/headers", () => ({
 vi.mock("@/lib/platform/home/get-home-links", () => ({
   getHomeAction: async () => ({ href: "/studio", label: "Open", signedIn: mocks.signedIn }),
 }));
-vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
+vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 vi.mock("@/components/assistant/StudioRouteCompanion", () => ({
   StudioRouteCompanion: () => <aside>Companion</aside>,
 }));

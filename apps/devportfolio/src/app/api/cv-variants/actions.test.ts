@@ -9,11 +9,11 @@ const mock = vi.hoisted(() => ({
   workspace: vi.fn(),
 }));
 
-vi.mock("@/lib/auth", () => ({
+vi.mock(import("@/lib/auth"), () => ({
   actionOriginAllowed: mock.allowed,
   requireWorkspace: mock.workspace,
 }));
-vi.mock("@internal/lib/services/cv-library", () => ({
+vi.mock(import("@internal/lib/services/cv-library"), () => ({
   loadCvLibrary: mock.load,
   saveCvLibrary: mock.save,
 }));

@@ -20,7 +20,7 @@ vi.mock("@internal/lib/services/pageforge-domains", () => ({
 vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => ({ review: mocks.review }),
 }));
-vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
+vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("not found");

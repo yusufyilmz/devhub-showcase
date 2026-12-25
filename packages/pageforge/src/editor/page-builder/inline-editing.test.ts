@@ -51,6 +51,18 @@ describe("markInlineTargets", () => {
     expect(document.body.innerHTML).toBe(before);
   });
 
+  it("finds a photo whose address the browser has made absolute", () => {
+    const section = render("");
+    Object.assign(section.document, { cover: { alt: "", assetId: id(90), enabled: true } });
+    const img = document.createElement("img");
+    img.setAttribute("src", new URL(assetUrl(id(90)), document.baseURI).href);
+    document.body.firstElementChild?.append(img);
+
+    const { targets } = markInlineTargets(document.body, [section], assetUrl);
+
+    expect(targets.map((item) => [item.element.tagName, item.kind])).toEqual([["IMG", "image"]]);
+  });
+
   it("links a photo to its place by the address it loads", () => {
     const section = render(
       `<img src="/images/${id(90)}.png"><div id="node-${id(3)}"><img src="/images/${id(90)}.png"></div>`,

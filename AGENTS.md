@@ -89,6 +89,7 @@ For a first run, use `pnpm dev:setup` to create the app's local environment file
 - `pnpm supabase:start:full` — Include Supabase Studio
 - `pnpm test` — Run unit tests, optionally filtered by path
 - `pnpm test:affected` — Test what changed since origin/main
+- `pnpm test:fast` — Run unit tests except the devtools package
 - `pnpm test:unit` — Run the unit projects in one Vitest invocation
 - `pnpm typecheck` — Check root and workspace types
 - `pnpm verify` — Run repository and security checks with affected typechecks and tests

@@ -12,10 +12,10 @@ const mock = vi.hoisted(() => ({
   limit: vi.fn(),
   provision: vi.fn(),
 }));
-vi.mock("./auth", () => ({ createClient: async () => ({ auth: mock.auth }) }));
-vi.mock("@/env", () => ({ env: { MYDEVPORTFOLIO_ORIGIN: "http://127.0.0.1:3002" } }));
-vi.mock("@internal/lib/services/rate-limits", () => ({ allowPasswordSignIn: mock.limit }));
-vi.mock("@internal/lib/services/profile", () => ({
+vi.mock(import("./auth"), () => ({ createClient: async () => ({ auth: mock.auth }) }) as any);
+vi.mock(import("@/env"), () => ({ env: { MYDEVPORTFOLIO_ORIGIN: "http://127.0.0.1:3002" } }));
+vi.mock(import("@internal/lib/services/rate-limits"), () => ({ allowPasswordSignIn: mock.limit }));
+vi.mock(import("@internal/lib/services/profile"), () => ({
   ProfileAccessError: class extends Error {},
   requireUserProfileWorkspace: mock.provision,
 }));

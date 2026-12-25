@@ -4,8 +4,8 @@ import { ProfileAccessError } from "@internal/lib/services/profile";
 import { createCvVariant, profile } from "@internal/types";
 
 const { workspace, read } = vi.hoisted(() => ({ read: vi.fn(), workspace: vi.fn() }));
-vi.mock("@/lib/auth", () => ({ requireWorkspace: workspace }));
-vi.mock("@internal/lib/services/cv-library", () => ({ readCvVariant: read }));
+vi.mock(import("@/lib/auth"), () => ({ requireWorkspace: workspace }));
+vi.mock(import("@internal/lib/services/cv-library"), () => ({ readCvVariant: read }));
 
 import { GET } from "./route";
 

@@ -6,14 +6,18 @@ import { createEmptyProfile, projectPublicProfile } from "@internal/types";
 import { ownerDraft } from "./editor/owner-draft";
 import { changePublication, loadPublication, saveDraft } from "./profile-actions";
 
-vi.mock("@/env", () => ({
-  env: {
-    MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
-    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
-    NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
-  },
-  portfolioAccessConfiguration: vi.fn(),
-}));
+vi.mock(
+  import("@/env"),
+  () =>
+    ({
+      env: {
+        MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
+        NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
+      },
+      portfolioAccessConfiguration: vi.fn(),
+    }) as any,
+);
 
 const user = { email: "alex@example.test", email_confirmed_at: "2026-12-01", id: "alex" };
 let cookieName = "mydevportfolio-auth-token";
@@ -24,7 +28,7 @@ const session = {
   token_type: "bearer",
   user,
 };
-vi.mock("next/headers", () => ({
+vi.mock(import("next/headers"), () => ({
   cookies: async () => ({
     getAll: () => [
       {

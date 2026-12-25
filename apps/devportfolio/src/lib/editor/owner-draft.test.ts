@@ -6,8 +6,8 @@ import { requireWorkspace } from "@/lib/auth";
 
 import { ownerDraft } from "./owner-draft";
 
-vi.mock("@/lib/auth", () => ({ requireWorkspace: vi.fn() }));
-vi.mock("next/navigation", () => ({
+vi.mock(import("@/lib/auth"), () => ({ requireWorkspace: vi.fn() }));
+vi.mock(import("next/navigation"), () => ({
   notFound() {
     throw new Error("not found");
   },

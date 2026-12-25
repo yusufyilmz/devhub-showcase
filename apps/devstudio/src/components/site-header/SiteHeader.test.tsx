@@ -15,7 +15,7 @@ vi.mock("@/lib/platform/home/get-home-links", () => ({
   getHomeAction: async () => ({ href: "/studio", label: "Open", signedIn: mocks.signedIn }),
 }));
 vi.mock("@/lib/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
-vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
+vi.mock("@/lib/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 vi.mock("@/actions/account/save-account-locale", () => ({
   saveAccountLocaleAction: vi.fn(),
   saveStudioLocaleAction: vi.fn(),

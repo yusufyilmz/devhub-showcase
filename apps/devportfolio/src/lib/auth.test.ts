@@ -11,19 +11,19 @@ import StartPage from "@/app/start/page";
 import { readWorkspaceSnapshot } from "./auth";
 import { sessionClient } from "./session";
 
-vi.mock("./session", () => ({ sessionClient: vi.fn() }));
-vi.mock("@/env", () => ({
+vi.mock(import("./session"), () => ({ sessionClient: vi.fn() }));
+vi.mock(import("@/env"), () => ({
   env: {
     MYDEVPORTFOLIO_ORIGIN: "https://author.example.test",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",
     NEXT_PUBLIC_SUPABASE_URL: "https://identity.example.test",
   },
 }));
-vi.mock("next/headers", () => ({
+vi.mock(import("next/headers"), () => ({
   cookies: async () => ({ get: () => undefined }),
   headers: async () => new Headers({ host: "author.example.test" }),
 }));
-vi.mock("next/navigation", () => ({
+vi.mock(import("next/navigation"), () => ({
   redirect(path: string) {
     throw new Error(`redirect ${path}`);
   },

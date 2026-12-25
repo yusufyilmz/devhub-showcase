@@ -545,7 +545,7 @@ describe("Page Builder section handoff", () => {
     click("Catalog");
     click("Sections from a template");
     const toggle = (name: string) => fireEvent.click(screen.getByRole("checkbox", { name }));
-    toggle("Projects");
+    toggle("Selected work");
     click("Cancel");
     expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
     click("Sections from a template");
@@ -555,16 +555,16 @@ describe("Page Builder section handoff", () => {
       "disabled",
       true,
     );
-    toggle("Contact");
-    toggle("Projects");
+    toggle("Say hello");
+    toggle("Selected work");
     click("Add selected sections");
     const action = await screen.findByRole("link", { name: "Contact Alex" });
     const target = document.querySelector(action.getAttribute("href")!);
-    expect(target?.textContent).toContain("For project inquiries");
+    expect(target?.textContent).toContain("Tell me what you are making");
     expect(save).not.toHaveBeenCalled();
     click("Undo");
     expect(screen.queryByRole("link", { name: "Contact Alex" })).toBeNull();
-    expect(screen.queryByText("Projects")).toBeNull();
+    expect(screen.queryByText("Selected work")).toBeNull();
     expect(screen.getByRole("button", { name: "Undo" })).toHaveProperty("disabled", true);
   });
 
@@ -998,10 +998,10 @@ describe("editing on the page", () => {
     expect(screen.queryByRole("button", { name: "Withdrawn" })).toBeNull();
     click("Garden table");
 
-    expect(photo().getAttribute("src")).toBe(`/img/${id(61)}`);
+    expect(photo().getAttribute("src")).toContain(`/img/${id(61)}`);
     expect(screen.queryByRole("button", { name: "Garden table" })).toBeNull();
     click("Undo");
-    expect(photo().getAttribute("src")).toBe(`/img/${id(60)}`);
+    expect(photo().getAttribute("src")).toContain(`/img/${id(60)}`);
   });
 });
 

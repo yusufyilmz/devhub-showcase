@@ -2,9 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import TemplateExample from "./page";
 
-vi.mock("@/env", () => ({
-  env: { MYDEVSTUDIO_ORIGIN: "https://studio.example.test" },
-}));
+vi.mock(
+  import("@/env"),
+  () =>
+    ({
+      env: { MYDEVSTUDIO_ORIGIN: "https://studio.example.test" },
+    }) as any,
+);
 
 describe("Legacy editor template links", () => {
   it("only sends registered fictional examples to the configured public host", async () => {

@@ -14,7 +14,7 @@ vi.mock("next/navigation", () => ({
     throw new Error(`Redirect: ${path}`);
   },
 }));
-vi.mock("../../actions", () => ({ handleSubmitReviewAction: vi.fn() }));
+vi.mock("@/actions/chat/actions", () => ({ handleSubmitReviewAction: vi.fn() }));
 
 import ReviewsRedirect from "@/app/studio/reviews/page";
 
