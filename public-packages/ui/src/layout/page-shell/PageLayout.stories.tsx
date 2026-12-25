@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowUpRight } from "lucide-react";
 import { expect, waitFor } from "storybook/test";
 
-import { exampleFooter, turkishLayout } from "../../__mocks__/layout";
+import { exampleFooter, turkishLayout } from "../../__mocks__/layout.fixtures";
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
 import { ToastProvider, useToast } from "../../feedback/toast";
@@ -11,7 +11,7 @@ import { LanguageSelector } from "../../navigation/language-selector";
 import { UserMenuTrigger } from "../../navigation/profile-menu";
 import { SearchBar } from "../../navigation/search-bar";
 import { SkipLink } from "../../navigation/skip-link/SkipLink";
-import { ThemeToggle } from "../../navigation/theme-toggle";
+import { ThemeToggle } from "../../theme/theme-toggle";
 import { appearanceOptions } from "../../theme/variables";
 import { PageFooter } from "../footer";
 import { PageHeader } from "../header/PageHeader";

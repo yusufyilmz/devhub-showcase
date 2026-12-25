@@ -22,6 +22,7 @@ function mediaUrl(value: string | undefined, local: boolean) {
   }
 }
 
+/** Place hero content over an image, GIF or video with an overlay and a play or pause control. */
 export function HeroSurface({
   media,
   children,

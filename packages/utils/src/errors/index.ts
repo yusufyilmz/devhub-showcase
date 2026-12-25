@@ -19,6 +19,7 @@ class NotFoundError extends CustomError {
   }
 }
 
+/** Request errors and standard JSON error responses */
 class BadRequestError extends CustomError {
   constructor(message = "Bad Request") {
     super(message, 400);

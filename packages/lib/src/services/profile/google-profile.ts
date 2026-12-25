@@ -5,6 +5,7 @@ import {
   googleProfilePermissions,
 } from "@mystudio/services/auth/providers";
 
+/** Selected Google People fields and bounded IO */
 export async function boundedText(source: Pick<Request, "body">, limit: number) {
   const reader = source.body?.getReader();
   if (!reader) throw new SyntaxError("Missing body");

@@ -32,6 +32,7 @@ export type SelectFieldProps = Pick<
   children: ReactNode;
 };
 
+/** Submit a single choice with a form, including an optional empty choice. */
 export function SelectField({
   label,
   labelClassName,

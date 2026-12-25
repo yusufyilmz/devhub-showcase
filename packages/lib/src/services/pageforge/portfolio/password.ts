@@ -49,6 +49,7 @@ export function verifyPortfolioGrant(id: string, value: string, secret: string, 
   const actual = Buffer.from(received);
   return expected.length === actual.length && timingSafeEqual(expected, actual) ? version : null;
 }
+/** Password hashing and signed browser grants */
 export function accessAttemptBucket(profileId: string, address: string, secret: string) {
   return createHmac("sha256", signingKey(secret))
     .update(`attempt|${profileId}|${address.slice(0, 200)}`)

@@ -27,6 +27,7 @@ const actionClasses = {
   stacked: "flex-wrap items-center",
 } satisfies Record<SectionHeaderLayout, string>;
 
+/** Pair a section heading with stacked, inline or compact actions. */
 export function SectionHeader({
   actions,
   className,

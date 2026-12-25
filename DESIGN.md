@@ -389,7 +389,7 @@ Use `shadow-sm` as the minimum resting shadow for cards, dialogs, menu surfaces,
 
 #### Color pickers
 
-Use [ColorPicker](public-packages/ui/src/theme/appearance/pickers/ColorPicker.tsx) from `@mystudio/ui/color-picker` for the brand or companion swatches shown in Appearance. Default clears the override. Brand swatches follow the preview mode. Use [PalettePicker](public-packages/ui/src/theme/appearance/pickers/PalettePicker.tsx) from `@mystudio/ui/palette-picker` for preview tiles with a type sample and accent dot. The theme variant also previews the preset’s corners and shadow. Use the chip or swatch variant for compact choices.
+Use [ColorPicker](public-packages/ui/src/theme/pickers/ColorPicker.tsx) from `@mystudio/ui/color-picker` for the brand or companion swatches shown in Appearance. Default clears the override. Brand swatches follow the preview mode. Use [PalettePicker](public-packages/ui/src/theme/pickers/PalettePicker.tsx) from `@mystudio/ui/palette-picker` for preview tiles with a type sample and accent dot. The theme variant also previews the preset’s corners and shadow. Use the chip or swatch variant for compact choices.
 
 #### Theming pipeline
 

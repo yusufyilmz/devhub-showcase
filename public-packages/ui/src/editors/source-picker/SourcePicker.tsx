@@ -39,6 +39,7 @@ export type SourcePickerProps<Id extends string = string> = {
 const sourceChoice =
   "relative flex min-h-12.5 min-w-0 cursor-pointer items-center justify-center gap-xs rounded-lg border border-border bg-background px-s py-xs text-center text-sm font-medium text-muted-foreground wrap-anywhere transition-colors motion-duration-fast hover:border-primary/50 has-[:checked]:border-[1.5px] has-[:checked]:border-primary has-[:checked]:bg-muted has-[:checked]:text-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring";
 
+/** Choose original content or reuse all or selected items from a saved source. */
 export function SourcePicker<Id extends string>({
   className,
   emptyMessage = "No saved items yet. Add an item or write your own content.",

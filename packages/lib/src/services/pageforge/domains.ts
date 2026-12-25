@@ -8,6 +8,7 @@ import {
 } from "../../repositories/pageforge/domains";
 import { requirePageForgeSession } from "./session";
 
+/** Site domains and route lookup */
 export async function getPageForgeDomains() {
   const { client } = await requirePageForgeSession();
   const domains = new PageForgeDomainRepository(client);

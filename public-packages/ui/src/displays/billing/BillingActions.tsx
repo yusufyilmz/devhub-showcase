@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import { Button } from "../../actions/button";
 import type { BillingAction } from "./types";
 
+/** Show plan and account actions with busy, disabled and error states. */
 export function BillingActions({
   actions,
   busy = false,

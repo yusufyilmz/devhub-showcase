@@ -32,12 +32,12 @@ export function EffectLayer({
       {effect === "login-orbit" ? <LoginOrbitArtwork /> : null}
       {effect === "halo" ? <HaloEffect /> : null}
       {effect === "fold" ? <FoldEffect /> : null}
-      {effect === "home-orbit" ? (
+      {/* {effect === "home-orbit" ? (
         <Orbit
           className="absolute top-[53.5%] right-[6.6%] w-[35.4%] max-w-[510px] -translate-y-1/2 max-[767px]:top-auto max-[767px]:right-6 max-[767px]:bottom-6 max-[767px]:left-6 max-[767px]:mx-auto max-[767px]:w-auto max-[767px]:translate-y-0"
           variant="rings"
         />
-      ) : null}
+      ) : null} */}
       {effect === "orbit" ? <Orbit variant="page" /> : null}
       {effect === "orbit-beam" ? <Orbit icon={orbitIcon} variant="beam" /> : null}
     </Element>

@@ -11,6 +11,7 @@ const views = [
   { label: "CV", value: "cv" },
 ] as const;
 
+/** Switch between portfolio and CV content in a browser frame. */
 export function SitePreview({
   address,
   portfolio,

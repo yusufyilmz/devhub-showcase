@@ -5,7 +5,7 @@ import { Sparkles } from "lucide-react";
 import { expect, waitFor } from "storybook/test";
 
 import { figmaDesign } from "../../__mocks__/figma-design";
-import { DemoSections, demoSectionIds, ScrollDemo } from "../../__mocks__/ScrollDemo";
+import { DemoSections, demoSectionIds, ScrollDemo } from "../../__mocks__/Scroll.fixtures";
 import {
   effectCompositionNames,
   surfaceBorderEffects,

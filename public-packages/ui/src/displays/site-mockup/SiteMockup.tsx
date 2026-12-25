@@ -1,8 +1,8 @@
 import "./site-mockup.css";
 
 import { cn } from "../../styles/cn";
-import { PreviewThemeFrame } from "../../theme/demo";
-import { previewChromeClass, previewDotsClass } from "../../theme/demo/preview-styles";
+import { PreviewThemeFrame } from "../../theme/preview";
+import { previewChromeClass, previewDotsClass } from "../../theme/preview/preview-styles";
 import { SiteBody } from "./SiteBody";
 import { displayFont, sizes } from "./styles";
 import type { SiteMockupProps } from "./types";

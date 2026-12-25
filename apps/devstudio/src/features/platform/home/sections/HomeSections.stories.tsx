@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { PortfolioDemo } from "@mystudio/ui/portfolio-demo";
+import { PortfolioPreview } from "@mystudio/ui/portfolio-preview";
 import { PreviewThemeProvider, SharedPreviewThemeFrame } from "@mystudio/ui/preview-theme";
 
 import {
@@ -13,7 +13,7 @@ import {
   HomeThemeSection,
   HomeWebsitesSection,
 } from "./index";
-import { homePortfolioDemo } from "./portfolio-demo";
+import { homePortfolioPreview } from "./portfolio-demo";
 
 const action = { href: "/login", label: "Create your portfolio", signedIn: false };
 const createHref = "/studio/sites/new";
@@ -101,7 +101,7 @@ export const ThemeAndLibrary: Story = {
 export const Preview: Story = {
   render: () => (
     <div className="mx-auto max-w-xl">
-      <PortfolioDemo {...homePortfolioDemo} />
+      <PortfolioPreview {...homePortfolioPreview} />
     </div>
   ),
 };

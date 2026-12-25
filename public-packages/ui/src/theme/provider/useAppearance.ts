@@ -1,6 +1,5 @@
 "use client";
 
-import { useThemeControls } from "../../navigation/theme-toggle/theme-context";
 import type { AppearanceMode, AppearanceValue, AppearanceValues } from "../variables";
 import {
   type AppearancePatch,
@@ -8,6 +7,7 @@ import {
   changeAppearance,
   cleanThemePreferences,
 } from "../variables";
+import { useThemeControls } from "./theme-context";
 
 export type AppearanceChange = AppearancePatch & { mode?: AppearanceMode };
 

@@ -17,6 +17,7 @@ export type TextFieldProps = InputProps & {
   helperClassName?: string;
 };
 
+/** Collect a labelled text value with helper or error copy. */
 export function TextField({
   "aria-describedby": describedBy,
   label,

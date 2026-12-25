@@ -1,3 +1,4 @@
+import { alexRiveraContact, alexRiveraHome } from "./alex-rivera";
 import type { Starter } from "./starter-kit";
 import { centered, copy, fixtureId, gallery, intro, link, list, starterPage } from "./starter-kit";
 
@@ -5,43 +6,45 @@ export const portfolioStarter = {
   category: "Personal and creative",
   id: "portfolio",
   label: "Portfolio",
+  look: "mono",
   pages: [
-    starterPage(10, "intro", "Home", "split-scroll", [
-      intro(
-        "Alex Rivera",
-        "Independent designer and frontend engineer. Sample profile: replace it with your own work.",
-      ),
-      copy(
-        "Projects",
-        "Field Notes · a searchable archive for a small print and photo collection. Studio Kit · a reusable component library for teams building forms and workflows.",
-      ),
-      copy(
-        "About",
-        "I build accessible product interfaces and design systems with the teams who use them.",
-      ),
-      list("steps", "Experience", [
-        {
-          body: "Frontend and design-system work for a small product team.",
-          meta: "2022 to present",
-          title: "Frontend engineer · Studio North",
-        },
-        {
-          body: "Interface design and prototyping for print and web projects.",
-          meta: "2019 to 2022",
-          title: "Product designer · Paper Works",
-        },
+    {
+      ...starterPage(10, "intro", "Home", "split-scroll", [
+        intro(
+          "Alex Rivera",
+          "Designer who ships the front end. Sample profile: replace it with your own work.",
+        ),
+        copy(
+          "Selected work",
+          "Wayfinder, a walking companion · App. Night Programme · Print. Ledger for small studios · Web. Corner Press · Identity.",
+        ),
+        copy(
+          "About",
+          "I design calm interfaces for busy products, then build them in React with the same care.",
+        ),
+        list("steps", "Experience", [
+          { meta: "2023 to present", title: "Design engineer · Plot Labs" },
+          { meta: "2020 to 2023", title: "Product designer · Northwind Studio" },
+          { meta: "2018 to 2020", title: "Interface designer · Freelance" },
+          { meta: "2017", title: "Junior designer · Paper Kite" },
+        ]),
+        link("Contact Alex", { pageId: fixtureId(11), type: "page" }),
       ]),
-      link("Contact Alex", { pageId: fixtureId(11), type: "page" }),
-    ]),
-    starterPage(11, "contact", "Contact", "flow", [
-      copy(
-        "Contact",
-        "For project inquiries, describe your team, goals and timing. Sample text: replace it with your own availability.",
-      ),
-      link("Open inquiry form", { type: "external", url: "https://example.com/inquiry" }),
-    ]),
+      design: alexRiveraHome(),
+    },
+    {
+      ...starterPage(11, "contact", "Contact", "flow", [
+        copy(
+          "Say hello",
+          "Tell me what you are making, who it is for and when you need it. Sample text: replace it with your own availability.",
+        ),
+        link("Open inquiry form", { type: "external", url: "https://example.com/inquiry" }),
+      ]),
+      design: alexRiveraContact(),
+    },
   ],
-  version: 2,
+  siteName: "Alex Rivera",
+  version: 3,
 } satisfies Starter;
 
 const workId = fixtureId(231);

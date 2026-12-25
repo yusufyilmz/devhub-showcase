@@ -10,10 +10,10 @@ import {
   workspacePatterns as projectPatterns,
   repoRoot,
 } from "../../shared/repository/repository.ts";
-import { catalogQuery, catalogTitle, migrateCatalog, packageGuidance } from "./guidance.ts";
-import { catalogOutputs, rebaseLinks } from "./outputs.ts";
+import { exportTables } from "./exports.ts";
+import { catalogQuery, catalogTitle } from "./guidance.ts";
+import { catalogOutputs, rebaseLinks, skillCatalogs } from "./outputs.ts";
 import { missingReferences } from "./references.ts";
-import { code } from "./table.ts";
 
 export type RegistryRenderer = (template: string, registry: unknown, owner: string) => string;
 export interface CatalogOptions {
@@ -46,36 +46,41 @@ interface WorkspacePackage {
   relative: string;
 }
 
-const header = (guide: string) => `<!-- Generated catalog. Edit ${guide} and regenerate. -->\n\n`;
+const header =
+  "<!-- Edit this file freely, except inside BEGIN/END blocks: pnpm generate:catalogs rewrites those. -->\n\n";
 const packageTemplatePath = fileURLToPath(new URL("./templates/template.hbs", import.meta.url));
-function sharedCatalogSource(
-  pkg: WorkspacePackage,
-  existing: string | undefined,
-  cliReadme: string,
-): string {
+
+/** Replace the named block, or append it to a file that does not have it yet. */
+function setBlock(content: string, marker: string, body: string): string {
+  const block = `<!-- BEGIN:${marker} -->\n${body}\n<!-- END:${marker} -->`;
+  const pattern = new RegExp(`<!-- BEGIN:${marker} -->[\\s\\S]*?<!-- END:${marker} -->`);
+  if (pattern.test(content)) return content.replace(pattern, () => block);
+  return body ? `${content.trimEnd()}\n\n${block}\n` : content;
+}
+
+/** A chosen query stays. The default one follows a package rename. */
+function exampleQuery(name: string, content: string) {
+  const [, query, previous] = content.match(/lookup "([^"]+)" --package (\S+)/) ?? [];
+  if (!query || (previous !== name && query === previous?.split("/").at(-1)))
+    return catalogQuery(name, undefined);
+  return query;
+}
+
+function lookupBlock(pkg: WorkspacePackage, content: string, cliReadme: string, output?: string) {
   const depth = pkg.relative === "." ? 0 : pkg.relative.split(/[\\/]/).filter(Boolean).length;
-  const rootPrefix = "../".repeat(depth);
-  const frontmatter = existing?.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-  const metadata: unknown = frontmatter ? parse(frontmatter[1]!) : {};
-  if (
-    !object(metadata) ||
-    ("query" in metadata &&
-      (typeof metadata.query !== "string" || !/^[\w@./ -]+$/.test(metadata.query)))
-  )
-    throw new Error(`Invalid catalog guide metadata for ${pkg.relative}`);
-  const body = existing?.slice(frontmatter?.[0].length ?? 0).trimStart();
-  const guidance = packageGuidance(body);
   const { exports, main, module, types } = pkg.manifest;
-  return renderHbs(fs.readFileSync(packageTemplatePath, "utf8"), {
-    cliReadme: cliReadme ? `${rootPrefix}${cliReadme}#token-bounded-repository-lookup` : "",
-    guidance,
+  const rendered = renderHbs(fs.readFileSync(packageTemplatePath, "utf8"), {
+    cliReadme: cliReadme
+      ? `${"../".repeat(depth)}${cliReadme}#token-bounded-repository-lookup`
+      : "",
     lookupCommand: cliReadme ? "pnpm --silent lookup" : "npx --no-install devtools lookup",
     name: pkg.manifest.name,
     publicApi: exports || main || module || types ? "yes" : "",
-    query:
-      typeof metadata.query === "string" ? metadata.query : catalogQuery(pkg.manifest.name, body),
-    title: catalogTitle(pkg.manifest.name, body),
-  }).replace(/\r\n/g, "\n");
+    query: exampleQuery(pkg.manifest.name, content),
+  })
+    .replace(/\r\n/g, "\n")
+    .trim();
+  return output ? rebaseLinks(rendered, pkg.relative, path.posix.dirname(output)) : rendered;
 }
 function object(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -207,50 +212,67 @@ function validateManifest(
     for (const [name, specifier] of Object.entries(manifest[group] ?? {}))
       validateDependency(name, specifier, catalogs, manifest.name);
 }
-function catalogSource(root: string, pkg: WorkspacePackage, cliReadme: string, output?: string) {
-  const guidePath = path.join(pkg.directory, "catalog.guide.md");
-  const localPath = path.join(pkg.directory, "CATALOG.md");
-  const catalogPath = output ? path.join(root, output) : localPath;
-  safePath(root, guidePath);
-  safePath(root, catalogPath);
-  const guide = fs.existsSync(guidePath) ? fs.readFileSync(guidePath, "utf8") : undefined;
-  const migrate =
-    guide === undefined && !output && fs.existsSync(localPath)
-      ? migrateCatalog(pkg.manifest.name, fs.readFileSync(localPath, "utf8"))
-      : undefined;
-  return {
-    catalogPath,
-    guidePath,
-    migrate,
-    source: sharedCatalogSource(pkg, guide ?? migrate, cliReadme),
-  };
-}
-function renderTemplate(
-  source: string,
+function renderCatalog(
+  root: string,
   pkg: WorkspacePackage,
+  cliReadme: string,
   renderRegistry?: RegistryRenderer,
   output?: string,
-): string {
-  let rendered = source.replace(/<!-- catalog:([\w-]+) -->/g, (_marker, name: string) => {
-    if (name === "commands" && pkg.manifest.name === "@mystudio/devtools")
-      return renderCommandCatalog();
-    if (name !== "package") throw new Error(`Unknown catalog marker ${name} in ${pkg.relative}`);
-    return code(pkg.manifest.name);
-  });
-  if (rendered.includes("<!-- registry:")) {
-    if (!renderRegistry) throw new Error(`No registry renderer configured for ${pkg.relative}`);
-    const registryPath = path.join(pkg.directory, "registry.json");
-    safePath(pkg.directory, registryPath);
-    const registry = fs.existsSync(registryPath)
-      ? JSON.parse(fs.readFileSync(registryPath, "utf8"))
-      : undefined;
-    rendered = renderRegistry(rendered, registry, pkg.manifest.name);
-  }
-  if (/<!--\s*(?:catalog|registry):/.test(rendered))
-    throw new Error(`Malformed or unresolved catalog marker in ${pkg.relative}`);
-  if (!output) return `${header("catalog.guide.md")}${rendered.trimEnd()}\n`;
-  const moved = rebaseLinks(rendered, pkg.relative, path.posix.dirname(output));
-  return `${header(path.posix.join(pkg.relative, "catalog.guide.md"))}${moved.trimEnd()}\n`;
+) {
+  const catalogPath = output ? path.join(root, output) : path.join(pkg.directory, "CATALOG.md");
+  safePath(root, catalogPath);
+  const existing = fs.existsSync(catalogPath)
+    ? fs.readFileSync(catalogPath, "utf8").replace(/\r\n/g, "\n")
+    : undefined;
+  const authored = existing?.replace(/^<!-- (?:Generated|Edit this file)[\s\S]*?-->\n+/, "");
+  const title = catalogTitle(pkg.manifest.name, existing);
+  let content = authored?.replace(/^# .+$/m, () => `# ${title}`) ?? `# ${title}\n`;
+
+  const lookup = lookupBlock(pkg, content, cliReadme, output);
+  content = content.includes("<!-- BEGIN:catalog-lookup -->")
+    ? content.replace(
+        /<!-- BEGIN:catalog-lookup -->[\s\S]*?<!-- END:catalog-lookup -->/,
+        () => lookup,
+      )
+    : content.replace(/^# .+$/m, (heading) => `${heading}\n\n${lookup}`);
+
+  if (pkg.manifest.name === "@mystudio/devtools")
+    content = setBlock(content, "catalog-commands", `\n${renderCommandCatalog().trim()}\n`);
+
+  content = content.replace(
+    /<!-- BEGIN:registry:([\w-]+) -->[\s\S]*?<!-- END:registry:\1 -->/g,
+    (_block, id: string) => {
+      if (!renderRegistry) throw new Error(`No registry renderer configured for ${pkg.relative}`);
+      const registryPath = path.join(pkg.directory, "registry.json");
+      safePath(pkg.directory, registryPath);
+      const registry = fs.existsSync(registryPath)
+        ? JSON.parse(fs.readFileSync(registryPath, "utf8"))
+        : undefined;
+      const value = renderRegistry(`<!-- registry:${id} -->`, registry, pkg.manifest.name);
+      return `<!-- BEGIN:registry:${id} -->\n${value}\n<!-- END:registry:${id} -->`;
+    },
+  );
+
+  const marker =
+    Object.values(skillCatalogs).find((entry) => entry.package === pkg.manifest.name)?.marker ??
+    "catalog-exports";
+  const prefix = output ? path.posix.relative(path.posix.dirname(output), pkg.relative) : "";
+  const tables = exportTables(
+    pkg.directory,
+    pkg.manifest.name,
+    pkg.manifest.exports,
+    prefix && `${prefix}/`,
+  );
+  // A shared skill's file has its own heading above the block, and installed copies add one.
+  const heading = marker === "catalog-exports" ? "## Exports\n\n" : "";
+  content = setBlock(content, marker, tables ? `\n${heading}${tables}\n` : "");
+
+  const missing = missingReferences(content, pkg);
+  if (missing.length)
+    throw new Error(
+      `${path.relative(root, catalogPath)} names missing exports or files: ${missing.join(", ")}`,
+    );
+  return { catalogPath, rendered: `${header}${content.trimEnd()}\n` };
 }
 function same(file: string, content: string) {
   return fs.existsSync(file) && fs.readFileSync(file, "utf8") === content;
@@ -296,17 +318,7 @@ export function generateCatalogs(options: CatalogOptions = {}): CatalogResult {
   const plans = packages.map((pkg) => {
     validateManifest(pkg.manifest, catalogs);
     const output = outputs.get(pkg.manifest.name);
-    const template = catalogSource(root, pkg, cliReadme, output);
-    const missing = missingReferences(template.source, pkg);
-    if (missing.length)
-      throw new Error(
-        `${pkg.relative}/catalog.guide.md names missing exports or files: ${missing.join(", ")}`,
-      );
-    return {
-      ...template,
-      pkg,
-      rendered: renderTemplate(template.source, pkg, options.renderRegistry, output),
-    };
+    return { ...renderCatalog(root, pkg, cliReadme, options.renderRegistry, output), pkg };
   });
   const result: CatalogResult = {
     changed: [],
@@ -314,11 +326,10 @@ export function generateCatalogs(options: CatalogOptions = {}): CatalogResult {
     stale: [],
   };
   for (const plan of plans) {
-    if (!plan.migrate && same(plan.catalogPath, plan.rendered)) continue;
+    if (same(plan.catalogPath, plan.rendered)) continue;
     result.stale.push(plan.pkg.relative);
     if (options.check) continue;
-    if (plan.migrate) fs.writeFileSync(plan.guidePath, plan.migrate, { flag: "wx" });
-    if (!same(plan.catalogPath, plan.rendered)) fs.writeFileSync(plan.catalogPath, plan.rendered);
+    fs.writeFileSync(plan.catalogPath, plan.rendered);
     result.changed.push(plan.pkg.relative);
   }
   return result;

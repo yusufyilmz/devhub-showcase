@@ -10,6 +10,7 @@ export function MenuContent({ menu, language }: { menu: MenuData; language?: str
   const price = new Intl.NumberFormat(language?.split("-")[0] || "en", {
     currency: menu.currency,
     style: "currency",
+    trailingZeroDisplay: "stripIfInteger",
   });
   return (
     <div className="grid gap-lg print:text-black">
@@ -26,7 +27,11 @@ export function MenuContent({ menu, language }: { menu: MenuData; language?: str
               >
                 <span>
                   {item.name}
-                  {item.dietary && <small className="block">{item.dietary}</small>}
+                  {item.dietary && (
+                    <small className="block text-muted-foreground print:text-inherit">
+                      {item.dietary}
+                    </small>
+                  )}
                 </span>
                 <span>{item.price === undefined ? "Ask for price" : price.format(item.price)}</span>
               </li>

@@ -33,6 +33,7 @@ import {
 } from "@/features/pageforge/routes";
 import { optionalSiteHandle } from "@/features/pageforge/site-builder/optional-site-handle";
 import { saveFirstDesign } from "@/features/pageforge/site-builder/save-first-design";
+import { saveStarterDesigns } from "@/features/pageforge/site-builder/save-starter-designs";
 import { getInterfaceLocale } from "@/i18n/get-interface-locale";
 
 function reason(error: unknown) {
@@ -332,8 +333,8 @@ export async function applyStarter(
   form: FormData,
 ): Promise<StarterApplyIssue> {
   const drafts = await requirePageForgeBuilder();
-  if (!pageForgeAcceptedStarters.some((starter) => pageForgeTemplateKey(starter) === key))
-    return "starter";
+  const starter = pageForgeAcceptedStarters.find((entry) => pageForgeTemplateKey(entry) === key);
+  if (!starter) return "starter";
 
   const title = z.string().trim().min(1).max(120).safeParse(form.get("title"));
   if (!title.success) return "title";
@@ -378,12 +379,9 @@ export async function applyStarter(
   }
   const saved = pageForgeIdSchema.safeParse(siteId);
   if (!saved.success) return "save";
-  return redirectToNewSite(
-    drafts,
-    saved.data,
-    selection.choices.length,
-    form.get("editor") === "simple",
-  );
+  const simple = form.get("editor") === "simple";
+  if (simple) await saveStarterDesigns(drafts, saved.data, starter);
+  return redirectToNewSite(drafts, saved.data, selection.choices.length, simple);
 }
 
 type StarterDrafts = Awaited<ReturnType<typeof requirePageForgeBuilder>>;
@@ -397,8 +395,6 @@ async function redirectToNewSite(
 ): Promise<never> {
   const suffix = simple ? "?editor=simple" : "";
   if (simple) {
-    const created = await drafts.listPages(siteId).catch(() => []);
-    for (const { id } of created) await saveFirstDesign(drafts, siteId, id);
     const site = await drafts.readSite(siteId).catch(() => null);
     const home = site?.settings.homePageId;
     if (home) redirect(`${pagePath(siteId, home)}${suffix}`);

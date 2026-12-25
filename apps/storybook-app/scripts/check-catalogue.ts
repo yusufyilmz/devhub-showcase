@@ -26,11 +26,13 @@ function validateExport(name: string, label: string) {
   const subpath = name.replace("@mystudio/ui/", "./");
   if (!(subpath in exportsMap)) errors.push(`${label}: missing UI export ${name}`);
 }
-for (const line of readFileSync(new URL("catalog.guide.md", ui), "utf8").split("\n")) {
-  if (!line.startsWith("| ") || line.startsWith("| Component name |")) continue;
+const catalog = new URL(".agents/skills/using-mystudio-ui/references/CATALOG.md", repository);
+for (const line of readFileSync(catalog, "utf8").split("\n")) {
+  if (!line.startsWith("| ")) continue;
   const label = line.split("|")[1]?.trim() ?? "UI catalogue";
   const entry = /\[Entry\]\(([^)]+)\)/.exec(line)?.[1];
-  if (entry && !existsSync(new URL(entry, ui))) errors.push(`${label}: missing entry ${entry}`);
+  if (entry && !existsSync(new URL(entry, catalog)))
+    errors.push(`${label}: missing entry ${entry}`);
   for (const [name] of line.matchAll(/@mystudio\/ui\/[\w-]+/g)) validateExport(name, label);
   for (const [, id] of line.matchAll(/path=\/story\/([\w-]+)/g)) {
     if (id && entries[id]?.type !== "story") errors.push(`${label}: missing story ${id}`);

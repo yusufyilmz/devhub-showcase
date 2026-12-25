@@ -20,6 +20,7 @@ export async function readAccountPreferenceRows() {
   return { accountId: user.id, entries: data };
 }
 
+/** Read and write account preferences and locale */
 export async function readAccountLocale() {
   const { client, user } = await accountSession();
   if (!user) return undefined;

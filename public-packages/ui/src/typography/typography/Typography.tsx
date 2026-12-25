@@ -2,6 +2,7 @@ import { cn } from "../../styles/cn";
 import { typographyVariants } from "./styles";
 import type { TypographyProps } from "./types";
 
+/** Select a text role independently of its HTML element. */
 export function Typography({
   className,
   variant,

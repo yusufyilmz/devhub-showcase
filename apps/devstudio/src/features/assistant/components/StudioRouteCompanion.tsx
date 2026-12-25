@@ -7,7 +7,8 @@ import { createPortal } from "react-dom";
 import { StudioCompanion } from "@internal/assistant/companion/ui";
 import type { Locale } from "@internal/config/i18n";
 
-import { studioFieldClass } from "../../../components/studio-shell";
+import { studioFieldClass } from "@/components/studio-shell";
+
 import { sitesPath } from "../../pageforge/routes";
 
 // The Studio layout persists across client navigations. Keep the launcher and

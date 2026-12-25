@@ -4,7 +4,7 @@ import { type ReactNode, useState } from "react";
 
 import type { PortfolioProfile } from "@internal/types";
 import type { AppearanceMode, AppearanceValues } from "@mystudio/ui/theme/appearance";
-import { ThemeContext } from "@mystudio/ui/theme/context";
+import { ThemeContext } from "@mystudio/ui/theme/provider";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 // Trying another theme in a fictional portfolio must not change the visitor's app preferences.

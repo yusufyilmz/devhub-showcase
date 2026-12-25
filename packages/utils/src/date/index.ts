@@ -1,3 +1,4 @@
+/** Date keys, shifting, week starts and labels */
 export function dateKey(zone = "Europe/Madrid", now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", {
     day: "2-digit",

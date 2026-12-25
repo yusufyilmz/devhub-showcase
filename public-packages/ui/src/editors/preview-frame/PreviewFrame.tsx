@@ -16,6 +16,7 @@ export type PreviewFrameProps = {
   className?: string;
 };
 
+/** Frame draft or live content at desktop or phone width. */
 export function PreviewFrame({
   address,
   children,

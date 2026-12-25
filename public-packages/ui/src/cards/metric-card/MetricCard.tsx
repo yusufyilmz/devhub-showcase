@@ -25,6 +25,7 @@ const trendClass: Record<MetricTrend, string> = {
   up: "bg-primary text-primary-foreground",
 };
 
+/** Show one metric with its trend and an optional mini chart. */
 export function MetricCard({
   change,
   className,

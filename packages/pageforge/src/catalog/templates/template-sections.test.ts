@@ -30,7 +30,7 @@ const find = (name: string) =>
   items.find(({ section: { document } }) =>
     document.kind === "cta" ? document.label === name : document.heading === name,
   )!.section.id;
-const selected = [find("Contact"), find("Contact Alex"), find("Projects")];
+const selected = [find("Say hello"), find("Contact Alex"), find("Selected work")];
 
 describe("template sections", () => {
   it("uses template order and independent IDs, preserving the host and remapping a cross-page link", () => {
@@ -40,8 +40,8 @@ describe("template sections", () => {
       insertTemplateSections(page, { destination, selected, starter: portfolioStarter }, []);
     const next = insert();
     const [projects, link, contact] = next.sections.slice(1);
-    expect(projects?.document).toMatchObject({ heading: "Projects" });
-    expect(contact?.document).toMatchObject({ heading: "Contact" });
+    expect(projects?.document).toMatchObject({ heading: "Selected work" });
+    expect(contact?.document).toMatchObject({ heading: "Say hello" });
     expect(link?.document).toMatchObject({
       header: { actions: [{ destination: { anchor: `section-${contact?.id}`, type: "anchor" } }] },
       kind: "composition",
@@ -65,7 +65,7 @@ describe("template sections", () => {
       expect(second.sections.map((s) => s.id)).not.toContain(section.id);
     }
     if (projects?.document.kind === "text") projects.document.heading = "New name";
-    expect(find("Projects")).toBe(selected[2]);
+    expect(find("Selected work")).toBe(selected[2]);
   });
 
   it("rejects a moved, replaced or deleted destination without a partial insertion", () => {

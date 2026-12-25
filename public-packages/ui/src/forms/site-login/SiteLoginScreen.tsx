@@ -20,6 +20,7 @@ function resolveLoginError(errors: Record<string, string>, error?: string) {
   return typeof error === "string" && Object.hasOwn(errors, error) ? (errors[error] ?? "") : "";
 }
 
+/** Show sign-in options and policies using app-provided routes and labels. */
 export function SiteLoginScreen({
   routes,
   contentId,
@@ -29,6 +30,7 @@ export function SiteLoginScreen({
   initialError,
   errorCode,
   brandActions,
+  visual,
   showBrandRow,
   authFailed = false,
   googleAction,
@@ -41,6 +43,8 @@ export function SiteLoginScreen({
   initialError?: string;
   errorCode?: string;
   brandActions?: ReactNode;
+  /** Optional host artwork in place of the portfolio preview. */
+  visual?: ReactNode;
   showBrandRow?: boolean;
   authFailed?: boolean;
   googleAction?: string | ((formData: FormData) => Promise<void>);
@@ -95,6 +99,7 @@ export function SiteLoginScreen({
       submitLabel={siteText.submitLabel}
       successPath={routes.successPath}
       title={<LoginTitle emphasis="second" lines={siteText.titleLines} />}
+      visual={visual}
     />
   );
 }

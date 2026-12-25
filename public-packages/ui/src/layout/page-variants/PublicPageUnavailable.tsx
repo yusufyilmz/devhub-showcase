@@ -15,6 +15,7 @@ const defaults = {
   title: "This page isn’t available.",
 };
 
+/** Offer a safe way home or an owner sign-in link when a site cannot be displayed. */
 export function PublicPageUnavailable({
   locale = "en",
   labels,

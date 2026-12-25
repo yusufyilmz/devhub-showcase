@@ -16,6 +16,7 @@ export class ProfileConflictError extends Error {
     super("This profile changed in another tab. Reload the latest version before saving.");
   }
 }
+/** `ProfileService`, profile errors, ownership and published reads */
 export class ProfileAccessError extends Error {
   constructor() {
     super("Only the portfolio owner can edit this information.");

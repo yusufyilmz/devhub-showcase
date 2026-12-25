@@ -20,4 +20,11 @@ export const English: Story = {
     );
   },
 };
+export const PausedHeadline: Story = {
+  args: { locale: "en" },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Pause headline" }));
+    await expect(canvas.getByRole("button", { name: "Play headline" })).toBeVisible();
+  },
+};
 export const Turkish: Story = { args: { locale: "tr" } };

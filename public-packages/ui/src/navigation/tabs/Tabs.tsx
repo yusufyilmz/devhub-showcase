@@ -7,6 +7,7 @@ import { Tabs as TabsPrimitive } from "radix-ui";
 
 import { cn } from "../../styles/cn";
 
+/** Switch between related panels with a keyboard-friendly tab list. */
 export function Tabs({
   className,
   orientation = "horizontal",

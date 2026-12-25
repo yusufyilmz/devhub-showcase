@@ -129,6 +129,7 @@ function SectionScrollButton({
   );
 }
 
+/** Advance through ordered sections with a floating button or use a custom up or down action. */
 export function ScrollButton(props: ScrollButtonProps) {
   if (props.sectionIds) return <SectionScrollButton {...props} sectionIds={props.sectionIds} />;
   const { direction = "down", onClick, className } = props;

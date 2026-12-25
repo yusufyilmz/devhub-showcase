@@ -49,6 +49,7 @@ function useClearOnFormReset(
   }, [inputRef, onCleared]);
 }
 
+/** Let people choose one file with a visible name, helper text and error. */
 export function FileUpload({
   accept,
   browseLabel = "Choose file",

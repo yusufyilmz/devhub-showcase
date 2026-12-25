@@ -18,6 +18,8 @@ export type HeroBlockProps = Omit<ComponentProps<"section">, "title"> & {
    * unless `visual` is given. `className` then styles the full-width backdrop.
    */
   layout?: "hero-centered" | "hero-cover" | "hero-cinematic" | "hero-orbit";
+  /** What lights the `hero-orbit` layout. Other layouts ignore it. */
+  light?: "aurora" | "fold";
   /** Media behind the cinematic layout. Other layouts ignore it. */
   background?: Pick<HeroSurfaceOptions, "media" | "labels" | "autoPlay">;
 };

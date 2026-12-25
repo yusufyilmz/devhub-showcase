@@ -31,6 +31,7 @@ export function Calendar(props: CalendarProps) {
   return <DatePicker {...picker} />;
 }
 
+/** Pick a date or range. Calendar still accepts the picker and schedule presentations for existing callers. */
 export function DatePicker({
   animate = true,
   className,

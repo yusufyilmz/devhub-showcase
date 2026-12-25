@@ -37,6 +37,7 @@ function slotClassName(slot: SlotProps, invalid: boolean, color?: (typeof slotCo
   );
 }
 
+/** Collect a one-time code in separate digit cells. */
 export function InputOTP({
   "aria-invalid": ariaInvalid,
   className,

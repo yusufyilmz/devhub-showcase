@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ThemeContext } from "../../navigation/theme-toggle/theme-context";
 import { ThemeProvider } from "./ThemeProvider";
+import { ThemeContext } from "./theme-context";
 import { createThemeStore } from "./theme-store";
 import { useAppearance } from "./useAppearance";
 

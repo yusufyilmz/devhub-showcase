@@ -1,3 +1,4 @@
+import { brightlineHome } from "./brightline";
 import {
   centered,
   copy,
@@ -655,81 +656,38 @@ const waitlist: Starter = {
   version: 1,
 };
 
-const clinic: Starter = {
+const repairs: Starter = {
   category: "Business",
   id: "local-service",
-  label: "Local Service and Clinic",
+  label: "Local Service",
+  look: "calm",
   pages: [
-    starterPage(200, "intro", "Home", "flow", [
-      intro(
-        "Physiotherapy that gets you moving again",
-        "Riverside Physio · Evening and weekend appointments · Add a clinic photo from your media library.",
-      ),
-      list("features", "Treatments", [
-        {
-          body: "Recovery plans for sprains and strains.",
-          icon: "check",
-          meta: "45 min",
-          title: "Sports injuries",
-        },
-        {
-          body: "Relief for neck and lower back pain.",
-          icon: "check",
-          meta: "45 min",
-          title: "Back and neck",
-        },
-        {
-          body: "Guided rehab after surgery.",
-          icon: "check",
-          meta: "60 min",
-          title: "Post-op rehab",
-        },
+    {
+      ...starterPage(200, "intro", "Home", "flow", [
+        intro(
+          "Small repairs, done properly and on time.",
+          "Brightline Repairs · Plumbing, shelves, doors and the list on your fridge.",
+        ),
+        list("features", "What we fix", [
+          { body: "Drips, traps, toilet cisterns.", meta: "from €45", title: "Taps and leaks" },
+          { body: "Sticking, drafts, locks.", meta: "from €40", title: "Doors and windows" },
+          { body: "Walls checked first.", meta: "from €35", title: "Shelves and mounting" },
+          { body: "Wardrobes, kitchens, desks.", meta: "from €50", title: "Flat-pack assembly" },
+          { body: "Patches, one room, trim.", meta: "Price on request", title: "Small painting" },
+          { body: "Five small jobs, one visit.", meta: "from €90", title: "The fridge list" },
+        ]),
+        list("steps", "Three steps, no surprises", [
+          { body: "A photo helps more than words.", title: "Describe it" },
+          { body: "Fixed before work starts.", title: "Agree a price" },
+          { body: "Pay after you have checked it.", title: "Done and tidied" },
+        ]),
+        link("Request a visit", { type: "external", url: "https://example.com/visit" }),
       ]),
-      list(
-        "stats",
-        undefined,
-        [
-          { meta: "4.9 ★", title: "from 300+ reviews" },
-          { meta: "15 yrs", title: "clinical experience" },
-          { meta: "Same week", title: "appointments" },
-        ],
-        { surface: "muted", width: "bleed" },
-      ),
-      list("testimonials", "Patients say", [
-        {
-          body: "Back running in six weeks after a knee injury.",
-          meta: "Patient",
-          title: "Chloe R.",
-        },
-        {
-          body: "Clear explanations and exercises I could do at home.",
-          meta: "Patient",
-          title: "Ahmed K.",
-        },
-      ]),
-      list("faq", "Before your visit", [
-        {
-          body: "No, you can book directly without a doctor's referral.",
-          title: "Do I need a referral?",
-        },
-        {
-          body: "Most private insurers are accepted. Bring your policy number.",
-          title: "Is it covered by insurance?",
-        },
-      ]),
-      list("links", "Book or get in touch", [
-        {
-          highlight: true,
-          icon: "calendar",
-          title: "Book an appointment",
-          url: "https://example.com/book",
-        },
-        { icon: "phone", title: "Call the clinic", url: "https://example.com/call" },
-        { icon: "location", title: "Directions", url: "https://maps.example.com/riverside" },
-      ]),
-    ]),
+      design: brightlineHome(),
+    },
   ],
-  version: 1,
+  siteName: "Brightline Repairs",
+  version: 2,
 };
 
 const resume: Starter = {
@@ -855,7 +813,7 @@ export const pageForgeBlockStarters: readonly Starter[] = [
   agency,
   course,
   conference,
-  clinic,
+  repairs,
   photographer,
   resume,
 ];

@@ -16,6 +16,7 @@ const ratioClasses = {
   "16:9": "aspect-video",
 } satisfies Record<AspectRatioValue, string>;
 
+/** Hold media or previews at a fixed 16:9, 4:3 or square ratio. */
 export function AspectRatio({ children, className, ratio = "16:9" }: AspectRatioProps) {
   return (
     <div

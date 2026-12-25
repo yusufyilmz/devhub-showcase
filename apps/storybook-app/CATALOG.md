@@ -1,4 +1,4 @@
-<!-- Generated catalog. Edit catalog.guide.md and regenerate. -->
+<!-- Edit this file freely, except inside BEGIN/END blocks: pnpm generate:catalogs rewrites those. -->
 
 # Storybook app catalog
 

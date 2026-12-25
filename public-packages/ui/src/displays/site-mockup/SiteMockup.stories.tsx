@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { siteFixtures } from "./fixtures";
+import { siteFixtures } from "../../__mocks__/site.fixtures";
 import { SiteMockup } from "./SiteMockup";
 
 const meta = {

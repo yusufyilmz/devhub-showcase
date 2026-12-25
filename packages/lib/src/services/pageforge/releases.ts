@@ -9,6 +9,7 @@ import {
 } from "../../repositories/pageforge/releases";
 import { requirePageForgeSession } from "./session";
 
+/** Published releases, public paths, assets and reports */
 export async function getPageForgeReleases() {
   const { client } = await requirePageForgeSession();
   const releases = new PageForgeReleaseRepository(client);

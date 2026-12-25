@@ -31,6 +31,7 @@ export type OptionSelectorProps = {
   onValueChange?: (value: string) => void;
 };
 
+/** Choose one option from a group of pills or swatches. */
 export function OptionSelector({
   className,
   defaultValue,

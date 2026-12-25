@@ -35,30 +35,27 @@ test.describe("Turkish login", () => {
   });
 });
 
-test("the desktop login illustration animates on load and respects reduced motion", async ({
+test("login keeps the portfolio artwork decorative and respects reduced motion", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/login");
   const visual = page.locator(".login-visual");
-  const portfolio = visual.locator(".login-preview-portfolio");
-  const cv = visual.locator(".login-preview-cv");
-  await expect(visual.getByRole("button", { name: "Replay animation" })).toHaveCount(0);
+  const artwork = visual.locator('img[src*="portfolio-orbit.webp"]');
+  await expect(artwork).toHaveAttribute("alt", "");
+  await expect(visual.locator(".login-preview-stage")).toHaveCount(0);
+  await expect(page.getByLabel("Email", { exact: true })).toBeVisible();
 
   if ((page.viewportSize()?.width ?? 0) <= 760) {
     await expect(visual).toBeHidden();
-  } else {
-    await expect(portfolio).toBeVisible();
-    await expect(cv).toBeVisible();
-    await expect(portfolio).toHaveCSS("animation-name", "login-preview-portfolio");
-    await expect(cv).toHaveCSS("animation-name", "login-preview-cv");
-    await portfolio.evaluate((card) => Promise.all(card.getAnimations().map((a) => a.finished)));
-
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(portfolio).toHaveCSS("animation-name", "none");
-    await expect(cv).toHaveCSS("animation-name", "none");
-    await expect(cv).toBeVisible();
+    return;
   }
-
-  await expect(page.getByLabel("Email", { exact: true })).toBeVisible();
+  await expect(artwork).toBeVisible();
+  await expect(artwork).toHaveCSS("animation-name", "motion-fade");
+  await expect
+    .poll(() => artwork.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(artwork).toHaveCSS("animation-name", "none");
+  await expect(artwork).toBeVisible();
 });

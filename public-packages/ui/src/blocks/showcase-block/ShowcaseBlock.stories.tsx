@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { siteFixtures } from "../../displays/site-mockup/fixtures";
+import { siteFixtures } from "../../__mocks__/site.fixtures";
 import { ShowcaseBlock } from "./ShowcaseBlock";
 
 const meta = {

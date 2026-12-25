@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { ScrollDemo } from "../../__mocks__/ScrollDemo";
+import { ScrollDemo } from "../../__mocks__/Scroll.fixtures";
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Unveil } from "./Unveil";
 

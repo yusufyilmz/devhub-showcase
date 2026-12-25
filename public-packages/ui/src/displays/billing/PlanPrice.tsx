@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+/** Show a formatted price, optional interval and plan description. */
 export function PlanPrice({
   price,
   interval,

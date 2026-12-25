@@ -47,7 +47,7 @@ export function MakeItYours({
   }));
   const home = pages[0]?.key ?? "";
   const [title, setTitle] = useState(() => starterHeadline(starter));
-  const [look, setLook] = useState<PageForgeLookId>("warm");
+  const [look, setLook] = useState<PageForgeLookId>(starter.look ?? "warm");
   const [included, setIncluded] = useState(() =>
     pages.filter((page) => page.key === home || !page.optional).map((page) => page.key),
   );

@@ -25,6 +25,7 @@ const rowClasses = {
   stacked: "flex-col items-stretch",
 } satisfies Record<SectionFooterLayout, string>;
 
+/** Close a section with supporting text, actions and optional links. */
 export function SectionFooter({
   actions,
   className,

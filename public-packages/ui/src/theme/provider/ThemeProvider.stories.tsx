@@ -4,8 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import { Button } from "../../actions/button";
-import { useThemeControls } from "../../navigation/theme-toggle/theme-context";
 import { ThemeProvider } from "./ThemeProvider";
+import { useThemeControls } from "./theme-context";
 import { createThemeStore, type ThemeAccount } from "./theme-store";
 import { useAppearance } from "./useAppearance";
 import { useThemeAccount } from "./useThemeStore";

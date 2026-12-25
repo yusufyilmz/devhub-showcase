@@ -81,6 +81,7 @@ class ProfileHistoryService {
   }
 }
 
+/** Owner-scoped saved revision reads */
 export function createProfileHistory(dependencies: ProfileHistoryServiceDependencies) {
   const service = new ProfileHistoryService(dependencies);
   return {

@@ -17,6 +17,7 @@ import {
 } from "../modal-styles";
 import { usePortalScope } from "../usePortalScope";
 
+/** Ask for a decision or confirmation in a modal that traps focus and closes on Escape. */
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;

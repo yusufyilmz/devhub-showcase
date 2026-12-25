@@ -17,6 +17,7 @@ import {
   menuPanelClass as panelClass,
 } from "../menu-styles";
 
+/** Offer actions for an item at the pointer on right-click or the context-menu key. */
 export const ContextMenu = ContextMenuPrimitive.Root;
 export const ContextMenuTrigger = ContextMenuPrimitive.Trigger;
 export const ContextMenuGroup = ContextMenuPrimitive.Group;

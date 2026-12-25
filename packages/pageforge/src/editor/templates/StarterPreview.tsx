@@ -2,17 +2,21 @@
 
 import { type RefObject, useEffect, useRef, useState } from "react";
 
-import { pageForgePageContentSchema } from "@internal/types";
-
+import { trimStarterDesign } from "../../catalog/templates/instantiate-design";
 import { type PageForgeLookId, pageForgeLookAppearance } from "../../catalog/templates/looks";
-import type { PageForgeStarter } from "../../catalog/templates/templates";
-import { PageForgePageComposition } from "../../renderer/PageComposition";
+import { starterArtworkIds, starterArtworkUrl } from "../../catalog/templates/starter-artwork";
+import { type PageForgeStarter, starterPageContent } from "../../catalog/templates/templates";
+import { PageDocument } from "../../renderer/PageDocument";
 
-/** The first heading of a starter, which names the design on its card. */
+/** The made-up business of a starter, or its first heading. It names the design on its card. */
 export function starterHeadline(starter: PageForgeStarter) {
+  if (starter.siteName) return starter.siteName;
   const doc = starter.pages[0]?.sections[0]?.document;
   return (doc && "heading" in doc && doc.heading) || starter.label;
 }
+
+const identity = (ids: readonly string[]) => new Map(ids.map((id) => [id, id]));
+const samplePictures = identity(starterArtworkIds);
 
 const designWidth = { desktop: 1200, phone: 390 } as const;
 
@@ -51,7 +55,7 @@ export function StarterPreview({
   size?: "card" | "large";
   /** Keys of the pages in the preview's menu. Without them the menu is left out. */
   pages?: readonly string[];
-  /** The site name in the preview's header. Defaults to the starter's name. */
+  /** The site name in the preview's header. Defaults to the made-up business or the starter. */
   title?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -59,13 +63,13 @@ export function StarterPreview({
   const scale = useFitScale(ref, width);
   const home = starter.pages[0];
   if (!home) return null;
-  const content = pageForgePageContentSchema.parse({
-    document: home.document,
-    sections: home.sections,
-  });
-  const appearance = look ? pageForgeLookAppearance(look) : undefined;
-  const menu = pages ? starter.pages.filter(({ key }) => pages.includes(key)) : [home];
-  const navigation = menu.map(({ id }) => id);
+  const chosen = look ?? starter.look;
+  const appearance = chosen ? pageForgeLookAppearance(chosen) : undefined;
+  const included = pages ? starter.pages.filter(({ key }) => pages.includes(key)) : starter.pages;
+  const linked = included.map(({ id }) => id);
+  const content = home.design
+    ? trimStarterDesign(home.design, { assets: samplePictures, pageIds: identity(linked) })
+    : starterPageContent(home);
   return (
     <div
       aria-hidden="true"
@@ -81,21 +85,25 @@ export function StarterPreview({
       }}
     >
       <div inert style={{ transform: `scale(${scale})`, transformOrigin: "top left", width }}>
-        <PageForgePageComposition
+        <PageDocument
+          assets={starterArtworkIds}
+          assetUrl={starterArtworkUrl}
           content={content}
           embedded
           // The preview is inert, so a page link only has to exist for the menu to list it.
-          hrefForPage={(id) => (pages && navigation.includes(id) ? `#preview-${id}` : undefined)}
+          hrefForPage={(id) => (linked.includes(id) ? `#preview-${id}` : undefined)}
           mediaPlaceholders
-          navigationLabels={Object.fromEntries(menu.map((item) => [item.id, item.document.title]))}
+          navigationLabels={Object.fromEntries(
+            included.map((item) => [item.id, item.document.title]),
+          )}
           pageId={home.id}
           settings={{
             appearance,
             homePageId: home.id,
-            navigation,
+            navigation: pages ? linked : [],
             schemaVersion: 1,
             theme: "light",
-            title: title ?? starter.label,
+            title: title ?? starter.siteName ?? starter.label,
           }}
         />
       </div>

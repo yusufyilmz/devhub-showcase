@@ -2,6 +2,7 @@ import { Card } from "../../cards/card";
 import { PageHeading } from "../../typography/page-heading";
 import type { PageBannerProps } from "./types";
 
+/** Open a workspace page with an eyebrow, title, description and actions in an accented card. */
 export function PageBanner({ actions, children, description, eyebrow, title }: PageBannerProps) {
   const heading = { heading: { description, eyebrow, level: 1, title }, role: "app-page" } as const;
 

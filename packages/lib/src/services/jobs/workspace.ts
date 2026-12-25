@@ -30,6 +30,7 @@ const reviewAlert = z.object({
   location: z.string().trim().max(180),
   title: z.string().trim().min(1).max(180),
 });
+/** Job workspace service */
 export class JobsError extends Error {
   constructor(
     message: string,

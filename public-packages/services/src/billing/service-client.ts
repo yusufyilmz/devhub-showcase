@@ -7,6 +7,7 @@ export type BillingServiceSettings = {
   serviceRoleKey?: string;
 };
 
+/** Server-only Supabase client for host billing adapters */
 export function billingServiceClient(settings: BillingServiceSettings) {
   return createClient(
     z.url().parse(settings.url),

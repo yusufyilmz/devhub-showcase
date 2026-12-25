@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { getMessages } from "@internal/config/i18n";
 import type {
@@ -67,11 +67,15 @@ function interactive(value: Collection) {
   );
 }
 
+// The frame goes away where a picture fills its column. See isPicture.
+const edgeToEdge =
+  "[[data-flush-row]_[data-picture]_&]:absolute [[data-flush-row]_[data-picture]_&]:inset-0 [[data-flush-row]_[data-picture]_&]:rounded-none [[data-flush-row]_[data-picture]_&]:border-0 [[data-flush-row]_[data-picture]_&]:p-0 [[data-flush-row]_[data-picture]_&]:shadow-none [[data-flush-row]_[data-picture]_&]:[&_[data-slot=media-cover]]:aspect-auto [[data-flush-row]_[data-picture]_&]:[&_[data-slot=media-cover]]:size-full [[data-flush-row]_[data-picture]_&]:[&_[data-slot=media-cover]]:max-h-none [[data-flush-row]_[data-picture]_&]:[&_[data-slot=media-cover]]:rounded-none [[data-flush-row]_[data-picture]_&]:[&_img]:max-w-none [[data-flush-row]_[data-picture]_&]:[&_img]:object-cover";
+
 function photo(image: ImageData, host: Host) {
   return (
     <Media
       caption={image.caption}
-      className="data-[crop=fit]:[&_img]:object-contain data-[aspect='1:1']:[&_[data-slot=media-cover]]:aspect-square data-[aspect='16:9']:[&_[data-slot=media-cover]]:aspect-video"
+      className={`data-[crop=fit]:[&_img]:object-contain data-[aspect='1:1']:[&_[data-slot=media-cover]]:aspect-square data-[aspect='16:9']:[&_[data-slot=media-cover]]:aspect-video ${edgeToEdge}`}
       data-aspect={image.aspect}
       data-crop={image.crop}
       imageUrl={host.assetUrl(image.assetId)}
@@ -318,6 +322,27 @@ const transparentSurface = {
   color: "inherit",
 };
 
+/** A filled surface needs its own text colour. The theme's text is made for the page behind it. */
+function filledSurface(background: Body["background"]): CSSProperties | undefined {
+  const surface = background?.enabled === false ? undefined : background?.surface;
+  if (surface !== "primary" && surface !== "destructive") return undefined;
+  const color = `var(--${surface}-foreground)`;
+  return { "--foreground": color, "--muted-foreground": color, color } as CSSProperties;
+}
+
+/** In a row without a gap, a section that is only a picture fills its column. */
+function isPicture({ content, footer, header }: Body) {
+  return content.length === 1 && content[0]?.kind === "media" && !header && !footer;
+}
+
+const sectionClass = [
+  "wrap-anywhere @max-[24rem]/placement:px-md",
+  "data-[alignment=center]:[&>[data-heading-layout]>div]:justify-center data-[alignment=center]:[&>[data-heading-layout]_p]:justify-self-center",
+  "data-[alignment=right]:[&>[data-heading-layout]>div]:justify-end data-[alignment=right]:[&>[data-heading-layout]_p]:justify-self-end",
+  // Columns that meet edge to edge share one height.
+  "[[data-flush-row]_&]:h-full [[data-flush-row]_&]:justify-center [[data-flush-row]_&]:data-picture:min-h-80",
+].join(" ");
+
 function documentHeader(header: Body["header"], heroHeading?: boolean): Body["header"] {
   if (!header || heroHeading === undefined) return header;
   if (heroHeading) return { ...header, level: 1 };
@@ -490,13 +515,17 @@ export function ComposedSection({
     },
   });
   return (
-    <ThemeScope {...scopeProps(theme)} style={transparent ? transparentSurface : undefined}>
+    <ThemeScope
+      {...scopeProps(theme)}
+      style={transparent ? transparentSurface : filledSurface(background)}
+    >
       <Section
         {...sectionLabel(host, section, headingId)}
         background={decoration(background)}
-        className="wrap-anywhere @max-[24rem]/placement:px-md data-[motion-alignment=center]:[&>[data-heading-layout]_p]:justify-self-center"
+        className={sectionClass}
         cover={cover?.enabled && photo(cover, host)}
-        data-motion-alignment={motion && alignment}
+        data-alignment={alignment}
+        data-picture={isPicture(section.document) ? "" : undefined}
         footer={sectionFooter(footer, host)}
         header={heading(header, headingId, host)}
         id={anchor}

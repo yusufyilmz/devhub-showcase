@@ -17,7 +17,7 @@ import {
 import { Lightbox } from "../../displays/lightbox";
 import { SiteMockup } from "../../displays/site-mockup";
 import { cn } from "../../styles/cn";
-import { previewMonoClass } from "../../theme/demo/preview-styles";
+import { previewMonoClass } from "../../theme/preview/preview-styles";
 import type { ShowcaseItem, ShowcaseLabels } from "./types";
 
 const captionMeta =

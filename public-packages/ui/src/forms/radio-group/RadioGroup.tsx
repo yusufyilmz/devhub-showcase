@@ -12,6 +12,7 @@ export const RadioGroupContext = createContext<Pick<RadioGroupProps, "aria-inval
 
 export type RadioGroupProps = ComponentProps<typeof RadioGroupPrimitive.Root>;
 
+/** Group radio options so one choice is active at a time. */
 export function RadioGroup({ className, ...props }: RadioGroupProps) {
   return (
     <RadioGroupContext.Provider value={{ "aria-invalid": props["aria-invalid"] }}>
@@ -26,6 +27,7 @@ export function RadioGroup({ className, ...props }: RadioGroupProps) {
 
 export type RadioGroupItemProps = ComponentProps<typeof RadioGroupPrimitive.Item>;
 
+/** Build a custom option with a separate label. Use RadioButton for labelled choices. */
 export function RadioGroupItem({ className, ...props }: RadioGroupItemProps) {
   return (
     <RadioGroupPrimitive.Item

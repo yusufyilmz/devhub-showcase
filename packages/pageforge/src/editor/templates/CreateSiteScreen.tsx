@@ -13,8 +13,7 @@ import { WizardStepper } from "@mystudio/ui/wizard-stepper";
 import { suggestStarters } from "../../catalog/templates/suggest-starter";
 import {
   type PageForgeStarter,
-  pageForgeStarterCategories,
-  pageForgeStarters,
+  pageForgeFinishedStarters,
 } from "../../catalog/templates/templates";
 import { starterHeadline as headline, StarterPreview } from "./StarterPreview";
 import { startLabels } from "./start-messages";
@@ -23,7 +22,11 @@ type BlankState = { title: string; error?: string };
 
 const visibleDesigns = 6;
 /** The designs the first screen leads with: a restaurant, a portfolio and a services site. */
-const featuredDesigns = ["restaurant-menu", "portfolio", "service-event", "photo-gallery"];
+const featuredDesigns = ["restaurant-menu", "portfolio", "local-service"];
+
+const categories = [
+  ...new Set(pageForgeFinishedStarters.map((starter) => starter.category ?? "Basics")),
+];
 
 /** A short card title: the design's own name when it is brief, otherwise its catalog label. */
 function designName(starter: PageForgeStarter) {
@@ -36,7 +39,7 @@ function designHref(sitesPath: string, starter: PageForgeStarter) {
 }
 
 function previewHref(sitesPath: string, starter: PageForgeStarter) {
-  return `${sitesPath}/templates?starter=${starter.id}&preview=1`;
+  return `${sitesPath}/templates?starter=${starter.id}&preview=1&editor=simple`;
 }
 
 export function CreateSiteScreen({
@@ -58,7 +61,7 @@ export function CreateSiteScreen({
   const [blank, submitBlank, pending] = useActionState(action, { title: "" });
 
   function suggest(text: string) {
-    setSuggested(suggestStarters(text));
+    setSuggested(suggestStarters(text, pageForgeFinishedStarters));
   }
 
   function chooseChip(index: number) {
@@ -73,7 +76,7 @@ export function CreateSiteScreen({
   }
 
   const designs = useMemo(() => {
-    const inCategory = pageForgeStarters.filter(
+    const inCategory = pageForgeFinishedStarters.filter(
       (starter) => category === "All" || (starter.category ?? "Basics") === category,
     );
     const suggestedIds = (suggested ?? []).map(({ id }) => id);
@@ -190,7 +193,7 @@ export function CreateSiteScreen({
           </div>
           <fieldset className="m-0 flex flex-wrap gap-xs border-0 p-0">
             <legend className="sr-only">{labels.categoryLabel}</legend>
-            {[labels.categoryAll, ...pageForgeStarterCategories].map((item) => {
+            {[labels.categoryAll, ...categories].map((item) => {
               const value = item === labels.categoryAll ? "All" : item;
               const active = category === value;
               return (

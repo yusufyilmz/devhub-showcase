@@ -99,6 +99,7 @@ function insertionIndex(rows: Element[], y: number) {
   return index === -1 ? rows.length : index;
 }
 
+/** Reorder a list with keyboard, buttons or pointer. */
 export function SortableList({
   disabled,
   items,

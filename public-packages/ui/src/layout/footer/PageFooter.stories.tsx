@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { exampleFooter, turkishLayout } from "../../__mocks__/layout";
+import { exampleFooter, turkishLayout } from "../../__mocks__/layout.fixtures";
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { Button } from "../../actions/button";
 import { Link } from "../../navigation/link";

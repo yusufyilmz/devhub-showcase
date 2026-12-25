@@ -27,6 +27,7 @@ export type CatalogPickerProps = ComponentPropsWithoutRef<"section"> & {
   viewport?: CatalogPickerViewport;
 };
 
+/** Filter a catalog and preview an entry before adding it. */
 export function CatalogPicker({
   heading,
   filterLabel,

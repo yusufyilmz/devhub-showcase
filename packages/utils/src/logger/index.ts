@@ -33,6 +33,7 @@ const createLogger = (hostname: string): Logger => {
   return pino(options);
 };
 
+/** Server logger */
 const logger = createLogger(os.hostname());
 
 export { logger };

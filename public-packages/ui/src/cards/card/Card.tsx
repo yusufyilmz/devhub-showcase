@@ -123,6 +123,7 @@ function cardSurface(
   };
 }
 
+/** Compose a surface with stack, plain or custom content. */
 export function Card({
   accent = "off",
   accentGradient,

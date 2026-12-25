@@ -22,6 +22,7 @@ export const schedulePublicationInputSchema = z
     timezone: z.string().min(1).max(100),
   })
   .strict();
+/** Schedule, cancel, run and status operations */
 export const cancelPublicationInputSchema = z.object({ scheduleId: z.uuid() }).strict();
 export type SchedulePublicationInput = z.output<typeof schedulePublicationInputSchema>;
 export type CancelPublicationInput = z.output<typeof cancelPublicationInputSchema>;

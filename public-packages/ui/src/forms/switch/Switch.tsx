@@ -8,6 +8,7 @@ import { cn } from "../../styles/cn";
 
 export type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root>;
 
+/** Turn one setting on or off immediately. */
 export function Switch({ className, ...props }: SwitchProps) {
   return (
     <SwitchPrimitive.Root

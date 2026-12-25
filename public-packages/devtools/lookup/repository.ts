@@ -59,7 +59,7 @@ export function discoverJson(root: string, directory: string): string[] {
   return result.sort();
 }
 
-function exportTarget(value: unknown): string | undefined {
+export function exportTarget(value: unknown): string | undefined {
   if (typeof value === "string") return value;
   if (!value || typeof value !== "object" || Array.isArray(value)) return;
   const conditions = value as Record<string, unknown>;
@@ -70,7 +70,11 @@ function exportTarget(value: unknown): string | undefined {
   return undefined;
 }
 
-function localModule(reader: ArtifactReader, file: string, specifier: string): string | undefined {
+export function localModule(
+  reader: ArtifactReader,
+  file: string,
+  specifier: string,
+): string | undefined {
   if (!specifier.startsWith(".")) return;
   const target = path.posix.join(path.posix.dirname(file), specifier);
   const base = target.replace(/\.[cm]?js$/, "");
@@ -114,7 +118,7 @@ function declarationNames(node: SyntaxNode): string[] {
 }
 
 /** Static syntax inventory: never imports project modules or executes their side effects. */
-function sourceExports(
+export function sourceExports(
   reader: ArtifactReader,
   file: string,
   visiting = new Set<string>(),

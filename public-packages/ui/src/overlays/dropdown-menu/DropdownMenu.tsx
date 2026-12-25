@@ -17,6 +17,7 @@ import {
 } from "../menu-styles";
 import { usePortalScope } from "../usePortalScope";
 
+/** Offer a list of actions for one item behind a trigger button. */
 export const DropdownMenu = DropdownMenuPrimitive.Root;
 export const DropdownMenuGroup = DropdownMenuPrimitive.Group;
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;

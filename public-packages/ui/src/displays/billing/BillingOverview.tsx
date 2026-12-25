@@ -3,6 +3,7 @@ import { type ReactNode, useId } from "react";
 import { Card } from "../../cards/card";
 import type { BillingFeature } from "./types";
 
+/** Show plan details, feature availability and metered usage. */
 export function BillingOverview({
   title,
   details,

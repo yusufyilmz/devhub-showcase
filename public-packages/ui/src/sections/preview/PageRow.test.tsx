@@ -116,3 +116,22 @@ describe("Row media", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 });
+
+describe("Edge-to-edge columns", () => {
+  afterEach(cleanup);
+  const slots = [<p key="photo">Photo</p>, <p key="copy">Copy</p>];
+
+  it("joins the columns of a full-width row without a gap", () => {
+    const { container } = render(<PageRow gap="none" slots={slots} width="bleed" />);
+    expect(container.querySelector("[data-flush-row]")).not.toBeNull();
+  });
+
+  it.each([
+    { gap: "none", slots, width: "contained" },
+    { gap: "normal", slots, width: "bleed" },
+    { gap: "none", slots: slots.slice(0, 1), width: "bleed" },
+  ] as const)("leaves other rows as they were", (props) => {
+    const { container } = render(<PageRow {...props} />);
+    expect(container.querySelector("[data-flush-row]")).toBeNull();
+  });
+});

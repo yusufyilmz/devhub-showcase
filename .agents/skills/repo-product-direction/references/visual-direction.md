@@ -10,7 +10,7 @@ Refined and restrained. It should feel like a calm, premium design tool: confide
 | --- | --- | --- |
 | Hero | Aurora background (soft radial light, dotted texture, slow motion), huge tight display headline (~80–90px, negative tracking), mono uppercase eyebrow with a glowing dot, short muted lede, one filled primary button and one text link, small check-mark notes | `HeroBlock layout="hero-orbit"` |
 | Section intro | Mono eyebrow, two-line H2 where the second line is a muted/accent tint, short description column | `SectionHeading variant="landing"` |
-| Product previews | Framed "browser" with chrome dots and URL, real-looking content: navigation, identity, imagery, CTA. Themed by a real portfolio theme and accent | `PortfolioDemo`, `SiteMockup`, `PreviewThemeFrame` |
+| Product previews | Framed "browser" with chrome dots and URL, real-looking content: navigation, identity, imagery, CTA. Themed by a real portfolio theme and accent | `PortfolioPreview`, `SiteMockup`, `PreviewThemeFrame` |
 | Feature cards | Accent-backdrop cards in a masonry grid; each has one focal visual (URL bar, theme swatches, CV file icon) and a reveal/expand for details | `FeatureBlock` with `FeatureVisual` |
 | Section explorer | Searchable picker beside a live preview rendered by the production section renderers with fixtures | `SectionLibrary`, `LibraryPicker`, `LiveSectionPreview` |
 | FAQ | Two columns: big title left, bordered disclosure rows right, keyboard accessible | `FAQBlock variant="landing"` |

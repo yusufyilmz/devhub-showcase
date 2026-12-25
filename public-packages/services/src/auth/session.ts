@@ -4,6 +4,7 @@ import type { AuthClient } from "./access.ts";
 import { type SupabasePublicEnv, supabaseConfigured } from "./config.ts";
 import { createClient } from "./server.ts";
 
+/** Read verified, confirmed sessions */
 export async function readConfirmedSession<Client extends AuthClient>(client: Client | null) {
   if (!client) return null;
   const { data, error } = await client.auth.getUser();

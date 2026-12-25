@@ -10,6 +10,7 @@ import {
 } from "./styles";
 import type { PageHeadingProps } from "./types";
 
+/** Introduce a page with responsive copy, breadcrumbs and actions. */
 export function PageHeading({
   role = "standard",
   heading,

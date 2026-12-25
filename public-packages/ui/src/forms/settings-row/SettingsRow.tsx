@@ -28,6 +28,7 @@ export type SettingsRowProps = SettingsRowBase &
       }
   );
 
+/** Show a setting with its icon, copy and an optional switch. */
 export function SettingsRow(props: SettingsRowProps) {
   const { className, description, icon, title, variant = "information" } = props;
   const id = useId();

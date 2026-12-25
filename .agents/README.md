@@ -43,7 +43,7 @@ Read [AGENTS.md](../AGENTS.md) for repository instructions, [full CLI usage](../
 
 ## Keep catalogs current
 
-Run `pnpm generate:catalogs` for every workspace package, or add `--package @internal/assistant` for one package. Edit a package's `catalog.guide.md` for guidance. The CLI generates the export, script and dependency tables from current metadata and source declarations. `pnpm check:catalogs` validates all outputs without writing. App-specific bindings are colocated with pages/routes; the old home/reviews/portfolio/platform/chat feature folders are removed.
+Run `pnpm generate:catalogs` for every workspace package, or add `--package @internal/assistant` for one package. Write guidance in the package's `CATALOG.md`, outside the `BEGIN`/`END` blocks. The CLI fills those blocks from `package.json` exports and source JSDoc. `pnpm check:catalogs` validates all outputs without writing. App-specific bindings are colocated with pages/routes; the old home/reviews/portfolio/platform/chat feature folders are removed.
 
 ## Repository skill names
 

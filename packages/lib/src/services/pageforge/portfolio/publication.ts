@@ -156,6 +156,7 @@ class PortfolioPublicationService {
   }
 }
 
+/** Publication status and guarded changes */
 export function createPublicationHandlers(dependencies: PortfolioPublicationServiceDependencies) {
   const service = new PortfolioPublicationService(dependencies);
   return {

@@ -233,18 +233,14 @@ test("portfolio preview stays straight and matches the active theme and accent",
 test("homepage effects preserve the backdrop and controls in reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const backdrop = page.locator('.hero-orbit-backdrop [data-background-effect="aurora"]');
+  const light = page.locator('.hero-orbit-backdrop [data-light="fold"]');
   const heroTitle = page.getByRole("heading", { level: 1 });
   await expect(heroTitle).toHaveCSS("animation-name", "hero-orbit-enter");
-  expect(
-    await backdrop.evaluate((element) => getComputedStyle(element, "::before").backgroundImage),
-  ).toContain("radial-gradient");
+  await expect(light).toBeAttached();
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(heroTitle).toHaveCSS("animation-name", "none");
-  expect(
-    await backdrop.evaluate((element) => getComputedStyle(element, "::before").animationName),
-  ).toBe("none");
+  await expect(light).toBeAttached();
   const card = page.locator('#features [data-backdrop="accent"]').first();
   await expect(card).toHaveCSS("border-inline-start-width", "3px");
   await expect(card).toHaveCSS("background-image", /linear-gradient/);

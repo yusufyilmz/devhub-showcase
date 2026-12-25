@@ -22,6 +22,7 @@ export type OptionSelectorOptionProps = {
   onValueChange?: (value: string) => void;
 };
 
+/** Present one named choice with a label or swatch. */
 export function OptionSelectorOption({
   checked,
   className,
