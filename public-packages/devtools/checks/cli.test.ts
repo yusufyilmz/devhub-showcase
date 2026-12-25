@@ -180,7 +180,10 @@ describe("workspace verification scripts", () => {
       ]),
     );
     expect(scripts["verify:types"]).toBe("pnpm typecheck:affected");
-    expect(scripts["verify:tests"]).toBe("turbo run test --affected --continue --concurrency=2");
+    expect(scripts["verify:tests"]).toBe("pnpm test:affected:workspaces");
+    expect(scripts["test:affected:workspaces"]).toBe(
+      "turbo run test --affected --continue --concurrency=2",
+    );
     expect(tasks["//#verify:tests"].cache).toBe(false);
     expect(scripts["test:affected"]).toBe(
       "pnpm exec vitest run --changed=origin/main --passWithNoTests",

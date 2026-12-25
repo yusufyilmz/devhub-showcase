@@ -153,6 +153,7 @@
     "sync-ui-models": "devtools figma sync-ui-models",
     "test": "vitest run --passWithNoTests",
     "test:affected": "pnpm exec vitest run --changed=origin/main --passWithNoTests",
+    "test:affected:workspaces": "turbo run test --affected --continue --concurrency=2",
     "test:agent-authoring": "node --test .agents/hooks/require-ui-skill.node-test.mjs .agents/skills/create-plan/scripts/mark-task.test.mjs .agents/skills/create-subagent/scripts/scaffold-agent.test.mjs public-packages/devtools/checks/check-skills.node-test.mjs",
     "test:all": "pnpm test:unit && pnpm test:storybook",
     "test:apps": "turbo run test --filter='./apps/*' --concurrency=2",
@@ -175,7 +176,7 @@
     "update:dependencies": "pnpm up --recursive",
     "verify": "devtools check verify",
     "verify:changeset": "devtools verify:changeset",
-    "verify:tests": "turbo run test --affected --continue --concurrency=2",
+    "verify:tests": "pnpm test:affected:workspaces",
     "verify:types": "pnpm typecheck:affected"
   },
   "lint-staged": {
