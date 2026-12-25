@@ -9,6 +9,7 @@ import { cn } from "../../styles/cn";
 
 export type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root>;
 
+/** Let people accept or select one independent option, including an indeterminate parent. */
 export function Checkbox({ className, ...props }: CheckboxProps) {
   return (
     <CheckboxPrimitive.Root

@@ -20,6 +20,7 @@ import { Button } from "@mystudio/ui/button";
 import { Eye, Lock, PanelRightClose, PanelsTopLeft } from "@mystudio/ui/icons";
 import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
 
+import { insertReadySection } from "../../catalog/sections/ready-sections";
 import type { PageLayoutAssistant } from "../../document/pages/assistant-contract";
 import { pageEditor as model } from "../../document/pages/editor";
 import {
@@ -43,6 +44,7 @@ import { type Edit, editorMode } from "./opened-section";
 import { PageLayoutReview } from "./PageLayoutReview";
 import { PagePanels, type Panel, type Update } from "./PagePanels";
 import type { Presets } from "./PrivatePresets";
+import { ReadySections } from "./ReadySections";
 import { RecoveryReview, SaveConflict, type SavedDesign } from "./SaveConflict";
 import { SimpleEditor, type SimpleTab } from "./SimpleEditor";
 import { useAutosave } from "./useAutosave";
@@ -143,6 +145,7 @@ function PageSession({
   const [advanced, setAdvanced] = useState(false);
   const [tab, setTab] = useState<SimpleTab>("preview");
   const classic = !simpleEditor || advanced;
+  const [choosing, setChoosing] = useState(false);
   // Simple editor only: the panel holds a value the page cannot accept yet.
   const [unfinished, setUnfinished] = useState(false);
   const textGesture = useRef<string | undefined>(undefined);
@@ -186,6 +189,14 @@ function PageSession({
     (trigger ?? canvas.current)?.focus({ preventScroll: true });
     trigger?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   }, [editing]);
+  const scrollTo = useRef<string | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (!scrollTo.current) return;
+    const added = canvas.current?.querySelector(`[data-design-item="${scrollTo.current}"]`);
+    if (!added) return;
+    scrollTo.current = undefined;
+    added.scrollIntoView?.({ block: "center" });
+  });
   const stale = isStale(snapshot, initial.revision, confirmed);
 
   const [initialPage] = useState(page);
@@ -318,6 +329,21 @@ function PageSession({
       openSection(added.present.sections.at(-1), added.present);
     }
     return !!added;
+  }
+  // A ready section keeps the design of its row, so it goes in as shown.
+  function addReady(design: Page) {
+    setChoosing(false);
+    const added = change((draft) => {
+      Object.assign(draft, insertReadySection(draft, design, editing?.id));
+    });
+    if (!added) return;
+    const [first] = design.document.groups[0]?.slots[0]?.placements ?? [];
+    setTab("preview");
+    openSection(
+      added.present.sections.find(({ id }) => id === first?.sectionId),
+      added.present,
+    );
+    scrollTo.current = first?.sectionId;
   }
   function checkEdit({ section, theme }: Edit) {
     const draft = structuredClone(page);
@@ -657,7 +683,7 @@ function PageSession({
           </ThemeParents.Provider>
         ) : (
           <SimpleEditor
-            add={() => openTool("catalog")}
+            add={() => setChoosing(true)}
             assistant={sectionAssistant}
             busy={busy}
             change={change}
@@ -671,6 +697,22 @@ function PageSession({
             setTab={setTab}
             tab={tab}
             theme={selection?.theme}
+          />
+        )}
+        {choosing && (
+          <ReadySections
+            add={addReady}
+            assets={assets}
+            assetUrl={assetUrl}
+            close={() => setChoosing(false)}
+            more={() => {
+              setChoosing(false);
+              openTool("catalog");
+            }}
+            navigationLabels={navigationLabels}
+            page={page}
+            pageId={pageId}
+            settings={{ ...settings, theme }}
           />
         )}
         <section

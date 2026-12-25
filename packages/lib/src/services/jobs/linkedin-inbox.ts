@@ -1,6 +1,7 @@
 import type { extractLinkedInAlert } from "./linkedin-alert";
 import { createJobStorageClient, type JobStorageSettings } from "./storage";
 
+/** Queue LinkedIn alert messages */
 export async function enqueueLinkedInAlert(
   storage: JobStorageSettings,
   input: {

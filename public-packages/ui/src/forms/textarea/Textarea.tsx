@@ -9,6 +9,7 @@ export type TextareaProps = ComponentProps<"textarea"> & {
   unstyled?: boolean;
 };
 
+/** Collect a multi-line description in a native field. */
 export function Textarea({ className, size = "md", unstyled = false, ...props }: TextareaProps) {
   if (unstyled) return <textarea className={className} {...props} />;
 

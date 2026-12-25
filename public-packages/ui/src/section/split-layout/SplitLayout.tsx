@@ -19,6 +19,7 @@ const layoutClasses = {
   stacked: "flex flex-col gap-lg",
 } satisfies Record<SplitLayoutVariant, string>;
 
+/** Place side content beside main content from tablet width, or stack them. */
 export function SplitLayout({
   aside,
   children,

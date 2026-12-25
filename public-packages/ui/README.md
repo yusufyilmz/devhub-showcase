@@ -125,7 +125,7 @@ For a floating companion, `CompanionLayoutContext` from `@mystudio/ui/agent-comp
 | [`apply/`](src/theme/apply) | Puts the settings on an element |
 | [`provider/`](src/theme/provider/index.ts) | Holds the visitor's choice |
 | [`appearance/`](src/theme/appearance/index.ts) | The controls a visitor uses |
-| [`demo/`](src/theme/demo) | Demo frames and theme samples that ship with blocks |
+| [`demo/`](src/theme/preview) | Demo frames and theme samples that ship with blocks |
 | `__mocks__/` | Story and test helpers. Left out of the published package |
 
 ## `variables/`
@@ -162,6 +162,6 @@ For a floating companion, `CompanionLayoutContext` from `@mystudio/ui/agent-comp
 | `AppearanceToolbar.tsx`, `AppearanceSteps.tsx`, `categories.ts`, `search.ts` | Search, tabs and layout of the panel |
 | `PreferenceField.tsx`, `ModeField.tsx`, `EffectOverrides.tsx` | The control for one setting |
 | `AppearanceDialog.tsx`, `AppearanceCustomizer.tsx` | The panel in a dialog, or beside a preview |
-| [`pickers/`](src/theme/appearance/pickers/index.ts) | Palette, color and portfolio theme pickers |
+| [`pickers/`](src/theme/pickers/index.ts) | Palette, color and portfolio theme pickers |
 
 Portfolio editor controls live in PageForge, under `editor/portfolio/appearance`.

@@ -21,6 +21,10 @@ const nextConfig = {
     ];
   },
   output: "standalone",
+  // Creating a site from a finished design copies its sample pictures. See save-starter-designs.ts.
+  outputFileTracingIncludes: {
+    "/studio/sites/**": ["../../public-packages/ui/src/assets/artwork/starters/*.webp"],
+  },
   outputFileTracingRoot: resolve(appRoot, "../.."),
   reactStrictMode: true,
   async redirects() {

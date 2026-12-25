@@ -7,6 +7,7 @@ export interface GoogleConfig {
   redirectUri: string;
 }
 
+/** Calendar models, ranges and Google Calendar access */
 export class GoogleAuthorizationError extends Error {
   constructor(message = "Google authorization is required. Reconnect your Google account.") {
     super(message);

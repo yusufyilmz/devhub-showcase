@@ -8,7 +8,7 @@ import {
   pageForgeTemplateKey,
 } from "./templates";
 
-const changed = { portfolio: 2, "restaurant-menu": 3, "service-event": 2 };
+const changed = { "local-service": 2, portfolio: 3, "restaurant-menu": 3, "service-event": 2 };
 
 describe("PageForge starter versions", () => {
   it("shows the current version of each changed starter in the gallery", () => {

@@ -118,6 +118,7 @@ const justifyClasses = {
   start: "justify-start",
 } satisfies Record<FlexJustify, string>;
 
+/** Lay out children in a row or column with standard gaps. */
 export function Flex({
   align,
   as: Component = "div",

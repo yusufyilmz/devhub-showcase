@@ -19,6 +19,23 @@ describe("StarterPreview", () => {
     expect(screen.getByText("Olive & Ember")).toBeTruthy();
   });
 
+  it("shows the finished design with its pictures in the colours it was drawn in", () => {
+    if (!restaurant) throw new Error("restaurant starter missing");
+    const { container } = render(<StarterPreview size="card" starter={restaurant} />);
+    expect(screen.getByText("Fire, olive oil and whatever came in this morning.")).toBeTruthy();
+    expect(container.querySelector('img[src$="olive-dish.webp"]')).not.toBeNull();
+    expect(container.querySelector('[data-brand="copper"]')).not.toBeNull();
+  });
+
+  it("leaves out a button to a page that is not chosen", () => {
+    if (!restaurant) throw new Error("restaurant starter missing");
+    render(<StarterPreview pages={["intro"]} size="large" starter={restaurant} />);
+    expect(screen.queryByText("See the menu")).toBeNull();
+    cleanup();
+    render(<StarterPreview pages={["intro", "menu"]} size="large" starter={restaurant} />);
+    expect(screen.getByText("See the menu")).toBeTruthy();
+  });
+
   it("marks the device it was drawn for", () => {
     if (!restaurant) throw new Error("restaurant starter missing");
     const { container } = render(

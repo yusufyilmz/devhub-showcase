@@ -1,1 +1,1 @@
-export { default, metadata } from "../../../studio/layout";
+export { default, metadata } from "@/app/studio/layout";

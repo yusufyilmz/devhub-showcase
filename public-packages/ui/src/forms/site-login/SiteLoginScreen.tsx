@@ -20,6 +20,7 @@ function resolveLoginError(errors: Record<string, string>, error?: string) {
   return typeof error === "string" && Object.hasOwn(errors, error) ? (errors[error] ?? "") : "";
 }
 
+/** Show sign-in options and policies using app-provided routes and labels. */
 export function SiteLoginScreen({
   routes,
   contentId,

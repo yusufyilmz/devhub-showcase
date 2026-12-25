@@ -6,6 +6,7 @@ function localeTag(locale: FormatLocale) {
   return locale === "tr" ? "tr-TR" : "en-GB";
 }
 
+/** Money and time formatting for English and Turkish */
 export function formatMoney(kurus: number, locale: FormatLocale = "en") {
   const money = new Intl.NumberFormat(localeTag(locale), {
     maximumFractionDigits: 2,

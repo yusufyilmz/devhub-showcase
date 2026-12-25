@@ -142,7 +142,7 @@ export const FullWidthHero: StoryObj<typeof meta> = {
   play: async ({ canvas, canvasElement }) => {
     const skip = canvas.getByRole("link", { name: "Skip to content" });
     const frame = canvasElement.querySelector<HTMLElement>(
-      `[id="${skip.getAttribute("href")!.slice(1)}"]`,
+      `[id="${skip.getAttribute("href")?.slice(1)}"]`,
     )!;
     const title = canvas.getByRole("heading", { level: 1 });
     const row = title.closest<HTMLElement>('[data-page-width="bleed"]');

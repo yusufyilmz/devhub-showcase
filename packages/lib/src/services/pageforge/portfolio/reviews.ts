@@ -9,6 +9,7 @@ import { ReferralService } from "../../../repositories/pageforge/portfolio/refer
 import { ReviewService } from "../../../repositories/pageforge/portfolio/review";
 import { getProfileWorkspaceClient } from "../../profile/workspace-client";
 
+/** Review queue, moderation and referral intake */
 export function createPortfolioReviewService({
   requireAdmin,
   portfolioAccessConfiguration,

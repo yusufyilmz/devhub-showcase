@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { pageForgePageContentSchema } from "@internal/types";
-
-import { pageForgeStarters } from "../../catalog/templates/templates";
+import { pageForgeStarters, starterPageContent } from "../../catalog/templates/templates";
 import { TemplateLivePreview } from "./TemplateLivePreview";
 
 const starter = pageForgeStarters.find(({ id }) => id === "restaurant-menu");
@@ -13,11 +11,13 @@ const meta = {
   args: {
     backHref,
     label: starter.label,
-    pages: starter.pages.map(({ document, id, key, sections }) => ({
-      content: pageForgePageContentSchema.parse({ document, sections }),
-      id,
-      key,
+    look: starter.look,
+    pages: starter.pages.map((page) => ({
+      content: starterPageContent(page),
+      id: page.id,
+      key: page.key,
     })),
+    siteName: starter.siteName,
   },
   component: TemplateLivePreview,
   id: "apps-mystudio-views-pageforge-template-live-preview",
@@ -65,12 +65,12 @@ export const RestaurantMenu: Story = {
     }
 
     followPreviewFragment(canvas.getByRole("link", { name: "See the menu" }));
-    await canvas.findByRole("heading", { level: 2, name: "Seasonal menu" });
+    await canvas.findByRole("heading", { level: 2, name: "Menu" });
     if (!preview.querySelector('[data-mode="dark"]')) {
       throw new Error("Navigating between preview pages must preserve the selected appearance.");
     }
     followPreviewFragment(canvas.getByRole("link", { name: "Skip to content" }));
-    await canvas.findByRole("heading", { level: 2, name: "Seasonal menu" });
+    await canvas.findByRole("heading", { level: 2, name: "Menu" });
 
     await userEvent.click(canvas.getByRole("button", { name: "Desktop" }));
     await userEvent.click(canvas.getByRole("button", { name: "Light" }));

@@ -6,6 +6,7 @@ export type ActionGroupProps = ComponentProps<"div"> & {
   layout?: "inline" | "stacked";
 };
 
+/** Group related actions inline or stacked, with an accessible name. */
 export function ActionGroup({
   layout = "inline",
   className,

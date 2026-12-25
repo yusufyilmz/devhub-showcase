@@ -30,6 +30,7 @@ const providerIssues = new Map([
   ["rate-limited", "provider rate limit reached"],
 ]);
 
+/** Job discovery worker */
 export function createJobDiscoveryWorker({
   assessJobMatches,
   cacheEnabled,

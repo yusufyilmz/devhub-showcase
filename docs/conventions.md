@@ -95,7 +95,7 @@ See [workspace ownership](architecture.md#workspace-ownership) for the full map.
 - Keep hooks, contexts, stores and storage adapters with the feature that owns them. Put generic state that other projects need in a public package, such as `@mystudio/services/storage`, `@mystudio/services/user` or `@mystudio/ui/toast`. Keep app-only state in the app. Keep portable visual components and their presentation contracts in `public-packages/ui/src`.
 - Use `@internal/*` for private libraries and tools. Keep public npm packages under `public-packages/` with the `@mystudio` scope. Import UI through the public subpaths of `@mystudio/ui` in `public-packages/ui`.
 - Keep `@mystudio/services`, `@mystudio/ui` and `@mystudio/devtools` free of workspace dependencies. Services and UI may list `@mystudio/devtools` as a dev dependency for their Vitest config. Hosts supply routes, translations, storage and data. Keep commands under `public-packages/devtools` and reusable presets in `public-packages/devtools/{biome,tsconfig,tsdown,vitest}`. Keep host overrides and Figma snapshots in `.config`. Each standalone check has a Commander entry in `checks/check-<name>.ts`. Configure command groups in `turbo.json` and project settings in `repo-cli.json`. See [package integration](reference/shared-packages.md) and [CLI tools](../public-packages/devtools/README.md).
-- Consult the owning catalog before changing exports. Edit package guidance in `catalog.guide.md`, the manifest and source exports as needed. For UI and services, run `pnpm generate:exports` instead of editing the export lists in the manifest. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
+- Consult the owning catalog before changing exports. Edit package guidance in `CATALOG.md` outside its `BEGIN`/`END` blocks, the manifest and source exports as needed. The export tables take their descriptions from JSDoc. For UI and services, run `pnpm generate:exports` instead of editing the export lists in the manifest. Run `pnpm generate:catalogs` and `pnpm check:catalogs`.
 
 ### Shared UI and PageForge
 
@@ -142,8 +142,7 @@ features/auth/
 ```tree
 <package>/
 ├── package.json         # Declared exports
-├── catalog.guide.md     # Hand-written guide, if the package has a catalog
-├── CATALOG.md           # Generated from the manifest and guide
+├── CATALOG.md           # Guide, with generated export tables
 └── src/
     ├── <category>/
     │   └── <family>/
@@ -216,7 +215,7 @@ Find the closest exported composition in the [UI catalog](../.agents/skills/usin
 
 Organize `@mystudio/ui` by the categories in the [Figma Design Library](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=1174-1041). Use one kebab-case folder per component family. Group section templates in flat category folders such as `sections/editorial` and `sections/contact`. Keep the reusable frames and slots in `section` and profile-specific compositions under `portfolio`. Keep the parent, its parts and its stylesheets in that folder, using PascalCase for component files. Keep global tokens and foundation styles in `public-packages/ui/src/styles`.
 
-Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give each public component one colocated story file. Cover private parts through the parent stories; independently public parts have their own stories. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../public-packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in both the [UI catalog guide](../public-packages/ui/catalog.guide.md#component-index) and Code Connect metadata. Keep the source tree in the [Code Connect configuration](../figma.config.json).
+Export the family and its public types from the folder's `index.ts`. Keep tests and Code Connect files next to the components they cover. Give each public component one colocated story file. Cover private parts through the parent stories; independently public parts have their own stories. For a single mapping, use `<Component>.figma.ts`. For related components, a [mapping file in the family folder](../public-packages/ui/src/socials/activity/Activity.figma.batch.json) can pair each approved Figma node with its own source and public import. Use a `.figma.batch.ts` template for each group that shares rendering logic. Link to that node in the Code Connect metadata; the UI catalog reads it from there. Keep the source tree in the [Code Connect configuration](../figma.config.json).
 
 Run `pnpm check:ui-effects` to compare the Code Connect components' effect declarations with the Figma snapshot and the [saved component baseline](../.config/ui-effects-component-baseline.json). Run `pnpm check:ui-effects --figma-script` to print the read-only export script. Save the returned node data and date in the [snapshot](../.config/ui-effects-figma-snapshot.json). Record deliberate differences in the [allowlist](../.config/ui-effects-allowlist.json) and verify rendered variants in [Storybook](testing/manual-testing.md#ui-figma-visual-parity).
 
@@ -239,7 +238,7 @@ Short subpaths match existing UI imports and let the component move between cate
 }
 ```
 
-Consumers use `import { Button } from "@mystudio/ui/button"`. Update the component's row in the [catalog guide](../public-packages/ui/catalog.guide.md#component-index) in the same change as its export, description or design reference. Run `pnpm generate:catalogs --package @mystudio/ui` to refresh the [component guide](../.agents/skills/using-mystudio-ui/references/CATALOG.md). Run `pnpm --silent lookup Button --package @mystudio/ui` to check the current export and its usage.
+Consumers use `import { Button } from "@mystudio/ui/button"`. Describe each component in the JSDoc above its export; the catalog table takes it from there. Run `pnpm generate:catalogs --package @mystudio/ui` to refresh the [component guide](../.agents/skills/using-mystudio-ui/references/CATALOG.md). Run `pnpm --silent lookup Button --package @mystudio/ui` to check the current export and its usage.
 
 #### Categories and boundaries
 

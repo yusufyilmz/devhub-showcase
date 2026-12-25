@@ -49,6 +49,7 @@ const stateLabels: Record<CatalogItemState, string | undefined> = {
   unavailable: "Unavailable",
 };
 
+/** Show a template, page, app or content item with its kind, state, preview and actions. */
 export function CatalogItemCard({
   className,
   kind,

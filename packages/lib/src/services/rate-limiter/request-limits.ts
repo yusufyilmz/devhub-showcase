@@ -45,6 +45,7 @@ export function allowPasswordSignIn(address: string, email: string) {
   return allowRequest("sign-in", address, 900, 20, email.trim().toLowerCase());
 }
 
+/** Studio quotas and attempt limits */
 export function allowBillingSession(address: string, account: string) {
   return allowRequest("billing", address, 60, 20, account);
 }

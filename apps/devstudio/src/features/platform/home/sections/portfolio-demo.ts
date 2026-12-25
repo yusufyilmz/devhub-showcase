@@ -1,7 +1,7 @@
-import type { PortfolioDemoProps } from "@mystudio/ui/portfolio-demo";
+import type { PortfolioPreviewProps } from "@mystudio/ui/portfolio-preview";
 
 /** The sample profile behind the homepage theme demo. */
-export const homePortfolioDemo: Pick<PortfolioDemoProps, "address" | "projects"> = {
+export const homePortfolioPreview: Pick<PortfolioPreviewProps, "address" | "projects"> = {
   address: "mydevstudio.vercel.app/yourname",
   projects: [
     {

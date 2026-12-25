@@ -979,7 +979,7 @@ describe("editing on the page", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Section design");
   });
 
-  it.skip("replaces a clicked photo and undoes it in one step", () => {
+  it("replaces a clicked photo and undoes it in one step", () => {
     const { page, props } = setup();
     const assets = [
       { bytes: 1, id: id(60), label: "Dining room", status: "approved" as const },
@@ -1102,11 +1102,52 @@ describe("the simple editor", () => {
     expect(ids).toEqual([row.slots[1]!.placements[0]!.sectionId, services.sectionId]);
   });
 
-  it("opens the section catalog from Add section", () => {
-    render(<PageBuilder {...setup().props} simpleEditor />);
+  it("adds a ready section below the selected one and opens it", async () => {
+    const { props, save } = splitPage();
+    render(<PageBuilder {...props} simpleEditor />);
+
+    click("Edit Services");
+    click("Add section");
+    const dialog = within(screen.getByRole("dialog", { name: "Add section" }));
+    fireEvent.click(dialog.getByRole("button", { name: "Add Questions and answers" }));
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+    const panel = within(screen.getByRole("region", { name: "Section options" }));
+    expect(panel.getByRole("heading", { name: "Good to know" })).toBeTruthy();
+    const page = await saved(save);
+    expect(page.document.groups).toHaveLength(2);
+    click("Undo");
+    expect(list().queryByRole("button", { name: "Edit Good to know" })).toBeNull();
+  });
+
+  it("previews ready sections in the site's theme, without its header", () => {
+    const { props } = setup();
+    const settings = {
+      ...props.settings,
+      appearance: { font: "serif" as const },
+      theme: "dark" as const,
+    };
+    render(<PageBuilder {...props} settings={settings} simpleEditor />);
 
     click("Add section");
 
+    const dialog = screen.getByRole("dialog", { name: "Add section" });
+    const preview = dialog.querySelector("[data-ready-section=services]");
+    expect(preview?.querySelector("[data-theme=dark], .dark, [data-mode=dark]")).toBeTruthy();
+    expect(preview?.textContent).toContain("What we fix");
+    expect(preview?.textContent).not.toContain("Dining");
+    // Only a site with photos can fill these.
+    expect(dialog.querySelector("[data-ready-section=projects]")).toBeNull();
+    expect(dialog.textContent).toContain("Add a photo to your site");
+  });
+
+  it("keeps the full catalog one step away", () => {
+    render(<PageBuilder {...setup().props} simpleEditor />);
+
+    click("Add section");
+    click("All sections and templates");
+
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.getByRole("heading", { name: "Section catalog" })).toBeTruthy();
   });
 });

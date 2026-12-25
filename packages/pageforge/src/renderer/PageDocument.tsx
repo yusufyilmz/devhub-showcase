@@ -28,6 +28,7 @@ import {
   PageForgePageFrame,
   PageForgeSectionView,
 } from "./PageComposition";
+import { PageForgeTheme } from "./PageForgeTheme";
 import { scopeProps } from "./theme";
 
 type Props = Omit<PageForgePageCompositionProps, "content" | "assetUrl"> & {
@@ -43,6 +44,8 @@ type Props = Omit<PageForgePageCompositionProps, "content" | "assetUrl"> & {
   tools?: CanvasTools;
   editSection?: (key: string) => void;
   siteTheme?: PageForgeSectionTheme;
+  /** Only the rows, in the site's theme, without the site header and footer. */
+  rowsOnly?: boolean;
 };
 type Placement = Parameters<PageRenderers<ReactElement>["section"]>[1];
 
@@ -105,6 +108,7 @@ function renderDocument({
   editingId,
   editSection,
   tools,
+  rowsOnly,
   ...host
 }: Props) {
   const { hero, landmarks } = pageOutline(content);
@@ -126,7 +130,7 @@ function renderDocument({
         {...scopeProps(presentation.theme)}
         className={
           presentation.variant === "composition"
-            ? `@container/placement min-w-0 ${visibility}`
+            ? `@container/placement min-w-0 [[data-flush-row]_&]:h-full [[data-flush-row]_&]:*:h-full [[data-flush-row]_&]:*:content-center ${visibility}`
             : visibility
         }
         data-design-item={editSection || editingId ? sectionId : undefined}
@@ -204,33 +208,45 @@ function renderDocument({
           assetUrl,
           host.settings.language,
         );
+        const body = (
+          <ThemeScope
+            {...scopeProps(resolveBuilderTheme(siteTheme, document.theme))}
+            className="relative isolate grid min-w-0 gap-xl bg-background text-foreground"
+          >
+            {backgroundUrl &&
+              (backgroundMotion ? (
+                <MotionBackground
+                  key={backgroundUrl}
+                  kind="video"
+                  still={backgroundUrl}
+                  {...backgroundMotion}
+                />
+              ) : (
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 -z-1 bg-cover bg-center opacity-25"
+                  style={{ backgroundImage: `url("${backgroundUrl}")` }}
+                />
+              ))}
+            {groups}
+          </ThemeScope>
+        );
+        if (rowsOnly)
+          return (
+            <PageForgeTheme
+              appearance={host.settings.appearance}
+              className="@container min-w-0"
+              lang={host.settings.language}
+              theme={host.settings.theme}
+            >
+              {body}
+            </PageForgeTheme>
+          );
         return (
           <PageForgePageFrame
             {...host}
             grouped={{
-              body: (
-                <ThemeScope
-                  {...scopeProps(resolveBuilderTheme(siteTheme, document.theme))}
-                  className="relative isolate grid min-w-0 gap-xl bg-background text-foreground"
-                >
-                  {backgroundUrl &&
-                    (backgroundMotion ? (
-                      <MotionBackground
-                        key={backgroundUrl}
-                        kind="video"
-                        still={backgroundUrl}
-                        {...backgroundMotion}
-                      />
-                    ) : (
-                      <div
-                        aria-hidden
-                        className="pointer-events-none absolute inset-0 -z-1 bg-cover bg-center opacity-25"
-                        style={{ backgroundImage: `url("${backgroundUrl}")` }}
-                      />
-                    ))}
-                  {groups}
-                </ThemeScope>
-              ),
+              body,
               header: document.header,
               heroHeading: !!hero,
             }}
@@ -257,7 +273,7 @@ function renderDocument({
       slot: (slot, items) => (
         <ThemeScope
           {...scopeProps(slot.theme)}
-          className="grid min-w-0 content-start gap-(--track-gap)"
+          className="grid min-w-0 content-start gap-(--track-gap) [[data-flush-row]_&]:has-[>:only-child]:content-stretch"
           data-selected-slot={tools?.selected === slot.id || undefined}
           key={slot.id}
         >

@@ -12,6 +12,7 @@ import type { SectionHeadingLevel, SectionHeadingProps } from "./types";
 
 const headingTags: Record<SectionHeadingLevel, "h1" | "h2" | "h3"> = { 1: "h1", 2: "h2", 3: "h3" };
 
+/** Give a section a semantic heading with optional supporting content. */
 export function SectionHeading(props: SectionHeadingProps) {
   return props.variant === "landing" ? <LandingHeading {...props} /> : <FrameHeading {...props} />;
 }

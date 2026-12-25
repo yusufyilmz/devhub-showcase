@@ -48,7 +48,7 @@ describe("workspace catalog generation", () => {
       const catalog = read(`${prefix}CATALOG.md`);
       expect(catalog).toContain('npx --no-install devtools lookup "widgets" --package widgets');
       expect(catalog).toContain("[package.json](package.json)");
-      expect(catalog).not.toContain("Card");
+      expect(catalog).toContain("| Card ");
       expect(findSymbol("Card", { root }).response.results[0]?.import).toBe("widgets");
       expect(catalog).not.toMatch(/full CLI usage|\.agents\/README|pnpm-workspace/);
       expect(generateCatalogs({ check: true, root }).stale).toEqual([]);
@@ -62,15 +62,21 @@ describe("workspace catalog generation", () => {
     expect(output).toContain("# @internal/renamed catalog\n");
     expect(output).toContain('lookup "renamed" --package @internal/renamed');
   });
-  it("does not adopt edits to generated output as guidance when a package has no guide", () => {
+  it("rewrites its blocks and keeps everything written around them", () => {
+    write(
+      "packages/example/src/index.ts",
+      "/** Shows an example. */\nexport const Example = 1;\nexport const useExample = 2;\n",
+    );
     generateCatalogs({ root });
     const file = "packages/example/CATALOG.md";
     const original = read(file);
-    write(file, `${original}\nAccidental edit.\n`);
+    expect(original).toMatch(
+      /\| Example +\| Shows an example\. +\| `@shared\/example` +\| `useExample` +\|/,
+    );
+    write(file, `${original.replace("| Example ", "| Edited ")}\nOwnership note.\n`);
     expect(generateCatalogs({ check: true, root }).stale).toEqual(["packages/example"]);
-    expect(read(file)).toContain("Accidental edit.");
     generateCatalogs({ root });
-    expect(read(file)).toBe(original);
+    expect(read(file)).toBe(`${original}\nOwnership note.\n`);
   });
   it("links to the CLI guide from nested tools and single-package catalog runs", () => {
     write("pnpm-workspace.yaml", "packages: [packages/*, tools/*, tools/group/*]\n");
@@ -82,7 +88,7 @@ describe("workspace catalog generation", () => {
     expect(read("packages/example/CATALOG.md")).toContain(`(../../${guide})`);
     expect(generateCatalogs({ check: true, package: "@shared/example", root }).stale).toEqual([]);
   });
-  it("keeps authored guidance and points to lookup and the manifest instead of copying tables", () => {
+  it("keeps authored guidance and leaves scripts and versions out", () => {
     write(
       "packages/example/CATALOG.md",
       "# Existing catalog\n\nRetain this ownership and privacy guidance.\n",
@@ -94,16 +100,13 @@ describe("workspace catalog generation", () => {
         scripts: { test: "vitest run" },
       }),
     );
-    const result = generateCatalogs({ root });
-    expect(result.changed).toEqual(["packages/example"]);
-    expect(read("packages/example/catalog.guide.md")).toContain(
-      "Retain this ownership and privacy guidance.",
-    );
+    expect(generateCatalogs({ root }).changed).toEqual(["packages/example"]);
     const catalog = read("packages/example/CATALOG.md");
+    expect(catalog).toContain("# Existing catalog\n");
     expect(catalog).toContain("Retain this ownership and privacy guidance.");
     expect(catalog).toContain('lookup "example" --package @shared/example');
     expect(catalog).toContain("[package.json](package.json)");
-    expect(catalog).not.toMatch(/ExampleOptions|vitest run|1\.2\.3|Generated package reference/);
+    expect(catalog).not.toMatch(/vitest run|1\.2\.3/);
     expect(searchCatalog("privacy", { root }).response.total).toBe(1);
     expect(findSymbol("ExampleOptions", { root }).response.results[0]?.kind).toBe("type");
   });
@@ -147,25 +150,19 @@ describe("workspace catalog generation", () => {
     expect(app).toContain("[package.json](package.json)");
     expect(fs.existsSync(path.join(root, "apps/ignored/CATALOG.md"))).toBe(false);
   });
-  it("tracks guidance changes without rewriting catalogs for export or script changes", () => {
+  it("goes stale when exports change, not when scripts do", () => {
     generateCatalogs({ root });
     const file = path.join(root, "packages/example/CATALOG.md");
     const before = fs.statSync(file).mtimeMs;
     expect(generateCatalogs({ root }).changed).toEqual([]);
     expect(fs.statSync(file).mtimeMs).toBe(before);
-    write("packages/example/src/index.ts", "export const Renamed = 2;\n");
     write(
       "packages/example/package.json",
       manifest("@shared/example", { scripts: { test: "new" } }),
     );
     expect(generateCatalogs({ check: true, root }).stale).toEqual([]);
-    expect(findSymbol("Renamed", { root }).response.results[0]?.import).toBe("@shared/example");
-    write("packages/example/catalog.guide.md", "# Examples\n\nUse the new API.\n");
-    const contents = fs.readFileSync(file, "utf8");
+    write("packages/example/src/index.ts", "export const Renamed = 2;\n");
     expect(generateCatalogs({ check: true, root }).stale).toEqual(["packages/example"]);
-    expect(fs.readFileSync(file, "utf8")).toBe(contents);
-    generateCatalogs({ root });
-    expect(read("packages/example/CATALOG.md")).toContain("Use the new API.");
   });
   it("check mode does not create templates or catalogs for a new package", () => {
     expect(generateCatalogs({ check: true, root }).stale).toEqual(["packages/example"]);
@@ -207,43 +204,44 @@ describe("workspace catalog generation", () => {
     generateCatalogs({ root });
     const catalog = read("packages/example/CATALOG.md");
     expect(catalog).toContain("[package.json](package.json)");
-    expect(catalog).not.toMatch(/src\/index\.ts|assets\/\*|example\/internal/);
+    expect(catalog).not.toMatch(/assets\/\*|example\/internal/);
     expect(findSymbol("Example", { root }).response.results[0]?.import).toBe("@shared/example");
   });
-  it("renders local guidance through the shared layout without writing a local template", () => {
-    const guide = "---\nquery: button\n---\n\n# Controls\n\nUse {{name}} in examples.\n";
-    write("packages/example/catalog.guide.md", guide);
-    generateCatalogs({ root });
-    const output = read("packages/example/CATALOG.md");
-    expect(output.match(/^# Controls$/gm)).toHaveLength(1);
-    expect(output).toContain('lookup "button"');
-    expect(output).toContain("Use {{name}} in examples.");
-    expect(output).not.toContain("## Generated package reference");
-    expect(read("packages/example/catalog.guide.md")).toBe(guide);
-    expect(generateCatalogs({ check: true, root }).stale).toEqual([]);
-  });
-  it("validates every guide before writing any package", () => {
-    write("tools/tool/package.json", manifest("@shared/tool", { exports: null }));
-    write("tools/tool/catalog.guide.md", "# Broken\n<!-- catalog:unknown -->\n");
-    expect(() => generateCatalogs({ root })).toThrow("Unknown catalog marker");
-    expect(fs.existsSync(path.join(root, "packages/example/CATALOG.md"))).toBe(false);
-  });
-  it("rejects a guide that names a missing export or source file", () => {
+  it("links stories and Code Connect files named after an export", () => {
     write(
-      "packages/example/catalog.guide.md",
-      [
-        "| `@shared/example` | `src/index.ts` |",
-        "| `@shared/example/gone` | `src/gone.ts` |",
-        "| `@shared/examples/other` | `src/` |",
-      ].join("\n"),
+      "packages/example/package.json",
+      manifest("@shared/example", { exports: { "./button": "./src/actions/button/index.ts" } }),
     );
+    write("packages/example/src/actions/button/index.ts", 'export { Button } from "./Button";\n');
+    write(
+      "packages/example/src/actions/button/Button.tsx",
+      "/** Runs an action. */\nexport function Button() { return null; }\n",
+    );
+    write(
+      "packages/example/src/actions/button/Button.stories.tsx",
+      'export default { title: "UI/Actions/Button" };\nexport const AllVariants = {};\n',
+    );
+    write(
+      "packages/example/src/actions/button/Button.figma.ts",
+      "// url=https://www.figma.com/design/abc?node-id=1-2\n",
+    );
+    generateCatalogs({ root });
+    const catalog = read("packages/example/CATALOG.md");
+    expect(catalog).toContain("### Actions");
+    expect(catalog).toContain("Runs an action.");
+    expect(catalog).toContain("path=/story/ui-actions-button--all-variants");
+    expect(catalog).toContain("[Figma](https://www.figma.com/design/abc?node-id=1-2)");
+  });
+  it("validates every catalog before writing any package", () => {
+    write("tools/tool/package.json", manifest("@shared/tool", { exports: null }));
+    write("tools/tool/CATALOG.md", "# Broken\n\n`@shared/tool/gone` `src/gone.ts`\n");
     for (const check of [false, true])
       expect(() => generateCatalogs({ check, root })).toThrow(
-        "packages/example/catalog.guide.md names missing exports or files: @shared/example/gone, src/gone.ts",
+        "tools/tool/CATALOG.md names missing exports or files: @shared/tool/gone, src/gone.ts",
       );
     expect(fs.existsSync(path.join(root, "packages/example/CATALOG.md"))).toBe(false);
   });
-  it("accepts wildcard exports, patterns and fenced templates in a guide", () => {
+  it("accepts wildcard exports, patterns and fenced templates in a catalog", () => {
     write(
       "packages/example/package.json",
       manifest("@shared/example", {
@@ -251,7 +249,7 @@ describe("workspace catalog generation", () => {
       }),
     );
     write(
-      "packages/example/catalog.guide.md",
+      "packages/example/CATALOG.md",
       [
         "`@shared/example/assets/logo` `@shared/example/assets/*` `src/*.ts` `src/<name>.ts`",
         "",
@@ -267,11 +265,14 @@ describe("workspace catalog generation", () => {
       "packages/example/package.json",
       manifest("@shared/example", { exports: { ".": "./src/index.ts", "./internal": null } }),
     );
-    write("packages/example/catalog.guide.md", "`@shared/example/internal`");
+    write("packages/example/CATALOG.md", "`@shared/example/internal`");
     expect(() => generateCatalogs({ root })).toThrow("@shared/example/internal");
   });
-  it("delegates custom markers to the project renderer", () => {
-    write("packages/example/catalog.guide.md", "<!-- registry:section-count -->");
+  it("delegates registry blocks to the project renderer", () => {
+    write(
+      "packages/example/CATALOG.md",
+      "<!-- BEGIN:registry:section-count -->\n<!-- END:registry:section-count -->\n",
+    );
     expect(() => generateCatalogs({ root })).toThrow("No registry renderer");
     generateCatalogs({ renderRegistry: (_source, _data, owner) => `${owner} sections`, root });
     expect(read("packages/example/CATALOG.md")).toContain("@shared/example sections");
@@ -290,35 +291,15 @@ describe("workspace catalog generation", () => {
       fs.rmSync(outside, { force: true, recursive: true });
     }
   });
-  it("keeps the query example out of catalog search and symbol coverage", () => {
+  it("keeps a chosen lookup query", () => {
     write("tools/helper/package.json", manifest("@shared/helper"));
     write("tools/helper/src/index.ts", "export const ToolHelper = 1;\n");
-    write("tools/helper/catalog.guide.md", "---\nquery: ToolHelper\n---\n\nUse for automation.\n");
+    write("tools/helper/CATALOG.md", '# Tools\n\nlookup "gadget" --package @shared/helper\n');
     generateCatalogs({ package: "@shared/helper", root });
-    expect(read("tools/helper/CATALOG.md")).toContain(
-      'lookup "ToolHelper" --package @shared/helper',
-    );
-    const symbol = findSymbol("ToolHelper", { root }).response.results[0];
-    expect(symbol?.artifact).toBe("tools/helper/src/index.ts");
-    expect(symbol?.usage?.catalogs).toEqual([]);
-    expect(symbol?.usage?.counts?.docs).toBe(0);
-    expect(symbol?.usage?.hints).not.toContain("not listed in any CATALOG.md");
-    expect(searchCatalog("ToolHelper", { package: "@shared/helper", root }).response.total).toBe(0);
-    expect(searchCatalog("automation", { package: "@shared/helper", root }).response.total).toBe(1);
+    expect(read("tools/helper/CATALOG.md")).toContain('lookup "gadget" --package @shared/helper');
+    expect(generateCatalogs({ check: true, package: "@shared/helper", root }).stale).toEqual([]);
   });
-  it("upgrades earlier generated output without a guide and stays stable", () => {
-    write(
-      "packages/example/CATALOG.md",
-      '<!-- Generated catalog -->\n\n# Tools\n\n> **AI lookup guide:** run lookup "gadget".\n\nKeep this.\n\n## Generated package reference\n\n| Import |\n',
-    );
-    generateCatalogs({ root });
-    const output = read("packages/example/CATALOG.md");
-    expect(output).toContain("Keep this.");
-    expect(output).toContain('lookup "gadget"');
-    expect(output).not.toMatch(/AI lookup guide|Generated package reference|\| Import \|/);
-    expect(generateCatalogs({ root }).changed).toEqual([]);
-  });
-  it("rejects broken output symlinks and missing generated-source templates", () => {
+  it("rejects broken output symlinks and stays stable without a guide", () => {
     const outside = path.join(os.tmpdir(), `catalog-missing-${path.basename(root)}.md`);
     const catalog = path.join(root, "packages/example/CATALOG.md");
     fs.symlinkSync(outside, catalog);
@@ -366,12 +347,11 @@ describe("workspace catalog generation", () => {
       JSON.stringify({ catalogOutputs: { "@shared/example": "UI-CATALOG.md" } }),
     );
     write(
-      "packages/example/catalog.guide.md",
-      "# Examples\n\n[Source](src/index.ts#L1), [docs](../../docs/a.md), [top](#examples) and [site](https://example.com/a).\n",
+      "UI-CATALOG.md",
+      "# Examples\n\n[Source](packages/example/src/index.ts#L1), [docs](docs/a.md), [top](#examples) and [site](https://example.com/a).\n",
     );
     generateCatalogs({ root });
     const output = read("UI-CATALOG.md");
-    expect(output).toContain("Edit packages/example/catalog.guide.md and regenerate.");
     expect(output).toContain("[Source](packages/example/src/index.ts#L1)");
     expect(output).toContain("[docs](docs/a.md)");
     expect(output).toContain("[top](#examples)");

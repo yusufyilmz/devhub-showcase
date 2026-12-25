@@ -144,6 +144,126 @@ const portfolioV1 = {
   version: 1,
 } satisfies Starter;
 
+const portfolioV2 = {
+  category: "Personal and creative",
+  id: "portfolio",
+  label: "Portfolio",
+  pages: [
+    starterPage(10, "intro", "Home", "split-scroll", [
+      intro(
+        "Alex Rivera",
+        "Independent designer and frontend engineer. Sample profile: replace it with your own work.",
+      ),
+      copy(
+        "Projects",
+        "Field Notes · a searchable archive for a small print and photo collection. Studio Kit · a reusable component library for teams building forms and workflows.",
+      ),
+      copy(
+        "About",
+        "I build accessible product interfaces and design systems with the teams who use them.",
+      ),
+      list("steps", "Experience", [
+        {
+          body: "Frontend and design-system work for a small product team.",
+          meta: "2022 to present",
+          title: "Frontend engineer · Studio North",
+        },
+        {
+          body: "Interface design and prototyping for print and web projects.",
+          meta: "2019 to 2022",
+          title: "Product designer · Paper Works",
+        },
+      ]),
+      link("Contact Alex", { pageId: fixtureId(11), type: "page" }),
+    ]),
+    starterPage(11, "contact", "Contact", "flow", [
+      copy(
+        "Contact",
+        "For project inquiries, describe your team, goals and timing. Sample text: replace it with your own availability.",
+      ),
+      link("Open inquiry form", { type: "external", url: "https://example.com/inquiry" }),
+    ]),
+  ],
+  version: 2,
+} satisfies Starter;
+
+const localServiceV1 = {
+  category: "Business",
+  id: "local-service",
+  label: "Local Service and Clinic",
+  pages: [
+    starterPage(200, "intro", "Home", "flow", [
+      intro(
+        "Physiotherapy that gets you moving again",
+        "Riverside Physio · Evening and weekend appointments · Add a clinic photo from your media library.",
+      ),
+      list("features", "Treatments", [
+        {
+          body: "Recovery plans for sprains and strains.",
+          icon: "check",
+          meta: "45 min",
+          title: "Sports injuries",
+        },
+        {
+          body: "Relief for neck and lower back pain.",
+          icon: "check",
+          meta: "45 min",
+          title: "Back and neck",
+        },
+        {
+          body: "Guided rehab after surgery.",
+          icon: "check",
+          meta: "60 min",
+          title: "Post-op rehab",
+        },
+      ]),
+      list(
+        "stats",
+        undefined,
+        [
+          { meta: "4.9 ★", title: "from 300+ reviews" },
+          { meta: "15 yrs", title: "clinical experience" },
+          { meta: "Same week", title: "appointments" },
+        ],
+        { surface: "muted", width: "bleed" },
+      ),
+      list("testimonials", "Patients say", [
+        {
+          body: "Back running in six weeks after a knee injury.",
+          meta: "Patient",
+          title: "Chloe R.",
+        },
+        {
+          body: "Clear explanations and exercises I could do at home.",
+          meta: "Patient",
+          title: "Ahmed K.",
+        },
+      ]),
+      list("faq", "Before your visit", [
+        {
+          body: "No, you can book directly without a doctor's referral.",
+          title: "Do I need a referral?",
+        },
+        {
+          body: "Most private insurers are accepted. Bring your policy number.",
+          title: "Is it covered by insurance?",
+        },
+      ]),
+      list("links", "Book or get in touch", [
+        {
+          highlight: true,
+          icon: "calendar",
+          title: "Book an appointment",
+          url: "https://example.com/book",
+        },
+        { icon: "phone", title: "Call the clinic", url: "https://example.com/call" },
+        { icon: "location", title: "Directions", url: "https://maps.example.com/riverside" },
+      ]),
+    ]),
+  ],
+  version: 1,
+} satisfies Starter;
+
 const serviceEventV1 = {
   category: "Business",
   id: "service-event",
@@ -173,5 +293,7 @@ export const pageForgeRetiredStarters: readonly Starter[] = [
   restaurantMenuV1,
   restaurantMenuV2,
   portfolioV1,
+  portfolioV2,
+  localServiceV1,
   serviceEventV1,
 ];

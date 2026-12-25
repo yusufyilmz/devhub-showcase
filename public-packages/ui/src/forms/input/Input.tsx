@@ -143,6 +143,7 @@ type ControlProps = Pick<
   "data-slot"?: "input";
 };
 
+/** Collect a single line of text in a native field. */
 export function Input(props: InputProps) {
   if (props.textarea === true) {
     const {

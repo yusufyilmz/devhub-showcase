@@ -9,6 +9,7 @@ export function workoutTarget(task: Task) {
   return ["gym", "workout", "superset", "exercise"].includes(task.kind);
 }
 
+/** Workout draft targets and additions */
 export function appendWorkoutDraft(
   state: Workspace,
   taskId: string,

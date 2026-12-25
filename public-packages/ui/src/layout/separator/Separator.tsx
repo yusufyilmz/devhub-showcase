@@ -9,6 +9,7 @@ export interface SeparatorProps {
   orientation?: SeparatorOrientation;
 }
 
+/** Split adjacent items with a decorative or announced rule. */
 export function Separator({
   className,
   decorative = true,

@@ -2,7 +2,6 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import { type ResolvedTheme, ThemeContext } from "../../navigation/theme-toggle/theme-context";
 import {
   type AppearanceRestore,
   applyDocumentTheme,
@@ -12,6 +11,7 @@ import {
 } from "../apply/page/apply-theme";
 import type { AppearanceMode, AppearanceValue } from "../variables";
 import { cleanThemePreferences } from "../variables";
+import { type ResolvedTheme, ThemeContext } from "./theme-context";
 import type { ThemeStore } from "./theme-store";
 import { useThemeSettings } from "./useThemeStore";
 

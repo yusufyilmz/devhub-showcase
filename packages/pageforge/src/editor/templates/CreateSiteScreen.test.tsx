@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { CreateSiteScreen } from "./CreateSiteScreen";
+import { startLabels } from "./start-messages";
 
 const sitesPath = "/studio/sites";
 const requestId = "10000000-0000-4000-8000-000000000009";
@@ -30,6 +31,29 @@ describe("CreateSiteScreen", () => {
     expect(link?.textContent).toContain("Olive & Ember");
     expect(link?.getAttribute("href")).toBe(
       `${sitesPath}/templates?starter=restaurant-menu&editor=simple`,
+    );
+  });
+
+  it.each(["en", "tr"] as const)("suggests a design for every example (%s)", (locale) => {
+    render(
+      <CreateSiteScreen
+        action={blankAction()}
+        locale={locale}
+        requestId={requestId}
+        sitesPath={sitesPath}
+      />,
+    );
+    const { chips, suggested } = startLabels(locale);
+    for (const chip of chips) {
+      fireEvent.click(screen.getByRole("button", { name: chip }));
+      expect(screen.getByRole("region", { name: suggested })).toBeTruthy();
+    }
+  });
+
+  it("previews a design in the simple editor's version", () => {
+    render(<CreateSiteScreen action={blankAction()} requestId={requestId} sitesPath={sitesPath} />);
+    expect(screen.getAllByRole("link", { name: "Preview" })[0]?.getAttribute("href")).toBe(
+      `${sitesPath}/templates?starter=restaurant-menu&preview=1&editor=simple`,
     );
   });
 
@@ -63,15 +87,15 @@ describe("CreateSiteScreen", () => {
     );
   });
 
-  it("features the restaurant, portfolio and services designs first", () => {
+  it("offers only the finished designs, the restaurant first", () => {
     render(<CreateSiteScreen action={blankAction()} requestId={requestId} sitesPath={sitesPath} />);
     const hrefs = screen
       .getAllByRole("link", { name: "Use this design" })
       .map((link) => link.getAttribute("href") ?? "");
-    expect(hrefs.slice(0, 3)).toEqual([
+    expect(hrefs).toEqual([
       `${sitesPath}/templates?starter=restaurant-menu&editor=simple`,
       `${sitesPath}/templates?starter=portfolio&editor=simple`,
-      `${sitesPath}/templates?starter=service-event&editor=simple`,
+      `${sitesPath}/templates?starter=local-service&editor=simple`,
     ]);
   });
 

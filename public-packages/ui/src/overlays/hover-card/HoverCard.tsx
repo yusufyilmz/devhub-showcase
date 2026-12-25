@@ -8,6 +8,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../styles/cn";
 import { useThemeScope } from "../../theme/apply/scope/context";
 
+/** Preview a person or item on hover or focus without leaving the page. */
 export const HoverCard = HoverCardPrimitive.Root;
 export const HoverCardTrigger = HoverCardPrimitive.Trigger;
 

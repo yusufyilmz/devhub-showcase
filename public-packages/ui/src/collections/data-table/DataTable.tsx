@@ -34,6 +34,7 @@ export type DataTableProps<TData extends RowData> = {
   toolbar?: ReactNode;
 };
 
+/** Show rows of structured data with a toolbar and an empty state. */
 export function DataTable<TData extends RowData>({
   caption,
   className,

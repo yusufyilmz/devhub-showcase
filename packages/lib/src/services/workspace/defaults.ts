@@ -23,6 +23,7 @@ export function starterWorkspace(): Workspace {
   };
 }
 
+/** Empty and fictional demo workspaces */
 export function demoWorkspace(): Workspace {
   const workspace = starterWorkspace();
   workspace.settings.name = "Sam";

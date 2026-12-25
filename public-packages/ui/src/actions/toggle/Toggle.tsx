@@ -13,6 +13,7 @@ export type ToggleProps = Omit<ComponentProps<typeof TogglePrimitive.Root>, "onC
   variant?: "default" | "outline";
 };
 
+/** Switch one control on or off with `aria-pressed`. */
 export function Toggle({
   presentation = "icon",
   size = "default",

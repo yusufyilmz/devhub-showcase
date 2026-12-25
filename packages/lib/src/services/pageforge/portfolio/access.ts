@@ -21,6 +21,7 @@ const protectedSnapshotSchema = z.object({
   username: z.string(),
 });
 
+/** Cookie-bound protected snapshot reads */
 export function createProtectedProfileReader({
   readCookie,
   accessConfiguration,

@@ -13,6 +13,7 @@ export type LabelProps = React.ComponentProps<typeof LabelPrimitive.Root> & {
   unstyled?: boolean;
 };
 
+/** Name a form control with a visible, programmatically linked label. */
 export function Label({
   className,
   children,

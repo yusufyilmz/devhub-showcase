@@ -11,6 +11,7 @@ export const notificationSchema = z
   .strict();
 export type NotificationMessage = z.infer<typeof notificationSchema>;
 export type ConnectionState = "connecting" | "connected" | "disconnected";
+/** Validated message shape, same-origin URL guard, browser capability detection and stable message IDs */
 export function localNotificationUrl(value: string, origin: string) {
   const url = new URL(value, origin);
   if (

@@ -27,6 +27,7 @@ export function toFitnessCalendarItem(
 }
 
 const containers = new Set(["day", "category", "diet", "gym", "week", "cooking"]);
+/** Fitness day changes and the planning services they use */
 export class AgendaService {
   constructor(
     private readonly schedule = new ScheduleService(),

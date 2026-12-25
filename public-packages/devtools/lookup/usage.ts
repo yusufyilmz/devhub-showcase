@@ -49,8 +49,6 @@ function indexFile(root: string, file: string, outputs: Set<string>): IndexedFil
   if (fs.statSync(absolute).size > MAX_FILE_BYTES) return;
   let text = fs.readFileSync(absolute, "utf8");
   if (isCatalog(file, outputs)) text = withoutCatalogLookup(text);
-  if (path.basename(file) === "catalog.guide.md")
-    text = text.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "");
   return {
     path: file,
     specifiers: source ? Array.from(text.matchAll(SPECIFIER), (match) => match[1] as string) : [],

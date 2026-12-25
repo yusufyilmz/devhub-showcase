@@ -27,6 +27,7 @@ function featureIds(input: unknown) {
   return [...new Set(input.ids)];
 }
 
+/** Private feature completion */
 export function companionProgressHandlers({ app, identify, sameOrigin }: CompanionProgressOptions) {
   return {
     async GET(request: Request) {

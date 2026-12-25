@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 
 import { StoryGallery } from "../../__mocks__/StoryGallery";
-import { ThemeToggle } from "../../navigation/theme-toggle";
+import { ThemeToggle } from "../../theme/theme-toggle";
 import { SiteLoginScreen } from "./SiteLoginScreen";
 
 const meta = {

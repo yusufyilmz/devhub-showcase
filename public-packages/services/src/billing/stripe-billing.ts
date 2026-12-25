@@ -33,6 +33,7 @@ export function createStripe(settings: StripeBillingSettings, timeout = 15000) {
   return new Stripe(stripeConfiguration(settings).key, { maxNetworkRetries: 0, timeout });
 }
 export type SubscriptionState = SubscriptionPeriod & { subscription: string | null };
+/** Sandbox Stripe gateway, pricing, checkout, portal, leases and synchronization */
 export class ExistingSubscriptionError extends Error {
   constructor() {
     super("Manage your existing subscription instead.");

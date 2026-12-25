@@ -41,6 +41,7 @@ function candidate(job: ParsedJob, duplicate: boolean) {
   };
 }
 
+/** Import ChatGPT job research reports */
 export function createJobResearchImporter(storage: () => JobStorageSettings) {
   const jobsServiceClient = () => createJobStorageClient(storage());
 

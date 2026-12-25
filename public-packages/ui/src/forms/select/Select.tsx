@@ -7,6 +7,7 @@ import { Select as SelectPrimitive } from "radix-ui";
 
 import { cn } from "../../styles/cn";
 
+/** Pick one option from a compact menu, with placeholder, invalid and disabled states. */
 export const Select = SelectPrimitive.Root;
 export const SelectGroup = SelectPrimitive.Group;
 

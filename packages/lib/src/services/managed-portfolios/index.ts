@@ -70,6 +70,7 @@ export async function saveManaged(id: string, input: unknown) {
   if (!saved) throw new ProfileConflictError();
   return saved;
 }
+/** Managed portfolio access, creation, transfer and saves */
 export async function createManagedPortfolio(
   readInput: () => { username: string; profile: PortfolioProfile },
 ) {

@@ -22,6 +22,7 @@ export type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
   "aria-label"?: string;
 };
 
+/** Pick a value or range along a track, horizontally or vertically. */
 export function Slider({
   "aria-label": ariaLabel,
   className,

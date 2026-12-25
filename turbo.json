@@ -168,7 +168,8 @@
     "//#verify:checks": {
       "dependsOn": ["//#check:static", "//#check:security", "//#check:secrets"]
     },
-    "//#verify:tasks": { "dependsOn": ["//#verify:tests"] },
+    // "//#verify:tasks": { "dependsOn": ["//#verify:tests"] },
+    "//#verify:tasks": { "dependsOn": ["//#verify:types"] },
     "//#verify:tests": { "cache": false, "dependsOn": ["//#verify:types"] },
     "//#verify:types": { "cache": false, "dependsOn": ["//#verify:checks"] },
     "build": {

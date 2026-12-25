@@ -16,7 +16,8 @@ export type PageHeadingContent = {
   level?: 1 | 2 | 3;
   eyebrow?: string;
   description?: string;
-  accent?: string;
+  /** Second line of the title, painted in the accent. */
+  accent?: ReactNode;
 };
 
 export type PageHeadingProps = {

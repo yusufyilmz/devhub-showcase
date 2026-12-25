@@ -517,11 +517,16 @@ pnpm generate:catalogs --package @mystudio/ui
 
 In another project without custom registry markers, run `pnpm exec devtools generate catalog` from its root.
 
-The [catalog template](generators/catalog/templates/template.hbs) adds a package-specific lookup example and a link to `package.json`. Keep prose and component rows in `catalog.guide.md` beside the manifest. Use an H1 for the title and optional YAML frontmatter such as `query: Button` for the example. Choose an exact public export or a search term from the guide. See the [UI guide](../../public-packages/ui/catalog.guide.md).
+`CATALOG.md` is a file you edit. The generator rewrites only its `<!-- BEGIN:… -->` blocks and keeps everything else:
+
+- `catalog-lookup`: an example lookup command and a link to `package.json`. Change the query in the command to keep your own.
+- `catalog-exports` (`component-catalog` and `service-catalog` for the UI and services skills): one row for each public source entry in `package.json` `exports`. The description is the first paragraph of the JSDoc above the export. Storybook and Figma links come from the `.stories.tsx` and `.figma.ts` files named after it.
+
+A missing file or block is added on the next run.
 
 To write a package's catalog outside its folder, map the package name to a Markdown file in `catalogOutputs` in `repo-cli.json`. Relative links are rewritten for the new location. MyStudio writes the UI and services catalogs into the skills that use them.
 
-Lookup reads declared symbols from source when you search. Changing only a symbol, script or dependency version leaves the Markdown unchanged. The generator still validates workspace dependency references and export target shapes. It also stops when a guide names an import of its own package that `exports` does not make public, or a `src/` path that does not exist. Text in fenced code blocks and placeholders such as `src/<name>.ts` are skipped. Host code can pass a registry renderer to `runCatalogCli` for custom markers.
+Changing exports or their JSDoc makes a catalog stale. Changing a script or dependency version does not. The generator still validates workspace dependency references and export target shapes. It also stops when a catalog names an import of its own package that `exports` does not make public, or a `src/` path that does not exist. Text in fenced code blocks and placeholders such as `src/<name>.ts` are skipped. Host code can pass a registry renderer to `runCatalogCli` to fill `<!-- BEGIN:registry:name -->` blocks.
 
 Use `--root <path>` to select another project. Check mode exits 1 for stale catalogs and 2 for invalid configuration or arguments.
 

@@ -1,4 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fileURLToPath } from "node:url";
+
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
@@ -12,7 +14,15 @@ import {
   saveSiteSettings,
 } from "./actions";
 
-const mocks = vi.hoisted(() => ({ applyTemplate: vi.fn(), requireBuilder: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  applyTemplate: vi.fn(),
+  requireBuilder: vi.fn(),
+  uploadAsset: vi.fn(),
+}));
+
+vi.mock("@internal/lib/services/pageforge-releases", () => ({
+  getPageForgeReleases: async () => ({ uploadAsset: mocks.uploadAsset }),
+}));
 
 vi.mock("@/features/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: mocks.requireBuilder,
@@ -20,6 +30,7 @@ vi.mock("@/features/pageforge/access/builder-access", () => ({
 
 vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
 
+const appRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 const requestId = "10000000-0000-4000-8000-000000000003";
 const key = "agency@1";
 
@@ -503,6 +514,88 @@ describe("new drafts for the simple editor", () => {
       designFor(pageId),
       designFor(otherId),
     ]);
+  });
+
+  describe("from a finished starter", () => {
+    const home = { id: pageId, slug: "home" };
+    const menu = { id: otherId, slug: "menu" };
+    const designs = () =>
+      drafts.saveBuilderRecord.mock.calls.map(([{ record, recordId }]) => ({
+        recordId,
+        text: JSON.stringify(record.page),
+      }));
+
+    function restaurantForm(...pages: string[]) {
+      const form = simpleStarterForm();
+      form.delete("page");
+      for (const page of pages) form.append("page", page);
+      form.set("home", "intro");
+      return form;
+    }
+
+    beforeEach(() => {
+      // The server runs in the app folder. Vitest runs at the repository root.
+      vi.spyOn(process, "cwd").mockReturnValue(appRoot);
+      drafts.listPages.mockResolvedValue([home, menu]);
+      mocks.uploadAsset.mockImplementation(async () => crypto.randomUUID());
+    });
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it("saves the finished design with the site's own pictures and page links", async () => {
+      await expect(
+        applyStarter("restaurant-menu@3", null, restaurantForm("intro", "menu")),
+      ).rejects.toMatchObject(opensHome);
+      // Three pictures. The hearth is on both pages and is uploaded once.
+      expect(mocks.uploadAsset).toHaveBeenCalledTimes(3);
+      const uploaded = await Promise.all(mocks.uploadAsset.mock.results.map(({ value }) => value));
+      const [first, second] = designs();
+      expect(first?.recordId).toBe(pageId);
+      expect(first?.text).toContain("Fire, olive oil and whatever came in this morning.");
+      expect(first?.text).toContain(`"pageId":"${otherId}"`);
+      for (const id of uploaded) expect(first?.text).toContain(id);
+      expect(second?.recordId).toBe(otherId);
+    });
+
+    it("uploads under the same request IDs when a request is retried", async () => {
+      const requests = () => mocks.uploadAsset.mock.calls.map((call) => call[3]).sort();
+      const create = () => applyStarter("restaurant-menu@3", null, restaurantForm("intro", "menu"));
+      await expect(create()).rejects.toMatchObject(opensHome);
+      const first = requests();
+      mocks.uploadAsset.mockClear();
+      await expect(create()).rejects.toMatchObject(opensHome);
+      expect(requests()).toEqual(first);
+      expect(new Set(first).size).toBe(3);
+    });
+
+    it("still saves the design when pictures cannot be uploaded", async () => {
+      mocks.uploadAsset.mockRejectedValue(new PageForgePersistenceError("PFG01"));
+      await expect(
+        applyStarter("restaurant-menu@3", null, restaurantForm("intro", "menu")),
+      ).rejects.toMatchObject(opensHome);
+      const [first] = designs();
+      expect(first?.text).toContain("Everything starts at the hearth.");
+      expect(first?.text).not.toContain("assetId");
+    });
+
+    it("leaves out the button to a page that was not chosen", async () => {
+      drafts.listPages.mockResolvedValue([home]);
+      await expect(
+        applyStarter("restaurant-menu@3", null, restaurantForm("intro")),
+      ).rejects.toMatchObject(opensHome);
+      expect(designs()).toHaveLength(1);
+      expect(designs()[0]?.text).not.toContain("See the menu");
+    });
+
+    it("uploads nothing for the detailed editor", async () => {
+      const form = restaurantForm("intro", "menu");
+      form.delete("editor");
+      await expect(applyStarter("restaurant-menu@3", null, form)).rejects.toThrow("NEXT_REDIRECT");
+      expect(mocks.uploadAsset).not.toHaveBeenCalled();
+      expect(drafts.saveBuilderRecord).not.toHaveBeenCalled();
+    });
   });
 
   it("saves a first design for a blank page", async () => {

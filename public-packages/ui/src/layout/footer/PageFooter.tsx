@@ -4,8 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Brand } from "../../navigation/brand";
 import { Link } from "../../navigation/link";
-import type { ThemeModeSwitchProps } from "../../navigation/theme-mode-switch";
 import { cn } from "../../styles/cn";
+import type { ThemeModeSwitchProps } from "../../theme/theme-toggle";
 import { Footer } from "./Footer";
 import { FooterThemeMode } from "./FooterThemeMode";
 import type { FooterLinkGroup, FooterProps } from "./types";

@@ -2,7 +2,7 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { siteFixtures } from "./fixtures";
+import { siteFixtures } from "../../__mocks__/site.fixtures";
 import { SiteMockup } from "./SiteMockup";
 
 describe("SiteMockup", () => {

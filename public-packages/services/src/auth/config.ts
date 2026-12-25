@@ -15,6 +15,7 @@ export function supabaseConfigured(env: SupabasePublicEnv) {
   return readConfig(env) !== null;
 }
 
+/** Public URL and publishable or legacy anon key */
 export function supabaseConfig(env: SupabasePublicEnv) {
   const config = readConfig(env);
   if (!config) throw new Error("Supabase is not configured.");

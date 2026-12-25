@@ -21,3 +21,24 @@ export function rebaseLinks(markdown: string, from: string, to: string): string 
     return `](${moved}${target.endsWith("/") ? "/" : ""}`;
   });
 }
+
+export interface CatalogTarget {
+  marker: string;
+  /** File to write, relative to the project root. */
+  output: string;
+  package: string;
+}
+
+/** Catalogs that belong to a shared skill, by skill name. Each sits inside its skill's folder. */
+export const skillCatalogs: Readonly<Record<string, CatalogTarget>> = {
+  "using-mystudio-services": {
+    marker: "service-catalog",
+    output: ".agents/skills/using-mystudio-services/references/CATALOG.md",
+    package: "@mystudio/services",
+  },
+  "using-mystudio-ui": {
+    marker: "component-catalog",
+    output: ".agents/skills/using-mystudio-ui/references/CATALOG.md",
+    package: "@mystudio/ui",
+  },
+};

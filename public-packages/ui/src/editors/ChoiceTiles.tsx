@@ -29,6 +29,7 @@ function CheckBadge({ className }: { className?: string }) {
   );
 }
 
+/** Select one option from a group of labelled previews. */
 export function ChoiceTiles({
   options,
   value,

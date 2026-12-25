@@ -8,6 +8,7 @@ export interface ContentTextProps {
   title?: string;
 }
 
+/** Group a title, body and optional closing paragraph. */
 export function ContentText({ title, body, closing, className }: ContentTextProps) {
   return (
     <div

@@ -10,6 +10,7 @@ export type PushRecord = {
   expirationTime?: number | null;
   keys: { p256dh: string; auth: string };
 };
+/** NotificationClient: explicit permission, worker registration, push subscription/unsubscription and foreground display; capturePwaInstall */
 export class NotificationClient {
   private readonly displayed = new Map<string, number>();
   constructor(

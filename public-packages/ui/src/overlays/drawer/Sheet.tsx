@@ -18,6 +18,7 @@ import { usePortalScope } from "../usePortalScope";
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
 
+/** Show a side panel for a longer task while the rest of the page stays visible. */
 export const Sheet = DialogPrimitive.Root;
 export const SheetTrigger = DialogPrimitive.Trigger;
 export const SheetClose = DialogPrimitive.Close;

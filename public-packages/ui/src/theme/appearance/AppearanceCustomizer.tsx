@@ -27,6 +27,7 @@ export type AppearanceCustomizerProps = ControlledAppearanceOptionsProps & {
   viewport?: "wide" | "compact";
 };
 
+/** Edit appearance overrides with an isolated preview and optional samples or code. */
 export function AppearanceCustomizer({
   title,
   description,

@@ -38,6 +38,7 @@ const messages: Record<BillingErrorCode, string> = {
   not_payable: "This order cannot be paid.",
 };
 
+/** Simulated payment validation, order transitions and idempotent retries */
 export class BillingActionError extends Error {
   readonly code: BillingErrorCode;
 

@@ -4,6 +4,7 @@ import {
   pageForgeStarter,
   pageForgeStarters,
   pageForgeTemplateKey,
+  starterPageContent,
 } from "@internal/pageforge/templates";
 import {
   MakeItYours,
@@ -46,14 +47,25 @@ export default async function PageForgeTemplates({
   }
   const { pages, label } = starter;
   const detailHref = `${sitesPath}/templates?starter=${starter.id}${simple ? "&editor=simple" : ""}`;
-  const previewPages = pages.map(({ document, id, key, sections }) => ({
-    content: pageForgePageContentSchema.parse({ document, sections }),
-    id,
-    key,
+  // Only the simple editor creates a site with the finished design, so only it previews one.
+  const previewPages = pages.map((page) => ({
+    content: simple
+      ? starterPageContent(page)
+      : pageForgePageContentSchema.parse({ document: page.document, sections: page.sections }),
+    id: page.id,
+    key: page.key,
   }));
 
   if (preview === "1" && previewPages.length > 0) {
-    return <TemplateLivePreview backHref={detailHref} label={label} pages={previewPages} />;
+    return (
+      <TemplateLivePreview
+        backHref={detailHref}
+        label={label}
+        look={simple ? starter.look : undefined}
+        pages={previewPages}
+        siteName={simple ? starter.siteName : undefined}
+      />
+    );
   }
 
   const key = pageForgeTemplateKey(starter);

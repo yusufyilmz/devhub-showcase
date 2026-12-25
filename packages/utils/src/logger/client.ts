@@ -89,6 +89,7 @@ const logLevelValues = {
   WARN: 1,
 } as const;
 
+/** Browser logger */
 export type LogLevel = (typeof logLevelValues)[keyof typeof logLevelValues];
 
 export const LogLevel = {

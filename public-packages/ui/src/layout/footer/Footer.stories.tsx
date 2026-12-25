@@ -6,7 +6,7 @@ import { expect } from "storybook/test";
 import { VariantGallery } from "../../__mocks__/VariantGallery";
 import { Brand } from "../../navigation/brand";
 import { LanguageSelector } from "../../navigation/language-selector";
-import { ThemeModeSwitch } from "../../navigation/theme-mode-switch";
+import { ThemeModeSwitch } from "../../theme/theme-toggle";
 import { Footer, FooterPlatform } from "./Footer";
 import type { FooterLinkGroup } from "./types";
 

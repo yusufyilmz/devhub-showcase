@@ -5,6 +5,7 @@ import { Slot } from "radix-ui";
 
 import { cn } from "../../styles/cn";
 
+/** Show the current page and links to its parents. */
 function Breadcrumb(props: React.ComponentProps<"nav">) {
   return <nav aria-label="Breadcrumb" data-slot="breadcrumb" {...props} />;
 }

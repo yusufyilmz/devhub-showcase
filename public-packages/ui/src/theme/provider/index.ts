@@ -1,4 +1,5 @@
 export { ThemeProvider, type ThemeProviderProps } from "./ThemeProvider";
+export { ThemeContext, type ThemePreferences, useThemeControls } from "./theme-context";
 export {
   createThemeStore,
   type ThemeAccount,

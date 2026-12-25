@@ -5,6 +5,7 @@ import {
 } from "../../repositories/pageforge/collections";
 import { requirePageForgeSession } from "./session";
 
+/** Site collections */
 export async function getPageForgeCollections() {
   const { client } = await requirePageForgeSession();
   const collections = new PageForgeCollectionRepository(client);

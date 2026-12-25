@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { Navigation } from "../../navigation/components/Navigation";
@@ -45,6 +45,23 @@ describe("MyDevPortfolio homepage", () => {
     );
     expect(screen.getByRole("link", { name: "Maya Chen" }).getAttribute("href")).toBe(
       "/examples/maya-chen",
+    );
+  });
+
+  it("types the headline and lets the visitor pause it", () => {
+    render(homePage("en"));
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading.textContent).toContain("Your CV., Your projects., Your story.");
+    fireEvent.click(screen.getByRole("button", { name: "Pause headline" }));
+    expect(screen.getByRole("button", { name: "Play headline" })).toBeTruthy();
+  });
+
+  it("shows the theme preview, the steps, the questions and a closing start link", () => {
+    render(homePage("en"));
+    for (const name of [/Your theme/, /Three steps/, /Before you start/, /Ready when you are/])
+      expect(screen.getByRole("heading", { level: 2, name })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Start your portfolio" }).getAttribute("href")).toBe(
+      "/start",
     );
   });
 });

@@ -4,8 +4,8 @@ import { useContext } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ThemeContext } from "../../navigation/theme-toggle/theme-context";
 import { ThemeProvider, type ThemeProviderProps } from "./ThemeProvider";
+import { ThemeContext } from "./theme-context";
 import { createThemeStore } from "./theme-store";
 
 let systemDark = false;

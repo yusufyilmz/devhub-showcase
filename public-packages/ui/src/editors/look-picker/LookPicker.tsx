@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "../../styles/cn";
-import { PalettePicker, type PalettePickerProps } from "../../theme/appearance/pickers";
+import { PalettePicker, type PalettePickerProps } from "../../theme/pickers";
 
 const looks = [
   { color: "var(--clr-copper-14)", label: "Warm", value: "warm" },
@@ -20,6 +20,7 @@ export function isLook(value: unknown): value is Look {
   return looks.some((look) => look.value === value);
 }
 
+/** Choose one of five reusable portfolio looks. */
 export function LookPicker({ label = "Look", ...props }: LookPickerProps) {
   return (
     <PalettePicker

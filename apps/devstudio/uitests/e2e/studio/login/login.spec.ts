@@ -35,14 +35,14 @@ test.describe("Turkish login", () => {
   });
 });
 
-test("the desktop login illustration animates on load and respects reduced motion", async ({
+test("login keeps the portfolio artwork decorative and respects reduced motion", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/login");
   const visual = page.locator(".login-visual");
-  const artwork = visual.locator('[class*="mystudio.svg"]');
-  await expect(artwork).toHaveAttribute("aria-hidden", "true");
+  const artwork = visual.locator('img[src*="portfolio-orbit.webp"]');
+  await expect(artwork).toHaveAttribute("alt", "");
   await expect(visual.locator(".login-preview-stage")).toHaveCount(0);
   await expect(page.getByLabel("Email", { exact: true })).toBeVisible();
 
@@ -51,13 +51,11 @@ test("the desktop login illustration animates on load and respects reduced motio
     return;
   }
   await expect(artwork).toBeVisible();
-  await expect(artwork).toHaveCSS("background-image", /mystudio\.svg/);
-
-  // The animation runs in the SVG document, independently of the login form.
-  await page.goto("/login/mystudio.svg");
-  const cursor = page.locator(".select");
-  await expect(cursor).toHaveCSS("animation-name", "select");
+  await expect(artwork).toHaveCSS("animation-name", "motion-fade");
+  await expect
+    .poll(() => artwork.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(cursor).toHaveCSS("animation-name", "none");
-  await expect(cursor).toBeVisible();
+  await expect(artwork).toHaveCSS("animation-name", "none");
+  await expect(artwork).toBeVisible();
 });

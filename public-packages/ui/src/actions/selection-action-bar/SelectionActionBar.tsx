@@ -14,6 +14,7 @@ export type SelectionActionBarProps = {
   className?: string;
 };
 
+/** Summarise a selection and offer the action that applies to it. */
 export function SelectionActionBar({
   title,
   detail,

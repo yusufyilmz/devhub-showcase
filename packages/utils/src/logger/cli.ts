@@ -29,6 +29,7 @@ const withChalk = (fn: (chalk: ChalkLike | null) => void) => {
   }
   fn(chalkCache.ref);
 };
+/** CLI logger */
 export const cli = {
   error: (text: string) =>
     withChalk((chalk) => {

@@ -121,6 +121,7 @@ export function PageRow(props: PageRowProps) {
     backgroundMotion,
   } = props;
   const motion = backgroundUrl && backgroundMotion?.src ? backgroundMotion : undefined;
+  const flush = width === "bleed" && props.gap === "none" && slots.length === 2;
   const columns = splitStyle(
     props.leftPercent ?? 50,
     props.gap ? previewSpacing[props.gap] : "var(--spacing-lg)",
@@ -148,7 +149,16 @@ export function PageRow(props: PageRowProps) {
     minHeight && slots.length === 1 && "content-center",
   );
   return (
-    <div className={cn("min-w-0", !motion && width !== "bleed" && shellWidth, className)}>
+    <div
+      className={cn(
+        "min-w-0",
+        !motion && width !== "bleed" && shellWidth,
+        // Edge-to-edge rows that follow each other read as one block. Close the page gap.
+        flush && "[[data-flush-row]+&]:-mt-(--spacing-xl)",
+        className,
+      )}
+      data-flush-row={flush ? "" : undefined}
+    >
       <ThemeScope
         {...scope}
         className={

@@ -5,6 +5,9 @@ import type {
   PageForgeSection,
   pageForgeSectionRegistry,
 } from "@internal/types";
+import type { PageForgePageDraft } from "@internal/types/page";
+
+import type { PageForgeLookId } from "./looks";
 
 /** Shared building blocks for code-defined PageForge starters. */
 export const starterIds = {
@@ -94,6 +97,8 @@ export type StarterPage = {
   optional?: boolean;
   document: PageForgePage;
   sections: { id: string; document: PageForgeSection }[];
+  /** The page as designed. The sections above stay the fallback for sites without a design. */
+  design?: PageForgePageDraft;
 };
 
 export const pageForgeStarterCategories = [
@@ -109,6 +114,10 @@ export type Starter = {
   version: number;
   label: string;
   category?: StarterCategory;
+  /** The colours this starter was designed in, used until the owner picks a look. */
+  look?: PageForgeLookId;
+  /** The made-up business in the sample copy. It names the preview, not the template. */
+  siteName?: string;
   pages: readonly StarterPage[];
 };
 

@@ -39,6 +39,7 @@ const headingTags = {
 const highlightClasses =
   "motion-reveal [--paper-glow:0_0_var(--effect-glow-blur)_color-mix(in_srgb,var(--primary)_calc(var(--effect-glow-opacity)*0.5*var(--shadow-level,1)),transparent)] hover:border-primary/30 hover:drop-shadow-(--paper-glow) focus-within:border-primary/30 focus-within:drop-shadow-(--paper-glow) motion-safe:hover:translate-y-[calc(var(--effect-motion-translate)*var(--motion-scale,1)/-3)]";
 
+/** Group a short title and content on a bordered card surface. */
 export function Paper({
   borderRadius = "lg",
   children,

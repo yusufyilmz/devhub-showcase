@@ -249,6 +249,7 @@ class FitnessNotificationService {
   }
 }
 
+/** Subscriptions, test delivery and reminder dispatch */
 export function createFitnessNotificationHandlers(
   dependencies: FitnessNotificationServiceDependencies,
 ) {

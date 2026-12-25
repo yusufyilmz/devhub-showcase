@@ -21,6 +21,7 @@ export type AppearanceDialogProps = {
   guide?: string;
 };
 
+/** Edit a scoped appearance with a reset action and optional effect controls. */
 export function AppearanceDialog({
   trigger,
   title,

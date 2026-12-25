@@ -7,6 +7,7 @@ import {
 import { BillingActionError } from "./errors.ts";
 import { type BillingErrorCode, billingMessages } from "./messages.ts";
 
+/** Same-origin, confirmed-account billing requests with a required attempt check */
 export async function billingPost(
   request: Request,
   action: (account: string) => Promise<string>,

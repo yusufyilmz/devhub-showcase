@@ -76,6 +76,7 @@ export function createCvDraft(base: PortfolioProfile, result: CvExtraction): Por
     ),
   };
 }
+/** Reviewed CV drafts */
 export function applyCvDraft(
   base: PortfolioProfile,
   candidate: PortfolioProfile,

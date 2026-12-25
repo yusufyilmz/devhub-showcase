@@ -119,7 +119,7 @@ export const Narrow: Story = {
   play: async ({ canvas, canvasElement }) => {
     const skip = canvas.getByRole("link", { name: "Skip to content" });
     const content = canvasElement.querySelector<HTMLElement>(
-      `[id="${skip.getAttribute("href")!.slice(1)}"]`,
+      `[id="${skip.getAttribute("href")?.slice(1)}"]`,
     )!;
     await expect(content).toHaveTextContent(
       "PaperAndFormIndependentPrintStudioSmallEditionCatalogueSpring",

@@ -20,6 +20,7 @@ export type EditorTreeItemProps = {
   className?: string;
 };
 
+/** Render a selectable outline row with independent lock, visibility and reorder state. */
 export function EditorTreeItem({
   title,
   detail,

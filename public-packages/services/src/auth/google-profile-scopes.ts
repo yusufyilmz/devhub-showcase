@@ -1,3 +1,4 @@
+/** Google profile permissions and one-time consent */
 export const googleProfileCategories = ["basic", "location", "phone", "birthday", "work"] as const;
 export type GoogleProfileCategory = (typeof googleProfileCategories)[number];
 export const googleProfilePermissions: Record<

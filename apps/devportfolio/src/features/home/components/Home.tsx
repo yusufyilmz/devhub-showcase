@@ -5,12 +5,14 @@ import { getNameInitials } from "@internal/types";
 import { Background } from "@mystudio/ui/background";
 import { Button } from "@mystudio/ui/button";
 import { Media } from "@mystudio/ui/media";
-import { PageHeading } from "@mystudio/ui/page-heading";
 import { PageMain } from "@mystudio/ui/page-shell";
 import { ThemeScope } from "@mystudio/ui/theme-scope";
 
 import { homeCopy } from "../constants/copy";
 import { examples } from "../constants/examples";
+import { Closing } from "./Closing";
+import { HeroHeading } from "./HeroHeading";
+import { ThemePreview } from "./ThemePreview";
 
 function FeaturedPortfolio({ locale }: { locale: Locale }) {
   const { href, profile, category } = examples[0];
@@ -143,10 +145,7 @@ function Gallery({ locale }: { locale: Locale }) {
 export function Home({ locale }: { locale: Locale }) {
   const copy = homeCopy[locale];
   const { homeHeroSection: shared } = getMessages(locale).home;
-  const intro = {
-    heading: { accent: copy.accent, eyebrow: copy.eyebrow, level: 1, title: copy.title },
-    role: "cinematic",
-  } as const;
+  const startHref = locale === "tr" ? "/start?lang=tr" : "/start";
   return (
     <PageMain className="block p-0" width="full">
       <Background
@@ -157,10 +156,10 @@ export function Home({ locale }: { locale: Locale }) {
       >
         <div className="mx-auto grid max-w-[80rem] items-center gap-16 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:px-10 lg:py-32">
           <div className="min-w-0">
-            <PageHeading
+            <HeroHeading
               actions={
                 <>
-                  <Button href={locale === "tr" ? "/start?lang=tr" : "/start"} size="lg">
+                  <Button href={startHref} size="lg">
                     {shared.createPortfolio} <ArrowUpRight aria-hidden="true" />
                   </Button>
                   <Button className="px-0" href="#examples" variant="link">
@@ -168,13 +167,12 @@ export function Home({ locale }: { locale: Locale }) {
                   </Button>
                 </>
               }
-              className="[&_h1]:text-[clamp(2.6rem,6.1vw,5.5rem)] [&_h1]:tracking-[-0.06em]"
-              {...intro}
+              locale={locale}
             >
               <p className="max-w-[44ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {copy.description}
               </p>
-            </PageHeading>
+            </HeroHeading>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground sm:text-sm">
               {[shared.privateUntilPublish, copy.review].map((note) => (
                 <span className="inline-flex items-center gap-1.5" key={note}>
@@ -188,6 +186,8 @@ export function Home({ locale }: { locale: Locale }) {
         </div>
       </Background>
       <Gallery locale={locale} />
+      <ThemePreview locale={locale} />
+      <Closing locale={locale} startHref={startHref} />
     </PageMain>
   );
 }

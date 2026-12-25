@@ -125,6 +125,7 @@ function adzunaQuery(filters: JobFilters) {
   };
 }
 
+/** Job discovery, listing schemas and parsing of ChatGPT and LinkedIn job data */
 export function adzunaSearchKey(filters: JobFilters, appId: string) {
   return createHash("sha256")
     .update(JSON.stringify([appId, filters.country, 1, adzunaQuery(filters)]))

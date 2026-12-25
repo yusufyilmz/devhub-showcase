@@ -10,6 +10,7 @@ import {
 
 export { canAddPlanSubtask, defaultChildTaskKind, resolvePlanTaskPath } from "./plan";
 
+/** `TaskService` and plan helpers */
 export class TaskService {
   children(tasks: Task[], parentId: string | null) {
     return tasks

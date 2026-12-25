@@ -29,6 +29,7 @@ export function localTestLoginEnabled(environment: LocalTestEnv): boolean {
   return Boolean(supabaseUrl && isLoopbackSupabaseUrl(supabaseUrl));
 }
 
+/** Opt-in local development login with loopback and origin checks */
 export function localTestLoginCredentials(
   environment: LocalTestEnv,
 ): { email: string; password: string } | null {

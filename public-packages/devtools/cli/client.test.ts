@@ -26,7 +26,10 @@ describe("standalone client", () => {
     onTestFinished(f.cleanup);
     f.write("repo-cli.json", JSON.stringify({ catalogRenderer: "tools/renderer.mjs" }));
     expect(f.run("generate", "catalog").status).toBe(0);
-    f.write("catalog.guide.md", "# Client\n\n<!-- registry:widgets -->\n");
+    f.write(
+      "CATALOG.md",
+      "# Client\n\n<!-- BEGIN:registry:widgets -->\n<!-- END:registry:widgets -->\n",
+    );
     f.write(
       "tools/renderer.mjs",
       `export default (text, data, owner) =>
@@ -47,7 +50,10 @@ describe("standalone client", () => {
     onTestFinished(caller.cleanup);
     onTestFinished(snapshot.cleanup);
     snapshot.write("repo-cli.json", JSON.stringify({ catalogRenderer: "untrusted.mjs" }));
-    snapshot.write("catalog.guide.md", "# Snapshot\n\n<!-- registry:widgets -->\n");
+    snapshot.write(
+      "CATALOG.md",
+      "# Snapshot\n\n<!-- BEGIN:registry:widgets -->\n<!-- END:registry:widgets -->\n",
+    );
     snapshot.write("untrusted.mjs", 'throw new Error("unexpected execution");');
     const result = caller.run("generate", "catalog", "--root", snapshot.root);
     expect(result.status).toBe(2);

@@ -1,5 +1,6 @@
 export const oauthLotCookie = "mystudio_oauth_lot";
 
+/** Validate the configured Google origin and build callback paths */
 export function authCallbackPath(locale: string) {
   return `/${locale}/auth/callback`;
 }

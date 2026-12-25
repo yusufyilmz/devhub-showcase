@@ -8,6 +8,7 @@ import { readPortfolioAccessStatus } from "../../profile/published-profile";
 import { passwordRecordSchema } from "./access";
 import { accessAttemptBucket, verifyPortfolioPassword } from "./password";
 
+/** Bounded password verification and attempt limits */
 export const portfolioUnlockInputSchema = z
   .object({ password: z.string().min(1).max(128) })
   .strict();

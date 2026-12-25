@@ -8,6 +8,7 @@ import {
 } from "../../../db/portfolio-access";
 import { ReferralService } from "../../../repositories/pageforge/portfolio/referral";
 
+/** Published resources and optional testimonials */
 export function createPortfolioResourceLoader({
   getPublishedProfile,
   portfolioAccessConfiguration,

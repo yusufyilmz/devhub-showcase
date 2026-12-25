@@ -4,6 +4,7 @@ import { createServerClient } from "@supabase/ssr";
 
 import { type SupabasePublicEnv, supabaseConfig, supabaseConfigured } from "./config.ts";
 
+/** Refresh the signed-in session and propagate cookies */
 export async function updateSession(request: NextRequest, env: SupabasePublicEnv) {
   let response = NextResponse.next({ request });
   if (!supabaseConfigured(env)) return response;

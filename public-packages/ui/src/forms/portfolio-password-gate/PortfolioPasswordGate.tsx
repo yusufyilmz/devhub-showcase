@@ -7,6 +7,7 @@ export type PortfolioUnlock = (
   password: string,
 ) => Promise<{ ok: true } | { ok: false; error: string }>;
 
+/** Prompt for a password before opening a protected portfolio. */
 export function PortfolioPasswordGate({
   unlock,
   successPath,

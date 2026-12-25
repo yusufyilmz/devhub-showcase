@@ -17,6 +17,7 @@ function isNativeButton(props: ButtonProps): props is NativeButtonProps {
   return props.href === undefined;
 }
 
+/** Use for an action or a link. Supports compact sizes, icon controls and appearance options. */
 export function Button(props: ButtonProps) {
   if (isNativeButton(props)) return <NativeButton {...props} />;
 

@@ -53,7 +53,7 @@ function parseArguments(args: string[], checkOnly: boolean, preset?: string): Cl
         "package",
       ),
     )
-    .addHelpText("after", "Keep package guidance in catalog.guide.md.")
+    .addHelpText("after", "Write package guidance in CATALOG.md, outside the BEGIN/END blocks.")
     .exitOverride();
   if (!checkOnly) program.option("--check", "Check for stale catalogs without writing files");
   const values = program

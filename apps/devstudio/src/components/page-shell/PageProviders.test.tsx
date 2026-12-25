@@ -8,7 +8,7 @@ import { LocaleProvider, useLocale } from "@internal/config/i18n/react";
 import { AgentCompanion } from "@mystudio/ui/agent-companion";
 import { CompanionSettings } from "@mystudio/ui/appearance";
 import { Dialog } from "@mystudio/ui/dialog";
-import { useThemeControls } from "@mystudio/ui/theme/context";
+import { useThemeControls } from "@mystudio/ui/theme/provider";
 import { PortfolioAppearanceDialogContent } from "@mystudio/ui/theme-toggle";
 import { useToast } from "@mystudio/ui/toast";
 

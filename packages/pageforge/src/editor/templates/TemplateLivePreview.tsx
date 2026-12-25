@@ -3,13 +3,16 @@
 import { useEffect, useState } from "react";
 
 import type { PageForgePageContent } from "@internal/types";
+import type { PageForgePageDraft } from "@internal/types/page";
 import { Button } from "@mystudio/ui/button";
 import { PreviewToolbar } from "@mystudio/ui/preview-toolbar";
 
-import { PageForgePageComposition } from "../../renderer/PageComposition";
+import { type PageForgeLookId, pageForgeLookAppearance } from "../../catalog/templates/looks";
+import { starterArtworkIds, starterArtworkUrl } from "../../catalog/templates/starter-artwork";
+import { PageDocument } from "../../renderer/PageDocument";
 import { usePreviewControls } from "../shared/usePreviewControls";
 
-type PreviewPage = { content: PageForgePageContent; id: string; key: string };
+type PreviewPage = { content: PageForgePageContent | PageForgePageDraft; id: string; key: string };
 
 function pageHash(key: string) {
   return `#starter-${key}`;
@@ -18,11 +21,17 @@ function pageHash(key: string) {
 export function TemplateLivePreview({
   backHref,
   label,
+  look,
   pages,
+  siteName = label,
 }: {
   backHref: string;
   label: string;
+  /** The colours the design was drawn in. */
+  look?: PageForgeLookId;
   pages: readonly PreviewPage[];
+  /** The made-up business in the page header. Defaults to the starter's name. */
+  siteName?: string;
 }) {
   const { toolbar, theme } = usePreviewControls();
   const [selectedKey, setSelectedKey] = useState(pages[0]?.key);
@@ -92,7 +101,9 @@ export function TemplateLivePreview({
           width: "100%",
         }}
       >
-        <PageForgePageComposition
+        <PageDocument
+          assets={starterArtworkIds}
+          assetUrl={starterArtworkUrl}
           content={page.content}
           embedded
           hrefForPage={(target) => {
@@ -103,11 +114,12 @@ export function TemplateLivePreview({
           navigationLabels={navigationLabels}
           pageId={page.id}
           settings={{
+            appearance: look && pageForgeLookAppearance(look),
             homePageId: pages[0]?.id ?? null,
             navigation: pages.map(({ id }) => id),
             schemaVersion: 1,
             theme,
-            title: label,
+            title: siteName,
           }}
         />
       </section>

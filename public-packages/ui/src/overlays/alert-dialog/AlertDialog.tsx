@@ -16,6 +16,7 @@ import {
 } from "../modal-styles";
 import { usePortalScope } from "../usePortalScope";
 
+/** Ask the person to confirm an action that cannot be undone, such as deleting a draft. */
 export const AlertDialog = AlertDialogPrimitive.Root;
 export const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 /** Renders a button that closes the dialog. Wrap a `Button` with `asChild`. */

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { mouseCircleStyles } from "./styles";
 
+/** Draw a ring that follows the pointer. */
 export function MouseCircle() {
   const glow = useRef<HTMLDivElement>(null);
 

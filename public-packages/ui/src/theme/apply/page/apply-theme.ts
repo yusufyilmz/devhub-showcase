@@ -1,4 +1,4 @@
-import type { ResolvedTheme } from "../../../navigation/theme-toggle/theme-context";
+import type { ResolvedTheme } from "../../provider/theme-context";
 import {
   type AppearanceMode,
   type AppearanceValues,

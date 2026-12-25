@@ -20,6 +20,7 @@ export type LayoutPickerProps = {
   ref?: Ref<HTMLFieldSetElement>;
 };
 
+/** Choose a layout and review any moves it will make. */
 export function LayoutPicker({
   title,
   options,

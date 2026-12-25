@@ -33,6 +33,7 @@ function calendarTask(row: Row): StudioTask {
   };
 }
 
+/** Studio calendar tasks and their changes */
 export async function openStudioCalendar(expectedAccountId: string | null) {
   const client = await createClient();
   const user = await requireConfirmedUser(client).catch(() => null);

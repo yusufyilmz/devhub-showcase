@@ -5,10 +5,9 @@ import { useState } from "react";
 import type { ColorMode } from "@internal/types/portfolio/themes";
 import { Button } from "@mystudio/ui/button";
 import { Card } from "@mystudio/ui/card";
-import { PalettePicker } from "@mystudio/ui/palette-picker";
+import { PalettePicker, PortfolioThemePicker } from "@mystudio/ui/pickers";
 import { SectionHeading } from "@mystudio/ui/section-heading";
 import { SelectField, SelectItem } from "@mystudio/ui/select";
-import { PortfolioThemePicker } from "@mystudio/ui/theme-picker";
 
 import { ThemePreview } from "./ThemePreview";
 import { type AppearanceControlsProps, type AppearanceSelection, accentOptions } from "./types";

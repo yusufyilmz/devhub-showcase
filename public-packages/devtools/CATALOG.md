@@ -1,4 +1,4 @@
-<!-- Generated catalog. Edit catalog.guide.md and regenerate. -->
+<!-- Edit this file freely, except inside BEGIN/END blocks: pnpm generate:catalogs rewrites those. -->
 
 # @mystudio/devtools catalog
 
@@ -20,7 +20,7 @@ Run `pnpm exec devtools --help` to list the installed checks. See [check categor
 
 ## Command reference
 
-The table below is generated from the CLI registry. Use the help command in each row for arguments, options, defaults and nested commands.
+<!-- BEGIN:catalog-commands -->
 
 | Command | Purpose | Options |
 | --- | --- | --- |
@@ -80,15 +80,35 @@ The table below is generated from the CLI registry. Use the help command in each
 | `devtools storybook` | Manage Storybook titles | `devtools storybook --help` |
 | `devtools verify:changeset` | Check that changesets cover each changed public package | `devtools verify:changeset --help` |
 
+<!-- END:catalog-commands -->
+
 ## MyStudio-only commands
 
 These commands are registered only in the MyStudio workspace: `devtools publish`, `devtools setup`, and `devtools verify:changeset`. Use `--help` on each for details.
 
 ## Maintaining this catalog
 
-Edit this guide for authored guidance and `cli/register.ts` for command registration. Do not edit the generated table.
+Edit this file outside the BEGIN/END blocks, and `cli/register.ts` for command registration.
 
 ```sh
 pnpm exec devtools generate catalog --package @mystudio/devtools
 pnpm exec devtools generate catalog --package @mystudio/devtools --check
 ```
+
+<!-- BEGIN:catalog-exports -->
+
+## Exports
+
+| Name                     | Description                                                                                | Import                             | Also exports                                                                                                                                                                                                                                                                                                                | Source                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------ | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| addPresentationOptions   |                                                                                            | `@mystudio/devtools/logger`        | `cliLog`, `colorizeDetail`, `colorizeDiffLine`, `createCliLogger`, `createConsoleUI`, `formatCheckConsole`, `logDebug`, `logError`, `logInfo`, `logLine`, `logStep`, `logSuccess`, `logWarn`, `normalizeFindings`, `publicCheckReport`, `resetCliLogOnce`, `safeStringify`, `stringifyOutput`, `supportsColor`, `writeJson` | [Entry](shared/logger/index.ts)               |
+| code                     |                                                                                            | `@mystudio/devtools/catalog-table` | `table`                                                                                                                                                                                                                                                                                                                     | [Entry](generators/catalog/table.ts)          |
+| countLookupTokens        |                                                                                            | `@mystudio/devtools/lookup`        | `findSymbol`, `getArtifactSection`, `lookupRepository`, `makeLookupCommand`, `searchCapabilities`, `searchCatalog`, `searchDesign`, `searchDocs`, `searchLedgers`, `searchSkills`                                                                                                                                           | [Entry](lookup/index.ts)                      |
+| default                  |                                                                                            | `@mystudio/devtools/generators`    |                                                                                                                                                                                                                                                                                                                             | [Entry](generators/config.ts)                 |
+| defineLibraryConfig      | Shared defaults for workspace libraries. Bundled libraries keep the single-entry defaults. | `@mystudio/devtools/tsdown`        |                                                                                                                                                                                                                                                                                                                             | [Entry](compile/tsdown/library.ts)            |
+| generatePlaywrightConfig |                                                                                            | `@mystudio/devtools/playwright`    |                                                                                                                                                                                                                                                                                                                             | [Entry](testing/support/playwright-config.ts) |
+| makeRewriteTitlesCommand | `storybook:rewrite-titles` — Synchronize CSF story and MDX titles from filesystem paths    | `@mystudio/devtools/storybook`     | `pathToMetaTitle`, `rewriteStoryTitle`, `runRewriteMdTitles`                                                                                                                                                                                                                                                                | [Entry](storybook/index.ts)                   |
+| repoRoot                 |                                                                                            | `@mystudio/devtools/repository`    | `repositoryRoot`, `workspacePackageDirs`, `workspacePatterns`                                                                                                                                                                                                                                                               | [Entry](shared/repository/repository.ts)      |
+| runCatalogCli            |                                                                                            | `@mystudio/devtools/catalog`       |                                                                                                                                                                                                                                                                                                                             | [Entry](generators/catalog/cli.ts)            |
+
+<!-- END:catalog-exports -->

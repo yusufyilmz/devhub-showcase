@@ -9,6 +9,7 @@ import { Typography } from "../../typography/typography";
 import { menuShadow } from "../menu-styles";
 import { usePortalScope } from "../usePortalScope";
 
+/** Show a small floating panel of content or options next to a trigger. */
 export const Popover = PopoverPrimitive.Root;
 export const PopoverTrigger = PopoverPrimitive.Trigger;
 export const PopoverClose = PopoverPrimitive.Close;
