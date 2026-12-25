@@ -5,7 +5,7 @@ Follow the [repository placement rules](../../../../AGENTS.md#apps-and-packages)
 | Change | Entry point |
 | --- | --- |
 | Route, metadata or transport | [Studio routes](../../../../apps/devstudio/src/app) |
-| App-only screen or request binding | [Studio features](../../../../apps/devstudio/src/features) |
+| App-only screen or request binding | [Studio components](../../../../apps/devstudio/src/components) and [server bindings](../../../../apps/devstudio/src/lib) |
 | CLI commands and package checks | [Development tools](../../../../public-packages/devtools/README.md) |
 | Portable UI, section building blocks or generic editor controls | [UI source](../../../../public-packages/ui/src) and [public exports](../../../../public-packages/ui/package.json) |
 | PageForge builders, rendering, templates or document edits | [PageForge source](../../../../packages/pageforge/src) and [placement table](../../../../docs/conventions.md#pageforge) |
@@ -18,6 +18,6 @@ Follow the [repository placement rules](../../../../AGENTS.md#apps-and-packages)
 
 Keep UI callbacks and fixtures independent of request credentials. Bind session, navigation and transport in the app.
 
-Use `@mystudio/ui/billing` for billing presentation and [Studio billing](../../../../apps/devstudio/src/features/billing) for plan rules, assignment and persistence. Workspaces in `public-packages/` cannot import `@internal/*` or app code.
+Use `@mystudio/ui/billing` for billing presentation and [Studio billing](../../../../apps/devstudio/src/lib/billing) for plan rules, assignment and persistence. Workspaces in `public-packages/` cannot import `@internal/*` or app code.
 
 Other package owners include `config` (validated settings, locales, URLs and templates), `types` (contracts and appearance options), `runtime` (MyStudio browser state with no single owner: theme, storage key names, account preferences and shared Studio contexts), `trello` (board integrations) and `utils` (generic helpers and logging). Use the [Storybook scopes](../../../../apps/storybook-app/.storybook/story-scope.ts) to select focused previews, UI snapshots or the full library with Studio views.

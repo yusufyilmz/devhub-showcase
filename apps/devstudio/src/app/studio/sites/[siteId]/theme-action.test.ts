@@ -5,7 +5,7 @@ import { PageForgePersistenceError } from "@internal/lib/services/pageforge-draf
 import { saveSiteTheme } from "./theme-action";
 
 const mocks = vi.hoisted(() => ({ readSite: vi.fn(), updateSiteSettings: vi.fn() }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => mocks,
 }));
 const siteId = "10000000-0000-4000-8000-000000000001";

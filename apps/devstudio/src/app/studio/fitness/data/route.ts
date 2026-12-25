@@ -10,8 +10,8 @@ import {
 } from "@internal/lib/services/fitness";
 import { sameOrigin } from "@mystudio/services/auth";
 
-import { fitnessOwner } from "@/features/fitness/services/owner";
-import { updateDay } from "@/features/fitness/types/contracts";
+import { fitnessOwner } from "@/lib/fitness/owner";
+import { updateDay } from "@/types/fitness/contracts";
 
 function json(value: unknown, status = 200) {
   return Response.json(value, { headers: { "Cache-Control": "private, no-store" }, status });

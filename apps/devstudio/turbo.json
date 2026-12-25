@@ -51,6 +51,13 @@
         "WEB_PUSH_PUBLIC_KEY",
         "WEB_PUSH_SUBJECT"
       ]
+    },
+    "test": {
+      "inputs": [
+        "$TURBO_EXTENDS$",
+        "$TURBO_ROOT$/apps/devportfolio/src/**/*.tsx",
+        "$TURBO_ROOT$/packages/*/src/**/*.tsx"
+      ]
     }
   }
 }

@@ -1,27 +1,27 @@
 "use server";
 
-import { cvImportStatus, extractCvImport } from "@/features/cv/services/cv-import";
+import { cvImportStatus, extractCvImport } from "@/lib/cv/cv-import";
 import {
   googleProfileSetup,
   importGoogleProfile,
-} from "@/features/pageforge/portfolios/google-import/google-profile";
+} from "@/lib/pageforge/portfolios/google-import/google-profile";
 import {
   createManagedPortfolio,
   transferManagedPortfolio,
-} from "@/features/pageforge/portfolios/managed-portfolios/write-portfolio";
+} from "@/lib/pageforge/portfolios/managed-portfolios/write-portfolio";
 import {
   listProfileHistory,
   readProfileRevision,
-} from "@/features/pageforge/portfolios/profile-history";
-import { readProfileKnowledge, saveProfile } from "@/features/pageforge/portfolios/profile-save";
+} from "@/lib/pageforge/portfolios/profile-history";
+import { readProfileKnowledge, saveProfile } from "@/lib/pageforge/portfolios/profile-save";
 import {
   changePublication,
   publicationStatus,
-} from "@/features/pageforge/portfolios/publishing/publication";
+} from "@/lib/pageforge/portfolios/publishing/publication";
 import {
   changePublicationSchedule,
   loadPublicationSchedule,
-} from "@/features/pageforge/portfolios/publishing/publication-schedule";
+} from "@/lib/pageforge/portfolios/publishing/publication-schedule";
 
 export async function createManagedPortfolioAction(body: string) {
   return createManagedPortfolio(body);

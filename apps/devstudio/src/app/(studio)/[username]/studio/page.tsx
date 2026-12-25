@@ -2,9 +2,9 @@ import { notFound, redirect } from "next/navigation";
 
 import { pageForgeHandleSchema } from "@internal/types";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import { getPublicRelease } from "@/features/pageforge/public-site/public-release";
-import { sitePath } from "@/features/pageforge/routes";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
+import { getPublicRelease } from "@/lib/pageforge/public-site/public-release";
+import { sitePath } from "@/lib/pageforge/routes";
 
 export default async function Page({ params }: { params: Promise<{ username: string }> }) {
   const parsed = pageForgeHandleSchema.safeParse((await params).username);

@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import PageAccess from "./page";
 
 const { review } = vi.hoisted(() => ({ review: vi.fn() }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => ({}),
 }));
 vi.mock("@internal/lib/services/pageforge-releases", () => ({

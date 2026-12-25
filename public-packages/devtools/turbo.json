@@ -1,5 +1,31 @@
 {
   "boundaries": {},
   "extends": ["//"],
-  "tags": ["public"]
+  "tags": ["public"],
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_EXTENDS$",
+        "$TURBO_ROOT$/.config/**",
+        "$TURBO_ROOT$/.github/**",
+        "$TURBO_ROOT$/.husky/**",
+        "$TURBO_ROOT$/AGENTS.md",
+        "$TURBO_ROOT$/DESIGN.md",
+        "$TURBO_ROOT$/biome.json",
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/repo-cli.json",
+        "$TURBO_ROOT$/turbo.json",
+        "$TURBO_ROOT$/apps/*/package.json",
+        "$TURBO_ROOT$/apps/*/turbo.json",
+        "$TURBO_ROOT$/packages/*/package.json",
+        "$TURBO_ROOT$/packages/*/turbo.json",
+        "$TURBO_ROOT$/public-packages/*/package.json",
+        "$TURBO_ROOT$/public-packages/*/turbo.json",
+        "$TURBO_ROOT$/public-packages/services/biome.json",
+        "$TURBO_ROOT$/public-packages/ui/CHANGELOG.md",
+        "$TURBO_ROOT$/public-packages/ui/src/**/*.css",
+        "$TURBO_ROOT$/apps/devstudio/src/**/*.css"
+      ]
+    }
+  }
 }

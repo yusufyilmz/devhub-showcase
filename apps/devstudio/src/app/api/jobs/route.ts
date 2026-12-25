@@ -1,5 +1,5 @@
-import { sameOrigin } from "@/features/auth/services/get-auth";
-import { submitJobCommand } from "@/features/jobs/services/job-command";
+import { sameOrigin } from "@/lib/auth/get-auth";
+import { submitJobCommand } from "@/lib/jobs/job-command";
 
 const headers = { "Cache-Control": "private, no-store" };
 

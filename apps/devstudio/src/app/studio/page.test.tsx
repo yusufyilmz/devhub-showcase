@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ action: vi.fn() }));
-vi.mock("@/features/platform/home/get-home-links", () => ({
+vi.mock("@/lib/platform/home/get-home-links", () => ({
   getHomeAction: mocks.action,
 }));
 vi.mock("@/i18n/get-interface-locale", () => ({
   getInterfaceLocale: async () => "en",
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   isPageForgeEnabled: () => false,
 }));
 

@@ -4,10 +4,10 @@ import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases"
 import { SiteImages } from "@internal/pageforge/site-builder";
 import { pageForgeIdSchema } from "@internal/types";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import { customDomainsEnabled } from "@/features/pageforge/publishing/domain-routing";
-import { SiteBuilder } from "@/features/pageforge/site-builder/SitesView";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { SiteBuilder } from "@/components/pageforge/site-builder/SitesView";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
+import { customDomainsEnabled } from "@/lib/pageforge/publishing/domain-routing";
 
 import {
   addStarterPage,

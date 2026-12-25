@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   poster: vi.fn(async () => "cG5n"),
   video: vi.fn<() => Promise<string | null>>(async () => "MTIzNA=="),
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
+vi.mock("@/lib/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
 vi.mock("@internal/lib/services/pageforge-releases", () => ({
   readPageForgePublicAsset: mocks.poster,
   readPageForgePublicMotion: mocks.video,

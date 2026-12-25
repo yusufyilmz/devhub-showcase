@@ -4,7 +4,7 @@ import { StudioChat } from "@internal/assistant/studio/ui";
 import { Background } from "@mystudio/ui/background";
 
 import { ProfileMenu } from "@/components/account-menu";
-import { requireWorkspace } from "@/features/auth/services/get-auth";
+import { requireWorkspace } from "@/lib/auth/get-auth";
 
 import {
   chatAssistantProposeAction,

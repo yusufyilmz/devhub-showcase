@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { applicationOrigins } from "../env";
+import { applicationOrigins } from "@/env";
+
 import { ownerPath, publicLinks, sameOrigin, withLayout } from "./origins";
 
 const author = "https://author.example.test";

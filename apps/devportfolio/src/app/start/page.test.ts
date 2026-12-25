@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ProfileAccessError } from "@internal/lib/services/profile";
 
-import { readWorkspaceSnapshot } from "../../lib/auth";
+import { readWorkspaceSnapshot } from "@/lib/auth";
+
 import StartPage from "./page";
 
 vi.mock("next/navigation", () => ({
@@ -10,7 +11,7 @@ vi.mock("next/navigation", () => ({
     throw new Error(`redirect ${path}`);
   },
 }));
-vi.mock("../../lib/auth", () => ({ readWorkspaceSnapshot: vi.fn() }));
+vi.mock("@/lib/auth", () => ({ readWorkspaceSnapshot: vi.fn() }));
 
 const start = () =>
   StartPage({ searchParams: Promise.resolve({ layout: "creator", next: "//wrong.example" }) });

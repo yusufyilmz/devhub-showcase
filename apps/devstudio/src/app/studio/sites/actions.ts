@@ -23,18 +23,12 @@ import {
 import { pageForgeSiteAppearanceSchema } from "@internal/types/page";
 import { logger } from "@internal/utils/logger";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import {
-  newPagePath,
-  newSitePath,
-  pagePath,
-  sitePath,
-  sitesPath,
-} from "@/features/pageforge/routes";
-import { optionalSiteHandle } from "@/features/pageforge/site-builder/optional-site-handle";
-import { saveFirstDesign } from "@/features/pageforge/site-builder/save-first-design";
-import { saveStarterDesigns } from "@/features/pageforge/site-builder/save-starter-designs";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
+import { newPagePath, newSitePath, pagePath, sitePath, sitesPath } from "@/lib/pageforge/routes";
+import { optionalSiteHandle } from "@/lib/pageforge/site-builder/optional-site-handle";
+import { saveFirstDesign } from "@/lib/pageforge/site-builder/save-first-design";
+import { saveStarterDesigns } from "@/lib/pageforge/site-builder/save-starter-designs";
 
 function reason(error: unknown) {
   if (error instanceof z.ZodError) return "invalid";

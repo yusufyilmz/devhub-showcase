@@ -1,4 +1,4 @@
-import type { PageShellOptions } from "../page-shell/types";
+import type { PageShellOptions } from "../layout/types";
 import { useEmbeddedDocumentTheme } from "./useEmbeddedTheme";
 
 export function EmbeddedDocument({

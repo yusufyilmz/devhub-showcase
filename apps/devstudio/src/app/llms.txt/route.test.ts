@@ -8,7 +8,7 @@ vi.mock("@internal/lib/services/published-profile", () => ({
 vi.mock("@internal/lib/services/pageforge-releases", () => ({
   listPageForgePublicPaths: async () => [{ handle: "grace", path: "about" }],
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
+vi.mock("@/lib/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
 
 describe("GET /llms.txt", () => {
   it("lists only what the sitemap makes public", async () => {

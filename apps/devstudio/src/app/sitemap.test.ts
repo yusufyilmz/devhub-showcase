@@ -8,7 +8,7 @@ vi.mock("@internal/lib/services/published-profile", () => ({
 vi.mock("@internal/lib/services/pageforge-releases", () => ({
   listPageForgePublicPaths: async () => [],
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => false }));
+vi.mock("@/lib/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => false }));
 
 describe("sitemap", () => {
   it("lists both home languages as alternates of each other", async () => {

@@ -4,13 +4,9 @@ import { NextResponse } from "next/server";
 import { googleAuthorizationUrl } from "@internal/lib/services/calendar";
 import { sameOrigin } from "@mystudio/services/auth";
 
-import { calendarJson, calendarSession } from "@/features/calendar/services/get-access";
-import {
-  googleConfig,
-  googleCookieOptions,
-  oauthCookie,
-} from "@/features/calendar/services/get-google";
-import { sealGoogleSession } from "@/features/calendar/services/get-google-session";
+import { calendarJson, calendarSession } from "@/lib/calendar/get-access";
+import { googleConfig, googleCookieOptions, oauthCookie } from "@/lib/calendar/get-google";
+import { sealGoogleSession } from "@/lib/calendar/get-google-session";
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return calendarJson({ error: "Invalid origin." }, 403);

@@ -1,6 +1,6 @@
+import { OwnerEditor } from "@/components/editor/OwnerEditor";
 import { env } from "@/env/index";
-import { OwnerEditor } from "@/features/editor/components/OwnerEditor";
-import { ownerDraft } from "@/features/editor/services/owner-draft";
+import { ownerDraft } from "@/lib/editor/owner-draft";
 import { getLocale } from "@/utils/locale";
 import { publicLinks } from "@/utils/origins";
 

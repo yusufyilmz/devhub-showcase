@@ -4,7 +4,7 @@ import { POST } from "./route";
 
 const mock = vi.hoisted(() => ({ allow: vi.fn(async () => false), create: vi.fn() }));
 vi.mock("@/env", () => ({ env: { VERCEL_ENV: "production" } }));
-vi.mock("@/features/auth/services/get-auth", () => ({ requireWorkspace: vi.fn() }));
+vi.mock("@/lib/auth/get-auth", () => ({ requireWorkspace: vi.fn() }));
 vi.mock("@mystudio/services/auth/server", () => ({ createClient: mock.create }));
 vi.mock("@internal/lib/services/rate-limits", () => ({ allowPasswordSignIn: mock.allow }));
 

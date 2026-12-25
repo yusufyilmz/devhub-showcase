@@ -3,9 +3,9 @@ import { listPageForgePublicPaths } from "@internal/lib/services/pageforge-relea
 import { listPublishedPortfolioLinks } from "@internal/lib/services/published-profile";
 import { createLlmsText } from "@mystudio/ui/seo";
 
-import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
-import { publicSitePath } from "@/features/pageforge/routes";
-import { homeLanguageUrls, platformSeo } from "@/features/site/services/get-site";
+import { isPageForgeEnabled } from "@/lib/pageforge/access/builder-access";
+import { publicSitePath } from "@/lib/pageforge/routes";
+import { homeLanguageUrls, platformSeo } from "@/lib/site/get-site";
 
 // Like the sitemap: no build-time database snapshot or stale entries after unpublishing.
 export const dynamic = "force-dynamic";

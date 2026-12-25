@@ -5,7 +5,7 @@ import { PageForgePersistenceError } from "@internal/lib/services/pageforge-draf
 import { savePageAudience } from "./actions";
 
 const { authorize, setAudience } = vi.hoisted(() => ({ authorize: vi.fn(), setAudience: vi.fn() }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: authorize,
 }));
 vi.mock("@internal/lib/services/pageforge-releases", () => ({

@@ -25,7 +25,7 @@ Keep credentials on the server. For preview checks, use a disposable Trello boar
 
 ## Trace a Studio board action
 
-1. The [board route](../../apps/devstudio/src/app/studio/trello/boards/%5BboardId%5D/page.tsx) uses [openBoard](../../apps/devstudio/src/features/boards/services/get-board-access.ts) to check administrator access and confirm the board is open and available to the connected account.
+1. The [board route](../../apps/devstudio/src/app/studio/trello/boards/%5BboardId%5D/page.tsx) uses [openBoard](../../apps/devstudio/src/lib/boards/get-board-access.ts) to check administrator access and confirm the board is open and available to the connected account.
 2. Studio passes the board, open lists, cards and bound actions to [TrelloBoardWorkspace](src/components/pages/TrelloBoardWorkspace.tsx). The workspace loads comments on demand.
 3. The [server actions](../../apps/devstudio/src/app/studio/trello/boards/%5BboardId%5D/actions.ts) verify that the targeted cards and lists belong to this board. Keep the [cross-board rejection tests](../../apps/devstudio/src/app/studio/trello/boards/%5BboardId%5D/actions.test.ts) alongside the actions.
 

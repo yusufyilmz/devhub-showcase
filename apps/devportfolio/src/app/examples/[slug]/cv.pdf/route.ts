@@ -1,5 +1,5 @@
-import { cvResponse } from "@/features/cv/services/get-response";
-import { getExample } from "@/features/home/constants/examples";
+import { getExample } from "@/config/home/examples";
+import { cvResponse } from "@/lib/cv/get-response";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const example = getExample((await params).slug);

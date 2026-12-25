@@ -14,4 +14,4 @@ Pass a result ID as the next query for details. See [lookup options](../../publi
 See [package.json](package.json) for scripts and dependencies.
 <!-- END:catalog-lookup -->
 
-Start in [src/app](src/app) for routes and Server Actions. Follow the imports into [src/features](src/features) for screens and domain logic. The [app guide](README.md) covers local setup and tests.
+Start in [src/app](src/app) for routes and Server Actions. Follow the imports into [src/components](src/components) for screens and [src/lib](src/lib) for domain logic. The [app guide](README.md) covers local setup and tests.

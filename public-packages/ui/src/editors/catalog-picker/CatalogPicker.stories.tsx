@@ -5,7 +5,7 @@ import { expect } from "storybook/test";
 
 import { StoryGallery } from "../../__mocks__/StoryGallery";
 import { VariantGallery } from "../../__mocks__/VariantGallery";
-import { PreviewFrame } from "../preview-frame";
+import { PreviewFrame } from "../preview";
 import { CatalogPicker, type CatalogPickerProps } from "./CatalogPicker";
 import { EditorTreeItem } from "./EditorTreeItem";
 

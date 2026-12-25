@@ -67,6 +67,12 @@ Use the repository [skill map](../../AGENTS.md#skill-map) to choose a skill for 
 
 ## Conventions
 
+### Placement
+
+- Keep Next.js entry points and route-bound Server Actions in `apps/devportfolio/src/app`. Pass fetched data, navigation and actions into screens. Colocate tests.
+- Group screens by domain under `src/components`, shared server actions under `src/actions`, server bindings and code used across domains under `src/lib`, and static content under `src/config`. Do not add a `src/features` folder.
+- Keep client hooks in `src/hooks`, client stores in `src/stores`, providers in `src/providers`, global CSS in `src/styles` and pure helpers in `src/utils`.
+
 ### MyDevPortfolio Rules
 
 - MyDevPortfolio runs on port 3002 and edits portfolios. Studio runs on port 3001 and keeps the public URLs and original editor. Read [route ownership](../../docs/reference/mydevportfolio.md) before changing a route.

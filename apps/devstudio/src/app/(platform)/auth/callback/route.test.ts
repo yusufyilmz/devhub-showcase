@@ -21,8 +21,8 @@ vi.mock("next/headers", () => ({
 vi.mock("@mystudio/services/auth/server", () => ({
   createClient: async () => client,
 }));
-vi.mock("@/features/auth/services/get-auth", async (original) => ({
-  ...(await original<typeof import("../../../../features/auth/services/get-auth")>()),
+vi.mock("@/lib/auth/get-auth", async (original) => ({
+  ...(await original<typeof import("../../../../lib/auth/get-auth")>()),
   requireWorkspace: mocks.owner,
 }));
 

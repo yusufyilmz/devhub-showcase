@@ -4,11 +4,11 @@ const mocks = vi.hoisted(() => ({
   change: vi.fn(async () => ({ ok: true })),
   workspace: vi.fn(async () => ({ user: { id: "confirmed-user" } })),
 }));
-vi.mock("@/features/auth/services/get-auth", () => ({
+vi.mock("@/lib/auth/get-auth", () => ({
   requireWorkspace: mocks.workspace,
   sameOrigin: (request: Request) => request.headers.get("origin") === "https://studio.test",
 }));
-vi.mock("@/features/jobs/services/get-workspace", () => ({
+vi.mock("@/lib/jobs/get-workspace", () => ({
   changeJobs: mocks.change,
   JobsError: class extends Error {},
   loadJobs: vi.fn(),

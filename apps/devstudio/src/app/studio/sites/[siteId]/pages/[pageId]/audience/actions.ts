@@ -8,8 +8,8 @@ import { PageForgePersistenceError } from "@internal/lib/services/pageforge-draf
 import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 import { pageForgeIdSchema } from "@internal/types";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import { audiencePath } from "@/features/pageforge/routes";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
+import { audiencePath } from "@/lib/pageforge/routes";
 
 export async function savePageAudience(siteId: string, pageId: string, form: FormData) {
   await requirePageForgeBuilder();

@@ -22,9 +22,9 @@ import {
   selectPortfolioContent,
 } from "@internal/types";
 
-import { StudioProfileEditor as ProfileEditor } from "@/features/pageforge/portfolios/editor/StudioProfileEditor";
+import { StudioProfileEditor as ProfileEditor } from "@/components/pageforge/portfolios/editor/StudioProfileEditor";
 
-import type { PortfolioActions } from "../src/features/pageforge/portfolios/portfolio-actions-context";
+import type { PortfolioActions } from "../src/providers/portfolios/portfolio-actions-context";
 
 type SavedSnapshot = Extract<ProfileActionResult, { ok: true }>["snapshot"];
 

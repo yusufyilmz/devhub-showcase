@@ -1,7 +1,7 @@
 import { ProfileAccessError } from "@internal/lib/services/profile";
 
-import { cvResponse } from "@/features/cv/services/get-response";
 import { requireWorkspace } from "@/lib/auth";
+import { cvResponse } from "@/lib/cv/get-response";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

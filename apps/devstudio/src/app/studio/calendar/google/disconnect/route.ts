@@ -4,15 +4,15 @@ import { NextResponse } from "next/server";
 import { revokeGoogleToken } from "@internal/lib/services/calendar";
 import { sameOrigin } from "@mystudio/services/auth";
 
-import { calendarJson, calendarSession } from "@/features/calendar/services/get-access";
+import { calendarJson, calendarSession } from "@/lib/calendar/get-access";
 import {
   calendarPath,
   googleConfig,
   googleCookie,
   googleCookieOptions,
   oauthCookie,
-} from "@/features/calendar/services/get-google";
-import { openGoogleSession } from "@/features/calendar/services/get-google-session";
+} from "@/lib/calendar/get-google";
+import { openGoogleSession } from "@/lib/calendar/get-google-session";
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return calendarJson({ error: "Invalid origin." }, 403);

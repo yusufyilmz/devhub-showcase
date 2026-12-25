@@ -3,7 +3,7 @@
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 import { pageForgeIdSchema, pageForgeSiteAppearanceSchema } from "@internal/types/page";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
 
 export async function saveSiteTheme(siteId: string, expected: unknown, proposed: unknown) {
   const drafts = await requirePageForgeBuilder();

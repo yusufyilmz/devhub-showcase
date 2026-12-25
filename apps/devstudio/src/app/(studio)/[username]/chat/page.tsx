@@ -5,8 +5,8 @@ import { readPublicProfileByUsername } from "@internal/lib/services/published-pr
 import { publicChatSources } from "@internal/types";
 import { PortfolioSources } from "@mystudio/ui/portfolio-controls";
 
-import { handlePremiumChatAction } from "@/app/actions";
-import { premiumChatAvailable } from "@/features/assistant/visitor-chat/get-access";
+import { handlePremiumChatAction } from "@/actions/chat/actions";
+import { premiumChatAvailable } from "@/lib/assistant/visitor-chat/get-access";
 
 export const metadata = {
   robots: { follow: false, index: false },

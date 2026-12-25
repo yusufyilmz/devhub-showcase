@@ -6,7 +6,7 @@ vi.mock("@/env", () => ({ env: {} }));
 vi.mock("@mystudio/services/auth", () => ({
   sameOrigin: (r: Request) => r.headers.get("origin") === "https://studio.example",
 }));
-vi.mock("@/features/fitness/services/owner", () => ({
+vi.mock("@/lib/fitness/owner", () => ({
   fitnessOwner: async (r: Request) =>
     r.headers.get("x-fitness-account") === "owner" ? { user: { id: "owner" } } : null,
 }));

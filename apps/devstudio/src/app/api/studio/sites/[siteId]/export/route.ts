@@ -4,12 +4,12 @@ import { createPageForgeTransfer, pageForgeTransferByteLimit } from "@internal/p
 import { pageForgeIdSchema } from "@internal/types";
 import { sameOrigin } from "@mystudio/services/auth";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
 import {
   ExportTooLarge,
   exportSiteResources,
   MissingExportImage,
-} from "@/features/pageforge/site-builder/export-resources";
+} from "@/lib/pageforge/site-builder/export-resources";
 
 const noStore = { "Cache-Control": "private, no-store" };
 

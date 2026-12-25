@@ -8,7 +8,7 @@ import { Button } from "@mystudio/ui/button";
 import { PageHeader } from "@mystudio/ui/header";
 import { ThemeToggle } from "@mystudio/ui/theme-toggle";
 
-import { platformLayoutLabels } from "../../i18n/layout-labels";
+import { platformLayoutLabels } from "../../lib/i18n/labels";
 
 export type PlatformHeaderProps = {
   accountMenu?: ReactNode;

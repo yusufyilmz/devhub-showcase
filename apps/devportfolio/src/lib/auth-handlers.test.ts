@@ -13,7 +13,7 @@ const mock = vi.hoisted(() => ({
   provision: vi.fn(),
 }));
 vi.mock("./auth", () => ({ createClient: async () => ({ auth: mock.auth }) }));
-vi.mock("../env", () => ({ env: { MYDEVPORTFOLIO_ORIGIN: "http://127.0.0.1:3002" } }));
+vi.mock("@/env", () => ({ env: { MYDEVPORTFOLIO_ORIGIN: "http://127.0.0.1:3002" } }));
 vi.mock("@internal/lib/services/rate-limits", () => ({ allowPasswordSignIn: mock.limit }));
 vi.mock("@internal/lib/services/profile", () => ({
   ProfileAccessError: class extends Error {},

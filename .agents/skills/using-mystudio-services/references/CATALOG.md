@@ -20,7 +20,7 @@ Use `@mystudio/services/auth` for `requireConfirmedUser`, `AuthAccessError`, `Au
 
 ## Billing
 
-The host supplies a `BillingStore`, verified identities, feature rules and limits. [Studio](../../../../apps/devstudio/src/features/billing) connects these to the [billing controls](../../../../public-packages/ui/src/displays/billing).
+The host supplies a `BillingStore`, verified identities, feature rules and limits. [Studio](../../../../apps/devstudio/src/lib/billing) connects these to the [billing controls](../../../../public-packages/ui/src/displays/billing).
 
 ## HTTP bodies
 

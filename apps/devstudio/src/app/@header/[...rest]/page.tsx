@@ -1,5 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
-import { getPageChrome } from "@/features/site/utils/page-chrome";
+import { getPageChrome } from "@/lib/site/page-chrome";
 
 // The catch-all matches every other URL, so client navigation never keeps a stale header.
 export default async function HeaderSlot({

@@ -12,10 +12,10 @@ vi.mock("@internal/lib/services/published-profile", () => ({
   readPublicProfileByUsername: mocks.publicRead,
   resolvePublishedUsername: mocks.resolve,
 }));
-vi.mock("@/features/pageforge/portfolios/public/get-access-session", () => ({
+vi.mock("@/lib/pageforge/portfolios/public/get-access-session", () => ({
   readProtectedProfile: mocks.protectedRead,
 }));
-vi.mock("@/features/cv/services/get-response", () => ({ cvResponse: mocks.render }));
+vi.mock("@/lib/cv/get-response", () => ({ cvResponse: mocks.render }));
 
 import { GET } from "./route";
 

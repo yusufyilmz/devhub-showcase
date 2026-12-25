@@ -7,9 +7,9 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@internal/lib/services/published-profile", () => ({
   readPublicProfile: mocks.published,
 }));
-vi.mock("@/features/cv/services/get-response", () => ({ cvResponse: mocks.render }));
+vi.mock("@/lib/cv/get-response", () => ({ cvResponse: mocks.render }));
 
-vi.mock("@/features/portfolios/public/get-access-session", () => ({
+vi.mock("@/lib/pageforge/portfolios/public/get-access-session", () => ({
   readProtectedProfile: vi.fn().mockResolvedValue(null),
 }));
 

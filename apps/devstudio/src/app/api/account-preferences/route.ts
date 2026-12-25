@@ -3,7 +3,7 @@ import { z } from "zod";
 import { writeAccountPreferences } from "@internal/lib/services/account-preferences";
 import { sameOrigin } from "@mystudio/services/auth";
 
-import { validAccountPreference } from "@/features/account/services/account-preferences-data";
+import { validAccountPreference } from "@/lib/account/account-preferences-data";
 
 // PATCH stays a route: the client sends it with `keepalive`, so a save finishes after the tab
 // closes. Reads are server-rendered or called as an action (services/account/preferences/account-preferences-action).

@@ -3,11 +3,11 @@ import { headers } from "next/headers";
 
 import { PageDocument } from "@internal/pageforge/renderer";
 
-import { DraftUnavailable } from "@/features/pageforge/page-builder/DraftUnavailable";
-import { readPageForgePreview } from "@/features/pageforge/page-builder/read-builder-page";
-import { SavedPreviewBar } from "@/features/pageforge/page-builder/SavedPreviewBar";
-import { draftAssetPath, previewPath } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { DraftUnavailable } from "@/components/pageforge/page-builder/DraftUnavailable";
+import { SavedPreviewBar } from "@/components/pageforge/page-builder/SavedPreviewBar";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { readPageForgePreview } from "@/lib/pageforge/page-builder/read-builder-page";
+import { draftAssetPath, previewPath } from "@/lib/pageforge/routes";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },

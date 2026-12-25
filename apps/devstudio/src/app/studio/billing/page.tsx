@@ -4,8 +4,8 @@ import { requireConfirmedUser } from "@mystudio/services/auth";
 import { createClient as createServerClient } from "@mystudio/services/auth/server";
 import { PageBanner } from "@mystudio/ui/page-banner";
 
+import { BillingSettings } from "@/components/billing/BillingSettings";
 import { env } from "@/env";
-import { BillingSettings } from "@/features/billing/components/BillingSettings";
 
 import { assignBillingProfileAction, readBillingSummaryAction } from "./account-actions";
 import { readBillingProfileAction } from "./actions";

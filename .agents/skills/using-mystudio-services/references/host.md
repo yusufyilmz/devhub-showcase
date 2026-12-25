@@ -12,12 +12,12 @@ Business decisions and persistence belong in the owning feature or [internal ser
 
 | Need | Caller | Package source |
 | --- | --- | --- |
-| Sign-in and identity | [Studio](../../../../apps/devstudio/src/features/auth/services/get-auth-handlers.ts) and [portfolio](../../../../apps/devportfolio/src/lib/auth-handlers.ts) have different redirects and provisioning. | [handlers](../../../../public-packages/services/src/auth/create-auth-handler.ts), [session](../../../../public-packages/services/src/auth/session.ts) |
-| Confirmed user and account comparison | [Billing account](../../../../apps/devstudio/src/features/billing/services/account.ts) | [access](../../../../public-packages/services/src/auth/access.ts) |
+| Sign-in and identity | [Studio](../../../../apps/devstudio/src/lib/auth/get-auth-handlers.ts) and [portfolio](../../../../apps/devportfolio/src/lib/auth-handlers.ts) have different redirects and provisioning. | [handlers](../../../../public-packages/services/src/auth/create-auth-handler.ts), [session](../../../../public-packages/services/src/auth/session.ts) |
+| Confirmed user and account comparison | [Billing account](../../../../apps/devstudio/src/lib/billing/account.ts) | [access](../../../../public-packages/services/src/auth/access.ts) |
 | Read bytes once | [Billing webhook](../../../../apps/devstudio/src/app/api/billing/webhook/route.ts) | [read-body](../../../../public-packages/services/src/http/read-body.ts) |
 | Meter requests | [Request policy](../../../../packages/lib/src/services/rate-limiter/request-limits.ts) owns the counters. | [rate-limiter](../../../../public-packages/services/src/rate-limiter/rate-limiter.ts) |
 | Browser state | Studio and portfolio theme stores | [browser-storage](../../../../public-packages/services/src/storage/browser-storage.ts), [account-preferences](../../../../public-packages/services/src/storage/account-preferences.ts) |
-| Web Push | [Fitness client](../../../../apps/devstudio/src/features/fitness/services/push.ts), [worker route](../../../../apps/devstudio/src/app/studio/fitness/notifications/worker.js/route.ts), [delivery](../../../../packages/lib/src/services/fitness-notifications/index.ts) | [server](../../../../public-packages/services/src/notifications/server.ts) |
+| Web Push | [Fitness client](../../../../apps/devstudio/src/lib/fitness/push.ts), [worker route](../../../../apps/devstudio/src/app/studio/fitness/notifications/worker.js/route.ts), [delivery](../../../../packages/lib/src/services/fitness-notifications/index.ts) | [server](../../../../public-packages/services/src/notifications/server.ts) |
 
 ## Current limits
 

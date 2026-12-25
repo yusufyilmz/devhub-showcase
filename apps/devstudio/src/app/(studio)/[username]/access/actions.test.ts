@@ -11,7 +11,7 @@ vi.mock("next/headers", () => ({
   headers: async () => new Headers(Object.fromEntries(mocks.headers)),
 }));
 vi.mock("@internal/lib/services/portfolio-unlock", () => ({ unlockPortfolio: mocks.unlock }));
-vi.mock("@/features/portfolios/public/get-access-session", () => ({
+vi.mock("@/lib/pageforge/portfolios/public/get-access-session", () => ({
   portfolioAccessConfiguration: vi.fn(),
 }));
 vi.mock("@/env", () => ({ env: { NODE_ENV: "production", VERCEL_ENV: "production" } }));

@@ -76,10 +76,10 @@ Use direct relative imports within a feature, including Next.js routes, utilitie
 
 ## Where code goes
 
-For Studio, choose the first matching owner:
+These rules apply to both apps, `apps/devstudio` and `apps/devportfolio`. Choose the first matching owner:
 
-1. URL, metadata, handler or Server Action → `apps/devstudio/src/app`.
-2. Studio-only screens, server bindings and tests → `src/features/<domain>`. Code shared across Studio features → `src/components`, `src/i18n` or `src/lib`.
+1. URL, metadata, handler or route-bound Server Action → `apps/<app>/src/app`.
+2. App-only code → the role folder first, then the domain: screens in `src/components/<domain>`, shared server actions in `src/actions/<domain>`, server bindings in `src/lib/<domain>`.
 3. PageForge builder, renderer or document operation → [PageForge](#pageforge).
 4. Chat screens, guide workflows and proposal review → [Assistant](../packages/assistant/README.md#integration-boundaries).
 5. Generic presentation → `@mystudio/ui`. Reusable server operations → `@internal/lib`. Shared contracts → `@internal/types`.
@@ -108,34 +108,26 @@ See [workspace ownership](architecture.md#workspace-ownership) for the full map.
 
 Every workspace follows the same idea: group by domain first, then by role. Keep a domain's code together, share only what two or more domains use, and expose public folder APIs through an `index.ts` where needed. Private support folders do not require barrels.
 
-**App.** Routes stay in `app`. Everything else is grouped by feature.
+**App.** Routes stay in `app`. Everything else is grouped by role, then by domain. Apps have no `src/features` folder. Add only the folders the app needs.
 
 ```tree
 apps/<app>/src/
 ├── app/            # Next.js App Router pages, layouts, actions and handlers
-├── components/     # Truly shared UI components
-├── features/       # Feature modules, one folder per domain
-│   ├── auth/
-│   ├── posts/
-│   └── shared/     # Code used by several features
-├── i18n/           # Internationalization
-├── lib/            # Shared utilities and infrastructure (if too generic and shared can go packages)
-└── types/          # Shared types (if too generic and shared can go packages)
+├── actions/        # Server actions shared by several routes, one folder per domain
+├── components/     # Screens and UI, one folder per domain
+├── config/         # Static content and settings
+├── env/            # The app's environment binding
+├── hooks/          # Client hooks, one folder per domain
+├── i18n/           # Locale helpers
+├── lib/            # Server bindings and infrastructure, one folder per domain
+├── providers/      # React providers
+├── stores/         # Client stores, one folder per domain
+├── styles/         # Global CSS
+├── types/          # App types
+└── utils/          # Pure helpers
 ```
 
-**Feature slice.** Add only the folders the feature needs. Use `index.ts` for role folders that expose a public API, and re-export the slice API from its root.
-
-```tree
-features/auth/
-├── components/     # SignIn.tsx, SignUp.tsx
-├── constants/      # Feature-specific constants
-├── hooks/          # useAuth.ts
-├── services/       # auth.ts: API calls for sign-in, sign-out, sign-up
-├── store/          # auth-store.ts, if required
-├── types.ts        # Feature types
-├── utils/          # Token handling and other helpers
-└── index.ts
-```
+Code that another app or package needs belongs in a package.
 
 **Package.** A package holds one folder per domain or component family. Tests, stories and design mappings sit next to the source they cover. The manifest and guide stay at the root.
 
@@ -161,21 +153,17 @@ features/auth/
 - Follow [file and folder naming](#file-and-folder-naming) and [fixture and mock placement](#fixtures-mocks-and-test-support).
 - A single-domain package puts role folders directly under `src/`. A multi-domain package groups by feature first and role second.
 - Parent components and their parts live in one folder, such as `Timeline.tsx` and `TimelineItem.tsx`.
-- A feature never imports another feature's internals. Move shared code to `features/shared` or the package that owns it.
+- A domain never imports another domain's internals. Move shared code up to the role folder or into the package that owns it.
 
 ### `src/app` — routes only
 
-Keep Next.js entry points here: pages, layouts, templates, loading/error/not-found/default variants, actions, HTTP handlers, sitemap, robots, icons and Open Graph images. Parse parameters, call a service and render a view. Keep status codes in handlers and colocate route, action and page tests. Keep each feature’s implementation in `src/features/<domain>`.
+Keep Next.js entry points here: pages, layouts, templates, loading/error/not-found/default variants, actions, HTTP handlers, sitemap, robots, icons and Open Graph images. Parse parameters, call a service and render a view. Keep status codes in handlers and colocate route, action and page tests. Keep each domain’s implementation in its [role folders](#folder-structure).
 
 ### Prefer Server Actions for app mutations
 
 Use a colocated `actions.ts` for form submissions and other mutations from the UI whenever the operation can use Next.js Server Actions. Pass the action to the view and keep authorization, validation, and persistence in the app service it calls. Retire the corresponding write handler and update its callers and tests when all consumers use the action.
 
 Load initial page data directly in Server Components. Where practical, return the updated data with the action result or revalidate the affected view to avoid a second browser request. Use Route Handlers when callers need a stable HTTP URL or request and response behavior such as webhooks, OAuth callbacks, scheduled jobs, streaming, cancellable processing, downloads, or independent client reads.
-
-### `src/features` — Studio features
-
-Colocate screens, app-specific server bindings, contracts, tests and stories for each domain. Pass loaded data, links and route-bound actions into screens. Use `src/components` for page shells and menus shared by multiple features, `src/i18n` for locale helpers, `src/styles` for global CSS and `src/lib` for app-wide infrastructure.
 
 ### PageForge
 
@@ -187,8 +175,8 @@ Colocate screens, app-specific server bindings, contracts, tests and stories for
 | How a page looks, in the editor preview and on the public site | [`packages/pageforge/src/renderer`](../packages/pageforge/src/renderer) | Draw a section background or a collection list |
 | What an edit means, independent of React or a signed-in user | [`packages/pageforge/src/document`](../packages/pageforge/src/document) | Theme inheritance, undo, clone and export |
 | A ready-made section or site design | [`packages/pageforge/src/catalog`](../packages/pageforge/src/catalog) | Add a restaurant starter |
-| How a screen connects to Studio | [`apps/devstudio/src/features/pageforge`](../apps/devstudio/src/features/pageforge) | Supply links, loaded data and callbacks to Page Builder |
-| How a Studio request uses the feature | [`apps/devstudio/src/features/pageforge`](../apps/devstudio/src/features/pageforge) | Check the feature flag, redirect to sign-in, resolve a domain or prepare an image |
+| How a screen connects to Studio | [`apps/devstudio/src/components/pageforge`](../apps/devstudio/src/components/pageforge) | Supply links, loaded data and callbacks to Page Builder |
+| How a Studio request uses the feature | [`apps/devstudio/src/lib/pageforge`](../apps/devstudio/src/lib/pageforge) | Check the feature flag, redirect to sign-in, resolve a domain or prepare an image |
 | A URL, Server Action or HTTP response | [`apps/devstudio/src/app`](../apps/devstudio/src/app) | Bind a save action, respond to a media request |
 | A server operation and whose data it can use | [`packages/lib/src/services/pageforge`](../packages/lib/src/services/pageforge) | Open drafts for the confirmed owner or read a published release |
 | How to read or write data | [`packages/lib/src/repositories/pageforge`](../packages/lib/src/repositories/pageforge) | Run an owner-scoped query or pass revision checks to a database function |
@@ -199,13 +187,13 @@ Colocate screens, app-specific server bindings, contracts, tests and stories for
 
 - Follow the workspace-wide [file and folder naming rules](#file-and-folder-naming), including colocated companion files and Next.js entry-point exceptions.
 - In Studio, group screens under `site-builder`, `page-builder`, `portfolio`, `assistant`, `publishing` or `public-site`. Section Builder opens inside Page Builder and lives in the [editor package](../packages/pageforge/src/editor/section-builder). Name Studio helpers for their job, such as `read-builder-page.ts`. Keep tests and stories beside their source.
-- Group Studio services by the same screen areas. Keep image processing shared by editors and visitors in `media`. Share builder access and sign-in return paths in `src/features/pageforge/access` and URL helpers in `src/features/pageforge/routes.ts`.
-- Portfolio is a PageForge feature. Put starters in [`src/catalog/templates`](../packages/pageforge/src/catalog/templates), conversions in [`src/document/portfolio`](../packages/pageforge/src/document/portfolio), and profile selection, saves and editor bindings in [`src/editor/portfolio`](../packages/pageforge/src/editor/portfolio). Keep portable portfolio layouts in [UI layout](../public-packages/ui/src/layout/portfolio), controls in [UI editors](../public-packages/ui/src/editors) and presentation types in [UI portfolio](../public-packages/ui/src/portfolio). Both preview and public layouts use the same [UI section renderer](../public-packages/ui/src/sections/RenderSection.tsx). Studio keeps request-bound portfolio code in [`src/features/pageforge/portfolios/public`](../apps/devstudio/src/features/pageforge/portfolios/public) and [loads an authorized source](../apps/devstudio/src/features/pageforge/site-builder/transfer-source.ts) before conversion. Put portfolio server operations and private data access under `pageforge/portfolio` in the [lib service](../packages/lib/src/services/pageforge/portfolio) and [repository](../packages/lib/src/repositories/pageforge/portfolio) layers.
+- Group Studio services by the same screen areas. Keep image processing shared by editors and visitors in `media`. Share builder access and sign-in return paths in `src/lib/pageforge/access` and URL helpers in `src/lib/pageforge/routes.ts`.
+- Portfolio is a PageForge feature. Put starters in [`src/catalog/templates`](../packages/pageforge/src/catalog/templates), conversions in [`src/document/portfolio`](../packages/pageforge/src/document/portfolio), and profile selection, saves and editor bindings in [`src/editor/portfolio`](../packages/pageforge/src/editor/portfolio). Keep portable portfolio layouts in [UI layout](../public-packages/ui/src/layout/portfolio), controls in [UI editors](../public-packages/ui/src/editors) and presentation types in [UI portfolio](../public-packages/ui/src/portfolio). Both preview and public layouts use the same [UI section renderer](../public-packages/ui/src/sections/RenderSection.tsx). Studio keeps request-bound portfolio code in [`src/lib/pageforge/portfolios/public`](../apps/devstudio/src/lib/pageforge/portfolios/public) and [loads an authorized source](../apps/devstudio/src/lib/pageforge/site-builder/transfer-source.ts) before conversion. Put portfolio server operations and private data access under `pageforge/portfolio` in the [lib service](../packages/lib/src/services/pageforge/portfolio) and [repository](../packages/lib/src/repositories/pageforge/portfolio) layers.
 - In lib, use the same domain name for related services and repositories, such as `drafts.ts`, `collections.ts`, `domains.ts` or `releases.ts`. Studio imports `@internal/lib/services/pageforge-drafts`. Only lib imports the private repository.
 - Keep the top folders of `packages/pageforge/src` to `catalog`, `document`, `editor` and `renderer`. To add one, update `sourceFolders` in [repo-cli.json](../repo-cli.json) and this guide together. `check-conventions` fails on any other folder, before each commit and in CI.
 - Inside PageForge, keep React in `editor` and `renderer`. The editor may use every folder. The renderer and catalog may use `document`. The one exception is `starting-layout.ts` in `document/pages`, which reads the section catalog. Pass data and callbacks into the builders. Put shared document schemas in [`@internal/types/page`](../packages/types/src/page/pageforge) and generic controls in [`@mystudio/ui`](../public-packages/ui/src). Use the [declared PageForge exports](../packages/pageforge/package.json) from other workspaces.
 
-**Choosing a route.** Use [`src/app/studio/sites`](../apps/devstudio/src/app/studio/sites) for owner pages and their Server Actions. For HTTP endpoints, choose by audience. [`src/app/api/studio/sites`](../apps/devstudio/src/app/api/studio/sites) serves signed-in owners, including draft assets and exports. [`src/app/api/pageforge`](../apps/devstudio/src/app/api/pageforge) serves visitors, including published media and reports. Keep [URL helpers](../apps/devstudio/src/features/pageforge/routes.ts) in Studio. Verify access on the server for every entry point. Public reads use the published snapshot even when a newer draft exists.
+**Choosing a route.** Use [`src/app/studio/sites`](../apps/devstudio/src/app/studio/sites) for owner pages and their Server Actions. For HTTP endpoints, choose by audience. [`src/app/api/studio/sites`](../apps/devstudio/src/app/api/studio/sites) serves signed-in owners, including draft assets and exports. [`src/app/api/pageforge`](../apps/devstudio/src/app/api/pageforge) serves visitors, including published media and reports. Keep [URL helpers](../apps/devstudio/src/lib/pageforge/routes.ts) in Studio. Verify access on the server for every entry point. Public reads use the published snapshot even when a newer draft exists.
 
 See the [PageForge folder map and save example](../packages/pageforge/README.md#where-to-make-changes).
 
@@ -385,7 +373,7 @@ Keep stable IDs, defaults, and numeric limits in their owning modules. Shared ap
 
 ### Examples
 
-For a jobs feature, the route is `src/app/studio/jobs/page.tsx`, the colocated actions bind mutations, and `src/features/jobs` holds the screens and app bindings. Lib owns shared listing normalization. HTTP requests use `src/app/api/jobs/route.ts`. For copy changes use [interface text](#interface-text).
+For a jobs feature, the route is `src/app/studio/jobs/page.tsx`, the colocated actions bind mutations, and `src/components/jobs` holds the screens and `src/lib/jobs` the app bindings. Lib owns shared listing normalization. HTTP requests use `src/app/api/jobs/route.ts`. For copy changes use [interface text](#interface-text).
 
 ## Tooling and dependencies
 

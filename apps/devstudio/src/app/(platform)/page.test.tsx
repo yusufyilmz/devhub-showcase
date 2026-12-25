@@ -9,15 +9,15 @@ const mocks = vi.hoisted(() => ({
   example: vi.fn(),
   session: vi.fn(),
 }));
-vi.mock("@/features/platform/home/get-home-links", () => ({
+vi.mock("@/lib/platform/home/get-home-links", () => ({
   getHomeAction: mocks.action,
   getHomeExample: mocks.example,
   getHomeSession: mocks.session,
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   isPageForgeEnabled: mocks.enabled,
 }));
-vi.mock("@/features/jobs/services/get-config", () => ({ jobAlertConfig: () => null }));
+vi.mock("@/lib/jobs/get-config", () => ({ jobAlertConfig: () => null }));
 
 import Page from "./page";
 

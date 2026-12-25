@@ -1,7 +1,7 @@
 import { billingGateway, synchronize } from "@mystudio/services/billing/stripe";
 import { readBoundedBody } from "@mystudio/services/http";
 
-import { gatewaySettings } from "@/features/billing/services/settings";
+import { gatewaySettings } from "@/lib/billing/settings";
 
 export const runtime = "nodejs";
 

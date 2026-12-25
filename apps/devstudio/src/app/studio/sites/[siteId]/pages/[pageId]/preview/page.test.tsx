@@ -6,7 +6,7 @@ import OwnerPreview from "./page";
 
 const mocks = vi.hoisted(() => ({ headers: vi.fn(), read: vi.fn() }));
 vi.mock("next/headers", () => ({ headers: mocks.headers }));
-vi.mock("@/features/pageforge/page-builder/read-builder-page", () => ({
+vi.mock("@/lib/pageforge/page-builder/read-builder-page", () => ({
   readPageForgePreview: mocks.read,
 }));
 vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));

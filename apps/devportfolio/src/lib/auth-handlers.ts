@@ -4,9 +4,10 @@ import { ProfileAccessError, requireUserProfileWorkspace } from "@internal/lib/s
 import { allowPasswordSignIn } from "@internal/lib/services/rate-limits";
 import { createAuthHandlers } from "@mystudio/services/auth/handlers";
 
-import { appConfig } from "../config";
-import { env } from "../env";
-import { sameOrigin, withLayout } from "../utils/origins";
+import { appConfig } from "@/config";
+import { env } from "@/env";
+import { sameOrigin, withLayout } from "@/utils/origins";
+
 import { createClient } from "./auth";
 
 export const layoutCookie = appConfig.cookies.layout.name;

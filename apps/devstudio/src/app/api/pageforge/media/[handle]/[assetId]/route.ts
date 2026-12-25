@@ -6,9 +6,9 @@ import {
 } from "@internal/lib/services/pageforge-releases";
 import { pageForgeHandleSchema, pageForgeIdSchema } from "@internal/types";
 
-import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
-import { pageForgeImageResponse } from "@/features/pageforge/media/image-rendition";
-import { motionResponse } from "@/features/pageforge/media/motion-response";
+import { isPageForgeEnabled } from "@/lib/pageforge/access/builder-access";
+import { pageForgeImageResponse } from "@/lib/pageforge/media/image-rendition";
+import { motionResponse } from "@/lib/pageforge/media/motion-response";
 
 const ids = z.object({ assetId: pageForgeIdSchema, handle: pageForgeHandleSchema });
 

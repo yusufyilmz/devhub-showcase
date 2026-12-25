@@ -751,7 +751,7 @@ Run on 5 December 2026 in the selected `mystudio` checkout. Component and fixtur
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| `pnpm exec vitest run --project @mystudio/ui --project mystudio --project @internal/config apps/devstudio/src/features/site/services/get-site.test.ts public-packages/ui/src/forms/site-login packages/config/src/i18n/messages.test.ts` | Not run | Before the move, four files and 14 tests passed, including platform routing, policy links with and without Google, login behavior and locale catalog parity. |
+| `pnpm exec vitest run --project @mystudio/ui --project mystudio --project @internal/config apps/devstudio/src/lib/site/get-site.test.ts public-packages/ui/src/forms/site-login packages/config/src/i18n/messages.test.ts` | Not run | Before the move, four files and 14 tests passed, including platform routing, policy links with and without Google, login behavior and locale catalog parity. |
 | `pnpm typecheck` | Pass | Root TypeScript check and all 16 workspace typecheck tasks succeeded. |
 | Targeted Biome check of affected TypeScript and story files | Pass | No diagnostics. |
 | `pnpm check:links --no-external` | Pass | No broken Markdown links. |
@@ -1722,7 +1722,7 @@ Use the [shared setup and result rules](#before-you-start). Replace `test-owner`
 
 ### Related evidence and detail
 
-- [Consent, cancellation and draft tests](../../apps/devstudio/src/features/pageforge/portfolios/google-import/GoogleImportEditor.test.tsx)
+- [Consent, cancellation and draft tests](../../apps/devstudio/src/components/pageforge/portfolios/google-import/GoogleImportEditor.test.tsx)
 - [e2e/edit/google-import.spec.ts](../../apps/devstudio/uitests/e2e/edit/google-import.spec.ts)
 
 Return to the [manual testing index](#index).
@@ -2908,7 +2908,7 @@ For repeatable fixture coverage see [starting layouts](../../apps/devstudio/uite
 
 ### Automated checks
 
-- `pnpm exec vitest run --project mystudio --project @internal/lib apps/devstudio/src/features/pageforge packages/lib/src/services/pageforge apps/devstudio/supabase/tests/pageforge-builder.test.ts`
+- `pnpm exec vitest run --project mystudio --project @internal/lib apps/devstudio/src/components/pageforge apps/devstudio/src/lib/pageforge packages/lib/src/services/pageforge apps/devstudio/supabase/tests/pageforge-builder.test.ts`
 - [Document, API and Storybook guide](#pageforge-foundation)
 
 ### Draft limits and system appearance
@@ -5379,7 +5379,7 @@ Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../.agents/s
 | [Animated](http://localhost:6006/?path=/story/ui-layout-background--animated) | Turn on the device's reduced motion, then reload. | The artwork stays still. |
 | [SectionBackground](http://localhost:6006/?path=/story/ui-sections-section-background--default) | Compare with Background at the same size. | The section is transparent until a gradient or effect is added. |
 | [Resizable](http://localhost:6006/?path=/story/ui-layout-resizable--horizontal) | Drag the separator, then move it with the arrow keys. Switch to Vertical. | The panels resize in both directions. The focus ring shows on the separator. |
-| [EditorToolbar](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--statuses) | Read each status. Press Tab through the buttons. | Failed reads Retry save. Saving and Saved disable Save. Stale is shown as danger. |
+| [EditorToolbar](http://localhost:6006/?path=/story/ui-editors-editor-toolbar--statuses) | Read each status. Press Tab through the buttons. | Failed reads Retry save. Saving and Saved disable Save. Stale is shown as danger. |
 | [PreviewToolbar](http://localhost:6006/?path=/story/ui-layout-preview-toolbar--interactive) | Click Phone, then Dark. | The pressed choice shows the outline style and an underline. Each group changes independently. |
 
 Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../.agents/skills/using-mystudio-ui/references/CATALOG.md#layout) and check each default story in Light and Dark at 343 px and 1120 px. Every check is **Not run**.
@@ -5400,7 +5400,7 @@ Start Storybook with `pnpm storybook`. Open the [Layout catalog](../../.agents/s
 | [AspectRatio](http://localhost:6006/?path=/story/ui-layout-aspect-ratio--default) | Compare 16:9, 4:3 and 1:1 while resizing. | Each box keeps its ratio. |
 | [Divider](http://localhost:6006/?path=/story/ui-layout-separator--default) and [Separator](http://localhost:6006/?path=/story/ui-layout-separator--default) | Compare decorative and announced variants with a screen reader. | Decorative rules are hidden from assistive technology. Announced rules are read as separators. |
 
-Header and EditorToolbar glass bar: open the [Header](http://localhost:6006/?path=/story/ui-layout-header--default&globals=theme:platform;brand:default;mode:dark) and [EditorToolbar](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--default&globals=theme:platform;brand:default;mode:dark) stories beside the [live header](https://mydevstudio.vercel.app). Expected: translucent bar with a soft shadow and a thin accent line, centred header links, and a tinted current page. Check Light, Dark and 375 px. **Not run**.
+Header and EditorToolbar glass bar: open the [Header](http://localhost:6006/?path=/story/ui-layout-header--default&globals=theme:platform;brand:default;mode:dark) and [EditorToolbar](http://localhost:6006/?path=/story/ui-editors-editor-toolbar--default&globals=theme:platform;brand:default;mode:dark) stories beside the [live header](https://mydevstudio.vercel.app). Expected: translucent bar with a soft shadow and a thin accent line, centred header links, and a tinted current page. Check Light, Dark and 375 px. **Not run**.
 
 The [Figma responsive and motion review](https://www.figma.com/design/KAr3jKpPrQdfRX4tJ2lR1O/mystudio?node-id=2751-9544) uses Storybook fixtures. No account or saved site is required.
 
@@ -5408,8 +5408,8 @@ The [Figma responsive and motion review](https://www.figma.com/design/KAr3jKpPrQ
 | --- | --- | --- | --- | --- | --- |
 | 1 | [Responsive Review](http://localhost:6006/?path=/story/ui-sections-section--responsive-review) | `/?path=/story/ui-sections-section--responsive-review` | Compare the wide and compact panels. Replay the section reveal, switch Phone to Desktop, then choose Dark. Repeat with device reduced motion enabled. | The wide section shows two cards per row and the compact section stacks. The reveal takes 400 ms and is opt-in. The device and appearance controls work independently. Reduced motion keeps the section static. | Local DOM checks passed for independent device and theme controls. Browser **Not run**. |
 | 2 | [Surface Patterns](http://localhost:6006/?path=/story/ui-sections-section--surface-patterns) | `/?path=/story/ui-sections-section--surface-patterns` | Focus the Copper viewport, scroll with End, then use Return to top. Drag each separator and repeat with the arrow keys. | The viewport focus ring stays visible inside the frame. Scrolling and resizing track the input directly. Both separators stay keyboard reachable and the grips do not overlap panel content. | Local DOM checks passed for scroll reset and both named separators. Browser **Not run**. |
-| 3 | [Reviewed Save States](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--reviewed-save-states) | `/?path=/story/ui-layout-editor-toolbar--reviewed-save-states` | Compare light and dark at desktop and phone widths. Select Page 2, then press Add page in [Page Navigation](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--page-navigation). | Hover over the icon beside the name to read the save state. Each state has a distinct symbol. Only selection changes the page highlight. The centred page row moves selection to Page 2, then Page 4. Saving, saved and stale disable Save. Failed offers Retry. | Local Storybook interaction and accessibility checks passed. |
-| 4 | [Save Lifecycle](http://localhost:6006/?path=/story/ui-layout-editor-toolbar--save-lifecycle) | `/?path=/story/ui-layout-editor-toolbar--save-lifecycle` | Use Save, Fail, Retry, Succeed, and Edit again. | The fixture host controls the status. Saving waits for an explicit outcome, and success disables Save until another edit. | Local DOM checks passed for the full lifecycle. Browser **Not run**. |
+| 3 | [Reviewed Save States](http://localhost:6006/?path=/story/ui-editors-editor-toolbar--reviewed-save-states) | `/?path=/story/ui-editors-editor-toolbar--reviewed-save-states` | Compare light and dark at desktop and phone widths. Select Page 2, then press Add page in [Page Navigation](http://localhost:6006/?path=/story/ui-editors-editor-toolbar--page-navigation). | Hover over the icon beside the name to read the save state. Each state has a distinct symbol. Only selection changes the page highlight. The centred page row moves selection to Page 2, then Page 4. Saving, saved and stale disable Save. Failed offers Retry. | Local Storybook interaction and accessibility checks passed. |
+| 4 | [Save Lifecycle](http://localhost:6006/?path=/story/ui-editors-editor-toolbar--save-lifecycle) | `/?path=/story/ui-editors-editor-toolbar--save-lifecycle` | Use Save, Fail, Retry, Succeed, and Edit again. | The fixture host controls the status. Saving waits for an explicit outcome, and success disables Save until another edit. | Local DOM checks passed for the full lifecycle. Browser **Not run**. |
 | 5 | [Sticky Elevation](http://localhost:6006/?path=/story/ui-layout-header--sticky-elevation) | `/?path=/story/ui-layout-header--sticky-elevation` | Click Simulate scroll and then Back to top. | Only elevation changes. The header keeps its height and position within the preview. | Browser **Not run**. |
 
 Return to the [manual testing index](#index).

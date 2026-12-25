@@ -47,6 +47,10 @@ shell_targets() {
     # Inline scripts: only quoted paths count, joined to a quoted base folder when there is one.
     if (/\b(?:python3?|node)\b/ && /write_text|writeFile|\.write\(|open\([^)]*,\s*["\x27][wa]/) {
       my @quoted = grep { !/\*/ } /["\x27`]($file)["\x27`]/g;
+      # A script that names a Markdown file may be rewriting links, so count only the paths it assigns or opens.
+      if (/["\x27`][^"\x27`\n]*\.mdx?["\x27`]/) {
+        @quoted = grep { !/\*/ } /(?:\b\w+\s*=\s*(?:\w+\s*\+\s*)?|\b(?:open|Path|writeFile|writeFileSync)\(\s*(?:\w+\s*\+\s*)?)["\x27`]($file)["\x27`]/g;
+      }
       my @bases = m{["\x27`]([^\s"\x27`]*(?:public-packages/ui/src|packages/pageforge/src|apps/[\w-]+/src)/(?:[^\s"\x27`]*/)?)["\x27`]}g;
       for (keys %script_dirs) { $dir = $_; $add->(@quoted) }
       for my $base (@bases) { $add->(map { "$base$_" } grep { !m{(?:^/|packages/|apps/)} } @quoted) }

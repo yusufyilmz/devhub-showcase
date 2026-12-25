@@ -1,5 +1,5 @@
-import { getUsernameProfile } from "@/features/pageforge/portfolios/public/get-profile";
-import { portfolioIcon } from "@/features/pageforge/portfolios/public/portfolio-branding";
+import { getUsernameProfile } from "@/lib/pageforge/portfolios/public/get-profile";
+import { portfolioIcon } from "@/lib/pageforge/portfolios/public/portfolio-branding";
 
 export const dynamic = "force-dynamic";
 

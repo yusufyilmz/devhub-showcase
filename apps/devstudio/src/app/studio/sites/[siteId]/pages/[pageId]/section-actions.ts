@@ -4,12 +4,9 @@ import { headers } from "next/headers";
 
 import { PageForgePersistenceError } from "@internal/lib/services/pageforge-drafts";
 
-import { StudioAttemptLimit } from "@/features/assistant/services/studio-operation";
-import { acceptPageLayout, proposePageLayout } from "@/features/pageforge/assistant/page-assistant";
-import {
-  acceptSectionCopy,
-  proposeSectionCopy,
-} from "@/features/pageforge/assistant/section-assistant";
+import { StudioAttemptLimit } from "@/lib/assistant/studio-operation";
+import { acceptPageLayout, proposePageLayout } from "@/lib/pageforge/assistant/page-assistant";
+import { acceptSectionCopy, proposeSectionCopy } from "@/lib/pageforge/assistant/section-assistant";
 
 type Scope = Parameters<typeof proposeSectionCopy>[0];
 

@@ -14,10 +14,10 @@ Facts about this repository only. `devtools skills install` does not copy this f
 | Part | Studio | MyDevPortfolio |
 | --- | --- | --- |
 | Global stylesheet | [globals](../../../../apps/devstudio/src/styles/globals.css), which scans the app, PageForge, Assistant and Trello | [globals](../../../../apps/devportfolio/src/styles/globals.css), which scans the app and PageForge |
-| Providers | [PageProviders](../../../../apps/devstudio/src/components/page-shell/PageProviders.tsx) | [PageProviders](../../../../apps/devportfolio/src/providers/PageProviders.tsx) |
-| Theme store | [theme-store](../../../../apps/devstudio/src/features/account/theme-store.ts) | [theme-store](../../../../apps/devportfolio/src/features/theme/theme-store.ts) |
+| Providers | [PageProviders](../../../../apps/devstudio/src/providers/page/PageProviders.tsx) | [PageProviders](../../../../apps/devportfolio/src/providers/PageProviders.tsx) |
+| Theme store | [theme-store](../../../../apps/devstudio/src/stores/theme-store.ts) | [theme-store](../../../../apps/devportfolio/src/stores/theme/theme-store.ts) |
 
-Studio runs the boot script from [AppLayout](../../../../apps/devstudio/src/components/page-shell/AppLayout.tsx). Keep its inline script escaping intact. Published themes belong to PageForge.
+Studio runs the boot script from [AppLayout](../../../../apps/devstudio/src/components/layout/AppLayout.tsx). Keep its inline script escaping intact. Published themes belong to PageForge.
 
 ## Library source
 

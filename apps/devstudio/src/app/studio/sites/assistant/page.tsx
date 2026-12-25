@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 
 import { pageForgeIdSchema } from "@internal/types";
 
-import { premiumAiConfigured } from "@/features/billing/services/server";
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import { AssistantView } from "@/features/pageforge/assistant/AssistantView";
+import { AssistantView } from "@/components/pageforge/assistant/AssistantView";
+import { premiumAiConfigured } from "@/lib/billing/server";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
 
 import { applyPageForgeProposalAction } from "./actions";
 

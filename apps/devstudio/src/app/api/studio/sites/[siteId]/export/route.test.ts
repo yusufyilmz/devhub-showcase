@@ -23,7 +23,7 @@ const drafts = vi.hoisted(() => ({
   readPage: vi.fn(),
   readSite: vi.fn(),
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => drafts,
 }));
 vi.mock("@mystudio/services/auth", () => ({

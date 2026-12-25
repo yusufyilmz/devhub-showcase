@@ -3,8 +3,9 @@
 Next.js app for MyStudio. The workspace package is `devstudio`.
 
 - `src/app` owns routes, layouts, metadata and route-bound Server Actions.
-- `src/features` groups screens, server bindings, stories and tests by feature.
-- `src/layout` holds page shells and menus, `src/i18n` locale helpers, `src/styles` global CSS and fonts, and `src/lib` shared infrastructure.
+- `src/components` holds screens, page shells and menus, grouped by domain, with their stories and tests.
+- `src/lib` holds server bindings and shared infrastructure, and `src/actions` shared Server Actions.
+- `src/providers`, `src/stores` and `src/hooks` hold client state, `src/styles` global CSS, and `src/fonts` fonts.
 - `public`, `supabase`, `scripts` and `uitests` hold static assets, database setup, tooling and browser tests.
 
 Reusable UI lives in `@mystudio/ui`, editor building blocks in `@internal/pageforge`, and reusable server operations in `@internal/lib`.

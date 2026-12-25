@@ -1,5 +1,5 @@
-import { renderHome } from "@/features/platform/home/home-route";
-import { createHomeMetadata } from "@/features/site/services/get-site";
+import { renderHome } from "@/components/platform/home/home-route";
+import { createHomeMetadata } from "@/lib/site/get-site";
 
 export const metadata = createHomeMetadata("en");
 

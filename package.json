@@ -27,6 +27,7 @@
     "check:circular": "devtools check circular",
     "check:complexity": "devtools check complexity",
     "check:conventions": "devtools check conventions",
+    "check:conventions:affected": "pnpm exec devtools check conventions --all --changed",
     "check:conventions:errors": "devtools check conventions --errors",
     "check:coverage": "devtools check coverage",
     "check:css": "devtools check unused --css",
@@ -174,7 +175,7 @@
     "update:dependencies": "pnpm up --recursive",
     "verify": "devtools check verify",
     "verify:changeset": "devtools verify:changeset",
-    "verify:tests": "pnpm test:changed",
+    "verify:tests": "turbo run test --affected --continue --concurrency=2",
     "verify:types": "pnpm typecheck:affected"
   },
   "lint-staged": {

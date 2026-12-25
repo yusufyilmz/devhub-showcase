@@ -4,7 +4,7 @@ import { reportPageForgeRelease } from "@internal/lib/services/pageforge-release
 import { pageForgeHandleSchema } from "@internal/types";
 import { sameOrigin } from "@mystudio/services/auth";
 
-import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
+import { isPageForgeEnabled } from "@/lib/pageforge/access/builder-access";
 
 export async function POST(request: Request, { params }: { params: Promise<{ handle: string }> }) {
   if (!isPageForgeEnabled()) return new Response(null, { status: 404 });

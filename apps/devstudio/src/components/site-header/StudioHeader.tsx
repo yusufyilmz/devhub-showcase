@@ -5,8 +5,8 @@ import { Brand } from "@mystudio/ui/brand";
 import { PageHeader } from "@mystudio/ui/header";
 import { ThemeToggle } from "@mystudio/ui/theme-toggle";
 
-import { studioLayoutLabels } from "../../i18n/layout-labels";
-import { studioFieldClass } from "../studio-shell";
+import { studioLayoutLabels } from "../../lib/i18n/labels";
+import { studioFieldClass } from "../studio";
 
 export type StudioHeaderProps = {
   /** Links to the workspace pages this member may open, after "Workspace". */

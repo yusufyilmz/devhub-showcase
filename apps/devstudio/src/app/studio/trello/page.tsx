@@ -10,8 +10,8 @@ import { Skeleton } from "@mystudio/ui/skeleton";
 import { StudioPage } from "@mystudio/ui/studio";
 import { Toast } from "@mystudio/ui/toast";
 
-import { trelloConfig } from "@/features/boards/services/get-config";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { trelloConfig } from "@/lib/boards/get-config";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
 
 export const metadata = { title: "Trello boards" };
 

@@ -1,6 +1,6 @@
 "use server";
 
-import { assignBillingProfile, readBillingSummary } from "@/features/billing/services/server";
+import { assignBillingProfile, readBillingSummary } from "@/lib/billing/server";
 
 /** Read the owner's plan, usage and assignment. */
 export async function readBillingSummaryAction() {

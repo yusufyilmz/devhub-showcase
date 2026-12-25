@@ -6,7 +6,7 @@ import { createPageForgeTransfer } from "@internal/pageforge/transfer";
 import { applySiteImport, reviewSiteImport } from "./actions";
 
 const drafts = vi.hoisted(() => ({ applyTemplate: vi.fn(), usage: vi.fn() }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => drafts,
 }));
 vi.mock("@internal/lib/services/profile", () => ({ readOwnedPortfolioTransferSource: vi.fn() }));

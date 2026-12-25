@@ -26,10 +26,8 @@ export function storyGlobs(scope?: string) {
         renderer,
         "../../../packages/trello/src/**/*.stories.tsx",
         "../src/stories/@(welcome|foundations|effects|pageforge-guide|migration-qa|section-library|themes).stories.tsx",
-        "../../../apps/devstudio/src/components/@(page-shell|site-header)/*.stories.tsx",
-        "../../../apps/devstudio/src/features/pageforge/**/*.stories.tsx",
-        "../../../apps/devstudio/src/features/@(billing|calendar|fitness)/**/*.stories.tsx",
-        "../../../apps/devstudio/src/features/platform/home/**/*.stories.tsx",
+        "../../../apps/deveportfolio/src/components/**/*.stories.tsx",
+        "../../../apps/devstudio/src/components/**/*.stories.tsx",
         mockups,
       ];
   }

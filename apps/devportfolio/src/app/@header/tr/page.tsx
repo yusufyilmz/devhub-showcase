@@ -1,4 +1,4 @@
-import { Navigation } from "@/features/navigation/components/Navigation";
+import { Navigation } from "@/components/navigation/Navigation";
 
 export default function TurkishHomeHeader() {
   return <Navigation locale="tr" />;

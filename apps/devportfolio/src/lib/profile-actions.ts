@@ -17,7 +17,8 @@ import {
 } from "@internal/lib/services/publication-schedule";
 import { isPlaceholderUsername, type ProfileSnapshot, usernameSchema } from "@internal/types";
 
-import { env, portfolioAccessConfiguration } from "../env";
+import { env, portfolioAccessConfiguration } from "@/env";
+
 import { actionOriginAllowed, requireWorkspace } from "./auth";
 
 // The ID only detects a tab left open across a session change. It never selects a profile.

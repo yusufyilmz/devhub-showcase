@@ -91,9 +91,9 @@ For a first run, use `pnpm dev:setup` to create the app's local environment file
 - `pnpm test:affected` — Test what changed since origin/main
 - `pnpm test:unit` — Run the unit projects in one Vitest invocation
 - `pnpm typecheck` — Check root and workspace types
-- `pnpm verify` — Run repository and security checks, then affected typechecks and tests
+- `pnpm verify` — Run repository and security checks with affected typechecks and tests
 
-For one test file or folder, run `pnpm test <path>` from the root, such as `pnpm test packages/utils/src/logger`. The argument matches every path that contains it, so pass a path instead of a bare file name. A wrong path also exits 0, so check the file count. For a story file, run `pnpm test:storybook <file>`; browser tests use their own `vitest.storybook.config.mts`. Use this instead of the `npx` command in the Storybook block. For a single package typecheck, run `pnpm exec tsc --noEmit -p .` inside the package and preserve its exit code. After adding a workspace dependency, run `pnpm install --offline` before typechecking.
+To run the tests that import a source file, use `pnpm exec vitest related <file> --run`. For one test file or folder, run `pnpm test <path>` from the root, such as `pnpm test packages/utils/src/logger`. The argument matches every path that contains it, so pass a path instead of a bare file name. A wrong path also exits 0, so check the file count. For a story file, run `pnpm test:storybook <file>`; browser tests use their own `vitest.storybook.config.mts`. Use this instead of the `npx` command in the Storybook block. For a single package typecheck, run `pnpm exec tsc --noEmit -p .` inside the package and preserve its exit code. After adding a workspace dependency, run `pnpm install --offline` before typechecking.
 
 <!-- mystudio:agents.md:end id=commands -->
 

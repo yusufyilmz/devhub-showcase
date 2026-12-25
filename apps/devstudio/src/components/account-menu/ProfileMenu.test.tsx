@@ -6,9 +6,9 @@ const mocks = vi.hoisted(() => ({
   session: vi.fn(),
   trello: vi.fn(),
 }));
-vi.mock("@/features/platform/home/get-home-links", () => ({ getHomeSession: mocks.session }));
-vi.mock("@/features/jobs/services/get-config", () => ({ jobAlertConfig: mocks.relay }));
-vi.mock("@/features/boards/services/get-config", () => ({ trelloConfig: mocks.trello }));
+vi.mock("@/lib/platform/home/get-home-links", () => ({ getHomeSession: mocks.session }));
+vi.mock("@/lib/jobs/get-config", () => ({ jobAlertConfig: mocks.relay }));
+vi.mock("@/lib/boards/get-config", () => ({ trelloConfig: mocks.trello }));
 
 import { ProfileMenu } from "./ProfileMenu";
 

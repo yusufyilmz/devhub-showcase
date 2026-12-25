@@ -10,12 +10,12 @@ import {
 } from "./section-actions";
 
 const mocks = vi.hoisted(() => ({ accept: vi.fn(), headers: vi.fn(), propose: vi.fn() }));
-vi.mock("@/features/pageforge/assistant/page-assistant", () => ({
+vi.mock("@/lib/pageforge/assistant/page-assistant", () => ({
   acceptPageLayout: mocks.accept,
   proposePageLayout: mocks.propose,
 }));
 vi.mock("next/headers", () => ({ headers: mocks.headers }));
-vi.mock("@/features/pageforge/assistant/section-assistant", () => ({
+vi.mock("@/lib/pageforge/assistant/section-assistant", () => ({
   acceptSectionCopy: mocks.accept,
   proposeSectionCopy: mocks.propose,
 }));

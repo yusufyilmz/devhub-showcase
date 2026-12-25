@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { getPageForgeReleases } from "@internal/lib/services/pageforge-releases";
 import { pageForgeIdSchema } from "@internal/types";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import { ReleaseReviewView } from "@/features/pageforge/publishing/ReleaseReviewView";
-import { releasePath } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { ReleaseReviewView } from "@/components/pageforge/publishing/ReleaseReviewView";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
+import { releasePath } from "@/lib/pageforge/routes";
 
 import { changeRelease } from "./actions";
 

@@ -1,5 +1,5 @@
-import { cvResponse } from "@/features/cv/services/get-response";
-import { getPortfolioExample } from "@/features/platform/examples/data";
+import { cvResponse } from "@/lib/cv/get-response";
+import { getPortfolioExample } from "@/lib/platform/examples/data";
 
 export const runtime = "nodejs";
 

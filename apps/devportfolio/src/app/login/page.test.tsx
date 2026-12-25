@@ -2,11 +2,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { getLocale } from "../../utils/locale";
+import { getLocale } from "@/utils/locale";
+
 import LoginPage from "./page";
 
-vi.mock("../../utils/locale", () => ({ getLocale: vi.fn() }));
-vi.mock("../../env", () => ({
+vi.mock("@/utils/locale", () => ({ getLocale: vi.fn() }));
+vi.mock("@/env", () => ({
   env: {
     MYDEVSTUDIO_ORIGIN: "https://studio.example.test",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture",

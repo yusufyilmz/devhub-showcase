@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   route: vi.fn(),
   usage: vi.fn(),
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: async () => ({ readSite: mocks.read, usage: mocks.usage }),
 }));
 vi.mock("@/env", () => ({ env: { PAGEFORGE_BUILDER: "true", PAGEFORGE_CUSTOM_DOMAINS: "true" } }));

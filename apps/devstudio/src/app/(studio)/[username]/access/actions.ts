@@ -8,10 +8,10 @@ import {
 } from "@internal/lib/services/portfolio-password";
 import { unlockPortfolio } from "@internal/lib/services/portfolio-unlock";
 
-import { appConfig } from "@/config/index";
+import { appConfig } from "@/config/app";
 import { env } from "@/env/index";
-import { portfolioAccessConfiguration } from "@/features/pageforge/portfolios/public/get-access-session";
 import { clientAddress } from "@/lib/client-address";
+import { portfolioAccessConfiguration } from "@/lib/pageforge/portfolios/public/get-access-session";
 
 const denied = { error: "Could not unlock this portfolio.", ok: false as const };
 

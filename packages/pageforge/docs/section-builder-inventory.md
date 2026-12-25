@@ -103,7 +103,7 @@ The current `map` renderer falls outside the changed family files. The Work, Con
 
 ### Related work still requiring evidence
 
-- [CustomPortfolioSection](../../../public-packages/ui/src/sections/CustomPortfolioSection.tsx) still dispatches portfolio renderer keys. [View-only previews](../src/editor/portfolio/section-catalog/LiveSectionPreview.tsx) and [profile reviews](../../../apps/devstudio/src/features/pageforge/portfolios/review-section/index.ts) have separate consumers. Compare prior variants, including stacked and row layouts of Project Facts, before retiring them.
+- [CustomPortfolioSection](../../../public-packages/ui/src/sections/CustomPortfolioSection.tsx) still dispatches portfolio renderer keys. [View-only previews](../src/editor/portfolio/section-catalog/LiveSectionPreview.tsx) and [profile reviews](../../../apps/devstudio/src/components/pageforge/portfolios/review-section/index.ts) have separate consumers. Compare prior variants, including stacked and row layouts of Project Facts, before retiring them.
 - Project inquiry and Inline inquiry enable a local email draft only after an owner supplies a public recipient and releases the page. The older contact example remains editable text. The Download guide keeps author-entered file metadata and availability with each resource. By default no link is present. If an owner supplies an HTTPS link to a released portfolio CV, the [existing CV route](../../../apps/devstudio/src/app/(studio)/[username]/cv.pdf/route.ts) still checks public or password-protected access on each request. External hosts enforce their own file permissions. No file is uploaded or verified by the catalog.
 - Newsletter, Cart & Checkout and Order Summary supply editable explanations and examples. Subscriptions, payments and order retrieval need their own authorized adapters. A booking link does not reserve a place.
 - Calendar, boards, notifications, chat, fitness and jobs keep fictional examples on Sites. Their [connected implementations](section-support.md#connected-checks) read private data through the owning app. Test provider eligibility separately.
@@ -130,16 +130,16 @@ The PR supplied same-name candidates for all eight paths. [StepList](../../../pu
 
 | Original file | Current consumer or candidate | Remaining review |
 | --- | --- | --- |
-| `home-section/faq.tsx` | [HomeFAQSection](../../../apps/devstudio/src/features/platform/home/sections/HomeFAQSection.tsx) using `@mystudio/ui/faq-list` | Compare prior semantics and localized answers. |
-| `home-section/hero.tsx` | [HomeHeroSection](../../../apps/devstudio/src/features/platform/home/sections/HomeHeroSection.tsx) in [HomePage](../../../apps/devstudio/src/features/platform/home/HomePage.tsx) | Compare responsive media and actions. |
-| `live-section-preview/live-section-preview.tsx` | [SectionGallery](../../../apps/devstudio/src/features/platform/home/SectionGallery.tsx) via `@internal/pageforge/portfolio/section-catalog` | Check editor selection for every migrated variant. |
+| `home-section/faq.tsx` | [HomeFAQSection](../../../apps/devstudio/src/components/platform/home/sections/HomeFAQSection.tsx) using `@mystudio/ui/faq-list` | Compare prior semantics and localized answers. |
+| `home-section/hero.tsx` | [HomeHeroSection](../../../apps/devstudio/src/components/platform/home/sections/HomeHeroSection.tsx) in [HomePage](../../../apps/devstudio/src/components/platform/home/HomePage.tsx) | Compare responsive media and actions. |
+| `live-section-preview/live-section-preview.tsx` | [SectionGallery](../../../apps/devstudio/src/components/platform/home/SectionGallery.tsx) via `@internal/pageforge/portfolio/section-catalog` | Check editor selection for every migrated variant. |
 | `renderers/renderers.tsx` | [RenderSection](../../../public-packages/ui/src/sections/RenderSection.tsx) | Compare saved renderer aliases and visibility. |
 | `section/section-content-frame.tsx` | [Portfolio SectionFrame](../../../public-packages/ui/src/section/section-frame/SectionFrame.tsx) and [composed sections](../src/renderer/ComposedSection.tsx) | Compare heading variants, landmarks and optional backgrounds. |
 | `studio/configured-section.tsx` | [ConfiguredSection](../src/editor/portfolio/ConfiguredSection.tsx) via `@internal/pageforge/portfolio/ui` | Recheck selection identity, filters and anchors across old documents. |
 
 ## Private controls
 
-[Task and reminder controls](../../../public-packages/ui/src/sections/planning/index.ts) and [fitness views](../../../public-packages/ui/src/sections/fitness/index.ts) are available through `@mystudio/ui/sections/planning` and `@mystudio/ui/sections/fitness`. Their stories supply fictional data and callbacks. The [calendar](../../../apps/devstudio/src/features/calendar/components/CalendarWorkspace.tsx) and [fitness agenda](../../../apps/devstudio/src/features/fitness/components/FitnessWorkspace.tsx) connect these controls to signed-in accounts. The server verifies ownership and checks revisions on save. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
+[Task and reminder controls](../../../public-packages/ui/src/sections/planning/index.ts) and [fitness views](../../../public-packages/ui/src/sections/fitness/index.ts) are available through `@mystudio/ui/sections/planning` and `@mystudio/ui/sections/fitness`. Their stories supply fictional data and callbacks. The [calendar](../../../apps/devstudio/src/components/calendar/CalendarWorkspace.tsx) and [fitness agenda](../../../apps/devstudio/src/components/fitness/FitnessWorkspace.tsx) connect these controls to signed-in accounts. The server verifies ownership and checks revisions on save. These controls are absent from the editable public document. The public examples retain editable, publishable text only.
 
 ## Verification boundary
 

@@ -9,7 +9,7 @@ const mock = vi.hoisted(() => ({
   workspace: vi.fn(),
 }));
 
-vi.mock("../../../lib/auth", () => ({
+vi.mock("@/lib/auth", () => ({
   actionOriginAllowed: mock.allowed,
   requireWorkspace: mock.workspace,
 }));

@@ -9,31 +9,31 @@ import { StudioCompanion } from "@internal/assistant/companion/ui";
 import { urls } from "@internal/config";
 import { getMessages } from "@internal/config/i18n";
 
-import { AccountPreferences } from "@/features/account/components/AccountPreferences";
-import { readAccountPreferences } from "@/features/account/services/account-preferences-data";
-import { readAccountTheme } from "@/features/account/utils/account-theme";
-import { readWorkspaceSnapshot } from "@/features/auth/services/get-auth";
-import { getPublishedProfile } from "@/features/cv/services/get-published-profile";
+import { AccountPreferences } from "@/components/account/AccountPreferences";
+import { readAccountPreferences } from "@/lib/account/account-preferences-data";
+import { readAccountTheme } from "@/lib/account/account-theme";
+import { readWorkspaceSnapshot } from "@/lib/auth/get-auth";
+import { getPublishedProfile } from "@/lib/cv/get-published-profile";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
 import {
   getPublicProfile,
   getUsernameProfile,
-} from "@/features/pageforge/portfolios/public/get-profile";
-import { getPublicPageForgePresentation } from "@/features/pageforge/public-site/public-release";
+} from "@/lib/pageforge/portfolios/public/get-profile";
+import { getPublicPageForgePresentation } from "@/lib/pageforge/public-site/public-release";
 import {
   customDomainsEnabled,
   isHostedPageForgeHost,
-} from "@/features/pageforge/publishing/domain-routing";
-import { getPagePresentation } from "@/features/site/services/get-presentation";
+} from "@/lib/pageforge/publishing/domain-routing";
+import { getPagePresentation } from "@/lib/site/get-presentation";
 import {
   getProfileStructuredData,
   isPlatformPage,
   isPlatformPath,
   isStudioPath,
   platformMetadata,
-} from "@/features/site/services/get-site";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+} from "@/lib/site/get-site";
 
-import { AppLayout } from "../components/page-shell";
+import { AppLayout } from "../components/layout";
 
 const geistSans = localFont({
   src: "../fonts/GeistVF.woff",

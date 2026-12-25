@@ -24,7 +24,7 @@ vi.mock("@internal/lib/services/pageforge-releases", () => ({
   getPageForgeReleases: async () => ({ uploadAsset: mocks.uploadAsset }),
 }));
 
-vi.mock("@/features/pageforge/access/builder-access", () => ({
+vi.mock("@/lib/pageforge/access/builder-access", () => ({
   requirePageForgeBuilder: mocks.requireBuilder,
 }));
 

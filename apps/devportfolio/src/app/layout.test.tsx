@@ -6,7 +6,7 @@ import RootLayout from "./layout";
 
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "font" }) }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
-vi.mock("../utils/locale", () => ({ getLocale: async () => "tr" }));
+vi.mock("@/utils/locale", () => ({ getLocale: async () => "tr" }));
 
 describe("MyDevPortfolio root layout", () => {
   it("frames every page in one main, with a skip link in the page language", async () => {

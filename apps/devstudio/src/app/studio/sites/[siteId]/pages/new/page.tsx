@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { CreatePageForm } from "@internal/pageforge/site-builder";
 import { pageForgeIdSchema } from "@internal/types";
 
-import { requirePageForgeBuilder } from "@/features/pageforge/access/builder-access";
-import { newPagePath, sitePath } from "@/features/pageforge/routes";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { requirePageForgeBuilder } from "@/lib/pageforge/access/builder-access";
+import { newPagePath, sitePath } from "@/lib/pageforge/routes";
 
 import { createPageFromTitle } from "../../../actions";
 

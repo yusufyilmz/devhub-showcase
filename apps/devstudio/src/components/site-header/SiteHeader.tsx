@@ -2,19 +2,19 @@ import { getMessages } from "@internal/config/i18n";
 import { getPageForgeDrafts } from "@internal/lib/services/pageforge-drafts";
 import { pageForgeIdSchema } from "@internal/types";
 
-import { ProfileMenu } from "@/components/account-menu";
-import { InterfaceLanguageForm } from "@/features/account/components/InterfaceLanguageForm";
 import {
   saveAccountLocaleAction,
   saveStudioLocaleAction,
-} from "@/features/account/services/save-account-locale";
-import { isPageForgeEnabled } from "@/features/pageforge/access/builder-access";
-import { sitePath, sitesPath } from "@/features/pageforge/routes";
-import { getHomeAction } from "@/features/platform/home/get-home-links";
-import { localizeAction } from "@/features/platform/home/localize-action";
-import type { PageChrome } from "@/features/site/utils/page-chrome";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
-import { PageLanguage } from "@/i18n/PageLanguage";
+} from "@/actions/account/save-account-locale";
+import { localizeAction } from "@/actions/home/localize-action";
+import { InterfaceLanguageForm } from "@/components/account/InterfaceLanguageForm";
+import { ProfileMenu } from "@/components/account-menu";
+import { PageLanguage } from "@/components/page-language/PageLanguage";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { isPageForgeEnabled } from "@/lib/pageforge/access/builder-access";
+import { sitePath, sitesPath } from "@/lib/pageforge/routes";
+import { getHomeAction } from "@/lib/platform/home/get-home-links";
+import type { PageChrome } from "@/lib/site/page-chrome";
 
 import { PlatformHeader } from "./PlatformHeader";
 import { StudioHeader } from "./StudioHeader";

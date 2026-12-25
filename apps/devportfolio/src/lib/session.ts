@@ -5,8 +5,8 @@ import { type CookieMethodsServer, createServerClient } from "@supabase/ssr";
 import type { Database } from "@internal/types/supabase";
 import { supabaseConfig, supabaseConfigured } from "@mystudio/services/auth/config";
 
-import { appConfig } from "../config";
-import { env } from "../env";
+import { appConfig } from "@/config";
+import { env } from "@/env";
 
 // Cookies ignore ports. A dedicated name isolates Studio even on the same local hostname.
 const cookieOptions = {

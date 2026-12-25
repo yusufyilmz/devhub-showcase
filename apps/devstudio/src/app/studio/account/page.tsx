@@ -3,10 +3,10 @@ import { redirect } from "next/navigation";
 import { getMessages } from "@internal/config/i18n";
 import { StudioPage } from "@mystudio/ui/studio";
 
-import { InterfaceLanguageForm } from "@/features/account/components/InterfaceLanguageForm";
-import { saveStudioLocaleAction } from "@/features/account/services/save-account-locale";
-import { getHomeAction } from "@/features/platform/home/get-home-links";
-import { getInterfaceLocale } from "@/i18n/get-interface-locale";
+import { saveStudioLocaleAction } from "@/actions/account/save-account-locale";
+import { InterfaceLanguageForm } from "@/components/account/InterfaceLanguageForm";
+import { getInterfaceLocale } from "@/lib/i18n/get-interface-locale";
+import { getHomeAction } from "@/lib/platform/home/get-home-links";
 
 export default async function Page() {
   if (!(await getHomeAction()).signedIn) redirect("/login");

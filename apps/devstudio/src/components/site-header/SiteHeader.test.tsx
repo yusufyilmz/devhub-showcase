@@ -11,16 +11,16 @@ const mocks = vi.hoisted(() => ({ readSite: vi.fn(), signedIn: true }));
 vi.mock("@internal/lib/services/pageforge-drafts", () => ({
   getPageForgeDrafts: async () => ({ readSite: mocks.readSite }),
 }));
-vi.mock("@/features/platform/home/get-home-links", () => ({
+vi.mock("@/lib/platform/home/get-home-links", () => ({
   getHomeAction: async () => ({ href: "/studio", label: "Open", signedIn: mocks.signedIn }),
 }));
-vi.mock("@/features/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
+vi.mock("@/lib/pageforge/access/builder-access", () => ({ isPageForgeEnabled: () => true }));
 vi.mock("@/i18n/get-interface-locale", () => ({ getInterfaceLocale: async () => "en" }));
-vi.mock("@/features/account/services/save-account-locale", () => ({
+vi.mock("@/actions/account/save-account-locale", () => ({
   saveAccountLocaleAction: vi.fn(),
   saveStudioLocaleAction: vi.fn(),
 }));
-vi.mock("@/features/account/components/InterfaceLanguageForm", () => ({
+vi.mock("@/components/account/InterfaceLanguageForm", () => ({
   InterfaceLanguageForm: () => null,
 }));
 vi.mock("@/components/account-menu", () => ({

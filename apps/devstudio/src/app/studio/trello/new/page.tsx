@@ -7,7 +7,7 @@ import { PageBanner } from "@mystudio/ui/page-banner";
 import { StudioPage } from "@mystudio/ui/studio";
 import { Toast } from "@mystudio/ui/toast";
 
-import { trelloConfig } from "@/features/boards/services/get-config";
+import { trelloConfig } from "@/lib/boards/get-config";
 
 import { createTrelloBoard } from "./actions";
 

@@ -1,10 +1,10 @@
 import { cookies } from "next/headers";
 
-import { authHandlers } from "@/features/auth/services/get-auth-handlers";
+import { authHandlers } from "@/lib/auth/get-auth-handlers";
 import {
   pageForgeCreationReturn,
   pageForgeReturnCookie,
-} from "@/features/pageforge/access/creation-return";
+} from "@/lib/pageforge/access/creation-return";
 
 export async function GET(request: Request) {
   const response = await authHandlers.callback(request);

@@ -1,5 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
-import { getPageChrome } from "@/features/site/utils/page-chrome";
+import { getPageChrome } from "@/lib/site/page-chrome";
 
 export default async function HomeHeaderSlot({
   searchParams,

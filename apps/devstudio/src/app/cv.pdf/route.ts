@@ -3,7 +3,7 @@ import { unstable_rethrow } from "next/navigation";
 import { renderCv } from "@internal/assistant/cv";
 import template from "@internal/assistant/cv.hbs";
 
-import { getPublishedProfile } from "@/features/cv/services/get-published-profile";
+import { getPublishedProfile } from "@/lib/cv/get-published-profile";
 
 export const runtime = "nodejs";
 

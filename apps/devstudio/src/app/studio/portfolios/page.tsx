@@ -5,7 +5,7 @@ import { Button } from "@mystudio/ui/button";
 import { PageBanner } from "@mystudio/ui/page-banner";
 import { StudioPage } from "@mystudio/ui/studio";
 
-import { CreatePortfolioDialog } from "@/features/pageforge/portfolios/public/create/CreatePortfolioDialog";
+import { CreatePortfolioDialog } from "@/components/pageforge/portfolios/public/create/CreatePortfolioDialog";
 
 import { createManagedPortfolioAction } from "./actions";
 

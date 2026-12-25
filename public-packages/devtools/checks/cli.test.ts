@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { matchesGlob, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
@@ -77,9 +78,22 @@ describe("workspace verification scripts", () => {
       "fix:skills": `${cli} --fix`,
     });
     expect(scripts["test:agent-authoring"]).toContain("checks/check-skills.node-test.mjs");
-    expect(turboConfig.tasks["//#check:repository:tasks"].dependsOn).toEqual(
-      expect.arrayContaining(["//#check:skills", "//#test:agent-authoring"]),
-    );
+    for (const group of ["//#check:ci:tasks", "//#verify:tasks"]) {
+      const { dependsOn } = turboConfig.tasks[group];
+      for (const task of ["//#check:skills", "//#test:agent-authoring"]) {
+        expect(dependsOn.filter((id: string) => id === task)).toHaveLength(1);
+      }
+    }
+  });
+
+  it("lists every task of a command directly, without nesting one group in another", () => {
+    for (const [id, task] of Object.entries<{ dependsOn?: string[] }>(turboConfig.tasks)) {
+      if (!id.endsWith(":tasks")) continue;
+      expect(
+        task.dependsOn?.filter((name) => name.endsWith(":tasks")),
+        id,
+      ).toEqual([]);
+    }
   });
 
   it.each(["check", "check:precommit"])("previews the staged checks for %s", (script) => {
@@ -133,28 +147,45 @@ describe("workspace verification scripts", () => {
     expect(scripts["lint:staged"]).toContain("--concurrent false");
   });
 
-  it("verifies with every repository check, then affected types and affected tests", () => {
-    const { tasks } = turboConfig;
-    expect(tasks["//#verify:tasks"].dependsOn).toEqual(["//#verify:tests"]);
-    expect(tasks["//#verify:tests"].dependsOn).toEqual(["//#verify:types"]);
-    expect(tasks["//#verify:types"].dependsOn).toEqual(["//#verify:checks"]);
-    expect(scripts["verify:types"]).toBe("pnpm typecheck:affected");
-    expect(scripts["verify:tests"]).toBe("pnpm test:changed");
-    expect(scripts["test:affected"]).toBe(
-      "pnpm exec vitest run --changed=origin/main --passWithNoTests",
+  it("reruns every Vitest test only when a Vite or Vitest config changes", async () => {
+    const { default: config } = await import(
+      pathToFileURL(resolve(repoRoot, "vitest.config.mts")).href
     );
-    expect(scripts["typecheck:affected"]).toBe("turbo run typecheck --affected --continue");
-    expect(tasks["//#check:repository:tasks"].dependsOn).toEqual(
+    expect(config.test.forceRerunTriggers).toEqual(["**/{vitest,vite}.config.*"]);
+  });
+  it.each([
+    ["apps/devstudio", "apps/devportfolio/src/**/*.tsx"],
+    ["public-packages/devtools", ".github/**"],
+    ["public-packages/devtools", "turbo.json"],
+    ["public-packages/ui", ".agents/skills/using-mystudio-ui/references/CATALOG.md"],
+  ])("reruns the %s tests when %s changes", (workspace, file) => {
+    const config = JSON.parse(readFileSync(resolve(repoRoot, workspace, "turbo.json"), "utf8"));
+    const inputs: string[] = config.tasks?.test?.inputs ?? [];
+    expect(inputs[0]).toBe("$TURBO_EXTENDS$");
+    expect(inputs).toContain(`$TURBO_ROOT$/${file}`);
+  });
+
+  it("verifies with the repository checks, affected types and affected tests", () => {
+    const { tasks } = turboConfig;
+    expect(tasks["//#verify:tasks"].dependsOn).toEqual(
       expect.arrayContaining([
         "//#check:catalogs",
         "//#check:design",
         "//#check:docs:format",
         "//#lint:docs",
+        "//#check:security",
+        "//#check:secrets",
+        "//#verify:types",
+        "//#verify:tests",
       ]),
     );
-    expect(tasks["//#verify:checks"].dependsOn).toEqual(
-      expect.arrayContaining(["//#check:static", "//#check:security", "//#check:secrets"]),
+    expect(scripts["verify:types"]).toBe("pnpm typecheck:affected");
+    expect(scripts["verify:tests"]).toBe("turbo run test --affected --continue --concurrency=2");
+    expect(tasks["//#verify:tests"].cache).toBe(false);
+    expect(scripts["test:affected"]).toBe(
+      "pnpm exec vitest run --changed=origin/main --passWithNoTests",
     );
+    expect(scripts["typecheck:affected"]).toBe("turbo run typecheck --affected --continue");
     expect(turboConfig.global.ui).toBe("tui");
     expect(turboConfig.tasks["//#check:security"].cache).toBe(false);
     expect(turboConfig.tasks["//#check:secrets"].cache).toBe(false);

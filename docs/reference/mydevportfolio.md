@@ -18,7 +18,7 @@ Use `MYDEVPORTFOLIO_ORIGIN` for authoring and `MYSTUDIO_ORIGIN` for [public and 
 
 ## Studio route baseline
 
-The following are expected outcomes from [Studio routing](../../apps/devstudio/next.config.mjs) and its [published readers](../../apps/devstudio/src/features/pageforge/portfolios/public/get-profile.ts). The examples use fictional handles. Status codes describe direct requests before following redirects.
+The following are expected outcomes from [Studio routing](../../apps/devstudio/next.config.mjs) and its [published readers](../../apps/devstudio/src/lib/pageforge/portfolios/public/get-profile.ts). The examples use fictional handles. Status codes describe direct requests before following redirects.
 
 | Studio path | Status and canonical destination | Source and restrictions |
 | --- | --- | --- |
