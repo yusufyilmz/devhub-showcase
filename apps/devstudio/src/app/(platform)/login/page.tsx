@@ -58,6 +58,12 @@ export default async function LoginPage({
       // The page header already carries the brand and the theme switch.
       showBrandRow={false}
       siteText={login.siteLoginScreen.mystudio}
+      visual={
+        <div
+          aria-hidden="true"
+          className="aspect-video w-full max-w-md justify-self-center bg-[url('/login/mystudio.svg')] bg-contain bg-center bg-no-repeat [[data-animation=none]_&]:bg-[url('/login/mystudio.svg#still')]"
+        />
+      }
     />
   );
 }

@@ -77,6 +77,8 @@ export const AllVariants: Story = {
   ),
 };
 
+export const OrbitFoldedLight: Story = { args: { layout: "hero-orbit", light: "fold" } };
+
 export const Orbit: Story = {
   args: {
     actions: (

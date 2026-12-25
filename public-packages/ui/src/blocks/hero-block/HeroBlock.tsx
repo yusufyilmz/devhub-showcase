@@ -24,6 +24,7 @@ function FramedHero({
   alignment = "left",
   layout,
   background,
+  light: _light,
   className,
   children,
   ...props

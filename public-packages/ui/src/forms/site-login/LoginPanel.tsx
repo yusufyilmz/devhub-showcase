@@ -80,6 +80,7 @@ function GoogleSignInButton({
 /** The sign-in card beside the app's own headline and illustration. */
 function BrandedLogin({
   animateVisual,
+  visual,
   brand,
   brandActions,
   copy,
@@ -88,6 +89,7 @@ function BrandedLogin({
   showBrandRow,
 }: {
   animateVisual: boolean;
+  visual?: ReactNode;
   brand: string;
   brandActions?: ReactNode;
   copy: typeof loginLabels;
@@ -129,7 +131,7 @@ function BrandedLogin({
               {copy.visualDescription}
             </p>
           </div>
-          {animateVisual && <LoginVisualPreview />}
+          {visual ?? (animateVisual && <LoginVisualPreview />)}
         </aside>
       </div>
       {footnote}
@@ -156,6 +158,7 @@ export function LoginPanel({
   backgroundMotion,
   localTestEndpoint,
   animateVisual = false,
+  visual,
   notice,
   showHeading = true,
   showProviderIcon = true,
@@ -180,6 +183,8 @@ export function LoginPanel({
   backgroundMotion?: "static" | "float";
   localTestEndpoint?: string;
   animateVisual?: boolean;
+  /** Optional host artwork in place of the portfolio preview. */
+  visual?: ReactNode;
   notice?: ReactNode;
   showHeading?: boolean;
   showProviderIcon?: boolean;
@@ -402,6 +407,7 @@ export function LoginPanel({
       footnote={footnote}
       panel={panel}
       showBrandRow={showBrandRow}
+      visual={visual}
     />
   );
 }

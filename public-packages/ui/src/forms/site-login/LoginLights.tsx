@@ -1,4 +1,5 @@
 import { Background } from "../../layout/background";
+import { FoldLight } from "../../layout/background/FoldLight";
 
 // Soft decorative light layers of the sign-in screen. They use theme colors only, and each
 // caller places them inside a positioned parent.
@@ -35,15 +36,7 @@ export function LoginMesh() {
 export function LoginEditorialLights() {
   return (
     <>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-4 -top-8 -bottom-4 -z-10 overflow-hidden [mask-image:radial-gradient(closest-side,black_35%,transparent)]"
-        data-light="fold"
-      >
-        <span className="absolute -top-1/4 left-[36%] h-[150%] w-[52%] rotate-[18deg] bg-primary/6" />
-        <span className="absolute top-[4%] left-[74%] h-[86%] w-[46%] -rotate-[20deg] bg-foreground/4" />
-        <span className="absolute -top-1/4 left-[44%] h-[150%] w-[14%] rotate-[18deg] bg-linear-to-r from-transparent via-primary/15 to-transparent" />
-      </div>
+      <FoldLight className="-inset-x-4 -top-8 -bottom-4 [mask-image:radial-gradient(closest-side,black_35%,transparent)]" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-4 right-0 -z-10 aspect-square w-[min(36rem,90%)]"

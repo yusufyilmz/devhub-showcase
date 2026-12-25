@@ -1767,7 +1767,7 @@ On 15 December 2026, the local Chromium fixture showed all seven shared sections
 
 | Step | Clickable URL | Route path | Action | Expected result | Actual result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Open](https://mydevstudio.vercel.app/) | `/` | Inspect the page top to bottom at 1440, 768 and 375 px. | Order: hero, five website examples, composer, six feature cards, theme preview, section explorer, FAQ, closing CTA, footer. Aurora hero, framed previews and no horizontal overflow. | Local desktop and 375 px Turkish: as expected |
+| 1 | [Open](https://mydevstudio.vercel.app/) | `/` | Inspect the page top to bottom at 1440, 768 and 375 px. | Order: hero, five website examples, composer, six feature cards, theme preview, section explorer, FAQ, closing CTA, footer. Folded-light hero (angled light planes, no aurora), framed previews and no horizontal overflow. | Local desktop and 375 px Turkish: as expected |
 | 2 | [Open](https://mydevstudio.vercel.app/) | `/` | Signed out, activate **Create your website** in the hero. | Sign-in opens with `next=/studio/sites/new`; after sign-in the title form opens. | Not run |
 | 3 | [Open](https://mydevstudio.vercel.app/) | `/` | Signed in as `test-owner`, inspect the hero actions. | **Create your website** and **Open your studio** are both visible; Open your studio reaches the owner's workspace. | Not run |
 | 4 | [Open](https://mydevstudio.vercel.app/#examples) | `/#examples` | Open each of the five website previews. Follow the caption link or the matching link in the dialog. | Portfolio opens `/portfolios/examples/maya-chen`; restaurant, shop and services open their starter in Studio templates; blog opens the template list. Each preview shows navigation, content and artwork. | Not run |

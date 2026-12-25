@@ -61,4 +61,18 @@ describe("HeroBlock", () => {
     expect(container.querySelector(".hero-orbit")).toBeNull();
     expect(screen.getByTestId("preview")).toBeTruthy();
   });
+
+  it("lights the orbit hero with a folded plane instead of the aurora when asked", () => {
+    const { container, rerender } = render(
+      <HeroBlock headingId="intro" layout="hero-orbit" title="Title" />,
+    );
+    expect(container.querySelector('[data-background-effect="aurora"]')).not.toBeNull();
+    expect(container.querySelector('[data-light="fold"]')).toBeNull();
+
+    rerender(<HeroBlock headingId="intro" layout="hero-orbit" light="fold" title="Title" />);
+    expect(container.querySelector('[data-background-effect="aurora"]')).toBeNull();
+    expect(container.querySelector('[data-light="fold"]')?.getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+  });
 });

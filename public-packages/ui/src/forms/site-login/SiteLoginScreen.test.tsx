@@ -56,6 +56,14 @@ describe("SiteLoginScreen", () => {
     expect(google.querySelector("svg")).not.toBeNull();
   });
 
+  it("lets a host replace the default preview without showing both", () => {
+    const { container, rerender } = render(<SiteLoginScreen routes={routes} />);
+    expect(container.querySelector(".login-preview-stage")).not.toBeNull();
+    rerender(<SiteLoginScreen routes={routes} visual={<span>Studio artwork</span>} />);
+    expect(container.querySelector(".login-preview-stage")).toBeNull();
+    expect(container.querySelector(".login-visual")?.textContent).toContain("Studio artwork");
+  });
+
   it("renders shared login chrome and site copy for Mystudio", () => {
     render(<SiteLoginScreen routes={routes} />);
     expect(screen.getAllByText(/Mystudio/i).length).toBeGreaterThan(0);

@@ -2,6 +2,7 @@ import "./orbit-hero.css";
 
 import { Orbit } from "../../effects/background";
 import { Background } from "../../layout/background";
+import { FoldLight } from "../../layout/background/FoldLight";
 import { Section } from "../../section/section";
 import { landingEyebrowClass } from "../../section/section-heading/styles";
 import { cn } from "../../styles/cn";
@@ -21,6 +22,7 @@ export function OrbitHero({
   alignment: _alignment,
   background: _background,
   layout,
+  light = "aurora",
   className,
   children,
   ...props
@@ -31,10 +33,13 @@ export function OrbitHero({
         "hero-orbit-backdrop @container flex min-h-screen w-full flex-col justify-center [--aurora-accent:var(--primary)]",
         className,
       )}
-      effect="aurora"
+      effect={light === "aurora" ? "aurora" : undefined}
       gradient="platform"
       radius="none"
     >
+      {light === "fold" && (
+        <FoldLight className="inset-0 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]" />
+      )}
       <Section
         aria-labelledby={headingId}
         className="grid grid-cols-[minmax(0,1fr)] items-center gap-[70px] pt-[90px] pb-[85px] min-[1450px]:gap-[100px] max-[1001px]:gap-[35px] max-[1001px]:py-[65px] max-[761px]:gap-[43px] max-[761px]:py-[50px] @min-[67rem]:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)]"

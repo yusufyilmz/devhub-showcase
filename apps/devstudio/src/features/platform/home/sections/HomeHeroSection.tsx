@@ -30,6 +30,7 @@ export function HomeHeroSection({ action, createHref, locale = "en" }: HomeActio
       headingId="home-title"
       headingLevel="h1"
       layout="hero-orbit"
+      light="fold"
       notes={[copy.noCode, copy.privateUntilPublish].map((note) => (
         <span key={note}>
           <i aria-hidden="true">✓</i> {note}
