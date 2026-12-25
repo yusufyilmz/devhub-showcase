@@ -1,5 +1,55 @@
 # @mystudio/ui
 
+## 5.0.0
+
+### Major Changes
+
+- e9cb864: One place for every theme value and rule.
+  
+  - `themeOptions` is gone. Use `appearanceOptions` from `@mystudio/ui/theme/appearance`.
+  - The `ThemePreferences` type is gone. Use `SavedAppearance` for stored choices and `AppearanceValues` for checked ones.
+  - `useAppearanceSettings` is gone. Use `useAppearance` from `@mystudio/ui/theme/provider`.
+  - `@mystudio/ui/appearance` exports components and their label types only. Import values, `updateAppearance` and types from `@mystudio/ui/theme/appearance`. The picker helpers `appearanceSections`, `choices`, `matchesSetting`, `matchingEffects` and `themePalette` are no longer public.
+  - A saved retired value, such as the shadow `deep`, now applies before the first paint.
+  - `ThemeCustomizer` is now `AppearanceCustomizer`, and `ThemePicker` is now `PortfolioThemePicker`. Their props types follow. The import paths stay.
+  - `@mystudio/ui/appearance-dialog` and `@mystudio/ui/appearance-options` are gone. Import from `@mystudio/ui/appearance`.
+  - `@mystudio/ui/portfolio-appearance` is gone. The portfolio editor controls are part of PageForge.
+  - `appearanceOptions` lists current names only: the radius values `none`, `moderate` and `circle`, the border value `moderate`, the animation values `base` and `elastic`, and the transition value `elastic` are gone. `cleanThemePreferences` still maps saved ones to the current names.
+  - A saved value that is not in the lists, such as a removed portfolio theme, is now ignored instead of written to the page.
+- 64f3654: Every page now has one frame. `PageProviders` and `PageLayout` from `@mystudio/ui/page-shell` replace `PlatformLayout` and `StudioLayout`, and the `@mystudio/ui/platform-layout` and `@mystudio/ui/studio-layout` entries are removed. Pass the header and footer to `PageLayout` as `header` and `footer`, built with `PageHeader` and `PageFooter`.
+  
+  `PageLayout` owns the page's one `main`. `PageMain`, `StudioPage`, the portfolio layouts, `CompositionFrame`, the editor workspace and the sign-in screens now render no `main`, so an app that used them without `PageLayout` must add one. A published page's own header and footer sit inside that `main`.
+- e9cb864: Rename `StudioPageHeading` from `@mystudio/ui/studio` to `PageBanner` from `@mystudio/ui/page-banner`.
+
+### Minor Changes
+
+- e9cb864: Keep all SVG icons and drawings in `@mystudio/ui/icons`, and add `@mystudio/ui/initials-icon` for favicon markup.
+- e9cb864: Add `useAppearance` to `@mystudio/ui/theme/provider`: `setTheme`, `setFont`, `setFontSize`, `setRadius`, `setSpacing`, `setBrand`, `setPortfolioTheme`, `setMode`, `setAppearanceVariables` and `reset`.
+  
+  `@mystudio/ui/theme/appearance` now exports `appearanceAttributes`, the one rule that turns settings into `data-*` selectors and style variables. The document, the script that runs before paint and `ThemeScope` share it, so effect colors and strengths now also apply to the whole document.
+  
+  `ThemeProvider` keeps a page's own `data-brand` until the visitor chooses a brand.
+- 6ff3477: Keep mobile navigation inside the viewport and align page menus with their trigger. Support decorated router links in Button, a warning tone in Banner and frameless, high-priority cover images in Media.
+- e9cb864: Every `Button` variant now shares the same heights. Primary (the default) and subtle use 28, 32, 36 and 40px for `sm`, `md`, `lg` and `xl` instead of 40, 46, 52 and 60px. `secondary` is now filled with the secondary color, so it no longer looks like `outline`.
+- 64f3654: `LoginPanel` has a new card layout, checks the email address before sending it and shows errors with `Alert`. It no longer shows parser or network messages, and it stays busy after a successful sign-in. The `notice` now sits below the card, `showBrandRow` hides the brand row under a host header and `SiteLoginScreen` shows the Google icon. The branded layout has decorative grain, fold, orbit and mesh light layers. New labels: `invalidEmail` and `invalidEmailHint`.
+- 80c5c83: Add `JsonLd`, `SiteSchema`, `ArticleSchema`, `createSiteSchema`, `createArticleSchema` and `createLlmsText` to `@mystudio/ui/seo`, and a `languages` option to `createPageMetadata` for hreflang links.
+- e9cb864: Add effects: `pointer-depth` (tilt or magnetic pull, with glare or foil), `unveil` (reveal on scroll), `stat-counter`, `typed-phrases` and `paper-burst`. `PageHeading` and `SectionHeading` take `textEffect="glint"`.
+- 5f3c2a3: Add `PageProviders` and `PageLayout` to `@mystudio/ui/page-shell`.
+  
+  `PageLayout` frames every page from the root layout: the document, a skip link, your header and footer around the page's one `main`, the page effects (`background`, `surface`, `scroll`, `pointer`, `navigator`, `celebration`) and notifications. `PageProviders` sets up the theme, appearance words, the companion's saved place and notifications around it, so an app only adds its own providers, such as its locale. Its `icons` prop sets the default size and stroke of every icon.
+  
+  An embedded `PageShell` or `PageLayout` given no `mode` now follows the host page instead of forcing light. `PageLayout` takes `theme`, `brand` and `appearance`, and writes their `data-*` selectors on the document or the embedded frame.
+- 6ff3477: Add orbit, orbit-beam, fold and halo effects to Background, with an optional decorative orbitIcon for the beam.
+- 6ff3477: Support MyStudio platform branding and defaults through `PageFooter` instead of a separate footer wrapper.
+- e9cb864: Add an `icon` prop to `Link`.
+
+### Patch Changes
+
+- e9cb864: Render the `Media` cover with `next/image`, unoptimized so the browser still loads the URL directly.
+- 64f3654: Fix `DecorativeIcon` importing `cn` through the package name in the published build.
+- e9cb864: Show menu and portfolio project covers with `Media`, which adds a fallback when an image fails to load.
+- 64f3654: `PageLayout` keeps the footer below the first screen: on a page with a footer, `main` is at least one screen tall.
+
 ## 4.0.0
 
 ### Major Changes
