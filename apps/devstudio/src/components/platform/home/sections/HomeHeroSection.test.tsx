@@ -19,11 +19,18 @@ it.each(["en", "tr"] as const)(
         locale={locale}
       />,
     );
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading.textContent).toContain(copy.title);
+    expect(heading.textContent).toContain(copy.phrases.join(", "));
+    expect(screen.getByRole("button", { name: copy.phraseLabels.pause })).toBeTruthy();
     expect(container.querySelector(".hero-orbit")).toBeNull();
-    const art = container.querySelector('img[src*="studio-backdrop.webp"]');
-    expect(art?.getAttribute("alt")).toBe("");
-    expect(art?.closest('[aria-hidden="true"]')).not.toBeNull();
-    expect(art?.closest("a, button")).toBeNull();
+    const art = [...container.querySelectorAll('img[src*="/home/hero-"]')];
+    expect(art).toHaveLength(4);
+    for (const layer of art) {
+      expect(layer.getAttribute("alt")).toBe("");
+      expect(layer.closest('[aria-hidden="true"]')).not.toBeNull();
+      expect(layer.closest("a, button")).toBeNull();
+    }
     expect(container.querySelectorAll('a[href="#examples"]')).toHaveLength(1);
     expect(screen.getByRole("link", { name: copy.exploreExamples }).getAttribute("href")).toBe(
       "#examples",

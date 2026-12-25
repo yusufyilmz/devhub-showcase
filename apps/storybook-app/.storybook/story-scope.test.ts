@@ -38,6 +38,7 @@ const fixtures = [
   builder,
   services,
   studio,
+  devportfolio,
   otherPackage,
 ];
 
@@ -73,6 +74,7 @@ describe("Storybook discovery", () => {
       builder,
       services,
       studio,
+      devportfolio,
     ]);
     expect(selected("current")).toEqual(selected());
     expect(selected("combined")).toEqual(fixtures);

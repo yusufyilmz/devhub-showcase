@@ -35,7 +35,7 @@ describe("Turkish HomePage", () => {
 
   it("renders the homepage copy in Turkish", async () => {
     render(await Page());
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Kendine");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Tek stüdyo.");
     for (const link of screen.getAllByRole("link", { name: /^(Sayfa oluştur|Web siteni oluştur)/ }))
       expect(link.getAttribute("href")).toBe("/studio/sites/new");
     expect(screen.getByRole("heading", { name: /Farklı fikirler/ })).toBeTruthy();

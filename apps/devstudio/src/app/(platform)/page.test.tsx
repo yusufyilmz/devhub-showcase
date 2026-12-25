@@ -52,7 +52,7 @@ describe("HomePage", () => {
 
   it("shows the V12 sections in order and links to the website creation route", async () => {
     const { container } = render(await Page());
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Make a space");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("One studio.");
     const ids = [...container.querySelectorAll("section[id]")].map(({ id }) => id);
     const order = ["examples", "features", "themes", "section-library", "questions"];
     expect(ids.filter((id) => order.includes(id))).toEqual(order);

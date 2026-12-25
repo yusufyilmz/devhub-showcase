@@ -1,10 +1,10 @@
-import Image from "next/image";
-
 import { getMessages } from "@internal/config/i18n";
 import { Button } from "@mystudio/ui/button";
 import { HeroBlock } from "@mystudio/ui/hero-block";
 
 import type { HomeActionProps } from "@/types/sections/types";
+
+import { HomeHeroArtwork } from "./HomeHeroArtwork";
 
 export function HomeHeroSection({ action, createHref, locale = "en" }: HomeActionProps) {
   const { homeHeroSection: copy } = getMessages(locale).home;
@@ -38,35 +38,10 @@ export function HomeHeroSection({ action, createHref, locale = "en" }: HomeActio
           <i aria-hidden="true">✓</i> {note}
         </span>
       ))}
-      title={
-        <>
-          {copy.titleLine1}
-          <br />
-          <span>
-            {copy.titleLine2}
-            <br />
-            {copy.titleLine3}
-          </span>
-        </>
-      }
-      visual={
-        // Beside the copy the artwork grows into the gap and ends level with the page header.
-        <div
-          aria-hidden="true"
-          className="pointer-events-none relative isolate mx-auto w-full max-w-[34rem] @min-[67rem]:mx-0 @min-[67rem]:-ms-[14%] @min-[67rem]:w-[114%] @min-[67rem]:max-w-none"
-        >
-          <span className="absolute -inset-[12%] -z-10 rounded-full bg-radial from-primary/25 to-transparent to-65%" />
-          <Image
-            alt=""
-            className="h-auto w-full drop-shadow-2xl"
-            height={1254}
-            loading="eager"
-            sizes="(max-width: 1071px) min(100vw, 544px), 592px"
-            src="/home/studio-backdrop.webp"
-            width={1254}
-          />
-        </div>
-      }
+      phraseLabels={copy.phraseLabels}
+      phrases={copy.phrases}
+      title={copy.title}
+      visual={<HomeHeroArtwork />}
     />
   );
 }

@@ -4,6 +4,10 @@ import type { HeroSurfaceOptions } from "../hero-surface";
 
 export type HeroBlockProps = Omit<ComponentProps<"section">, "title"> & {
   title: ReactNode;
+  /** Typed out one after another on a second line of the title, with a pause control. */
+  phrases?: readonly string[];
+  /** Names of the pause control. */
+  phraseLabels?: { play: string; pause: string };
   headingId: string;
   headingLevel?: "h1" | "h2";
   eyebrow?: ReactNode;

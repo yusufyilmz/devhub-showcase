@@ -203,7 +203,7 @@ export const homeTr: HomeMessages = {
     createPortfolio: "Portfolyonu oluştur",
     createWebsite: "Web siteni oluştur",
     description:
-      "Portfolyondan restoran menüsüne, blogdan mağazaya: karakteri olan bir web sitesi tasarla, kendi tarzına göre şekillendir ve hazır olduğunda yayınla.",
+      "CV'ni güncel tut, işin ya da mağazan için bir sayfa oluştur ve ihtiyacın olduğunda asistanından yardım al. Hazır olduğunda yayınla.",
     exploreExamples: "Örnekleri keşfet",
     eyebrow: "BİR FİKİRDEN KENDİ WEB SİTENE",
     noCode: "Bir başlıkla başla",
@@ -237,11 +237,11 @@ export const homeTr: HomeMessages = {
         },
       },
     },
+    phraseLabels: { pause: "Başlığı duraklat", play: "Başlığı oynat" },
+    phrases: ["CV'n.", "Sayfan.", "Asistanın."],
     privateUntilPublish: "Yayınlayana kadar özel",
     seePortfolio: "Gerçek bir portfolyo gör",
-    titleLine1: "Kendine",
-    titleLine2: "özgü bir şey",
-    titleLine3: "yarat.",
+    title: "Tek stüdyo.",
   },
   homeLanding: {
     nav: {

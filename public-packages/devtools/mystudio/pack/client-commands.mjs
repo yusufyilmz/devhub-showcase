@@ -51,7 +51,7 @@ export async function checkClientCommands(t, dir) {
     }
     client.assert.match(cli("check", "exports"), /standalone-sample/);
     client.assert.match(cli("generate", "catalog"), /Generated 1/);
-    client.assert.doesNotMatch(read("CATALOG.md"), /SampleWidget/);
+    client.assert.match(read("CATALOG.md"), /\| SampleWidget \|/);
     client.assert.match(
       read("CATALOG.md"),
       /devtools lookup "standalone-sample" --package standalone-sample/,
