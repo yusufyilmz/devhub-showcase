@@ -1,5 +1,16 @@
 # @mystudio/devtools
 
+## 2.4.0
+
+### Minor Changes
+
+- 86d262e: Catalog generation reads each package's `package.json` exports and source JSDoc. `CATALOG.md` is now the file you edit: only its `BEGIN`/`END` blocks are rewritten, and `catalog.guide.md` is no longer read. Move guide content into `CATALOG.md`, and turn `<!-- registry:name -->` markers into `BEGIN:registry:name` / `END:registry:name` blocks.
+- 3b869a9: Add `devtools testing transform-mocks`, which rewrites `vi.mock("path")` to `vi.mock(import("path"))` so that a moved module fails the typecheck.
+
+### Patch Changes
+
+- ecdb6e5: Document that `pnpm verify` runs its checks, affected typechecks and the cached tests of affected workspaces together.
+
 ## 2.3.0
 
 ### Minor Changes
