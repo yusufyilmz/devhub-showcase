@@ -1,5 +1,23 @@
 # @mystudio/ui
 
+## 5.1.0
+
+### Minor Changes
+
+- 2358610: `Carousel` accepts `autoplay="glide"`: the slides scroll without stopping, in a loop, with the same pause button, hover and keyboard focus pauses. It stays still for reduced motion, when motion or continuous effects are turned off, and when there are too few slides to loop.
+  
+  While a carousel plays by itself, stepped or gliding, its slide position is no longer announced to screen readers.
+- 67dfa23: Add `phrases` to `HeroBlock`, which types them out on a second line of the title with a pause control. `phraseLabels` names the control.
+- ea44666: Allow SiteLoginScreen and LoginPanel to render host artwork in place of the default preview.
+- ea44666: `HeroBlock` takes `light="fold"` to draw a folded plane instead of the aurora on the `hero-orbit` layout.
+
+### Patch Changes
+
+- ecdb6e5: Move the editor shell, preview and toolbar sources under `editors`. Public import paths stay the same.
+- 2358610: `Section layout="landing"` now has 5rem of bottom padding, so a landing section no longer ends flush against the next one. `FeatureBlock` gains the same space. Pass a `pb-*` or `py-*` class to replace it.
+- 86d262e: Let `PageHeading` take any content as its accent line.
+- 86d262e: Keep the theme demo block, theme toggle and theme mode switch with the other theme code. Import paths are unchanged.
+
 ## 5.0.0
 
 ### Major Changes
